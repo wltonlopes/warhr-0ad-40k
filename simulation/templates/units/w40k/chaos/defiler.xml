@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Profanador: Máquina-demônio de pernas de aço. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Fogo Infernal</AttackName>
+      <Damage>
+        <Fire>30</Fire>
+        <Crush>20</Crush>
+      </Damage>
+      <MaxRange>80</MaxRange>
+      <MinRange>8</MinRange>
+      <PrepareTime>250</PrepareTime>
+      <RepeatTime>2500</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_cannon.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/cannon_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.8</ImpactAnimationLifetime>
+        <Speed>160</Speed>
+        <Spread>2.5</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="7"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>6</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Fire>25</Fire>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>10</BuildTime>
+    <Resources replace=""/>
+  </Cost>
+  <Health>
+    <Max>2400</Max>
+  </Health>
+  <Identity>
+    <Civ>w40k_chaos</Civ>
+    <GenericName>Profanador</GenericName>
+    <SpecificName>Legiões do Caos</SpecificName>
+    <Tooltip>Máquina-demônio de pernas de aço.</Tooltip>
+    <Classes datatype="tokens">Chaos Mechanical</Classes>
+    <Icon>fps/emblems/chaos.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Loot replace="">
+    <xp>600</xp>
+  </Loot>
+  <Promotion disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>24</Hack>
+        <Pierce>26</Pierce>
+        <Crush>12</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/cannon_heavy.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+      <walk>actor/tripod/step.xml</walk>
+      <run>actor/tripod/step.xml</run>
+      <death>attack/weapon/fuel_tank_burst.xml</death>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>7.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/chaos/defiler.xml</Actor>
+  </VisualActor>
+</Entity>

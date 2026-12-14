@@ -1,0 +1,313 @@
+{
+	"Description": "Battle Mode: unidades que podem ser compradas para o exército inicial e como reforço, com o custo em pontos. Nome e ícone vêm do template; \"Name\" substitui o nome quando o template não tem um bom.",
+	"Budgets": [
+		500,
+		1000,
+		1500,
+		2500,
+		4000
+	],
+	"DefaultBudget": 1000,
+	"Categories": [
+		{
+			"Id": "infantry",
+			"Name": "Infantry Battalions"
+		},
+		{
+			"Id": "armor",
+			"Name": "Armored Vehicles"
+		},
+		{
+			"Id": "air",
+			"Name": "Air Units"
+		}
+	],
+	"Civs": {
+		"imperial": [
+			{
+				"Template": "units/imperial/squad_guardsmen",
+				"Category": "infantry",
+				"Cost": 120,
+				"Max": 8
+			},
+			{
+				"Template": "units/imperial/squad_krieg",
+				"Category": "infantry",
+				"Cost": 146,
+				"Max": 8
+			},
+			{
+				"Template": "units/imperial/squad_krieg_riders",
+				"Category": "infantry",
+				"Cost": 153,
+				"Max": 8
+			},
+			{
+				"Template": "units/imperial/squad_ogryn",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			},
+			{
+				"Template": "units/imperial/sentinel",
+				"Category": "armor",
+				"Cost": 173,
+				"Max": 4
+			},
+			{
+				"Template": "units/imperial/heavy_knight",
+				"Category": "armor",
+				"Cost": 260,
+				"Max": 4
+			}
+		],
+		"marines": [
+			{
+				"Template": "units/marines/squad_tactical",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines/squad_assault",
+				"Category": "infantry",
+				"Cost": 186,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines/squad_terminator",
+				"Category": "infantry",
+				"Cost": 260,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines/dreadnought",
+				"Category": "armor",
+				"Cost": 226,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines/predator",
+				"Category": "armor",
+				"Cost": 246,
+				"Max": 4
+			}
+		],
+		"orks": [
+			{
+				"Template": "units/orks/squad_boyz",
+				"Category": "infantry",
+				"Cost": 113,
+				"Max": 8
+			},
+			{
+				"Template": "units/orks/squad_shoota",
+				"Category": "infantry",
+				"Cost": 126,
+				"Max": 8
+			},
+			{
+				"Template": "units/orks/squad_nobz",
+				"Category": "infantry",
+				"Cost": 180,
+				"Max": 8
+			},
+			{
+				"Template": "units/orks/squad_meganobz",
+				"Category": "infantry",
+				"Cost": 233,
+				"Max": 8
+			},
+			{
+				"Template": "units/orks/deff_dread",
+				"Category": "armor",
+				"Cost": 213,
+				"Max": 4
+			},
+			{
+				"Template": "units/orks/looted_wagon",
+				"Category": "armor",
+				"Cost": 240,
+				"Max": 4
+			}
+		],
+		"eldar": [
+			{
+				"Template": "units/eldar/squad_guardians",
+				"Category": "infantry",
+				"Cost": 126,
+				"Max": 8
+			},
+			{
+				"Template": "units/eldar/squad_avengers",
+				"Category": "infantry",
+				"Cost": 146,
+				"Max": 8
+			},
+			{
+				"Template": "units/eldar/squad_banshees",
+				"Category": "infantry",
+				"Cost": 153,
+				"Max": 8
+			},
+			{
+				"Template": "units/eldar/squad_scorpions",
+				"Category": "infantry",
+				"Cost": 166,
+				"Max": 8
+			},
+			{
+				"Template": "units/eldar/squad_dragons",
+				"Category": "infantry",
+				"Cost": 166,
+				"Max": 8
+			},
+			{
+				"Template": "units/eldar/squad_reapers",
+				"Category": "infantry",
+				"Cost": 173,
+				"Max": 8
+			},
+			{
+				"Template": "units/eldar/wraithlord",
+				"Category": "armor",
+				"Cost": 260,
+				"Max": 4
+			}
+		],
+		"dark_eldar": [
+			{
+				"Template": "units/dark_eldar/squad_kabalites",
+				"Category": "infantry",
+				"Cost": 120,
+				"Max": 8
+			},
+			{
+				"Template": "units/dark_eldar/squad_wyches",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 8
+			},
+			{
+				"Template": "units/dark_eldar/squad_incubi",
+				"Category": "infantry",
+				"Cost": 186,
+				"Max": 8
+			},
+			{
+				"Template": "units/dark_eldar/raider",
+				"Category": "armor",
+				"Cost": 220,
+				"Max": 4
+			}
+		],
+		"chaos": [
+			{
+				"Template": "units/chaos/squad_cultists",
+				"Category": "infantry",
+				"Cost": 110,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos/squad_marines",
+				"Category": "infantry",
+				"Cost": 166,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos/squad_berserkers",
+				"Category": "infantry",
+				"Cost": 186,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos/squad_terminators",
+				"Category": "infantry",
+				"Cost": 266,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos/helbrute",
+				"Category": "armor",
+				"Cost": 226,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos/defiler",
+				"Category": "armor",
+				"Cost": 266,
+				"Max": 4
+			}
+		],
+		"necron": [
+			{
+				"Template": "units/necron/squad_warriors",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 8
+			},
+			{
+				"Template": "units/necron/squad_flayed",
+				"Category": "infantry",
+				"Cost": 146,
+				"Max": 8
+			},
+			{
+				"Template": "units/necron/squad_skorpekh",
+				"Category": "infantry",
+				"Cost": 166,
+				"Max": 8
+			},
+			{
+				"Template": "units/necron/squad_immortals",
+				"Category": "infantry",
+				"Cost": 180,
+				"Max": 8
+			},
+			{
+				"Template": "units/necron/tomb_spyder",
+				"Category": "armor",
+				"Cost": 220,
+				"Max": 4
+			}
+		],
+		"tau": [
+			{
+				"Template": "units/tau/squad_fire",
+				"Category": "infantry",
+				"Cost": 133,
+				"Max": 8
+			},
+			{
+				"Template": "units/tau/squad_kroot",
+				"Category": "infantry",
+				"Cost": 126,
+				"Max": 8
+			},
+			{
+				"Template": "units/tau/squad_vespid",
+				"Category": "infantry",
+				"Cost": 146,
+				"Max": 8
+			},
+			{
+				"Template": "units/tau/squad_breachers",
+				"Category": "infantry",
+				"Cost": 166,
+				"Max": 8
+			},
+			{
+				"Template": "units/tau/crisis",
+				"Category": "armor",
+				"Cost": 220,
+				"Max": 4
+			},
+			{
+				"Template": "units/tau/battlesuit",
+				"Category": "armor",
+				"Cost": 266,
+				"Max": 4
+			}
+		]
+	}
+}

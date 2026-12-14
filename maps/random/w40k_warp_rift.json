@@ -1,0 +1,19 @@
+{
+	"settings": {
+		"Name": "Fenda Disforme",
+		"Script": "w40k/warp_rift.js",
+		"Description": "Olho do Terror — Onde o Imaterium sangra na realidade: chão rubro, altares profanos e portais da disformidade. Nada aqui é estável.",
+		"Preview": "w40k/warp_rift.png",
+		"Keywords": [
+			"w40k"
+		],
+		"CircularMap": true,
+		"PlayerPlacements": [
+			"circle",
+			"river",
+			"groupedLines",
+			"randomGroup",
+			"stronghold"
+		]
+	}
+}

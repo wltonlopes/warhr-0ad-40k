@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_maps.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="13.9" depth="19.3"/>
+    <Height>8.1</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Carcaça de Chimera</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="90" g="85" b="75"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="12.9" depth="18.3"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>vehicle/imperial/chimera.xml</Actor>
+  </VisualActor>
+</Entity>

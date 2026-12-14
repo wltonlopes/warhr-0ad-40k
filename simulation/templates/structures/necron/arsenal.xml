@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Obelisco da Dinastia (arsenal) -->
+<Entity parent="structures/rome/arsenal">
+  <Cost>
+    <BuildTime>60</BuildTime>
+    <Resources replace="">
+      <requisition>300</requisition>
+      <energy>150</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="27.0" depth="23.5"/>
+    <Height>18.8</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="25.0" depth="21.5"/>
+  </Obstruction>
+  <Health>
+    <Max>2600</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.45</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>necron</Civ>
+    <GenericName>Obelisco da Dinastia</GenericName>
+    <SpecificName>Necrons</SpecificName>
+    <Tooltip>Estrutura de nível: exigida pelo Nível 3. Libera o poder especial da facção (Nível 3).</Tooltip>
+    <Icon>structures/necron/necron_arsenal.png</Icon>
+    <Classes datatype="tokens">DowTierBuilding DowArsenal</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Trainer disable=""/>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <AirSupportProvider>
+    <orbital_saturation>
+      <Cooldown>240</Cooldown>
+      <Template>special/orbital_saturation</Template>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Name>Tempestade Celestial</Name>
+      <Tooltip>Naves tumulares em órbita disparam uma salva de raios sobre a área escolhida.</Tooltip>
+    </orbital_saturation>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>21.8</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/necron/arsenal.xml</Actor>
+    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

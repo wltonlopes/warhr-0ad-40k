@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Técnico da Casta da Terra: o corpo do Guerreiro do Fogo com a carabina de pulso.
+     Malha com o esqueleto bípede do jogo: tools/models/rig_infantry.py.
+     Animações de fuzil do mars_wars (biped/assault_rifle). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/assault_rifle/relax_1.xml">
+			<mesh>skeletal/tau/tau_fire_warrior.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_tau_pulse_carbine.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/tau/tau_fire_warrior.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/attack_capture.xml"/>
+		<variant file="biped/build.xml"/>
+		<variant file="biped/death_infantry.xml"/>
+		<variant file="biped/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

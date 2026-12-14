@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Sentinela -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Multilaser</AttackName>
+      <Damage>
+        <Pierce>12</Pierce>
+        <Crush>2</Crush>
+      </Damage>
+      <MaxRange>75</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>350</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/las_bolt.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>300</Speed>
+        <Spread>1.2</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>3</Population>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>160</requisition>
+      <energy>60</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>1100</Max>
+  </Health>
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Sentinela</GenericName>
+    <SpecificName>Guarda Imperial</SpecificName>
+    <Icon>w40k/astra_veh/r0c2.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>18</Hack>
+        <Pierce>20</Pierce>
+        <Crush>8</Crush>
+        <Fire>8</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/w40k/multilaser.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>10.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/imperial/sentinel.xml</Actor>
+  </VisualActor>
+</Entity>

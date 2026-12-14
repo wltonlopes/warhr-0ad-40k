@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Só para o Upgrade do ponto estratégico enquanto ele é da natureza
+     (structures/{civ}/listening_post com civ gaia); nunca é criado. -->
+<Entity parent="template_dow_listening_post">
+  <Identity>
+    <Civ>gaia</Civ>
+    <GenericName>Posto de Escuta</GenericName>
+    <Icon>emblems/emblem_random.png</Icon>
+  </Identity>
+  <VisualActor>
+    <Actor>props/special/dow/strategic_point.xml</Actor>
+  </VisualActor>
+</Entity>

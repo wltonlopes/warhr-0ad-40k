@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Tumba que se abre no ponto escolhido pelo poder tunnel da Câmara de Despertar: dela emerge a falange. -->
+<Entity parent="special/tunnel_exit">
+  <Identity>
+    <Civ>necron</Civ>
+    <GenericName>Tumba Desperta</GenericName>
+  </Identity>
+  <VisualActor>
+    <Actor>structures/necron/outpost.xml</Actor>
+  </VisualActor>
+</Entity>

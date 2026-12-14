@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Depósito de Tanques (arsenal) -->
+<Entity parent="structures/rome/arsenal">
+  <Cost>
+    <BuildTime>60</BuildTime>
+    <Resources replace="">
+      <requisition>300</requisition>
+      <energy>150</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="24.4" depth="27.0"/>
+    <Height>13.2</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="22.4" depth="25.0"/>
+  </Obstruction>
+  <Health>
+    <Max>2600</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Depósito de Tanques</GenericName>
+    <SpecificName>Guarda Imperial</SpecificName>
+    <Tooltip>Depósito de Tanques (Nível 2): treina o Leman Russ e a Armadura Pesada (Nível 3). Exigido pelo Nível 3; libera o Bombardeio Orbital.</Tooltip>
+    <Icon>structures/imperial/imperial_arsenal.png</Icon>
+    <Classes datatype="tokens">DowTierBuilding DowArsenal</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/imperial/heavy_knight
+      units/imperial/vehicle_leman_russ
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <AirSupportProvider>
+    <orbital_laser>
+      <Cooldown>240</Cooldown>
+      <Template>special/orbital_laser</Template>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Name>Bombardeio Orbital</Name>
+      <Tooltip>Uma nave da frota imperial dispara sua lança contra o ponto escolhido.</Tooltip>
+    </orbital_laser>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>16.2</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/imperial/arsenal.xml</Actor>
+    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

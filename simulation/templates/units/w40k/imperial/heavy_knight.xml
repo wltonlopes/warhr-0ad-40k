@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Armadura Pesada: Andador pesado com canhão. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Canhão de Batalha</AttackName>
+      <Damage>
+        <Pierce>40</Pierce>
+        <Crush>80</Crush>
+      </Damage>
+      <MaxRange>100</MaxRange>
+      <MinRange>12</MinRange>
+      <PrepareTime>400</PrepareTime>
+      <RepeatTime>4500</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_cannon.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/cannon_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.8</ImpactAnimationLifetime>
+        <Speed>220</Speed>
+        <Spread>1.5</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="9"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>7</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Crush>45</Crush>
+          <Pierce>12</Pierce>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Human Structure</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>10</BuildTime>
+    <Resources replace=""/>
+  </Cost>
+  <Health>
+    <Max>2200</Max>
+  </Health>
+  <Identity>
+    <Civ>w40k_imperial</Civ>
+    <GenericName>Armadura Pesada</GenericName>
+    <SpecificName>Astra Militarum</SpecificName>
+    <Tooltip>Andador pesado com canhão.</Tooltip>
+    <Classes datatype="tokens">Imperial Mechanical</Classes>
+    <Icon>fps/emblems/imperial.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Loot replace="">
+    <xp>600</xp>
+  </Loot>
+  <Promotion disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>24</Hack>
+        <Pierce>26</Pierce>
+        <Crush>12</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/cannon_heavy.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+      <walk>actor/tripod/step.xml</walk>
+      <run>actor/tripod/step.xml</run>
+      <death>attack/weapon/fuel_tank_burst.xml</death>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>7.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/imperial/heavy_knight.xml</Actor>
+  </VisualActor>
+</Entity>

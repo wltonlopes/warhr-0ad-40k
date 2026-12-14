@@ -1,0 +1,74 @@
+{
+	"Description": {
+		"Title": "Colmeia em Ruínas",
+		"Description": "Gerado por tools/dow/gen_maps.py"
+	},
+	"Environment": {
+		"SkySet": "overcast",
+		"SunColor": {
+			"r": 0.95,
+			"g": 0.85,
+			"b": 0.72
+		},
+		"SunElevation": 0.45,
+		"SunRotation": -0.6,
+		"AmbientColor": {
+			"r": 0.34,
+			"g": 0.33,
+			"b": 0.33
+		},
+		"Water": {
+			"WaterBody": {
+				"Color": {
+					"r": 0.2,
+					"g": 0.18,
+					"b": 0.15
+				},
+				"Tint": {
+					"r": 0.3,
+					"g": 0.25,
+					"b": 0.2
+				},
+				"Murkiness": 0.95,
+				"Waviness": 2
+			}
+		},
+		"Fog": {
+			"FogThickness": 0.3,
+			"FogFactor": 0.004,
+			"FogColor": {
+				"r": 0.42,
+				"g": 0.4,
+				"b": 0.38
+			}
+		},
+		"Postproc": {
+			"PostprocEffect": "hdr",
+			"Saturation": 0.6,
+			"Contrast": 1.15,
+			"Bloom": 0.18
+		}
+	},
+	"Terrains": {
+		"mainTerrain": [
+			"medit_road_broken",
+			"desert_dirt_cracks",
+			"medit_city_pavement"
+		],
+		"tier1Terrain": "medit_city_tile",
+		"tier2Terrain": "steppe_rocks_dirt_01",
+		"tier3Terrain": "dirt_burned",
+		"cliff": [
+			"desert_cliff_badlands",
+			"desert_cliff_badlands_2"
+		],
+		"road": "medit_road_broken",
+		"roadWild": "desert_dirt_persia_rocky",
+		"crater": "india_mud_01",
+		"pavement": "medit_city_pavement"
+	},
+	"Gaia": {
+		"tree1": "gaia/tree/oak_dead",
+		"tree2": "gaia/tree/poplar_dead"
+	}
+}

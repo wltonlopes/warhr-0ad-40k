@@ -1,0 +1,97 @@
+{
+	"Code": "tau",
+	"Culture": "w40k",
+	"Name": "Império Tau",
+	"Region": "Xenos",
+	"Emblem": "session/portraits/emblems/emblem_tau.png",
+	"History": "Pelo Bem Maior: armas de pulso de longo alcance, drones e trajes de batalha. Auxiliares Kroot e Vespid lutam ao lado da Casta do Fogo.",
+	"Music": [
+		{
+			"File": "w40k/Rites.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Crypto.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Mechanolith.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Lightless_Dawn.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Black_Vortex.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "Pelo Bem Maior",
+			"History": "",
+			"Description": "O melhor alcance da galáxia."
+		},
+		{
+			"Name": "Auxiliares",
+			"History": "",
+			"Description": "Kroot e Vespid completam o exército."
+		}
+	],
+	"WallSets": [],
+	"StartEntities": [
+		{
+			"Template": "structures/tau/hq"
+		},
+		{
+			"Template": "units/tau/builder"
+		},
+		{
+			"Template": "units/tau/squad_fire"
+		}
+	],
+	"AINames": [
+		"Seita de Vior'la",
+		"Seita de T'au",
+		"Seita de Sa'cea",
+		"Enclave de Farsight",
+		"Seita de Dal'yth"
+	],
+	"SkirmishReplacements": {
+		"skirmish/structures/default_civil_centre": "structures/tau/hq",
+		"skirmish/units/default_support_female_citizen": "units/tau/builder",
+		"skirmish/units/default_support_civilian": "",
+		"skirmish/units/default_infantry_melee_b": "units/tau/squad_fire",
+		"skirmish/units/default_infantry_ranged_b": "",
+		"skirmish/units/default_cavalry": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/structures/default_house_10": "",
+		"skirmish/structures/default_house_5": "",
+		"skirmish/structures/default_corral": "",
+		"skirmish/structures/default_fortress": "",
+		"skirmish/structures/default_market": "",
+		"skirmish/structures/default_temple": "",
+		"skirmish/structures/default_wall_gate": "",
+		"skirmish/structures/default_wall_long": "",
+		"skirmish/structures/default_wall_medium": "",
+		"skirmish/structures/default_wall_short": "",
+		"skirmish/structures/default_wall_tower": "",
+		"skirmish/structures/default_wonder": "",
+		"skirmish/structures/default_farmstead": "",
+		"skirmish/structures/default_storehouse": "",
+		"skirmish/structures/default_dock": "",
+		"skirmish/structures/default_barracks": "structures/tau/barracks"
+	},
+	"SelectableInGameSetup": true
+}

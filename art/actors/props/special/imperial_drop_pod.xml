@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Cápsula de desembarque do Astra Militarum (poder drop_pod do Comando de
+     Infantaria). O ReinforcementDelivery troca a variante do grupo de fases:
+     reentry (entrada na atmosfera), braking (retrofoguetes), landed (pousada).
+     Malha e textura: tools/models/export_models.py (refs/warhammer-40k-drop-pod.zip). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant name="Base">
+			<mesh>props/imperial/drop_pod.dae</mesh>
+			<textures>
+				<texture file="props/imperial/drop_pod.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="reentry">
+			<props>
+				<prop actor="particle/drop_pod_reentry_plasma.xml" attachpoint="root"/>
+				<prop actor="particle/drop_pod_reentry_trail.xml" attachpoint="root"/>
+				<prop actor="particle/drop_pod_reentry_smoke.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant frequency="0" name="braking">
+			<props>
+				<prop actor="particle/drop_pod_retro_flame.xml" attachpoint="root"/>
+				<prop actor="particle/drop_pod_retro_core.xml" attachpoint="root"/>
+				<prop actor="particle/drop_pod_retro_dust.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant frequency="0" name="landed">
+			<props>
+				<prop actor="particle/drop_pod_landed_heat.xml" attachpoint="root"/>
+				<prop actor="particle/drop_pod_landed_smoke.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

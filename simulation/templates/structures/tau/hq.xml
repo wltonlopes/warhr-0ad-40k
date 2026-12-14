@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Centro de Comando Tau (hq) -->
+<Entity parent="structures/rome/civil_centre">
+  <Cost>
+    <BuildTime>150</BuildTime>
+    <Resources replace="">
+      <requisition>1200</requisition>
+      <energy>400</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="41.0" depth="33.2"/>
+    <Height>25.7</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="39.0" depth="31.2"/>
+  </Obstruction>
+  <Health>
+    <Max>5000</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>tau</Civ>
+    <GenericName>Centro de Comando Tau</GenericName>
+    <SpecificName>Império Tau</SpecificName>
+    <Tooltip>Quartel-General: treina o construtor, o esquadrão básico e o herói; pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
+    <Icon>structures/tau/tau_civil_centre.png</Icon>
+    <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowHq</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <ResourceTrickle>
+    <Rates>
+      <requisition>2.0</requisition>
+    </Rates>
+    <Interval>1000</Interval>
+  </ResourceTrickle>
+  <ResourceDropsite disable=""/>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      phase_town_{civ}
+      phase_city_{civ}
+      unlock_shared_los
+    </Technologies>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/tau/builder
+      units/tau/squad_fire
+      units/tau/hero_commander
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>40</Bonus>
+  </Population>
+  <StatusBars>
+    <HeightOffset>28.7</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/tau/hq.xml</Actor>
+    <FoundationActor>structures/fndn_8x8.xml</FoundationActor>
+  </VisualActor>
+</Entity>

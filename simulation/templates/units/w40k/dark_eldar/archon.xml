@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Arconte: Senhor de uma Cabala. -->
+<Entity parent="template_unit_hero_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Pistola de Estilhaços</AttackName>
+      <Damage>
+        <Pierce>8</Pierce>
+      </Damage>
+      <MaxRange>40</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>250</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_rifle.xml</ActorName>
+        <Speed>300</Speed>
+        <Spread>2.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Klaive</AttackName>
+      <Damage>
+        <Hack>120</Hack>
+        <Pierce>20</Pierce>
+      </Damage>
+      <MaxRange>5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>700</RepeatTime>
+    </Melee>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>10</BuildTime>
+    <Resources replace=""/>
+  </Cost>
+  <Health>
+    <Max>5000</Max>
+  </Health>
+  <Identity>
+    <Civ>w40k_dark_eldar</Civ>
+    <GenericName>Arconte</GenericName>
+    <SpecificName>Drukhari</SpecificName>
+    <Tooltip>Senhor de uma Cabala.</Tooltip>
+    <Classes datatype="tokens">DarkEldar Boss</Classes>
+    <Icon>fps/emblems/dark_eldar.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Loot replace="">
+    <xp>3000</xp>
+  </Loot>
+  <Promotion disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>18</Hack>
+        <Pierce>20</Pierce>
+        <Crush>4</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/w40k/splinter.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>12.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/dark_eldar/archon.xml</Actor>
+  </VisualActor>
+</Entity>

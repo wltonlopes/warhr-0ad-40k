@@ -1,0 +1,19 @@
+{
+	"settings": {
+		"Name": "Mundo-Forja",
+		"Script": "w40k/forge_world.js",
+		"Description": "Lucius — Fábricas sem fim sob um céu de fuligem. Reatores abandonados, lagos de óleo e serras de escória dividem o campo.",
+		"Preview": "w40k/forge_world.png",
+		"Keywords": [
+			"w40k"
+		],
+		"CircularMap": true,
+		"PlayerPlacements": [
+			"circle",
+			"river",
+			"groupedLines",
+			"randomGroup",
+			"stronghold"
+		]
+	}
+}

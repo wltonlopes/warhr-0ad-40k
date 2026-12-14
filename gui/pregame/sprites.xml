@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- warhr: painel do menu em ferro gótico, filetes dourados e carmesim. -->
+<sprites>
+
+	<sprite name="MainMenuPanel">
+		<image texture="pregame/warhr/panel.png"
+			texture_size="0 0 256 256"
+			size="0 0 100% 100%"
+		/>
+		<image texture="pregame/shading/menu_panel_background_shading.png"
+			texture_size="0 0 100% 100%"
+			size="0 0 100% 100%"
+		/>
+		<image backcolor="0 0 0 90" size="0 0 100% 100%"/>
+		<!-- faixa carmesim interna -->
+		<image backcolor="120 14 12 200" size="5 0 7 100%"/>
+		<!-- bordas douradas -->
+		<image backcolor="201 160 72" size="2 0 100%-2 2"/>
+		<image backcolor="201 160 72" size="2 100%-2 100%-2 100%"/>
+		<image backcolor="201 160 72" size="0 0 2 100%"/>
+	</sprite>
+
+	<sprite name="MainMenuPanelRightBorder">
+		<image backcolor="201 160 72" size="0 0 100% 100%"/>
+	</sprite>
+
+	<sprite name="SubmenuPanel">
+		<image texture="pregame/warhr/panel.png"
+			texture_size="0 0 256 256"
+			size="0 0 100% 100%"
+		/>
+		<image backcolor="20 4 4 150" size="0 0 100% 100%"/>
+		<image backcolor="201 160 72" size="0 0 100%-2 2"/>
+		<image backcolor="201 160 72" size="100%-2 0 100% 100%"/>
+		<image backcolor="201 160 72" size="0 100%-2 100%-2 100%"/>
+		<!-- sem borda esquerda -->
+	</sprite>
+
+	<sprite name="WarhrLogo">
+		<image texture="pregame/warhr/logo.png"
+			real_texture_placement="0 0 512 256"
+			size="0 0 100% 100%"
+		/>
+	</sprite>
+
+	<sprite name="WarhrInfoPanel">
+		<image backcolor="10 4 4 190" size="0 0 100% 100%"/>
+		<image backcolor="110 78 28" size="0 0 100% 1"/>
+		<image backcolor="110 78 28" size="0 100%-1 100% 100%"/>
+		<image backcolor="110 78 28" size="0 0 1 100%"/>
+		<image backcolor="110 78 28" size="100%-1 0 100% 100%"/>
+	</sprite>
+
+	<sprite name="WarhrButton">
+		<image texture="pregame/warhr/button.png" real_texture_placement="0 0 256 32" size="0 0 100% 100%"/>
+	</sprite>
+	<sprite name="WarhrButtonOver">
+		<image texture="pregame/warhr/button_over.png" real_texture_placement="0 0 256 32" size="0 0 100% 100%"/>
+	</sprite>
+	<sprite name="WarhrButtonPressed">
+		<image texture="pregame/warhr/button_pressed.png" real_texture_placement="0 0 256 32" size="0 0 100% 100%"/>
+	</sprite>
+	<sprite name="WarhrButtonDisabled">
+		<image texture="pregame/warhr/button_disabled.png" real_texture_placement="0 0 256 32" size="0 0 100% 100%"/>
+	</sprite>
+
+	<sprite name="pgUserReportBox">
+		<image backcolor="10 4 4 220" size="0 0 100% 100%"/>
+		<image backcolor="201 160 72" size="0 0 100% 1"/>
+		<image backcolor="201 160 72" size="0 100%-1 100% 100%"/>
+		<image backcolor="201 160 72" size="0 0 1 100%"/>
+		<image backcolor="201 160 72" size="100%-1 0 100% 100%"/>
+	</sprite>
+
+</sprites>

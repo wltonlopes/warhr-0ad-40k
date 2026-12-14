@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Cápsula de desembarque pousada (efeito, entidade temporária). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/imperial/drop_pod.dae</mesh>
+			<props>
+				<prop actor="particle/drop_pod_landed_smoke.xml" attachpoint="root"/>
+				<prop actor="particle/drop_pod_landed_heat.xml" attachpoint="root"/>
+			</props>
+			<textures>
+				<texture file="props/imperial/drop_pod.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

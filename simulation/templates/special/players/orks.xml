@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Orks: sem casas; Requisição dos pontos estratégicos e do QG, Energia dos geradores. -->
+<Entity parent="template_player">
+  <EntityLimits>
+    <Limits>
+      <Worker>4</Worker>
+      <Field>4</Field>
+      <Reactor>2</Reactor>
+      <Relic>1</Relic>
+    </Limits>
+    <LimitChangers>
+      <Field>
+        <CivCentre>2</CivCentre>
+      </Field>
+    </LimitChangers>
+  </EntityLimits>
+  <Player>
+    <BarterMultiplier>
+      <Buy>
+        <requisition>1.0</requisition>
+        <energy>1.0</energy>
+      </Buy>
+      <Sell>
+        <requisition>1.0</requisition>
+        <energy>1.0</energy>
+      </Sell>
+    </BarterMultiplier>
+  </Player>
+  <Identity>
+    <Civ>orks</Civ>
+    <GenericName>Orks</GenericName>
+    <History>WAAAGH! Hordas verdes, armas barulhentas e sucata com rodas. Os prédios são saque imperial remendado com chapa e tinta vermelha.</History>
+    <Icon>emblems/emblem_orks.png</Icon>
+  </Identity>
+</Entity>

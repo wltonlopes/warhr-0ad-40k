@@ -1,0 +1,76 @@
+{
+	"Description": {
+		"Title": "Mundo Mortal",
+		"Description": "Gerado por tools/dow/gen_maps.py"
+	},
+	"Environment": {
+		"SkySet": "cumulus",
+		"SunColor": {
+			"r": 1.0,
+			"g": 0.95,
+			"b": 0.82
+		},
+		"SunElevation": 0.45,
+		"SunRotation": -0.6,
+		"AmbientColor": {
+			"r": 0.3,
+			"g": 0.36,
+			"b": 0.3
+		},
+		"Water": {
+			"WaterBody": {
+				"Color": {
+					"r": 0.12,
+					"g": 0.2,
+					"b": 0.1
+				},
+				"Tint": {
+					"r": 0.3,
+					"g": 0.45,
+					"b": 0.2
+				},
+				"Murkiness": 0.95,
+				"Waviness": 2
+			}
+		},
+		"Fog": {
+			"FogThickness": 0.35,
+			"FogFactor": 0.004,
+			"FogColor": {
+				"r": 0.55,
+				"g": 0.62,
+				"b": 0.5
+			}
+		},
+		"Postproc": {
+			"PostprocEffect": "hdr",
+			"Saturation": 1.05,
+			"Contrast": 1.05,
+			"Bloom": 0.18
+		}
+	},
+	"Terrains": {
+		"mainTerrain": [
+			"tropic_grass_c",
+			"tropic_grass_plants",
+			"tropic_plants_b"
+		],
+		"tier1Terrain": "tropic_dirt_b_plants",
+		"tier2Terrain": "tropic_mud_a",
+		"tier3Terrain": "tropic_swamp_a",
+		"cliff": [
+			"tropic_cliff_a",
+			"tropic_cliff_b"
+		],
+		"road": "road_tropic_c",
+		"roadWild": "tropic_dirt_a_plants",
+		"crater": "tropic_mud_a",
+		"pavement": "tropic_citytile_plants",
+		"water": "tropic_swamp_a",
+		"forestFloor1": "tropic_forestfloor_a"
+	},
+	"Gaia": {
+		"tree1": "gaia/tree/tropic_rainforest",
+		"tree2": "gaia/tree/strangler"
+	}
+}

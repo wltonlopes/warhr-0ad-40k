@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Autarca: Mestre de todos os Aspectos. -->
+<Entity parent="template_unit_hero_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Arma de Fusão</AttackName>
+      <Damage>
+        <Pierce>90</Pierce>
+        <Fire>30</Fire>
+      </Damage>
+      <MaxRange>50</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>400</PrepareTime>
+      <RepeatTime>2500</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/pulse_bolt.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.8</ImpactAnimationLifetime>
+        <Speed>400</Speed>
+        <Spread>0.8</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Espada de Energia</AttackName>
+      <Damage>
+        <Hack>110</Hack>
+        <Pierce>30</Pierce>
+      </Damage>
+      <MaxRange>4.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>650</RepeatTime>
+    </Melee>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>10</BuildTime>
+    <Resources replace=""/>
+  </Cost>
+  <Health>
+    <Max>5200</Max>
+  </Health>
+  <Identity>
+    <Civ>w40k_eldar</Civ>
+    <GenericName>Autarca</GenericName>
+    <SpecificName>Aeldari</SpecificName>
+    <Tooltip>Mestre de todos os Aspectos.</Tooltip>
+    <Classes datatype="tokens">Eldar Boss</Classes>
+    <Icon>fps/emblems/eldar.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Loot replace="">
+    <xp>3000</xp>
+  </Loot>
+  <Promotion disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>16</Hack>
+        <Pierce>18</Pierce>
+        <Crush>4</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/w40k/railgun.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>13.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/eldar/autarch.xml</Actor>
+  </VisualActor>
+</Entity>

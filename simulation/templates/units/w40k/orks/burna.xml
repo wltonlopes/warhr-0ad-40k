@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Garoto Burna: Lança-chamas improvisado. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Burna</AttackName>
+      <Damage>
+        <Fire>14</Fire>
+      </Damage>
+      <MaxRange>22</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>100</PrepareTime>
+      <RepeatTime>600</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_cannon.xml</ActorName>
+        <Speed>50</Speed>
+        <Spread>3.0</Spread>
+        <Gravity>4</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>5</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Fire>10</Fire>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Choppa</AttackName>
+      <Damage>
+        <Hack>16</Hack>
+      </Damage>
+      <MaxRange>3.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>900</RepeatTime>
+    </Melee>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>10</BuildTime>
+    <Resources replace=""/>
+  </Cost>
+  <Health>
+    <Max>160</Max>
+  </Health>
+  <Identity>
+    <Civ>w40k_orks</Civ>
+    <GenericName>Garoto Burna</GenericName>
+    <SpecificName>Orks</SpecificName>
+    <Tooltip>Lança-chamas improvisado.</Tooltip>
+    <Classes datatype="tokens">Orks FpsLight</Classes>
+    <Icon>fps/emblems/orks.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Loot replace="">
+    <xp>22</xp>
+  </Loot>
+  <Promotion disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>6</Hack>
+        <Pierce>8</Pierce>
+        <Crush>4</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/flamethrower.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>12.0</WalkSpeed>
+    <RunMultiplier>1.9</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/orks/burna.xml</Actor>
+  </VisualActor>
+</Entity>

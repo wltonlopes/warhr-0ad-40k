@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chefão Ork em mega-armadura (modelo Tripo do usuário, tools/rig/rig_infantry.py ork_warboss). Esqueleto do Exterminador (1,4). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/terminator/assault_rifle/relax_1.xml">
+			<mesh>skeletal/orks/ork_warboss.dae</mesh>
+			<textures>
+				<texture file="skeletal/orks/ork_warboss.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/terminator/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/terminator/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/terminator/attack_capture.xml"/>
+		<variant file="biped/terminator/build.xml"/>
+		<variant file="biped/terminator/death_infantry.xml"/>
+		<variant file="biped/terminator/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

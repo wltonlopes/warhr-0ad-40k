@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Zumbi da peste (refs/zombie.zip).
+     Malha com o esqueleto bípede do jogo: tools/models/rig_infantry.py.
+     Animações de corpo a corpo do jogo base (biped/brute, STYLES em gen_civs.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/brute/relax.xml">
+			<mesh>skeletal/chaos/chaos_zombie.dae</mesh>
+			<textures>
+				<texture file="skeletal/chaos/chaos_zombie.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/brute/ready.xml" name="ready"/>
+		<variant file="biped/attack_capture.xml"/>
+		<variant file="biped/build.xml"/>
+		<variant file="biped/death_infantry.xml"/>
+		<variant file="biped/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

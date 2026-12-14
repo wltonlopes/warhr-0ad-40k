@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Oficina Hemúncula -->
+<Entity parent="template_structure">
+  <Health>
+    <Max>4000</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_6x6</SpawnEntityOnDeath>
+  </Health>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>40</Hack>
+        <Pierce>50</Pierce>
+        <Crush>10</Crush>
+        <Fire>30</Fire>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Capturable disable=""/>
+  <Decay disable=""/>
+  <Footprint>
+    <Square width="23.0" depth="15.5"/>
+    <Height>13.0</Height>
+  </Footprint>
+  <Identity>
+    <Civ>w40k_dark_eldar</Civ>
+    <GenericName>Oficina Hemúncula</GenericName>
+    <Classes datatype="tokens">Objective</Classes>
+    <Icon>fps/emblems/dark_eldar.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="22.0" depth="14.5"/>
+  </Obstruction>
+  <Repairable disable=""/>
+  <VisualActor>
+    <Actor>structures/dark_eldar/forge.xml</Actor>
+  </VisualActor>
+</Entity>

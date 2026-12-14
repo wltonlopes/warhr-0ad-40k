@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guerreiro do Fogo blindado (3d_units/tau, modelo Tripo). A carabina faz parte da malha (vai com a mão).
+     Malha com o esqueleto bípede do jogo: tools/art/rig_tau.py. Animações de fuzil do mars_wars (biped/assault_rifle). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/assault_rifle/crouched_1.xml">
+			<mesh>skeletal/tau/tau_armored_trooper.dae</mesh>
+			<textures>
+				<texture file="skeletal/tau/tau_armored_trooper.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/attack_capture.xml"/>
+		<variant file="biped/build.xml"/>
+		<variant file="biped/death_infantry.xml"/>
+		<variant file="biped/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

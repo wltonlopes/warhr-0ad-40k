@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Torre de Estilhaços -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>structural/dark_eldar/dark_eldar_sentry_tower.dae</mesh>
+			<props>
+				<prop actor="structures/dark_eldar/base_dow_turret.xml" attachpoint="root"/>
+			</props>
+			<textures>
+				<texture file="structural/dark_eldar/dark_eldar_sentry_tower.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="alive"/>
+		<variant name="death">
+			<props>
+				<prop actor="particle/destruction_smoke_med.xml" attachpoint="root"/>
+				<prop actor="particle/destruction_dust_med.xml" attachpoint="root"/>
+				<prop actor="particle/exp_big.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

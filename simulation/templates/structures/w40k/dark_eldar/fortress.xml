@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Fortaleza da Cabala -->
+<Entity parent="template_structure">
+  <Health>
+    <Max>9000</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_6x6</SpawnEntityOnDeath>
+  </Health>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>40</Hack>
+        <Pierce>50</Pierce>
+        <Crush>10</Crush>
+        <Fire>30</Fire>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Capturable disable=""/>
+  <Decay disable=""/>
+  <Footprint>
+    <Square width="21.0" depth="18.7"/>
+    <Height>32.8</Height>
+  </Footprint>
+  <Identity>
+    <Civ>w40k_dark_eldar</Civ>
+    <GenericName>Fortaleza da Cabala</GenericName>
+    <Classes datatype="tokens">Fortress Objective</Classes>
+    <Icon>fps/emblems/dark_eldar.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="20.0" depth="17.7"/>
+  </Obstruction>
+  <Repairable disable=""/>
+  <VisualActor>
+    <Actor>structures/dark_eldar/fortress.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Avatar do jogador: Salamandra (Adeptus Astartes).
+     Controle em primeira pessoa: simulation/components/FpsMission.js e gui/session/zz_fps_hud.js. -->
+<Entity parent="units/w40k/marines/flamer">
+  <FpsAvatar>
+    <Class>flamer</Class>
+  </FpsAvatar>
+  <Health>
+    <Max>720</Max>
+    <RegenRate>0</RegenRate>
+  </Health>
+  <Identity>
+    <GenericName>Salamandra</GenericName>
+    <Classes datatype="tokens">Hero FpsAvatar</Classes>
+  </Identity>
+  <UnitAI>
+    <DefaultStance>passive</DefaultStance>
+  </UnitAI>
+  <Position>
+    <TurnRate>20</TurnRate>
+  </Position>
+  <UnitMotion>
+    <InstantTurnAngle>3.2</InstantTurnAngle>
+    <Acceleration>120</Acceleration>
+  </UnitMotion>
+  <Vision>
+    <Range>120</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/player/marines_flamer.xml</Actor>
+  </VisualActor>
+</Entity>

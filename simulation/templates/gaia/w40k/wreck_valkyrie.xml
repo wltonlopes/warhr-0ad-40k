@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_maps.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="25.3" depth="31.8"/>
+    <Height>10.1</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Valkyrie abatida</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="90" g="85" b="75"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="24.3" depth="30.8"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>vehicle/imperial/valkyrie.xml</Actor>
+  </VisualActor>
+</Entity>

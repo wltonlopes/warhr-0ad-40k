@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Lança-chamas pesado dos Space Marines (refs/novos/heavy-flammer-warhammer-40k.zip).
+     Cano (ou lâmina) para -Y, origem na empunhadura (attachpoint weapon_R).
+     Malha e textura: tools/models/export_models.py (heavy_flamer). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/marines/heavy_flamer.dae</mesh>
+			<textures>
+				<texture file="props/marines/heavy_flamer.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

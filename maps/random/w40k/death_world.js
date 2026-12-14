@@ -1,0 +1,11 @@
+/* Gerado por tools/dow/gen_maps.py: tema do mapa "Mundo Mortal" (o gerador é world.js). */
+Engine.LoadLibrary("rmgen");
+Engine.LoadLibrary("rmgen-common");
+Engine.LoadLibrary("rmbiome");
+
+import { generateWorld } from "maps/random/w40k/world.js";
+
+export function* generateMap(mapSettings)
+{
+	return yield* generateWorld(mapSettings, {"relief": [10, 6], "mountains": [2, 14, 22], "lakes": [3, -2.5, "tropic_mud_a"], "craters": [10, 40], "forests": {"trees": ["gaia/tree/tropic_rainforest", "gaia/tree/strangler", "gaia/tree/palm_tropical", "gaia/tree/banyan"], "count": [14, 44], "size": 16, "gap": 8}, "decor": [{"t": "gaia/w40k/wreck_chimera", "count": [1, 5]}, {"t": "gaia/w40k/eldar_spire", "count": [1, 4], "avoidPlayer": 30}, {"t": "actor|props/flora/ferns.xml", "count": [60, 200], "group": [2, 5]}, {"t": "actor|props/flora/plant_tropic_large.xml", "count": [30, 120], "group": [1, 3]}], "biome": "warhr/jungle"});
+}

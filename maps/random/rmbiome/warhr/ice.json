@@ -1,0 +1,76 @@
+{
+	"Description": {
+		"Title": "Mundo Gelado",
+		"Description": "Gerado por tools/dow/gen_maps.py"
+	},
+	"Environment": {
+		"SkySet": "stormy",
+		"SunColor": {
+			"r": 0.92,
+			"g": 0.97,
+			"b": 1.05
+		},
+		"SunElevation": 0.45,
+		"SunRotation": -0.6,
+		"AmbientColor": {
+			"r": 0.32,
+			"g": 0.4,
+			"b": 0.5
+		},
+		"Water": {
+			"WaterBody": {
+				"Color": {
+					"r": 0.08,
+					"g": 0.25,
+					"b": 0.4
+				},
+				"Tint": {
+					"r": 0.47,
+					"g": 1,
+					"b": 0.5
+				},
+				"Murkiness": 0.88,
+				"Waviness": 2
+			}
+		},
+		"Fog": {
+			"FogThickness": 0.2,
+			"FogFactor": 0.005,
+			"FogColor": {
+				"r": 0.78,
+				"g": 0.86,
+				"b": 0.95
+			}
+		},
+		"Postproc": {
+			"PostprocEffect": "hdr",
+			"Saturation": 0.85,
+			"Contrast": 1.08,
+			"Bloom": 0.18
+		}
+	},
+	"Terrains": {
+		"mainTerrain": [
+			"alpine_snow_01",
+			"alpine_snow_02",
+			"polar_snow_b"
+		],
+		"tier1Terrain": "polar_snow_rocks",
+		"tier2Terrain": "alpine_snow_rocky",
+		"tier3Terrain": "polar_tundra_snow",
+		"cliff": [
+			"polar_cliff_a",
+			"polar_cliff_snow"
+		],
+		"road": "alpine_paving_stones_01",
+		"roadWild": "alpine_dirt_snow",
+		"crater": "alpine_dirt",
+		"pavement": "new_alpine_citytile",
+		"water": "polar_ice_cracked",
+		"forestFloor1": "alpine_forrestfloor_snow"
+	},
+	"Gaia": {
+		"tree1": "gaia/tree/fir_winter",
+		"tree2": "gaia/tree/pine_w"
+	}
+}

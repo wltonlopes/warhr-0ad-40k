@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/scale_anims.py (biped/attack_capture.xml x 2.4): não edite à mão. -->
+<variant name="attack_capture">
+  <animations>
+    <animation file="biped/mech_heavy/infantry/capturing_a.dae" name="attack_capture" speed="100" />
+  </animations>
+</variant>

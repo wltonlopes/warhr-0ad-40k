@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<Entity parent="template_player">
+  <Identity>
+    <Civ>w40k_eldar</Civ>
+    <GenericName>Aeldari</GenericName>
+    <History>Os Asuryani dos Mundos-Nave: guerreiros de Aspecto velozes e precisos, armas shuriken e a Teia.</History>
+    <Icon>fps/emblems/eldar.png</Icon>
+  </Identity>
+</Entity>

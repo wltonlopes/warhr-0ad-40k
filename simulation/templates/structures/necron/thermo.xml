@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reator de Singularidade (thermo) -->
+<Entity parent="structures/rome/field">
+  <Cost>
+    <BuildTime>60</BuildTime>
+    <Resources replace="">
+      <requisition>200</requisition>
+      <energy>100</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="17.0" depth="16.9"/>
+    <Height>12.9</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="15.0" depth="14.9"/>
+  </Obstruction>
+  <Health>
+    <Max>1600</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.45</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+    <Category>Reactor</Category>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>necron</Civ>
+    <GenericName>Reator de Singularidade</GenericName>
+    <SpecificName>Necrons</SpecificName>
+    <Tooltip>Gerador avançado: 3 de Energia por segundo. Limite de 2.</Tooltip>
+    <Icon>structures/necron/necron_field.png</Icon>
+    <Classes datatype="tokens">DowThermo</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <ResourceSupply disable=""/>
+  <ResourceTrickle>
+    <Rates>
+      <energy>3.0</energy>
+    </Rates>
+    <Interval>1000</Interval>
+  </ResourceTrickle>
+  <StatusBars>
+    <HeightOffset>15.9</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/necron/thermo.xml</Actor>
+    <FoundationActor>structures/fndn_3x3.xml</FoundationActor>
+  </VisualActor>
+</Entity>

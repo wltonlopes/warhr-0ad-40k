@@ -1,0 +1,19 @@
+{
+	"settings": {
+		"Name": "Mundo Mortal",
+		"Script": "w40k/death_world.js",
+		"Description": "Catachan — Selva onde tudo quer matar. Pântanos, morros cobertos de mata e clareiras estreitas para as bases.",
+		"Preview": "w40k/death_world.png",
+		"Keywords": [
+			"w40k"
+		],
+		"CircularMap": true,
+		"PlayerPlacements": [
+			"circle",
+			"river",
+			"groupedLines",
+			"randomGroup",
+			"stronghold"
+		]
+	}
+}

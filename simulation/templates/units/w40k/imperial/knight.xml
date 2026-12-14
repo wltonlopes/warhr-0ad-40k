@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Cavaleiro Imperial: Máquina de guerra de uma casa nobre. -->
+<Entity parent="template_unit_hero_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Canhão Rotativo</AttackName>
+      <Damage>
+        <Pierce>22</Pierce>
+        <Crush>10</Crush>
+      </Damage>
+      <MaxRange>85</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>250</PrepareTime>
+      <RepeatTime>380</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.8</ImpactAnimationLifetime>
+        <Speed>280</Speed>
+        <Spread>2.4</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="9"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>3</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Crush>10</Crush>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>10</BuildTime>
+    <Resources replace=""/>
+  </Cost>
+  <Health>
+    <Max>6000</Max>
+  </Health>
+  <Identity>
+    <Civ>w40k_imperial</Civ>
+    <GenericName>Cavaleiro Imperial</GenericName>
+    <SpecificName>Astra Militarum</SpecificName>
+    <Tooltip>Máquina de guerra de uma casa nobre.</Tooltip>
+    <Classes datatype="tokens">Imperial Boss Mechanical</Classes>
+    <Icon>fps/emblems/imperial.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Loot replace="">
+    <xp>3000</xp>
+  </Loot>
+  <Promotion disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>24</Hack>
+        <Pierce>26</Pierce>
+        <Crush>12</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/machine_gun.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+      <walk>actor/tripod/step.xml</walk>
+      <run>actor/tripod/step.xml</run>
+      <death>attack/weapon/fuel_tank_burst.xml</death>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>7.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/imperial/knight.xml</Actor>
+  </VisualActor>
+</Entity>

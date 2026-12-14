@@ -1,0 +1,96 @@
+{
+	"Code": "dark_eldar",
+	"Culture": "w40k",
+	"Name": "Eldar Sombrios",
+	"Region": "Xenos",
+	"Emblem": "session/portraits/emblems/emblem_dark_eldar.png",
+	"History": "Os Drukhari de Commorragh: piratas rápidos e cruéis, armas de estilhaços envenenados. Os seus portais trazem as estruturas da Cidade Sombria.",
+	"Music": [
+		{
+			"File": "w40k/Rites.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Crypto.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Mechanolith.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Lightless_Dawn.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Black_Vortex.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "Ataque Relâmpago",
+			"History": "",
+			"Description": "Os esquadrões mais rápidos da galáxia."
+		},
+		{
+			"Name": "Portais da Cidade Sombria",
+			"History": "",
+			"Description": "Estruturas invocadas: chegam quase prontas."
+		}
+	],
+	"WallSets": [],
+	"StartEntities": [
+		{
+			"Template": "structures/dark_eldar/hq"
+		},
+		{
+			"Template": "units/dark_eldar/builder"
+		},
+		{
+			"Template": "units/dark_eldar/squad_kabalites"
+		}
+	],
+	"AINames": [
+		"Cabala do Coração Negro",
+		"Culto da Lâmina Maldita",
+		"Cabala da Última Lâmina",
+		"Coven do Prazer Profano"
+	],
+	"SkirmishReplacements": {
+		"skirmish/structures/default_civil_centre": "structures/dark_eldar/hq",
+		"skirmish/units/default_support_female_citizen": "units/dark_eldar/builder",
+		"skirmish/units/default_support_civilian": "",
+		"skirmish/units/default_infantry_melee_b": "units/dark_eldar/squad_kabalites",
+		"skirmish/units/default_infantry_ranged_b": "",
+		"skirmish/units/default_cavalry": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/structures/default_house_10": "",
+		"skirmish/structures/default_house_5": "",
+		"skirmish/structures/default_corral": "",
+		"skirmish/structures/default_fortress": "",
+		"skirmish/structures/default_market": "",
+		"skirmish/structures/default_temple": "",
+		"skirmish/structures/default_wall_gate": "",
+		"skirmish/structures/default_wall_long": "",
+		"skirmish/structures/default_wall_medium": "",
+		"skirmish/structures/default_wall_short": "",
+		"skirmish/structures/default_wall_tower": "",
+		"skirmish/structures/default_wonder": "",
+		"skirmish/structures/default_farmstead": "",
+		"skirmish/structures/default_storehouse": "",
+		"skirmish/structures/default_dock": "",
+		"skirmish/structures/default_barracks": "structures/dark_eldar/barracks"
+	},
+	"SelectableInGameSetup": true
+}

@@ -1,0 +1,194 @@
+[
+ {
+  "id": "marines_tactical",
+  "mesh": "skeletal/marines/marine_mk7.dae",
+  "texture": "skeletal/marines/marine_mk7.png",
+  "weapon": "props/units/weapons/tripo_marines_bolter.xml"
+ },
+ {
+  "id": "marines_assault",
+  "mesh": "skeletal/marines/marine_mk7.dae",
+  "texture": "skeletal/marines/marine_mk7.png",
+  "weapon": "props/units/weapons/tripo_marines_chainsword.xml"
+ },
+ {
+  "id": "marines_flamer",
+  "mesh": "skeletal/marines/salamander_marine.dae",
+  "texture": "skeletal/marines/salamander_marine.png",
+  "weapon": "props/units/weapons/marines_heavy_flamer.xml"
+ },
+ {
+  "id": "marines_terminator",
+  "mesh": "skeletal/marines/cataphractii_terminator.dae",
+  "texture": "skeletal/marines/cataphractii_terminator.png",
+  "weapon": "props/units/weapons/tripo_marines_storm_bolter.xml"
+ },
+ {
+  "id": "imperial_guardsman",
+  "mesh": "skeletal/imperial/imperial_krieg.dae",
+  "texture": "skeletal/imperial/imperial_krieg.png",
+  "weapon": "props/units/weapons/tripo_imperial_lasgun.xml"
+ },
+ {
+  "id": "imperial_grenadier",
+  "mesh": "skeletal/imperial/imperial_krieg.dae",
+  "texture": "skeletal/imperial/imperial_krieg.png",
+  "weapon": "props/units/weapons/tripo_imperial_lasgun.xml"
+ },
+ {
+  "id": "imperial_commissar",
+  "mesh": "skeletal/imperial/imperial_commissar.dae",
+  "texture": "skeletal/imperial/imperial_commissar.png",
+  "weapon": "props/units/weapons/tripo_imperial_power_sword.xml"
+ },
+ {
+  "id": "imperial_sentinel",
+  "mesh": "skeletal/imperial/imperial_sentinel.dae",
+  "texture": "skeletal/imperial/imperial_sentinel.png",
+  "weapon": null
+ },
+ {
+  "id": "tau_fire_warrior",
+  "mesh": "skeletal/tau/tau_fire_warrior_t.dae",
+  "texture": "skeletal/tau/tau_fire_warrior_t.png",
+  "weapon": "props/units/weapons/tripo_tau_pulse_rifle.xml"
+ },
+ {
+  "id": "tau_pathfinder",
+  "mesh": "skeletal/tau/tau_fire_warrior.dae",
+  "texture": "skeletal/tau/tau_fire_warrior.png",
+  "weapon": "props/units/weapons/tripo_tau_rail_rifle.xml"
+ },
+ {
+  "id": "tau_commander",
+  "mesh": "skeletal/tau/tau_shasui.dae",
+  "texture": "skeletal/tau/tau_shasui.png",
+  "weapon": "props/units/weapons/tripo_tau_burst_rifle.xml"
+ },
+ {
+  "id": "tau_battlesuit",
+  "mesh": "skeletal/tau/tau_battlesuit.dae",
+  "texture": "skeletal/tau/tau_battlesuit.png",
+  "weapon": null
+ },
+ {
+  "id": "necron_warrior",
+  "mesh": "skeletal/necron/necron_warrior_t.dae",
+  "texture": "skeletal/necron/necron_warrior_t.png",
+  "weapon": "props/units/weapons/tripo_necron_gauss_flayer.xml"
+ },
+ {
+  "id": "necron_immortal",
+  "mesh": "skeletal/necron/necron_warrior.dae",
+  "texture": "skeletal/necron/necron_warrior.png",
+  "weapon": null
+ },
+ {
+  "id": "necron_flayed",
+  "mesh": "skeletal/necron/necron_warrior.dae",
+  "texture": "skeletal/w40k/necron_flayed.png",
+  "weapon": null
+ },
+ {
+  "id": "necron_lord",
+  "mesh": "skeletal/necron/necron_overlord_t.dae",
+  "texture": "skeletal/necron/necron_overlord_t.png",
+  "weapon": "props/units/weapons/tripo_necron_warscythe.xml"
+ },
+ {
+  "id": "dark_eldar_kabalite",
+  "mesh": "skeletal/dark_eldar/dark_eldar_warrior.dae",
+  "texture": "skeletal/dark_eldar/dark_eldar_warrior.png",
+  "weapon": "props/units/weapons/dark_eldar_splinter_rifle.xml"
+ },
+ {
+  "id": "dark_eldar_wych",
+  "mesh": "skeletal/dark_eldar/dark_eldar_wych.dae",
+  "texture": "skeletal/dark_eldar/dark_eldar_wych.png",
+  "weapon": "props/units/weapons/dark_eldar_klaive.xml"
+ },
+ {
+  "id": "dark_eldar_incubus",
+  "mesh": "skeletal/dark_eldar/dark_eldar_incubus.dae",
+  "texture": "skeletal/dark_eldar/dark_eldar_incubus.png",
+  "weapon": "props/units/weapons/dark_eldar_klaive.xml"
+ },
+ {
+  "id": "dark_eldar_archon",
+  "mesh": "skeletal/dark_eldar/dark_eldar_yvraine.dae",
+  "texture": "skeletal/dark_eldar/dark_eldar_yvraine.png",
+  "weapon": "props/units/weapons/dark_eldar_klaive.xml"
+ },
+ {
+  "id": "chaos_chaos_marine",
+  "mesh": "skeletal/chaos/chaos_marine_t.dae",
+  "texture": "skeletal/chaos/chaos_marine_t.png",
+  "weapon": "props/units/weapons/tripo_chaos_bolter.xml"
+ },
+ {
+  "id": "chaos_berserker",
+  "mesh": "skeletal/marines/marine_mk7.dae",
+  "texture": "skeletal/w40k/khorne_berserker.png",
+  "weapon": "props/units/weapons/tripo_chaos_chainsword.xml"
+ },
+ {
+  "id": "chaos_chaos_terminator",
+  "mesh": "skeletal/marines/cataphractii_terminator.dae",
+  "texture": "skeletal/w40k/chaos_terminator.png",
+  "weapon": "props/units/weapons/tripo_chaos_bolter.xml"
+ },
+ {
+  "id": "chaos_daemon",
+  "mesh": "skeletal/chaos/chaos_daemon.dae",
+  "texture": "skeletal/chaos/chaos_daemon.png",
+  "weapon": null
+ },
+ {
+  "id": "eldar_guardian",
+  "mesh": "skeletal/eldar/eldar_aspect_warrior.dae",
+  "texture": "skeletal/w40k/eldar_guardian.png",
+  "weapon": null
+ },
+ {
+  "id": "eldar_dire_avenger",
+  "mesh": "skeletal/eldar/eldar_dire_avenger.dae",
+  "texture": "skeletal/eldar/eldar_dire_avenger.png",
+  "weapon": "props/units/weapons/tripo_eldar_shuriken_catapult.xml"
+ },
+ {
+  "id": "eldar_fire_dragon",
+  "mesh": "skeletal/eldar/eldar_aspect_warrior.dae",
+  "texture": "skeletal/eldar/eldar_aspect_warrior.png",
+  "weapon": null
+ },
+ {
+  "id": "eldar_banshee",
+  "mesh": "skeletal/eldar/eldar_banshee.dae",
+  "texture": "skeletal/eldar/eldar_banshee.png",
+  "weapon": "props/units/weapons/tripo_eldar_witchblade.xml"
+ },
+ {
+  "id": "orks_boy",
+  "mesh": "skeletal/orks/ork_boy_t.dae",
+  "texture": "skeletal/orks/ork_boy_t.png",
+  "weapon": "props/units/weapons/tripo_orks_choppa.xml"
+ },
+ {
+  "id": "orks_shoota",
+  "mesh": "skeletal/orks/ork_boy_t.dae",
+  "texture": "skeletal/orks/ork_boy_t.png",
+  "weapon": "props/units/weapons/tripo_orks_shoota.xml"
+ },
+ {
+  "id": "orks_ork_nob",
+  "mesh": "skeletal/orks/ork_nob.dae",
+  "texture": "skeletal/orks/ork_nob.png",
+  "weapon": "props/units/weapons/tripo_orks_big_choppa.xml"
+ },
+ {
+  "id": "orks_nob",
+  "mesh": "skeletal/orks/ork_warboss.dae",
+  "texture": "skeletal/w40k/ork_meganob.png",
+  "weapon": null
+ }
+]

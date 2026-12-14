@@ -1,0 +1,14 @@
+{
+	"code": "metal",
+	"name": "Metal",
+	"description": "Mine from metal mines or quarries.",
+	"order": 13,
+	"subtypes": {
+		"ore": "Ore",
+		"ruins": "Ruins"
+	},
+	"properties": [],
+	"truePrice": 100,
+	"aiAnalysisInfluenceGroup": "sparse",
+	"showInTopPanel": false
+}

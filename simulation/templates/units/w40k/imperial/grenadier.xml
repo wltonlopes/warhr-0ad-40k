@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Granadeiro de Krieg: Fuzil infernal e granadas. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Lança-granadas</AttackName>
+      <Damage>
+        <Crush>18</Crush>
+      </Damage>
+      <MaxRange>50</MaxRange>
+      <MinRange>8</MinRange>
+      <PrepareTime>600</PrepareTime>
+      <RepeatTime>3500</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/frag_grenade.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/cannon_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.8</ImpactAnimationLifetime>
+        <Speed>50</Speed>
+        <Spread>3</Spread>
+        <Gravity>30</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>5</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Crush>14</Crush>
+          <Pierce>6</Pierce>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Baioneta</AttackName>
+      <Damage>
+        <Hack>8</Hack>
+      </Damage>
+      <MaxRange>4.0</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+    </Melee>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>10</BuildTime>
+    <Resources replace=""/>
+  </Cost>
+  <Health>
+    <Max>150</Max>
+  </Health>
+  <Identity>
+    <Civ>w40k_imperial</Civ>
+    <GenericName>Granadeiro de Krieg</GenericName>
+    <SpecificName>Astra Militarum</SpecificName>
+    <Tooltip>Fuzil infernal e granadas.</Tooltip>
+    <Classes datatype="tokens">Imperial FpsLight</Classes>
+    <Icon>fps/emblems/imperial.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Loot replace="">
+    <xp>35</xp>
+  </Loot>
+  <Promotion disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>3</Hack>
+        <Pierce>4</Pierce>
+        <Crush>2</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/cannon_heavy.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>10.8</WalkSpeed>
+    <RunMultiplier>1.9</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/imperial/grenadier.xml</Actor>
+  </VisualActor>
+</Entity>

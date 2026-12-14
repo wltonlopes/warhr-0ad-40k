@@ -1,0 +1,24 @@
+{
+	"settings": {
+		"Name": "Campo de Batalha — Warhammer 40.000",
+		"Script": "w40k_battlefield.js",
+		"Description": "Campo de batalha do Modo FPS do warhr. Terreno, crateras, trincheiras e destroços; estruturas e tropas são criadas pela missão escolhida no menu principal.",
+		"Keywords": [
+			"w40k_fps"
+		],
+		"SupportedBiomes": "w40k/",
+		"CircularMap": false,
+		"PlayerData": [
+			{
+				"Civ": "w40k_marines"
+			},
+			{
+				"Civ": "w40k_orks"
+			}
+		],
+		"TriggerScripts": [
+			"scripts/TriggerHelper.js",
+			"scripts/W40kFps.js"
+		]
+	}
+}

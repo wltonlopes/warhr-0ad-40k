@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_maps.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="15.9" depth="16.0"/>
+    <Height>11.2</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Gerador abandonado</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="100" g="100" b="90"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="14.9" depth="15.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/imperial/field.xml</Actor>
+  </VisualActor>
+</Entity>

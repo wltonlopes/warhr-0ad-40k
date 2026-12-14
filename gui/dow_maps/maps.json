@@ -1,0 +1,65 @@
+[
+	{
+		"id": "ash_plains",
+		"file": "maps/random/w40k_ash_plains",
+		"name": "Planícies de Cinza",
+		"world": "Armageddon",
+		"desc": "Ermos queimados por séculos de guerra de atrito: crateras de artilharia, trincheiras abandonadas e carcaças de blindados até o horizonte.",
+		"accent": "255 150 60",
+		"biome": "Planícies de Cinza"
+	},
+	{
+		"id": "hive_ruins",
+		"file": "maps/random/w40k_hive_ruins",
+		"name": "Colmeia em Ruínas",
+		"world": "Necromunda",
+		"desc": "Os níveis inferiores de uma cidade-colmeia que desabou. Quarteirões de escombros, catedrais partidas e avenidas que viram corredores de morte.",
+		"accent": "255 200 90",
+		"biome": "Colmeia em Ruínas"
+	},
+	{
+		"id": "forge_world",
+		"file": "maps/random/w40k_forge_world",
+		"name": "Mundo-Forja",
+		"world": "Lucius",
+		"desc": "Fábricas sem fim sob um céu de fuligem. Reatores abandonados, lagos de óleo e serras de escória dividem o campo.",
+		"accent": "255 110 40",
+		"biome": "Mundo-Forja"
+	},
+	{
+		"id": "ice_world",
+		"file": "maps/random/w40k_ice_world",
+		"name": "Mundo Gelado",
+		"world": "Valhalla",
+		"desc": "Tundra congelada varrida por nevascas. Lagos de gelo, florestas de pinheiros e destroços de uma guerra esquecida sob a neve.",
+		"accent": "140 200 255",
+		"biome": "Mundo Gelado"
+	},
+	{
+		"id": "death_world",
+		"file": "maps/random/w40k_death_world",
+		"name": "Mundo Mortal",
+		"world": "Catachan",
+		"desc": "Selva onde tudo quer matar. Pântanos, morros cobertos de mata e clareiras estreitas para as bases.",
+		"accent": "160 255 90",
+		"biome": "Mundo Mortal"
+	},
+	{
+		"id": "tomb_world",
+		"file": "maps/random/w40k_tomb_world",
+		"name": "Mundo-Tumba",
+		"world": "Solemnace",
+		"desc": "Dunas sobre necrópoles que despertam. Obeliscos verdes, pilares de gauss e um Monólito adormecido guardam o centro.",
+		"accent": "90 255 140",
+		"biome": "Mundo-Tumba"
+	},
+	{
+		"id": "warp_rift",
+		"file": "maps/random/w40k_warp_rift",
+		"name": "Fenda Disforme",
+		"world": "Olho do Terror",
+		"desc": "Onde o Imaterium sangra na realidade: chão rubro, altares profanos e portais da disformidade. Nada aqui é estável.",
+		"accent": "255 60 90",
+		"biome": "Fenda Disforme"
+	}
+]

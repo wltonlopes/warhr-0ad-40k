@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Berserker de Khorne: Sangue para o Deus do Sangue! -->
+<Entity parent="template_unit_champion_infantry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Espada-serra</AttackName>
+      <Damage>
+        <Hack>55</Hack>
+        <Pierce>8</Pierce>
+      </Damage>
+      <MaxRange>4.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>900</RepeatTime>
+    </Melee>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>10</BuildTime>
+    <Resources replace=""/>
+  </Cost>
+  <Health>
+    <Max>480</Max>
+  </Health>
+  <Identity>
+    <Civ>w40k_chaos</Civ>
+    <GenericName>Berserker de Khorne</GenericName>
+    <SpecificName>Legiões do Caos</SpecificName>
+    <Tooltip>Sangue para o Deus do Sangue!</Tooltip>
+    <Classes datatype="tokens">Chaos</Classes>
+    <Icon>fps/emblems/chaos.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Loot replace="">
+    <xp>100</xp>
+  </Loot>
+  <Promotion disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>12</Hack>
+        <Pierce>14</Pierce>
+        <Crush>8</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>13.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/chaos/berserker.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Eldar Sombrios: sem casas; Requisição dos pontos estratégicos e do QG, Energia dos geradores. -->
+<Entity parent="template_player">
+  <EntityLimits>
+    <Limits>
+      <Worker>4</Worker>
+      <Field>4</Field>
+      <Reactor>2</Reactor>
+      <Relic>1</Relic>
+    </Limits>
+    <LimitChangers>
+      <Field>
+        <CivCentre>2</CivCentre>
+      </Field>
+    </LimitChangers>
+  </EntityLimits>
+  <Player>
+    <BarterMultiplier>
+      <Buy>
+        <requisition>1.0</requisition>
+        <energy>1.0</energy>
+      </Buy>
+      <Sell>
+        <requisition>1.0</requisition>
+        <energy>1.0</energy>
+      </Sell>
+    </BarterMultiplier>
+  </Player>
+  <Identity>
+    <Civ>dark_eldar</Civ>
+    <GenericName>Eldar Sombrios</GenericName>
+    <History>Os Drukhari de Commorragh: piratas rápidos e cruéis, armas de estilhaços envenenados. Os seus portais trazem as estruturas da Cidade Sombria.</History>
+    <Icon>emblems/emblem_dark_eldar.png</Icon>
+  </Identity>
+</Entity>

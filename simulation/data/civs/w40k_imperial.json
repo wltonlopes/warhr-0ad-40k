@@ -1,0 +1,53 @@
+{
+	"Code": "w40k_imperial",
+	"Culture": "w40k_imperial",
+	"Name": "Astra Militarum",
+	"Emblem": "fps/emblems/imperial.png",
+	"History": "Os incontáveis regimentos da Guarda Imperial: fuzis laser, tanques e coragem para morrer.",
+	"Music": [
+		{
+			"File": "w40k/Crusade_Heavy_Industry.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Mechanolith.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Dark_Times.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Five_Armies.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Black_Vortex.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Volatile_Reaction.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Clash_Defiant.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [],
+	"WallSets": [],
+	"StartEntities": [],
+	"AINames": [
+		"Cavaleiro Imperial"
+	],
+	"SkirmishReplacements": {},
+	"SelectableInGameSetup": false
+}

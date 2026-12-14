@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Explosão de granada (efeito, entidade temporária). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<props>
+				<prop actor="particle/exp_big.xml" attachpoint="root"/>
+				<prop actor="particle/heavy_impact_dust.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Núcleo Necron (hq) -->
+<Entity parent="structures/rome/civil_centre">
+  <Cost>
+    <BuildTime>150</BuildTime>
+    <Resources replace="">
+      <requisition>1200</requisition>
+      <energy>400</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="41.0" depth="36.9"/>
+    <Height>19.2</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="39.0" depth="34.9"/>
+  </Obstruction>
+  <Health>
+    <Max>5000</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.45</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>necron</Civ>
+    <GenericName>Núcleo Necron</GenericName>
+    <SpecificName>Necrons</SpecificName>
+    <Tooltip>Quartel-General: treina o construtor, o esquadrão básico e o herói; pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
+    <Icon>structures/necron/necron_civil_centre.png</Icon>
+    <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowHq</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <ResourceTrickle>
+    <Rates>
+      <requisition>2.0</requisition>
+    </Rates>
+    <Interval>1000</Interval>
+  </ResourceTrickle>
+  <ResourceDropsite disable=""/>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      phase_town_{civ}
+      phase_city_{civ}
+      unlock_shared_los
+    </Technologies>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/necron/builder
+      units/necron/squad_warriors
+      units/necron/hero_lord
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>40</Bonus>
+  </Population>
+  <StatusBars>
+    <HeightOffset>22.2</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/necron/hq.xml</Actor>
+    <FoundationActor>structures/fndn_8x8.xml</FoundationActor>
+  </VisualActor>
+</Entity>

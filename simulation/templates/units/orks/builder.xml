@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Gretchin Construtor: Pequeno, covarde e esperto com uma chave inglesa. -->
+<Entity parent="template_unit_support_civilian">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Blasta de grot</AttackName>
+      <Damage>
+        <Pierce>5</Pierce>
+      </Damage>
+      <MaxRange>45</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_rifle.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>260</Speed>
+        <Spread>2.4</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>15</BuildTime>
+    <Resources replace="">
+      <requisition>60</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Builder>
+    <Rate>1.0</Rate>
+    <Entities datatype="tokens" replace="">
+      structures/orks/hq
+      structures/orks/barracks
+      structures/orks/generator
+      structures/orks/thermo
+      structures/orks/armory
+      structures/orks/stable
+      structures/orks/arsenal
+      structures/orks/turret
+      structures/orks/at_turret
+      structures/orks/fortress
+    </Entities>
+  </Builder>
+  <TrainingRestrictions>
+    <Category>Worker</Category>
+  </TrainingRestrictions>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>120</Max>
+  </Health>
+  <Identity>
+    <Civ>orks</Civ>
+    <GenericName>Gretchin Construtor</GenericName>
+    <SpecificName>Orks</SpecificName>
+    <Tooltip>Pequeno, covarde e esperto com uma chave inglesa.</Tooltip>
+    <Icon>w40k/orks_inf/r0c2.png</Icon>
+    <Classes datatype="tokens">Worker DowBuilder</Classes>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>3</Hack>
+        <Pierce>4</Pierce>
+        <Crush>2</Crush>
+        <Fire>2</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/rifle_real.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>11.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <ResourceGatherer disable=""/>
+  <VisualActor>
+    <Actor>units/w40k/orks/grot.xml</Actor>
+  </VisualActor>
+</Entity>

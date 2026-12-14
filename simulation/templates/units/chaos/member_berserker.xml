@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reforço de esquadrão: Berserker de Khorne (comprado com o esquadrão selecionado). -->
+<Entity parent="dow_member|units/chaos/berserker">
+  <Cost>
+    <Population>0</Population>
+    <BuildTime>8</BuildTime>
+    <Resources replace="">
+      <requisition>90</requisition>
+      <energy>20</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <GenericName>Berserker de Khorne</GenericName>
+    <Tooltip>Reforço: mais um soldado para o esquadrão selecionado.</Tooltip>
+    <SelectionGroupName>units/chaos/squad_berserkers</SelectionGroupName>
+  </Identity>
+</Entity>

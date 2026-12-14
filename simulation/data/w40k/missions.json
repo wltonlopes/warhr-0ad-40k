@@ -1,0 +1,1032 @@
+{
+	"_comment": "Missões do 40K FPS. Unidades por papel: @enemy:<papel> (raça inimiga escolhida). Aliados e reforços: o esquadrão escolhido. Textos: {us} {usAdj} {cry} {enemy} {enemyAdj} {leader} {S:<estrutura>} {R:<papel>}.",
+	"Missions": [
+		{
+			"id": "bridgehead",
+			"title": "I. Cabeça de Ponte",
+			"year": "Mundo-colmeia em guerra, M41",
+			"brief": "As forças {enemyAdj} fortificaram o vale com casamatas e canhões. Os {us} vão abrir a primeira brecha — e você vai à frente.",
+			"biome": "ash",
+			"seed": 1101,
+			"start": [
+				0.12,
+				0.5
+			],
+			"startAngle": 90,
+			"reinforce": {
+				"every": 60,
+				"max": 6
+			},
+			"structures": [
+				{
+					"t": "bunker",
+					"pos": [
+						0.38,
+						0.38
+					],
+					"a": 270,
+					"tag": "line1"
+				},
+				{
+					"t": "bunker",
+					"pos": [
+						0.4,
+						0.5
+					],
+					"a": 270,
+					"tag": "line1"
+				},
+				{
+					"t": "bunker",
+					"pos": [
+						0.38,
+						0.62
+					],
+					"a": 270,
+					"tag": "line1"
+				},
+				{
+					"t": "gun_nest",
+					"pos": [
+						0.44,
+						0.44
+					],
+					"a": 270,
+					"tag": "line1"
+				},
+				{
+					"t": "gun_nest",
+					"pos": [
+						0.44,
+						0.56
+					],
+					"a": 270,
+					"tag": "line1"
+				},
+				{
+					"t": "sentry",
+					"pos": [
+						0.3,
+						0.3
+					],
+					"a": 270
+				},
+				{
+					"t": "sentry",
+					"pos": [
+						0.3,
+						0.7
+					],
+					"a": 270
+				},
+				{
+					"t": "comms",
+					"pos": [
+						0.7,
+						0.36
+					],
+					"a": 270
+				},
+				{
+					"t": "fortress",
+					"pos": [
+						0.86,
+						0.5
+					],
+					"a": 270,
+					"invulnerable": true
+				},
+				{
+					"t": "ruin_barracks",
+					"pos": [
+						0.22,
+						0.36
+					],
+					"a": 20,
+					"owner": 0
+				},
+				{
+					"t": "ruin_storehouse",
+					"pos": [
+						0.25,
+						0.64
+					],
+					"a": 200,
+					"owner": 0
+				},
+				{
+					"t": "monument",
+					"pos": [
+						0.18,
+						0.56
+					],
+					"a": 90,
+					"owner": 0
+				},
+				{
+					"t": "ruin_hall",
+					"pos": [
+						0.56,
+						0.68
+					],
+					"a": 0,
+					"owner": 0
+				}
+			],
+			"garrison": [
+				{
+					"units": [
+						[
+							"@enemy:line",
+							6
+						],
+						[
+							"@enemy:heavy",
+							1
+						]
+					],
+					"pos": [
+						0.37,
+						0.44
+					]
+				},
+				{
+					"units": [
+						[
+							"@enemy:line",
+							6
+						],
+						[
+							"@enemy:heavy",
+							1
+						]
+					],
+					"pos": [
+						0.37,
+						0.56
+					]
+				},
+				{
+					"units": [
+						[
+							"@enemy:line",
+							4
+						]
+					],
+					"pos": [
+						0.3,
+						0.34
+					]
+				},
+				{
+					"units": [
+						[
+							"@enemy:line",
+							4
+						]
+					],
+					"pos": [
+						0.3,
+						0.66
+					]
+				}
+			],
+			"phases": [
+				{
+					"type": "destroy",
+					"tag": "line1",
+					"text": "Destrua as defesas da primeira linha ({S:bunker} e {S:gun_nest})",
+					"intro": "{cry} Rompam a linha!",
+					"waves": {
+						"every": 40,
+						"max": 30,
+						"from": [
+							[
+								0.62,
+								0.42
+							],
+							[
+								0.62,
+								0.58
+							]
+						],
+						"units": [
+							[
+								"@enemy:line",
+								5
+							],
+							[
+								"@enemy:melee",
+								4
+							]
+						]
+					}
+				},
+				{
+					"type": "survive",
+					"time": 80,
+					"text": "Segure a brecha contra o contra-ataque",
+					"intro": "Eles vêm com tudo. Segurem a posição!",
+					"waves": {
+						"every": 16,
+						"max": 45,
+						"from": [
+							[
+								0.66,
+								0.35
+							],
+							[
+								0.66,
+								0.5
+							],
+							[
+								0.66,
+								0.65
+							]
+						],
+						"units": [
+							[
+								"@enemy:line",
+								5
+							],
+							[
+								"@enemy:melee",
+								6
+							],
+							[
+								"@enemy:heavy",
+								1
+							]
+						]
+					},
+					"spawn": [
+						{
+							"units": [
+								[
+									"@enemy:walker",
+									1
+								]
+							],
+							"pos": [
+								0.64,
+								0.5
+							],
+							"delay": 35,
+							"order": "hunt"
+						}
+					]
+				},
+				{
+					"type": "reach",
+					"pos": [
+						0.62,
+						0.5
+					],
+					"radius": 28,
+					"text": "Avance até o portão interno",
+					"intro": "A linha caiu. Avancem!"
+				}
+			],
+			"outro": "A primeira linha {enemyAdj} caiu. O caminho para o coração do inimigo está aberto."
+		},
+		{
+			"id": "sabotage",
+			"title": "II. Sabotagem",
+			"year": "Complexo industrial, M41",
+			"brief": "O inimigo alimenta o seu exército a partir deste complexo. Destrua os geradores e a forja — e cuidado com o que eles guardam lá dentro.",
+			"biome": "industrial",
+			"seed": 2202,
+			"start": [
+				0.1,
+				0.5
+			],
+			"startAngle": 90,
+			"reinforce": {
+				"every": 55,
+				"max": 6
+			},
+			"structures": [
+				{
+					"t": "reactor",
+					"pos": [
+						0.42,
+						0.3
+					],
+					"a": 0,
+					"tag": "vats"
+				},
+				{
+					"t": "reactor",
+					"pos": [
+						0.5,
+						0.7
+					],
+					"a": 180,
+					"tag": "vats"
+				},
+				{
+					"t": "reactor",
+					"pos": [
+						0.6,
+						0.4
+					],
+					"a": 90,
+					"tag": "vats"
+				},
+				{
+					"t": "forge",
+					"pos": [
+						0.66,
+						0.6
+					],
+					"a": 270,
+					"tag": "vats"
+				},
+				{
+					"t": "sentry",
+					"pos": [
+						0.34,
+						0.42
+					],
+					"a": 270
+				},
+				{
+					"t": "sentry",
+					"pos": [
+						0.34,
+						0.6
+					],
+					"a": 270
+				},
+				{
+					"t": "bunker",
+					"pos": [
+						0.54,
+						0.52
+					],
+					"a": 270
+				},
+				{
+					"t": "fortress",
+					"pos": [
+						0.86,
+						0.5
+					],
+					"a": 270,
+					"invulnerable": true
+				},
+				{
+					"t": "ruin_storehouse",
+					"pos": [
+						0.22,
+						0.3
+					],
+					"a": 90,
+					"owner": 0
+				},
+				{
+					"t": "ruin_barracks",
+					"pos": [
+						0.24,
+						0.7
+					],
+					"a": 0,
+					"owner": 0
+				},
+				{
+					"t": "ruin_hall",
+					"pos": [
+						0.46,
+						0.52
+					],
+					"a": 90,
+					"owner": 0
+				},
+				{
+					"t": "monument",
+					"pos": [
+						0.3,
+						0.5
+					],
+					"a": 90,
+					"owner": 0
+				}
+			],
+			"garrison": [
+				{
+					"units": [
+						[
+							"@enemy:melee",
+							8
+						]
+					],
+					"pos": [
+						0.4,
+						0.36
+					]
+				},
+				{
+					"units": [
+						[
+							"@enemy:melee",
+							8
+						]
+					],
+					"pos": [
+						0.48,
+						0.64
+					]
+				},
+				{
+					"units": [
+						[
+							"@enemy:line",
+							5
+						],
+						[
+							"@enemy:heavy",
+							2
+						]
+					],
+					"pos": [
+						0.58,
+						0.46
+					]
+				},
+				{
+					"units": [
+						[
+							"@enemy:line",
+							5
+						]
+					],
+					"pos": [
+						0.64,
+						0.56
+					]
+				}
+			],
+			"phases": [
+				{
+					"type": "destroy",
+					"tag": "vats",
+					"text": "Destrua os 3 geradores ({S:reactor}) e a forja ({S:forge})",
+					"intro": "{cry} Ao complexo! Nada fica de pé.",
+					"waves": {
+						"every": 30,
+						"max": 40,
+						"from": [
+							[
+								0.72,
+								0.3
+							],
+							[
+								0.72,
+								0.7
+							]
+						],
+						"units": [
+							[
+								"@enemy:melee",
+								8
+							],
+							[
+								"@enemy:line",
+								3
+							]
+						]
+					}
+				},
+				{
+					"type": "kill",
+					"tag": "boss",
+					"text": "Mate o guardião: {R:monster}",
+					"intro": "As explosões acordaram algo enorme!",
+					"spawn": [
+						{
+							"units": [
+								[
+									"@enemy:monster",
+									1
+								]
+							],
+							"pos": [
+								0.7,
+								0.5
+							],
+							"tag": "boss",
+							"order": "hunt"
+						},
+						{
+							"units": [
+								[
+									"@enemy:melee",
+									10
+								]
+							],
+							"pos": [
+								0.7,
+								0.5
+							],
+							"order": "hunt"
+						}
+					],
+					"waves": {
+						"every": 25,
+						"max": 30,
+						"from": [
+							[
+								0.74,
+								0.4
+							],
+							[
+								0.74,
+								0.6
+							]
+						],
+						"units": [
+							[
+								"@enemy:melee",
+								6
+							]
+						]
+					}
+				}
+			],
+			"outro": "O complexo arde. O inimigo vai sentir a falta de cada arma que não sairá daqui."
+		},
+		{
+			"id": "decapitation",
+			"title": "III. Decapitação",
+			"year": "Fortaleza inimiga, M41",
+			"brief": "Golpe de decapitação: derrube o centro de comando, destrua os andadores pesados e mate o líder {enemyAdj} — {leader} — diante da sua fortaleza.",
+			"biome": "ash",
+			"seed": 3303,
+			"start": [
+				0.1,
+				0.5
+			],
+			"startAngle": 90,
+			"reinforce": {
+				"every": 50,
+				"max": 8
+			},
+			"structures": [
+				{
+					"t": "comms",
+					"pos": [
+						0.4,
+						0.34
+					],
+					"a": 270,
+					"tag": "vox"
+				},
+				{
+					"t": "bunker",
+					"pos": [
+						0.36,
+						0.46
+					],
+					"a": 270
+				},
+				{
+					"t": "bunker",
+					"pos": [
+						0.36,
+						0.6
+					],
+					"a": 270
+				},
+				{
+					"t": "gun_nest",
+					"pos": [
+						0.48,
+						0.42
+					],
+					"a": 270
+				},
+				{
+					"t": "gun_nest",
+					"pos": [
+						0.48,
+						0.62
+					],
+					"a": 270
+				},
+				{
+					"t": "fortress",
+					"pos": [
+						0.82,
+						0.5
+					],
+					"a": 270,
+					"tag": "citadel"
+				},
+				{
+					"t": "bunker",
+					"pos": [
+						0.72,
+						0.38
+					],
+					"a": 270
+				},
+				{
+					"t": "bunker",
+					"pos": [
+						0.72,
+						0.62
+					],
+					"a": 270
+				},
+				{
+					"t": "ruin_hall",
+					"pos": [
+						0.24,
+						0.66
+					],
+					"a": 30,
+					"owner": 0
+				},
+				{
+					"t": "ruin_barracks",
+					"pos": [
+						0.56,
+						0.26
+					],
+					"a": 0,
+					"owner": 0
+				},
+				{
+					"t": "monument",
+					"pos": [
+						0.6,
+						0.5
+					],
+					"a": 90,
+					"owner": 0
+				}
+			],
+			"garrison": [
+				{
+					"units": [
+						[
+							"@enemy:line",
+							8
+						],
+						[
+							"@enemy:heavy",
+							2
+						]
+					],
+					"pos": [
+						0.38,
+						0.4
+					]
+				},
+				{
+					"units": [
+						[
+							"@enemy:line",
+							8
+						],
+						[
+							"@enemy:heavy",
+							2
+						]
+					],
+					"pos": [
+						0.4,
+						0.58
+					]
+				},
+				{
+					"units": [
+						[
+							"@enemy:walker",
+							1
+						]
+					],
+					"pos": [
+						0.5,
+						0.52
+					]
+				},
+				{
+					"units": [
+						[
+							"@enemy:line",
+							6
+						]
+					],
+					"pos": [
+						0.7,
+						0.5
+					]
+				}
+			],
+			"phases": [
+				{
+					"type": "destroy",
+					"tag": "vox",
+					"text": "Derrube o centro de comando ({S:comms})",
+					"intro": "Sem comunicações, eles ficam surdos e cegos. Derrubem-no!",
+					"waves": {
+						"every": 35,
+						"max": 40,
+						"from": [
+							[
+								0.62,
+								0.4
+							],
+							[
+								0.62,
+								0.6
+							]
+						],
+						"units": [
+							[
+								"@enemy:line",
+								6
+							],
+							[
+								"@enemy:melee",
+								4
+							],
+							[
+								"@enemy:heavy",
+								1
+							]
+						]
+					}
+				},
+				{
+					"type": "kill",
+					"tag": "engines",
+					"text": "Destrua os andadores pesados ({R:heavy_walker})",
+					"intro": "Os andadores pesados estão em marcha!",
+					"spawn": [
+						{
+							"units": [
+								[
+									"@enemy:heavy_walker",
+									1
+								]
+							],
+							"pos": [
+								0.64,
+								0.42
+							],
+							"tag": "engines",
+							"order": "hunt"
+						},
+						{
+							"units": [
+								[
+									"@enemy:vehicle",
+									1
+								]
+							],
+							"pos": [
+								0.64,
+								0.58
+							],
+							"tag": "engines",
+							"order": "hunt"
+						},
+						{
+							"units": [
+								[
+									"@enemy:walker",
+									2
+								]
+							],
+							"pos": [
+								0.66,
+								0.5
+							],
+							"tag": "engines",
+							"order": "hunt"
+						}
+					],
+					"waves": {
+						"every": 30,
+						"max": 40,
+						"from": [
+							[
+								0.7,
+								0.45
+							],
+							[
+								0.7,
+								0.55
+							]
+						],
+						"units": [
+							[
+								"@enemy:line",
+								5
+							],
+							[
+								"@enemy:melee",
+								5
+							]
+						]
+					}
+				},
+				{
+					"type": "kill",
+					"tag": "warlord",
+					"text": "Mate {leader}",
+					"intro": "{leader} em pessoa! {cry}",
+					"spawn": [
+						{
+							"units": [
+								[
+									"@enemy:boss",
+									1
+								]
+							],
+							"pos": [
+								0.74,
+								0.5
+							],
+							"tag": "warlord",
+							"order": "hunt"
+						},
+						{
+							"units": [
+								[
+									"@enemy:monster",
+									1
+								],
+								[
+									"@enemy:line",
+									8
+								]
+							],
+							"pos": [
+								0.74,
+								0.5
+							],
+							"order": "hunt"
+						}
+					],
+					"waves": {
+						"every": 28,
+						"max": 40,
+						"from": [
+							[
+								0.76,
+								0.4
+							],
+							[
+								0.76,
+								0.6
+							]
+						],
+						"units": [
+							[
+								"@enemy:line",
+								6
+							],
+							[
+								"@enemy:heavy",
+								2
+							]
+						]
+					}
+				},
+				{
+					"type": "destroy",
+					"tag": "citadel",
+					"text": "Destrua a fortaleza ({S:fortress})",
+					"intro": "O líder caiu! Arrasem a fortaleza!"
+				}
+			],
+			"outro": "{leader} está morto. Sem o seu líder, as forças {enemyAdj} se desfazem."
+		},
+		{
+			"id": "last_stand",
+			"title": "Sobrevivência: Última Resistência",
+			"year": "Ruínas de uma arcologia imperial",
+			"brief": "Isolado com o seu esquadrão nas ruínas, resista a ondas cada vez maiores das forças {enemyAdj}. Quantas ondas você aguenta?",
+			"biome": "ruins",
+			"seed": 4404,
+			"start": [
+				0.5,
+				0.5
+			],
+			"startAngle": 0,
+			"reinforce": {
+				"every": 70,
+				"max": 6
+			},
+			"structures": [
+				{
+					"t": "ruin_hall",
+					"pos": [
+						0.5,
+						0.4
+					],
+					"a": 0,
+					"owner": 0
+				},
+				{
+					"t": "ruin_barracks",
+					"pos": [
+						0.4,
+						0.56
+					],
+					"a": 90,
+					"owner": 0
+				},
+				{
+					"t": "ruin_storehouse",
+					"pos": [
+						0.6,
+						0.57
+					],
+					"a": 270,
+					"owner": 0
+				},
+				{
+					"t": "monument",
+					"pos": [
+						0.5,
+						0.58
+					],
+					"a": 180,
+					"owner": 0
+				}
+			],
+			"garrison": [],
+			"phases": [
+				{
+					"type": "endless",
+					"text": "Sobreviva às ondas",
+					"intro": "Ninguém vem nos buscar. Então vamos fazê-los pagar caro.",
+					"waves": {
+						"every": 32,
+						"max": 70,
+						"escalate": 0.18,
+						"from": [
+							[
+								0.5,
+								0.14
+							],
+							[
+								0.86,
+								0.5
+							],
+							[
+								0.5,
+								0.86
+							],
+							[
+								0.14,
+								0.5
+							]
+						],
+						"units": [
+							[
+								"@enemy:line",
+								5
+							],
+							[
+								"@enemy:melee",
+								6
+							],
+							[
+								"@enemy:heavy",
+								1
+							]
+						],
+						"special": [
+							[
+								3,
+								"ursh/war_engine"
+							],
+							[
+								5,
+								"ursh/abomination"
+							],
+							[
+								7,
+								"ursh/heavy_engine"
+							],
+							[
+								9,
+								"ursh/tank"
+							],
+							[
+								12,
+								"ursh/warlord"
+							]
+						]
+					}
+				}
+			],
+			"outro": ""
+		}
+	]
+}

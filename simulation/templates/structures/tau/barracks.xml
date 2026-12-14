@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Quartel da Casta do Fogo (barracks) -->
+<Entity parent="structures/rome/barracks">
+  <Cost>
+    <BuildTime>45</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="29.0" depth="24.5"/>
+    <Height>15.2</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="27.0" depth="22.5"/>
+  </Obstruction>
+  <Health>
+    <Max>2500</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>tau</Civ>
+    <GenericName>Quartel da Casta do Fogo</GenericName>
+    <SpecificName>Império Tau</SpecificName>
+    <Tooltip>Treina os esquadrões de infantaria.</Tooltip>
+    <Icon>structures/tau/tau_barracks.png</Icon>
+    <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/tau/squad_fire
+      units/tau/squad_kroot
+      units/tau/squad_vespid
+      units/tau/squad_breachers
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <AirSupportProvider>
+    <drop_pod>
+      <Cooldown>150</Cooldown>
+      <Template>special/imperial/drop_pod</Template>
+      <Battalion datatype="tokens">units/tau/squad_fire units/tau/squad_kroot</Battalion>
+      <Name>Desembarque da Manta</Name>
+      <Tooltip>Uma cápsula da Manta pousa no ponto escolhido com uma equipe.</Tooltip>
+    </drop_pod>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>18.2</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/tau/barracks.xml</Actor>
+    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
+  </VisualActor>
+</Entity>

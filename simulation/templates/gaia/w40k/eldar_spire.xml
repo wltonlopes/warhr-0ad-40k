@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_maps.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="4.5" depth="3.5"/>
+    <Height>10.1</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Agulha de osso-espectral</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="90" g="120" b="160"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="3.5" depth="2.5"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/eldar/outpost.xml</Actor>
+  </VisualActor>
+</Entity>

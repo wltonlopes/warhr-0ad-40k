@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Destruidor Skorpekh: Destruidor sobre pernas de aranha: lâminas hiperfásicas no lugar das mãos. -->
+<Entity parent="template_unit_champion_infantry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Lâminas hiperfásicas</AttackName>
+      <Damage>
+        <Hack>55</Hack>
+        <Pierce>12</Pierce>
+      </Damage>
+      <MaxRange>5.0</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1100</RepeatTime>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>2.5</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Hack>20</Hack>
+        </Damage>
+      </Splash>
+    </Melee>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>650</Max>
+    <RegenRate>1.0</RegenRate>
+  </Health>
+  <Identity>
+    <Civ>necron</Civ>
+    <GenericName>Destruidor Skorpekh</GenericName>
+    <SpecificName>Necrons</SpecificName>
+    <Tooltip>Destruidor sobre pernas de aranha: lâminas hiperfásicas no lugar das mãos.</Tooltip>
+    <Icon>w40k/necrons/r2c3.png</Icon>
+    <Classes datatype="tokens">Necron</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>10</Hack>
+        <Pierce>12</Pierce>
+        <Crush>8</Crush>
+        <Fire>8</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <UnitMotion>
+    <WalkSpeed>11.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/necron/skorpekh.xml</Actor>
+  </VisualActor>
+</Entity>

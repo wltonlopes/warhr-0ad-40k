@@ -1,0 +1,75 @@
+{
+	"Description": {
+		"Title": "Planícies de Cinza",
+		"Description": "Gerado por tools/dow/gen_maps.py"
+	},
+	"Environment": {
+		"SkySet": "stormy",
+		"SunColor": {
+			"r": 1.0,
+			"g": 0.72,
+			"b": 0.5
+		},
+		"SunElevation": 0.45,
+		"SunRotation": -0.6,
+		"AmbientColor": {
+			"r": 0.32,
+			"g": 0.26,
+			"b": 0.24
+		},
+		"Water": {
+			"WaterBody": {
+				"Color": {
+					"r": 0.2,
+					"g": 0.18,
+					"b": 0.15
+				},
+				"Tint": {
+					"r": 0.3,
+					"g": 0.25,
+					"b": 0.2
+				},
+				"Murkiness": 0.95,
+				"Waviness": 2
+			}
+		},
+		"Fog": {
+			"FogThickness": 0.25,
+			"FogFactor": 0.0045,
+			"FogColor": {
+				"r": 0.45,
+				"g": 0.33,
+				"b": 0.26
+			}
+		},
+		"Postproc": {
+			"PostprocEffect": "hdr",
+			"Saturation": 0.7,
+			"Contrast": 1.12,
+			"Bloom": 0.18
+		}
+	},
+	"Terrains": {
+		"mainTerrain": [
+			"desert_dirt_cracks",
+			"nubia_dirt_cracks_01",
+			"desert_dirt_badlands"
+		],
+		"tier1Terrain": "desert_dirt_rocks_2",
+		"tier2Terrain": "steppe_rocks_dirt_01",
+		"tier3Terrain": "dirt_burned",
+		"cliff": [
+			"desert_cliff_badlands",
+			"desert_cliff_badlands_2"
+		],
+		"road": "medit_road_broken",
+		"roadWild": "desert_dirt_persia_rocky",
+		"crater": "india_mud_01",
+		"pavement": "medit_city_pavement",
+		"forestFloor1": "dirt_burned"
+	},
+	"Gaia": {
+		"tree1": "gaia/tree/baobab_4_dead",
+		"tree2": "gaia/tree/bush_badlands"
+	}
+}

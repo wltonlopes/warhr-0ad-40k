@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cavaleiro da Morte de Krieg: cavalo de guerra escuro do jogo base com o cavaleiro de Krieg
+     (units/imperial/krieg_rider.xml). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant>
+			<mesh>skeletal/horse_tessalian.dae</mesh>
+			<props>
+				<prop actor="units/imperial/krieg_rider.xml" attachpoint="rider"/>
+				<prop actor="props/horse/cav_rein_leather.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<group>
+		<variant file="quadraped/horse/black.xml" frequency="3" name="black"/>
+		<variant file="quadraped/horse/gray.xml" frequency="1" name="gray"/>
+		<variant file="quadraped/horse/bay_02.xml" frequency="1" name="bay_02"/>
+	</group>
+	<group>
+		<variant file="quadraped/base_horse_trot.xml" name="Horse-Trot" frequency="1"/>
+		<variant file="quadraped/base_horse_death.xml"/>
+		<variant file="quadraped/base_horse_run.xml"/>
+	</group>
+	<material>no_trans_parallax_spec.xml</material>
+</actor>

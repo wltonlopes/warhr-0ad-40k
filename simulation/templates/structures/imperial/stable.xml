@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Comando Mecanizado (stable) -->
+<Entity parent="structures/rome/stable">
+  <Cost>
+    <BuildTime>60</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>100</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="27.0" depth="24.7"/>
+    <Height>13.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="25.0" depth="22.7"/>
+  </Obstruction>
+  <Health>
+    <Max>2800</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Comando Mecanizado</GenericName>
+    <SpecificName>Guarda Imperial</SpecificName>
+    <Tooltip>Treina os Cavaleiros da Morte de Krieg e os veículos leves: Sentinela, Chimera e Valkyrie.</Tooltip>
+    <Icon>structures/imperial/imperial_mechanized_command.png</Icon>
+    <Classes datatype="tokens">DowStable</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/imperial/squad_krieg_riders
+      units/imperial/sentinel
+      units/imperial/vehicle_chimera
+      units/imperial/aircraft_valkyrie
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>10</Bonus>
+  </Population>
+  <StatusBars>
+    <HeightOffset>16.0</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/imperial/stable.xml</Actor>
+    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

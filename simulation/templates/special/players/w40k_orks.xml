@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<Entity parent="template_player">
+  <Identity>
+    <Civ>w40k_orks</Civ>
+    <GenericName>Orks</GenericName>
+    <History>WAAAGH! Hordas verdes, armas barulhentas e sucata com rodas.</History>
+    <Icon>fps/emblems/orks.png</Icon>
+  </Identity>
+</Entity>

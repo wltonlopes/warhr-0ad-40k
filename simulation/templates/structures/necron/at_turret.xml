@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Pilone de Lança (at_turret) -->
+<Entity parent="structures/rome/tower_artillery">
+  <Cost>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>150</requisition>
+      <energy>80</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="10.0" depth="9.9"/>
+    <Height>11.2</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="8.0" depth="7.9"/>
+  </Obstruction>
+  <Health>
+    <Max>1000</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.45</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>necron</Civ>
+    <GenericName>Pilone de Lança</GenericName>
+    <SpecificName>Necrons</SpecificName>
+    <Tooltip>Defesa contra veículos.</Tooltip>
+    <Icon>structures/necron/necron_at_position.png</Icon>
+    <Classes datatype="tokens">DowAtTurret</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Attack>
+    <Ranged>
+      <AttackName>Arma antitanque</AttackName>
+      <Damage>
+        <Pierce>50</Pierce>
+        <Crush>30</Crush>
+      </Damage>
+      <Origin>
+        <X>0</X>
+        <Y>4</Y>
+        <Z>0</Z>
+      </Origin>
+      <MaxRange>85</MaxRange>
+      <MinRange>6</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>3500</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/gauss_bolt.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>280</Speed>
+        <Spread>1.4</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="4"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <BuildingAI>
+    <DefaultArrowCount>1</DefaultArrowCount>
+    <MaxArrowCount>2</MaxArrowCount>
+    <GarrisonArrowMultiplier>1</GarrisonArrowMultiplier>
+    <GarrisonArrowClasses>Infantry</GarrisonArrowClasses>
+  </BuildingAI>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/w40k/gauss.xml</attack_ranged>
+    </SoundGroups>
+  </Sound>
+  <GarrisonHolder>
+    <Max>2</Max>
+  </GarrisonHolder>
+  <StatusBars>
+    <HeightOffset>14.2</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/necron/at_turret.xml</Actor>
+    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
+  </VisualActor>
+</Entity>

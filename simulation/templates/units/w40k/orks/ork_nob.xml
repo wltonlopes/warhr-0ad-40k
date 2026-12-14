@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Nob Ork: O maior da turba: armadura de sucata, troféus e big choppa. -->
+<Entity parent="template_unit_champion_infantry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Big Choppa</AttackName>
+      <Damage>
+        <Hack>45</Hack>
+        <Crush>15</Crush>
+      </Damage>
+      <MaxRange>4.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1100</RepeatTime>
+    </Melee>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>10</BuildTime>
+    <Resources replace=""/>
+  </Cost>
+  <Health>
+    <Max>600</Max>
+  </Health>
+  <Identity>
+    <Civ>w40k_orks</Civ>
+    <GenericName>Nob Ork</GenericName>
+    <SpecificName>Orks</SpecificName>
+    <Tooltip>O maior da turba: armadura de sucata, troféus e big choppa.</Tooltip>
+    <Classes datatype="tokens">Orks</Classes>
+    <Icon>fps/emblems/orks.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Loot replace="">
+    <xp>80</xp>
+  </Loot>
+  <Promotion disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>10</Hack>
+        <Pierce>12</Pierce>
+        <Crush>4</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+      <attack_melee>actor/zombie/attack.xml</attack_melee>
+      <death>actor/zombie/death.xml</death>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>11.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/orks/ork_nob.xml</Actor>
+  </VisualActor>
+</Entity>

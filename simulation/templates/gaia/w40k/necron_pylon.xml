@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_maps.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="8.0" depth="8.0"/>
+    <Height>16.6</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Pilar de gauss adormecido</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="60" g="130" b="80"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="7.0" depth="7.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/necron/sentry_tower.xml</Actor>
+  </VisualActor>
+</Entity>

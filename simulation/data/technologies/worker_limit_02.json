@@ -1,0 +1,45 @@
+{
+	"genericName": "Companhia de Engenharia",
+	"description": "A engenharia passa a operar em nível de companhia.",
+	"cost": {
+		"requisition": 300,
+		"energy": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"tech": "worker_limit_01"
+			},
+			{
+				"any": [
+					{
+						"civ": "imperial"
+					},
+					{
+						"civ": "necron"
+					},
+					{
+						"civ": "tau"
+					}
+				]
+			}
+		]
+	},
+	"requirementsTooltip": "Requer a fase 2 e a tecnologia anterior.",
+	"icon": "architecture.png",
+	"researchTime": 40,
+	"tooltip": "Limite de trabalhadores +3 (passa a 10).",
+	"modifications": [
+		{
+			"value": "EntityLimits/Limits/Worker",
+			"add": 3
+		}
+	],
+	"affects": [
+		"Player"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

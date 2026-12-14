@@ -1,0 +1,41 @@
+{
+	"genericName": "Nível 3",
+	"specificName": {},
+	"description": "O Nível 3 libera as tropas de elite, o poder especial e a unidade suprema.",
+	"cost": {
+		"requisition": 800,
+		"energy": 600
+	},
+	"requirements": {
+		"entity": {
+			"class": "DowTierBuilding",
+			"number": 1
+		}
+	},
+	"requirementsTooltip": "Exige a estrutura de nível (Nível 2).",
+	"supersedes": "phase_town_generic",
+	"replaces": [
+		"phase_city"
+	],
+	"icon": "city_phase.png",
+	"researchTime": 70,
+	"tooltip": "Avança para o Nível 3.",
+	"modifications": [
+		{
+			"value": "Capturable/GarrisonRegenRate",
+			"add": 1,
+			"affects": "Structure"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.2,
+			"affects": "Structure"
+		},
+		{
+			"value": "TerritoryInfluence/Radius",
+			"multiply": 1.25,
+			"affects": "CivCentre"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_phase.xml"
+}

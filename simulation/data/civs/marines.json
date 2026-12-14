@@ -1,0 +1,98 @@
+{
+	"Code": "marines",
+	"Culture": "w40k",
+	"Name": "Space Marines",
+	"Region": "Imperium",
+	"Emblem": "session/portraits/emblems/emblem_marines.png",
+	"History": "Os Anjos da Morte do Imperador: super-soldados em armadura energizada, poucos e devastadores. Chegam do céu em cápsulas e não conhecem o medo.",
+	"Music": [
+		{
+			"File": "w40k/Crusade.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Gregorian_Chant.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Five_Armies.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Clash_Defiant.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "E Eles Não Conhecerão o Medo",
+			"History": "",
+			"Description": "Esquadrões pequenos e muito resistentes; a moral quase não quebra."
+		},
+		{
+			"Name": "Assalto Orbital",
+			"History": "",
+			"Description": "Cápsulas de desembarque com esquadras táticas e o Bombardeio Orbital."
+		}
+	],
+	"WallSets": [],
+	"StartEntities": [
+		{
+			"Template": "structures/marines/hq"
+		},
+		{
+			"Template": "units/marines/builder"
+		},
+		{
+			"Template": "units/marines/squad_tactical"
+		}
+	],
+	"AINames": [
+		"Ultramarines",
+		"Blood Angels",
+		"Salamanders",
+		"Dark Angels",
+		"Space Wolves",
+		"Imperial Fists"
+	],
+	"SkirmishReplacements": {
+		"skirmish/structures/default_civil_centre": "structures/marines/hq",
+		"skirmish/units/default_support_female_citizen": "units/marines/builder",
+		"skirmish/units/default_support_civilian": "",
+		"skirmish/units/default_infantry_melee_b": "units/marines/squad_tactical",
+		"skirmish/units/default_infantry_ranged_b": "",
+		"skirmish/units/default_cavalry": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/structures/default_house_10": "",
+		"skirmish/structures/default_house_5": "",
+		"skirmish/structures/default_corral": "",
+		"skirmish/structures/default_fortress": "",
+		"skirmish/structures/default_market": "",
+		"skirmish/structures/default_temple": "",
+		"skirmish/structures/default_wall_gate": "",
+		"skirmish/structures/default_wall_long": "",
+		"skirmish/structures/default_wall_medium": "",
+		"skirmish/structures/default_wall_short": "",
+		"skirmish/structures/default_wall_tower": "",
+		"skirmish/structures/default_wonder": "",
+		"skirmish/structures/default_farmstead": "",
+		"skirmish/structures/default_storehouse": "",
+		"skirmish/structures/default_dock": "",
+		"skirmish/structures/default_barracks": "structures/marines/barracks"
+	},
+	"SelectableInGameSetup": true
+}

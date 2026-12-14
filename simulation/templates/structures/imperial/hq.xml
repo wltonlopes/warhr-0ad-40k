@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Quartel-General (hq) -->
+<Entity parent="structures/rome/civil_centre">
+  <Cost>
+    <BuildTime>150</BuildTime>
+    <Resources replace="">
+      <requisition>1200</requisition>
+      <energy>400</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="35.4" depth="41.0"/>
+    <Height>13.4</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="33.4" depth="39.0"/>
+  </Obstruction>
+  <Health>
+    <Max>5000</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Quartel-General</GenericName>
+    <SpecificName>Guarda Imperial</SpecificName>
+    <Tooltip>Quartel-General: treina o Tecnossacerdote e pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
+    <Icon>structures/imperial/imperial_civil_centre.png</Icon>
+    <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowHq</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <ResourceTrickle>
+    <Rates>
+      <requisition>2.0</requisition>
+    </Rates>
+    <Interval>1000</Interval>
+  </ResourceTrickle>
+  <ResourceDropsite disable=""/>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      phase_town_{civ}
+      phase_city_{civ}
+      unlock_shared_los
+    </Technologies>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/imperial/builder
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>40</Bonus>
+  </Population>
+  <StatusBars>
+    <HeightOffset>16.4</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/imperial/hq.xml</Actor>
+    <FoundationActor>structures/fndn_8x8.xml</FoundationActor>
+  </VisualActor>
+</Entity>

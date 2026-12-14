@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Torre de Bólter Pesado (turret) -->
+<Entity parent="structures/rome/sentry_tower">
+  <Cost>
+    <BuildTime>30</BuildTime>
+    <Resources replace="">
+      <requisition>100</requisition>
+      <energy>30</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="11.0" depth="8.7"/>
+    <Height>6.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="9.0" depth="6.7"/>
+  </Obstruction>
+  <Health>
+    <Max>900</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>marines</Civ>
+    <GenericName>Torre de Bólter Pesado</GenericName>
+    <SpecificName>Space Marines</SpecificName>
+    <Tooltip>Defesa contra infantaria.</Tooltip>
+    <Icon>structures/imperial/imperial_sentry_tower.png</Icon>
+    <Classes datatype="tokens">DowTurret</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Attack>
+    <Ranged>
+      <AttackName>Arma pesada</AttackName>
+      <Damage>
+        <Pierce>12</Pierce>
+        <Crush>2</Crush>
+      </Damage>
+      <Origin>
+        <X>0</X>
+        <Y>4</Y>
+        <Z>0</Z>
+      </Origin>
+      <MaxRange>70</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>600</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>260</Speed>
+        <Spread>1.6</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="4"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <BuildingAI>
+    <DefaultArrowCount>2</DefaultArrowCount>
+    <MaxArrowCount>4</MaxArrowCount>
+    <GarrisonArrowMultiplier>1</GarrisonArrowMultiplier>
+    <GarrisonArrowClasses>Infantry</GarrisonArrowClasses>
+  </BuildingAI>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/machine_gun.xml</attack_ranged>
+    </SoundGroups>
+  </Sound>
+  <GarrisonHolder>
+    <Max>2</Max>
+  </GarrisonHolder>
+  <Upgrade disable=""/>
+  <StatusBars>
+    <HeightOffset>9.0</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/marines/turret.xml</Actor>
+    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Estilos de texto das telas do modo batalha (vieram do menu do mars_wars;
+     os nomes "Mars*" ficaram para não mexer nos XML das telas). -->
+<styles>
+	<style name="MarsTitle"
+		font="sans-bold-24"
+		textcolor="245 240 232"
+		text_align="left"
+		text_valign="center"
+	/>
+
+	<style name="MarsSubtitle"
+		font="sans-13"
+		textcolor="200 190 110"
+		text_align="left"
+		text_valign="top"
+	/>
+
+	<style name="MarsSmallText"
+		font="sans-12"
+		textcolor="200 196 188"
+		text_align="left"
+		text_valign="center"
+	/>
+</styles>

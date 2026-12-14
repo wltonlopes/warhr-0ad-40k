@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Ninho de Canhão -->
+<Entity parent="template_structure">
+  <Attack>
+    <Ranged>
+      <AttackName>Canhão</AttackName>
+      <Damage>
+        <Pierce>25</Pierce>
+        <Crush>40</Crush>
+      </Damage>
+      <MaxRange>90</MaxRange>
+      <MinRange>10</MinRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>4000</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_cannon.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/cannon_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.8</ImpactAnimationLifetime>
+        <Speed>200</Speed>
+        <Spread>2</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="4"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>5</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Crush>30</Crush>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <BuildingAI>
+    <DefaultArrowCount>1</DefaultArrowCount>
+    <GarrisonArrowMultiplier>0</GarrisonArrowMultiplier>
+    <GarrisonArrowClasses>Infantry</GarrisonArrowClasses>
+  </BuildingAI>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <Health>
+    <Max>1500</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_6x6</SpawnEntityOnDeath>
+  </Health>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>40</Hack>
+        <Pierce>50</Pierce>
+        <Crush>10</Crush>
+        <Fire>30</Fire>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Capturable disable=""/>
+  <Decay disable=""/>
+  <Footprint>
+    <Square width="11.0" depth="8.9"/>
+    <Height>6.6</Height>
+  </Footprint>
+  <Identity>
+    <Civ>w40k_marines</Civ>
+    <GenericName>Ninho de Canhão</GenericName>
+    <Classes datatype="tokens">Defensive Tower</Classes>
+    <Icon>fps/emblems/marines.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="10.0" depth="7.9"/>
+  </Obstruction>
+  <Repairable disable=""/>
+  <VisualActor>
+    <Actor>structures/imperial/at_position.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Senhor Necron: Nobre necron com a gadanha de guerra. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Cajado de Luz</AttackName>
+      <Damage>
+        <Pierce>26</Pierce>
+        <Fire>8</Fire>
+      </Damage>
+      <MaxRange>80</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>250</PrepareTime>
+      <RepeatTime>900</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/gauss_bolt.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.8</ImpactAnimationLifetime>
+        <Speed>300</Speed>
+        <Spread>1.3</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="4"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>3</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Fire>8</Fire>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Gadanha de Guerra</AttackName>
+      <Damage>
+        <Hack>80</Hack>
+        <Pierce>20</Pierce>
+      </Damage>
+      <MaxRange>5.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1300</RepeatTime>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>3</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Hack>30</Hack>
+        </Damage>
+      </Splash>
+    </Melee>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>10</BuildTime>
+    <Resources replace=""/>
+  </Cost>
+  <Health>
+    <Max>1200</Max>
+  </Health>
+  <Identity>
+    <Civ>w40k_necron</Civ>
+    <GenericName>Senhor Necron</GenericName>
+    <SpecificName>Dinastias Necron</SpecificName>
+    <Tooltip>Nobre necron com a gadanha de guerra.</Tooltip>
+    <Classes datatype="tokens">Necron</Classes>
+    <Icon>fps/emblems/necron.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Loot replace="">
+    <xp>300</xp>
+  </Loot>
+  <Promotion disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>8</Hack>
+        <Pierce>16</Pierce>
+        <Crush>6</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/w40k/gauss.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>8.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/necron/lord.xml</Actor>
+  </VisualActor>
+</Entity>

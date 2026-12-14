@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Ruína de Quartel -->
+<Entity parent="template_structure">
+  <Health disable=""/>
+  <Resistance disable=""/>
+  <Loot disable=""/>
+  <StatusBars disable=""/>
+  <Capturable disable=""/>
+  <Decay disable=""/>
+  <Footprint>
+    <Square width="28.8" depth="29.0"/>
+    <Height>19.5</Height>
+  </Footprint>
+  <Identity>
+    <Civ>w40k_imperial</Civ>
+    <GenericName>Ruína de Quartel</GenericName>
+    <Classes datatype="tokens">Ruin</Classes>
+    <Icon>fps/emblems/imperial.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="27.8" depth="28.0"/>
+  </Obstruction>
+  <Repairable disable=""/>
+  <VisualActor>
+    <Actor>structures/imperial/barracks.xml</Actor>
+  </VisualActor>
+</Entity>

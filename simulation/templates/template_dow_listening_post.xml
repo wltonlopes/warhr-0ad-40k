@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Posto de Escuta: o ponto estratégico promovido. Rende mais Requisição e
+     se defende; não pode ser capturado. Destruído, o ponto volta ao mapa,
+     neutro (DowListeningPost). -->
+<Entity parent="template_structure">
+  <Auras disable=""/>
+  <BuildRestrictions disable=""/>
+  <Capturable disable=""/>
+  <Cost>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>120</requisition>
+      <energy>20</energy>
+    </Resources>
+  </Cost>
+  <DowListeningPost>
+    <Point>special/dow/strategic_point</Point>
+  </DowListeningPost>
+  <Footprint replace="">
+    <Circle radius="4.0"/>
+    <Height>10.0</Height>
+  </Footprint>
+  <GarrisonHolder disable=""/>
+  <Health>
+    <Max>1500</Max>
+  </Health>
+  <Identity>
+    <Classes datatype="tokens" replace="">StrategicPoint ListeningPost Structure</Classes>
+    <VisibleClasses datatype="tokens" replace="">ListeningPost</VisibleClasses>
+    <Tooltip>Rende 2 de Requisição por segundo e atira em quem chega perto. +5 de população. Destruído, o ponto volta a ser neutro.</Tooltip>
+    <Undeletable>true</Undeletable>
+    <Requirements disable=""/>
+  </Identity>
+  <Obstruction>
+    <Static width="3.0" depth="3.0"/>
+  </Obstruction>
+  <Population>
+    <Bonus>5</Bonus>
+  </Population>
+  <ResourceTrickle>
+    <Rates>
+      <requisition>2.0</requisition>
+    </Rates>
+    <Interval>1000</Interval>
+  </ResourceTrickle>
+  <StatusBars>
+    <HeightOffset>12.0</HeightOffset>
+  </StatusBars>
+  <TerritoryDecay disable=""/>
+  <TerritoryInfluence>
+    <Root>false</Root>
+    <Radius>30</Radius>
+    <Weight>30000</Weight>
+  </TerritoryInfluence>
+  <Vision>
+    <Range>60</Range>
+  </Vision>
+</Entity>

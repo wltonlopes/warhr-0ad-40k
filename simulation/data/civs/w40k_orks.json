@@ -1,0 +1,49 @@
+{
+	"Code": "w40k_orks",
+	"Culture": "w40k_orks",
+	"Name": "Orks",
+	"Emblem": "fps/emblems/orks.png",
+	"History": "WAAAGH! Hordas verdes, armas barulhentas e sucata com rodas.",
+	"Music": [
+		{
+			"File": "w40k/Rites.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Dark_Times.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Five_Armies.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Black_Vortex.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Volatile_Reaction.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Clash_Defiant.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [],
+	"WallSets": [],
+	"StartEntities": [],
+	"AINames": [
+		"Chefão de Guerra"
+	],
+	"SkirmishReplacements": {},
+	"SelectableInGameSetup": false
+}

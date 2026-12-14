@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Salão dos Guerreiros (barracks) -->
+<Entity parent="structures/rome/barracks">
+  <Cost>
+    <BuildTime>36</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="29.0" depth="27.8"/>
+    <Height>18.8</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="27.0" depth="25.8"/>
+  </Obstruction>
+  <Health>
+    <Max>2500</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>1.6</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>dark_eldar</Civ>
+    <GenericName>Salão dos Guerreiros</GenericName>
+    <SpecificName>Eldar Sombrios</SpecificName>
+    <Tooltip>Treina os esquadrões de infantaria.</Tooltip>
+    <Icon>structures/dark_eldar/dark_eldar_barracks.png</Icon>
+    <Classes datatype="tokens">BattalionResupplyPoint DowSummoned DowBarracks</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/dark_eldar/squad_kabalites
+      units/dark_eldar/squad_wyches
+      units/dark_eldar/squad_incubi
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <AirSupportProvider>
+    <tunnel>
+      <Cooldown>150</Cooldown>
+      <Template>special/dow/webway_exit</Template>
+      <Battalion datatype="tokens">units/dark_eldar/squad_kabalites units/dark_eldar/squad_wyches</Battalion>
+      <MinDistanceFromEnemyStructures>40</MinDistanceFromEnemyStructures>
+      <Name>Portal da Cidade Sombria</Name>
+      <Tooltip>Um portal se abre no ponto escolhido e dele salta um esquadrão.</Tooltip>
+    </tunnel>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>21.8</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/dark_eldar/barracks.xml</Actor>
+    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
+  </VisualActor>
+</Entity>

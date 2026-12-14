@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Cápsula de fuga Lucisus (refs/lucisus-escape-pod-green-variant.zip).
+     Malha e textura: tools/models/export_models.py (escape_pod). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant name="Base">
+			<mesh>props/imperial/escape_pod.dae</mesh>
+			<textures>
+				<texture file="props/imperial/escape_pod.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

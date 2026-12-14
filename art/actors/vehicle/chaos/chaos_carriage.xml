@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Carruagem assombrada (refs/tripo_convert_5aadccb2-*.zip). Ainda sem unidade. Malha e textura: tools/models/export_models.py. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>vehicle/chaos/chaos_carriage.dae</mesh>
+			<textures>
+				<texture file="vehicle/chaos/chaos_carriage.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant name="Walk">
+			<props>
+				<prop actor="particle/dust_cav.xml" attachpoint="w_01"/>
+				<prop actor="particle/dust_cav.xml" attachpoint="w_02"/>
+			</props>
+		</variant>
+		<variant name="Run">
+			<props>
+				<prop actor="particle/dust_cav.xml" attachpoint="w_01"/>
+				<prop actor="particle/dust_cav.xml" attachpoint="w_02"/>
+			</props>
+		</variant>
+		<variant name="death">
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+				<prop actor="particle/flame_med.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

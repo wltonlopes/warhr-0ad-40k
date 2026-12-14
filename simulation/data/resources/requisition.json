@@ -1,0 +1,16 @@
+{
+	"code": "requisition",
+	"name": "Requisição",
+	"description": "Vem com o tempo do Centro de Comando e dos pontos de controle, e do espólio das unidades inimigas destruídas.",
+	"order": 1,
+	"subtypes": {
+		"supplies": "Suprimentos"
+	},
+	"properties": [
+		"barterable",
+		"tradable",
+		"tributable"
+	],
+	"truePrice": 100,
+	"aiAnalysisInfluenceGroup": "sparse"
+}

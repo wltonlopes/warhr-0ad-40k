@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Câmara Canóptica (stable) -->
+<Entity parent="structures/rome/stable">
+  <Cost>
+    <BuildTime>60</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>100</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="26.9" depth="27.0"/>
+    <Height>28.2</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="24.9" depth="25.0"/>
+  </Obstruction>
+  <Health>
+    <Max>2800</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.45</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>necron</Civ>
+    <GenericName>Câmara Canóptica</GenericName>
+    <SpecificName>Necrons</SpecificName>
+    <Tooltip>Treina veículos e andadores.</Tooltip>
+    <Icon>structures/necron/necron_stable.png</Icon>
+    <Classes datatype="tokens">DowStable</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/necron/tomb_spyder
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>10</Bonus>
+  </Population>
+  <StatusBars>
+    <HeightOffset>31.2</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/necron/stable.xml</Actor>
+    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

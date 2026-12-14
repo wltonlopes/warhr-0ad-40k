@@ -1,0 +1,97 @@
+{
+	"Code": "eldar",
+	"Culture": "w40k",
+	"Name": "Eldar",
+	"Region": "Xenos",
+	"Emblem": "session/portraits/emblems/emblem_eldar.png",
+	"History": "Os Aeldari dos mundos-nave: uma raça antiga e moribunda que luta com graça e precisão. As estruturas chegam pela Teia, invocadas pelos Cantores dos Ossos.",
+	"Music": [
+		{
+			"File": "w40k/Rites.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Crypto.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Mechanolith.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Lightless_Dawn.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Black_Vortex.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "Portais da Teia",
+			"History": "",
+			"Description": "As estruturas são invocadas: chegam quase prontas, sem precisar do construtor."
+		},
+		{
+			"Name": "Templos de Aspecto",
+			"History": "",
+			"Description": "Esquadrões pequenos e especializados."
+		}
+	],
+	"WallSets": [],
+	"StartEntities": [
+		{
+			"Template": "structures/eldar/hq"
+		},
+		{
+			"Template": "units/eldar/builder"
+		},
+		{
+			"Template": "units/eldar/squad_guardians"
+		}
+	],
+	"AINames": [
+		"Ulthwé",
+		"Biel-Tan",
+		"Saim-Hann",
+		"Iyanden",
+		"Alaitoc"
+	],
+	"SkirmishReplacements": {
+		"skirmish/structures/default_civil_centre": "structures/eldar/hq",
+		"skirmish/units/default_support_female_citizen": "units/eldar/builder",
+		"skirmish/units/default_support_civilian": "",
+		"skirmish/units/default_infantry_melee_b": "units/eldar/squad_guardians",
+		"skirmish/units/default_infantry_ranged_b": "",
+		"skirmish/units/default_cavalry": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/structures/default_house_10": "",
+		"skirmish/structures/default_house_5": "",
+		"skirmish/structures/default_corral": "",
+		"skirmish/structures/default_fortress": "",
+		"skirmish/structures/default_market": "",
+		"skirmish/structures/default_temple": "",
+		"skirmish/structures/default_wall_gate": "",
+		"skirmish/structures/default_wall_long": "",
+		"skirmish/structures/default_wall_medium": "",
+		"skirmish/structures/default_wall_short": "",
+		"skirmish/structures/default_wall_tower": "",
+		"skirmish/structures/default_wonder": "",
+		"skirmish/structures/default_farmstead": "",
+		"skirmish/structures/default_storehouse": "",
+		"skirmish/structures/default_dock": "",
+		"skirmish/structures/default_barracks": "structures/eldar/barracks"
+	},
+	"SelectableInGameSetup": true
+}

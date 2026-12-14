@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Tecnossacerdote: Sacerdote do Deus-Máquina: ergue e repara as obras da Guarda. -->
+<Entity parent="template_unit_support_civilian">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Pistola</AttackName>
+      <Damage>
+        <Pierce>6</Pierce>
+      </Damage>
+      <MaxRange>40</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/las_bolt.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>260</Speed>
+        <Spread>1.8</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>15</BuildTime>
+    <Resources replace="">
+      <requisition>60</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Builder>
+    <Rate>1.0</Rate>
+    <Entities datatype="tokens" replace="">
+      structures/imperial/hq
+      structures/imperial/barracks
+      structures/imperial/generator
+      structures/imperial/thermo
+      structures/imperial/armory
+      structures/imperial/stable
+      structures/imperial/arsenal
+      structures/imperial/turret
+      structures/imperial/at_turret
+      structures/imperial/fortress
+    </Entities>
+  </Builder>
+  <TrainingRestrictions>
+    <Category>Worker</Category>
+  </TrainingRestrictions>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>240</Max>
+  </Health>
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Tecnossacerdote</GenericName>
+    <SpecificName>Guarda Imperial</SpecificName>
+    <Tooltip>Sacerdote do Deus-Máquina: ergue e repara as obras da Guarda.</Tooltip>
+    <Icon>w40k/astra_inf/enginseer.png</Icon>
+    <Classes datatype="tokens">Worker DowBuilder</Classes>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>6</Hack>
+        <Pierce>8</Pierce>
+        <Crush>4</Crush>
+        <Fire>4</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/w40k/lasgun.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>9.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <ResourceGatherer disable=""/>
+  <VisualActor>
+    <Actor>units/w40k/imperial/techpriest.xml</Actor>
+  </VisualActor>
+</Entity>

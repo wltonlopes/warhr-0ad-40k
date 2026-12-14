@@ -1,0 +1,19 @@
+{
+	"settings": {
+		"Name": "Colmeia em Ruínas",
+		"Script": "w40k/hive_ruins.js",
+		"Description": "Necromunda — Os níveis inferiores de uma cidade-colmeia que desabou. Quarteirões de escombros, catedrais partidas e avenidas que viram corredores de morte.",
+		"Preview": "w40k/hive_ruins.png",
+		"Keywords": [
+			"w40k"
+		],
+		"CircularMap": true,
+		"PlayerPlacements": [
+			"circle",
+			"river",
+			"groupedLines",
+			"randomGroup",
+			"stronghold"
+		]
+	}
+}

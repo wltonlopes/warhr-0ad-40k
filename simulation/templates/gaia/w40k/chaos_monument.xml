@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_maps.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="16.0" depth="11.1"/>
+    <Height>12.8</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Altar profano</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="130" g="40" b="40"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="15.0" depth="10.1"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/chaos/monument.xml</Actor>
+  </VisualActor>
+</Entity>

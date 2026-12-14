@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Efeito de invocação sobre a planta de uma estrutura invocada (Eldar,
+     Eldar Sombrios, Caos): criado e removido por ZZ_DowAutoBuild.js. -->
+<Entity parent="special/actor">
+  <VisualActor>
+    <Actor>props/special/dow/warp_in.xml</Actor>
+  </VisualActor>
+</Entity>

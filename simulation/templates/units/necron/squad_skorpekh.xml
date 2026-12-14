@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Destruidores Skorpekh -->
+<Entity parent="dow_squad|units/necron/skorpekh">
+  <Cost>
+    <Population>4</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>320</requisition>
+      <energy>120</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/necron/member_skorpekh:2</MemberTemplates>
+    <InitialMembers>1</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/necron/member_skorpekh</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Destruidores Skorpekh</GenericName>
+    <SpecificName>Necrons</SpecificName>
+    <Tooltip>Destruidores que vivem para matar: corpo a corpo rápido e devastador. Começa com 2, cresce até 3: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>w40k/necrons/r2c3.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

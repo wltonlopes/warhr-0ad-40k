@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Ruína de Arcologia -->
+<Entity parent="template_structure">
+  <Health disable=""/>
+  <Resistance disable=""/>
+  <Loot disable=""/>
+  <StatusBars disable=""/>
+  <Capturable disable=""/>
+  <Decay disable=""/>
+  <Footprint>
+    <Square width="35.4" depth="41.0"/>
+    <Height>13.4</Height>
+  </Footprint>
+  <Identity>
+    <Civ>w40k_imperial</Civ>
+    <GenericName>Ruína de Arcologia</GenericName>
+    <Classes datatype="tokens">Ruin</Classes>
+    <Icon>fps/emblems/imperial.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="34.4" depth="40.0"/>
+  </Obstruction>
+  <Repairable disable=""/>
+  <VisualActor>
+    <Actor>structures/imperial/civil_centre.xml</Actor>
+  </VisualActor>
+</Entity>

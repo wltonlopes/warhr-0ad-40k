@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nob Ork (modelo Tripo do usuário em pose T, tools/rig/rig_infantry.py ork_nob; polígonos e textura originais). Esqueleto do Exterminador (1,4), animações de espada. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/terminator/sword_2h/relax.xml">
+			<mesh>skeletal/orks/ork_nob.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_orks_big_choppa.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/orks/ork_nob.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/terminator/sword_2h/ready.xml" name="ready"/>
+		<variant file="biped/terminator/attack_capture.xml"/>
+		<variant file="biped/terminator/build.xml"/>
+		<variant file="biped/terminator/death_infantry.xml"/>
+		<variant file="biped/terminator/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

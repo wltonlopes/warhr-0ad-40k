@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Construtor Canóptico: Desperta as estruturas da rocha. -->
+<Entity parent="template_unit_support_civilian">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Esfolador gauss</AttackName>
+      <Damage>
+        <Pierce>8</Pierce>
+      </Damage>
+      <MaxRange>50</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>1300</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/gauss_bolt.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>280</Speed>
+        <Spread>1.4</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>15</BuildTime>
+    <Resources replace="">
+      <requisition>60</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Builder>
+    <Rate>1.0</Rate>
+    <Entities datatype="tokens" replace="">
+      structures/necron/hq
+      structures/necron/barracks
+      structures/necron/generator
+      structures/necron/thermo
+      structures/necron/armory
+      structures/necron/stable
+      structures/necron/arsenal
+      structures/necron/turret
+      structures/necron/at_turret
+      structures/necron/fortress
+    </Entities>
+  </Builder>
+  <TrainingRestrictions>
+    <Category>Worker</Category>
+  </TrainingRestrictions>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>300</Max>
+    <RegenRate>1.0</RegenRate>
+  </Health>
+  <Identity>
+    <Civ>necron</Civ>
+    <GenericName>Construtor Canóptico</GenericName>
+    <SpecificName>Necrons</SpecificName>
+    <Tooltip>Desperta as estruturas da rocha.</Tooltip>
+    <Icon>w40k/necrons/r2c0.png</Icon>
+    <Classes datatype="tokens">Necron</Classes>
+    <Classes datatype="tokens">Worker DowBuilder</Classes>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>8</Hack>
+        <Pierce>10</Pierce>
+        <Crush>6</Crush>
+        <Fire>6</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/w40k/gauss.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>9.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <ResourceGatherer disable=""/>
+  <VisualActor>
+    <Actor>units/w40k/necron/warrior.xml</Actor>
+  </VisualActor>
+</Entity>

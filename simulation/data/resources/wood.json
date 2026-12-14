@@ -1,0 +1,14 @@
+{
+	"code": "wood",
+	"name": "Wood",
+	"description": "Cut down from trees or groves.",
+	"order": 11,
+	"subtypes": {
+		"tree": "Tree",
+		"ruins": "Ruins"
+	},
+	"properties": [],
+	"truePrice": 100,
+	"aiAnalysisInfluenceGroup": "abundant",
+	"showInTopPanel": false
+}

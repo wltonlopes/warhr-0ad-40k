@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Aeronave do apoio aéreo: só visual, cruza o céu (FpsMission a move e apaga). -->
+<Entity parent="special/w40k/fx_grenade">
+  <Position>
+    <TurnRate>100.0</TurnRate>
+  </Position>
+  <VisualActor>
+    <Actor>vehicle/imperial/valkyrie.xml</Actor>
+  </VisualActor>
+</Entity>

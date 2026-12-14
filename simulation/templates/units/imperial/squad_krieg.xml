@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Granadeiros de Krieg -->
+<Entity parent="dow_squad|units/imperial/krieg">
+  <Cost>
+    <Population>9</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>260</requisition>
+      <energy>40</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/imperial/member_krieg:5 units/imperial/member_krieg_flamer:2</MemberTemplates>
+    <InitialMembers>3</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/imperial/member_krieg units/imperial/member_krieg_flamer</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Granadeiros de Krieg</GenericName>
+    <SpecificName>Guarda Imperial</SpecificName>
+    <Tooltip>Fuzis infernais, carapaça e lança-chamas: a tropa de choque da Guarda. Começa com 4, cresce até 8: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>w40k/astra_inf/r1c3.png</Icon>
+    <SelectionGroupName/>
+    <Requirements disable=""/>
+  </Identity>
+</Entity>

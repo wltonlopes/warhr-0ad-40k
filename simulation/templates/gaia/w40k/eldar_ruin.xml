@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_maps.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="15.5" depth="16.0"/>
+    <Height>11.1</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Santuário eldar em ruínas</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="90" g="120" b="160"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="14.5" depth="15.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/eldar/comms_centre.xml</Actor>
+  </VisualActor>
+</Entity>

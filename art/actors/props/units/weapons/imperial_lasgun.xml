@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Lasgun padrão do Astra Militarum. Cano para -Y, origem na empunhadura
+     (attachpoint weapon_R); pontos prop_shoot e prop_projectile na boca do cano.
+     Malha e textura: tools/models/export_models.py (refs/40k-lasgun.zip). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/imperial/lasgun.dae</mesh>
+			<textures>
+				<texture file="props/imperial/lasgun.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

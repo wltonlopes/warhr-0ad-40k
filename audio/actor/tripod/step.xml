@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<SoundGroup>
+	<Gain>0.7</Gain>
+	<Priority>50</Priority>
+	<ConeGain>1</ConeGain>
+	<Looping>0</Looping>
+	<RandOrder>1</RandOrder>
+	<RandGain>1</RandGain>
+	<GainUpper>0.7</GainUpper>
+	<GainLower>0.59</GainLower>
+	<RandPitch>1</RandPitch>
+	<PitchUpper>1.05</PitchUpper>
+	<PitchLower>0.92</PitchLower>
+	<Threshold>4</Threshold>
+	<Path>audio/actor/tripod</Path>
+	<Sound>step_1.ogg</Sound>
+	<Sound>step_2.ogg</Sound>
+	<Sound>step_3.ogg</Sound>
+	<Sound>step_4.ogg</Sound>
+</SoundGroup>

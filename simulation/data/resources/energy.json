@@ -1,0 +1,16 @@
+{
+	"code": "energy",
+	"name": "Energia",
+	"description": "Gerada pelos Armazéns de Suprimentos.",
+	"order": 2,
+	"subtypes": {
+		"power": "Energia"
+	},
+	"properties": [
+		"barterable",
+		"tradable",
+		"tributable"
+	],
+	"truePrice": 100,
+	"aiAnalysisInfluenceGroup": "sparse"
+}

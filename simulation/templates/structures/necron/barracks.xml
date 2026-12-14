@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Câmara de Despertar (barracks) -->
+<Entity parent="structures/rome/barracks">
+  <Cost>
+    <BuildTime>45</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="23.0" depth="22.9"/>
+    <Height>29.7</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="21.0" depth="20.9"/>
+  </Obstruction>
+  <Health>
+    <Max>2500</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.45</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>necron</Civ>
+    <GenericName>Câmara de Despertar</GenericName>
+    <SpecificName>Necrons</SpecificName>
+    <Tooltip>Treina os esquadrões de infantaria.</Tooltip>
+    <Icon>structures/necron/necron_barracks.png</Icon>
+    <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/necron/squad_warriors
+      units/necron/squad_flayed
+      units/necron/squad_skorpekh
+      units/necron/squad_immortals
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <AirSupportProvider>
+    <tunnel>
+      <Cooldown>120</Cooldown>
+      <Template>special/necron/tomb_exit</Template>
+      <Battalion datatype="tokens">units/necron/squad_warriors units/necron/squad_immortals</Battalion>
+      <MinDistanceFromEnemyStructures>40</MinDistanceFromEnemyStructures>
+      <Name>Despertar das Tumbas</Name>
+      <Tooltip>Uma tumba se abre no ponto escolhido e dela emerge uma falange.</Tooltip>
+    </tunnel>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>32.7</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/necron/barracks.xml</Actor>
+    <FoundationActor>structures/fndn_4x4.xml</FoundationActor>
+  </VisualActor>
+</Entity>

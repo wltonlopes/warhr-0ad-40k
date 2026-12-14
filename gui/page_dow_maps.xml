@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Seletor de campos de batalha (warhr): aberto pela prévia do mapa na
+     configuração da partida; devolve o arquivo do mapa (ou "random"). -->
+<page>
+	<include>common/modern/setup.xml</include>
+	<include>common/modern/styles.xml</include>
+	<include>common/modern/sprites.xml</include>
+	<include>common/setup.xml</include>
+	<include>common/sprites.xml</include>
+	<include>common/styles.xml</include>
+	<include>dow_ui/sprites.xml</include>
+	<include>dow_maps/dow_maps.xml</include>
+</page>

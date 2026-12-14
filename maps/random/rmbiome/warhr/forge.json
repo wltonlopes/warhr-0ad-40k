@@ -1,0 +1,75 @@
+{
+	"Description": {
+		"Title": "Mundo-Forja",
+		"Description": "Gerado por tools/dow/gen_maps.py"
+	},
+	"Environment": {
+		"SkySet": "fog",
+		"SunColor": {
+			"r": 1.0,
+			"g": 0.6,
+			"b": 0.35
+		},
+		"SunElevation": 0.45,
+		"SunRotation": -0.6,
+		"AmbientColor": {
+			"r": 0.3,
+			"g": 0.24,
+			"b": 0.22
+		},
+		"Water": {
+			"WaterBody": {
+				"Color": {
+					"r": 0.05,
+					"g": 0.04,
+					"b": 0.03
+				},
+				"Tint": {
+					"r": 0.1,
+					"g": 0.08,
+					"b": 0.05
+				},
+				"Murkiness": 0.99,
+				"Waviness": 2
+			}
+		},
+		"Fog": {
+			"FogThickness": 0.35,
+			"FogFactor": 0.005,
+			"FogColor": {
+				"r": 0.38,
+				"g": 0.28,
+				"b": 0.22
+			}
+		},
+		"Postproc": {
+			"PostprocEffect": "hdr",
+			"Saturation": 0.65,
+			"Contrast": 1.2,
+			"Bloom": 0.25
+		}
+	},
+	"Terrains": {
+		"mainTerrain": [
+			"india_mud_01",
+			"desert_dirt_persia_rocky",
+			"medit_road_broken"
+		],
+		"tier1Terrain": "medit_city_pavement",
+		"tier2Terrain": "desert_dirt_rocks_3",
+		"tier3Terrain": "dirt_burned",
+		"cliff": [
+			"cliff volcanic coarse",
+			"cliff_darkgray"
+		],
+		"road": "medit_road_broken",
+		"roadWild": "desert_dirt_persia_rocky",
+		"crater": "dirt_burned",
+		"pavement": "medit_city_pavement",
+		"water": "dirt_burned"
+	},
+	"Gaia": {
+		"tree1": "gaia/tree/pine_black_dead",
+		"tree2": "gaia/tree/bush_badlands"
+	}
+}

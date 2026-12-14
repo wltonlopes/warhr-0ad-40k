@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Monólito: Fortaleza voadora com o raio mortal. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Raio Mortal</AttackName>
+      <Damage>
+        <Pierce>40</Pierce>
+        <Fire>40</Fire>
+      </Damage>
+      <MaxRange>100</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>250</PrepareTime>
+      <RepeatTime>3000</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/gauss_bolt.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/cannon_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.8</ImpactAnimationLifetime>
+        <Speed>400</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="10"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>6</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Fire>30</Fire>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Human Structure</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>10</BuildTime>
+    <Resources replace=""/>
+  </Cost>
+  <Health>
+    <Max>4000</Max>
+  </Health>
+  <Identity>
+    <Civ>w40k_necron</Civ>
+    <GenericName>Monólito</GenericName>
+    <SpecificName>Dinastias Necron</SpecificName>
+    <Tooltip>Fortaleza voadora com o raio mortal.</Tooltip>
+    <Classes datatype="tokens">Necron Mechanical</Classes>
+    <Icon>fps/emblems/necron.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Loot replace="">
+    <xp>900</xp>
+  </Loot>
+  <Promotion disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>30</Hack>
+        <Pierce>30</Pierce>
+        <Crush>14</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/w40k/gauss.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>5.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Position>
+    <Anchor>roll</Anchor>
+  </Position>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/necron/monolith.xml</Actor>
+  </VisualActor>
+</Entity>

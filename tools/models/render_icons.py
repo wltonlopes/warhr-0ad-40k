@@ -1,0 +1,144 @@
+"""Retratos (ícones) das unidades e construções exportadas: reimporta cada
+.dae de art/meshes (com a textura e a torre no lugar, como em
+preview_models.py) e grava uma imagem 256 x 256 com fundo transparente em
+art/textures/ui/session/portraits/<units|structures>/<civ>/<nome>.png.
+
+Os soldados saem do peito para cima, como os retratos do jogo; o resto,
+inteiro, visto de 3/4 pela frente.
+
+Uso (na pasta do mod):
+  blender -b --python tools/models/render_icons.py [-- modelo ...]
+"""
+import json
+import math
+import os
+import sys
+
+import bpy
+from mathutils import Vector
+
+MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+ONLY = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+REPORT = json.load(open(os.path.join(MOD, "tools", "models", "export_report.json"), encoding="utf-8"))
+MOUNTS = {"leman_russ": ["leman_russ_turret"], "chimera": ["chimera_turret"]}
+SKIP = {"lasgun"}
+
+
+def load(part, offset=(0, 0, 0)):
+	entry = REPORT[part]
+	before = set(bpy.context.scene.objects)
+	bpy.ops.wm.collada_import(filepath=os.path.join(MOD, "art", "meshes", entry["mesh"]))
+	new = [o for o in bpy.context.scene.objects if o not in before]
+	image = bpy.data.images.load(os.path.join(MOD, "art", "textures", "skins", entry["texture"]), check_existing=True)
+	mat = bpy.data.materials.new(part)
+	mat.use_nodes = True
+	tex = mat.node_tree.nodes.new("ShaderNodeTexImage")
+	tex.image = image
+	shader = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+	mat.node_tree.links.new(tex.outputs[0], shader.inputs["Base Color"])
+	shader.inputs["Roughness"].default_value = 0.7
+	for o in new:
+		if o.type == "MESH":
+			o.data.materials.clear()
+			o.data.materials.append(mat)
+		if not o.parent:
+			o.location = Vector(offset)
+		if o.type == "EMPTY":
+			o.hide_render = True
+
+
+# Pose dos retratos dos soldados: parado, arma pronta (animação do jogo).
+POSE = os.path.join(MOD, "art", "animation", "biped", "assault_rifle", "ready", "idle_1.dae")
+if not os.path.isfile(POSE):
+	POSE = os.path.join(MOD, "..", "mars_wars", "art", "animation", "biped", "assault_rifle", "ready", "idle_1.dae")
+
+
+def pose_like_game(frame=0):
+	"""Põe o esqueleto da malha na pose absoluta da animação POSE, osso a
+	osso pelo nome, como o jogo faz (a pose de repouso da malha não importa)."""
+	arm = next(o for o in bpy.context.scene.objects if o.type == "ARMATURE")
+	before = set(bpy.context.scene.objects)
+	bpy.ops.wm.collada_import(filepath=POSE)
+	new = [o for o in bpy.context.scene.objects if o not in before]
+	anim = next(o for o in new if o.type == "ARMATURE")
+	bpy.context.scene.frame_set(frame)
+	bpy.context.view_layer.update()
+	to_mesh = arm.matrix_world.inverted() @ anim.matrix_world
+	order = sorted(arm.pose.bones, key=lambda b: len(b.parent_recursive))
+	for pb in order:
+		src = anim.pose.bones.get(pb.name)
+		if src:
+			pb.matrix = to_mesh @ src.matrix
+			bpy.context.view_layer.update()
+	for o in new:
+		bpy.data.objects.remove(o, do_unlink=True)
+
+
+def render(name, path, bust):
+	scene = bpy.context.scene
+	bpy.context.view_layer.update()
+	lo, hi = Vector((1e18,) * 3), Vector((-1e18,) * 3)
+	for o in scene.objects:
+		if o.type != "MESH":
+			continue
+		dg = bpy.context.evaluated_depsgraph_get()
+		m = o.evaluated_get(dg).to_mesh()
+		for v in m.vertices:
+			w = o.matrix_world @ v.co
+			for i in range(3):
+				lo[i] = min(lo[i], w[i])
+				hi[i] = max(hi[i], w[i])
+		o.evaluated_get(dg).to_mesh_clear()
+	centre, radius = (lo + hi) / 2, (hi - lo).length / 2
+	if bust:
+		# Do peito para cima, centrado no osso da cabeça (a arma não conta).
+		arm = next(o for o in scene.objects if o.type == "ARMATURE")
+		head = arm.matrix_world @ arm.pose.bones["head"].head
+		centre, radius = head - Vector((0, 0, 0.35)), 1.05
+	scene.render.engine = "BLENDER_EEVEE_NEXT"
+	scene.render.film_transparent = True
+	scene.render.resolution_x = scene.render.resolution_y = 256
+	scene.render.image_settings.color_mode = "RGBA"
+	world = bpy.data.worlds.new("w")
+	world.use_nodes = True
+	world.node_tree.nodes["Background"].inputs[1].default_value = 1.2
+	scene.world = world
+	for angle, energy in ((-40, 4.0), (60, 1.5)):
+		light = bpy.data.objects.new("sol", bpy.data.lights.new("sol", "SUN"))
+		light.data.energy = energy
+		light.rotation_euler = (math.radians(50), 0, math.radians(angle))
+		scene.collection.objects.link(light)
+	cam = bpy.data.cameras.new("c")
+	cam.type = "ORTHO"
+	cam.ortho_scale = radius * 1.9
+	cam.clip_start, cam.clip_end = radius * 0.01, radius * 40 + 100
+	obj = bpy.data.objects.new("c", cam)
+	scene.collection.objects.link(obj)
+	scene.camera = obj
+	direction = Vector((-0.9, -1, 0.15) if bust else (0.55, -1, 0.55)).normalized()
+	obj.location = centre + direction * radius * 8
+	obj.rotation_euler = (centre - obj.location).to_track_quat("-Z", "Y").to_euler()
+	os.makedirs(os.path.dirname(path), exist_ok=True)
+	scene.render.filepath = path
+	bpy.ops.render.render(write_still=True)
+
+
+def main():
+	turrets = {t for parts in MOUNTS.values() for t in parts}
+	for name, entry in sorted(REPORT.items()):
+		if name in turrets or name in SKIP or (ONLY and name not in ONLY):
+			continue
+		cat, civ = entry["mesh"].split("/")[:2]
+		kind = "structures" if cat == "structural" else "units"
+		bpy.ops.wm.read_factory_settings(use_empty=True)
+		load(name)
+		for turret in MOUNTS.get(name, []):
+			load(turret, REPORT[turret]["mount"])
+		if cat == "skeletal":
+			pose_like_game()
+		path = os.path.join(MOD, "art", "textures", "ui", "session", "portraits", kind, civ, name + ".png")
+		render(name, path, cat == "skeletal")
+		print("@@", name, "->", os.path.relpath(path, MOD), flush=True)
+
+
+main()

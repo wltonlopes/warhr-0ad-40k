@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Esquadra Tática -->
+<Entity parent="dow_squad|units/marines/tactical">
+  <Cost>
+    <Population>9</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>300</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/marines/member_tactical:5 units/marines/member_tactical_flamer:1 units/marines/member_tactical_missile:1</MemberTemplates>
+    <InitialMembers>3</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/marines/member_tactical units/marines/member_tactical_flamer units/marines/member_tactical_missile</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Esquadra Tática</GenericName>
+    <SpecificName>Space Marines</SpecificName>
+    <Tooltip>Fuzileiros com bolter. Cresce até oito; lança-chamas e lança-mísseis são as armas especiais. Começa com 4, cresce até 8: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>w40k/ultramarines/r0c0.png</Icon>
+    <SelectionGroupName/>
+    <Requirements disable=""/>
+  </Identity>
+</Entity>

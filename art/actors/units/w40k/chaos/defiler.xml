@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Profanador (de units/imperial/imperial_heavy_mech.xml) -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/mech_heavy/assault_rifle/relax_1.xml">
+			<mesh>skeletal/imperial/imperial_heavy_mech.dae</mesh>
+			<textures>
+				<texture file="skeletal/w40k/chaos_defiler.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/mech_heavy/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/mech_heavy/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/mech_heavy/attack_capture.xml"/>
+		<variant file="biped/mech_heavy/build.xml"/>
+		<variant file="biped/mech_heavy/death_infantry.xml"/>
+		<variant file="biped/mech_heavy/jump_infantry.xml"/>
+	</group>
+	<group>
+		<variant frequency="1" name="fps_stand"/>
+		<variant frequency="0" file="biped/mech_heavy/assault_rifle/crouched_1.xml" name="fps_crouch"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

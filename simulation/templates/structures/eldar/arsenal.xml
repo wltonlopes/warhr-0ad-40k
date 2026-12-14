@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Templo de Khaine (arsenal) -->
+<Entity parent="structures/rome/arsenal">
+  <Cost>
+    <BuildTime>48</BuildTime>
+    <Resources replace="">
+      <requisition>300</requisition>
+      <energy>150</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="17.6" depth="21.0"/>
+    <Height>9.7</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="15.6" depth="19.0"/>
+  </Obstruction>
+  <Health>
+    <Max>2600</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>1.6</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>eldar</Civ>
+    <GenericName>Templo de Khaine</GenericName>
+    <SpecificName>Eldar</SpecificName>
+    <Tooltip>Estrutura de nível: exigida pelo Nível 3. Libera o poder especial da facção (Nível 3).</Tooltip>
+    <Icon>structures/eldar/eldar_range_light.png</Icon>
+    <Classes datatype="tokens">DowTierBuilding DowSummoned DowArsenal</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Trainer disable=""/>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <AirSupportProvider>
+    <orbital_saturation>
+      <Cooldown>240</Cooldown>
+      <Template>special/orbital_saturation</Template>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Name>Tempestade Eldritch</Name>
+      <Tooltip>Os videntes conjuram uma tempestade de raios sobre a área escolhida.</Tooltip>
+    </orbital_saturation>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>12.7</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/eldar/arsenal.xml</Actor>
+    <FoundationActor>structures/fndn_4x4.xml</FoundationActor>
+  </VisualActor>
+</Entity>

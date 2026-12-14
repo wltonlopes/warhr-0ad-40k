@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Fortaleza Negra -->
+<Entity parent="template_structure">
+  <Health>
+    <Max>9000</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_6x6</SpawnEntityOnDeath>
+  </Health>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>40</Hack>
+        <Pierce>50</Pierce>
+        <Crush>10</Crush>
+        <Fire>30</Fire>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Capturable disable=""/>
+  <Decay disable=""/>
+  <Footprint>
+    <Square width="28.9" depth="31.0"/>
+    <Height>15.0</Height>
+  </Footprint>
+  <Identity>
+    <Civ>w40k_chaos</Civ>
+    <GenericName>Fortaleza Negra</GenericName>
+    <Classes datatype="tokens">Fortress Objective</Classes>
+    <Icon>fps/emblems/chaos.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="27.9" depth="30.0"/>
+  </Obstruction>
+  <Repairable disable=""/>
+  <VisualActor>
+    <Actor>structures/chaos/fortress.xml</Actor>
+  </VisualActor>
+</Entity>

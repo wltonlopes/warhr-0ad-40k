@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Demônio do Caos (refs/tripo_convert_71fd91c1-*.zip); garras presas às mãos.
+     Malha com o esqueleto bípede do jogo: tools/models/rig_infantry.py.
+     Animações na escala da malha: tools/animation/scale_anims.py, grupo terminator.
+     Animações de corpo a corpo do jogo base (biped/brute, STYLES em gen_civs.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/terminator/brute/relax.xml">
+			<mesh>skeletal/chaos/chaos_daemon.dae</mesh>
+			<textures>
+				<texture file="skeletal/chaos/chaos_daemon.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/terminator/brute/ready.xml" name="ready"/>
+		<variant file="biped/terminator/attack_capture.xml"/>
+		<variant file="biped/terminator/build.xml"/>
+		<variant file="biped/terminator/death_infantry.xml"/>
+		<variant file="biped/terminator/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

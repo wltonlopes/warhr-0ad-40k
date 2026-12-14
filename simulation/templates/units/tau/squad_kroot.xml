@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Bando Kroot -->
+<Entity parent="dow_squad|units/tau/kroot">
+  <Cost>
+    <Population>11</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>200</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/tau/member_kroot:9</MemberTemplates>
+    <InitialMembers>4</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/tau/member_kroot</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Bando Kroot</GenericName>
+    <SpecificName>Império Tau</SpecificName>
+    <Tooltip>Mercenários rápidos: fuzis kroot e lâminas para o corpo a corpo. Começa com 5, cresce até 10: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>w40k/tau/r0c3.png</Icon>
+    <SelectionGroupName/>
+    <Requirements disable=""/>
+  </Identity>
+</Entity>

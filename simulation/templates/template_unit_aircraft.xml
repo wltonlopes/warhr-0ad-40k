@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aeronave de asa fixa: UnitMotionFlying do jogo base (como units/plane).
+     Fase 2 (portar do mars_wars): AirSupport*, AirDropCarrier,
+     StrategicBomber, AirDefense e o voo pairado/vertical dos helicópteros. -->
+<Entity parent="template_unit">
+  <Attack>
+    <Ranged>
+      <AttackName>Metralhadoras</AttackName>
+      <Damage>
+        <Pierce>30</Pierce>
+        <Crush>10</Crush>
+      </Damage>
+      <MaxRange>100</MaxRange>
+      <MinRange>20</MinRange>
+      <PrepareTime>0</PrepareTime>
+      <RepeatTime>2000</RepeatTime>
+      <Projectile>
+        <Speed>150</Speed>
+        <Spread>1.5</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="3"/>
+      </Projectile>
+    </Ranged>
+  </Attack>
+  <BuildingAI>
+    <DefaultArrowCount>1</DefaultArrowCount>
+    <GarrisonArrowMultiplier>0</GarrisonArrowMultiplier>
+    <GarrisonArrowClasses>Infantry</GarrisonArrowClasses>
+  </BuildingAI>
+  <Cost>
+    <Population>3</Population>
+    <BuildTime>40</BuildTime>
+    <Resources>
+      <requisition>150</requisition>
+      <energy>300</energy>
+    </Resources>
+  </Cost>
+  <Decay>
+    <SinkingAnim>true</SinkingAnim>
+    <DelayTime>0.0</DelayTime>
+    <SinkRate>3.0</SinkRate>
+    <SinkAccel>7.0</SinkAccel>
+  </Decay>
+  <Health>
+    <Max>300</Max>
+    <Unhealable>true</Unhealable>
+  </Health>
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Aeronave</GenericName>
+    <Classes datatype="tokens">-Organic Aircraft</Classes>
+    <VisibleClasses datatype="tokens">Ranged</VisibleClasses>
+    <Icon>units/global/mustang.png</Icon>
+  </Identity>
+  <Obstruction disable=""/>
+  <Position>
+    <Anchor>upright</Anchor>
+    <Floating>false</Floating>
+    <FloatDepth>0</FloatDepth>
+    <TurnRate>1</TurnRate>
+  </Position>
+  <Repairable>
+    <RepairTimeRatio>3.0</RepairTimeRatio>
+  </Repairable>
+  <UnitAI>
+    <Formations datatype="tokens" replace=""/>
+  </UnitAI>
+  <UnitMotion disable=""/>
+  <UnitMotionFlying>
+    <MaxSpeed>45.0</MaxSpeed>
+    <TakeoffSpeed>30.0</TakeoffSpeed>
+    <LandingSpeed>25.0</LandingSpeed>
+    <AccelRate>20.0</AccelRate>
+    <SlowingRate>5.0</SlowingRate>
+    <BrakingRate>10.0</BrakingRate>
+    <TurnRate>2.0</TurnRate>
+    <OvershootTime>2.0</OvershootTime>
+    <FlyingHeight>40.0</FlyingHeight>
+    <ClimbRate>12.0</ClimbRate>
+    <DiesInWater>true</DiesInWater>
+    <PassabilityClass>unrestricted</PassabilityClass>
+  </UnitMotionFlying>
+  <Vision>
+    <Range>110</Range>
+  </Vision>
+</Entity>

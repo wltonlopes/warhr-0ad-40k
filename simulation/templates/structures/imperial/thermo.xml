@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Gerador Termoplasma (thermo) -->
+<Entity parent="structures/rome/field">
+  <Cost>
+    <BuildTime>60</BuildTime>
+    <Resources replace="">
+      <requisition>200</requisition>
+      <energy>100</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="21.0" depth="20.9"/>
+    <Height>18.4</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="19.0" depth="18.9"/>
+  </Obstruction>
+  <Health>
+    <Max>1600</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+    <Category>Reactor</Category>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Gerador Termoplasma</GenericName>
+    <SpecificName>Guarda Imperial</SpecificName>
+    <Tooltip>Gerador avançado: 3 de Energia por segundo. Limite de 2.</Tooltip>
+    <Icon>structures/imperial/imperial_thermo_generator.png</Icon>
+    <Classes datatype="tokens">DowThermo</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <ResourceSupply disable=""/>
+  <ResourceTrickle>
+    <Rates>
+      <energy>3.0</energy>
+    </Rates>
+    <Interval>1000</Interval>
+  </ResourceTrickle>
+  <StatusBars>
+    <HeightOffset>21.4</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/imperial/thermo.xml</Actor>
+    <FoundationActor>structures/fndn_4x4.xml</FoundationActor>
+  </VisualActor>
+</Entity>

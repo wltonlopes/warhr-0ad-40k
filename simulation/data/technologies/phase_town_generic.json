@@ -1,0 +1,41 @@
+{
+	"genericName": "Nível 2",
+	"specificName": {},
+	"description": "Requisição e Energia para o Nível 2: libera veículos, esquadrões de elite e as estruturas avançadas.",
+	"cost": {
+		"requisition": 400,
+		"energy": 200
+	},
+	"requirements": {
+		"entity": {
+			"class": "DowArmory",
+			"number": 1
+		}
+	},
+	"requirementsTooltip": "Exige um Arsenal (estrutura de pesquisa).",
+	"supersedes": "phase_village",
+	"replaces": [
+		"phase_town"
+	],
+	"icon": "town_phase.png",
+	"researchTime": 45,
+	"tooltip": "Avança para o Nível 2.",
+	"modifications": [
+		{
+			"value": "Capturable/GarrisonRegenRate",
+			"add": 0.5,
+			"affects": "Structure"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.2,
+			"affects": "Structure"
+		},
+		{
+			"value": "TerritoryInfluence/Radius",
+			"multiply": 1.25,
+			"affects": "CivCentre"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_phase.xml"
+}

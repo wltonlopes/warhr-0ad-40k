@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<Entity parent="template_player">
+  <Identity>
+    <Civ>w40k_imperial</Civ>
+    <GenericName>Astra Militarum</GenericName>
+    <History>Os incontáveis regimentos da Guarda Imperial: fuzis laser, tanques e coragem para morrer.</History>
+    <Icon>fps/emblems/imperial.png</Icon>
+  </Identity>
+</Entity>

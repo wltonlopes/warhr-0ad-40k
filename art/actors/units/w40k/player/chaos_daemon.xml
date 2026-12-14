@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Avatar: Demônio (de units/chaos/chaos_daemon.xml) -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/terminator/brute/relax.xml">
+			<mesh>skeletal/chaos/chaos_daemon.dae</mesh>
+			<textures>
+				<texture file="skeletal/chaos/chaos_daemon.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/terminator/brute/ready.xml" name="ready"/>
+		<variant file="biped/terminator/attack_capture.xml"/>
+		<variant file="biped/terminator/build.xml"/>
+		<variant file="biped/terminator/death_infantry.xml"/>
+		<variant file="biped/terminator/jump_infantry.xml"/>
+	</group>
+	<group>
+		<variant frequency="1" name="fps_visible"/>
+		<variant frequency="0" name="fps_hidden">
+			<mesh>skeletal/fps_hidden/chaos_chaos_daemon_hidden.dae</mesh>
+			<props>
+				<prop actor="" attachpoint="ammo"/>
+				<prop actor="" attachpoint="shield"/>
+				<prop actor="" attachpoint="shield_arm"/>
+				<prop actor="" attachpoint="weapon_R"/>
+				<prop actor="" attachpoint="weapon_bow"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

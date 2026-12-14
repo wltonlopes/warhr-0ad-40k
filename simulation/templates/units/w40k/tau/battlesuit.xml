@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Traje de Batalha Pesado: Traje Broadside com canhão de trilho. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Canhão de Trilho Pesado</AttackName>
+      <Damage>
+        <Pierce>120</Pierce>
+        <Crush>60</Crush>
+      </Damage>
+      <MaxRange>120</MaxRange>
+      <MinRange>10</MinRange>
+      <PrepareTime>700</PrepareTime>
+      <RepeatTime>4500</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/pulse_bolt.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/cannon_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.8</ImpactAnimationLifetime>
+        <Speed>600</Speed>
+        <Spread>0.8</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="6"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>5</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Crush>40</Crush>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Human Structure</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>10</BuildTime>
+    <Resources replace=""/>
+  </Cost>
+  <Health>
+    <Max>2200</Max>
+  </Health>
+  <Identity>
+    <Civ>w40k_tau</Civ>
+    <GenericName>Traje de Batalha Pesado</GenericName>
+    <SpecificName>Império T'au</SpecificName>
+    <Tooltip>Traje Broadside com canhão de trilho.</Tooltip>
+    <Classes datatype="tokens">Tau Mechanical</Classes>
+    <Icon>fps/emblems/tau.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Loot replace="">
+    <xp>600</xp>
+  </Loot>
+  <Promotion disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>24</Hack>
+        <Pierce>26</Pierce>
+        <Crush>12</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/w40k/railgun.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+      <walk>actor/tripod/step.xml</walk>
+      <run>actor/tripod/step.xml</run>
+      <death>attack/weapon/fuel_tank_burst.xml</death>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>8.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/tau/battlesuit.xml</Actor>
+  </VisualActor>
+</Entity>

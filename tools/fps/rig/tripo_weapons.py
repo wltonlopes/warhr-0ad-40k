@@ -1,0 +1,218 @@
+"""Armas do usuário (Tripo3D, refs/fps/armas.zip) separadas em props (weapon_R).
+
+A folha traz todas as armas lado a lado num só OBJ com uma textura. Cada arma
+é um grupo de peças soltas (tools/fps/rig/armas_clusters.json, feito pela
+separação por proximidade); aqui cada grupo vira um .dae no padrão dos props
+do mod:
+  armas de tiro e cajados: cano/ponta para -Y, origem na empunhadura, Z para
+  cima, pontos prop_projectile e prop_shoot na boca;
+  lâminas: lâmina para +Z, origem no punho.
+Todas usam a mesma textura (art/textures/skins/props/tripo/armas.png).
+
+Grava art/meshes/props/tripo/<nome>.dae e art/actors/props/units/weapons/tripo_<nome>.xml.
+
+Uso (na pasta do mod):
+  blender -b --python tools/fps/rig/tripo_weapons.py -- <pasta com o OBJ e armas_basecolor.jpg>
+"""
+import glob
+import json
+import math
+import os
+import sys
+
+import bmesh
+import bpy
+from mathutils import Matrix, Vector
+
+MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+CLUSTERS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "armas_clusters.json")
+
+# nome: (grupos da folha, tipo, comprimento no jogo, empunhadura (fração do
+# comprimento a partir da traseira/punho), rótulo)
+# tipos: gun (tiro), staff (cajado, como gun mas sem boca de tiro útil), blade
+WEAPONS = {
+	# Eldar
+	"eldar_shuriken_catapult": ([0], "gun", 3.0, 0.33, "Catapulta shuriken (Eldar)"),
+	"eldar_witchblade": ([1, 2], "blade", 3.0, 0.07, "Espada de energia Eldar"),
+	"eldar_scorpion_chainsword": ([3], "blade", 3.0, 0.08, "Espada-serra do Escorpião (Eldar)"),
+	# Fuzileiros Espaciais
+	"marines_bolter": ([4], "gun", 3.3, 0.27, "Bolter (Fuzileiros)"),
+	"marines_chainsword": ([5], "blade", 3.0, 0.08, "Espada-serra (Fuzileiros)"),
+	"marines_bolt_pistol": ([6], "gun", 1.75, 0.3, "Pistola bolter (Fuzileiros)"),
+	"marines_storm_bolter": ([7, 15, "8low"], "gun", 3.3, 0.25, "Bolter de assalto (Exterminador)"),
+	# Orks
+	"orks_slugga": ([9, 10], "gun", 1.9, 0.25, "Slugga (Orks)"),
+	"orks_choppa": ([11], "blade", 2.4, 0.1, "Choppa (Orks)"),
+	"orks_big_choppa": ([13], "blade", 3.4, 0.1, "Big choppa (Orks)"),
+	"orks_shoota": ([18, 12], "gun", 3.2, 0.3, "Shoota (Orks)"),
+	# Tau e Kroot
+	"kroot_rifle": ([16], "gun", 3.6, 0.25, "Fuzil Kroot"),
+	"tau_neutron_blaster": ([17], "gun", 2.6, 0.3, "Blaster de nêutrons (Vespid)"),
+	"tau_rail_rifle": ([19], "gun", 3.6, 0.17, "Fuzil de trilho (Tau)"),
+	"tau_pulse_carbine": ([20], "gun", 2.6, 0.35, "Carabina de pulso (Tau)"),
+	"tau_burst_rifle": ([21], "gun", 2.8, 0.17, "Fuzil de rajada (Tau)"),
+	"tau_pulse_rifle": ([23], "gun", 3.1, 0.3, "Fuzil de pulso (Tau)"),
+	# Guarda Imperial
+	"imperial_lasgun": ([24, 25], "gun", 3.1, 0.45, "Fuzil laser (Guarda)"),
+	"imperial_lasgun_cadian": ([26], "gun", 3.1, 0.45, "Fuzil laser de Cádia (Guarda)"),
+	"imperial_laspistol": ([27], "gun", 1.6, 0.3, "Pistola (Guarda)"),
+	"imperial_power_sword": ([28], "blade", 2.8, 0.1, "Espada de energia (Comissário)"),
+	"imperial_ripper_gun": ([29, 36, 37], "gun", 3.8, 0.2, "Arma Ripper (Ogryn)"),
+	"imperial_longlas": ([30], "gun", 3.8, 0.25, "Fuzil longo laser (Guarda)"),
+	# Necrons
+	"necron_gauss_flayer": ([33], "gun", 3.3, 0.25, "Esfolador gauss (Necrons)"),
+	"necron_gauss_flayer_b": ([31], "gun", 3.3, 0.3, "Esfolador gauss (variante)"),
+	"necron_gauss_flayer_c": ([32], "gun", 3.3, 0.3, "Esfolador gauss (variante)"),
+	"necron_gauss_blaster": ([35], "gun", 3.4, 0.22, "Desintegrador gauss (Necrons)"),
+	"necron_warscythe": ([38], "staff", 4.6, 0.35, "Gadanha de guerra (Necrons)"),
+	"necron_hyperphase_blade": ([39], "blade", 3.0, 0.12, "Lâmina hiperfásica (Necrons)"),
+	"necron_staff_of_light": ([40], "staff", 5.0, 0.32, "Cajado de luz (Necrons)"),
+	# Caos
+	"chaos_staff": ([41], "staff", 4.4, 0.3, "Cajado do Caos"),
+	"chaos_autogun": ([42, 44], "gun", 3.1, 0.3, "Autofuzil (Cultista)"),
+	"chaos_chainsword": ([43], "blade", 3.0, 0.08, "Espada-serra do Caos"),
+	"chaos_bolter": ([45], "gun", 3.3, 0.25, "Bolter do Caos"),
+}
+# espessura (fração do comprimento) de cada tipo
+DEPTH = {"gun": 0.075, "staff": 0.06, "blade": 0.035}
+# o grupo 8 tem a garra verde (Eldar, no alto, fora de uso) e restos do bolter
+# de assalto (embaixo): "8low" são só os vértices de baixo
+SPLIT8_Z = 0.64
+
+ACTOR = '''<?xml version="1.0" encoding="utf-8"?>
+<!-- %s: arma do usuário (Tripo3D, refs/fps/armas.zip), tools/fps/rig/tripo_weapons.py.
+     %s -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/tripo/%s.dae</mesh>
+			<textures>
+				<texture file="props/tripo/armas.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>
+'''
+
+
+def log(*a):
+	print("@@", *a, flush=True)
+
+
+def load(src):
+	bpy.ops.wm.read_factory_settings(use_empty=True)
+	bpy.ops.wm.obj_import(filepath=glob.glob(os.path.join(src, "*.obj"))[0])
+	o = [x for x in bpy.context.scene.objects if x.type == "MESH"][0]
+	# coordenadas do mundo (o importador guarda a rotação no objeto)
+	o.data.transform(o.matrix_world)
+	o.matrix_world = Matrix()
+	return o
+
+
+def piece(sheet, verts, name):
+	me = sheet.data.copy()
+	bm = bmesh.new()
+	bm.from_mesh(me)
+	bm.verts.ensure_lookup_table()
+	bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index not in verts], context="VERTS")
+	bm.to_mesh(me)
+	bm.free()
+	me.name = name
+	o = bpy.data.objects.new(name, me)
+	bpy.context.scene.collection.objects.link(o)
+	return o
+
+
+def place(o, kind, length, grip):
+	"""Folha: boca/ponta para +X, cima +Z. Leva ao padrão do prop."""
+	co = [v.co for v in o.data.vertices]
+	x0, x1 = min(c.x for c in co), max(c.x for c in co)
+	z0, z1 = min(c.z for c in co), max(c.z for c in co)
+	y0, y1 = min(c.y for c in co), max(c.y for c in co)
+	s = length / (x1 - x0)
+	# a folha tem a mesma espessura para todas as armas: ampliada junto com o
+	# comprimento, a arma pequena vira uma tábua; a espessura vai à parte
+	sd = min(s, DEPTH[kind] * length / max(y1 - y0, 1e-6))
+	if kind == "blade":
+		# empunhadura: altura do meio dos vértices perto do punho
+		gx = x0 + grip * (x1 - x0)
+		near = [c.z for c in co if abs(c.x - gx) < 0.03 * (x1 - x0)] or [(z0 + z1) / 2]
+		origin = Vector((gx, (y0 + y1) / 2, (min(near) + max(near)) / 2))
+		# +X -> +Z (lâmina para cima); cima da folha -> +Y (largura no eixo Y,
+		# como a espada-serra antiga; espessura em X)
+		rot = Matrix.Rotation(math.radians(-90), 4, "Z") @ Matrix.Rotation(math.radians(-90), 4, "Y")
+	else:
+		origin = Vector((x0 + grip * (x1 - x0), (y0 + y1) / 2, z0 + 0.35 * (z1 - z0)))
+		rot = Matrix.Rotation(math.radians(-90), 4, "Z")  # +X -> -Y
+	m = rot @ Matrix.Diagonal((s, sd, s, 1.0)) @ Matrix.Translation(-origin)
+	front = [c for c in co if c.x > x1 - 0.03 * (x1 - x0)]
+	muzzle = m @ Vector((x1, (y0 + y1) / 2, sum(c.z for c in front) / len(front)))
+	o.data.transform(m)
+	return muzzle
+
+
+def export(o, name, kind, muzzle):
+	for v in bpy.context.scene.objects:
+		v.select_set(False)
+	sel = [o]
+	if kind != "blade":
+		for point in ("prop_projectile", "prop_shoot"):
+			e = bpy.data.objects.new(point, None)
+			bpy.context.scene.collection.objects.link(e)
+			e.location = muzzle
+			e.parent = o
+			sel.append(e)
+	o.data.materials.clear()
+	o.data.materials.append(bpy.data.materials.get("armas") or bpy.data.materials.new("armas"))
+	for v in sel:
+		v.select_set(True)
+	bpy.context.view_layer.objects.active = o
+	path = os.path.join(MOD, "art/meshes/props/tripo", name + ".dae")
+	os.makedirs(os.path.dirname(path), exist_ok=True)
+	bpy.ops.wm.collada_export(filepath=path, selected=True, apply_modifiers=True, triangulate=True)
+	for v in sel[1:]:
+		bpy.data.objects.remove(v)
+	return path
+
+
+def texture(src):
+	"""JPG da folha -> PNG (o motor lê PNG/DDS)."""
+	try:
+		from PIL import Image
+	except ImportError:
+		log("sem PIL no Python do Blender: converta armas_basecolor.jpg para art/textures/skins/props/tripo/armas.png")
+		return
+	path = os.path.join(MOD, "art/textures/skins/props/tripo/armas.png")
+	os.makedirs(os.path.dirname(path), exist_ok=True)
+	img = Image.open(glob.glob(os.path.join(src, "*basecolor*"))[0]).convert("RGB")
+	img.save(path)
+	log("textura ->", path, img.size)
+
+
+def main():
+	src = sys.argv[sys.argv.index("--") + 1]
+	clusters = {c["id"]: c for c in json.load(open(CLUSTERS))}
+	sheet = load(src)
+	z = [v.co.z for v in sheet.data.vertices]
+	texture(src)
+	for name, (groups, kind, length, grip, label) in WEAPONS.items():
+		verts = set()
+		for g in groups:
+			if g == "8low":
+				verts |= {i for i in clusters[8]["verts"] if z[i] < SPLIT8_Z}
+			else:
+				verts |= set(clusters[g]["verts"])
+		o = piece(sheet, verts, name)
+		muzzle = place(o, kind, length, grip)
+		path = export(o, name, kind, muzzle)
+		bb = [tuple(round(f(v.co[k] for v in o.data.vertices), 2) for f in (min, max)) for k in range(3)]
+		bpy.data.objects.remove(o)
+		kinddesc = "Lâmina para +Z, origem no punho." if kind == "blade" else "Cano para -Y, origem na empunhadura; prop_shoot e prop_projectile na ponta."
+		actor = os.path.join(MOD, "art/actors/props/units/weapons/tripo_%s.xml" % name)
+		open(actor, "w", encoding="utf-8").write(ACTOR % (label, kinddesc, name))
+		log(name, len(verts), "vértices", bb, "boca", tuple(round(c, 2) for c in muzzle), "->", os.path.relpath(path, MOD))
+
+
+main()

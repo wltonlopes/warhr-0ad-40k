@@ -1,0 +1,49 @@
+{
+	"Code": "w40k_necron",
+	"Culture": "w40k_necron",
+	"Name": "Dinastias Necron",
+	"Emblem": "fps/emblems/necron.png",
+	"History": "Legiões de metal vivo que despertam dos túmulos para reclamar a galáxia.",
+	"Music": [
+		{
+			"File": "w40k/Crypto.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Dark_Times.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Five_Armies.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Black_Vortex.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Volatile_Reaction.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Clash_Defiant.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [],
+	"WallSets": [],
+	"StartEntities": [],
+	"AINames": [
+		"Senhor Supremo"
+	],
+	"SkirmishReplacements": {},
+	"SelectableInGameSetup": false
+}

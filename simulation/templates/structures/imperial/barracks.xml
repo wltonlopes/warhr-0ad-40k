@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Comando de Infantaria (barracks) -->
+<Entity parent="structures/rome/barracks">
+  <Cost>
+    <BuildTime>45</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="29.0" depth="27.2"/>
+    <Height>15.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="27.0" depth="25.2"/>
+  </Obstruction>
+  <Health>
+    <Max>2500</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Comando de Infantaria</GenericName>
+    <SpecificName>Guarda Imperial</SpecificName>
+    <Tooltip>Treina os pelotões de infantaria (Guardas de Cádia, Granadeiros de Krieg, Ogryns) e o Comissário. Chama a Cápsula de Desembarque.</Tooltip>
+    <Icon>structures/imperial/imperial_infantry_command.png</Icon>
+    <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/imperial/squad_guardsmen
+      units/imperial/squad_krieg
+      units/imperial/squad_ogryn
+      units/imperial/hero_commissar
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <AirSupportProvider>
+    <drop_pod>
+      <Cooldown>150</Cooldown>
+      <Template>special/imperial/drop_pod</Template>
+      <Battalion datatype="tokens">units/imperial/squad_guardsmen units/imperial/squad_krieg</Battalion>
+      <Name>Cápsula de Desembarque</Name>
+      <Tooltip>Uma cápsula cai no ponto escolhido, esmaga quem estiver embaixo e libera um pelotão.</Tooltip>
+    </drop_pod>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>18.0</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/imperial/barracks.xml</Actor>
+    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
+  </VisualActor>
+</Entity>

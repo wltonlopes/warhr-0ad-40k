@@ -1,0 +1,49 @@
+{
+	"Code": "w40k_chaos",
+	"Culture": "w40k_chaos",
+	"Name": "Legiões do Caos",
+	"Emblem": "fps/emblems/chaos.png",
+	"History": "Traidores do Imperador e servos dos Deuses Sombrios: fuzileiros corrompidos, cultistas e demônios.",
+	"Music": [
+		{
+			"File": "w40k/Unholy_Knight.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Darkest_Child.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Five_Armies.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Black_Vortex.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Volatile_Reaction.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Clash_Defiant.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [],
+	"WallSets": [],
+	"StartEntities": [],
+	"AINames": [
+		"Príncipe-Demônio"
+	],
+	"SkirmishReplacements": {},
+	"SelectableInGameSetup": false
+}

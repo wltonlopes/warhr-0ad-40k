@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Mech de batalha bípede (refs/tripo_convert_84259097-*.zip).
+     Malha com o esqueleto bípede do jogo: tools/models/rig_infantry.py.
+     Animações na escala da malha: tools/animation/scale_anims.py, grupo mech.
+     Animações de fuzil do mars_wars (biped/assault_rifle). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/mech/assault_rifle/relax_1.xml">
+			<mesh>skeletal/imperial/imperial_battle_mech.dae</mesh>
+			<textures>
+				<texture file="skeletal/imperial/imperial_battle_mech.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/mech/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/mech/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/mech/attack_capture.xml"/>
+		<variant file="biped/mech/build.xml"/>
+		<variant file="biped/mech/death_infantry.xml"/>
+		<variant file="biped/mech/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

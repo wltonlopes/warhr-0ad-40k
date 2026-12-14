@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Bastião Profano -->
+<Entity parent="template_structure">
+  <Attack>
+    <Ranged>
+      <AttackName>Metralhadora</AttackName>
+      <Damage>
+        <Pierce>9</Pierce>
+      </Damage>
+      <MaxRange>70</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>250</PrepareTime>
+      <RepeatTime>400</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_heavy.xml</ActorName>
+        <Speed>260</Speed>
+        <Spread>2.5</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="5"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <BuildingAI>
+    <DefaultArrowCount>1</DefaultArrowCount>
+    <GarrisonArrowMultiplier>0</GarrisonArrowMultiplier>
+    <GarrisonArrowClasses>Infantry</GarrisonArrowClasses>
+  </BuildingAI>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <Health>
+    <Max>2200</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_6x6</SpawnEntityOnDeath>
+  </Health>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>40</Hack>
+        <Pierce>50</Pierce>
+        <Crush>10</Crush>
+        <Fire>30</Fire>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Capturable disable=""/>
+  <Decay disable=""/>
+  <Footprint>
+    <Square width="11.0" depth="11.0"/>
+    <Height>13.4</Height>
+  </Footprint>
+  <Identity>
+    <Civ>w40k_chaos</Civ>
+    <GenericName>Bastião Profano</GenericName>
+    <Classes datatype="tokens">Defensive Tower</Classes>
+    <Icon>fps/emblems/chaos.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="10.0" depth="10.0"/>
+  </Obstruction>
+  <Repairable disable=""/>
+  <VisualActor>
+    <Actor>structures/chaos/defense_tower.xml</Actor>
+  </VisualActor>
+</Entity>

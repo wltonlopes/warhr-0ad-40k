@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cavaleiro da Morte de Krieg, só o cavaleiro (vai no ponto "rider" do cavalo, units/imperial/krieg_cavalry.xml):
+     o modelo Tripo do usuário do Granadeiro de Krieg (imperial_krieg) com as animações de cavaleiro do jogo base
+     e a espada de energia do usuário (tripo_imperial_power_sword) como sabre. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>skeletal/imperial/imperial_krieg.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_imperial_power_sword.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/imperial/imperial_krieg.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant file="biped/rider/cavalry/base_swordsman_relax.xml" frequency="1" name="Swordsman-Relax"/>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rider/promotion.xml"/>
+		<variant file="biped/rider/death.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

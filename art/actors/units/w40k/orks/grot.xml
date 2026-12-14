@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Gretchin (de units/orks/ork_grot.xml) -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/grot/assault_rifle/relax_1.xml">
+			<mesh>skeletal/orks/ork_grot.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_orks_slugga.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/orks/ork_grot.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/grot/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/grot/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/grot/attack_capture.xml"/>
+		<variant file="biped/grot/build.xml"/>
+		<variant file="biped/grot/death_infantry.xml"/>
+		<variant file="biped/grot/jump_infantry.xml"/>
+	</group>
+	<group>
+		<variant frequency="1" name="fps_stand"/>
+		<variant frequency="0" file="biped/grot/assault_rifle/crouched_1.xml" name="fps_crouch"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

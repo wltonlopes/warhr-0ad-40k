@@ -1,0 +1,22 @@
+<Entity parent="ranged_combat">
+
+    <Promotion disable=""/>
+
+    <!-- A população do batalhão inteiro (líder + 6 soldados) fica no líder:
+         assim o limite de população barra o treino de um batalhão que não
+         cabe. Os soldados (mixin battalion_member) não contam. -->
+    <Cost>
+        <Population>7</Population>
+    </Cost>
+
+    <!-- Moral, posturas, níveis de XP e reforço automático (BattalionTactics.js). -->
+    <BattalionTactics/>
+
+    <Identity>
+        <Classes datatype="tokens">
+            BattalionLeader
+        </Classes>
+        <Icon>units/battalion_leader.png</Icon>
+    </Identity>
+
+</Entity>

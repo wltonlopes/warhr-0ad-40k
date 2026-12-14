@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<Entity parent="template_player">
+  <Identity>
+    <Civ>w40k_dark_eldar</Civ>
+    <GenericName>Drukhari</GenericName>
+    <History>Os piratas de Commorragh: rápidos, cruéis, armas de estilhaços envenenados.</History>
+    <Icon>fps/emblems/dark_eldar.png</Icon>
+  </Identity>
+</Entity>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Cápsula de desembarque pousada: cenário temporário (FpsMission a apaga). -->
+<Entity parent="special/w40k/fx_grenade">
+  <VisualActor>
+    <Actor>units/w40k/fx/drop_pod.xml</Actor>
+  </VisualActor>
+</Entity>

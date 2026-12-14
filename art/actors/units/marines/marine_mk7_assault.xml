@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Space Marine MK7 de assalto, com a espada-serra.
+     Malha com o esqueleto bípede do jogo: tools/models/rig_infantry.py.
+     Animações na escala da malha: tools/animation/scale_anims.py, grupo astartes.
+     Animações de corpo a corpo do jogo base (biped/sword_2h, STYLES em gen_civs.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/astartes/sword_2h/relax.xml">
+			<mesh>skeletal/marines/marine_mk7.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_marines_chainsword.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/marines/marine_mk7.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/astartes/sword_2h/ready.xml" name="ready"/>
+		<variant file="biped/astartes/attack_capture.xml"/>
+		<variant file="biped/astartes/build.xml"/>
+		<variant file="biped/astartes/death_infantry.xml"/>
+		<variant file="biped/astartes/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guerreiro Necron (modelo Tripo do usuário em pose T, tools/fps/rig/rig_infantry.py necron_warrior_t; polígonos e textura originais). Fuzil gauss (tools/fps/rig/necron_weapons.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/assault_rifle/relax_1.xml">
+			<mesh>skeletal/necron/necron_warrior_t.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_necron_gauss_flayer.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/necron/necron_warrior_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/attack_capture.xml"/>
+		<variant file="biped/build.xml"/>
+		<variant file="biped/death_infantry.xml"/>
+		<variant file="biped/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

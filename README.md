@@ -1,0 +1,296 @@
+# Warhammer 40.000 (warhr)
+
+Mod do 0 A.D. (0.29) com oito facções do Warhammer 40.000 e regras de RTS de
+esquadrões (pontos estratégicos, níveis de tecnologia, esquadrões que crescem
+com reforços), sobre as mecânicas do Mars Wars trazidas para dentro do mod.
+Roda sozinho sobre o jogo base: ative só `warhr`. Arte, ícones, efeitos,
+partículas e sons vieram dos mods `30000k_fps` (modelos Tripo3D), `40k_wars`
+(retratos, emblemas, músicas) e `mars_wars`; tudo o que o jogo usa já está
+dentro do warhr.
+
+## Instalação
+
+Precisa do 0 A.D. 0.29 ("Release 29").
+
+1. Baixe o mod: botão **Code → Download ZIP** no GitHub (ou
+   `git clone https://github.com/wltonlopes/warhr-0ad-40k.git`).
+2. Coloque a pasta na pasta de mods do jogo com o nome **`warhr`** (o jogo usa
+   o nome da pasta como identificador do mod; renomeie `warhr-0ad-40k` ou
+   `warhr-0ad-40k-main` para `warhr`):
+   - Linux: `~/.local/share/0ad/mods/warhr`
+   - Linux (snap): `~/snap/0ad/current/.local/share/0ad/mods/warhr`
+   - Windows: `Documentos\My Games\0ad\mods\warhr`
+   - macOS: `~/Library/Application Support/0ad/mods/warhr`
+3. No jogo: **Configurações → Seleção de mods**, ative `warhr` (sozinho, sobre o
+   `public`) e clique em **Salvar e reiniciar**.
+
+Os pacotes de origem dos modelos (`refs/`) não vão no repositório: o jogo não
+precisa deles, só as ferramentas de reexportação em `tools/`.
+
+## Modo FPS
+
+Modo de jogo em primeira (e terceira) pessoa, que era o mod `30000k_fps` e
+agora faz parte do warhr. No menu principal, **Warhammer 40.000 — Modo FPS**:
+escolha raça, classe de guerreiro, esquadrão, inimigo, missão e dificuldade.
+8 raças com 4 classes e 3 esquadrões cada, 4 missões (Cabeça de Ponte,
+Sabotagem, Decapitação, Última Resistência), cobertura, apoio aéreo e
+reforços. Controles e detalhes: `tools/fps/README_fps.md`.
+
+- Simulação: `simulation/components/FpsMission.js`, `FpsTactics.js`,
+  `FpsAvatar.js`, `ZZ_FpsHooks.js` e `simulation/helpers/ZZ_FpsCommands.js`
+  (só agem com o modo ativo). Menu: `gui/w40k/` (`gui/page_w40k.xml`); HUD:
+  `gui/session/zz_fps_hud.js` e `session_objects/fps_hud.xml`; câmera:
+  `gui/common/zz_fps_config.js`.
+- Mapa `maps/random/w40k_battlefield` (palavra-chave `w40k_fps`: não aparece
+  na escolha de mapas comum) e condição de vitória `w40k_fps` (oculta na
+  configuração comum por `ZZ_W40kFpsHidden.js`). Civs `w40k_*` do modo, fora
+  da escolha de facções.
+- Dados e ferramentas em `tools/fps/` (rode na pasta do warhr):
+  `python3 tools/fps/gen_content.py` gera actors, templates,
+  `simulation/data/w40k/game.json` e as civs a partir de `tools/fps/w40k_data.py`;
+  o rig dos modelos Tripo3D é `tools/fps/rig/rig_infantry.py` (os .zip de origem
+  ficam em `refs/fps/`).
+- Armas do usuário (`refs/fps/armas.zip`, uma folha Tripo3D com todas as
+  armas): `tools/fps/rig/split_weapons.py` separa a folha em grupos
+  (`tools/fps/rig/armas_clusters.json`) e `tools/fps/rig/tripo_weapons.py`
+  exporta cada arma como prop (`art/meshes/props/tripo/`, atores
+  `props/units/weapons/tripo_<nome>.xml`, textura única
+  `props/tripo/armas.png`). Têm prioridade sobre as armas antigas: só os Eldar
+  Negros e o lança-chamas ainda usam props antigos, porque a folha não tem
+  equivalentes. Depois de mudar armas: `gen_content.py`, `render_fps_art.py`
+  (`-- vm`) e `python3 tools/fps/pot_textures.py`.
+- Teste: `sh tools/fps/fpstest.sh <pasta> [segundos] [escolha]` abre o jogo só
+  com o warhr, entra no Modo FPS, roda os autotestes do menu e da partida e
+  fotografa a janela.
+
+Só as civs do 40k aparecem na escolha da partida, e só os mundos do 40k na
+escolha de mapas (os mapas do jogo base ficam ocultos). Nada de listas: a
+facção de cada jogador é um botão (emblema e nome) que abre o seletor de
+facções (arte grande da facção, cartões, ficha, bônus e forças), e a prévia do
+mapa abre o seletor de campos de batalha (varredura auspex e cartões).
+
+Mundos (mapas aleatórios `maps/random/w40k_*`, de 2 a 8 jogadores): Planícies
+de Cinza, Colmeia em Ruínas, Mundo-Forja, Mundo Gelado, Mundo Mortal,
+Mundo-Tumba e Fenda Disforme.
+
+| Grupo | Civ | Obras |
+|---|---|---|
+| Imperium | Guarda Imperial (`imperial`), Space Marines (`marines`) | construídas |
+| Xenos | Orks (`orks`), Tau (`tau`) | construídas |
+| Xenos | Necrons (`necron`) | construídas, mais depressa |
+| Xenos | Eldar (`eldar`), Eldar Sombrios (`dark_eldar`) | invocadas |
+| Caos | Caos (`chaos`) | invocadas |
+
+## Regras
+
+- **Construtor**: um por facção no começo (limite 4, categoria Worker).
+  Toda estrutura se constrói sozinha depois de posta (`AutoBuildable` do
+  jogo base); o construtor só acelera. As invocadas (Eldar, Eldar Sombrios,
+  Caos: classe `DowSummoned`) se formam bem mais depressa e com o efeito de
+  disformidade (`simulation/components/ZZ_DowSummon.js`).
+- **Estruturas** (as mesmas dez funções em todas as facções, nomes próprios de
+  cada uma): QG, quartel, gerador (Energia; limite 4, +2 por QG),
+  termogerador (Nível 2, limite 2), armaria (melhorias; libera o Nível 2),
+  estábulo/garagem (veículos), arsenal (libera o Nível 3), torre, torre
+  antitanque (Nível 2) e fortaleza (Nível 3, unidade suprema, limite 1).
+- **Arma secundária corpo a corpo**: quem tem tiro e corpo a corpo troca
+  sozinho (`Attack.ChooseRangedOrMelee` em `simulation/components/Attack.js`).
+  Usa o corpo a corpo com o inimigo encostado (alcance + 3 m; só volta ao tiro
+  além de + 7 m). Contra quem só luta corpo a corpo, veículos e prédios,
+  investe de até + 10 m se a arma corpo a corpo render mais que o tiro (dano
+  por segundo contra a armadura do alvo). A escolha é refeita a cada disparo
+  ou golpe e, na perseguição, a cada segundo (`UnitAI.SwitchAttackType`). Os
+  batalhões com munição (`Ammo`) seguem a regra própria deles.
+- **Projéteis no chão**: o tiro que erra some 0,5 s depois de cair
+  (`Projectile/GroundLifetime`, padrão 0,5; o motor deixaria 30 s), também nos
+  bombardeios, na defesa aérea, no drone e no Modo FPS
+  (`DelayedDamage.ScheduleRemoval`).
+- **Cavalaria**: `kind="cavalry"` em `tools/dow/factions.py` (modelo
+  `template_unit_champion_cavalry_*`). Guarda: Cavaleiros da Morte de Krieg
+  (esquadrão de 3 a 6, Comando Mecanizado). O cavalo é o do jogo base
+  (`art/actors/units/imperial/krieg_cavalry.xml`); o cavaleiro é o modelo de
+  Krieg do usuário com as animações de cavaleiro e a espada de energia do
+  usuário. Um esquadrão com `at=` diferente de hq/barracks é treinado no
+  próprio prédio indicado.
+- **Níveis**: `phase_town_generic` e `phase_city_generic` viram Nível 2 e 3,
+  pesquisados no QG.
+- **Pontos estratégicos**: nos mapas sem pontos de controle, a partida
+  espalha pontos neutros (dois perto de cada base e um anel no meio,
+  `simulation/components/DowStrategicPoints.js`). A infantaria captura; o
+  ponto rende Requisição e vira **posto de escuta** (Upgrade: mais
+  Requisição, +5 de população, território e uma arma). Posto destruído
+  devolve o ponto neutro.
+- **Esquadrões**: o esquadrão sai pequeno (`start` em factions.py) e cresce
+  com reforços comprados nele mesmo, em qualquer lugar (`ReinforceAnywhere`
+  em BattalionLeader.js); vagas de arma especial custam o dobro. A
+  população do esquadrão é a do tamanho máximo.
+- **IA**: Petra + `ZZ_AIStrategistDirector.js`, que conduz as oito facções:
+  ordem de obras por nível, captura e upgrade dos pontos, reforço automático
+  dos esquadrões e ataques em ondas.
+
+## Pipeline novo (facções)
+
+```sh
+python3 tools/dow/sync_art.py    # arte/sons/partículas citados, de 30000k_fps, 40k_wars e mars_wars
+python3 tools/dow/gen_dow.py     # templates, actors, civs, emblemas, seletor, níveis
+script -q -c "blender -b --python tools/dow/render_keyart.py" /dev/null   # arte das facções (tools/dow/keyart/)
+python3 tools/dow/gen_ui.py      # arte da interface e elenco do seletor (depois de gen_dow.py)
+python3 tools/dow/gen_maps.py    # mundos: mapas, biomas, ruínas de gaia, prévias
+sh tools/dow/maptest.sh          # gera cada mundo numa partida sem interface e mostra os erros
+sh tools/dow/uishot.sh civs|maps|setup <pasta>   # fotos da interface (abre uma janela)
+```
+
+- Interface: `gui/dow_civs/` e `gui/dow_maps/` (páginas filhas, abertas com
+  `Engine.OpenChildPage`), sprites em `gui/dow_ui/sprites.xml`, ligações na
+  configuração da partida nos arquivos `ZZ_*` de `gui/gamesetup/` e em
+  `gui/maps/zz_w40k_filters.js`. As texturas precisam ter lados em potência de 2.
+- Mundos: o gerador comum é `maps/random/w40k/world.js`; cada mapa só passa
+  um tema (tabela `MAPS` em gen_maps.py).
+
+- `tools/dow/factions.py`: tudo de cada facção (unidades, armas,
+  esquadrões, veículos, heróis, relíquia, poderes, nomes e modelos dos
+  prédios). **Trocar uma unidade por um modelo Tripo3D novo**: ponha o actor
+  em `art/actors/units/w40k/<raça>/<unidade>.xml` (ou rode sync_art.py se ele
+  já está no 30000k_fps) e aponte o campo `model` da unidade em `units` (segundo argumento de `U()`);
+  depois rode gen_dow.py. O retrato vem do campo `portrait`.
+- `gen_dow.py` apaga e regrava só os arquivos com a sua marca (ou a do
+  gen_civs.py); `tools/civs/gen_civs.py` agora serve só de biblioteca
+  (bases, veículos com torre, saídas dos poderes) e não deve ser rodado
+  sozinho.
+- `sync_art.py` não sobrescreve sem guardar: a versão antiga vai para
+  `tools/dow/replaced/`; o relatório fica em `tools/dow/sync_report.json`.
+
+## Pipeline dos modelos
+
+Os modelos vêm dos pacotes de `refs/` (não são alterados). Tudo o que está em
+`art/` e `simulation/` das civs é gerado pelos scripts abaixo; mude as
+tabelas e rode de novo, na pasta do mod:
+
+```sh
+python3 tools/models/extract_refs.py <trabalho>                         # abre os .zip/.rar de refs/ (e converte o Poser)
+blender -b --python tools/models/export_models.py -- <trabalho>          # veículos, prédios, lasgun, cápsula
+blender -b --python tools/models/rig_infantry.py -- <trabalho>           # infantaria com o esqueleto bípede
+python3 tools/animation/scale_anims.py <grupo> <escala> <variantes...>   # animações para os maiores (ver abaixo)
+blender -b --python tools/models/render_icons.py                         # retratos 256x256
+python3 tools/civs/gen_civs.py                                           # actors, templates, civs, emblemas
+python3 tools/mars_port/sync_assets.py                                   # arte/áudio citados, do mars_wars
+python3 tools/gui/make_menu_textures.py <imagem.png>                     # fundo e tema do menu principal
+```
+
+- `tools/models/models_imperial.py`, `models_necron.py`, `models_tau.py`,
+  `models_marines.py`, `models_eldar.py`, `models_chaos.py`: o que exportar
+  de cada pacote (escala, orientação, torre, texturas). Os kits do Dawn of
+  War trazem vários prédios por arquivo; `drop` escolhe um.
+- Chão das estruturas (`export_models.py`, `solid_ground()`): z = 0 é a base
+  mais baixa das peças soltas que cobrem ao menos 5% da planta. Barras,
+  placas e restos finos que o modelo original deixa embaixo ficam enterrados
+  em vez de levantar o prédio (`"ground"` na config força outra altura).
+- `tools/models/rig_infantry.py`: põe o personagem na altura do corpo do jogo
+  (`tools/models/ref/biped_reference.dae`), gira os braços do esqueleto até a
+  pose dele, copia os pesos dos ossos e grava a pose como pose de ligação: o
+  soldado usa as animações bípedes do jogo.
+- Pesos dos ossos (rig_infantry.py), além da cópia do corpo do jogo: o
+  braço e o antebraço do esqueleto crescem até o cotovelo e o pulso medidos
+  (`stretch_arms`); a linha do meio da pélvis passa aos poucos para o quadril
+  (`hip_blend`); peças soltas pequenas (placas, lâminas, ombreiras) vão
+  inteiras com um osso só (`rigid_parts`); triângulos que emendam as duas
+  pernas, ou mão e perna, saem (`split_legs`). Ajustes por personagem:
+  `rigid`, `drop_materials` (cartões de cabelo), `drop_boxes` (peças soltas
+  fora do lugar), `recolor` (cores chapadas numa textura).
+- Animações por arma (STYLES em gen_civs.py): fuzil (assault_rifle, do
+  mars_wars), `sword_2h` (klaive, espada-serra: espada de duas mãos do jogo
+  base) e `brute` (garras e mãos nuas: andar agressivo de cidadão, golpes de
+  faca). As armas de corpo a corpo saem com a lâmina para cima (`melee` em
+  export_models.py), como as espadas do jogo.
+- Personagens maiores que o corpo do jogo (Astartes 1,25, Exterminador e
+  demônio 1,4, Dreadnought 2, mechs 2,4 e 2,6): as animações (.psa) guardam a
+  posição absoluta de cada osso, então numa malha maior a mão fica longe da
+  arma. `anim_scale` em rig_infantry.py cresce o esqueleto junto com o
+  personagem, e `tools/animation/scale_anims.py` grava cópias das animações
+  na mesma escala (`art/animation/biped/<grupo>/*.dae.cached.psa` e
+  `art/variants/biped/<grupo>/`), a partir dos .dae do mod e dos .psa do
+  jogo base. Grupos usados:
+
+  ```sh
+  V="biped/assault_rifle/relax_1.xml biped/assault_rifle/ready_1.xml biped/assault_rifle/attack_melee_rifleman.xml
+     biped/attack_capture.xml biped/build.xml biped/death_infantry.xml biped/jump_infantry.xml biped/assault_rifle/crouched_1.xml"
+  for g in "astartes 1.25" "terminator 1.4" "dreadnought 2.0" "mech_heavy 2.4" "mech 2.6"; do
+    python3 tools/animation/scale_anims.py $g $V; done
+  python3 tools/animation/scale_anims.py astartes 1.25 biped/sword_2h/relax.xml biped/sword_2h/ready.xml
+  python3 tools/animation/scale_anims.py terminator 1.4 biped/brute/relax.xml biped/brute/ready.xml
+  ```
+  (depois de gen_civs.py, que grava as variantes sword_2h e brute)
+- `tools/models/poser_to_obj.py`: os pacotes Tau e Eldar Sombrios são do
+  Poser (.pp2/.cr2); o extrator os converte em .obj + .mtl.
+- O Blender do snap não roda sem terminal: em segundo plano, use
+  `script -q -c "blender -b ..." /dev/null`.
+- Prédios da Guarda: `concrete` (export_models.py) clareia o atlas e puxa a
+  pintura para cinza de concreto.
+- Terreno sob os prédios: o motor não aplaina o relevo durante a partida.
+  Cada prédio ganha uma base (`plinth` em gen_civs.py) que desce para dentro
+  do chão, e `simulation/components/ZZ_BuildSlope.js` recusa obras onde o
+  desnível sob a planta passa de 2 + 20% do tamanho (de 3 a 10), a mesma
+  fórmula da profundidade da base.
+- `tools/civs/civ_imperial.py`, `civ_necron.py`, `civ_tau.py`: unidades, estruturas,
+  custos, ataques e poderes de cada civ.
+
+## Testes
+
+```sh
+S=/snap/0ad/current; LD_LIBRARY_PATH=$S/binaries/system:$S/usr/lib/x86_64-linux-gnu \
+  python3 tools/animation/check_dae.py pmd art/meshes/skeletal/*/*.dae   # conversor do próprio jogo
+python3 tools/animation/pose_test.py <malha.dae> <animação.dae> <saída> 0 # pele numa animação (.obj)
+python3 tools/animation/psa_pose.py <malha.dae> <animação> 0.5 <saída.obj> --tex <png> --prop <arma.dae> <png>
+                                             # como o jogo monta: .pmd + .psa (também os do jogo base) + arma
+python3 tools/animation/stretch_check.py <malha.dae> <animação> ...     # triângulos que esticam, onde e em quais ossos
+AITEST_CIV1=orks AITEST_CIV2=eldar sh tools/mars_port/aitest.sh 240  # partida sem interface, IA contra IA, censo a cada 2 min
+sh tools/mars_port/showcase.sh necron <pasta> # abre o jogo em janela e fotografa todos os modelos
+sh tools/fps/fpstest.sh <pasta> 120          # Modo FPS: autoteste do menu e da partida, com fotos
+sh tools/dow/animtest.sh necron <pasta> "units/necron/warrior units/necron/skorpekh"  # unidades paradas, andando e atacando, com fotos
+python3 tools/animation/psa_pose.py <malha.dae> <animação> 0.4 <saída.obj> --tex <png> --prop <arma.dae> <png>  # uma pose exata, sem abrir o jogo
+```
+
+## Pendências
+
+- Os modelos de `refs/` são de terceiros (Sketchfab e outros): confira a
+  licença de cada um antes de distribuir o mod.
+- Guerreiro e Imortal Necron usam o modelo do Lorde (é o único Necron de
+  infantaria em `refs/`).
+- Veículos e prédios não têm áreas na cor do jogador (como no modern_wars).
+- Tau: o Técnico (trabalhador) usa o corpo do Guerreiro do Fogo; a XV8 é
+  malha parada (desliza, como o Monólito).
+- Equilíbrio: nas partidas de teste sobra Energia (milhares no fim) e a
+  Requisição é o gargalo; os custos em `factions.py` / `COSTS` de gen_dow.py
+  ainda pedem ajuste.
+- Arte pronta e ainda não usada pelas facções novas (só actors, para o Atlas;
+  tabelas ART_* em gen_civs.py):
+  - Space Marines (`art/actors/units/marines/`): Salamander com bolter (e
+    com lança-chamas), MK7 com bolter e de assalto, Exterminador
+    Cataphractii, Dreadnought; armas bolter, lança-chamas pesado, pistola
+    bolter e espada-serra.
+  - Eldar Sombrios (`units/dark_eldar/`): Guerreiro (rifle estilhaçador),
+    Íncubo, Wych e Yvraine (klaive); prédios dos kits Eldar e Eldar Sombrios
+    (`structures/{eldar,dark_eldar}/<papel>.xml`).
+  - Caos: demônio e zumbi (`units/chaos/`), os 16 prédios do kit
+    (`structures/chaos/`) e a carruagem assombrada (`vehicle/chaos/`).
+  - Guarda: dois mechs bípedes (`units/imperial/imperial_*mech.xml`),
+    canhão de campanha, catedral e catedral colossal, quartel comprido,
+    capacete-monumento, cápsula Lucisus, lasguns Kantrael e Alsace.
+- O Dreadnought e o mech pesado usam as pernas do esqueleto bípede e o
+  resto inteiro (preso ao quadril / ao peito); a carruagem desliza.
+- A lança-chamas ainda não tem partícula de chama.
+- Eldar Sombrios: o cabelo da Wych e da Yvraine (cartões para
+  transparência) ficou de fora; restam esticões menores nas placas laterais
+  do quadril do Guerreiro e do Íncubo nas corridas.
+- Corrompidos nos .rar de origem (ficam de fora): Warrior Incubus M3.cr2 e
+  os dois .cr2 da Yvraine (a geometria dela vem dos .obj).
+- m4a1-01-fbx.zip está vazio (download incompleto: .part).
+
+## Aviso legal e créditos
+
+Projeto de fã, sem fins lucrativos e sem ligação com a Games Workshop.
+Warhammer 40.000 e os nomes, facções e marcas ligados a ele pertencem à Games
+Workshop Limited. O código do mod segue a GPL v3 (`LICENSE`), como o 0 A.D.;
+partes da arte, das mecânicas e dos sons vêm dos mods Mars Wars, 40k_wars e
+30000k_fps e mantêm os créditos e as licenças originais. Os modelos de
+unidades e armas feitos no Tripo3D são do autor do mod.

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Dragões de Fogo -->
+<Entity parent="dow_squad|units/eldar/fire_dragon">
+  <Cost>
+    <Population>6</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>320</requisition>
+      <energy>120</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/eldar/member_fire_dragon:4</MemberTemplates>
+    <InitialMembers>2</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/eldar/member_fire_dragon</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Dragões de Fogo</GenericName>
+    <SpecificName>Eldar</SpecificName>
+    <Tooltip>Armas de fusão: derretem blindados de perto. Começa com 3, cresce até 5: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>w40k/eldar/r1c2.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

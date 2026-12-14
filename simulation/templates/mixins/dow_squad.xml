@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Esquadrão no estilo de RTS de esquadrões (tools/dow/gen_dow.py): o líder
+     (este template, sobre o soldado) cria os soldados iniciais ao nascer; os
+     demais são comprados com o esquadrão selecionado, em qualquer lugar
+     (BattalionLeader/ReinforceAnywhere), até o máximo de MemberTemplates.
+     A população do esquadrão inteiro fica no líder (Cost/Population). -->
+<Entity>
+  <BattalionLeader>
+    <Size>20</Size>
+    <Columns>4</Columns>
+    <Spacing>3</Spacing>
+    <ReinforcementRange>50</ReinforcementRange>
+  </BattalionLeader>
+  <BattalionTactics/>
+  <ProductionQueue/>
+  <Promotion disable=""/>
+  <Identity>
+    <Classes datatype="tokens">Battalion BattalionLeader DowSquad</Classes>
+  </Identity>
+</Entity>

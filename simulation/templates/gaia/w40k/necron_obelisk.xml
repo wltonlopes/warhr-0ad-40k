@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_maps.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="4.5" depth="4.5"/>
+    <Height>27.1</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Obelisco necron</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="60" g="130" b="80"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="3.5" depth="3.5"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/necron/outpost.xml</Actor>
+  </VisualActor>
+</Entity>

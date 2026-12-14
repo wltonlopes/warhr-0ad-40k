@@ -1,0 +1,12 @@
+# Pacotes de origem (zips/rar dos modelos, 2,4 GB, vários acima do limite do
+# GitHub e com licenças próprias): ficam só no disco, as ferramentas os leem
+# de refs/ (tools/models/extract_refs.py).
+/refs/
+
+# Caches e restos locais
+__pycache__/
+*.pyc
+*.log
+*.cached.*
+/tools/dow/replaced/
+.claude/

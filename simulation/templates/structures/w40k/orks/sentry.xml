@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Posto de Vigia -->
+<Entity parent="template_structure">
+  <Attack>
+    <Ranged>
+      <AttackName>Fuzis</AttackName>
+      <Damage>
+        <Pierce>7</Pierce>
+      </Damage>
+      <MaxRange>65</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>250</PrepareTime>
+      <RepeatTime>900</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/las_bolt.xml</ActorName>
+        <Speed>220</Speed>
+        <Spread>2.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="6"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <BuildingAI>
+    <DefaultArrowCount>1</DefaultArrowCount>
+    <GarrisonArrowMultiplier>0</GarrisonArrowMultiplier>
+    <GarrisonArrowClasses>Infantry</GarrisonArrowClasses>
+  </BuildingAI>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <Health>
+    <Max>1200</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_6x6</SpawnEntityOnDeath>
+  </Health>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>40</Hack>
+        <Pierce>50</Pierce>
+        <Crush>10</Crush>
+        <Fire>30</Fire>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Capturable disable=""/>
+  <Decay disable=""/>
+  <Footprint>
+    <Square width="11.0" depth="8.7"/>
+    <Height>6.0</Height>
+  </Footprint>
+  <Identity>
+    <Civ>w40k_orks</Civ>
+    <GenericName>Posto de Vigia</GenericName>
+    <Classes datatype="tokens">Defensive Tower</Classes>
+    <Icon>fps/emblems/orks.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="10.0" depth="7.7"/>
+  </Obstruction>
+  <Repairable disable=""/>
+  <VisualActor>
+    <Actor>structures/imperial/sentry_tower.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<Entity parent="template_player">
+  <Identity>
+    <Civ>w40k_tau</Civ>
+    <GenericName>Império T'au</GenericName>
+    <History>Pelo Bem Maior: armas de pulso de longo alcance, drones e trajes de batalha.</History>
+    <Icon>fps/emblems/tau.png</Icon>
+  </Identity>
+</Entity>

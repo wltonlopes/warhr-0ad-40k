@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sentinela (modelo Tripo do usuário, tools/rig/rig_infantry.py imperial_sentinel; polígonos e textura originais, sem a peanha). Cabine presa ao quadril, cada perna inteira na coxa. Animações do mech (escala 2,6). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/mech/assault_rifle/relax_1.xml">
+			<mesh>skeletal/imperial/imperial_sentinel.dae</mesh>
+			<textures>
+				<texture file="skeletal/imperial/imperial_sentinel.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/mech/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/mech/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/mech/attack_capture.xml"/>
+		<variant file="biped/mech/build.xml"/>
+		<variant file="biped/mech/death_infantry.xml"/>
+		<variant file="biped/mech/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

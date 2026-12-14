@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Entity parent="ranged_combat">
+    <BattalionMember/>
+
+    <Cost>
+        <!-- A vaga de população é do líder (mixin battalion_leader). -->
+        <Population>0</Population>
+        <BuildTime>5</BuildTime>
+        <Resources>
+            <energy>50</energy>
+        </Resources>
+    </Cost>
+
+    <Identity>
+        <Classes datatype="tokens">
+            BattalionMember
+        </Classes>
+        <Tooltip>Treine esta unidade no quartel para repor automaticamente um membro perdido de um batalhão.</Tooltip>
+    </Identity>
+</Entity>

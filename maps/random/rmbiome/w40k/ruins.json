@@ -1,0 +1,83 @@
+{
+	"Description": {
+		"Title": "Ruínas de Arcologia",
+		"Description": "Os restos de uma cidade da Era Dourada, sob um céu de chumbo."
+	},
+	"Environment": {
+		"SunColor": {
+			"r": 0.8,
+			"g": 0.78,
+			"b": 0.85
+		},
+		"SunElevation": 0.42,
+		"SunRotation": -0.6,
+		"AmbientColor": {
+			"r": 0.3,
+			"g": 0.3,
+			"b": 0.36
+		},
+		"Water": {
+			"WaterBody": {
+				"Color": {
+					"r": 0.2,
+					"g": 0.18,
+					"b": 0.15
+				},
+				"Tint": {
+					"r": 0.3,
+					"g": 0.25,
+					"b": 0.2
+				},
+				"Murkiness": 0.95,
+				"Waviness": 2
+			}
+		},
+		"Fog": {
+			"FogThickness": 0.25,
+			"FogFactor": 0.005,
+			"FogColor": {
+				"r": 0.35,
+				"g": 0.35,
+				"b": 0.4
+			}
+		},
+		"Postproc": {
+			"PostprocEffect": "hdr",
+			"Saturation": 0.55,
+			"Contrast": 1.12,
+			"Bloom": 0.18
+		}
+	},
+	"Terrains": {
+		"mainTerrain": [
+			"medit_road_broken",
+			"desert_dirt_cracks",
+			"medit_city_pavement"
+		],
+		"tier1Terrain": "medit_city_tile",
+		"tier2Terrain": "steppe_rocks_dirt_01",
+		"cliff": [
+			"desert_cliff_badlands",
+			"desert_cliff_badlands_2"
+		],
+		"road": "medit_road_broken",
+		"roadWild": "desert_dirt_persia_rocky",
+		"crater": "india_mud_01",
+		"pavement": "medit_city_pavement"
+	},
+	"Gaia": {
+		"tree1": "gaia/tree/baobab_4_dead",
+		"tree2": "gaia/tree/bush_badlands",
+		"stoneLarge": "gaia/rock/desert_large",
+		"stoneSmall": "gaia/rock/desert_small"
+	},
+	"Decoratives": {
+		"rockLarge": "actor|geology/stone_desert_badlands_furrowed.xml",
+		"rockMedium": "actor|geology/stone_desert_med.xml",
+		"boulder": "actor|geology/stone_desert_boulder.xml",
+		"smoke": "actor|particle/smoke_med.xml",
+		"wreck": "gaia/w40k/wreck_chimera",
+		"wreck2": "gaia/w40k/wreck_tank",
+		"bush": "actor|props/flora/bush_dry_a.xml"
+	}
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sprites da interface grimdark (tools/dow/gen_ui.py grava as texturas). -->
+<sprites>
+	<sprite name="DowBackground"><image texture="dow/ui/background.png" size="0 0 100% 100%"/></sprite>
+	<sprite name="DowPanel"><image texture="dow/ui/panel.png" size="0 0 100% 100%"/></sprite>
+	<sprite name="DowPanelLight"><image texture="dow/ui/panel_light.png" size="0 0 100% 100%"/></sprite>
+	<sprite name="DowFrame"><image texture="dow/ui/frame.png" size="0 0 100% 100%"/></sprite>
+	<sprite name="DowFrameHover"><image texture="dow/ui/frame_hover.png" size="0 0 100% 100%"/></sprite>
+	<sprite name="DowFrameSelected"><image texture="dow/ui/frame_selected.png" size="0 0 100% 100%"/></sprite>
+	<sprite name="DowButtonGold"><image texture="dow/ui/button_gold.png" size="0 0 100% 100%"/></sprite>
+	<sprite name="DowButtonGoldOver"><image texture="dow/ui/button_gold_over.png" size="0 0 100% 100%"/></sprite>
+	<sprite name="DowButtonDark"><image texture="dow/ui/button_dark.png" size="0 0 100% 100%"/></sprite>
+	<sprite name="DowButtonDarkOver"><image texture="dow/ui/button_dark_over.png" size="0 0 100% 100%"/></sprite>
+	<sprite name="DowButtonDisabled"><image texture="dow/ui/button_disabled.png" size="0 0 100% 100%"/></sprite>
+	<sprite name="DowDivider"><image texture="dow/ui/divider.png" size="0 0 100% 100%"/></sprite>
+	<sprite name="DowShade"><image texture="dow/ui/shade.png" size="0 0 100% 100%"/></sprite>
+	<sprite name="DowFadeBottom"><image texture="dow/ui/fade_bottom.png" size="0 0 100% 100%"/></sprite>
+</sprites>

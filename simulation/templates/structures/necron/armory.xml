@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Forja do Criptek (armory) -->
+<Entity parent="structures/rome/forge">
+  <Cost>
+    <BuildTime>45</BuildTime>
+    <Resources replace="">
+      <requisition>200</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="17.0" depth="16.9"/>
+    <Height>18.2</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="15.0" depth="14.9"/>
+  </Obstruction>
+  <Health>
+    <Max>2000</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.45</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>necron</Civ>
+    <GenericName>Forja do Criptek</GenericName>
+    <SpecificName>Necrons</SpecificName>
+    <Tooltip>Pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2.</Tooltip>
+    <Icon>structures/necron/necron_forge.png</Icon>
+    <Classes datatype="tokens">DowArmory DowArmory</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      soldier_attack_ranged_01
+      soldier_attack_ranged_02
+      soldier_attack_ranged_03
+      soldier_attack_melee_01
+      soldier_attack_melee_02
+      soldier_attack_melee_03
+      soldier_resistance_hack_01
+      soldier_resistance_hack_02
+      soldier_resistance_hack_03
+      soldier_resistance_pierce_01
+      soldier_resistance_pierce_02
+      soldier_resistance_pierce_03
+    </Technologies>
+  </Researcher>
+  <Trainer disable=""/>
+  <StatusBars>
+    <HeightOffset>21.2</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/necron/armory.xml</Actor>
+    <FoundationActor>structures/fndn_3x3.xml</FoundationActor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Armadura de batalha Tau (3d_units/tau, modelo Tripo): 2 vezes o corpo do jogo.
+     Malha com o esqueleto bípede do jogo: tools/art/rig_tau.py.
+     Animações na escala da malha: as do grupo "dreadnought" do warhr (tools/animation/scale_anims.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/dreadnought/assault_rifle/relax_1.xml">
+			<mesh>skeletal/tau/tau_battlesuit.dae</mesh>
+			<textures>
+				<texture file="skeletal/tau/tau_battlesuit.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/dreadnought/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/dreadnought/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/dreadnought/attack_capture.xml"/>
+		<variant file="biped/dreadnought/build.xml"/>
+		<!-- Morte sem sangue: fumaça e fogo (a animação é a da infantaria). -->
+		<variant name="Death">
+			<animations>
+				<animation file="biped/dreadnought/infantry/death_a.dae" name="Death" id="death1" speed="60"/>
+				<animation file="biped/dreadnought/infantry/death_b.dae" name="Death" id="death2" speed="60"/>
+			</animations>
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+				<prop actor="particle/flame_med.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant file="biped/dreadnought/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

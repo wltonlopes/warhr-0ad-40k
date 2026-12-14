@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Cavaleiro da Morte de Krieg: Cavalaria de choque de Krieg: carga rápida com a lança de caça explosiva, boa contra blindados leves. -->
+<Entity parent="template_unit_champion_cavalry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Lança de caça e sabre</AttackName>
+      <Damage>
+        <Hack>24</Hack>
+        <Crush>20</Crush>
+      </Damage>
+      <MaxRange>5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1400</RepeatTime>
+    </Melee>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>280</Max>
+  </Health>
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Cavaleiro da Morte de Krieg</GenericName>
+    <SpecificName>Guarda Imperial</SpecificName>
+    <Tooltip>Cavalaria de choque de Krieg: carga rápida com a lança de caça explosiva, boa contra blindados leves.</Tooltip>
+    <Icon>w40k/krieg/r1c3.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>3</Hack>
+        <Pierce>4</Pierce>
+        <Crush>2</Crush>
+        <Fire>2</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <UnitMotion>
+    <WalkSpeed>17.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/imperial/krieg_cavalry.xml</Actor>
+  </VisualActor>
+</Entity>

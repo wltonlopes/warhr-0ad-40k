@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ponto estratégico: capturado pela infantaria (qualquer esquadrão), rende
+     Requisição a quem o tem e pode ser promovido a Posto de Escuta da facção
+     (Upgrade). Não é estrutura para a conquista nem pode ser destruído.
+     simulation/helpers/ZZ_DowStrategicPoints.js espalha estes pontos nos mapas
+     que não têm nenhum. -->
+<Entity parent="template_structure">
+  <Auras disable=""/>
+  <BuildRestrictions disable=""/>
+  <Capturable>
+    <CapturePoints>600</CapturePoints>
+    <RegenRate>0</RegenRate>
+    <GarrisonRegenRate>0</GarrisonRegenRate>
+  </Capturable>
+  <Cost>
+    <BuildTime>1</BuildTime>
+    <Resources replace="">
+      <requisition>0</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Circle radius="4.0"/>
+    <Height>8.0</Height>
+  </Footprint>
+  <GarrisonHolder disable=""/>
+  <Health disable=""/>
+  <Identity>
+    <Civ>gaia</Civ>
+    <GenericName>Ponto Estratégico</GenericName>
+    <SpecificName>Ponto Estratégico</SpecificName>
+    <Classes datatype="tokens" replace="">StrategicPoint</Classes>
+    <VisibleClasses datatype="tokens" replace="">StrategicPoint</VisibleClasses>
+    <Tooltip>Capture com a infantaria: rende 0,8 de Requisição por segundo. Promova a Posto de Escuta para render mais e se defender.</Tooltip>
+    <Undeletable>true</Undeletable>
+    <Icon>structures/control_point.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Obstruction>
+    <Static width="3.0" depth="3.0"/>
+  </Obstruction>
+  <Repairable disable=""/>
+  <ResourceTrickle>
+    <Rates>
+      <requisition>0.8</requisition>
+    </Rates>
+    <Interval>1000</Interval>
+  </ResourceTrickle>
+  <StatusBars>
+    <HeightOffset>10.0</HeightOffset>
+  </StatusBars>
+  <TerritoryDecay disable=""/>
+  <TerritoryInfluence disable=""/>
+  <Upgrade>
+    <ListeningPost>
+      <Entity>structures/{civ}/listening_post</Entity>
+      <Tooltip>Posto de Escuta: o ponto passa a render 2 de Requisição por segundo, atira em quem chega perto e não pode mais ser capturado (só destruído).</Tooltip>
+      <Cost>
+        <requisition>120</requisition>
+        <energy>20</energy>
+      </Cost>
+      <Time>25</Time>
+    </ListeningPost>
+  </Upgrade>
+  <Vision>
+    <Range>30</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>props/special/dow/strategic_point.xml</Actor>
+  </VisualActor>
+</Entity>

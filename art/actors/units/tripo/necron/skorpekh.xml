@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Destruidor Skorpekh (modelo Tripo do usuário em pose T, tools/fps/rig/rig_infantry.py necron_skorpekh; polígonos e textura originais). Lâminas nos braços (sem prop); esqueleto do Exterminador (1,4); pelve e perna traseira rígidas no quadril, pernas laterais rígidas nas coxas. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/terminator/sword_2h/relax.xml">
+			<mesh>skeletal/necron/necron_skorpekh.dae</mesh>
+			<textures>
+				<texture file="skeletal/necron/necron_skorpekh.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/terminator/sword_2h/ready.xml" name="ready"/>
+		<variant file="biped/terminator/attack_capture.xml"/>
+		<variant file="biped/terminator/build.xml"/>
+		<variant file="biped/terminator/death_infantry.xml"/>
+		<variant file="biped/terminator/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

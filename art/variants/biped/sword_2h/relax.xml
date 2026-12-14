@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<variant name="relax">
+  <animations>
+    <animation file="biped/infantry/swordsman/idle_relax_2h.dae" name="Idle" id="idle1" speed="100"/>
+    <animation file="biped/infantry/swordsman/idle_relax_2h.dae" name="Idle" id="idle2" speed="90"/>
+    <animation file="biped/infantry/spearman/walk_relax.dae" name="Walk" id="walk3" speed="30"/>
+    <animation file="biped/infantry/spearman/walk_relax.dae" name="Walk" id="walk4" speed="29"/>
+    <animation file="biped/infantry/swordsman/run_relax_2h.dae" name="Run" id="run5" speed="8"/>
+    <animation file="biped/infantry/swordsman/run_relax_2h.dae" name="Run" id="run6" speed="9"/>
+    <animation event="0.5" file="biped/infantry/swordsman/attack_melee_2h_01.dae" name="attack_melee" id="attack1" speed="100"/>
+    <animation event="0.5" file="biped/infantry/swordsman/attack_melee_2h_02.dae" name="attack_melee" id="attack2" speed="100"/>
+    <animation event="0.5" file="biped/infantry/swordsman/attack_melee_2h_03.dae" name="attack_melee" id="attack3" speed="100"/>
+    <animation file="biped/infantry/promotion.dae" name="promotion" speed="80"/>
+  </animations>
+</variant>

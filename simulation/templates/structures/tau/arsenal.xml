@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Centro de Comunicações (arsenal) -->
+<Entity parent="structures/rome/arsenal">
+  <Cost>
+    <BuildTime>60</BuildTime>
+    <Resources replace="">
+      <requisition>300</requisition>
+      <energy>150</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="17.0" depth="14.1"/>
+    <Height>24.8</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="15.0" depth="12.1"/>
+  </Obstruction>
+  <Health>
+    <Max>2600</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>tau</Civ>
+    <GenericName>Centro de Comunicações</GenericName>
+    <SpecificName>Império Tau</SpecificName>
+    <Tooltip>Estrutura de nível: exigida pelo Nível 3. Libera o poder especial da facção (Nível 3).</Tooltip>
+    <Icon>structures/tau/tau_arsenal.png</Icon>
+    <Classes datatype="tokens">DowTierBuilding DowArsenal</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Trainer disable=""/>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <AirSupportProvider>
+    <orbital_laser>
+      <Cooldown>240</Cooldown>
+      <Template>special/orbital_laser</Template>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Name>Golpe Mont'ka</Name>
+      <Tooltip>Uma nave da Casta do Ar dispara contra o ponto escolhido.</Tooltip>
+    </orbital_laser>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>27.8</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/tau/arsenal.xml</Actor>
+    <FoundationActor>structures/fndn_3x3.xml</FoundationActor>
+  </VisualActor>
+</Entity>

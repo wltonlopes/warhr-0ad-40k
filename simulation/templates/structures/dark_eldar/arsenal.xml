@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Torre do Arconte (arsenal) -->
+<Entity parent="structures/rome/arsenal">
+  <Cost>
+    <BuildTime>48</BuildTime>
+    <Resources replace="">
+      <requisition>300</requisition>
+      <energy>150</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="25.0" depth="25.0"/>
+    <Height>18.2</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="23.0" depth="23.0"/>
+  </Obstruction>
+  <Health>
+    <Max>2600</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>1.6</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>dark_eldar</Civ>
+    <GenericName>Torre do Arconte</GenericName>
+    <SpecificName>Eldar Sombrios</SpecificName>
+    <Tooltip>Estrutura de nível: exigida pelo Nível 3. Libera o poder especial da facção (Nível 3).</Tooltip>
+    <Icon>structures/dark_eldar/dark_eldar_arsenal.png</Icon>
+    <Classes datatype="tokens">DowTierBuilding DowSummoned DowArsenal</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Trainer disable=""/>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <AirSupportProvider>
+    <orbital_saturation>
+      <Cooldown>220</Cooldown>
+      <Template>special/orbital_saturation</Template>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Name>Chuva de Estilhaços</Name>
+      <Tooltip>Caças de Commorragh despejam estilhaços envenenados sobre a área escolhida.</Tooltip>
+    </orbital_saturation>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>21.2</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/dark_eldar/arsenal.xml</Actor>
+    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

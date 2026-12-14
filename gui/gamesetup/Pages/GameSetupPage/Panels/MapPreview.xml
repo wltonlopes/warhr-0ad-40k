@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- warhr: prévia do campo de batalha com moldura dourada; o clique abre o seletor visual. -->
+<object type="image" sprite="DowPanel" name="gamePreviewBox">
+
+	<object name="mapPreview" type="image" size="4 4 100%-4 100%-4" tooltip_style="onscreenToolTip"/>
+	<object type="image" sprite="DowFadeBottom" size="4 55% 100%-4 100%-4" ghost="true"/>
+	<object type="image" sprite="DowFrame" ghost="true"/>
+	<object name="mapInfoName" type="text" font="sans-bold-stroke-18" textcolor="255 220 140" size="14 100%-52 100%-14 100%-28" ghost="true"/>
+	<object type="text" font="sans-bold-stroke-12" textcolor="200 180 140" size="14 100%-28 100%-14 100%-8" ghost="true">» CLIQUE PARA ESCOLHER O CAMPO DE BATALHA</object>
+
+</object>

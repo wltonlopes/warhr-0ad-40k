@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Núcleo de Energia -->
+<Entity parent="template_structure">
+  <Health>
+    <Max>2500</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_6x6</SpawnEntityOnDeath>
+  </Health>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>40</Hack>
+        <Pierce>50</Pierce>
+        <Crush>10</Crush>
+        <Fire>30</Fire>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Capturable disable=""/>
+  <Decay disable=""/>
+  <Footprint>
+    <Square width="27.0" depth="23.5"/>
+    <Height>18.8</Height>
+  </Footprint>
+  <Identity>
+    <Civ>w40k_necron</Civ>
+    <GenericName>Núcleo de Energia</GenericName>
+    <Classes datatype="tokens">Objective</Classes>
+    <Icon>fps/emblems/necron.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="26.0" depth="22.5"/>
+  </Obstruction>
+  <Repairable disable=""/>
+  <VisualActor>
+    <Actor>structures/necron/arsenal.xml</Actor>
+  </VisualActor>
+</Entity>

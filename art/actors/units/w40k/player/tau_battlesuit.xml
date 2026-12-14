@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Avatar: Traje de Batalha (de units/tau/tau_battlesuit.xml) -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/dreadnought/assault_rifle/relax_1.xml">
+			<mesh>skeletal/tau/tau_battlesuit.dae</mesh>
+			<textures>
+				<texture file="skeletal/tau/tau_battlesuit.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/dreadnought/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/dreadnought/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/dreadnought/attack_capture.xml"/>
+		<variant file="biped/dreadnought/build.xml"/>
+		<variant name="Death">
+			<animations>
+				<animation file="biped/dreadnought/infantry/death_a.dae" name="Death" id="death1" speed="60"/>
+				<animation file="biped/dreadnought/infantry/death_b.dae" name="Death" id="death2" speed="60"/>
+			</animations>
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+				<prop actor="particle/flame_med.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant file="biped/dreadnought/jump_infantry.xml"/>
+	</group>
+	<group>
+		<variant frequency="1" name="fps_stand"/>
+		<variant frequency="0" file="biped/dreadnought/assault_rifle/crouched_1.xml" name="fps_crouch"/>
+	</group>
+	<group>
+		<variant frequency="1" name="fps_visible"/>
+		<variant frequency="0" name="fps_hidden">
+			<mesh>skeletal/fps_hidden/tau_tau_battlesuit_hidden.dae</mesh>
+			<props>
+				<prop actor="" attachpoint="ammo"/>
+				<prop actor="" attachpoint="projectile"/>
+				<prop actor="" attachpoint="shield"/>
+				<prop actor="" attachpoint="shield_arm"/>
+				<prop actor="" attachpoint="weapon_R"/>
+				<prop actor="" attachpoint="weapon_bow"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

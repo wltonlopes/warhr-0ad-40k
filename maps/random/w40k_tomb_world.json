@@ -1,0 +1,19 @@
+{
+	"settings": {
+		"Name": "Mundo-Tumba",
+		"Script": "w40k/tomb_world.js",
+		"Description": "Solemnace — Dunas sobre necrópoles que despertam. Obeliscos verdes, pilares de gauss e um Monólito adormecido guardam o centro.",
+		"Preview": "w40k/tomb_world.png",
+		"Keywords": [
+			"w40k"
+		],
+		"CircularMap": true,
+		"PlayerPlacements": [
+			"circle",
+			"river",
+			"groupedLines",
+			"randomGroup",
+			"stronghold"
+		]
+	}
+}

@@ -1,0 +1,764 @@
+"""Exporta a infantaria (personagens inteiros) com o esqueleto bípede do 0 A.D.
+
+O corpo do jogo (tools/models/ref/biped_reference.dae: esqueleto Biped e corpo
+m_armor_naked, exportados do Blender, já usados no jogo) serve de molde:
+
+  1. o personagem é importado, reduzido e ganha o atlas de cor, como em
+     export_models.py (mesmas funções);
+  2. é posto na altura do corpo do jogo, com a frente em -Y e os pés em z = 0;
+  3. os braços do esqueleto são girados até a pose do personagem ("pose"):
+     a pose T dos modelos de referência, ou pontos medidos no modelo (mão e
+     cotovelo) quando ele vem numa pose de combate;
+  4. os pesos de cada osso passam do corpo do jogo (já na mesma pose) para o
+     personagem, pelo ponto mais próximo da superfície (Data Transfer);
+  5. a pose vira a pose de repouso do esqueleto (a pose de ligação do .dae):
+     as animações do jogo dão a posição absoluta de cada osso, então o
+     personagem segue qualquer animação bípede (biped/...);
+  6. grava art/meshes/skeletal/<civ>/<nome>.dae e
+     art/textures/skins/skeletal/<civ>/<nome>.png.
+
+Os pontos de encaixe do esqueleto (weapon_R, head, helmet...) continuam lá:
+o actor pendura a arma em weapon_R.
+
+Uso (na pasta do mod):
+  blender -b --python tools/models/rig_infantry.py -- <trabalho> [modelo ...]
+"""
+import importlib.util
+import json
+import math
+import os
+import sys
+
+import bpy
+from mathutils import Matrix, Vector
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location("export_models", os.path.join(HERE, "export_models.py"))
+em = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(em)
+
+MOD, WORK, ONLY, REPORT_PATH = em.MOD, em.WORK, em.ONLY, em.REPORT
+REFERENCE = os.path.join(HERE, "ref", "biped_reference.dae")
+
+
+def rot_z(deg):
+	return Matrix.Rotation(math.radians(deg), 4, "Z")
+
+
+# src     arquivo original (pasta de trabalho); matrix, drop, tex, colors, gain
+#         como em export_models.py
+# height  altura do personagem em relação ao corpo do jogo (1.0 = mesma altura)
+# top     fração da altura da caixa onde fica o alto da cabeça (padrão 1.0;
+#         menor quando a arma passa da cabeça)
+# center  (x, y) do meio do tronco, em frações da caixa (padrão: o meio dela)
+# pose    "T": braços esticados para os lados (pontas dos dedos medidas no
+#         modelo); ou {"hand_L": (x, y, z), "elbow_L": ..., "hand_R", "elbow_R"}
+# stretch_arms (padrão True) braço e antebraço do esqueleto crescem até o
+#         cotovelo e o pulso do personagem (pose_arms()); False só gira
+# hip_blend  (padrão True) a linha do meio entre a virilha e a cintura passa
+#         aos poucos para o quadril (hip_blend()); False desliga
+# rigid_parts (padrão 0,3) peças soltas menores que essa fração da altura vão
+#         inteiras com o osso que mais pesa nelas (rigid_parts()); 0 desliga
+# split_legs (padrão 0,4) apaga os triângulos que ligam as duas pernas abaixo
+#         dessa fração da altura (split_legs()); 0 desliga
+# rigid   [((x0, y0, z0), (x1, y1, z1), osso)]: o que estiver na caixa vai
+#         inteiro com o osso (arma longa, objeto na mão)
+#
+# Frações da caixa do modelo já virado: x 0 = -X (lado direito do personagem)
+# a 1 = +X (esquerdo); y 0 = frente a 1 = costas; z 0 = pés a 1 = topo.
+# with    outros arquivos .obj da mesma cena que entram no corpo (capacete)
+# tris    limite de triângulos; atlas: lado da textura
+INFANTRY = {}
+
+# Modelos Tripo do usuário (os .zip ficam em refs/fps/ no warhr;
+# extraídos na pasta de trabalho dl_ork/ e dl_eldar/).
+#
+# Chefão Ork em mega-armadura (Evil Sunz, vermelha): canhão no braço direito,
+# garra de força no esquerdo, mastro de troféus com chifres nas costas, sobre
+# uma peanha de miniatura (sai: drop_boxes). Esqueleto e animações do
+# Exterminador (escala 1,4: art/variants/biped/terminator/...).
+_ORK = "dl_ork/tripo_convert_49ff9cda-4770-4281-804e-29ab18a295f3.obj"
+INFANTRY["ork_warboss"] = {
+	"civ": "orks", "src": _ORK,
+	"drop_boxes": [((0.0, 0.0, 0.0), (1.0, 1.0, 0.06))],
+	"height": 1.5, "anim_scale": 1.4, "top": 0.76, "center": (0.5, 0.55),
+	"pose": {"hand_R": (0.10, 0.28, 0.45), "elbow_R": (0.20, 0.50, 0.53),
+		"hand_L": (0.88, 0.30, 0.42), "elbow_L": (0.76, 0.50, 0.50)},
+	# Canhão e garra vão inteiros com a mão; o mastro de troféus, com o peito.
+	"rigid": [((0.0, 0.0, 0.33), (0.22, 0.62, 0.56), "hand_R"), ((0.74, 0.0, 0.28), (1.0, 0.62, 0.55), "hand_L"),
+		((0.15, 0.3, 0.80), (0.85, 1.0, 1.0), "chest")],
+	"split_legs": 0.25,
+	"tris": 9000, "atlas": 1024,
+}
+
+# Garoto Ork: o mesmo modelo, menor, no esqueleto do Astartes (escala 1,25:
+# art/variants/biped/astartes/...). As cores de clã saem de tools/recolor.py.
+INFANTRY["ork_boy"] = dict(INFANTRY["ork_warboss"], height=1.3, anim_scale=1.25, tris=6000)
+
+# Guerreiro Eldar de armadura vermelha (Aspecto), fuzil nas duas mãos, elmo
+# com crista alta. Esqueleto e animações de fuzil do jogo (biped/assault_rifle).
+_ELDAR = "dl_eldar/tripo_convert_07f98049-8a54-46ee-9a2d-d3987bc5dc83.obj"
+INFANTRY["eldar_aspect_warrior"] = {
+	"civ": "eldar", "src": _ELDAR,
+	"height": 1.1, "top": 0.9, "center": (0.45, 0.62),
+	"pose": {"hand_R": (0.25, 0.45, 0.57), "elbow_R": (0.12, 0.56, 0.62),
+		"hand_L": (0.55, 0.30, 0.52), "elbow_L": (0.68, 0.52, 0.60)},
+	# O fuzil (à frente do peito) vai inteiro com a mão direita.
+	"rigid": [((0.28, 0.0, 0.38), (1.0, 0.42, 0.62), "hand_R")],
+	"tris": 7000, "atlas": 1024,
+}
+
+
+# Lote 2 (dez/2026): quatro modelos Tripo em pose T, sem arma na mão (a arma
+# entra como prop em weapon_R). "keep_texture": sem redução de polígonos e sem
+# atlas novo; ficam os UVs e a textura originais (1024x1024), na qualidade em
+# que vieram. "center": "auto" mede o meio do tronco na altura do quadril
+# (o cabelo da Banshee e as cristas dos elmos puxariam o meio da caixa).
+# Pastas de trabalho: dl_eldarw/, dl_54f14cfc/, dl_5e8a655c/, dl_00d15242/
+# (os .zip de mesmo nome na raiz do mod).
+_TPOSE = {"pose": "T", "center": "auto", "keep_texture": True, "tris": None}
+# Vingador Implacável (azul, elmo de crista alta): fuzil.
+INFANTRY["eldar_dire_avenger"] = dict(_TPOSE, civ="eldar",
+	src="dl_eldarw/tripo_convert_c5b334df-3b52-46d3-9fa1-117ebd424785.obj",
+	tex_file="dl_eldarw/eldar_warrior_3d_model_basecolor.jpg", height=1.1, top=0.86)
+# Banshee Uivante (branca, máscara e cabelo vermelho): espada.
+INFANTRY["eldar_banshee"] = dict(_TPOSE, civ="eldar",
+	src="dl_54f14cfc/tripo_convert_a740aab6-e467-46f7-b10a-958d59cb23d5.obj",
+	tex_file="dl_54f14cfc/54f14cfc-8c66-4a72-a9b0-4f036f44fc18_basecolor.jpg", height=1.05, top=0.94)
+# Escorpião Assaltante (verde, elmo com crista curva): espada-serra.
+INFANTRY["eldar_scorpion"] = dict(_TPOSE, civ="eldar",
+	src="dl_5e8a655c/tripo_convert_445a2fcb-6dc8-4426-8794-20b25c0b8ee2.obj",
+	tex_file="dl_5e8a655c/5e8a655c-7bc3-4b49-90e8-1fdcdb7403f6_basecolor.jpg", height=1.1, top=0.9)
+# Garoto Ork (couro, pele verde): esqueleto Astartes (1,25), como o ork_boy.
+INFANTRY["ork_boy_t"] = dict(_TPOSE, civ="orks",
+	src="dl_00d15242/tripo_convert_74d919b0-8ace-4a66-99f5-c428795d4fff.obj",
+	tex_file="dl_00d15242/00d15242-8c6d-4aed-837a-dfa8b571c60a_basecolor.jpg", height=1.3, anim_scale=1.25, top=0.99)
+
+# Lote 3: pastas dl_5a5f8862/, dl_orcw/ ("orc warrior 3d model.zip") e
+# dl_vespid/ ("insectoid creature 3d model.zip").
+# Gretchin (grot): pequeno, orelhas e óculos; esqueleto e animações na escala
+# 0,7 (tools/rig/scale_anims.py grot 0.7 ...).
+INFANTRY["ork_grot"] = dict(_TPOSE, civ="orks",
+	src="dl_5a5f8862/tripo_convert_7750027d-65bd-4a4d-907c-da878683bf64.obj",
+	tex_file="dl_5a5f8862/5a5f8862-b664-4a4b-b1c5-bc3e811dfaac_basecolor.jpg", height=0.74, anim_scale=0.7, top=0.97)
+# Nob Ork (armadura de sucata, estandarte de caveira, troféus acima da
+# cabeça): esqueleto do Exterminador (1,4).
+INFANTRY["ork_nob"] = dict(_TPOSE, civ="orks",
+	src="dl_orcw/tripo_convert_f5842512-1dd9-4ad0-8ea2-d0329946f315.obj",
+	tex_file="dl_orcw/orc_warrior_3d_model_basecolor.jpg", height=1.5, anim_scale=1.4, top=0.86)
+# Vespid Stingwing (auxiliar dos T'au): as quatro asas são peças soltas que
+# passam das mãos; a pose T é medida só na peça principal ("tips_main") e as
+# peças atrás do corpo vão inteiras com o peito ("islands").
+INFANTRY["tau_vespid"] = dict(_TPOSE, civ="tau",
+	src="dl_vespid/tripo_convert_1edef5e9-13df-484b-9dfc-babf18d355c5.obj",
+	tex_file="dl_vespid/tripo_image_1edef5e9-13df-484b-9dfc-babf18d355c5_0_0.jpg", height=1.05, top=0.95,
+	tips_main=True, islands=[((0.0, 0.42, 0.45), (1.0, 1.0, 1.0), "chest")])
+
+# Lote 4: pastas dl_krieg/ (death_corp_krig.zip), dl_firew/ (firewarrior.zip)
+# e dl_kroot/ (kroot.zip).
+# Guarda do Corpo da Morte de Krieg (sobretudo, capacete e máscara de gás):
+# substitui o krieg_guardsman antigo no Guarda e no Granadeiro.
+INFANTRY["imperial_krieg"] = dict(_TPOSE, civ="imperial",
+	src="dl_krieg/tripo_convert_1074c2c4-cba8-440b-bd33-ec28a30bc3df.obj",
+	tex_file="dl_krieg/soldier_character_3d_model_basecolor.jpg", height=1.0, top=0.99)
+# Guerreiro do Fogo T'au (armadura ocre, elmo com antena).
+INFANTRY["tau_fire_warrior_t"] = dict(_TPOSE, civ="tau",
+	src="dl_firew/tripo_convert_f393dd68-5760-4eb9-a9cf-545b7df1a3f3.obj",
+	tex_file="dl_firew/6d890583-72ba-4b74-96e9-164a7a50e9db_basecolor.jpg", height=1.0, top=0.95)
+# Kroot (auxiliar dos T'au): alto, bico e penas-espinho na cabeça.
+INFANTRY["tau_kroot"] = dict(_TPOSE, civ="tau",
+	src="dl_kroot/tripo_convert_8a0099a1-b890-4892-a436-7b55ef4cc20e.obj",
+	tex_file="dl_kroot/avian_humanoid_3d_model_basecolor.jpg", height=1.02, top=0.9)
+
+# Lote 5: pastas dl_cadm/ (cardia_man_soldier.zip), dl_cadf/
+# (cardia_woman_sodier.zip), dl_ogryn/ (ogrin.zip) e dl_sentinel/
+# (sentimela.zip; a peanha da miniatura sai antes: sentinel_nobase.obj).
+# Guardas de Cádia (homem e mulher): o actor sorteia um dos dois.
+INFANTRY["imperial_cadian_m"] = dict(_TPOSE, civ="imperial",
+	src="dl_cadm/tripo_convert_2a254876-bf94-441f-92ef-725d7db8f407.obj",
+	tex_file="dl_cadm/79e1b11e-b00e-4b4b-a885-779e886400c7_basecolor.jpg", height=1.0, top=1.0)
+INFANTRY["imperial_cadian_f"] = dict(_TPOSE, civ="imperial",
+	src="dl_cadf/tripo_convert_3b52500c-9c7f-42c3-b94c-db9b0706875a.obj",
+	tex_file="dl_cadf/soldier_character_3d_model_basecolor.jpg", height=0.96, top=1.0)
+# Ogryn: ab-humano enorme; esqueleto do Exterminador (1,4).
+INFANTRY["imperial_ogryn"] = dict(_TPOSE, civ="imperial",
+	src="dl_ogryn/tripo_convert_a82cd3ee-ecf9-4ceb-9eef-07f5357eab66.obj",
+	tex_file="dl_ogryn/61313d23-d9c3-4ae9-b4ea-3131a3a2b3ce_basecolor.jpg", height=1.4, anim_scale=1.4, top=1.0)
+# Sentinela: andador sem braços, de frente para -X (gira 90 graus). Cabine e
+# multilaser vão inteiros com o quadril; as pernas seguem as do esqueleto do
+# mech (escala 2,6: art/variants/biped/mech/...). Mãos do esqueleto dentro da
+# cabine (não pegam nada).
+INFANTRY["imperial_sentinel"] = {
+	"civ": "imperial", "src": "dl_sentinel/sentinel_nobase.obj", "matrix": rot_z(90),
+	"tex_file": "dl_sentinel/tripo_image_3b94d3f3-b55d-48e6-b127-107b1e9e8a4c_0_0.jpg", "keep_texture": True, "tris": None,
+	"height": 2.6, "anim_scale": 2.6, "center": "auto",
+	"pose": {"hand_R": (0.35, 0.45, 0.72), "elbow_R": (0.30, 0.55, 0.80),
+		"hand_L": (0.65, 0.45, 0.72), "elbow_L": (0.70, 0.55, 0.80)},
+	# Cabine no quadril (o peito gira e se inclina nas animações de tiro).
+	# As pernas são feitas de muitas peças soltas: cada perna inteira vai com
+	# a coxa (balança rígida a partir do quadril, sem se desmontar nas juntas).
+	"rigid": [((0.0, 0.0, 0.46), (1.0, 1.0, 1.0), "hip"),
+		((0.0, 0.0, 0.0), (0.5, 1.0, 0.46), "thigh_R"), ((0.5, 0.0, 0.0), (1.0, 1.0, 0.46), "thigh_L")],
+	# Peças soltas que cruzam essas caixas vão inteiras pelo centro delas.
+	"islands": [((0.0, 0.0, 0.46), (1.0, 1.0, 1.0), "hip"),
+		((0.0, 0.0, 0.0), (0.5, 1.0, 0.46), "thigh_R"), ((0.5, 0.0, 0.0), (1.0, 1.0, 0.46), "thigh_L")],
+	"split_legs": 0,
+}
+
+# Lote 6 (dez/2026, os .zip em refs/fps/): pastas dl_comissario/, dl_technoprist/,
+# dl_chaos_cultista/, dl_chaos_spacemarine/, dl_necron_warrior/,
+# dl_necron_overlord/ ("necron overlord 3d model.zip") e dl_skorpsh_necron/
+# ("skorpsh_ necron.zip"). Todos em pose T, sem arma (a arma vai em weapon_R).
+# Casacos, mantos e túnicas até o chão: split_legs 0 (não abre o pano entre as pernas).
+INFANTRY["imperial_commissar"] = dict(_TPOSE, civ="imperial",
+	src="dl_comissario/tripo_convert_ff89d7c2-4f22-41b8-b140-9f2543f9bb77.obj",
+	tex_file="dl_comissario/comissario_basecolor.jpg", height=1.02, top=1.0, split_legs=0)
+# Tecnossacerdote (Engenheiro da Guarda): o braço mecânico passa da cabeça.
+INFANTRY["imperial_techpriest"] = dict(_TPOSE, civ="imperial",
+	src="dl_technoprist/tripo_convert_634d28e2-9d91-4330-bc6c-4bcfc87f91eb.obj",
+	tex_file="dl_technoprist/technoprist_basecolor.jpg", height=1.0, top=0.9, split_legs=0)
+INFANTRY["chaos_cultist_t"] = dict(_TPOSE, civ="chaos",
+	src="dl_chaos_cultista/tripo_convert_f1c97018-553d-4db5-933e-793af64ff2eb.obj",
+	tex_file="dl_chaos_cultista/chaos_cultista_basecolor.jpg", height=1.0, top=1.0)
+# Fuzileiro do Caos: esqueleto Astartes (1,25); os chifres passam do elmo.
+INFANTRY["chaos_marine_t"] = dict(_TPOSE, civ="chaos",
+	src="dl_chaos_spacemarine/tripo_convert_75612be3-f7d9-4fc2-bef4-d27c0c276da9.obj",
+	tex_file="dl_chaos_spacemarine/chaos_spacemarine_basecolor.jpg", height=1.3, anim_scale=1.25, top=0.92)
+INFANTRY["necron_warrior_t"] = dict(_TPOSE, civ="necron",
+	src="dl_necron_warrior/tripo_convert_8ec475c9-f800-468c-a740-076ae6278018.obj",
+	tex_file="dl_necron_warrior/necron_warrior_basecolor.jpg", height=1.05, top=1.0)
+# Senhor Supremo: esqueleto Astartes (1,25); crista alta e manto até o chão.
+INFANTRY["necron_overlord_t"] = dict(_TPOSE, civ="necron",
+	src="dl_necron_overlord/tripo_convert_9bcd69c5-832c-4446-831f-7d0861f19148.obj",
+	tex_file="dl_necron_overlord/necron_overlord_3d_model_basecolor.jpg", height=1.3, anim_scale=1.25, top=0.82, split_legs=0)
+# Destruidor Skorpekh: tronco de guerreiro sobre pernas de aranha; lâminas nos
+# braços (o braço do esqueleto não estica até a ponta da lâmina). Esqueleto do
+# Exterminador (1,4). As pernas de aranha vão inteiras com o quadril (uma das
+# pernas de trás fica no meio e se rasgaria entre as duas coxas): o corpo
+# anda sobre o tripé rígido, que acompanha o balanço do quadril.
+INFANTRY["necron_skorpekh"] = dict(_TPOSE, civ="necron",
+	src="dl_skorpsh_necron/tripo_convert_953279af-f270-4d99-bdbd-d661ae254351.obj",
+	tex_file="dl_skorpsh_necron/skorpsh__necron_basecolor.jpg", height=1.45, anim_scale=1.4, top=1.0,
+	stretch_arms=False, split_legs=0,
+	# Pernas de inseto como peças sólidas: pelve inteira no quadril (sem os
+	# vértices que puxavam as coxas e esticavam a perna traseira como pano),
+	# cada perna lateral inteira na coxa do lado (dá o passo sem deformar) e a
+	# perna traseira, no meio, inteira no quadril.
+	rigid=[((0.0, 0.0, 0.0), (1.0, 1.0, 0.6), "hip"),
+		((0.0, 0.0, 0.0), (0.47, 1.0, 0.47), "thigh_R"),
+		((0.53, 0.0, 0.0), (1.0, 1.0, 0.47), "thigh_L")])
+
+
+def log(*a):
+	print("@@", *a, flush=True)
+
+
+def bounds(objs):
+	return em.bounds(objs)
+
+
+def import_reference():
+	"""Esqueleto Biped e corpo do jogo; devolve (armature, corpo)."""
+	before = set(bpy.context.scene.objects)
+	bpy.ops.wm.collada_import(filepath=REFERENCE)
+	new = [o for o in bpy.context.scene.objects if o not in before]
+	arm = next(o for o in new if o.type == "ARMATURE")
+	body = next(o for o in new if o.type == "MESH")
+	for o in new:
+		if o not in (arm, body):
+			bpy.data.objects.remove(o, do_unlink=True)
+	return arm, body
+
+
+def world_bounds(o):
+	dg = bpy.context.evaluated_depsgraph_get()
+	e = o.evaluated_get(dg)
+	m = e.to_mesh()
+	lo, hi = Vector((1e18,) * 3), Vector((-1e18,) * 3)
+	for v in m.vertices:
+		w = o.matrix_world @ v.co
+		for i in range(3):
+			lo[i] = min(lo[i], w[i])
+			hi[i] = max(hi[i], w[i])
+	e.to_mesh_clear()
+	return lo, hi
+
+
+def fraction(lo, hi, f):
+	return Vector(lo[i] + f[i] * (hi[i] - lo[i]) for i in range(3))
+
+
+def aim_bone(arm, name, target, stretch=False):
+	"""Gira o osso (em pose) para a cabeça dele apontar para target. Com
+	stretch, o osso também cresce (escala uniforme) até a ponta chegar lá: a
+	junta seguinte (filha) cai em target."""
+	pb = arm.pose.bones[name]
+	bpy.context.view_layer.update()
+	head = pb.head.copy()
+	rest = pb.bone.matrix_local
+	direction = (target - head).normalized()
+	rest_dir = (rest.to_3x3() @ Vector((0, 1, 0))).normalized()
+	turn = rest_dir.rotation_difference(direction).to_matrix().to_4x4()
+	m = turn @ Matrix(rest.to_3x3()).to_4x4()
+	if stretch:
+		m = m @ Matrix.Scale((target - head).length / pb.bone.length, 4)
+	m.translation = head
+	pb.matrix = m
+	bpy.context.view_layer.update()
+
+
+def islands_of(char):
+	"""Peças soltas da malha (listas de índices de vértices), maior primeiro."""
+	import bmesh
+	bm = bmesh.new()
+	bm.from_mesh(char.data)
+	bm.verts.ensure_lookup_table()
+	seen, comps = set(), []
+	for start in bm.verts:
+		if start.index in seen:
+			continue
+		comp, stack = [], [start]
+		seen.add(start.index)
+		while stack:
+			v = stack.pop()
+			comp.append(v.index)
+			for e in v.link_edges:
+				w = e.other_vert(v)
+				if w.index not in seen:
+					seen.add(w.index)
+					stack.append(w)
+		comps.append(comp)
+	bm.free()
+	return sorted(comps, key=len, reverse=True)
+
+
+def rigid_islands(char, boxes):
+	"""Peças soltas (menos a principal) com o centro dentro de uma caixa
+	(frações da caixa do modelo): inteiras com o osso dela (asas nas costas)."""
+	lo, hi = bounds([char])
+	for comp in islands_of(char)[1:]:
+		co = [char.data.vertices[i].co for i in comp]
+		mid = sum(co, Vector()) / len(co)
+		for a, b, bone in boxes:
+			p0, p1 = fraction(lo, hi, a), fraction(lo, hi, b)
+			if all(p0[k] <= mid[k] <= p1[k] for k in range(3)):
+				for g in char.vertex_groups:
+					g.remove(comp)
+				(char.vertex_groups.get(bone) or char.vertex_groups.new(name=bone)).add(comp, 1.0, "REPLACE")
+				log("   peça solta de %d vértices presa em %s" % (len(comp), bone))
+				break
+
+
+def pose_arms(arm, char, pose, stretch=True, only=None):
+	"""Leva os braços do esqueleto até a pose do personagem. Com stretch, o
+	braço e o antebraço crescem ou encolhem até o cotovelo e o pulso medidos
+	(braços compridos: zumbi, garras do demônio); sem isso o osso da mão fica
+	no meio do antebraço e a mão de verdade pega peso de outra parte."""
+	lo, hi = bounds([char])
+	size = hi - lo
+	verts = [v.co for v in char.data.vertices] if only is None else [char.data.vertices[i].co for i in only]
+	for side, sign in (("L", 1.0), ("R", -1.0)):
+		if pose == "T":
+			# Ponta dos dedos: os vértices mais afastados do centro, nesse lado.
+			far = max(sign * v.x for v in verts)
+			tips = [v for v in verts if sign * v.x > far - 0.02 * size.x]
+			tip = sum(tips, Vector()) / len(tips)
+			shoulder = arm.pose.bones["arm_" + side].head
+			# Cotovelo e mão em linha reta, na proporção dos ossos do jogo.
+			b = arm.data.bones
+			upper, fore, hand = b["arm_" + side].length, b["forearm_" + side].length, b["hand_" + side].length
+			finger = b["finger_" + side].length + b["fingertip_" + side].length
+			total = upper + fore + hand + finger
+			elbow = shoulder + (tip - shoulder) * (upper / total)
+			wrist = shoulder + (tip - shoulder) * ((upper + fore) / total)
+		else:
+			def at(key):
+				return fraction(lo, hi, pose[key + "_" + side])
+			elbow, wrist = at("elbow"), at("hand")
+			tip = wrist + (wrist - elbow).normalized() * 0.3
+		aim_bone(arm, "arm_" + side, elbow, stretch)
+		aim_bone(arm, "forearm_" + side, wrist, stretch)
+		aim_bone(arm, "hand_" + side, tip)
+		log("   braço %s: cotovelo %s mão %s" % (side, [round(c, 2) for c in elbow], [round(c, 2) for c in wrist]))
+
+
+def transfer_weights(body, char):
+	"""Pesos dos ossos: do corpo do jogo (na pose atual) para o personagem."""
+	em.select([char])
+	for g in body.vertex_groups:
+		char.vertex_groups.new(name=g.name)
+	mod = char.modifiers.new("pesos", "DATA_TRANSFER")
+	mod.object = body
+	mod.use_vert_data = True
+	mod.data_types_verts = {"VGROUP_WEIGHTS"}
+	mod.vert_mapping = "POLYINTERP_NEAREST"
+	mod.layers_vgroup_select_src = "ALL"
+	mod.layers_vgroup_select_dst = "NAME"
+	bpy.ops.object.modifier_apply(modifier=mod.name)
+	# O jogo usa até 4 ossos por vértice.
+	bpy.ops.object.vertex_group_limit_total(group_select_mode="ALL", limit=4)
+	bpy.ops.object.vertex_group_normalize_all(group_select_mode="ALL", lock_active=False)
+	# Os grupos vazios ficam: o jogo só cria pontos de encaixe (weapon_R,
+	# head...) para as juntas da lista da pele, como no corpo do jogo.
+	used = {e.group for v in char.data.vertices for e in v.groups if e.weight > 0}
+	log("   pesos de %d ossos (%d juntas na pele)" % (len(used), len(char.vertex_groups)))
+
+
+def hip_blend(arm, char):
+	"""Pélvis: perto da linha do meio, entre a virilha e a cintura, o peso
+	passa aos poucos para o osso do quadril. Sem isso, a virilha e as placas
+	de trás pegam 100% de uma coxa num vértice e 100% da outra no vizinho e
+	rasgam quando as pernas se afastam (os pesos vêm da superfície mais perto
+	no corpo do jogo, que não tem essas peças)."""
+	hip = (arm.matrix_world @ arm.data.bones["hip"].head_local).z
+	width = 0.09 * hip
+	group = char.vertex_groups.get("hip") or char.vertex_groups.new(name="hip")
+	index = group.index
+	count = 0
+	for v in char.data.vertices:
+		x, z = abs(v.co.x), v.co.z
+		if x >= width or not 0.5 * hip <= z <= 1.12 * hip:
+			continue
+		# 1 na linha do meio e no miolo da faixa de altura; cai até 0 nas bordas.
+		t = (1 - x / width) * min(1.0, (z - 0.5 * hip) / (0.1 * hip), (1.12 * hip - z) / (0.1 * hip))
+		if t <= 0:
+			continue
+		old = 0.0
+		for g in v.groups:
+			if g.group == index:
+				old = g.weight
+			g.weight *= 1 - t
+		group.add([v.index], old * (1 - t) + t, "REPLACE")
+		count += 1
+	em.select([char])
+	bpy.ops.object.vertex_group_limit_total(group_select_mode="ALL", limit=4)
+	bpy.ops.object.vertex_group_normalize_all(group_select_mode="ALL", lock_active=False)
+	log("   pélvis: %d vértices passam (em parte) para o quadril" % count)
+
+
+def rigid_parts(char, limit):
+	"""Peças soltas pequenas (diagonal da caixa < limit x altura: lâminas,
+	espinhos, ombreiras, placas) vão inteiras com o osso que mais pesa nelas,
+	como placas de armadura: com peso misturado entre ossos que se afastam
+	(braço e tronco, as duas coxas) elas esticam."""
+	import bmesh
+	bm = bmesh.new()
+	bm.from_mesh(char.data)
+	bm.verts.ensure_lookup_table()
+	height = max(v.co.z for v in bm.verts) - min(v.co.z for v in bm.verts)
+	names = {g.index: g.name for g in char.vertex_groups}
+	seen = set()
+	parts = moved = 0
+	for start in bm.verts:
+		if start.index in seen:
+			continue
+		comp, stack = [], [start]
+		seen.add(start.index)
+		while stack:
+			v = stack.pop()
+			comp.append(v.index)
+			for e in v.link_edges:
+				w = e.other_vert(v)
+				if w.index not in seen:
+					seen.add(w.index)
+					stack.append(w)
+		co = [bm.verts[i].co for i in comp]
+		diag = (Vector([max(c[k] for c in co) for k in range(3)]) - Vector([min(c[k] for c in co) for k in range(3)])).length
+		if diag >= limit * height:
+			continue
+		total = {}
+		for i in comp:
+			for g in char.data.vertices[i].groups:
+				total[g.group] = total.get(g.group, 0.0) + g.weight
+		if not total:
+			continue
+		best = max(total, key=total.get)
+		for g in char.vertex_groups:
+			g.remove(comp)
+		char.vertex_groups[names[best]].add(comp, 1.0, "REPLACE")
+		parts += 1
+		moved += len(comp)
+	bm.free()
+	log("   %d peças soltas pequenas (%d vértices) presas a um osso só" % (parts, moved))
+
+
+LEFT_LEG = {"thigh_L", "leg_L", "foot_L"}
+RIGHT_LEG = {"thigh_R", "leg_R", "foot_R"}
+ARMS = {"forearm_L", "hand_L", "finger_L", "fingertip_L", "forearm_R", "hand_R", "finger_R", "fingertip_R"}
+
+
+def split_legs(char, limit):
+	"""Apaga os triângulos que ligam a perna esquerda à direita abaixo de
+	limit x altura (botas e coxas encostadas, que o arquivo emenda) e os que
+	ligam antebraço ou mão a uma perna (mão emendada na coxa): eles sempre
+	rasgam quando as pernas ou os braços se mexem."""
+	import bmesh
+	names = {g.index: g.name for g in char.vertex_groups}
+	side = {}
+	for v in char.data.vertices:
+		if v.groups:
+			g = max(v.groups, key=lambda g: g.weight)
+			name = names[g.group]
+			side[v.index] = "L" if name in LEFT_LEG else "R" if name in RIGHT_LEG else "A" if name in ARMS else None
+	bm = bmesh.new()
+	bm.from_mesh(char.data)
+	top = limit * max(v.co.z for v in bm.verts)
+	def bridge(f):
+		sides = {side.get(v.index) for v in f.verts}
+		return ({"L", "R"} <= sides and f.calc_center_median().z < top) or ("A" in sides and sides & {"L", "R"})
+	bad = [f for f in bm.faces if bridge(f)]
+	if bad:
+		bmesh.ops.delete(bm, geom=bad, context="FACES")
+		bm.to_mesh(char.data)
+	bm.free()
+	log("   %d triângulos emendando as pernas (ou mão e perna) apagados" % len(bad))
+
+
+def rigid(char, boxes):
+	"""Vértices dentro de cada caixa: peso 1 no osso dela, nos outros 0."""
+	if not boxes:
+		return
+	lo, hi = bounds([char])
+	for a, b, bone in boxes:
+		p0, p1 = fraction(lo, hi, a), fraction(lo, hi, b)
+		group = char.vertex_groups.get(bone) or char.vertex_groups.new(name=bone)
+		inside = [v.index for v in char.data.vertices if all(p0[i] <= v.co[i] <= p1[i] for i in range(3))]
+		for g in char.vertex_groups:
+			g.remove(inside)
+		group.add(inside, 1.0, "REPLACE")
+		log("   %d vértices presos em %s" % (len(inside), bone))
+
+
+def recolor(cfg):
+	"""Copia texturas com cores chapadas trocadas ("recolor": {textura:
+	[((r, g, b), tolerância, (r, g, b)), ...]}, cores de 0 a 1) para
+	<trabalho>/_recolor/ e aponta o "tex" do personagem para a cópia."""
+	import numpy as np
+	swap = {}
+	for rel, rules in cfg.get("recolor", {}).items():
+		img = bpy.data.images.load(os.path.join(WORK, rel))
+		w, h = img.size
+		px = np.empty(w * h * 4, dtype=np.float32)
+		img.pixels.foreach_get(px)
+		px = px.reshape(-1, 4)
+		total = 0
+		for src, tol, dst in rules:
+			hit = np.all(np.abs(px[:, :3] - np.array(src, dtype=np.float32)) <= tol, axis=1)
+			px[hit, :3] = dst
+			total += int(hit.sum())
+		out = os.path.join(WORK, "_recolor", os.path.basename(rel).rsplit(".", 1)[0] + ".png")
+		os.makedirs(os.path.dirname(out), exist_ok=True)
+		img.pixels.foreach_set(px.ravel())
+		img.filepath_raw = out
+		img.file_format = "PNG"
+		img.save()
+		bpy.data.images.remove(img)
+		swap[rel] = os.path.relpath(out, WORK)
+		log("   %s: %d pixels trocados" % (os.path.basename(rel), total))
+	if swap:
+		cfg = dict(cfg)
+		cfg["tex"] = [{k: swap.get(v, v) for k, v in t.items()} if isinstance(t, dict) else swap.get(t, t) for t in cfg.get("tex", [])]
+	return cfg
+
+
+def drop_materials(infos, names):
+	"""Apaga as faces dos materiais citados (cartões de cabelo etc.)."""
+	import bmesh
+	for i in infos:
+		o = i["obj"]
+		bad = {n for n, m in enumerate(o.data.materials) if m and m.name.rsplit(".", 1)[0] in names}
+		if not bad:
+			continue
+		bm = bmesh.new()
+		bm.from_mesh(o.data)
+		faces = [f for f in bm.faces if f.material_index in bad]
+		bmesh.ops.delete(bm, geom=faces, context="FACES")
+		bm.to_mesh(o.data)
+		bm.free()
+		log("   %s: %d faces de %s fora" % (o.name, len(faces), sorted(names)))
+
+
+def drop_boxes(infos, boxes):
+	"""Apaga as faces com o centro dentro das caixas (frações da caixa do
+	modelo inteiro, como em "rigid"): peças soltas fora do lugar."""
+	import bmesh
+	lo, hi = bounds([i["obj"] for i in infos])
+	for a, b in boxes:
+		p0, p1 = fraction(lo, hi, a), fraction(lo, hi, b)
+		for i in infos:
+			o = i["obj"]
+			bm = bmesh.new()
+			bm.from_mesh(o.data)
+			faces = [f for f in bm.faces if all(p0[k] <= f.calc_center_median()[k] <= p1[k] for k in range(3))]
+			if faces:
+				bmesh.ops.delete(bm, geom=faces, context="FACES")
+				bm.to_mesh(o.data)
+				log("   %s: %d faces soltas fora" % (o.name, len(faces)))
+			bm.free()
+
+
+def keep_texture(char, cfg, name, path):
+	"""Sem atlas novo: os UVs do arquivo ficam e a textura original é gravada
+	como PNG, no mesmo tamanho (nada de perda de qualidade)."""
+	img = bpy.data.images.load(os.path.join(WORK, cfg["tex_file"]))
+	img.pixels[0]  # lê os pixels agora (antes de trocar o caminho)
+	os.makedirs(os.path.dirname(path), exist_ok=True)
+	img.filepath_raw = path
+	img.file_format = "PNG"
+	img.save()
+	layers = char.data.uv_layers
+	for l in [l for l in layers if l.name != "src"]:
+		layers.remove(l)
+	layers[0].name = "UVMap"
+	final = bpy.data.materials.new(em.CIV + "_" + name)
+	final.use_nodes = True
+	tex = final.node_tree.nodes.new("ShaderNodeTexImage")
+	tex.image = img
+	shader = next(n for n in final.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+	final.node_tree.links.new(tex.outputs[0], shader.inputs["Base Color"])
+	char.data.materials.clear()
+	char.data.materials.append(final)
+	log("   textura original %dx%d mantida -> %s" % (img.size[0], img.size[1], os.path.relpath(path, MOD)))
+
+
+def build(name, cfg):
+	log("=====", name)
+	cfg = recolor(cfg)
+	em.CIV = cfg["civ"]
+	em.load(os.path.join(WORK, cfg["src"]), cfg)
+	for extra in cfg.get("with", []):
+		# Peças à parte na mesma cena (capacete do Poser): entram no corpo.
+		bpy.ops.wm.obj_import(filepath=os.path.join(WORK, extra))
+	infos = em.prepare(cfg)
+	if cfg.get("drop_materials"):
+		drop_materials(infos, set(cfg["drop_materials"]))
+	if cfg.get("drop_boxes"):
+		drop_boxes(infos, cfg["drop_boxes"])
+	drop = cfg.get("drop")
+	for i in [i for i in infos if drop and drop(i)]:
+		bpy.data.objects.remove(i["obj"], do_unlink=True)
+		infos.remove(i)
+	objs = [i["obj"] for i in infos]
+	for o in objs:
+		# Pesos de um esqueleto próprio do arquivo (.blend com armadura): saem,
+		# os do jogo vêm do corpo de referência.
+		o.vertex_groups.clear()
+
+	# Altura e lugar: pés em z = 0, centro em x = y = 0 (depois vem o corpo do jogo).
+	lo, hi = bounds(objs)
+	length = (hi - lo).length
+	# Solda os vértices repetidos (o glTF separa cada triângulo).
+	for o in objs:
+		em.clean(o, 1e-5 * length, 0.004 * length)
+	if cfg.get("tris"):
+		before = em.decimate(objs, cfg["tris"], 40)
+	else:
+		before = sum(em.tri_count(o) for o in objs)
+	em.select(objs)
+	if len(objs) > 1:
+		bpy.ops.object.join()
+	char = bpy.context.view_layer.objects.active
+	char.name = char.data.name = name
+	em.only_triangles(char)
+
+	arm, body = import_reference()
+	blo, bhi = world_bounds(body)
+	lo, hi = bounds([char])
+	scale = (bhi.z - blo.z) * cfg.get("height", 1.0) / ((hi.z - lo.z) * cfg.get("top", 1.0))
+	if cfg.get("center") == "auto":
+		# Meio do tronco: caixa dos vértices perto do eixo, na faixa do quadril
+		# (45-60% da altura; os braços em T ficam mais acima).
+		h = hi.z - lo.z
+		mid_x = (lo.x + hi.x) / 2
+		band = [v.co for v in char.data.vertices if lo.z + 0.45 * h <= v.co.z <= lo.z + 0.6 * h and abs(v.co.x - mid_x) < 0.25 * h]
+		ys = sorted(c.y for c in band)
+		middle = Vector((mid_x, (ys[len(ys) // 20] + ys[-len(ys) // 20 - 1]) / 2, lo.z))
+	else:
+		cx, cy = cfg.get("center", (0.5, 0.5))
+		middle = fraction(lo, hi, (cx, cy, 0.0))
+	place = Matrix.Scale(scale, 4) @ Matrix.Translation(-middle)
+	char.data.transform(place)
+	# O corpo do jogo tem o centro do quadril em y ~ 0: o personagem também.
+	lo, hi = bounds([char])
+	log("   %d -> %d tris, altura %.2f (corpo do jogo %.2f)" % (before, em.tri_count(char), hi.z - lo.z, bhi.z - blo.z))
+	if cfg.get("anim_scale"):
+		# Personagem maior que o corpo do jogo: o esqueleto (e o corpo que dá
+		# os pesos) cresce junto, a partir do chão, para as juntas caírem no
+		# lugar das do personagem. As animações dele são as de
+		# tools/animation/scale_anims.py na mesma escala.
+		k = cfg["anim_scale"]
+		for o in (arm, body):
+			world = o.matrix_world.copy()
+			o.parent = None
+			o.matrix_world = Matrix.Scale(k, 4) @ world
+		bpy.context.view_layer.update()
+		em.select([arm, body])
+		bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+		log("   esqueleto na escala %.2f" % k)
+
+	em.select([arm])
+	bpy.ops.object.mode_set(mode="POSE")
+	pose_arms(arm, char, cfg["pose"], cfg.get("stretch_arms", True), islands_of(char)[0] if cfg.get("tips_main") else None)
+	bpy.ops.object.mode_set(mode="OBJECT")
+	transfer_weights(body, char)
+	if cfg.get("hip_blend", True):
+		hip_blend(arm, char)
+	if cfg.get("rigid_parts", 0.3):
+		rigid_parts(char, cfg.get("rigid_parts", 0.3))
+	if cfg.get("split_legs", 0.4):
+		split_legs(char, cfg.get("split_legs", 0.4))
+	bpy.data.objects.remove(body, do_unlink=True)
+	rigid(char, cfg.get("rigid", []))
+	if cfg.get("islands"):
+		rigid_islands(char, cfg["islands"])
+
+	# A pose vira o repouso do esqueleto (pose de ligação do .dae).
+	em.select([arm])
+	bpy.ops.object.mode_set(mode="POSE")
+	bpy.ops.pose.select_all(action="SELECT")
+	bpy.ops.pose.armature_apply(selected=False)
+	bpy.ops.object.mode_set(mode="OBJECT")
+
+	# Atlas de cor (como os veículos), depois o esqueleto.
+	texture = os.path.join(MOD, "art", "textures", "skins", "skeletal", cfg["civ"], name + ".png")
+	if cfg.get("keep_texture"):
+		keep_texture(char, cfg, name, texture)
+	else:
+		em.unwrap_and_bake([char], cfg, name, texture)
+	char.parent = arm
+	mod = char.modifiers.new("Armature", "ARMATURE")
+	mod.object = arm
+	em.select([char])
+	bpy.ops.object.shade_smooth_by_angle(angle=math.radians(40))
+
+	path = os.path.join(MOD, "art", "meshes", "skeletal", cfg["civ"], name + ".dae")
+	os.makedirs(os.path.dirname(path), exist_ok=True)
+	em.select([arm, char])
+	bpy.ops.wm.collada_export(filepath=path, selected=True, include_children=True, include_armatures=True,
+		apply_modifiers=False, triangulate=True, use_texture_copies=False, deform_bones_only=False)
+	text = open(path, encoding="utf-8").read()
+	if text.count("<triangles") != 1 or "<controller" not in text:
+		sys.exit("%s: esperava um <triangles> e um <controller>" % path)
+	lo, hi = bounds([char])
+	return {"tris_original": before, "tris": em.tri_count(char), "min": [round(c, 3) for c in lo],
+		"max": [round(c, 3) for c in hi], "mesh": "skeletal/%s/%s.dae" % (cfg["civ"], name),
+		"texture": "skeletal/%s/%s.png" % (cfg["civ"], name)}
+
+
+def main():
+	done = {}
+	for name, cfg in INFANTRY.items():
+		if ONLY and name not in ONLY:
+			continue
+		bpy.ops.wm.read_factory_settings(use_empty=True)
+		done[name] = build(name, cfg)
+		log("  ", name, "->", done[name]["mesh"])
+	# Relido agora: outra exportação (export_models.py) pode ter gravado nele.
+	report = json.load(open(REPORT_PATH, encoding="utf-8")) if os.path.isfile(REPORT_PATH) else {}
+	report.update(done)
+	with open(REPORT_PATH, "w", encoding="utf-8") as f:
+		json.dump(report, f, indent="\t", sort_keys=True)
+		f.write("\n")
+
+
+main()

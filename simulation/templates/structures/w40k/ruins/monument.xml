@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Monumento Imperial -->
+<Entity parent="template_structure">
+  <Health disable=""/>
+  <Resistance disable=""/>
+  <Loot disable=""/>
+  <StatusBars disable=""/>
+  <Capturable disable=""/>
+  <Decay disable=""/>
+  <Footprint>
+    <Square width="17.0" depth="16.9"/>
+    <Height>15.6</Height>
+  </Footprint>
+  <Identity>
+    <Civ>w40k_imperial</Civ>
+    <GenericName>Monumento Imperial</GenericName>
+    <Classes datatype="tokens">Ruin</Classes>
+    <Icon>fps/emblems/imperial.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="16.0" depth="15.9"/>
+  </Obstruction>
+  <Repairable disable=""/>
+  <VisualActor>
+    <Actor>structures/imperial/helmet_monument.xml</Actor>
+  </VisualActor>
+</Entity>

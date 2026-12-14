@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cajado de luz do Senhor Supremo Necron (tools/fps/rig/necron_weapons.py). Cano para -Y, origem na empunhadura
+     (attachpoint weapon_R); prop_shoot e prop_projectile na ponta. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/necron/staff_of_light.dae</mesh>
+			<textures>
+				<texture file="props/necron/staff_of_light.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

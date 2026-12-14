@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<Entity parent="template_player">
+  <Identity>
+    <Civ>w40k_necron</Civ>
+    <GenericName>Dinastias Necron</GenericName>
+    <History>Legiões de metal vivo que despertam dos túmulos para reclamar a galáxia.</History>
+    <Icon>fps/emblems/necron.png</Icon>
+  </Identity>
+</Entity>

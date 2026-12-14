@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Espada-serra (refs/yye9q4mtg8w0-runtime.zip, prop do Poser).
+     Cano (ou lâmina) para -Y, origem na empunhadura (attachpoint weapon_R).
+     Malha e textura: tools/models/export_models.py (chainsword). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/marines/chainsword.dae</mesh>
+			<textures>
+				<texture file="props/marines/chainsword.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

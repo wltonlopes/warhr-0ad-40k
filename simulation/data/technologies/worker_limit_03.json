@@ -1,0 +1,45 @@
+{
+	"genericName": "Batalhão de Engenharia de Construção",
+	"description": "Um batalhão inteiro de engenharia de construção apoia a base.",
+	"cost": {
+		"requisition": 500,
+		"energy": 300
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "worker_limit_02"
+			},
+			{
+				"any": [
+					{
+						"civ": "imperial"
+					},
+					{
+						"civ": "necron"
+					},
+					{
+						"civ": "tau"
+					}
+				]
+			}
+		]
+	},
+	"requirementsTooltip": "Requer a fase 3 e a tecnologia anterior.",
+	"icon": "architecture.png",
+	"researchTime": 50,
+	"tooltip": "Limite de trabalhadores +5 (passa a 15).",
+	"modifications": [
+		{
+			"value": "EntityLimits/Limits/Worker",
+			"add": 5
+		}
+	],
+	"affects": [
+		"Player"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

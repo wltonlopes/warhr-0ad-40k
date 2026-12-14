@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<Entity parent="template_player">
+  <Identity>
+    <Civ>w40k_marines</Civ>
+    <GenericName>Adeptus Astartes</GenericName>
+    <History>Os Anjos da Morte do Imperador: super-soldados em armadura energizada, poucos e devastadores.</History>
+    <Icon>fps/emblems/marines.png</Icon>
+  </Identity>
+</Entity>

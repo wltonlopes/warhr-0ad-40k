@@ -1,0 +1,507 @@
+[
+	{
+		"civ": "imperial",
+		"name": "Guarda Imperial",
+		"group": "Imperium",
+		"emblem": "dow/emblems/imperial.png",
+		"history": "O Astra Militarum: bilhões de soldados, regimentos de mundos inteiros e blindados aos milhares. Cádia e Krieg mandam os seus melhores para a linha.",
+		"bonuses": [
+			{
+				"name": "Pelotões Numerosos",
+				"desc": "Esquadrões baratos que crescem até dez guardas."
+			},
+			{
+				"name": "A Frota Imperial",
+				"desc": "Cápsulas de desembarque e o Bombardeio Orbital."
+			}
+		],
+		"builder": "Tecnossacerdote",
+		"mode": "build",
+		"squads": [
+			"Pelotão de Guardas de Cádia",
+			"Granadeiros de Krieg",
+			"Cavaleiros da Morte de Krieg",
+			"Ogryns"
+		],
+		"roster": [
+			{
+				"name": "Pelotão de Guardas de Cádia",
+				"icon": "w40k/astra_inf/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Granadeiros de Krieg",
+				"icon": "w40k/astra_inf/r1c3.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Cavaleiros da Morte de Krieg",
+				"icon": "w40k/krieg/r1c3.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Ogryns",
+				"icon": "w40k/astra_inf/r3c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Sentinela",
+				"icon": "w40k/astra_veh/r0c2.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Armadura Pesada",
+				"icon": "w40k/astra_veh/r2c2.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Comissário",
+				"icon": "w40k/astra_inf/r2c0.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "240 195 90",
+		"hero": "dow/civs/hero_imperial.png",
+		"card": "dow/civs/card_imperial.png"
+	},
+	{
+		"civ": "marines",
+		"name": "Space Marines",
+		"group": "Imperium",
+		"emblem": "dow/emblems/marines.png",
+		"history": "Os Anjos da Morte do Imperador: super-soldados em armadura energizada, poucos e devastadores. Chegam do céu em cápsulas e não conhecem o medo.",
+		"bonuses": [
+			{
+				"name": "E Eles Não Conhecerão o Medo",
+				"desc": "Esquadrões pequenos e muito resistentes; a moral quase não quebra."
+			},
+			{
+				"name": "Assalto Orbital",
+				"desc": "Cápsulas de desembarque com esquadras táticas e o Bombardeio Orbital."
+			}
+		],
+		"builder": "Tecnomarine",
+		"mode": "build",
+		"squads": [
+			"Esquadra Tática",
+			"Esquadra de Assalto",
+			"Exterminadores"
+		],
+		"roster": [
+			{
+				"name": "Esquadra Tática",
+				"icon": "w40k/ultramarines/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Esquadra de Assalto",
+				"icon": "w40k/ultramarines/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Exterminadores",
+				"icon": "w40k/imperium/terminator.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Dreadnought",
+				"icon": "w40k/imperium/dreadnought.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Predator",
+				"icon": "w40k/ultramarines/r3c3.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Capitão",
+				"icon": "w40k/ultramarines/r2c3.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "60 135 255",
+		"hero": "dow/civs/hero_marines.png",
+		"card": "dow/civs/card_marines.png"
+	},
+	{
+		"civ": "orks",
+		"name": "Orks",
+		"group": "Xenos",
+		"emblem": "dow/emblems/orks.png",
+		"history": "WAAAGH! Hordas verdes, armas barulhentas e sucata com rodas. Os prédios são saque imperial remendado com chapa e tinta vermelha.",
+		"bonuses": [
+			{
+				"name": "Turbas Enormes",
+				"desc": "Esquadrões de garotos baratos que crescem até doze."
+			},
+			{
+				"name": "Mais Dakka",
+				"desc": "Bombardeiros e reforços que caem do céu (do jeito Ork)."
+			}
+		],
+		"builder": "Gretchin Construtor",
+		"mode": "build",
+		"squads": [
+			"Turba de Garotos",
+			"Garotos Shoota",
+			"Nobz",
+			"Meganobz"
+		],
+		"roster": [
+			{
+				"name": "Turba de Garotos",
+				"icon": "w40k/orks_inf/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Garotos Shoota",
+				"icon": "w40k/orks_inf/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Nobz",
+				"icon": "w40k/orks_inf/r1c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Meganobz",
+				"icon": "w40k/orks_inf/r1c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Deff Dread",
+				"icon": "w40k/orks_veh/r3c1.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Vagão Saqueado",
+				"icon": "w40k/orks_veh/r1c2.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Chefão de Guerra",
+				"icon": "w40k/orks_inf/r1c1.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "105 225 60",
+		"hero": "dow/civs/hero_orks.png",
+		"card": "dow/civs/card_orks.png"
+	},
+	{
+		"civ": "eldar",
+		"name": "Eldar",
+		"group": "Xenos",
+		"emblem": "dow/emblems/eldar.png",
+		"history": "Os Aeldari dos mundos-nave: uma raça antiga e moribunda que luta com graça e precisão. As estruturas chegam pela Teia, invocadas pelos Cantores dos Ossos.",
+		"bonuses": [
+			{
+				"name": "Portais da Teia",
+				"desc": "As estruturas são invocadas: chegam quase prontas, sem precisar do construtor."
+			},
+			{
+				"name": "Templos de Aspecto",
+				"desc": "Esquadrões pequenos e especializados."
+			}
+		],
+		"builder": "Cantor dos Ossos",
+		"mode": "summon",
+		"squads": [
+			"Hoste de Guardiões",
+			"Vingadores Implacáveis",
+			"Banshees Uivantes",
+			"Escorpiões Assaltantes",
+			"Dragões de Fogo",
+			"Ceifadores Sombrios"
+		],
+		"roster": [
+			{
+				"name": "Hoste de Guardiões",
+				"icon": "w40k/eldar/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Vingadores Implacáveis",
+				"icon": "w40k/eldar/r0c3.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Banshees Uivantes",
+				"icon": "w40k/eldar/r1c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Escorpiões Assaltantes",
+				"icon": "w40k/eldar/r1c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Dragões de Fogo",
+				"icon": "w40k/eldar/r1c2.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Ceifadores Sombrios",
+				"icon": "w40k/eldar/r1c3.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Senhor Espectral",
+				"icon": "w40k/eldar/r3c1.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Autarca",
+				"icon": "w40k/eldar/r2c0.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "45 210 255",
+		"hero": "dow/civs/hero_eldar.png",
+		"card": "dow/civs/card_eldar.png"
+	},
+	{
+		"civ": "dark_eldar",
+		"name": "Eldar Sombrios",
+		"group": "Xenos",
+		"emblem": "dow/emblems/dark_eldar.png",
+		"history": "Os Drukhari de Commorragh: piratas rápidos e cruéis, armas de estilhaços envenenados. Os seus portais trazem as estruturas da Cidade Sombria.",
+		"bonuses": [
+			{
+				"name": "Ataque Relâmpago",
+				"desc": "Os esquadrões mais rápidos da galáxia."
+			},
+			{
+				"name": "Portais da Cidade Sombria",
+				"desc": "Estruturas invocadas: chegam quase prontas."
+			}
+		],
+		"builder": "Escravo Construtor",
+		"mode": "summon",
+		"squads": [
+			"Guerreiros da Cabala",
+			"Culto das Bruxas",
+			"Templo dos Íncubos"
+		],
+		"roster": [
+			{
+				"name": "Guerreiros da Cabala",
+				"icon": "w40k/drukhari/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Culto das Bruxas",
+				"icon": "w40k/drukhari/r0c2.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Templo dos Íncubos",
+				"icon": "w40k/drukhari/r1c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Barca de Ataque",
+				"icon": "w40k/drukhari/r3c2.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Arconte",
+				"icon": "w40k/drukhari/r0c3.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "165 60 225",
+		"hero": "dow/civs/hero_dark_eldar.png",
+		"card": "dow/civs/card_dark_eldar.png"
+	},
+	{
+		"civ": "chaos",
+		"name": "Caos",
+		"group": "Caos",
+		"emblem": "dow/emblems/chaos.png",
+		"history": "Traidores do Imperador e servos dos Deuses Sombrios: fuzileiros corrompidos, cultistas e demônios. Os templos do Caos se erguem da Disformidade.",
+		"bonuses": [
+			{
+				"name": "Pactos Sombrios",
+				"desc": "Estruturas invocadas da Disformidade."
+			},
+			{
+				"name": "Hordas e Traidores",
+				"desc": "Cultistas baratos ao lado de fuzileiros do Caos e demônios."
+			}
+		],
+		"builder": "Herege",
+		"mode": "summon",
+		"squads": [
+			"Bando de Cultistas",
+			"Fuzileiros do Caos",
+			"Berserkers de Khorne",
+			"Exterminadores do Caos"
+		],
+		"roster": [
+			{
+				"name": "Bando de Cultistas",
+				"icon": "w40k/chaos/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Fuzileiros do Caos",
+				"icon": "w40k/chaos/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Berserkers de Khorne",
+				"icon": "w40k/khorne/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Exterminadores do Caos",
+				"icon": "w40k/chaos/r1c2.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Brutamontes Infernal",
+				"icon": "w40k/chaos/r3c0.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Profanador",
+				"icon": "w40k/chaos/r3c3.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Senhor do Caos",
+				"icon": "w40k/chaos/r1c1.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "255 45 45",
+		"hero": "dow/civs/hero_chaos.png",
+		"card": "dow/civs/card_chaos.png"
+	},
+	{
+		"civ": "necron",
+		"name": "Necrons",
+		"group": "Xenos",
+		"emblem": "dow/emblems/necron.png",
+		"history": "Legiões de metal vivo que despertam dos túmulos para reclamar a galáxia. As suas estruturas crescem sozinhas da rocha, sem pressa; o construtor só as apressa.",
+		"bonuses": [
+			{
+				"name": "Metal Vivo",
+				"desc": "As unidades se reparam sozinhas."
+			},
+			{
+				"name": "Túmulos que Despertam",
+				"desc": "As estruturas se erguem sozinhas (devagar, mas sem construtor)."
+			}
+		],
+		"builder": "Construtor Canóptico",
+		"mode": "build",
+		"squads": [
+			"Falange de Guerreiros",
+			"Esfolados",
+			"Destruidores Skorpekh",
+			"Imortais"
+		],
+		"roster": [
+			{
+				"name": "Falange de Guerreiros",
+				"icon": "w40k/necrons/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Esfolados",
+				"icon": "w40k/necrons/r0c3.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Destruidores Skorpekh",
+				"icon": "w40k/necrons/r2c3.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Imortais",
+				"icon": "w40k/necrons/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Aranha Canóptica",
+				"icon": "w40k/necrons/r2c2.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Senhor Necron",
+				"icon": "w40k/necrons/r1c3.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "45 255 120",
+		"hero": "dow/civs/hero_necron.png",
+		"card": "dow/civs/card_necron.png"
+	},
+	{
+		"civ": "tau",
+		"name": "Império Tau",
+		"group": "Xenos",
+		"emblem": "dow/emblems/tau.png",
+		"history": "Pelo Bem Maior: armas de pulso de longo alcance, drones e trajes de batalha. Auxiliares Kroot e Vespid lutam ao lado da Casta do Fogo.",
+		"bonuses": [
+			{
+				"name": "Pelo Bem Maior",
+				"desc": "O melhor alcance da galáxia."
+			},
+			{
+				"name": "Auxiliares",
+				"desc": "Kroot e Vespid completam o exército."
+			}
+		],
+		"builder": "Drone Construtor",
+		"mode": "build",
+		"squads": [
+			"Equipe de Fogo",
+			"Bando Kroot",
+			"Vespid Stingwing",
+			"Rompedores Blindados"
+		],
+		"roster": [
+			{
+				"name": "Equipe de Fogo",
+				"icon": "w40k/tau/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Bando Kroot",
+				"icon": "w40k/tau/r0c3.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Vespid Stingwing",
+				"icon": "w40k/tau/r1c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Rompedores Blindados",
+				"icon": "w40k/tau/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Traje Crisis XV8",
+				"icon": "w40k/tau/r2c1.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Traje Broadside",
+				"icon": "w40k/tau/r2c2.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Shas'el",
+				"icon": "w40k/tau/r2c1.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "255 180 60",
+		"hero": "dow/civs/hero_tau.png",
+		"card": "dow/civs/card_tau.png"
+	}
+]

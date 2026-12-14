@@ -1,0 +1,76 @@
+{
+	"Description": {
+		"Title": "Fenda Disforme",
+		"Description": "Gerado por tools/dow/gen_maps.py"
+	},
+	"Environment": {
+		"SkySet": "stormy",
+		"SunColor": {
+			"r": 1.1,
+			"g": 0.45,
+			"b": 0.4
+		},
+		"SunElevation": 0.45,
+		"SunRotation": -0.6,
+		"AmbientColor": {
+			"r": 0.38,
+			"g": 0.2,
+			"b": 0.28
+		},
+		"Water": {
+			"WaterBody": {
+				"Color": {
+					"r": 0.3,
+					"g": 0.05,
+					"b": 0.08
+				},
+				"Tint": {
+					"r": 0.6,
+					"g": 0.1,
+					"b": 0.2
+				},
+				"Murkiness": 0.9,
+				"Waviness": 2
+			}
+		},
+		"Fog": {
+			"FogThickness": 0.4,
+			"FogFactor": 0.006,
+			"FogColor": {
+				"r": 0.45,
+				"g": 0.15,
+				"b": 0.2
+			}
+		},
+		"Postproc": {
+			"PostprocEffect": "hdr",
+			"Saturation": 1.15,
+			"Contrast": 1.2,
+			"Bloom": 0.3
+		}
+	},
+	"Terrains": {
+		"mainTerrain": [
+			"savanna_dirt_a_red",
+			"savanna_dirt_b_red",
+			"savanna_dirt_rocks_a_red"
+		],
+		"tier1Terrain": "savanna_dirt_rocks_c_red",
+		"tier2Terrain": "cliff volcanic ground",
+		"tier3Terrain": "dirt_burned",
+		"cliff": [
+			"tropic_cliff_volcanic",
+			"cliff volcanic coarse"
+		],
+		"road": "savanna_tile_a_red",
+		"roadWild": "savanna_tile_a_dirt_red",
+		"crater": "dirt_burned",
+		"pavement": "savanna_tile_a_red",
+		"water": "dirt_burned",
+		"forestFloor1": "dirt_burned"
+	},
+	"Gaia": {
+		"tree1": "gaia/tree/cedar_atlas_4_dead",
+		"tree2": "gaia/tree/elm_dead"
+	}
+}

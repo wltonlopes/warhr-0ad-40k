@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Avatar: Nob Ork (de units/orks/ork_nob.xml) -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/terminator/sword_2h/relax.xml">
+			<mesh>skeletal/orks/ork_nob.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_orks_big_choppa.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/orks/ork_nob.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/terminator/sword_2h/ready.xml" name="ready"/>
+		<variant file="biped/terminator/attack_capture.xml"/>
+		<variant file="biped/terminator/build.xml"/>
+		<variant file="biped/terminator/death_infantry.xml"/>
+		<variant file="biped/terminator/jump_infantry.xml"/>
+	</group>
+	<group>
+		<variant frequency="1" name="fps_visible"/>
+		<variant frequency="0" name="fps_hidden">
+			<mesh>skeletal/fps_hidden/orks_ork_nob_hidden.dae</mesh>
+			<props>
+				<prop actor="" attachpoint="ammo"/>
+				<prop actor="" attachpoint="shield"/>
+				<prop actor="" attachpoint="shield_arm"/>
+				<prop actor="" attachpoint="weapon_R"/>
+				<prop actor="" attachpoint="weapon_bow"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

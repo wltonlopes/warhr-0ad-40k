@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sprites das telas do modo batalha (vieram do menu do mars_wars). -->
+<sprites>
+	<sprite name="MarsBottomShade">
+		<image texture="pregame/mars/shade_bottom.png" texture_size="0 0 100% 100%" size="0 0 100% 100%"/>
+	</sprite>
+
+	<!-- Traço curto de destaque sob o título. -->
+	<sprite name="MarsAccentLine">
+		<image backcolor="200 190 110 255" size="0 0 100% 100%"/>
+	</sprite>
+</sprites>

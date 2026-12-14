@@ -1,0 +1,19 @@
+{
+	"settings": {
+		"Name": "Planícies de Cinza",
+		"Script": "w40k/ash_plains.js",
+		"Description": "Armageddon — Ermos queimados por séculos de guerra de atrito: crateras de artilharia, trincheiras abandonadas e carcaças de blindados até o horizonte.",
+		"Preview": "w40k/ash_plains.png",
+		"Keywords": [
+			"w40k"
+		],
+		"CircularMap": true,
+		"PlayerPlacements": [
+			"circle",
+			"river",
+			"groupedLines",
+			"randomGroup",
+			"stronghold"
+		]
+	}
+}

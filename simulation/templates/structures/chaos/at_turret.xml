@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Torre de Mísseis Profanos (at_turret) -->
+<Entity parent="structures/rome/tower_artillery">
+  <Cost>
+    <BuildTime>32</BuildTime>
+    <Resources replace="">
+      <requisition>150</requisition>
+      <energy>80</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="11.0" depth="11.0"/>
+    <Height>13.4</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="9.0" depth="9.0"/>
+  </Obstruction>
+  <Health>
+    <Max>1000</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>1.6</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>chaos</Civ>
+    <GenericName>Torre de Mísseis Profanos</GenericName>
+    <SpecificName>Caos</SpecificName>
+    <Tooltip>Defesa contra veículos.</Tooltip>
+    <Icon>structures/chaos/chaos_at_position.png</Icon>
+    <Classes datatype="tokens">DowSummoned DowAtTurret</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Attack>
+    <Ranged>
+      <AttackName>Arma antitanque</AttackName>
+      <Damage>
+        <Pierce>50</Pierce>
+        <Crush>30</Crush>
+      </Damage>
+      <Origin>
+        <X>0</X>
+        <Y>4</Y>
+        <Z>0</Z>
+      </Origin>
+      <MaxRange>85</MaxRange>
+      <MinRange>6</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>3500</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/sam_interceptor.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/cannon_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>120</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="4"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <BuildingAI>
+    <DefaultArrowCount>1</DefaultArrowCount>
+    <MaxArrowCount>2</MaxArrowCount>
+    <GarrisonArrowMultiplier>1</GarrisonArrowMultiplier>
+    <GarrisonArrowClasses>Infantry</GarrisonArrowClasses>
+  </BuildingAI>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/cannon_heavy.xml</attack_ranged>
+    </SoundGroups>
+  </Sound>
+  <GarrisonHolder>
+    <Max>2</Max>
+  </GarrisonHolder>
+  <StatusBars>
+    <HeightOffset>16.4</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/chaos/at_turret.xml</Actor>
+    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
+  </VisualActor>
+</Entity>

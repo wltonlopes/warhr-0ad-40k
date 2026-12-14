@@ -1,0 +1,3012 @@
+{
+	"Weapons": {
+		"bolter": {
+			"name": "Bolter",
+			"type": "projectile",
+			"auto": true,
+			"damage": {
+				"Pierce": 26,
+				"Crush": 8
+			},
+			"rof": 140,
+			"mag": 30,
+			"reserve": 240,
+			"reload": 2200,
+			"spread": 1.4,
+			"moveSpread": 2.6599999999999997,
+			"speed": 300,
+			"gravity": 1,
+			"range": 110,
+			"projectile": "props/units/weapons/ammo/tracer_heavy.xml",
+			"sound": "audio/attack/weapon/machine_gun.ogg",
+			"recoil": 0.9,
+			"viewmodel": "bolter",
+			"impact": "props/units/weapons/ammo/bullet_impact.xml",
+			"splash": {
+				"radius": 1.5,
+				"damage": {
+					"Crush": 6
+				}
+			}
+		},
+		"storm_bolter": {
+			"name": "Bolter de Assalto",
+			"type": "projectile",
+			"auto": true,
+			"damage": {
+				"Pierce": 30,
+				"Crush": 10
+			},
+			"rof": 110,
+			"mag": 60,
+			"reserve": 360,
+			"reload": 3000,
+			"spread": 1.8,
+			"moveSpread": 3.42,
+			"speed": 300,
+			"gravity": 1,
+			"range": 115,
+			"projectile": "props/units/weapons/ammo/tracer_heavy.xml",
+			"sound": "audio/attack/weapon/machine_gun.ogg",
+			"recoil": 1.2,
+			"viewmodel": "bolter",
+			"impact": "props/units/weapons/ammo/heavy_impact.xml",
+			"splash": {
+				"radius": 2,
+				"damage": {
+					"Crush": 10
+				}
+			}
+		},
+		"bolt_pistol": {
+			"name": "Pistola Bolt",
+			"type": "projectile",
+			"auto": false,
+			"damage": {
+				"Pierce": 30,
+				"Crush": 6
+			},
+			"rof": 260,
+			"mag": 10,
+			"reserve": -1,
+			"reload": 1500,
+			"spread": 1.0,
+			"moveSpread": 1.9,
+			"speed": 280,
+			"gravity": 1,
+			"range": 80,
+			"projectile": "props/units/weapons/ammo/tracer_rifle.xml",
+			"sound": "audio/attack/weapon/rifle_real_var1.ogg",
+			"recoil": 1.2,
+			"viewmodel": "pistol",
+			"impact": "props/units/weapons/ammo/bullet_impact.xml"
+		},
+		"heavy_flamer": {
+			"name": "Lança-chamas Pesado",
+			"type": "flame",
+			"auto": true,
+			"damage": {
+				"Fire": 16
+			},
+			"rof": 120,
+			"mag": 100,
+			"reserve": 300,
+			"reload": 2600,
+			"range": 24,
+			"arc": 22,
+			"spread": 4,
+			"speed": 45,
+			"gravity": 2,
+			"projectile": "props/units/weapons/ammo/tracer_cannon.xml",
+			"sound": "audio/attack/weapon/flamethrower_01.ogg",
+			"recoil": 0.2,
+			"viewmodel": "flamer"
+		},
+		"chainsword": {
+			"name": "Espada-serra",
+			"type": "melee",
+			"auto": true,
+			"damage": {
+				"Hack": 70,
+				"Pierce": 12
+			},
+			"rof": 520,
+			"mag": -1,
+			"range": 5.5,
+			"arc": 75,
+			"sound": "audio/attack/weapon/swordhit_12a.ogg",
+			"recoil": 0,
+			"viewmodel": "chainsword"
+		},
+		"chainaxe": {
+			"name": "Machado-serra",
+			"type": "melee",
+			"auto": true,
+			"damage": {
+				"Hack": 95,
+				"Pierce": 10
+			},
+			"rof": 650,
+			"mag": -1,
+			"range": 5.5,
+			"arc": 80,
+			"sound": "audio/attack/weapon/swordhit_12a.ogg",
+			"recoil": 0,
+			"viewmodel": "chainsword"
+		},
+		"lasgun": {
+			"name": "Fuzil Laser",
+			"type": "projectile",
+			"auto": true,
+			"damage": {
+				"Pierce": 14
+			},
+			"rof": 170,
+			"mag": 40,
+			"reserve": 400,
+			"reload": 1800,
+			"spread": 1.2,
+			"moveSpread": 2.28,
+			"speed": 340,
+			"gravity": 1,
+			"range": 100,
+			"projectile": "props/units/weapons/ammo/las_bolt.xml",
+			"sound": "audio/attack/weapon/w40k/lasgun.ogg",
+			"recoil": 0.5,
+			"viewmodel": "lasgun"
+		},
+		"hellgun": {
+			"name": "Fuzil Infernal",
+			"type": "projectile",
+			"auto": true,
+			"damage": {
+				"Pierce": 20,
+				"Fire": 4
+			},
+			"rof": 160,
+			"mag": 30,
+			"reserve": 300,
+			"reload": 2000,
+			"spread": 1.2,
+			"moveSpread": 2.28,
+			"speed": 360,
+			"gravity": 1,
+			"range": 105,
+			"projectile": "props/units/weapons/ammo/las_bolt.xml",
+			"sound": "audio/attack/weapon/w40k/lasgun.ogg",
+			"recoil": 0.6,
+			"viewmodel": "lasgun"
+		},
+		"laspistol": {
+			"name": "Pistola Laser",
+			"type": "projectile",
+			"auto": false,
+			"damage": {
+				"Pierce": 16
+			},
+			"rof": 220,
+			"mag": 15,
+			"reserve": -1,
+			"reload": 1300,
+			"spread": 1.0,
+			"moveSpread": 1.9,
+			"speed": 330,
+			"gravity": 1,
+			"range": 70,
+			"projectile": "props/units/weapons/ammo/las_bolt.xml",
+			"sound": "audio/attack/weapon/w40k/laspistol.ogg",
+			"recoil": 0.5,
+			"viewmodel": "pistol"
+		},
+		"multilaser": {
+			"name": "Multilaser",
+			"type": "projectile",
+			"auto": true,
+			"damage": {
+				"Pierce": 30,
+				"Crush": 8
+			},
+			"rof": 120,
+			"mag": 80,
+			"reserve": 480,
+			"reload": 3200,
+			"spread": 1.8,
+			"moveSpread": 3.42,
+			"speed": 360,
+			"gravity": 1,
+			"range": 120,
+			"projectile": "props/units/weapons/ammo/las_bolt.xml",
+			"sound": "audio/attack/weapon/w40k/multilaser.ogg",
+			"recoil": 0.4,
+			"viewmodel": "multilaser",
+			"impact": "props/units/weapons/ammo/heavy_impact.xml",
+			"splash": {
+				"radius": 2,
+				"damage": {
+					"Crush": 10
+				}
+			}
+		},
+		"pulse_rifle": {
+			"name": "Fuzil de Pulso",
+			"type": "projectile",
+			"auto": true,
+			"damage": {
+				"Pierce": 30,
+				"Fire": 4
+			},
+			"rof": 200,
+			"mag": 30,
+			"reserve": 300,
+			"reload": 2000,
+			"spread": 0.9,
+			"moveSpread": 1.71,
+			"speed": 380,
+			"gravity": 1,
+			"range": 130,
+			"projectile": "props/units/weapons/ammo/pulse_bolt.xml",
+			"sound": "audio/attack/weapon/w40k/pulse.ogg",
+			"recoil": 0.6,
+			"viewmodel": "pulse",
+			"impact": "props/units/weapons/ammo/bullet_impact.xml"
+		},
+		"pulse_pistol": {
+			"name": "Pistola de Pulso",
+			"type": "projectile",
+			"auto": false,
+			"damage": {
+				"Pierce": 26
+			},
+			"rof": 240,
+			"mag": 12,
+			"reserve": -1,
+			"reload": 1300,
+			"spread": 1.0,
+			"moveSpread": 1.9,
+			"speed": 360,
+			"gravity": 1,
+			"range": 80,
+			"projectile": "props/units/weapons/ammo/pulse_bolt.xml",
+			"sound": "audio/attack/weapon/w40k/pulse.ogg",
+			"recoil": 0.6,
+			"viewmodel": "pistol"
+		},
+		"rail_rifle": {
+			"name": "Fuzil de Trilho",
+			"type": "projectile",
+			"auto": false,
+			"damage": {
+				"Pierce": 180,
+				"Crush": 20
+			},
+			"rof": 1100,
+			"mag": 6,
+			"reserve": 48,
+			"reload": 2600,
+			"spread": 0.15,
+			"moveSpread": 1.2,
+			"speed": 700,
+			"gravity": 1,
+			"range": 220,
+			"projectile": "props/units/weapons/ammo/pulse_bolt.xml",
+			"sound": "audio/attack/weapon/w40k/railgun.ogg",
+			"recoil": 2.2,
+			"viewmodel": "rail",
+			"impact": "props/units/weapons/ammo/heavy_impact.xml"
+		},
+		"burst_cannon": {
+			"name": "Canhão de Rajada",
+			"type": "projectile",
+			"auto": true,
+			"damage": {
+				"Pierce": 28,
+				"Fire": 4
+			},
+			"rof": 90,
+			"mag": 90,
+			"reserve": 540,
+			"reload": 3000,
+			"spread": 1.9,
+			"moveSpread": 3.61,
+			"speed": 380,
+			"gravity": 1,
+			"range": 120,
+			"projectile": "props/units/weapons/ammo/pulse_bolt.xml",
+			"sound": "audio/attack/weapon/w40k/pulse.ogg",
+			"recoil": 0.4,
+			"viewmodel": "multilaser",
+			"impact": "props/units/weapons/ammo/bullet_impact.xml"
+		},
+		"plasma_flamer": {
+			"name": "Lança-chamas de Traje",
+			"type": "flame",
+			"auto": true,
+			"damage": {
+				"Fire": 18
+			},
+			"rof": 120,
+			"mag": 100,
+			"reserve": 300,
+			"reload": 2600,
+			"range": 22,
+			"arc": 22,
+			"spread": 4,
+			"speed": 45,
+			"gravity": 2,
+			"projectile": "props/units/weapons/ammo/tracer_cannon.xml",
+			"sound": "audio/attack/weapon/flamethrower_01.ogg",
+			"recoil": 0.2,
+			"viewmodel": "flamer"
+		},
+		"gauss_flayer": {
+			"name": "Esfolador Gauss",
+			"type": "projectile",
+			"auto": true,
+			"damage": {
+				"Pierce": 24,
+				"Hack": 8
+			},
+			"rof": 260,
+			"mag": 25,
+			"reserve": 400,
+			"reload": 1900,
+			"spread": 1.0,
+			"moveSpread": 1.9,
+			"speed": 320,
+			"gravity": 1,
+			"range": 110,
+			"projectile": "props/units/weapons/ammo/gauss_bolt.xml",
+			"sound": "audio/attack/weapon/w40k/gauss.ogg",
+			"recoil": 0.7,
+			"viewmodel": "gauss",
+			"impact": "props/units/weapons/ammo/bullet_impact.xml"
+		},
+		"gauss_blaster": {
+			"name": "Desintegrador Gauss",
+			"type": "projectile",
+			"auto": true,
+			"damage": {
+				"Pierce": 40,
+				"Hack": 14
+			},
+			"rof": 330,
+			"mag": 20,
+			"reserve": 320,
+			"reload": 2200,
+			"spread": 1.0,
+			"moveSpread": 1.9,
+			"speed": 340,
+			"gravity": 1,
+			"range": 120,
+			"projectile": "props/units/weapons/ammo/gauss_bolt.xml",
+			"sound": "audio/attack/weapon/w40k/gauss.ogg",
+			"recoil": 1.1,
+			"viewmodel": "gauss",
+			"impact": "props/units/weapons/ammo/heavy_impact.xml",
+			"splash": {
+				"radius": 1.5,
+				"damage": {
+					"Hack": 8
+				}
+			}
+		},
+		"staff_of_light": {
+			"name": "Cajado de Luz",
+			"type": "projectile",
+			"auto": true,
+			"damage": {
+				"Pierce": 36,
+				"Fire": 10
+			},
+			"rof": 300,
+			"mag": 20,
+			"reserve": -1,
+			"reload": 1800,
+			"spread": 0.8,
+			"moveSpread": 1.52,
+			"speed": 360,
+			"gravity": 1,
+			"range": 110,
+			"projectile": "props/units/weapons/ammo/gauss_bolt.xml",
+			"sound": "audio/attack/weapon/w40k/gauss.ogg",
+			"recoil": 0.8,
+			"viewmodel": "staff",
+			"impact": "props/units/weapons/ammo/heavy_impact.xml",
+			"splash": {
+				"radius": 2.5,
+				"damage": {
+					"Fire": 10
+				}
+			}
+		},
+		"warscythe": {
+			"name": "Gadanha de Guerra",
+			"type": "melee",
+			"auto": true,
+			"damage": {
+				"Hack": 110,
+				"Pierce": 30
+			},
+			"rof": 700,
+			"mag": -1,
+			"range": 6,
+			"arc": 90,
+			"sound": "audio/attack/weapon/w40k/claws.ogg",
+			"recoil": 0,
+			"viewmodel": "staff"
+		},
+		"flayer_claws": {
+			"name": "Garras Esfoladoras",
+			"type": "melee",
+			"auto": true,
+			"damage": {
+				"Hack": 55,
+				"Pierce": 10
+			},
+			"rof": 380,
+			"mag": -1,
+			"range": 4.5,
+			"arc": 80,
+			"sound": "audio/attack/weapon/w40k/claws.ogg",
+			"recoil": 0,
+			"viewmodel": "claws"
+		},
+		"splinter_rifle": {
+			"name": "Fuzil de Estilhaços",
+			"type": "projectile",
+			"auto": true,
+			"damage": {
+				"Pierce": 18,
+				"Poison": 6
+			},
+			"rof": 130,
+			"mag": 36,
+			"reserve": 360,
+			"reload": 1700,
+			"spread": 1.1,
+			"moveSpread": 2.09,
+			"speed": 360,
+			"gravity": 1,
+			"range": 100,
+			"projectile": "props/units/weapons/ammo/tracer_rifle.xml",
+			"sound": "audio/attack/weapon/w40k/splinter.ogg",
+			"recoil": 0.4,
+			"viewmodel": "splinter"
+		},
+		"splinter_pistol": {
+			"name": "Pistola de Estilhaços",
+			"type": "projectile",
+			"auto": false,
+			"damage": {
+				"Pierce": 20,
+				"Poison": 6
+			},
+			"rof": 200,
+			"mag": 14,
+			"reserve": -1,
+			"reload": 1200,
+			"spread": 1.0,
+			"moveSpread": 1.9,
+			"speed": 300,
+			"gravity": 1,
+			"range": 70,
+			"projectile": "props/units/weapons/ammo/tracer_rifle.xml",
+			"sound": "audio/attack/weapon/w40k/splinter.ogg",
+			"recoil": 0.4,
+			"viewmodel": "pistol"
+		},
+		"blast_pistol": {
+			"name": "Pistola de Explosão",
+			"type": "projectile",
+			"auto": false,
+			"damage": {
+				"Pierce": 120,
+				"Fire": 20
+			},
+			"rof": 900,
+			"mag": 4,
+			"reserve": -1,
+			"reload": 2000,
+			"spread": 0.6,
+			"moveSpread": 1.14,
+			"speed": 500,
+			"gravity": 1,
+			"range": 60,
+			"projectile": "props/units/weapons/ammo/pulse_bolt.xml",
+			"sound": "audio/attack/weapon/w40k/railgun.ogg",
+			"recoil": 1.8,
+			"viewmodel": "pistol",
+			"impact": "props/units/weapons/ammo/heavy_impact.xml"
+		},
+		"klaive": {
+			"name": "Klaive",
+			"type": "melee",
+			"auto": true,
+			"damage": {
+				"Hack": 100,
+				"Pierce": 20
+			},
+			"rof": 600,
+			"mag": -1,
+			"range": 6,
+			"arc": 90,
+			"sound": "audio/attack/weapon/swordhit_12a.ogg",
+			"recoil": 0,
+			"viewmodel": "klaive"
+		},
+		"hekatarii_blade": {
+			"name": "Lâmina Hekatarii",
+			"type": "melee",
+			"auto": true,
+			"damage": {
+				"Hack": 55,
+				"Pierce": 10
+			},
+			"rof": 300,
+			"mag": -1,
+			"range": 5,
+			"arc": 75,
+			"sound": "audio/attack/weapon/swordhit_12a.ogg",
+			"recoil": 0,
+			"viewmodel": "klaive"
+		},
+		"shuriken_catapult": {
+			"name": "Catapulta Shuriken",
+			"type": "projectile",
+			"auto": true,
+			"damage": {
+				"Pierce": 22,
+				"Hack": 4
+			},
+			"rof": 110,
+			"mag": 40,
+			"reserve": 400,
+			"reload": 1600,
+			"spread": 1.0,
+			"moveSpread": 1.9,
+			"speed": 380,
+			"gravity": 1,
+			"range": 95,
+			"projectile": "props/units/weapons/ammo/tracer_rifle.xml",
+			"sound": "audio/attack/weapon/w40k/splinter.ogg",
+			"recoil": 0.4,
+			"viewmodel": "splinter"
+		},
+		"avenger_catapult": {
+			"name": "Catapulta Shuriken Vingadora",
+			"type": "projectile",
+			"auto": true,
+			"damage": {
+				"Pierce": 26,
+				"Hack": 6
+			},
+			"rof": 95,
+			"mag": 50,
+			"reserve": 450,
+			"reload": 1700,
+			"spread": 0.9,
+			"moveSpread": 1.71,
+			"speed": 400,
+			"gravity": 1,
+			"range": 105,
+			"projectile": "props/units/weapons/ammo/tracer_rifle.xml",
+			"sound": "audio/attack/weapon/w40k/splinter.ogg",
+			"recoil": 0.4,
+			"viewmodel": "splinter"
+		},
+		"shuriken_pistol": {
+			"name": "Pistola Shuriken",
+			"type": "projectile",
+			"auto": false,
+			"damage": {
+				"Pierce": 22,
+				"Hack": 4
+			},
+			"rof": 180,
+			"mag": 16,
+			"reserve": -1,
+			"reload": 1100,
+			"spread": 1.0,
+			"moveSpread": 1.9,
+			"speed": 300,
+			"gravity": 1,
+			"range": 65,
+			"projectile": "props/units/weapons/ammo/tracer_rifle.xml",
+			"sound": "audio/attack/weapon/w40k/splinter.ogg",
+			"recoil": 0.4,
+			"viewmodel": "pistol"
+		},
+		"fusion_gun": {
+			"name": "Arma de Fusão",
+			"type": "projectile",
+			"auto": false,
+			"damage": {
+				"Pierce": 260,
+				"Fire": 60
+			},
+			"rof": 1200,
+			"mag": 4,
+			"reserve": 40,
+			"reload": 2400,
+			"spread": 0.4,
+			"moveSpread": 1.0,
+			"speed": 600,
+			"gravity": 1,
+			"range": 45,
+			"projectile": "props/units/weapons/ammo/pulse_bolt.xml",
+			"sound": "audio/attack/weapon/w40k/railgun.ogg",
+			"recoil": 2.4,
+			"viewmodel": "rail",
+			"impact": "props/units/weapons/ammo/heavy_impact.xml"
+		},
+		"power_sword": {
+			"name": "Espada de Energia",
+			"type": "melee",
+			"auto": true,
+			"damage": {
+				"Hack": 85,
+				"Pierce": 25
+			},
+			"rof": 450,
+			"mag": -1,
+			"range": 5.5,
+			"arc": 85,
+			"sound": "audio/attack/weapon/swordhit_12a.ogg",
+			"recoil": 0,
+			"viewmodel": "klaive"
+		},
+		"daemon_claws": {
+			"name": "Garras Demoníacas",
+			"type": "melee",
+			"auto": true,
+			"damage": {
+				"Hack": 120,
+				"Crush": 30
+			},
+			"rof": 650,
+			"mag": -1,
+			"range": 6.5,
+			"arc": 100,
+			"sound": "audio/attack/weapon/w40k/claws.ogg",
+			"recoil": 0,
+			"viewmodel": "claws"
+		},
+		"shoota": {
+			"name": "Shoota",
+			"type": "projectile",
+			"auto": true,
+			"damage": {
+				"Pierce": 22,
+				"Crush": 4
+			},
+			"rof": 120,
+			"mag": 30,
+			"reserve": 300,
+			"reload": 2300,
+			"spread": 2.6,
+			"moveSpread": 4.9399999999999995,
+			"speed": 260,
+			"gravity": 1,
+			"range": 90,
+			"projectile": "props/units/weapons/ammo/tracer_rifle.xml",
+			"sound": "audio/attack/weapon/machine_gun.ogg",
+			"recoil": 1.0,
+			"viewmodel": "bolter",
+			"impact": "props/units/weapons/ammo/bullet_impact.xml"
+		},
+		"slugga": {
+			"name": "Slugga",
+			"type": "projectile",
+			"auto": false,
+			"damage": {
+				"Pierce": 28,
+				"Crush": 4
+			},
+			"rof": 240,
+			"mag": 12,
+			"reserve": -1,
+			"reload": 1500,
+			"spread": 1.8,
+			"moveSpread": 3.42,
+			"speed": 260,
+			"gravity": 1,
+			"range": 60,
+			"projectile": "props/units/weapons/ammo/tracer_rifle.xml",
+			"sound": "audio/attack/weapon/rifle_real_var1.ogg",
+			"recoil": 1.2,
+			"viewmodel": "pistol",
+			"impact": "props/units/weapons/ammo/bullet_impact.xml"
+		},
+		"big_shoota": {
+			"name": "Big Shoota",
+			"type": "projectile",
+			"auto": true,
+			"damage": {
+				"Pierce": 26,
+				"Crush": 8
+			},
+			"rof": 95,
+			"mag": 80,
+			"reserve": 480,
+			"reload": 3400,
+			"spread": 2.8,
+			"moveSpread": 5.319999999999999,
+			"speed": 270,
+			"gravity": 1,
+			"range": 105,
+			"projectile": "props/units/weapons/ammo/tracer_heavy.xml",
+			"sound": "audio/attack/weapon/machine_gun.ogg",
+			"recoil": 0.9,
+			"viewmodel": "multilaser",
+			"impact": "props/units/weapons/ammo/heavy_impact.xml",
+			"splash": {
+				"radius": 1.5,
+				"damage": {
+					"Crush": 6
+				}
+			}
+		},
+		"burna": {
+			"name": "Burna",
+			"type": "flame",
+			"auto": true,
+			"damage": {
+				"Fire": 17
+			},
+			"rof": 120,
+			"mag": 100,
+			"reserve": 300,
+			"reload": 2600,
+			"range": 23,
+			"arc": 22,
+			"spread": 4,
+			"speed": 45,
+			"gravity": 2,
+			"projectile": "props/units/weapons/ammo/tracer_cannon.xml",
+			"sound": "audio/attack/weapon/flamethrower_01.ogg",
+			"recoil": 0.2,
+			"viewmodel": "flamer"
+		},
+		"choppa": {
+			"name": "Choppa",
+			"type": "melee",
+			"auto": true,
+			"damage": {
+				"Hack": 80,
+				"Crush": 10
+			},
+			"rof": 560,
+			"mag": -1,
+			"range": 5.5,
+			"arc": 85,
+			"sound": "audio/attack/weapon/swordhit_12a.ogg",
+			"recoil": 0,
+			"viewmodel": "chainsword"
+		},
+		"big_choppa": {
+			"name": "Big Choppa",
+			"type": "melee",
+			"auto": true,
+			"damage": {
+				"Hack": 120,
+				"Crush": 30
+			},
+			"rof": 780,
+			"mag": -1,
+			"range": 6,
+			"arc": 95,
+			"sound": "audio/attack/weapon/swordhit_12a.ogg",
+			"recoil": 0,
+			"viewmodel": "chainsword"
+		},
+		"power_klaw": {
+			"name": "Garra de Força",
+			"type": "melee",
+			"auto": true,
+			"damage": {
+				"Crush": 170,
+				"Hack": 30
+			},
+			"rof": 1100,
+			"mag": -1,
+			"range": 5.5,
+			"arc": 75,
+			"sound": "audio/attack/weapon/w40k/claws.ogg",
+			"recoil": 0,
+			"viewmodel": "claws"
+		}
+	},
+	"Melee": {
+		"chainsword": {
+			"name": "Golpe de Espada-serra",
+			"damage": {
+				"Hack": 60,
+				"Pierce": 10
+			},
+			"cooldown": 650,
+			"range": 5.5,
+			"arc": 75,
+			"sound": "audio/attack/weapon/swordhit_12a.ogg",
+			"viewmodel": "chainsword"
+		},
+		"fist": {
+			"name": "Punho de Combate",
+			"damage": {
+				"Crush": 160
+			},
+			"cooldown": 1400,
+			"range": 5,
+			"arc": 60,
+			"sound": "audio/attack/weapon/swordhit_17a.ogg",
+			"knock": true,
+			"viewmodel": "chainsword"
+		},
+		"bayonet": {
+			"name": "Baioneta",
+			"damage": {
+				"Hack": 40,
+				"Pierce": 10
+			},
+			"cooldown": 800,
+			"range": 4,
+			"arc": 60,
+			"sound": "audio/attack/weapon/swordhit_14a.ogg",
+			"viewmodel": "lasgun"
+		},
+		"bash": {
+			"name": "Coronhada",
+			"damage": {
+				"Hack": 45,
+				"Crush": 30
+			},
+			"cooldown": 900,
+			"range": 4.5,
+			"arc": 70,
+			"sound": "audio/attack/weapon/swordhit_14a.ogg"
+		},
+		"stomp": {
+			"name": "Pisotear",
+			"damage": {
+				"Crush": 140
+			},
+			"cooldown": 1600,
+			"range": 7,
+			"arc": 120,
+			"sound": "audio/attack/weapon/cannon_heavy_01.ogg",
+			"knock": true
+		},
+		"blade": {
+			"name": "Golpe de Lâmina",
+			"damage": {
+				"Hack": 70,
+				"Pierce": 15
+			},
+			"cooldown": 600,
+			"range": 5.5,
+			"arc": 80,
+			"sound": "audio/attack/weapon/swordhit_12a.ogg",
+			"viewmodel": "klaive"
+		},
+		"claws": {
+			"name": "Garras",
+			"damage": {
+				"Hack": 80,
+				"Pierce": 10
+			},
+			"cooldown": 650,
+			"range": 5.5,
+			"arc": 90,
+			"sound": "audio/attack/weapon/w40k/claws.ogg",
+			"viewmodel": "claws"
+		}
+	},
+	"Abilities": {
+		"fury": {
+			"name": "Fúria de Batalha",
+			"key": "Q",
+			"cooldown": 45000,
+			"duration": 10000,
+			"desc": "+50% de dano, -40% de dano recebido, recupera 25% da vida e corre mais rápido."
+		},
+		"charge": {
+			"name": "Investida",
+			"key": "Q",
+			"cooldown": 14000,
+			"duration": 1600,
+			"desc": "Dispara para a frente; quem estiver no caminho leva um golpe brutal e é derrubado."
+		},
+		"warcry": {
+			"name": "Grito de Guerra",
+			"key": "Q",
+			"cooldown": 50000,
+			"duration": 15000,
+			"desc": "Você e os aliados próximos ganham +40% de dano e recuperam 30% da vida."
+		},
+		"inferno": {
+			"name": "Inferno",
+			"key": "Q",
+			"cooldown": 30000,
+			"duration": 0,
+			"desc": "Anel de fogo ao seu redor: queima tudo num raio de 12 m."
+		}
+	},
+	"Grenade": {
+		"name": "Granada de Fragmentação",
+		"range": 45,
+		"speed": 32,
+		"gravity": 30,
+		"radius": 8,
+		"damage": {
+			"Crush": 90,
+			"Pierce": 40
+		},
+		"projectile": "props/units/weapons/frag_grenade.xml",
+		"sound": "audio/attack/weapon/cannon_heavy_01.ogg",
+		"cooldown": 900
+	},
+	"Difficulties": {
+		"recruit": {
+			"name": "Recruta",
+			"damageTaken": 0.45,
+			"waveScale": 0.7,
+			"lives": 6,
+			"regenDelay": 4000
+		},
+		"veteran": {
+			"name": "Veterano",
+			"damageTaken": 0.75,
+			"waveScale": 1.0,
+			"lives": 4,
+			"regenDelay": 5000
+		},
+		"heroic": {
+			"name": "Heroico",
+			"damageTaken": 1.0,
+			"waveScale": 1.3,
+			"lives": 3,
+			"regenDelay": 6000
+		},
+		"legend": {
+			"name": "Lendário",
+			"damageTaken": 1.4,
+			"waveScale": 1.6,
+			"lives": 1,
+			"regenDelay": 8000
+		}
+	},
+	"LightMoves": {
+		"jump": {
+			"key": "Espaço",
+			"cooldown": 1100,
+			"duration": 750,
+			"height": 2.2,
+			"speed": 1.6,
+			"damageTaken": 0.6
+		},
+		"dash": {
+			"key": "T",
+			"cooldown": 6000,
+			"duration": 1800,
+			"range": 35,
+			"cone": 35,
+			"speed": 2.8,
+			"damage": 1.6,
+			"knock": 4,
+			"damageTaken": 0.5
+		}
+	},
+	"Cover": {
+		"reach": 3.5,
+		"player": 0.4,
+		"npc": 0.55,
+		"minAttackerDist": 8
+	},
+	"Support": {
+		"recon": {
+			"key": "4",
+			"cost": 3,
+			"unlock": 20000,
+			"cooldown": 40000,
+			"duration": 20000,
+			"radius": 80,
+			"bonus": 1.25,
+			"desc": "Marca todos os inimigos num raio de 80 m do ponto mirado por 20 s; eles levam +25% de dano."
+		},
+		"strafe": {
+			"key": "5",
+			"cost": 6,
+			"unlock": 60000,
+			"cooldown": 60000,
+			"length": 44,
+			"hits": 11,
+			"radius": 5,
+			"interval": 220,
+			"damage": {
+				"Pierce": 160,
+				"Crush": 60
+			},
+			"desc": "Uma aeronave metralha uma faixa de 44 m na direção da mira."
+		},
+		"bombard": {
+			"key": "6",
+			"cost": 12,
+			"unlock": 150000,
+			"cooldown": 120000,
+			"delay": 3000,
+			"blasts": 6,
+			"spread": 12,
+			"radius": 10,
+			"damage": {
+				"Crush": 520,
+				"Fire": 220
+			},
+			"desc": "Após 3 s de aviso, um bombardeio pesado arrasa o ponto mirado."
+		}
+	},
+	"SupportScore": {
+		"kill": 1,
+		"elite": 3,
+		"boss": 6,
+		"structure": 4,
+		"streak": 5,
+		"streakBonus": 3,
+		"max": 30
+	},
+	"Races": {
+		"marines": {
+			"name": "Adeptus Astartes",
+			"short": "Astartes",
+			"adj": "dos Astartes",
+			"desc": "Os Anjos da Morte do Imperador: super-soldados em armadura energizada, poucos e devastadores.",
+			"leader": "Capitão",
+			"emblem": "fps/emblems/marines.png",
+			"playable": true,
+			"arrival": "pod",
+			"units": {
+				"tactical": {
+					"name": "Fuzileiro Tático",
+					"template": "units/w40k/marines/tactical"
+				},
+				"assault": {
+					"name": "Fuzileiro de Assalto",
+					"template": "units/w40k/marines/assault"
+				},
+				"flamer": {
+					"name": "Salamandra com Lança-chamas",
+					"template": "units/w40k/marines/flamer"
+				},
+				"terminator": {
+					"name": "Exterminador",
+					"template": "units/w40k/marines/terminator"
+				},
+				"dreadnought": {
+					"name": "Dreadnought",
+					"template": "units/w40k/marines/dreadnought"
+				},
+				"predator": {
+					"name": "Predador",
+					"template": "units/w40k/marines/predator"
+				},
+				"captain": {
+					"name": "Capitão dos Astartes",
+					"template": "units/w40k/marines/captain"
+				}
+			},
+			"roles": {
+				"line": [
+					"units/w40k/marines/tactical"
+				],
+				"melee": [
+					"units/w40k/marines/assault"
+				],
+				"heavy": [
+					"units/w40k/marines/flamer"
+				],
+				"elite": [
+					"units/w40k/marines/terminator"
+				],
+				"monster": [
+					"units/w40k/marines/terminator"
+				],
+				"walker": [
+					"units/w40k/marines/dreadnought"
+				],
+				"heavy_walker": [
+					"units/w40k/marines/dreadnought"
+				],
+				"vehicle": [
+					"units/w40k/marines/predator"
+				],
+				"boss": [
+					"units/w40k/marines/captain"
+				]
+			},
+			"classes": {
+				"tactical": {
+					"name": "Fuzileiro Tático",
+					"desc": "Equilibrado: bolter, pistola bolt, espada-serra e granadas.",
+					"weapons": [
+						"bolter",
+						"bolt_pistol",
+						"chainsword"
+					],
+					"melee": "chainsword",
+					"grenades": 4,
+					"ability": "fury",
+					"abilityName": "Fúria Justa",
+					"speed": 11.5,
+					"sprint": 1.65,
+					"eye": 3.1,
+					"hp": 700,
+					"template": "units/w40k/player/marines_tactical",
+					"light": false,
+					"portrait": "fps/portraits/marines_tactical.png"
+				},
+				"assault": {
+					"name": "Fuzileiro de Assalto",
+					"desc": "Corpo a corpo: espada-serra, pistola bolt e investida com retrorreatores.",
+					"weapons": [
+						"chainsword",
+						"bolt_pistol"
+					],
+					"melee": "chainsword",
+					"grenades": 3,
+					"ability": "charge",
+					"abilityName": "Salto de Retrorreator",
+					"speed": 13.5,
+					"sprint": 1.6,
+					"eye": 3.1,
+					"hp": 760,
+					"template": "units/w40k/player/marines_assault",
+					"light": false,
+					"portrait": "fps/portraits/marines_assault.png"
+				},
+				"flamer": {
+					"name": "Salamandra",
+					"desc": "Lança-chamas pesado: limpa trincheiras e enxames.",
+					"weapons": [
+						"heavy_flamer",
+						"bolt_pistol",
+						"chainsword"
+					],
+					"melee": "chainsword",
+					"grenades": 3,
+					"ability": "inferno",
+					"abilityName": "Fogo de Prometeu",
+					"speed": 10.5,
+					"sprint": 1.6,
+					"eye": 3.1,
+					"hp": 720,
+					"template": "units/w40k/player/marines_flamer",
+					"light": false,
+					"portrait": "fps/portraits/marines_flamer.png"
+				},
+				"terminator": {
+					"name": "Exterminador",
+					"desc": "Lento e quase indestrutível: bolter de assalto e punho de combate.",
+					"weapons": [
+						"storm_bolter",
+						"chainsword"
+					],
+					"melee": "fist",
+					"grenades": 0,
+					"ability": "warcry",
+					"abilityName": "Juramento do Momento",
+					"speed": 9.0,
+					"sprint": 1.4,
+					"eye": 3.6,
+					"hp": 1300,
+					"template": "units/w40k/player/marines_terminator",
+					"light": false,
+					"portrait": "fps/portraits/marines_terminator.png"
+				}
+			},
+			"squads": {
+				"tactical": {
+					"name": "Esquadra Tática",
+					"desc": "Cinco fuzileiros táticos e um lança-chamas.",
+					"units": [
+						[
+							"units/w40k/marines/tactical",
+							5
+						],
+						[
+							"units/w40k/marines/flamer",
+							1
+						]
+					]
+				},
+				"assault": {
+					"name": "Esquadra de Assalto",
+					"desc": "Quatro fuzileiros de assalto e dois táticos.",
+					"units": [
+						[
+							"units/w40k/marines/assault",
+							4
+						],
+						[
+							"units/w40k/marines/tactical",
+							2
+						]
+					]
+				},
+				"veteran": {
+					"name": "Primeira Companhia",
+					"desc": "Três exterminadores e um Dreadnought.",
+					"units": [
+						[
+							"units/w40k/marines/terminator",
+							3
+						],
+						[
+							"units/w40k/marines/dreadnought",
+							1
+						]
+					]
+				}
+			},
+			"structures": {
+				"bunker": "structures/w40k/marines/bunker",
+				"gun_nest": "structures/w40k/marines/gun_nest",
+				"sentry": "structures/w40k/marines/sentry",
+				"comms": "structures/w40k/marines/comms",
+				"forge": "structures/w40k/marines/forge",
+				"fortress": "structures/w40k/marines/fortress",
+				"reactor": "structures/w40k/marines/reactor"
+			},
+			"structureNames": {
+				"bunker": "Casamata",
+				"gun_nest": "Ninho de Canhão",
+				"sentry": "Posto de Vigia",
+				"comms": "Torre de Vox",
+				"forge": "Forja",
+				"fortress": "Cidadela",
+				"reactor": "Gerador"
+			},
+			"structureRadius": {
+				"bunker": 16,
+				"gun_nest": 12,
+				"sentry": 12,
+				"comms": 20,
+				"forge": 24,
+				"fortress": 28,
+				"reactor": 16
+			},
+			"roleNames": {
+				"line": "Fuzileiro Tático",
+				"melee": "Fuzileiro de Assalto",
+				"heavy": "Salamandra com Lança-chamas",
+				"elite": "Exterminador",
+				"monster": "Exterminador",
+				"walker": "Dreadnought",
+				"heavy_walker": "Dreadnought",
+				"vehicle": "Predador",
+				"boss": "Capitão dos Astartes"
+			},
+			"cry": "Pelo Imperador!",
+			"support": {
+				"recon": "Auspex Orbital",
+				"strafe": "Rajada do Thunderhawk",
+				"bombard": "Bombardeio Orbital"
+			}
+		},
+		"imperial": {
+			"name": "Astra Militarum",
+			"short": "Guarda Imperial",
+			"adj": "da Guarda Imperial",
+			"desc": "Os incontáveis regimentos da Guarda Imperial: fuzis laser, tanques e coragem para morrer.",
+			"leader": "Cavaleiro Imperial",
+			"emblem": "fps/emblems/imperial.png",
+			"playable": true,
+			"arrival": "none",
+			"units": {
+				"guardsman": {
+					"name": "Guarda",
+					"template": "units/w40k/imperial/guardsman"
+				},
+				"grenadier": {
+					"name": "Granadeiro de Krieg",
+					"template": "units/w40k/imperial/grenadier"
+				},
+				"cadian": {
+					"name": "Guarda de Cádia",
+					"template": "units/w40k/imperial/cadian"
+				},
+				"ogryn": {
+					"name": "Ogryn",
+					"template": "units/w40k/imperial/ogryn"
+				},
+				"commissar": {
+					"name": "Comissário",
+					"template": "units/w40k/imperial/commissar"
+				},
+				"techpriest": {
+					"name": "Tecnossacerdote",
+					"template": "units/w40k/imperial/techpriest"
+				},
+				"sentinel": {
+					"name": "Sentinela",
+					"template": "units/w40k/imperial/sentinel"
+				},
+				"knight": {
+					"name": "Cavaleiro Imperial",
+					"template": "units/w40k/imperial/knight"
+				},
+				"heavy_knight": {
+					"name": "Armadura Pesada",
+					"template": "units/w40k/imperial/heavy_knight"
+				},
+				"leman_russ": {
+					"name": "Leman Russ",
+					"template": "units/w40k/imperial/leman_russ"
+				}
+			},
+			"roles": {
+				"line": [
+					"units/w40k/imperial/guardsman",
+					"units/w40k/imperial/cadian",
+					"units/w40k/imperial/cadian"
+				],
+				"melee": [
+					"units/w40k/imperial/ogryn",
+					"units/w40k/imperial/commissar",
+					"units/w40k/imperial/guardsman"
+				],
+				"heavy": [
+					"units/w40k/imperial/grenadier"
+				],
+				"elite": [
+					"units/w40k/imperial/commissar",
+					"units/w40k/imperial/ogryn"
+				],
+				"monster": [
+					"units/w40k/imperial/sentinel"
+				],
+				"walker": [
+					"units/w40k/imperial/sentinel"
+				],
+				"heavy_walker": [
+					"units/w40k/imperial/heavy_knight"
+				],
+				"vehicle": [
+					"units/w40k/imperial/leman_russ"
+				],
+				"boss": [
+					"units/w40k/imperial/knight"
+				]
+			},
+			"classes": {
+				"guardsman": {
+					"name": "Guarda de Krieg",
+					"desc": "Fuzil laser de longo alcance, pistola laser, baioneta e muitas granadas.",
+					"weapons": [
+						"lasgun",
+						"laspistol"
+					],
+					"melee": "bayonet",
+					"grenades": 6,
+					"ability": "fury",
+					"abilityName": "Estimulantes de Combate",
+					"speed": 12.0,
+					"sprint": 1.7,
+					"eye": 2.5,
+					"hp": 420,
+					"template": "units/w40k/player/imperial_guardsman",
+					"light": true,
+					"portrait": "fps/portraits/imperial_guardsman.png"
+				},
+				"grenadier": {
+					"name": "Granadeiro",
+					"desc": "Tropa de choque: fuzil infernal, armadura de carapaça e granadas.",
+					"weapons": [
+						"hellgun",
+						"laspistol"
+					],
+					"melee": "bayonet",
+					"grenades": 8,
+					"ability": "inferno",
+					"abilityName": "Carga de Demolição",
+					"speed": 11.4,
+					"sprint": 1.6,
+					"eye": 2.5,
+					"hp": 520,
+					"template": "units/w40k/player/imperial_grenadier",
+					"light": true,
+					"portrait": "fps/portraits/imperial_grenadier.png"
+				},
+				"commissar": {
+					"name": "Comissário",
+					"desc": "Pistola laser e espada de energia; inspira os guardas à sua volta.",
+					"weapons": [
+						"laspistol",
+						"chainsword"
+					],
+					"melee": "chainsword",
+					"grenades": 3,
+					"ability": "warcry",
+					"abilityName": "Disciplina do Comissariado",
+					"speed": 12.6,
+					"sprint": 1.6,
+					"eye": 2.5,
+					"hp": 560,
+					"template": "units/w40k/player/imperial_commissar",
+					"light": true,
+					"portrait": "fps/portraits/imperial_commissar.png"
+				},
+				"sentinel": {
+					"name": "Piloto de Sentinela",
+					"desc": "Um andador de seis metros: multilaser e pisões.",
+					"weapons": [
+						"multilaser"
+					],
+					"melee": "stomp",
+					"grenades": 0,
+					"ability": "charge",
+					"abilityName": "Investida do Andador",
+					"speed": 9.0,
+					"sprint": 1.4,
+					"eye": 6.5,
+					"hp": 1500,
+					"template": "units/w40k/player/imperial_sentinel",
+					"light": false,
+					"portrait": "fps/portraits/imperial_sentinel.png"
+				}
+			},
+			"squads": {
+				"infantry": {
+					"name": "Pelotão de Infantaria",
+					"desc": "Oito guardas de Krieg.",
+					"units": [
+						[
+							"units/w40k/imperial/guardsman",
+							8
+						]
+					]
+				},
+				"grenadiers": {
+					"name": "Granadeiros de Krieg",
+					"desc": "Cinco granadeiros, dois Ogryns e um comissário.",
+					"units": [
+						[
+							"units/w40k/imperial/grenadier",
+							5
+						],
+						[
+							"units/w40k/imperial/ogryn",
+							2
+						],
+						[
+							"units/w40k/imperial/commissar",
+							1
+						]
+					]
+				},
+				"armoured": {
+					"name": "Apoio Blindado",
+					"desc": "Quatro guardas de Cádia, uma Sentinela e um Leman Russ.",
+					"units": [
+						[
+							"units/w40k/imperial/cadian",
+							4
+						],
+						[
+							"units/w40k/imperial/sentinel",
+							1
+						],
+						[
+							"units/w40k/imperial/leman_russ",
+							1
+						]
+					]
+				}
+			},
+			"structures": {
+				"bunker": "structures/w40k/imperial/bunker",
+				"gun_nest": "structures/w40k/imperial/gun_nest",
+				"sentry": "structures/w40k/imperial/sentry",
+				"comms": "structures/w40k/imperial/comms",
+				"forge": "structures/w40k/imperial/forge",
+				"fortress": "structures/w40k/imperial/fortress",
+				"reactor": "structures/w40k/imperial/reactor"
+			},
+			"structureNames": {
+				"bunker": "Casamata",
+				"gun_nest": "Ninho de Canhão",
+				"sentry": "Posto de Vigia",
+				"comms": "Torre de Vox",
+				"forge": "Forja",
+				"fortress": "Cidadela",
+				"reactor": "Gerador"
+			},
+			"structureRadius": {
+				"bunker": 16,
+				"gun_nest": 12,
+				"sentry": 12,
+				"comms": 20,
+				"forge": 24,
+				"fortress": 28,
+				"reactor": 16
+			},
+			"roleNames": {
+				"line": "Guarda",
+				"melee": "Ogryn",
+				"heavy": "Granadeiro de Krieg",
+				"elite": "Comissário",
+				"monster": "Sentinela",
+				"walker": "Sentinela",
+				"heavy_walker": "Armadura Pesada",
+				"vehicle": "Leman Russ",
+				"boss": "Cavaleiro Imperial"
+			},
+			"cry": "Pelo Imperador e pela Guarda!",
+			"support": {
+				"recon": "Reconhecimento da Valkyrie",
+				"strafe": "Rajada da Vulture",
+				"bombard": "Barragem de Basilisks"
+			}
+		},
+		"tau": {
+			"name": "Império T'au",
+			"short": "T'au",
+			"adj": "dos T'au",
+			"desc": "Pelo Bem Maior: armas de pulso de longo alcance, drones e trajes de batalha.",
+			"leader": "Shas'O",
+			"emblem": "fps/emblems/tau.png",
+			"playable": true,
+			"arrival": "none",
+			"units": {
+				"fire_warrior": {
+					"name": "Guerreiro do Fogo",
+					"template": "units/w40k/tau/fire_warrior"
+				},
+				"pathfinder": {
+					"name": "Desbravador",
+					"template": "units/w40k/tau/pathfinder"
+				},
+				"breacher": {
+					"name": "Rompedor Blindado",
+					"template": "units/w40k/tau/breacher"
+				},
+				"vespid": {
+					"name": "Vespid Stingwing",
+					"template": "units/w40k/tau/vespid"
+				},
+				"kroot": {
+					"name": "Kroot",
+					"template": "units/w40k/tau/kroot"
+				},
+				"drone": {
+					"name": "Drone de Combate",
+					"template": "units/w40k/tau/drone"
+				},
+				"commander": {
+					"name": "Shas'el",
+					"template": "units/w40k/tau/commander"
+				},
+				"crisis": {
+					"name": "Traje Crisis XV8",
+					"template": "units/w40k/tau/crisis"
+				},
+				"battlesuit": {
+					"name": "Traje de Batalha Pesado",
+					"template": "units/w40k/tau/battlesuit"
+				},
+				"shaso": {
+					"name": "Shas'O",
+					"template": "units/w40k/tau/shaso"
+				}
+			},
+			"roles": {
+				"line": [
+					"units/w40k/tau/fire_warrior",
+					"units/w40k/tau/fire_warrior",
+					"units/w40k/tau/vespid"
+				],
+				"melee": [
+					"units/w40k/tau/kroot",
+					"units/w40k/tau/kroot",
+					"units/w40k/tau/vespid"
+				],
+				"heavy": [
+					"units/w40k/tau/pathfinder"
+				],
+				"elite": [
+					"units/w40k/tau/breacher",
+					"units/w40k/tau/commander"
+				],
+				"monster": [
+					"units/w40k/tau/battlesuit"
+				],
+				"walker": [
+					"units/w40k/tau/crisis"
+				],
+				"heavy_walker": [
+					"units/w40k/tau/battlesuit"
+				],
+				"vehicle": [
+					"units/w40k/tau/crisis"
+				],
+				"boss": [
+					"units/w40k/tau/shaso"
+				]
+			},
+			"classes": {
+				"fire_warrior": {
+					"name": "Guerreiro do Fogo",
+					"desc": "Fuzil de pulso preciso e poderoso, pistola de pulso e granadas de fótons.",
+					"weapons": [
+						"pulse_rifle",
+						"pulse_pistol"
+					],
+					"melee": "bash",
+					"grenades": 4,
+					"ability": "fury",
+					"abilityName": "Marcador de Alvo",
+					"speed": 12.6,
+					"sprint": 1.7,
+					"eye": 2.5,
+					"hp": 440,
+					"template": "units/w40k/player/tau_fire_warrior",
+					"light": true,
+					"portrait": "fps/portraits/tau_fire_warrior.png"
+				},
+				"pathfinder": {
+					"name": "Desbravador",
+					"desc": "Atirador: fuzil de trilho de um tiro só que atravessa armaduras.",
+					"weapons": [
+						"rail_rifle",
+						"pulse_pistol"
+					],
+					"melee": "bash",
+					"grenades": 3,
+					"ability": "charge",
+					"abilityName": "Reposicionar",
+					"speed": 13.2,
+					"sprint": 1.7,
+					"eye": 2.5,
+					"hp": 380,
+					"template": "units/w40k/player/tau_pathfinder",
+					"light": true,
+					"portrait": "fps/portraits/tau_pathfinder.png"
+				},
+				"commander": {
+					"name": "Shas'el",
+					"desc": "Oficial: fuzil de pulso, pistola e comando do quadro.",
+					"weapons": [
+						"pulse_rifle",
+						"pulse_pistol"
+					],
+					"melee": "bash",
+					"grenades": 3,
+					"ability": "warcry",
+					"abilityName": "Pelo Bem Maior",
+					"speed": 10.5,
+					"sprint": 1.65,
+					"eye": 2.7,
+					"hp": 560,
+					"template": "units/w40k/player/tau_commander",
+					"light": false,
+					"portrait": "fps/portraits/tau_commander.png"
+				},
+				"battlesuit": {
+					"name": "Traje de Batalha",
+					"desc": "Piloto de traje: canhão de rajada, lança-chamas e saltos de retrorreator.",
+					"weapons": [
+						"burst_cannon",
+						"plasma_flamer"
+					],
+					"melee": "stomp",
+					"grenades": 0,
+					"ability": "charge",
+					"abilityName": "Salto de Retrorreator",
+					"speed": 10.0,
+					"sprint": 1.5,
+					"eye": 5.0,
+					"hp": 1400,
+					"template": "units/w40k/player/tau_battlesuit",
+					"light": false,
+					"portrait": "fps/portraits/tau_battlesuit.png"
+				}
+			},
+			"squads": {
+				"fire_team": {
+					"name": "Equipe de Fogo",
+					"desc": "Cinco Guerreiros do Fogo, dois Vespid Stingwing e um drone.",
+					"units": [
+						[
+							"units/w40k/tau/fire_warrior",
+							5
+						],
+						[
+							"units/w40k/tau/vespid",
+							2
+						],
+						[
+							"units/w40k/tau/drone",
+							1
+						]
+					]
+				},
+				"pathfinders": {
+					"name": "Desbravadores e Kroot",
+					"desc": "Três desbravadores, dois Guerreiros do Fogo e três caçadores kroot.",
+					"units": [
+						[
+							"units/w40k/tau/pathfinder",
+							3
+						],
+						[
+							"units/w40k/tau/fire_warrior",
+							2
+						],
+						[
+							"units/w40k/tau/kroot",
+							3
+						]
+					]
+				},
+				"battlesuits": {
+					"name": "Quadro de Trajes",
+					"desc": "Três rompedores blindados e um traje Crisis.",
+					"units": [
+						[
+							"units/w40k/tau/breacher",
+							3
+						],
+						[
+							"units/w40k/tau/crisis",
+							1
+						]
+					]
+				}
+			},
+			"structures": {
+				"bunker": "structures/w40k/tau/bunker",
+				"gun_nest": "structures/w40k/tau/gun_nest",
+				"sentry": "structures/w40k/tau/sentry",
+				"comms": "structures/w40k/tau/comms",
+				"forge": "structures/w40k/tau/forge",
+				"fortress": "structures/w40k/tau/fortress",
+				"reactor": "structures/w40k/tau/reactor"
+			},
+			"structureNames": {
+				"bunker": "Torre de Defesa",
+				"gun_nest": "Bateria de Trilho",
+				"sentry": "Posto de Drones",
+				"comms": "Torre de Comunicação",
+				"forge": "Fábrica da Casta da Terra",
+				"fortress": "Centro de Comando",
+				"reactor": "Gerador de Plasma"
+			},
+			"structureRadius": {
+				"bunker": 16,
+				"gun_nest": 12,
+				"sentry": 12,
+				"comms": 12,
+				"forge": 16,
+				"fortress": 32,
+				"reactor": 16
+			},
+			"roleNames": {
+				"line": "Guerreiro do Fogo",
+				"melee": "Kroot",
+				"heavy": "Desbravador",
+				"elite": "Rompedor Blindado",
+				"monster": "Traje de Batalha Pesado",
+				"walker": "Traje Crisis XV8",
+				"heavy_walker": "Traje de Batalha Pesado",
+				"vehicle": "Traje Crisis XV8",
+				"boss": "Shas'O"
+			},
+			"cry": "Pelo Bem Maior!",
+			"support": {
+				"recon": "Drones Batedores",
+				"strafe": "Ataque do Barracuda",
+				"bombard": "Bombardeio do Manta"
+			}
+		},
+		"necron": {
+			"name": "Dinastias Necron",
+			"short": "Necrons",
+			"adj": "dos Necrons",
+			"desc": "Legiões de metal vivo que despertam dos túmulos para reclamar a galáxia.",
+			"leader": "Senhor Supremo",
+			"emblem": "fps/emblems/necron.png",
+			"playable": true,
+			"arrival": "teleport",
+			"units": {
+				"warrior": {
+					"name": "Guerreiro Necron",
+					"template": "units/w40k/necron/warrior"
+				},
+				"immortal": {
+					"name": "Imortal",
+					"template": "units/w40k/necron/immortal"
+				},
+				"flayed": {
+					"name": "Esfolado",
+					"template": "units/w40k/necron/flayed"
+				},
+				"lord": {
+					"name": "Senhor Necron",
+					"template": "units/w40k/necron/lord"
+				},
+				"tomb_spyder": {
+					"name": "Aranha Canóptica",
+					"template": "units/w40k/necron/tomb_spyder"
+				},
+				"monolith": {
+					"name": "Monólito",
+					"template": "units/w40k/necron/monolith"
+				},
+				"skorpekh": {
+					"name": "Destruidor Skorpekh",
+					"template": "units/w40k/necron/skorpekh"
+				},
+				"overlord": {
+					"name": "Senhor Supremo Necron",
+					"template": "units/w40k/necron/overlord"
+				}
+			},
+			"roles": {
+				"line": [
+					"units/w40k/necron/warrior"
+				],
+				"melee": [
+					"units/w40k/necron/flayed",
+					"units/w40k/necron/skorpekh"
+				],
+				"heavy": [
+					"units/w40k/necron/immortal"
+				],
+				"elite": [
+					"units/w40k/necron/immortal",
+					"units/w40k/necron/lord",
+					"units/w40k/necron/skorpekh"
+				],
+				"monster": [
+					"units/w40k/necron/tomb_spyder"
+				],
+				"walker": [
+					"units/w40k/necron/tomb_spyder"
+				],
+				"heavy_walker": [
+					"units/w40k/necron/monolith"
+				],
+				"vehicle": [
+					"units/w40k/necron/monolith"
+				],
+				"boss": [
+					"units/w40k/necron/overlord"
+				]
+			},
+			"classes": {
+				"warrior": {
+					"name": "Guerreiro Necron",
+					"desc": "Esfolador gauss e um corpo que se reconstrói: o mais resistente da linha.",
+					"weapons": [
+						"gauss_flayer"
+					],
+					"melee": "bash",
+					"grenades": 0,
+					"ability": "fury",
+					"abilityName": "Protocolos de Reanimação",
+					"speed": 10.8,
+					"sprint": 1.5,
+					"eye": 3.3,
+					"hp": 900,
+					"template": "units/w40k/player/necron_warrior",
+					"light": true,
+					"portrait": "fps/portraits/necron_warrior.png"
+				},
+				"immortal": {
+					"name": "Imortal",
+					"desc": "Desintegrador gauss pesado e armadura reforçada.",
+					"weapons": [
+						"gauss_blaster"
+					],
+					"melee": "bash",
+					"grenades": 0,
+					"ability": "warcry",
+					"abilityName": "Comando da Dinastia",
+					"speed": 9.0,
+					"sprint": 1.45,
+					"eye": 3.3,
+					"hp": 1050,
+					"template": "units/w40k/player/necron_immortal",
+					"light": false,
+					"portrait": "fps/portraits/necron_immortal.png"
+				},
+				"flayed": {
+					"name": "Esfolado",
+					"desc": "Garras e velocidade: caça o inimigo de perto.",
+					"weapons": [
+						"flayer_claws"
+					],
+					"melee": "claws",
+					"grenades": 0,
+					"ability": "charge",
+					"abilityName": "Salto da Matança",
+					"speed": 15.0,
+					"sprint": 1.6,
+					"eye": 3.3,
+					"hp": 800,
+					"template": "units/w40k/player/necron_flayed",
+					"light": true,
+					"portrait": "fps/portraits/necron_flayed.png"
+				},
+				"lord": {
+					"name": "Senhor Necron",
+					"desc": "Cajado de luz e gadanha de guerra.",
+					"weapons": [
+						"staff_of_light",
+						"warscythe"
+					],
+					"melee": "claws",
+					"grenades": 0,
+					"ability": "inferno",
+					"abilityName": "Tempestade de Luz",
+					"speed": 9.5,
+					"sprint": 1.5,
+					"eye": 3.8,
+					"hp": 1300,
+					"template": "units/w40k/player/necron_lord",
+					"light": false,
+					"portrait": "fps/portraits/necron_lord.png"
+				}
+			},
+			"squads": {
+				"phalanx": {
+					"name": "Falange",
+					"desc": "Oito guerreiros necron.",
+					"units": [
+						[
+							"units/w40k/necron/warrior",
+							8
+						]
+					]
+				},
+				"immortals": {
+					"name": "Imortais",
+					"desc": "Quatro imortais e dois guerreiros.",
+					"units": [
+						[
+							"units/w40k/necron/immortal",
+							4
+						],
+						[
+							"units/w40k/necron/warrior",
+							2
+						]
+					]
+				},
+				"constructs": {
+					"name": "Construtos",
+					"desc": "Quatro guerreiros e uma Aranha Canóptica.",
+					"units": [
+						[
+							"units/w40k/necron/warrior",
+							4
+						],
+						[
+							"units/w40k/necron/tomb_spyder",
+							1
+						]
+					]
+				}
+			},
+			"structures": {
+				"bunker": "structures/w40k/necron/bunker",
+				"gun_nest": "structures/w40k/necron/gun_nest",
+				"sentry": "structures/w40k/necron/sentry",
+				"comms": "structures/w40k/necron/comms",
+				"forge": "structures/w40k/necron/forge",
+				"fortress": "structures/w40k/necron/fortress",
+				"reactor": "structures/w40k/necron/reactor"
+			},
+			"structureNames": {
+				"bunker": "Pilar Gauss",
+				"gun_nest": "Obelisco de Defesa",
+				"sentry": "Sentinela Tumular",
+				"comms": "Farol Dimensional",
+				"forge": "Forja Canóptica",
+				"fortress": "Câmara Tumular",
+				"reactor": "Núcleo de Energia"
+			},
+			"structureRadius": {
+				"bunker": 12,
+				"gun_nest": 12,
+				"sentry": 12,
+				"comms": 16,
+				"forge": 16,
+				"fortress": 32,
+				"reactor": 24
+			},
+			"roleNames": {
+				"line": "Guerreiro Necron",
+				"melee": "Esfolado",
+				"heavy": "Imortal",
+				"elite": "Imortal",
+				"monster": "Aranha Canóptica",
+				"walker": "Aranha Canóptica",
+				"heavy_walker": "Monólito",
+				"vehicle": "Monólito",
+				"boss": "Senhor Supremo Necron"
+			},
+			"cry": "Pela Dinastia eterna!",
+			"support": {
+				"recon": "Varredura da Foice Noturna",
+				"strafe": "Rajada da Foice Noturna",
+				"bombard": "Lança Celestial da Arca"
+			}
+		},
+		"dark_eldar": {
+			"name": "Drukhari",
+			"short": "Drukhari",
+			"adj": "dos Drukhari",
+			"desc": "Os piratas de Commorragh: rápidos, cruéis, armas de estilhaços envenenados.",
+			"leader": "Arconte",
+			"emblem": "fps/emblems/dark_eldar.png",
+			"playable": true,
+			"arrival": "teleport",
+			"units": {
+				"kabalite": {
+					"name": "Guerreiro Kabalita",
+					"template": "units/w40k/dark_eldar/kabalite"
+				},
+				"wych": {
+					"name": "Bruxa",
+					"template": "units/w40k/dark_eldar/wych"
+				},
+				"incubus": {
+					"name": "Íncubo",
+					"template": "units/w40k/dark_eldar/incubus"
+				},
+				"archon": {
+					"name": "Arconte",
+					"template": "units/w40k/dark_eldar/archon"
+				},
+				"chaos_carriage": {
+					"name": "Carruagem de Guerra",
+					"template": "units/w40k/dark_eldar/chaos_carriage"
+				}
+			},
+			"roles": {
+				"line": [
+					"units/w40k/dark_eldar/kabalite"
+				],
+				"melee": [
+					"units/w40k/dark_eldar/wych"
+				],
+				"heavy": [
+					"units/w40k/dark_eldar/kabalite"
+				],
+				"elite": [
+					"units/w40k/dark_eldar/incubus"
+				],
+				"monster": [
+					"units/w40k/dark_eldar/incubus"
+				],
+				"walker": [
+					"units/w40k/dark_eldar/chaos_carriage"
+				],
+				"heavy_walker": [
+					"units/w40k/dark_eldar/chaos_carriage"
+				],
+				"vehicle": [
+					"units/w40k/dark_eldar/chaos_carriage"
+				],
+				"boss": [
+					"units/w40k/dark_eldar/archon"
+				]
+			},
+			"classes": {
+				"kabalite": {
+					"name": "Guerreiro Kabalita",
+					"desc": "Fuzil de estilhaços de cadência alta e pistola.",
+					"weapons": [
+						"splinter_rifle",
+						"splinter_pistol"
+					],
+					"melee": "blade",
+					"grenades": 3,
+					"ability": "fury",
+					"abilityName": "Dor e Êxtase",
+					"speed": 14.4,
+					"sprint": 1.75,
+					"eye": 2.6,
+					"hp": 400,
+					"template": "units/w40k/player/dark_eldar_kabalite",
+					"light": true,
+					"portrait": "fps/portraits/dark_eldar_kabalite.png"
+				},
+				"wych": {
+					"name": "Bruxa",
+					"desc": "A mais rápida: lâmina hekatarii, pistola de estilhaços e saltos.",
+					"weapons": [
+						"hekatarii_blade",
+						"splinter_pistol"
+					],
+					"melee": "blade",
+					"grenades": 3,
+					"ability": "charge",
+					"abilityName": "Dança Mortal",
+					"speed": 16.8,
+					"sprint": 1.7,
+					"eye": 2.5,
+					"hp": 420,
+					"template": "units/w40k/player/dark_eldar_wych",
+					"light": true,
+					"portrait": "fps/portraits/dark_eldar_wych.png"
+				},
+				"incubus": {
+					"name": "Íncubo",
+					"desc": "Klaive pesada: golpes que partem armaduras.",
+					"weapons": [
+						"klaive",
+						"splinter_pistol"
+					],
+					"melee": "blade",
+					"grenades": 2,
+					"ability": "fury",
+					"abilityName": "Fúria do Templo",
+					"speed": 14.4,
+					"sprint": 1.6,
+					"eye": 2.7,
+					"hp": 620,
+					"template": "units/w40k/player/dark_eldar_incubus",
+					"light": true,
+					"portrait": "fps/portraits/dark_eldar_incubus.png"
+				},
+				"archon": {
+					"name": "Arconte",
+					"desc": "Klaive, pistola de explosão e o comando da Cabala.",
+					"weapons": [
+						"blast_pistol",
+						"klaive"
+					],
+					"melee": "blade",
+					"grenades": 3,
+					"ability": "warcry",
+					"abilityName": "Vontade do Arconte",
+					"speed": 12.5,
+					"sprint": 1.65,
+					"eye": 2.7,
+					"hp": 650,
+					"template": "units/w40k/player/dark_eldar_archon",
+					"light": false,
+					"portrait": "fps/portraits/dark_eldar_archon.png"
+				}
+			},
+			"squads": {
+				"kabal": {
+					"name": "Guerreiros da Cabala",
+					"desc": "Seis kabalitas e duas bruxas.",
+					"units": [
+						[
+							"units/w40k/dark_eldar/kabalite",
+							6
+						],
+						[
+							"units/w40k/dark_eldar/wych",
+							2
+						]
+					]
+				},
+				"cult": {
+					"name": "Culto das Bruxas",
+					"desc": "Sete bruxas.",
+					"units": [
+						[
+							"units/w40k/dark_eldar/wych",
+							7
+						]
+					]
+				},
+				"incubi": {
+					"name": "Templo dos Íncubos",
+					"desc": "Três íncubos e dois kabalitas.",
+					"units": [
+						[
+							"units/w40k/dark_eldar/incubus",
+							3
+						],
+						[
+							"units/w40k/dark_eldar/kabalite",
+							2
+						]
+					]
+				}
+			},
+			"structures": {
+				"bunker": "structures/w40k/dark_eldar/bunker",
+				"gun_nest": "structures/w40k/dark_eldar/gun_nest",
+				"sentry": "structures/w40k/dark_eldar/sentry",
+				"comms": "structures/w40k/dark_eldar/comms",
+				"forge": "structures/w40k/dark_eldar/forge",
+				"fortress": "structures/w40k/dark_eldar/fortress",
+				"reactor": "structures/w40k/dark_eldar/reactor"
+			},
+			"structureNames": {
+				"bunker": "Torre de Lâminas",
+				"gun_nest": "Bateria Sombria",
+				"sentry": "Posto de Vigia",
+				"comms": "Portal da Teia",
+				"forge": "Oficina Hemúncula",
+				"fortress": "Fortaleza da Cabala",
+				"reactor": "Gerador Sombrio"
+			},
+			"structureRadius": {
+				"bunker": 16,
+				"gun_nest": 12,
+				"sentry": 12,
+				"comms": 16,
+				"forge": 20,
+				"fortress": 20,
+				"reactor": 20
+			},
+			"roleNames": {
+				"line": "Guerreiro Kabalita",
+				"melee": "Bruxa",
+				"heavy": "Guerreiro Kabalita",
+				"elite": "Íncubo",
+				"monster": "Íncubo",
+				"walker": "Carruagem de Guerra",
+				"heavy_walker": "Carruagem de Guerra",
+				"vehicle": "Carruagem de Guerra",
+				"boss": "Arconte"
+			},
+			"cry": "Que corra o sangue!",
+			"support": {
+				"recon": "Olhos do Corsário",
+				"strafe": "Rajada do Razorwing",
+				"bombard": "Bombardeio do Voidraven"
+			}
+		},
+		"chaos": {
+			"name": "Legiões do Caos",
+			"short": "Caos",
+			"adj": "do Caos",
+			"desc": "Traidores do Imperador e servos dos Deuses Sombrios: fuzileiros corrompidos, cultistas e demônios.",
+			"leader": "Príncipe-Demônio",
+			"emblem": "fps/emblems/chaos.png",
+			"playable": true,
+			"arrival": "teleport",
+			"units": {
+				"cultist": {
+					"name": "Cultista",
+					"template": "units/w40k/chaos/cultist"
+				},
+				"chaos_marine": {
+					"name": "Fuzileiro do Caos",
+					"template": "units/w40k/chaos/chaos_marine"
+				},
+				"berserker": {
+					"name": "Berserker de Khorne",
+					"template": "units/w40k/chaos/berserker"
+				},
+				"chaos_terminator": {
+					"name": "Exterminador do Caos",
+					"template": "units/w40k/chaos/chaos_terminator"
+				},
+				"zombie": {
+					"name": "Zumbi da Peste",
+					"template": "units/w40k/chaos/zombie"
+				},
+				"daemon": {
+					"name": "Demônio Maior",
+					"template": "units/w40k/chaos/daemon"
+				},
+				"helbrute": {
+					"name": "Brutamontes Infernal",
+					"template": "units/w40k/chaos/helbrute"
+				},
+				"defiler": {
+					"name": "Profanador",
+					"template": "units/w40k/chaos/defiler"
+				},
+				"daemon_prince": {
+					"name": "Príncipe-Demônio",
+					"template": "units/w40k/chaos/daemon_prince"
+				}
+			},
+			"roles": {
+				"line": [
+					"units/w40k/chaos/cultist",
+					"units/w40k/chaos/chaos_marine"
+				],
+				"melee": [
+					"units/w40k/chaos/zombie",
+					"units/w40k/chaos/berserker"
+				],
+				"heavy": [
+					"units/w40k/chaos/chaos_marine"
+				],
+				"elite": [
+					"units/w40k/chaos/chaos_terminator"
+				],
+				"monster": [
+					"units/w40k/chaos/daemon"
+				],
+				"walker": [
+					"units/w40k/chaos/helbrute"
+				],
+				"heavy_walker": [
+					"units/w40k/chaos/defiler"
+				],
+				"vehicle": [
+					"units/w40k/chaos/defiler"
+				],
+				"boss": [
+					"units/w40k/chaos/daemon_prince"
+				]
+			},
+			"classes": {
+				"chaos_marine": {
+					"name": "Fuzileiro do Caos",
+					"desc": "Bolter, pistola bolt, espada-serra e granadas.",
+					"weapons": [
+						"bolter",
+						"bolt_pistol",
+						"chainsword"
+					],
+					"melee": "chainsword",
+					"grenades": 4,
+					"ability": "fury",
+					"abilityName": "Bênção dos Deuses",
+					"speed": 11.0,
+					"sprint": 1.65,
+					"eye": 3.1,
+					"hp": 700,
+					"template": "units/w40k/player/chaos_chaos_marine",
+					"light": false,
+					"portrait": "fps/portraits/chaos_chaos_marine.png"
+				},
+				"berserker": {
+					"name": "Berserker de Khorne",
+					"desc": "Machado-serra e fúria sem fim.",
+					"weapons": [
+						"chainaxe",
+						"bolt_pistol"
+					],
+					"melee": "chainsword",
+					"grenades": 2,
+					"ability": "charge",
+					"abilityName": "Sede de Sangue",
+					"speed": 13.5,
+					"sprint": 1.6,
+					"eye": 3.1,
+					"hp": 780,
+					"template": "units/w40k/player/chaos_berserker",
+					"light": false,
+					"portrait": "fps/portraits/chaos_berserker.png"
+				},
+				"chaos_terminator": {
+					"name": "Exterminador do Caos",
+					"desc": "Bolter de assalto e punho de combate.",
+					"weapons": [
+						"storm_bolter",
+						"chainsword"
+					],
+					"melee": "fist",
+					"grenades": 0,
+					"ability": "warcry",
+					"abilityName": "Juramento Profano",
+					"speed": 9.0,
+					"sprint": 1.4,
+					"eye": 3.6,
+					"hp": 1300,
+					"template": "units/w40k/player/chaos_chaos_terminator",
+					"light": false,
+					"portrait": "fps/portraits/chaos_chaos_terminator.png"
+				},
+				"daemon": {
+					"name": "Demônio",
+					"desc": "Garras da Disformidade: só corpo a corpo, mas com força terrível.",
+					"weapons": [
+						"daemon_claws"
+					],
+					"melee": "claws",
+					"grenades": 0,
+					"ability": "inferno",
+					"abilityName": "Fogo da Disformidade",
+					"speed": 11.5,
+					"sprint": 1.5,
+					"eye": 3.6,
+					"hp": 1800,
+					"template": "units/w40k/player/chaos_daemon",
+					"light": false,
+					"portrait": "fps/portraits/chaos_daemon.png"
+				}
+			},
+			"squads": {
+				"warband": {
+					"name": "Bando de Guerra",
+					"desc": "Quatro fuzileiros do Caos e quatro cultistas.",
+					"units": [
+						[
+							"units/w40k/chaos/chaos_marine",
+							4
+						],
+						[
+							"units/w40k/chaos/cultist",
+							4
+						]
+					]
+				},
+				"berserkers": {
+					"name": "Berserkers",
+					"desc": "Cinco berserkers de Khorne.",
+					"units": [
+						[
+							"units/w40k/chaos/berserker",
+							5
+						]
+					]
+				},
+				"daemonic": {
+					"name": "Hoste Demoníaca",
+					"desc": "Um demônio maior e seis zumbis da peste.",
+					"units": [
+						[
+							"units/w40k/chaos/daemon",
+							1
+						],
+						[
+							"units/w40k/chaos/zombie",
+							6
+						]
+					]
+				}
+			},
+			"structures": {
+				"bunker": "structures/w40k/chaos/bunker",
+				"gun_nest": "structures/w40k/chaos/gun_nest",
+				"sentry": "structures/w40k/chaos/sentry",
+				"comms": "structures/w40k/chaos/comms",
+				"forge": "structures/w40k/chaos/forge",
+				"fortress": "structures/w40k/chaos/fortress",
+				"reactor": "structures/w40k/chaos/reactor"
+			},
+			"structureNames": {
+				"bunker": "Bastião Profano",
+				"gun_nest": "Bateria Infernal",
+				"sentry": "Torre de Vigia",
+				"comms": "Altar da Disformidade",
+				"forge": "Forja Demoníaca",
+				"fortress": "Fortaleza Negra",
+				"reactor": "Reator Corrompido"
+			},
+			"structureRadius": {
+				"bunker": 12,
+				"gun_nest": 12,
+				"sentry": 12,
+				"comms": 16,
+				"forge": 24,
+				"fortress": 28,
+				"reactor": 20
+			},
+			"roleNames": {
+				"line": "Cultista",
+				"melee": "Zumbi da Peste",
+				"heavy": "Fuzileiro do Caos",
+				"elite": "Exterminador do Caos",
+				"monster": "Demônio Maior",
+				"walker": "Brutamontes Infernal",
+				"heavy_walker": "Profanador",
+				"vehicle": "Profanador",
+				"boss": "Príncipe-Demônio"
+			},
+			"cry": "Morte ao Falso Imperador!",
+			"support": {
+				"recon": "Olhos da Disformidade",
+				"strafe": "Rajada do Heldrake",
+				"bombard": "Bombardeio do Cruzador Profano"
+			}
+		},
+		"eldar": {
+			"name": "Aeldari",
+			"short": "Eldar",
+			"adj": "dos Eldar",
+			"desc": "Os Asuryani dos Mundos-Nave: guerreiros de Aspecto velozes e precisos, armas shuriken e a Teia.",
+			"leader": "Autarca",
+			"emblem": "fps/emblems/eldar.png",
+			"playable": true,
+			"arrival": "teleport",
+			"units": {
+				"guardian": {
+					"name": "Guardião",
+					"template": "units/w40k/eldar/guardian"
+				},
+				"dire_avenger": {
+					"name": "Vingador Implacável",
+					"template": "units/w40k/eldar/dire_avenger"
+				},
+				"fire_dragon": {
+					"name": "Dragão de Fogo",
+					"template": "units/w40k/eldar/fire_dragon"
+				},
+				"banshee": {
+					"name": "Banshee Uivante",
+					"template": "units/w40k/eldar/banshee"
+				},
+				"scorpion": {
+					"name": "Escorpião Assaltante",
+					"template": "units/w40k/eldar/scorpion"
+				},
+				"reaper": {
+					"name": "Ceifador Sombrio",
+					"template": "units/w40k/eldar/reaper"
+				},
+				"wraithlord": {
+					"name": "Senhor Espectral",
+					"template": "units/w40k/eldar/wraithlord"
+				},
+				"autarch": {
+					"name": "Autarca",
+					"template": "units/w40k/eldar/autarch"
+				}
+			},
+			"roles": {
+				"line": [
+					"units/w40k/eldar/guardian"
+				],
+				"melee": [
+					"units/w40k/eldar/banshee"
+				],
+				"heavy": [
+					"units/w40k/eldar/dire_avenger"
+				],
+				"elite": [
+					"units/w40k/eldar/fire_dragon",
+					"units/w40k/eldar/scorpion"
+				],
+				"monster": [
+					"units/w40k/eldar/scorpion"
+				],
+				"walker": [
+					"units/w40k/eldar/wraithlord"
+				],
+				"heavy_walker": [
+					"units/w40k/eldar/wraithlord"
+				],
+				"vehicle": [
+					"units/w40k/eldar/wraithlord"
+				],
+				"boss": [
+					"units/w40k/eldar/autarch"
+				]
+			},
+			"classes": {
+				"guardian": {
+					"name": "Guardião",
+					"desc": "Catapulta shuriken de cadência alta, pistola e granadas de plasma.",
+					"weapons": [
+						"shuriken_catapult",
+						"shuriken_pistol",
+						"power_sword"
+					],
+					"melee": "blade",
+					"grenades": 4,
+					"ability": "fury",
+					"abilityName": "Foco do Vidente",
+					"speed": 15.0,
+					"sprint": 1.75,
+					"eye": 2.7,
+					"hp": 440,
+					"template": "units/w40k/player/eldar_guardian",
+					"light": true,
+					"portrait": "fps/portraits/eldar_guardian.png"
+				},
+				"dire_avenger": {
+					"name": "Vingador Implacável",
+					"desc": "Catapulta vingadora: mais pente e mais dano.",
+					"weapons": [
+						"avenger_catapult",
+						"shuriken_pistol",
+						"power_sword"
+					],
+					"melee": "blade",
+					"grenades": 3,
+					"ability": "warcry",
+					"abilityName": "Tempestade de Lâminas",
+					"speed": 15.0,
+					"sprint": 1.7,
+					"eye": 2.7,
+					"hp": 520,
+					"template": "units/w40k/player/eldar_dire_avenger",
+					"light": true,
+					"portrait": "fps/portraits/eldar_dire_avenger.png"
+				},
+				"fire_dragon": {
+					"name": "Dragão de Fogo",
+					"desc": "Arma de fusão: derrete tanques e andadores de perto.",
+					"weapons": [
+						"fusion_gun",
+						"shuriken_pistol",
+						"power_sword"
+					],
+					"melee": "blade",
+					"grenades": 3,
+					"ability": "inferno",
+					"abilityName": "Sopro do Dragão",
+					"speed": 14.16,
+					"sprint": 1.65,
+					"eye": 2.7,
+					"hp": 560,
+					"template": "units/w40k/player/eldar_fire_dragon",
+					"light": true,
+					"portrait": "fps/portraits/eldar_fire_dragon.png"
+				},
+				"banshee": {
+					"name": "Banshee Uivante",
+					"desc": "A mais veloz: espada de energia, pistola shuriken e o grito.",
+					"weapons": [
+						"power_sword",
+						"shuriken_pistol"
+					],
+					"melee": "blade",
+					"grenades": 2,
+					"ability": "charge",
+					"abilityName": "Grito da Banshee",
+					"speed": 17.4,
+					"sprint": 1.7,
+					"eye": 2.6,
+					"hp": 500,
+					"template": "units/w40k/player/eldar_banshee",
+					"light": true,
+					"portrait": "fps/portraits/eldar_banshee.png"
+				}
+			},
+			"squads": {
+				"guardians": {
+					"name": "Hoste de Guardiões",
+					"desc": "Seis guardiões e dois vingadores.",
+					"units": [
+						[
+							"units/w40k/eldar/guardian",
+							6
+						],
+						[
+							"units/w40k/eldar/dire_avenger",
+							2
+						]
+					]
+				},
+				"aspects": {
+					"name": "Templos de Aspecto",
+					"desc": "Vingadores, dragões de fogo e banshees.",
+					"units": [
+						[
+							"units/w40k/eldar/dire_avenger",
+							3
+						],
+						[
+							"units/w40k/eldar/fire_dragon",
+							2
+						],
+						[
+							"units/w40k/eldar/banshee",
+							2
+						]
+					]
+				},
+				"wraith": {
+					"name": "Hoste Espectral",
+					"desc": "Um Senhor Espectral e três ceifadores sombrios.",
+					"units": [
+						[
+							"units/w40k/eldar/wraithlord",
+							1
+						],
+						[
+							"units/w40k/eldar/reaper",
+							3
+						]
+					]
+				}
+			},
+			"structures": {
+				"bunker": "structures/w40k/eldar/bunker",
+				"gun_nest": "structures/w40k/eldar/gun_nest",
+				"sentry": "structures/w40k/eldar/sentry",
+				"comms": "structures/w40k/eldar/comms",
+				"forge": "structures/w40k/eldar/forge",
+				"fortress": "structures/w40k/eldar/fortress",
+				"reactor": "structures/w40k/eldar/reactor"
+			},
+			"structureNames": {
+				"bunker": "Torre de Defesa",
+				"gun_nest": "Plataforma de Armas",
+				"sentry": "Posto de Vigia",
+				"comms": "Portal da Teia",
+				"forge": "Forja de Osso-Espectral",
+				"fortress": "Santuário do Mundo-Nave",
+				"reactor": "Núcleo de Infinito"
+			},
+			"structureRadius": {
+				"bunker": 12,
+				"gun_nest": 12,
+				"sentry": 12,
+				"comms": 16,
+				"forge": 24,
+				"fortress": 20,
+				"reactor": 8
+			},
+			"roleNames": {
+				"line": "Guardião",
+				"melee": "Banshee Uivante",
+				"heavy": "Vingador Implacável",
+				"elite": "Dragão de Fogo",
+				"monster": "Escorpião Assaltante",
+				"walker": "Senhor Espectral",
+				"heavy_walker": "Senhor Espectral",
+				"vehicle": "Senhor Espectral",
+				"boss": "Autarca"
+			},
+			"cry": "Por Asuryan!",
+			"support": {
+				"recon": "Visão do Vidente",
+				"strafe": "Rajada do Caçador Carmesim",
+				"bombard": "Fogo da Lança Celestial"
+			}
+		},
+		"orks": {
+			"name": "Orks",
+			"short": "Orks",
+			"adj": "dos Orks",
+			"desc": "WAAAGH! Hordas verdes, armas barulhentas e sucata com rodas.",
+			"leader": "Chefão de Guerra",
+			"emblem": "fps/emblems/orks.png",
+			"playable": true,
+			"arrival": "none",
+			"units": {
+				"boy": {
+					"name": "Garoto Ork",
+					"template": "units/w40k/orks/boy"
+				},
+				"shoota": {
+					"name": "Garoto com Shoota",
+					"template": "units/w40k/orks/shoota"
+				},
+				"burna": {
+					"name": "Garoto Burna",
+					"template": "units/w40k/orks/burna"
+				},
+				"grot": {
+					"name": "Gretchin",
+					"template": "units/w40k/orks/grot"
+				},
+				"ork_nob": {
+					"name": "Nob Ork",
+					"template": "units/w40k/orks/ork_nob"
+				},
+				"nob": {
+					"name": "Meganob",
+					"template": "units/w40k/orks/nob"
+				},
+				"deff_dread": {
+					"name": "Deff Dread",
+					"template": "units/w40k/orks/deff_dread"
+				},
+				"looted_wagon": {
+					"name": "Vagão Saqueado",
+					"template": "units/w40k/orks/looted_wagon"
+				},
+				"warboss": {
+					"name": "Chefão de Guerra Ork",
+					"template": "units/w40k/orks/warboss"
+				}
+			},
+			"roles": {
+				"line": [
+					"units/w40k/orks/shoota",
+					"units/w40k/orks/shoota",
+					"units/w40k/orks/grot"
+				],
+				"melee": [
+					"units/w40k/orks/boy",
+					"units/w40k/orks/boy",
+					"units/w40k/orks/ork_nob"
+				],
+				"heavy": [
+					"units/w40k/orks/burna"
+				],
+				"elite": [
+					"units/w40k/orks/nob",
+					"units/w40k/orks/ork_nob"
+				],
+				"monster": [
+					"units/w40k/orks/nob"
+				],
+				"walker": [
+					"units/w40k/orks/deff_dread"
+				],
+				"heavy_walker": [
+					"units/w40k/orks/deff_dread"
+				],
+				"vehicle": [
+					"units/w40k/orks/looted_wagon"
+				],
+				"boss": [
+					"units/w40k/orks/warboss"
+				]
+			},
+			"classes": {
+				"boy": {
+					"name": "Garoto Ork",
+					"desc": "Choppa, slugga e a investida da WAAAGH!: vive no corpo a corpo.",
+					"weapons": [
+						"choppa",
+						"slugga"
+					],
+					"melee": "blade",
+					"grenades": 3,
+					"ability": "charge",
+					"abilityName": "WAAAGH!",
+					"speed": 13.8,
+					"sprint": 1.7,
+					"eye": 2.9,
+					"hp": 620,
+					"template": "units/w40k/player/orks_boy",
+					"light": true,
+					"portrait": "fps/portraits/orks_boy.png"
+				},
+				"shoota": {
+					"name": "Garoto com Shoota",
+					"desc": "Shoota de pente grande, slugga e choppa: dakka sem pontaria.",
+					"weapons": [
+						"shoota",
+						"slugga",
+						"choppa"
+					],
+					"melee": "blade",
+					"grenades": 4,
+					"ability": "fury",
+					"abilityName": "Mais Dakka!",
+					"speed": 12.6,
+					"sprint": 1.65,
+					"eye": 2.9,
+					"hp": 600,
+					"template": "units/w40k/player/orks_shoota",
+					"light": true,
+					"portrait": "fps/portraits/orks_shoota.png"
+				},
+				"ork_nob": {
+					"name": "Nob Ork",
+					"desc": "O maior da turba: big choppa que parte armaduras e slugga.",
+					"weapons": [
+						"big_choppa",
+						"slugga"
+					],
+					"melee": "blade",
+					"grenades": 2,
+					"ability": "warcry",
+					"abilityName": "Grito do Nob",
+					"speed": 11.0,
+					"sprint": 1.6,
+					"eye": 3.4,
+					"hp": 900,
+					"template": "units/w40k/player/orks_ork_nob",
+					"light": false,
+					"portrait": "fps/portraits/orks_ork_nob.png"
+				},
+				"nob": {
+					"name": "Meganob",
+					"desc": "Mega-armadura, big shoota e garra de força: lento e quase indestrutível.",
+					"weapons": [
+						"big_shoota",
+						"power_klaw"
+					],
+					"melee": "fist",
+					"grenades": 0,
+					"ability": "inferno",
+					"abilityName": "Kombi-Skorcha",
+					"speed": 9.0,
+					"sprint": 1.4,
+					"eye": 3.6,
+					"hp": 1350,
+					"template": "units/w40k/player/orks_nob",
+					"light": false,
+					"portrait": "fps/portraits/orks_nob.png"
+				}
+			},
+			"squads": {
+				"mob": {
+					"name": "Turba de Garotos",
+					"desc": "Seis garotos de choppa e dois com shoota.",
+					"units": [
+						[
+							"units/w40k/orks/boy",
+							6
+						],
+						[
+							"units/w40k/orks/shoota",
+							2
+						]
+					]
+				},
+				"dakka": {
+					"name": "Bando da Dakka",
+					"desc": "Quatro garotos com shoota, dois burnas e três gretchins.",
+					"units": [
+						[
+							"units/w40k/orks/shoota",
+							4
+						],
+						[
+							"units/w40k/orks/burna",
+							2
+						],
+						[
+							"units/w40k/orks/grot",
+							3
+						]
+					]
+				},
+				"nobz": {
+					"name": "Nobz",
+					"desc": "Dois nobs, um meganob e três garotos.",
+					"units": [
+						[
+							"units/w40k/orks/ork_nob",
+							2
+						],
+						[
+							"units/w40k/orks/nob",
+							1
+						],
+						[
+							"units/w40k/orks/boy",
+							3
+						]
+					]
+				}
+			},
+			"structures": {
+				"bunker": "structures/w40k/orks/bunker",
+				"gun_nest": "structures/w40k/orks/gun_nest",
+				"sentry": "structures/w40k/orks/sentry",
+				"comms": "structures/w40k/orks/comms",
+				"forge": "structures/w40k/orks/forge",
+				"fortress": "structures/w40k/orks/fortress",
+				"reactor": "structures/w40k/orks/reactor"
+			},
+			"structureNames": {
+				"bunker": "Torre de Sucata",
+				"gun_nest": "Ninho de Big Gunz",
+				"sentry": "Posto de Vigia",
+				"comms": "Torre do Mek",
+				"forge": "Oficina do Mek",
+				"fortress": "Forte do Chefão",
+				"reactor": "Gerador Barulhento"
+			},
+			"structureRadius": {
+				"bunker": 16,
+				"gun_nest": 12,
+				"sentry": 12,
+				"comms": 20,
+				"forge": 24,
+				"fortress": 28,
+				"reactor": 16
+			},
+			"roleNames": {
+				"line": "Garoto com Shoota",
+				"melee": "Garoto Ork",
+				"heavy": "Garoto Burna",
+				"elite": "Meganob",
+				"monster": "Meganob",
+				"walker": "Deff Dread",
+				"heavy_walker": "Deff Dread",
+				"vehicle": "Vagão Saqueado",
+				"boss": "Chefão de Guerra Ork"
+			},
+			"cry": "WAAAGH!",
+			"support": {
+				"recon": "Olho do Dakkajet",
+				"strafe": "Rajada do Dakkajet",
+				"bombard": "Bombardeio do Burna-bommer"
+			}
+		}
+	}
+}

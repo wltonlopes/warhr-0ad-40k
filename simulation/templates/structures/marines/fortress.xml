@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Relicário do Capítulo (fortress) -->
+<Entity parent="structures/rome/fortress">
+  <Cost>
+    <BuildTime>120</BuildTime>
+    <Resources replace="">
+      <requisition>500</requisition>
+      <energy>400</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="31.2" depth="35.0"/>
+    <Height>38.9</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="29.2" depth="33.0"/>
+  </Obstruction>
+  <Health>
+    <Max>6000</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>marines</Civ>
+    <GenericName>Relicário do Capítulo</GenericName>
+    <SpecificName>Space Marines</SpecificName>
+    <Tooltip>Estrutura suprema (Nível 3): treina a unidade suprema da facção.</Tooltip>
+    <Icon>structures/imperial/imperial_fortress.png</Icon>
+    <Classes datatype="tokens">DowFortress</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Attack>
+    <Ranged>
+      <AttackName>Defesas da fortaleza</AttackName>
+      <Damage>
+        <Pierce>16</Pierce>
+        <Crush>4</Crush>
+      </Damage>
+      <Origin>
+        <X>0</X>
+        <Y>4</Y>
+        <Z>0</Z>
+      </Origin>
+      <MaxRange>80</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>900</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>260</Speed>
+        <Spread>1.6</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="4"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <BuildingAI>
+    <DefaultArrowCount>4</DefaultArrowCount>
+    <MaxArrowCount>12</MaxArrowCount>
+    <GarrisonArrowMultiplier>1</GarrisonArrowMultiplier>
+    <GarrisonArrowClasses>Infantry</GarrisonArrowClasses>
+  </BuildingAI>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/machine_gun.xml</attack_ranged>
+    </SoundGroups>
+  </Sound>
+  <GarrisonHolder>
+    <Max>10</Max>
+  </GarrisonHolder>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>30</Bonus>
+  </Population>
+  <StatusBars>
+    <HeightOffset>41.9</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/marines/fortress.xml</Actor>
+    <FoundationActor>structures/fndn_7x7.xml</FoundationActor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Leman Russ: carro de combate principal. Lento, muito resistente; a torre (canhão de batalha) atira. -->
+<Entity parent="template_unit_vehicle_landvehicle">
+  <Attack disable=""/>
+  <Cost>
+    <Population>4</Population>
+    <BuildTime>50</BuildTime>
+    <Resources replace="">
+      <requisition>180</requisition>
+      <energy>520</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="13.0" depth="21.0"/>
+    <Height>6.5</Height>
+    <MaxSpawnDistance>10</MaxSpawnDistance>
+  </Footprint>
+  <Health>
+    <Max>1400</Max>
+  </Health>
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Carro de Combate</GenericName>
+    <SpecificName>Leman Russ</SpecificName>
+    <Tooltip>Carro de combate (fase 2): canhão de batalha com explosão em área, forte contra veículos e estruturas. Lento e muito resistente.</Tooltip>
+    <Icon>units/imperial/leman_russ.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage>
+        <Hack op="add">8</Hack>
+        <Pierce op="add">11</Pierce>
+        <Crush op="add">8</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <TurretHolder>
+    <TurretPoints>
+      <Turret>
+        <!-- X = lado, Y = altura, Z = frente: "mount" de tools/models/export_report.json
+             (X = -x, Y = z, Z = -y). -->
+        <X>0.00</X>
+        <Y>6.11</Y>
+        <Z>1.73</Z>
+        <Template>units/imperial/vehicle_leman_russ_turret</Template>
+        <Angle>180.00</Angle>
+        <Ejectable>false</Ejectable>
+      </Turret>
+    </TurretPoints>
+  </TurretHolder>
+  <UnitMotion>
+    <WalkSpeed>9</WalkSpeed>
+  </UnitMotion>
+  <VehicleSound>
+    <MoveSound>actor/vehicle/engine_tracked.xml</MoveSound>
+    <Interval>1450</Interval>
+  </VehicleSound>
+  <VehicleSeparation>
+    <Radius>8.4</Radius>
+  </VehicleSeparation>
+  <TrackMarks>
+    <Template>special/tracks/track_tracked</Template>
+    <Offset>5.51</Offset>
+    <Spacing>2.6</Spacing>
+    <Lifetime>10</Lifetime>
+  </TrackMarks>
+  <VisualActor>
+    <Actor>vehicle/imperial/leman_russ.xml</Actor>
+  </VisualActor>
+</Entity>

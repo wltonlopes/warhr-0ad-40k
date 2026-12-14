@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Soldado de esquadrão (reforço): treinado pelo próprio esquadrão e
+     incorporado a ele ao nascer. Não ocupa população (o líder já a reservou). -->
+<Entity>
+  <BattalionMember/>
+  <Promotion disable=""/>
+  <Cost>
+    <Population>0</Population>
+  </Cost>
+  <Identity>
+    <Classes datatype="tokens">BattalionMember</Classes>
+  </Identity>
+</Entity>

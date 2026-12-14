@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_maps.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="13.2" depth="18.0"/>
+    <Height>6.7</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Reator abandonado</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="100" g="100" b="90"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="12.2" depth="17.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/imperial/reactor.xml</Actor>
+  </VisualActor>
+</Entity>

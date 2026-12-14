@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Oficina do Mek (armory) -->
+<Entity parent="structures/rome/forge">
+  <Cost>
+    <BuildTime>45</BuildTime>
+    <Resources replace="">
+      <requisition>200</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="22.8" depth="23.0"/>
+    <Height>15.3</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="20.8" depth="21.0"/>
+  </Obstruction>
+  <Health>
+    <Max>2000</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>orks</Civ>
+    <GenericName>Oficina do Mek</GenericName>
+    <SpecificName>Orks</SpecificName>
+    <Tooltip>Pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2.</Tooltip>
+    <Icon>structures/imperial/imperial_forge.png</Icon>
+    <Classes datatype="tokens">DowArmory DowArmory</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      soldier_attack_ranged_01
+      soldier_attack_ranged_02
+      soldier_attack_ranged_03
+      soldier_attack_melee_01
+      soldier_attack_melee_02
+      soldier_attack_melee_03
+      soldier_resistance_hack_01
+      soldier_resistance_hack_02
+      soldier_resistance_hack_03
+      soldier_resistance_pierce_01
+      soldier_resistance_pierce_02
+      soldier_resistance_pierce_03
+    </Technologies>
+  </Researcher>
+  <Trainer disable=""/>
+  <StatusBars>
+    <HeightOffset>18.3</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/orks/armory.xml</Actor>
+    <FoundationActor>structures/fndn_4x4.xml</FoundationActor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,97 @@
+{
+	"Code": "necron",
+	"Culture": "w40k",
+	"Name": "Necrons",
+	"Region": "Xenos",
+	"Emblem": "session/portraits/emblems/emblem_necron.png",
+	"History": "Legiões de metal vivo que despertam dos túmulos para reclamar a galáxia. As suas estruturas crescem sozinhas da rocha, sem pressa; o construtor só as apressa.",
+	"Music": [
+		{
+			"File": "w40k/Rites.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Crypto.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Mechanolith.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Lightless_Dawn.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Black_Vortex.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "Metal Vivo",
+			"History": "",
+			"Description": "As unidades se reparam sozinhas."
+		},
+		{
+			"Name": "Túmulos que Despertam",
+			"History": "",
+			"Description": "As estruturas se erguem sozinhas (devagar, mas sem construtor)."
+		}
+	],
+	"WallSets": [],
+	"StartEntities": [
+		{
+			"Template": "structures/necron/hq"
+		},
+		{
+			"Template": "units/necron/builder"
+		},
+		{
+			"Template": "units/necron/squad_warriors"
+		}
+	],
+	"AINames": [
+		"Dinastia Sautekh",
+		"Dinastia Szarekhan",
+		"Dinastia Mephrit",
+		"Dinastia Nihilakh",
+		"Dinastia Novokh"
+	],
+	"SkirmishReplacements": {
+		"skirmish/structures/default_civil_centre": "structures/necron/hq",
+		"skirmish/units/default_support_female_citizen": "units/necron/builder",
+		"skirmish/units/default_support_civilian": "",
+		"skirmish/units/default_infantry_melee_b": "units/necron/squad_warriors",
+		"skirmish/units/default_infantry_ranged_b": "",
+		"skirmish/units/default_cavalry": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/structures/default_house_10": "",
+		"skirmish/structures/default_house_5": "",
+		"skirmish/structures/default_corral": "",
+		"skirmish/structures/default_fortress": "",
+		"skirmish/structures/default_market": "",
+		"skirmish/structures/default_temple": "",
+		"skirmish/structures/default_wall_gate": "",
+		"skirmish/structures/default_wall_long": "",
+		"skirmish/structures/default_wall_medium": "",
+		"skirmish/structures/default_wall_short": "",
+		"skirmish/structures/default_wall_tower": "",
+		"skirmish/structures/default_wonder": "",
+		"skirmish/structures/default_farmstead": "",
+		"skirmish/structures/default_storehouse": "",
+		"skirmish/structures/default_dock": "",
+		"skirmish/structures/default_barracks": "structures/necron/barracks"
+	},
+	"SelectableInGameSetup": true
+}

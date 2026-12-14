@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Pelotão de Guardas de Cádia -->
+<Entity parent="dow_squad|units/imperial/cadian">
+  <Cost>
+    <Population>11</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>180</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/imperial/member_cadian:7 units/imperial/member_cadian_gl:2</MemberTemplates>
+    <InitialMembers>4</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/imperial/member_cadian units/imperial/member_cadian_gl</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Pelotão de Guardas de Cádia</GenericName>
+    <SpecificName>Guarda Imperial</SpecificName>
+    <Tooltip>Guardas de Cádia com fuzil laser. Cresce até dez; o lança-granadas é a arma especial. Começa com 5, cresce até 10: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>w40k/astra_inf/r0c0.png</Icon>
+    <SelectionGroupName/>
+    <Requirements disable=""/>
+  </Identity>
+</Entity>

@@ -1,0 +1,49 @@
+{
+	"Code": "w40k_dark_eldar",
+	"Culture": "w40k_dark_eldar",
+	"Name": "Drukhari",
+	"Emblem": "fps/emblems/dark_eldar.png",
+	"History": "Os piratas de Commorragh: rápidos, cruéis, armas de estilhaços envenenados.",
+	"Music": [
+		{
+			"File": "w40k/Darkest_Child.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Lightless_Dawn.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Five_Armies.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Black_Vortex.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Volatile_Reaction.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Clash_Defiant.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [],
+	"WallSets": [],
+	"StartEntities": [],
+	"AINames": [
+		"Arconte"
+	],
+	"SkirmishReplacements": {},
+	"SelectableInGameSetup": false
+}

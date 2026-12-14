@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_maps.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="37.2" depth="44.0"/>
+    <Height>80.5</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Basílica colossal</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="120" g="110" b="95"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="36.2" depth="43.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/imperial/cathedral_colossal.xml</Actor>
+  </VisualActor>
+</Entity>

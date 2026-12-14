@@ -1,0 +1,49 @@
+{
+	"Code": "w40k_eldar",
+	"Culture": "w40k_eldar",
+	"Name": "Aeldari",
+	"Emblem": "fps/emblems/eldar.png",
+	"History": "Os Asuryani dos Mundos-Nave: guerreiros de Aspecto velozes e precisos, armas shuriken e a Teia.",
+	"Music": [
+		{
+			"File": "w40k/Lightless_Dawn.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Gathering_Darkness.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Five_Armies.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Black_Vortex.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Volatile_Reaction.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Clash_Defiant.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [],
+	"WallSets": [],
+	"StartEntities": [],
+	"AINames": [
+		"Autarca"
+	],
+	"SkirmishReplacements": {},
+	"SelectableInGameSetup": false
+}

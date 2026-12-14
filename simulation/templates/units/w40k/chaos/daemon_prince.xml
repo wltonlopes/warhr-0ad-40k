@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Príncipe-Demônio: Campeão ascendido à imortalidade demoníaca. -->
+<Entity parent="template_unit_hero_infantry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Esmagar</AttackName>
+      <Damage>
+        <Hack>70</Hack>
+        <Crush>50</Crush>
+      </Damage>
+      <MaxRange>5.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1200</RepeatTime>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>4</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Crush>25</Crush>
+        </Damage>
+      </Splash>
+    </Melee>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>10</BuildTime>
+    <Resources replace=""/>
+  </Cost>
+  <Health>
+    <Max>6000</Max>
+  </Health>
+  <Identity>
+    <Civ>w40k_chaos</Civ>
+    <GenericName>Príncipe-Demônio</GenericName>
+    <SpecificName>Legiões do Caos</SpecificName>
+    <Tooltip>Campeão ascendido à imortalidade demoníaca.</Tooltip>
+    <Classes datatype="tokens">Chaos Boss</Classes>
+    <Icon>fps/emblems/chaos.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Loot replace="">
+    <xp>3000</xp>
+  </Loot>
+  <Promotion disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>22</Hack>
+        <Pierce>24</Pierce>
+        <Crush>6</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+      <attack_melee>actor/zombie/attack.xml</attack_melee>
+      <death>actor/zombie/death.xml</death>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>9.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/chaos/daemon_prince.xml</Actor>
+  </VisualActor>
+</Entity>

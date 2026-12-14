@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Cápsula de desembarque do Comando de Infantaria (poder drop_pod): cai do céu, causa dano em volta e libera o pelotão. -->
+<Entity parent="special/drop_pod">
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Cápsula de Desembarque</GenericName>
+  </Identity>
+  <VisualActor>
+    <Actor>props/special/imperial_drop_pod.xml</Actor>
+  </VisualActor>
+</Entity>

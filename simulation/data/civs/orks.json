@@ -1,0 +1,98 @@
+{
+	"Code": "orks",
+	"Culture": "w40k",
+	"Name": "Orks",
+	"Region": "Xenos",
+	"Emblem": "session/portraits/emblems/emblem_orks.png",
+	"History": "WAAAGH! Hordas verdes, armas barulhentas e sucata com rodas. Os prédios são saque imperial remendado com chapa e tinta vermelha.",
+	"Music": [
+		{
+			"File": "w40k/Rites.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Crypto.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Mechanolith.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Lightless_Dawn.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Black_Vortex.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "Turbas Enormes",
+			"History": "",
+			"Description": "Esquadrões de garotos baratos que crescem até doze."
+		},
+		{
+			"Name": "Mais Dakka",
+			"History": "",
+			"Description": "Bombardeiros e reforços que caem do céu (do jeito Ork)."
+		}
+	],
+	"WallSets": [],
+	"StartEntities": [
+		{
+			"Template": "structures/orks/hq"
+		},
+		{
+			"Template": "units/orks/builder"
+		},
+		{
+			"Template": "units/orks/squad_boyz"
+		}
+	],
+	"AINames": [
+		"Goffs",
+		"Evil Sunz",
+		"Bad Moons",
+		"Blood Axes",
+		"Deathskulls",
+		"Snakebites"
+	],
+	"SkirmishReplacements": {
+		"skirmish/structures/default_civil_centre": "structures/orks/hq",
+		"skirmish/units/default_support_female_citizen": "units/orks/builder",
+		"skirmish/units/default_support_civilian": "",
+		"skirmish/units/default_infantry_melee_b": "units/orks/squad_boyz",
+		"skirmish/units/default_infantry_ranged_b": "",
+		"skirmish/units/default_cavalry": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/structures/default_house_10": "",
+		"skirmish/structures/default_house_5": "",
+		"skirmish/structures/default_corral": "",
+		"skirmish/structures/default_fortress": "",
+		"skirmish/structures/default_market": "",
+		"skirmish/structures/default_temple": "",
+		"skirmish/structures/default_wall_gate": "",
+		"skirmish/structures/default_wall_long": "",
+		"skirmish/structures/default_wall_medium": "",
+		"skirmish/structures/default_wall_short": "",
+		"skirmish/structures/default_wall_tower": "",
+		"skirmish/structures/default_wonder": "",
+		"skirmish/structures/default_farmstead": "",
+		"skirmish/structures/default_storehouse": "",
+		"skirmish/structures/default_dock": "",
+		"skirmish/structures/default_barracks": "structures/orks/barracks"
+	},
+	"SelectableInGameSetup": true
+}

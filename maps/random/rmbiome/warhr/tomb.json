@@ -1,0 +1,74 @@
+{
+	"Description": {
+		"Title": "Mundo-Tumba",
+		"Description": "Gerado por tools/dow/gen_maps.py"
+	},
+	"Environment": {
+		"SkySet": "sunny",
+		"SunColor": {
+			"r": 1.05,
+			"g": 0.95,
+			"b": 0.78
+		},
+		"SunElevation": 0.6,
+		"SunRotation": -0.6,
+		"AmbientColor": {
+			"r": 0.36,
+			"g": 0.33,
+			"b": 0.3
+		},
+		"Water": {
+			"WaterBody": {
+				"Color": {
+					"r": 0.2,
+					"g": 0.18,
+					"b": 0.15
+				},
+				"Tint": {
+					"r": 0.3,
+					"g": 0.25,
+					"b": 0.2
+				},
+				"Murkiness": 0.95,
+				"Waviness": 2
+			}
+		},
+		"Fog": {
+			"FogThickness": 0.15,
+			"FogFactor": 0.003,
+			"FogColor": {
+				"r": 0.8,
+				"g": 0.7,
+				"b": 0.55
+			}
+		},
+		"Postproc": {
+			"PostprocEffect": "hdr",
+			"Saturation": 0.85,
+			"Contrast": 1.1,
+			"Bloom": 0.18
+		}
+	},
+	"Terrains": {
+		"mainTerrain": [
+			"desert_sand_smooth",
+			"desert_sand_dunes_50",
+			"desert_sand_smooth_b"
+		],
+		"tier1Terrain": "desert_sand_stones",
+		"tier2Terrain": "desert_dirt_rough",
+		"tier3Terrain": "desert_sand_dunes_rocks",
+		"cliff": [
+			"desert_cliff_egypt_1",
+			"desert_cliff_egypt_2"
+		],
+		"road": "sahara_paving_stones_02",
+		"roadWild": "desert_sand_stones",
+		"crater": "desert_dirt_cracks",
+		"pavement": "sahara_paving_stones_01"
+	},
+	"Gaia": {
+		"tree1": "gaia/tree/date_palm_dead",
+		"tree2": "gaia/tree/bush_badlands"
+	}
+}

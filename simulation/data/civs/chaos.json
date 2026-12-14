@@ -1,0 +1,98 @@
+{
+	"Code": "chaos",
+	"Culture": "w40k",
+	"Name": "Caos",
+	"Region": "Caos",
+	"Emblem": "session/portraits/emblems/emblem_chaos.png",
+	"History": "Traidores do Imperador e servos dos Deuses Sombrios: fuzileiros corrompidos, cultistas e demônios. Os templos do Caos se erguem da Disformidade.",
+	"Music": [
+		{
+			"File": "w40k/Unholy_Knight.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Darkest_Child.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Gathering_Darkness.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Black_Vortex.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Volatile_Reaction.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "Pactos Sombrios",
+			"History": "",
+			"Description": "Estruturas invocadas da Disformidade."
+		},
+		{
+			"Name": "Hordas e Traidores",
+			"History": "",
+			"Description": "Cultistas baratos ao lado de fuzileiros do Caos e demônios."
+		}
+	],
+	"WallSets": [],
+	"StartEntities": [
+		{
+			"Template": "structures/chaos/hq"
+		},
+		{
+			"Template": "units/chaos/builder"
+		},
+		{
+			"Template": "units/chaos/squad_cultists"
+		}
+	],
+	"AINames": [
+		"Legião Negra",
+		"World Eaters",
+		"Death Guard",
+		"Thousand Sons",
+		"Emperor's Children",
+		"Night Lords"
+	],
+	"SkirmishReplacements": {
+		"skirmish/structures/default_civil_centre": "structures/chaos/hq",
+		"skirmish/units/default_support_female_citizen": "units/chaos/builder",
+		"skirmish/units/default_support_civilian": "",
+		"skirmish/units/default_infantry_melee_b": "units/chaos/squad_cultists",
+		"skirmish/units/default_infantry_ranged_b": "",
+		"skirmish/units/default_cavalry": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/structures/default_house_10": "",
+		"skirmish/structures/default_house_5": "",
+		"skirmish/structures/default_corral": "",
+		"skirmish/structures/default_fortress": "",
+		"skirmish/structures/default_market": "",
+		"skirmish/structures/default_temple": "",
+		"skirmish/structures/default_wall_gate": "",
+		"skirmish/structures/default_wall_long": "",
+		"skirmish/structures/default_wall_medium": "",
+		"skirmish/structures/default_wall_short": "",
+		"skirmish/structures/default_wall_tower": "",
+		"skirmish/structures/default_wonder": "",
+		"skirmish/structures/default_farmstead": "",
+		"skirmish/structures/default_storehouse": "",
+		"skirmish/structures/default_dock": "",
+		"skirmish/structures/default_barracks": "structures/chaos/barracks"
+	},
+	"SelectableInGameSetup": true
+}

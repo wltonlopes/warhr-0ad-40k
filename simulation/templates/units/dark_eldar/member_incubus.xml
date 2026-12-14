@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reforço de esquadrão: Íncubo (comprado com o esquadrão selecionado). -->
+<Entity parent="dow_member|units/dark_eldar/incubus">
+  <Cost>
+    <Population>0</Population>
+    <BuildTime>8</BuildTime>
+    <Resources replace="">
+      <requisition>95</requisition>
+      <energy>35</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <GenericName>Íncubo</GenericName>
+    <Tooltip>Reforço: mais um soldado para o esquadrão selecionado.</Tooltip>
+    <SelectionGroupName>units/dark_eldar/squad_incubi</SelectionGroupName>
+  </Identity>
+</Entity>

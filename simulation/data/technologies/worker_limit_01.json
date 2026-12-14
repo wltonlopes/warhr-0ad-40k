@@ -1,0 +1,41 @@
+{
+	"genericName": "Pelotão de Engenharia",
+	"description": "Mais equipes de engenharia para as obras da base.",
+	"cost": {
+		"requisition": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"any": [
+					{
+						"civ": "imperial"
+					},
+					{
+						"civ": "necron"
+					},
+					{
+						"civ": "tau"
+					}
+				]
+			}
+		]
+	},
+	"requirementsTooltip": "Requer a fase 1.",
+	"icon": "architecture.png",
+	"researchTime": 30,
+	"tooltip": "Limite de trabalhadores +2 (passa a 7).",
+	"modifications": [
+		{
+			"value": "EntityLimits/Limits/Worker",
+			"add": 2
+		}
+	],
+	"affects": [
+		"Player"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

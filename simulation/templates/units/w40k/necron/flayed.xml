@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Esfolado: Necron enlouquecido pela maldição da carne. -->
+<Entity parent="template_unit_champion_infantry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Garras Esfoladoras</AttackName>
+      <Damage>
+        <Hack>22</Hack>
+        <Pierce>4</Pierce>
+      </Damage>
+      <MaxRange>3.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>700</RepeatTime>
+    </Melee>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>10</BuildTime>
+    <Resources replace=""/>
+  </Cost>
+  <Health>
+    <Max>220</Max>
+  </Health>
+  <Identity>
+    <Civ>w40k_necron</Civ>
+    <GenericName>Esfolado</GenericName>
+    <SpecificName>Dinastias Necron</SpecificName>
+    <Tooltip>Necron enlouquecido pela maldição da carne.</Tooltip>
+    <Classes datatype="tokens">Necron FpsLight</Classes>
+    <Icon>fps/emblems/necron.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Loot replace="">
+    <xp>25</xp>
+  </Loot>
+  <Promotion disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>8</Hack>
+        <Pierce>10</Pierce>
+        <Crush>6</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>14.4</WalkSpeed>
+    <RunMultiplier>1.9</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/necron/flayed.xml</Actor>
+  </VisualActor>
+</Entity>

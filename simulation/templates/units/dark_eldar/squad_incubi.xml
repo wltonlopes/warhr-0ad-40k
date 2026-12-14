@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Templo dos Íncubos -->
+<Entity parent="dow_squad|units/dark_eldar/incubus">
+  <Cost>
+    <Population>6</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>380</requisition>
+      <energy>140</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/dark_eldar/member_incubus:4</MemberTemplates>
+    <InitialMembers>2</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/dark_eldar/member_incubus</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Templo dos Íncubos</GenericName>
+    <SpecificName>Eldar Sombrios</SpecificName>
+    <Tooltip>Mercenários de klaive: partem armaduras. Começa com 3, cresce até 5: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>w40k/drukhari/r1c0.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<objects>
+
+	<script directory="gui/common/"/>
+	<script directory="gui/maps/"/>
+	<script directory="gamesettings/"/>
+	<script directory="gamesettings/attributes/"/>
+	<script directory="gui/gamesetup/"/>
+	<script directory="gui/gamesetup/Controllers/"/>
+	<script directory="gui/gamesetup/NetMessages/"/>
+	<script directory="gui/gamesetup/Persistence/"/>
+
+
+	<!-- warhr: fundo grimdark e título dourado. -->
+	<object type="image" style="ModernWindow" name="setupWindow">
+
+		<object type="image" sprite="DowBackground" ghost="true"/>
+		<object type="image" sprite="DowDivider" size="50%-300 30 50%+300 46" ghost="true"/>
+		<object type="text" font="sans-bold-stroke-20" textcolor="255 214 130" text_align="center" size="50%-200 2 50%+200 32" ghost="true">PREPARAR BATALHA</object>
+
+		<include file="gui/gamesetup/Pages/LoadingPage/LoadingPage.xml"/>
+		<include file="gui/gamesetup/Pages/GameSetupPage/GameSetupPage.xml"/>
+		<include file="gui/gamesetup/Pages/AIConfigPage/AIConfigPage.xml"/>
+		<include file="gui/gamesetup/Pages/MapBrowserPage/MapBrowserPage.xml"/>
+	</object>
+
+</objects>

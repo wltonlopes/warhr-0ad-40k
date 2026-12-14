@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reforço de esquadrão: Caça-Tanques (comprado com o esquadrão selecionado). -->
+<Entity parent="dow_member|units/orks/tankbusta">
+  <Cost>
+    <Population>0</Population>
+    <BuildTime>14</BuildTime>
+    <Resources replace="">
+      <requisition>36</requisition>
+      <energy>4</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <GenericName>Caça-Tanques</GenericName>
+    <Tooltip>Reforço: mais um soldado para o esquadrão selecionado. Arma especial.</Tooltip>
+    <SelectionGroupName>units/orks/squad_shoota</SelectionGroupName>
+  </Identity>
+</Entity>

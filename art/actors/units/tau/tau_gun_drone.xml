@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drone de combate Tau (3d_units/tau, modelo Tripo): a malha inteira vai com o osso do quadril, à altura do peito
+     (tools/art/rig_tau.py). Nas animações bípedes ele flutua, balança ao andar, recua ao atirar e cai ao morrer. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/assault_rifle/ready_1.xml">
+			<mesh>skeletal/tau/tau_gun_drone.dae</mesh>
+			<textures>
+				<texture file="skeletal/tau/tau_gun_drone.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/attack_capture.xml"/>
+		<variant file="biped/build.xml"/>
+		<!-- Morte sem sangue: fumaça e fogo (a animação é a da infantaria). -->
+		<variant name="Death">
+			<animations>
+				<animation file="biped/infantry/death_a.dae" name="Death" id="death1" speed="60"/>
+				<animation file="biped/infantry/death_b.dae" name="Death" id="death2" speed="60"/>
+			</animations>
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+				<prop actor="particle/flame_med.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant file="biped/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

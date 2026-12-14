@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Leman Russ (de vehicle/imperial/leman_russ.xml) -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>vehicle/imperial/leman_russ.dae</mesh>
+			<textures>
+				<texture file="vehicle/imperial/leman_russ.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant name="Walk">
+			<props>
+				<prop actor="vehicle/imperial/leman_russ_turret.xml" attachpoint="root"/>
+				<prop actor="particle/dust_cav.xml" attachpoint="w_01"/>
+				<prop actor="particle/dust_cav.xml" attachpoint="w_02"/>
+			</props>
+		</variant>
+		<variant name="Run">
+			<props>
+				<prop actor="particle/dust_cav.xml" attachpoint="w_01"/>
+				<prop actor="particle/dust_cav.xml" attachpoint="w_02"/>
+			</props>
+		</variant>
+		<variant name="death">
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+				<prop actor="particle/flame_med.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

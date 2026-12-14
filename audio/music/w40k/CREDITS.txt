@@ -1,0 +1,32 @@
+Músicas do Warhammer 40.000 FPS (30000k_fps)
+============================================
+
+Todas as faixas são de Kevin MacLeod (incompetech.com), licenciadas sob
+Creative Commons: By Attribution 4.0 (CC-BY 4.0)
+http://creativecommons.org/licenses/by/4.0/
+
+Copiadas do mod 40k_wars (audio/music/, convertidas para Ogg Vorbis), sem
+outras alterações.
+
+  Crusade.ogg                 "Crusade"
+  Gregorian_Chant.ogg         "Gregorian Chant"
+  Death_of_Kings.ogg          "Death of Kings"
+  Crusade_Heavy_Industry.ogg  "Crusade - Heavy Industry"
+  Dark_Times.ogg              "Dark Times"
+  Five_Armies.ogg             "Five Armies"
+  Black_Vortex.ogg            "Black Vortex"
+  Volatile_Reaction.ogg       "Volatile Reaction"
+  Clash_Defiant.ogg           "Clash Defiant"
+  Heroic_Age.ogg              "Heroic Age"
+  Unholy_Knight.ogg           "Unholy Knight"
+  Darkest_Child.ogg           "Darkest Child"
+  Rites.ogg                   "Rites"
+  Mechanolith.ogg             "Mechanolith"
+  Crypto.ogg                  "Crypto"
+  Lightless_Dawn.ogg          "Lightless Dawn"
+  Gathering_Darkness.ogg      "Gathering Darkness"
+
+Atribuição, por faixa:
+  "<título>" Kevin MacLeod (incompetech.com)
+  Licensed under Creative Commons: By Attribution 4.0 License
+  http://creativecommons.org/licenses/by/4.0/

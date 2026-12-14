@@ -1,0 +1,14 @@
+{
+	"code": "stone",
+	"name": "Stone",
+	"description": "Mine from rocks, stone quarries or ruins.",
+	"order": 12,
+	"subtypes": {
+		"rock": "Rock",
+		"ruins": "Ruins"
+	},
+	"properties": [],
+	"truePrice": 100,
+	"aiAnalysisInfluenceGroup": "sparse",
+	"showInTopPanel": false
+}

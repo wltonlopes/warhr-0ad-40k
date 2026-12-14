@@ -1,0 +1,19 @@
+{
+	"settings": {
+		"Name": "Mundo Gelado",
+		"Script": "w40k/ice_world.js",
+		"Description": "Valhalla — Tundra congelada varrida por nevascas. Lagos de gelo, florestas de pinheiros e destroços de uma guerra esquecida sob a neve.",
+		"Preview": "w40k/ice_world.png",
+		"Keywords": [
+			"w40k"
+		],
+		"CircularMap": true,
+		"PlayerPlacements": [
+			"circle",
+			"river",
+			"groupedLines",
+			"randomGroup",
+			"stronghold"
+		]
+	}
+}

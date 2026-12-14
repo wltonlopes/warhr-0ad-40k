@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Forja de Máquinas (stable) -->
+<Entity parent="structures/rome/stable">
+  <Cost>
+    <BuildTime>48</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>100</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="17.4" depth="27.0"/>
+    <Height>16.8</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="15.4" depth="25.0"/>
+  </Obstruction>
+  <Health>
+    <Max>2800</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>1.6</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>chaos</Civ>
+    <GenericName>Forja de Máquinas</GenericName>
+    <SpecificName>Caos</SpecificName>
+    <Tooltip>Treina veículos e andadores.</Tooltip>
+    <Icon>structures/chaos/chaos_stable.png</Icon>
+    <Classes datatype="tokens">DowSummoned DowStable</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/chaos/helbrute
+      units/chaos/defiler
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>10</Bonus>
+  </Population>
+  <StatusBars>
+    <HeightOffset>19.8</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/chaos/stable.xml</Actor>
+    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

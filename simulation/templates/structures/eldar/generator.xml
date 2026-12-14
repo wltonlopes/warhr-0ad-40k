@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Cristal de Energia (generator) -->
+<Entity parent="structures/rome/field">
+  <Cost>
+    <BuildTime>24</BuildTime>
+    <Resources replace="">
+      <requisition>80</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="10.0" depth="9.2"/>
+    <Height>19.2</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="8.0" depth="7.2"/>
+  </Obstruction>
+  <Health>
+    <Max>900</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>1.6</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+    <Category>Field</Category>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>eldar</Civ>
+    <GenericName>Cristal de Energia</GenericName>
+    <SpecificName>Eldar</SpecificName>
+    <Tooltip>Gera 1 de Energia por segundo. Limite de 4, mais 2 por Quartel-General.</Tooltip>
+    <Icon>structures/eldar/eldar_field_light.png</Icon>
+    <Classes datatype="tokens">DowSummoned DowGenerator</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <ResourceSupply disable=""/>
+  <ResourceTrickle>
+    <Rates>
+      <energy>1.0</energy>
+    </Rates>
+    <Interval>1000</Interval>
+  </ResourceTrickle>
+  <StatusBars>
+    <HeightOffset>22.2</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/eldar/generator.xml</Actor>
+    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
+  </VisualActor>
+</Entity>

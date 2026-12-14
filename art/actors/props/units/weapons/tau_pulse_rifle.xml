@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Carabina de pulso Tau. Cano para -Y, origem na empunhadura
+     (attachpoint weapon_R). Malha e textura: tools/models/export_models.py
+     (refs/achv2c0eegao-projet-building-tau.zip, prop do Poser). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/tau/pulse_rifle.dae</mesh>
+			<textures>
+				<texture file="props/tau/pulse_rifle.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

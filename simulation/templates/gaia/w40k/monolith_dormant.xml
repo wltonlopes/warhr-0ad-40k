@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_maps.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="25.2" depth="21.6"/>
+    <Height>23.7</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Monólito adormecido</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="60" g="130" b="80"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="24.2" depth="20.6"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>vehicle/necron/monolith.xml</Actor>
+  </VisualActor>
+</Entity>

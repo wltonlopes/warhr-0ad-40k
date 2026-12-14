@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Avatar: Berserker de Khorne (de units/marines/marine_mk7_assault.xml) -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/astartes/sword_2h/relax.xml">
+			<mesh>skeletal/marines/marine_mk7.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_chaos_chainsword.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/w40k/khorne_berserker.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/astartes/sword_2h/ready.xml" name="ready"/>
+		<variant file="biped/astartes/attack_capture.xml"/>
+		<variant file="biped/astartes/build.xml"/>
+		<variant file="biped/astartes/death_infantry.xml"/>
+		<variant file="biped/astartes/jump_infantry.xml"/>
+	</group>
+	<group>
+		<variant frequency="1" name="fps_visible"/>
+		<variant frequency="0" name="fps_hidden">
+			<mesh>skeletal/fps_hidden/marines_marine_mk7_hidden.dae</mesh>
+			<props>
+				<prop actor="" attachpoint="ammo"/>
+				<prop actor="" attachpoint="shield"/>
+				<prop actor="" attachpoint="shield_arm"/>
+				<prop actor="" attachpoint="weapon_R"/>
+				<prop actor="" attachpoint="weapon_bow"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

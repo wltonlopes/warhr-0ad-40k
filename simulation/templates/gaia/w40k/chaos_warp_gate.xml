@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_maps.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="22.0" depth="4.0"/>
+    <Height>15.7</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Fenda disforme</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="130" g="40" b="40"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="21.0" depth="3.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/chaos/warp_gate.xml</Actor>
+  </VisualActor>
+</Entity>

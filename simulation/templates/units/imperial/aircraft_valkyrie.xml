@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Valkyrie: aeronave de assalto de decolagem vertical. Leva um pelotão; multilaser e foguetes. -->
+<Entity parent="template_unit_aircraft">
+  <Attack>
+    <Ranged>
+      <AttackName>Multilaser e foguetes</AttackName>
+      <Damage>
+        <Pierce>20</Pierce>
+        <Crush>30</Crush>
+      </Damage>
+      <MaxRange>80</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>1200</RepeatTime>
+      <PreferredClasses datatype="tokens" replace="">Human Vehicle</PreferredClasses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/las_bolt.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>1.0</ImpactAnimationLifetime>
+        <Speed>260</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>4</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Pierce>6</Pierce>
+          <Crush>15</Crush>
+        </Damage>
+        <Knockback>
+          <Distance>3</Distance>
+          <Chance>60</Chance>
+        </Knockback>
+      </Splash>
+    </Ranged>
+  </Attack>
+  <BuildingAI disable=""/>
+  <Cost>
+    <Population>4</Population>
+    <BuildTime>45</BuildTime>
+    <Resources replace="">
+      <requisition>200</requisition>
+      <energy>450</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="25.3" depth="31.8"/>
+    <Height>10.1</Height>
+    <MaxSpawnDistance>10</MaxSpawnDistance>
+  </Footprint>
+  <GarrisonHolder>
+    <Max>8</Max>
+    <EjectHealth>0</EjectHealth>
+    <EjectClassesOnDestroy datatype="tokens">Infantry Support</EjectClassesOnDestroy>
+    <List datatype="tokens">Infantry Support</List>
+    <BuffHeal>0</BuffHeal>
+    <LoadingRange>10</LoadingRange>
+  </GarrisonHolder>
+  <Health>
+    <Max>650</Max>
+  </Health>
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Aeronave de Assalto</GenericName>
+    <SpecificName>Valkyrie</SpecificName>
+    <Tooltip>Aeronave de assalto (fase 2): leva até 8 soldados, ataca com multilaser e foguetes.</Tooltip>
+    <Icon>units/imperial/valkyrie.png</Icon>
+    <Classes datatype="tokens">Helicopter</Classes>
+    <Requirements>
+      <Techs datatype="tokens">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/rifle_real.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/siegeprojectilehit.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotionFlying>
+    <MaxSpeed>26.0</MaxSpeed>
+    <StationaryDistance>50</StationaryDistance>
+    <TakeoffSpeed>8.0</TakeoffSpeed>
+    <LandingSpeed>7.0</LandingSpeed>
+    <AccelRate>14.0</AccelRate>
+    <SlowingRate>10.0</SlowingRate>
+    <BrakingRate>24.0</BrakingRate>
+    <TurnRate>5.0</TurnRate>
+    <OvershootTime>0.35</OvershootTime>
+    <FlyingHeight>20.0</FlyingHeight>
+    <ClimbRate>8.0</ClimbRate>
+  </UnitMotionFlying>
+  <VehicleSound>
+    <MoveSound>actor/warsounds/heli_template.xml</MoveSound>
+    <Interval>1950</Interval>
+  </VehicleSound>
+  <VerticalFlight>
+    <LandDelay>6</LandDelay>
+  </VerticalFlight>
+  <VisualActor>
+    <Actor>vehicle/imperial/valkyrie.xml</Actor>
+  </VisualActor>
+</Entity>

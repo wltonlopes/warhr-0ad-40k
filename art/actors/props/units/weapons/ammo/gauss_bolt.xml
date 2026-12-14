@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Tracer de rifle: risco luminoso amarelo-alaranjado.
+     A malha são planos cruzados ao longo da direção do voo; o material
+     *_glow* com specTex de alfa 0 deixa a cor sem sombreamento (emissiva). -->
+<!-- Disparo verde do gauss (o traçante de fuzil do mars_wars recolorido). -->
+<actor version="1">
+  <group>
+    <variant name="Base">
+      <mesh>props/tracer_rifle.dae</mesh>
+      <props>
+        <prop actor="particle/gauss_bolt_glow.xml" attachpoint="root"/>
+      </props>
+      <textures>
+        <texture file="props/gauss_bolt.png" name="baseTex"/>
+        <texture file="props/tracer_norm.png" name="normTex"/>
+        <texture file="props/tracer_spec.png" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>basic_glow_norm_spec.xml</material>
+</actor>
