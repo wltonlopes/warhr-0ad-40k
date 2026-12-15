@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Gerador de Plasma (generator) -->
+<!-- Reator de Plasma (generator) -->
 <Entity parent="structures/rome/field">
   <Cost>
     <BuildTime>30</BuildTime>
@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="16.9" depth="17.0"/>
-    <Height>11.2</Height>
+    <Square width="17.0" depth="11.5"/>
+    <Height>6.5</Height>
   </Footprint>
   <Obstruction>
-    <Static width="14.9" depth="15.0"/>
+    <Static width="15.0" depth="9.5"/>
   </Obstruction>
   <Health>
     <Max>900</Max>
@@ -29,10 +29,10 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>marines</Civ>
-    <GenericName>Gerador de Plasma</GenericName>
+    <GenericName>Reator de Plasma</GenericName>
     <SpecificName>Space Marines</SpecificName>
     <Tooltip>Gera 1 de Energia por segundo. Limite de 4, mais 2 por Quartel-General.</Tooltip>
-    <Icon>structures/imperial/imperial_field.png</Icon>
+    <Icon>structures/marines/marines_reator_level1.png</Icon>
     <Classes datatype="tokens">DowGenerator</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -44,7 +44,7 @@
     <Interval>1000</Interval>
   </ResourceTrickle>
   <StatusBars>
-    <HeightOffset>14.2</HeightOffset>
+    <HeightOffset>9.5</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/marines/generator.xml</Actor>

@@ -4,7 +4,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/mech/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/imperial_battle_mech/assault_rifle/relax_1.xml">
 			<mesh>skeletal/imperial/imperial_battle_mech.dae</mesh>
 			<textures>
 				<texture file="skeletal/w40k/ork_deff_dread.png" name="baseTex"/>
@@ -13,16 +13,12 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/mech/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/mech/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/mech/attack_capture.xml"/>
-		<variant file="biped/mech/build.xml"/>
-		<variant file="biped/mech/death_infantry.xml"/>
-		<variant file="biped/mech/jump_infantry.xml"/>
-	</group>
-	<group>
-		<variant frequency="1" name="fps_stand"/>
-		<variant frequency="0" file="biped/mech/assault_rifle/crouched_1.xml" name="fps_crouch"/>
+		<variant file="biped/rt/imperial_battle_mech/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/imperial_battle_mech/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/imperial_battle_mech/attack_capture.xml"/>
+		<variant file="biped/rt/imperial_battle_mech/build.xml"/>
+		<variant file="biped/rt/imperial_battle_mech/death_infantry.xml"/>
+		<variant file="biped/rt/imperial_battle_mech/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

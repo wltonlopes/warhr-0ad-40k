@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Centro de Comando Tau (hq) -->
+<!-- Quartel-General do Quadro (hq) -->
 <Entity parent="structures/rome/civil_centre">
   <Cost>
     <BuildTime>150</BuildTime>
@@ -28,9 +28,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>tau</Civ>
-    <GenericName>Centro de Comando Tau</GenericName>
+    <GenericName>Quartel-General do Quadro</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Quartel-General: treina o construtor, o esquadrão básico e o herói; pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
+    <Tooltip>Quartel-General do Quadro: treina o Drone Construtor, a Equipe de Fogo e os Vespid (Nível 2); pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
     <Icon>structures/tau/tau_civil_centre.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowHq</Classes>
     <Requirements disable=""/>
@@ -53,7 +53,7 @@
     <Entities datatype="tokens" replace="">
       units/tau/builder
       units/tau/squad_fire
-      units/tau/hero_commander
+      units/tau/squad_vespid
     </Entities>
   </Trainer>
   <Population>

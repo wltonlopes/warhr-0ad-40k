@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_scenery.py (tabelas em tools/dow/scenery.py) -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="30.1" depth="29.4"/>
+    <Height>10.1</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Palácio em ruínas</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="110" g="104" b="96"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="27.1" depth="26.5"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/scenery/palace_ruin.xml</Actor>
+  </VisualActor>
+</Entity>

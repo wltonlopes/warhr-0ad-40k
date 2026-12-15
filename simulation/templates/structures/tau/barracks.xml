@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Quartel da Casta do Fogo (barracks) -->
+<!-- Caserna Tau (barracks) -->
 <Entity parent="structures/rome/barracks">
   <Cost>
     <BuildTime>45</BuildTime>
@@ -28,9 +28,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>tau</Civ>
-    <GenericName>Quartel da Casta do Fogo</GenericName>
+    <GenericName>Caserna Tau</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Treina os esquadrões de infantaria.</Tooltip>
+    <Tooltip>Caserna Tau: treina a Equipe de Fogo com o Desbravador, o Bando Kroot, os Rompedores e o Shas'el. Chama o Desembarque da Manta.</Tooltip>
     <Icon>structures/tau/tau_barracks.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
     <Requirements disable=""/>
@@ -42,8 +42,8 @@
     <Entities datatype="tokens" replace="">
       units/tau/squad_fire
       units/tau/squad_kroot
-      units/tau/squad_vespid
       units/tau/squad_breachers
+      units/tau/hero_commander
     </Entities>
   </Trainer>
   <Population>

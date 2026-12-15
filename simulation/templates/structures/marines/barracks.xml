@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="28.8" depth="29.0"/>
-    <Height>19.5</Height>
+    <Square width="29.0" depth="26.3"/>
+    <Height>16.2</Height>
   </Footprint>
   <Obstruction>
-    <Static width="26.8" depth="27.0"/>
+    <Static width="27.0" depth="24.3"/>
   </Obstruction>
   <Health>
     <Max>2500</Max>
@@ -31,7 +31,7 @@
     <GenericName>Capela-Quartel</GenericName>
     <SpecificName>Space Marines</SpecificName>
     <Tooltip>Treina os esquadrões de infantaria.</Tooltip>
-    <Icon>structures/imperial/imperial_barracks.png</Icon>
+    <Icon>structures/marines/marines_chapel_barracks.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -43,6 +43,8 @@
       units/marines/squad_tactical
       units/marines/squad_assault
       units/marines/squad_terminator
+      units/marines/hero_chaplain
+      units/marines/hero_librarian
     </Entities>
   </Trainer>
   <Population>
@@ -58,7 +60,7 @@
     </drop_pod>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>22.5</HeightOffset>
+    <HeightOffset>19.2</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/marines/barracks.xml</Actor>

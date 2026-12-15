@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Gerador Ork (generator) -->
+<!-- Reator Ork (generator) -->
 <Entity parent="structures/rome/field">
   <Cost>
     <BuildTime>30</BuildTime>
@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="16.9" depth="17.0"/>
-    <Height>11.2</Height>
+    <Square width="18.0" depth="12.8"/>
+    <Height>8.2</Height>
   </Footprint>
   <Obstruction>
-    <Static width="14.9" depth="15.0"/>
+    <Static width="16.0" depth="10.8"/>
   </Obstruction>
   <Health>
     <Max>900</Max>
@@ -29,22 +29,22 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>orks</Civ>
-    <GenericName>Gerador Ork</GenericName>
+    <GenericName>Reator Ork</GenericName>
     <SpecificName>Orks</SpecificName>
-    <Tooltip>Gera 1 de Energia por segundo. Limite de 4, mais 2 por Quartel-General.</Tooltip>
-    <Icon>structures/imperial/imperial_field.png</Icon>
+    <Tooltip>Gera 1,5 de Energia por segundo (os Orks não têm gerador avançado). Limite de 4, mais 2 por Quartel-General.</Tooltip>
+    <Icon>structures/orks/orks_power_reator.png</Icon>
     <Classes datatype="tokens">DowGenerator</Classes>
     <Requirements disable=""/>
   </Identity>
   <ResourceSupply disable=""/>
   <ResourceTrickle>
     <Rates>
-      <energy>1.0</energy>
+      <energy>1.5</energy>
     </Rates>
     <Interval>1000</Interval>
   </ResourceTrickle>
   <StatusBars>
-    <HeightOffset>14.2</HeightOffset>
+    <HeightOffset>11.2</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/orks/generator.xml</Actor>

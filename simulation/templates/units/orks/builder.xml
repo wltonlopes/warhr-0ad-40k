@@ -39,13 +39,9 @@
       structures/orks/hq
       structures/orks/barracks
       structures/orks/generator
-      structures/orks/thermo
       structures/orks/armory
       structures/orks/stable
-      structures/orks/arsenal
-      structures/orks/turret
-      structures/orks/at_turret
-      structures/orks/fortress
+      structures/orks/banner
     </Entities>
   </Builder>
   <TrainingRestrictions>
@@ -77,6 +73,13 @@
   </Resistance>
   <Sound>
     <SoundGroups>
+      <select>voice/w40k/grot/select.xml</select>
+      <order_walk>voice/w40k/grot/walk.xml</order_walk>
+      <order_garrison>voice/w40k/grot/walk.xml</order_garrison>
+      <order_attack>voice/w40k/grot/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/grot/attack.xml</order_attack_move>
+      <order_build>voice/w40k/grot/build.xml</order_build>
+      <order_repair>voice/w40k/grot/build.xml</order_repair>
       <attack_ranged>attack/weapon/rifle_real.xml</attack_ranged>
       <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
     </SoundGroups>

@@ -30,7 +30,7 @@
     <Civ>imperial</Civ>
     <GenericName>Torre de Bólter Pesado</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
-    <Tooltip>Defesa contra infantaria.</Tooltip>
+    <Tooltip>Torre de Bólter Pesado: defesa barata contra infantaria.</Tooltip>
     <Icon>structures/imperial/imperial_sentry_tower.png</Icon>
     <Classes datatype="tokens">DowTurret</Classes>
     <Requirements disable=""/>

@@ -3,7 +3,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/astartes/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/ork_boy/assault_rifle/relax_1.xml">
 			<mesh>skeletal/orks/ork_boy.dae</mesh>
 		</variant>
 	</group>
@@ -31,12 +31,12 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/astartes/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/astartes/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/astartes/attack_capture.xml"/>
-		<variant file="biped/astartes/build.xml"/>
-		<variant file="biped/astartes/death_infantry.xml"/>
-		<variant file="biped/astartes/jump_infantry.xml"/>
+		<variant file="biped/rt/ork_boy/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/ork_boy/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/ork_boy/attack_capture.xml"/>
+		<variant file="biped/rt/ork_boy/build.xml"/>
+		<variant file="biped/rt/ork_boy/death_infantry.xml"/>
+		<variant file="biped/rt/ork_boy/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

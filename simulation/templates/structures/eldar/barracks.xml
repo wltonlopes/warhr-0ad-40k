@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Santuário de Aspecto (barracks) -->
+<!-- Portal de Aspecto (barracks) -->
 <Entity parent="structures/rome/barracks">
   <Cost>
     <BuildTime>36</BuildTime>
@@ -28,9 +28,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>eldar</Civ>
-    <GenericName>Santuário de Aspecto</GenericName>
+    <GenericName>Portal de Aspecto</GenericName>
     <SpecificName>Eldar</SpecificName>
-    <Tooltip>Treina os esquadrões de infantaria.</Tooltip>
+    <Tooltip>Portal de Aspecto: treina os Templos de Aspecto (Vingadores, Banshees, Escorpiões, Dragões de Fogo, Ceifadores Sombrios) e o Autarca. Abre o Portal da Teia no ponto escolhido.</Tooltip>
     <Icon>structures/eldar/eldar_barracks_light.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowSummoned DowBarracks</Classes>
     <Requirements disable=""/>
@@ -40,12 +40,12 @@
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">
-      units/eldar/squad_guardians
       units/eldar/squad_avengers
       units/eldar/squad_banshees
       units/eldar/squad_scorpions
       units/eldar/squad_dragons
       units/eldar/squad_reapers
+      units/eldar/hero_autarch
     </Entities>
   </Trainer>
   <Population>

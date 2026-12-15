@@ -4,20 +4,20 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/imperial_cadian_m/assault_rifle/relax_1.xml">
 			<props>
 				<prop actor="props/units/weapons/tripo_imperial_lasgun_cadian.xml" attachpoint="weapon_R"/>
 			</props>
 		</variant>
 	</group>
 	<group>
-		<variant frequency="1" name="cadian_m">
+		<variant frequency="1" name="male">
 			<mesh>skeletal/imperial/imperial_cadian_m.dae</mesh>
 			<textures>
 				<texture file="skeletal/imperial/imperial_cadian_m.png" name="baseTex"/>
 			</textures>
 		</variant>
-		<variant frequency="1" name="cadian_f">
+		<variant frequency="1" name="female">
 			<mesh>skeletal/imperial/imperial_cadian_f.dae</mesh>
 			<textures>
 				<texture file="skeletal/imperial/imperial_cadian_f.png" name="baseTex"/>
@@ -26,16 +26,12 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/attack_capture.xml"/>
-		<variant file="biped/build.xml"/>
-		<variant file="biped/death_infantry.xml"/>
-		<variant file="biped/jump_infantry.xml"/>
-	</group>
-	<group>
-		<variant frequency="1" name="fps_stand"/>
-		<variant frequency="0" file="biped/assault_rifle/crouched_1.xml" name="fps_crouch"/>
+		<variant file="biped/rt/imperial_cadian_m/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/imperial_cadian_m/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/imperial_cadian_m/attack_capture.xml"/>
+		<variant file="biped/rt/imperial_cadian_m/build.xml"/>
+		<variant file="biped/rt/imperial_cadian_m/death_infantry.xml"/>
+		<variant file="biped/rt/imperial_cadian_m/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

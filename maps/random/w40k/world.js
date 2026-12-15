@@ -46,6 +46,9 @@ export function* generateWorld(mapSettings, theme)
 	const clHive = g_Map.createTileClass();
 	const clForest = g_Map.createTileClass();
 	const clDecor = g_Map.createTileClass();
+	// manchas de terreno: classe própria (antes usavam clDecor, e o "gap" das
+	// peças grandes não achava lugar no mapa)
+	const clPatch = g_Map.createTileClass();
 	const clEdge = g_Map.createTileClass();
 
 	// --- bases ---------------------------------------------------------------
@@ -203,7 +206,7 @@ export function* generateWorld(mapSettings, theme)
 		[1, 1],
 		avoidClasses(clBase, 4, clHill, 0, clWater, 2, clRoad, 1, clHive, 0, clCrater, 1),
 		scale(15, 45),
-		clDecor);
+		clPatch);
 	yield 65;
 
 	// --- florestas ------------------------------------------------------------------

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dragão do Vazio (necron-void-dragon.zip): o C'tan voador. Esqueleto próprio e animações: tools/fps/rig/rig_creature.py necron_void_dragon. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>skeletal/necron/necron_void_dragon.dae</mesh>
+			<textures>
+				<texture file="skeletal/necron/necron_void_dragon.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle">
+			<animations>
+				<animation file="creature/necron_void_dragon/idle.dae" name="Idle" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="Walk">
+			<animations>
+				<animation file="creature/necron_void_dragon/walk.dae" name="Walk" speed="16"/>
+			</animations>
+		</variant>
+		<variant name="Run">
+			<animations>
+				<animation file="creature/necron_void_dragon/walk.dae" name="Run" speed="22"/>
+			</animations>
+		</variant>
+		<variant name="attack_ranged">
+			<animations>
+				<animation event="0.4" load="0.8" file="creature/necron_void_dragon/attack.dae" name="attack_ranged" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="attack_melee">
+			<animations>
+				<animation event="0.4" load="0.8" file="creature/necron_void_dragon/attack.dae" name="attack_melee" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="death">
+			<animations>
+				<animation file="creature/necron_void_dragon/death.dae" name="Death" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

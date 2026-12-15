@@ -61,12 +61,18 @@ def rot_z(deg):
 #         inteiras com o osso que mais pesa nelas (rigid_parts()); 0 desliga
 # split_legs (padrão 0,4) apaga os triângulos que ligam as duas pernas abaixo
 #         dessa fração da altura (split_legs()); 0 desliga
+# tear_arms (padrão False) apaga as emendas entre braço/mão/arma e tronco
+#         (tear_arms(); modelos de uma peça só numa pose de combate)
 # rigid   [((x0, y0, z0), (x1, y1, z1), osso)]: o que estiver na caixa vai
 #         inteiro com o osso (arma longa, objeto na mão)
 #
 # Frações da caixa do modelo já virado: x 0 = -X (lado direito do personagem)
 # a 1 = +X (esquerdo); y 0 = frente a 1 = costas; z 0 = pés a 1 = topo.
 # with    outros arquivos .obj da mesma cena que entram no corpo (capacete)
+# arm_weights (padrão False) pesos dos braços da pose T refeitos ao longo
+#         deles (arm_weights(); braços grossos)
+# widen   (padrão False) esqueleto e corpo do jogo alargados até o tronco e as
+#         ombreiras do personagem (widen(); Astartes, Ogryn: corpo largo)
 # tris    limite de triângulos; atlas: lado da textura
 INFANTRY = {}
 
@@ -93,7 +99,7 @@ INFANTRY["ork_warboss"] = {
 
 # Garoto Ork: o mesmo modelo, menor, no esqueleto do Astartes (escala 1,25:
 # art/variants/biped/astartes/...). As cores de clã saem de tools/recolor.py.
-INFANTRY["ork_boy"] = dict(INFANTRY["ork_warboss"], height=1.3, anim_scale=1.25, tris=6000)
+INFANTRY["ork_boy"] = dict(INFANTRY["ork_warboss"], height=0.85, anim_scale=0.85, tris=6000)
 
 # Guerreiro Eldar de armadura vermelha (Aspecto), fuzil nas duas mãos, elmo
 # com crista alta. Esqueleto e animações de fuzil do jogo (biped/assault_rifle).
@@ -105,6 +111,10 @@ INFANTRY["eldar_aspect_warrior"] = {
 		"hand_L": (0.55, 0.30, 0.52), "elbow_L": (0.68, 0.52, 0.60)},
 	# O fuzil (à frente do peito) vai inteiro com a mão direita.
 	"rigid": [((0.28, 0.0, 0.38), (1.0, 0.42, 0.62), "hand_R")],
+	# Modelo de uma peça só: o fuzil encosta na cintura e os braços no
+	# flanco; sem cortar essas emendas, viram placas esticadas ao mover o
+	# braço (tear_arms()).
+	"tear_arms": True,
 	"tris": 7000, "atlas": 1024,
 }
 
@@ -132,7 +142,7 @@ INFANTRY["eldar_scorpion"] = dict(_TPOSE, civ="eldar",
 # Garoto Ork (couro, pele verde): esqueleto Astartes (1,25), como o ork_boy.
 INFANTRY["ork_boy_t"] = dict(_TPOSE, civ="orks",
 	src="dl_00d15242/tripo_convert_74d919b0-8ace-4a66-99f5-c428795d4fff.obj",
-	tex_file="dl_00d15242/00d15242-8c6d-4aed-837a-dfa8b571c60a_basecolor.jpg", height=1.3, anim_scale=1.25, top=0.99)
+	tex_file="dl_00d15242/00d15242-8c6d-4aed-837a-dfa8b571c60a_basecolor.jpg", height=0.85, anim_scale=0.85, top=0.99)
 
 # Lote 3: pastas dl_5a5f8862/, dl_orcw/ ("orc warrior 3d model.zip") e
 # dl_vespid/ ("insectoid creature 3d model.zip").
@@ -140,12 +150,12 @@ INFANTRY["ork_boy_t"] = dict(_TPOSE, civ="orks",
 # 0,7 (tools/rig/scale_anims.py grot 0.7 ...).
 INFANTRY["ork_grot"] = dict(_TPOSE, civ="orks",
 	src="dl_5a5f8862/tripo_convert_7750027d-65bd-4a4d-907c-da878683bf64.obj",
-	tex_file="dl_5a5f8862/5a5f8862-b664-4a4b-b1c5-bc3e811dfaac_basecolor.jpg", height=0.74, anim_scale=0.7, top=0.97)
+	tex_file="dl_5a5f8862/5a5f8862-b664-4a4b-b1c5-bc3e811dfaac_basecolor.jpg", height=0.55, anim_scale=0.55, top=0.97)
 # Nob Ork (armadura de sucata, estandarte de caveira, troféus acima da
 # cabeça): esqueleto do Exterminador (1,4).
 INFANTRY["ork_nob"] = dict(_TPOSE, civ="orks",
 	src="dl_orcw/tripo_convert_f5842512-1dd9-4ad0-8ea2-d0329946f315.obj",
-	tex_file="dl_orcw/orc_warrior_3d_model_basecolor.jpg", height=1.5, anim_scale=1.4, top=0.86)
+	tex_file="dl_orcw/orc_warrior_3d_model_basecolor.jpg", height=1.2, anim_scale=1.2, top=0.86)
 # Vespid Stingwing (auxiliar dos T'au): as quatro asas são peças soltas que
 # passam das mãos; a pose T é medida só na peça principal ("tips_main") e as
 # peças atrás do corpo vão inteiras com o peito ("islands").
@@ -164,11 +174,11 @@ INFANTRY["imperial_krieg"] = dict(_TPOSE, civ="imperial",
 # Guerreiro do Fogo T'au (armadura ocre, elmo com antena).
 INFANTRY["tau_fire_warrior_t"] = dict(_TPOSE, civ="tau",
 	src="dl_firew/tripo_convert_f393dd68-5760-4eb9-a9cf-545b7df1a3f3.obj",
-	tex_file="dl_firew/6d890583-72ba-4b74-96e9-164a7a50e9db_basecolor.jpg", height=1.0, top=0.95)
+	tex_file="dl_firew/6d890583-72ba-4b74-96e9-164a7a50e9db_basecolor.jpg", height=0.92, top=0.95)
 # Kroot (auxiliar dos T'au): alto, bico e penas-espinho na cabeça.
 INFANTRY["tau_kroot"] = dict(_TPOSE, civ="tau",
 	src="dl_kroot/tripo_convert_8a0099a1-b890-4892-a436-7b55ef4cc20e.obj",
-	tex_file="dl_kroot/avian_humanoid_3d_model_basecolor.jpg", height=1.02, top=0.9)
+	tex_file="dl_kroot/avian_humanoid_3d_model_basecolor.jpg", height=1.15, anim_scale=1.15, top=0.9)
 
 # Lote 5: pastas dl_cadm/ (cardia_man_soldier.zip), dl_cadf/
 # (cardia_woman_sodier.zip), dl_ogryn/ (ogrin.zip) e dl_sentinel/
@@ -183,7 +193,7 @@ INFANTRY["imperial_cadian_f"] = dict(_TPOSE, civ="imperial",
 # Ogryn: ab-humano enorme; esqueleto do Exterminador (1,4).
 INFANTRY["imperial_ogryn"] = dict(_TPOSE, civ="imperial",
 	src="dl_ogryn/tripo_convert_a82cd3ee-ecf9-4ceb-9eef-07f5357eab66.obj",
-	tex_file="dl_ogryn/61313d23-d9c3-4ae9-b4ea-3131a3a2b3ce_basecolor.jpg", height=1.4, anim_scale=1.4, top=1.0)
+	tex_file="dl_ogryn/61313d23-d9c3-4ae9-b4ea-3131a3a2b3ce_basecolor.jpg", height=1.65, anim_scale=1.65, top=1.0, widen=True, arm_weights=True)
 # Sentinela: andador sem braços, de frente para -X (gira 90 graus). Cabine e
 # multilaser vão inteiros com o quadril; as pernas seguem as do esqueleto do
 # mech (escala 2,6: art/variants/biped/mech/...). Mãos do esqueleto dentro da
@@ -220,10 +230,21 @@ INFANTRY["imperial_techpriest"] = dict(_TPOSE, civ="imperial",
 INFANTRY["chaos_cultist_t"] = dict(_TPOSE, civ="chaos",
 	src="dl_chaos_cultista/tripo_convert_f1c97018-553d-4db5-933e-793af64ff2eb.obj",
 	tex_file="dl_chaos_cultista/chaos_cultista_basecolor.jpg", height=1.0, top=1.0)
-# Fuzileiro do Caos: esqueleto Astartes (1,25); os chifres passam do elmo.
+# Fuzileiro do Caos (Legião Negra, chao_spacemarine_blacklegion.zip; o
+# anterior era dl_chaos_spacemarine): os chifres passam do elmo.
 INFANTRY["chaos_marine_t"] = dict(_TPOSE, civ="chaos",
-	src="dl_chaos_spacemarine/tripo_convert_75612be3-f7d9-4fc2-bef4-d27c0c276da9.obj",
-	tex_file="dl_chaos_spacemarine/chaos_spacemarine_basecolor.jpg", height=1.3, anim_scale=1.25, top=0.92)
+	src="dl_csm_blacklegion/tripo_convert_d7262c0b-8fcb-4bc5-b1f7-3a5779a82ea2.obj",
+	tex_file="dl_csm_blacklegion/chao_spacemarine_blacklegion_basecolor.jpg", height=1.5, anim_scale=1.5, top=0.93, widen=True, arm_weights=True)
+# Berserker de Khorne (pose T, crista do elmo acima da cabeça, ombreiras
+# vermelhas): corpo a corpo com o machado-serra (tools/models/chaos_chainaxe.py).
+INFANTRY["chaos_berzerker_t"] = dict(_TPOSE, civ="chaos",
+	src="dl_csm_berzeker/tripo_convert_329434a7-0a7b-440e-8e11-215fb1f57c96.obj",
+	tex_file="dl_csm_berzeker/chao_spacemarine_bezerer_basecolor.jpg", height=1.5, anim_scale=1.5, top=0.88, widen=True, arm_weights=True)
+# Fuzileiro Espacial (Ultramarine, pose T, tabardo na frente): o novo
+# soldado dos Astartes. ~2,7 m: 1,5 vez o guarda.
+INFANTRY["marines_marine_t"] = dict(_TPOSE, civ="marines",
+	src="dl_marine_t/tripo_convert_8066eb48-f178-4d32-acb1-9ab5f6dd6b00.obj",
+	tex_file="dl_marine_t/tripo_image_8066eb48-f178-4d32-acb1-9ab5f6dd6b00_0_0.jpg", height=1.5, anim_scale=1.5, top=1.0, widen=True, arm_weights=True)
 INFANTRY["necron_warrior_t"] = dict(_TPOSE, civ="necron",
 	src="dl_necron_warrior/tripo_convert_8ec475c9-f800-468c-a740-076ae6278018.obj",
 	tex_file="dl_necron_warrior/necron_warrior_basecolor.jpg", height=1.05, top=1.0)
@@ -231,6 +252,36 @@ INFANTRY["necron_warrior_t"] = dict(_TPOSE, civ="necron",
 INFANTRY["necron_overlord_t"] = dict(_TPOSE, civ="necron",
 	src="dl_necron_overlord/tripo_convert_9bcd69c5-832c-4446-831f-7d0861f19148.obj",
 	tex_file="dl_necron_overlord/necron_overlord_3d_model_basecolor.jpg", height=1.3, anim_scale=1.25, top=0.82, split_legs=0)
+# Lote 7 (dez/2026): pasta dl_pathfinder/ (pasta panthfield/ do usuário, com o
+# .obj e a textura soltos). Desbravador T'au: elmo com antenas, bolsas no
+# cinto; fuzil de trilho como prop em weapon_R.
+INFANTRY["tau_pathfinder_t"] = dict(_TPOSE, civ="tau",
+	src="dl_pathfinder/tripo_convert_0851455a-b560-49c7-b194-3c386484d8b9.obj",
+	tex_file="dl_pathfinder/panthfield_basecolor.jpg", height=0.92, top=0.93)
+# Traje Crisis XV8 (xv8-crisis-battlesuits.zip: cena .blend com vários trajes;
+# o traje 0, o padrão, sai em dl_xv8/xv8_crisis.obj com as cores da cena).
+# De costas para -Y no arquivo (gira -90). Feito de peças rígidas: cada peça
+# solta vai inteira com o osso que mais pesa nela (rigid_parts). Armas nos
+# antebraços (sem prop). Esqueleto e animações do Exterminador (1,4).
+INFANTRY["tau_crisis_t"] = {
+	"civ": "tau", "src": "dl_xv8/xv8_crisis.obj", "matrix": rot_z(-90),
+	"height": 1.75, "anim_scale": 1.75, "top": 0.86, "center": "auto",
+	"pose": {"hand_R": (0.06, 0.10, 0.71), "elbow_R": (0.08, 0.40, 0.64),
+		"hand_L": (0.94, 0.10, 0.71), "elbow_L": (0.92, 0.40, 0.64)},
+	"rigid_parts": 0, "split_legs": 0,
+	# Cada peça do traje vai inteira, pelo centro, com um osso: antebraço com
+	# a arma, ombreira e braço, cada perna inteira na coxa (como a
+	# Sentinela: o traje anda sem se desmontar nas juntas) e o resto no peito.
+	"islands_all": True,
+	"islands": [((0.0, 0.0, 0.55), (0.24, 0.32, 0.92), "forearm_R"), ((0.76, 0.0, 0.55), (1.0, 0.32, 0.92), "forearm_L"),
+		((0.0, 0.32, 0.55), (0.24, 0.62, 0.95), "arm_R"), ((0.76, 0.32, 0.55), (1.0, 0.62, 0.95), "arm_L"),
+		# bocais de baixo da mochila de voo (atrás, na altura do quadril)
+		((0.0, 0.72, 0.42), (1.0, 1.0, 0.5), "chest"),
+		((0.0, 0.0, 0.0), (0.5, 1.0, 0.47), "thigh_R"), ((0.5, 0.0, 0.0), (1.0, 1.0, 0.47), "thigh_L"),
+		((0.0, 0.0, 0.0), (1.0, 1.0, 1.0), "chest")],
+	"tris": 9000, "atlas": 1024,
+}
+
 # Destruidor Skorpekh: tronco de guerreiro sobre pernas de aranha; lâminas nos
 # braços (o braço do esqueleto não estica até a ponta da lâmina). Esqueleto do
 # Exterminador (1,4). As pernas de aranha vão inteiras com o quadril (uma das
@@ -238,7 +289,7 @@ INFANTRY["necron_overlord_t"] = dict(_TPOSE, civ="necron",
 # anda sobre o tripé rígido, que acompanha o balanço do quadril.
 INFANTRY["necron_skorpekh"] = dict(_TPOSE, civ="necron",
 	src="dl_skorpsh_necron/tripo_convert_953279af-f270-4d99-bdbd-d661ae254351.obj",
-	tex_file="dl_skorpsh_necron/skorpsh__necron_basecolor.jpg", height=1.45, anim_scale=1.4, top=1.0,
+	tex_file="dl_skorpsh_necron/skorpsh__necron_basecolor.jpg", height=1.35, anim_scale=1.35, top=1.0,
 	stretch_arms=False, split_legs=0,
 	# Pernas de inseto como peças sólidas: pelve inteira no quadril (sem os
 	# vértices que puxavam as coxas e esticavam a perna traseira como pano),
@@ -247,6 +298,84 @@ INFANTRY["necron_skorpekh"] = dict(_TPOSE, civ="necron",
 	rigid=[((0.0, 0.0, 0.0), (1.0, 1.0, 0.6), "hip"),
 		((0.0, 0.0, 0.0), (0.47, 1.0, 0.47), "thigh_R"),
 		((0.53, 0.0, 0.0), (1.0, 1.0, 0.47), "thigh_L")])
+
+
+# Lote 8 (dez/2026, os .zip em refs/fps/): pastas dl_sm_dread/ (Dreadnought.zip),
+# dl_sm_chaplain/ ("space marine chaplan.zip"), dl_sm_librarian/ ("space marine
+# library.zip"), dl_sister/ (battle_sister_reforços1.zip), dl_seraphim/
+# (battle_sister_serafins_reforços2.zip) e dl_kasrkin/ (Kasrkin.zip).
+# Dreadnought (Ultramarines): braços para baixo, canhão de assalto na direita
+# e garra na esquerda. Como o antigo: sarcófago e braços inteiros com o
+# quadril (só as pernas andam), na escala 2.
+INFANTRY["marines_dreadnought_t"] = {
+	"civ": "marines", "src": "dl_sm_dread/tripo_convert_41120b8a-057c-4b92-bbdd-710bfb23919c.obj",
+	"tex_file": "dl_sm_dread/Dreadnought_basecolor.jpg", "keep_texture": True, "tris": None,
+	"height": 2.0, "anim_scale": 2.0, "top": 1.0, "center": (0.5, 0.5),
+	"pose": {"hand_R": (0.06, 0.12, 0.45), "elbow_R": (0.10, 0.50, 0.60),
+		"hand_L": (0.92, 0.12, 0.40), "elbow_L": (0.88, 0.50, 0.60)},
+	# Pernas em peças rígidas (coxa, canela, pé: dobram no joelho sem os
+	# pesos das mãos, que nesta pose ficam na altura da coxa); depois o casco
+	# e as pontas do canhão e da garra, que descem abaixo da cintura (as
+	# caixas seguintes valem por cima das anteriores).
+	"rigid": [((0.0, 0.0, 0.3), (0.5, 1.0, 0.42), "thigh_R"), ((0.5, 0.0, 0.3), (1.0, 1.0, 0.42), "thigh_L"),
+		((0.0, 0.0, 0.07), (0.5, 1.0, 0.3), "leg_R"), ((0.5, 0.0, 0.07), (1.0, 1.0, 0.3), "leg_L"),
+		((0.0, 0.0, 0.0), (0.5, 1.0, 0.07), "foot_R"), ((0.5, 0.0, 0.0), (1.0, 1.0, 0.07), "foot_L"),
+		((0.0, 0.0, 0.42), (1.0, 1.0, 1.0), "hip"),
+		((0.0, 0.0, 0.2), (0.18, 0.6, 0.42), "hip"), ((0.82, 0.0, 0.18), (1.0, 0.5, 0.42), "hip")],
+	"split_legs": 0,
+}
+# Capelão (armadura negra, elmo-caveira, auréola de espinhos acima da
+# cabeça) e Bibliotecário (azul, capuz psíquico): corpo largo do Astartes.
+INFANTRY["marines_chaplain_t"] = dict(_TPOSE, civ="marines",
+	src="dl_sm_chaplain/tripo_convert_4ea0f5e3-046f-49cd-8070-90bf8568c666.obj",
+	tex_file="dl_sm_chaplain/space_marine_chaplan_basecolor.jpg", height=1.5, anim_scale=1.5, top=0.83, split_legs=0,
+	widen=True, arm_weights=True)
+INFANTRY["marines_librarian_t"] = dict(_TPOSE, civ="marines",
+	src="dl_sm_librarian/tripo_convert_3b1aaa04-7c2a-4c98-ade0-41863ddaa6b4.obj",
+	tex_file="dl_sm_librarian/space_marine_library_basecolor.jpg", height=1.5, anim_scale=1.5, top=0.92, split_legs=0,
+	widen=True, arm_weights=True)
+# Irmã de Batalha e Serafim (Adepta Sororitas, apoio dos Astartes); a
+# mochila de salto da Serafim vai inteira com o peito.
+INFANTRY["marines_sister_t"] = dict(_TPOSE, civ="marines",
+	src="dl_sister/tripo_convert_5fef51e1-436d-4d5a-a1b6-ac30e01aa8ad.obj",
+	tex_file="dl_sister/battle_sister_reforços1_basecolor.jpg", height=0.98, top=1.0, split_legs=0)
+INFANTRY["marines_seraphim_t"] = dict(_TPOSE, civ="marines",
+	src="dl_seraphim/tripo_convert_c7e2c46a-06f4-48bc-ad29-ae68020d273c.obj",
+	tex_file="dl_seraphim/battle_sister_serafins_reforços2_basecolor.jpg", height=0.98, top=0.9, split_legs=0,
+	islands=[((0.2, 0.5, 0.5), (0.8, 1.0, 1.0), "chest")])
+# Kasrkin (tropa de elite de Cádia: carapaça completa, capacete com antena).
+INFANTRY["imperial_kasrkin_t"] = dict(_TPOSE, civ="imperial",
+	src="dl_kasrkin/tripo_convert_0b10fbdd-be1c-4c15-9c83-cbbe565baf79.obj",
+	tex_file="dl_kasrkin/Kasrkin_basecolor.jpg", height=1.0, top=0.98)
+
+
+# Lote 9 (dez/2026, Orks; os .zip em refs/fps/): pastas dl_mad_doc/, dl_mega_nobz/
+# e dl_killa_kan/.
+# Doutor Maluco (Painboy): avental de açougueiro, espelho de médico acima da
+# cabeça; esqueleto do Nob (1,15).
+INFANTRY["ork_mad_doc_t"] = dict(_TPOSE, civ="orks",
+	src="dl_mad_doc/tripo_convert_1e5d281a-4233-40b6-a6ee-15630ee20fd9.obj",
+	tex_file="dl_mad_doc/mad_doc_basecolor.jpg", height=1.15, anim_scale=1.15, top=0.88, split_legs=0)
+# Mega Nob: mega-armadura de sucata; corpo largo, esqueleto do Exterminador.
+INFANTRY["ork_meganob_t"] = dict(_TPOSE, civ="orks",
+	src="dl_mega_nobz/tripo_convert_ee1e17c5-5419-4b56-b486-99a225fb70b6.obj",
+	tex_file="dl_mega_nobz/mega_nobz_basecolor.jpg", height=1.4, anim_scale=1.4, top=0.95, widen=True, arm_weights=True)
+# Killa Kan: andador de grot, como o Dreadnought (canhão na direita, garra na
+# esquerda, braços para baixo): casco e braços inteiros com o quadril, pernas
+# em peças rígidas (coxa, canela, pé).
+INFANTRY["ork_killa_kan_t"] = {
+	"civ": "orks", "src": "dl_killa_kan/tripo_convert_5d1fcadd-f7c7-4332-87f0-fdbf24b3653c.obj",
+	"tex_file": "dl_killa_kan/killa_kan_basecolor.jpg", "keep_texture": True, "tris": None,
+	"height": 1.6, "anim_scale": 1.6, "top": 0.86, "center": (0.5, 0.5),
+	"pose": {"hand_R": (0.05, 0.05, 0.35), "elbow_R": (0.10, 0.40, 0.55),
+		"hand_L": (0.92, 0.08, 0.30), "elbow_L": (0.88, 0.40, 0.55)},
+	"rigid": [((0.0, 0.0, 0.28), (0.5, 1.0, 0.4), "thigh_R"), ((0.5, 0.0, 0.28), (1.0, 1.0, 0.4), "thigh_L"),
+		((0.0, 0.0, 0.07), (0.5, 1.0, 0.28), "leg_R"), ((0.5, 0.0, 0.07), (1.0, 1.0, 0.28), "leg_L"),
+		((0.0, 0.0, 0.0), (0.5, 1.0, 0.07), "foot_R"), ((0.5, 0.0, 0.0), (1.0, 1.0, 0.07), "foot_L"),
+		((0.0, 0.0, 0.4), (1.0, 1.0, 1.0), "hip"),
+		((0.0, 0.0, 0.15), (0.2, 0.6, 0.4), "hip"), ((0.8, 0.0, 0.08), (1.0, 0.6, 0.4), "hip")],
+	"split_legs": 0,
+}
 
 
 def log(*a):
@@ -332,11 +461,13 @@ def islands_of(char):
 	return sorted(comps, key=len, reverse=True)
 
 
-def rigid_islands(char, boxes):
-	"""Peças soltas (menos a principal) com o centro dentro de uma caixa
-	(frações da caixa do modelo): inteiras com o osso dela (asas nas costas)."""
+def rigid_islands(char, boxes, every=False):
+	"""Peças soltas (menos a principal; com every, todas) com o centro dentro
+	de uma caixa (frações da caixa do modelo): inteiras com o osso da
+	primeira caixa que o contém (asas nas costas, peças de um traje)."""
 	lo, hi = bounds([char])
-	for comp in islands_of(char)[1:]:
+	comps = islands_of(char)
+	for comp in (comps if every else comps[1:]):
 		co = [char.data.vertices[i].co for i in comp]
 		mid = sum(co, Vector()) / len(co)
 		for a, b, bone in boxes:
@@ -345,8 +476,11 @@ def rigid_islands(char, boxes):
 				for g in char.vertex_groups:
 					g.remove(comp)
 				(char.vertex_groups.get(bone) or char.vertex_groups.new(name=bone)).add(comp, 1.0, "REPLACE")
-				log("   peça solta de %d vértices presa em %s" % (len(comp), bone))
+				if not every:
+					log("   peça solta de %d vértices presa em %s" % (len(comp), bone))
 				break
+	if every:
+		log("   %d peças presas pelo centro a um osso cada" % len(comps))
 
 
 def pose_arms(arm, char, pose, stretch=True, only=None):
@@ -380,6 +514,58 @@ def pose_arms(arm, char, pose, stretch=True, only=None):
 		aim_bone(arm, "forearm_" + side, wrist, stretch)
 		aim_bone(arm, "hand_" + side, tip)
 		log("   braço %s: cotovelo %s mão %s" % (side, [round(c, 2) for c in elbow], [round(c, 2) for c in wrist]))
+
+
+def shoulder_width(verts, height):
+	"""Largura no alto dos ombros (80-86% da altura do corpo): ombreiras e
+	deltoides; acima dos braços da pose T e abaixo da cabeça larga."""
+	xs = sorted(v.x for v in verts if 0.80 * height <= v.z <= 0.86 * height)
+	cut = len(xs) // 50
+	return xs[-cut - 1] - xs[cut]
+
+
+def torso_size(verts, height):
+	"""Largura (x) e profundidade (y) do tronco na faixa da barriga (55-65% da
+	altura do corpo; na pose T os braços passam mais acima), sem as pontas
+	soltas (2% de cada lado)."""
+	band = [v for v in verts if 0.55 * height <= v.z <= 0.65 * height]
+	xs, ys = sorted(v.x for v in band), sorted(v.y for v in band)
+	cut = len(band) // 50
+	return xs[-cut - 1] - xs[cut], ys[-cut - 1] - ys[cut]
+
+
+def widen(arm, body, char):
+	"""Corpo largo (Astartes, Ogryn): a altura só não basta. O esqueleto e o
+	corpo do jogo (que dá os pesos) se alargam até a largura e a
+	profundidade do tronco do personagem: os ombros e os quadris caem dentro
+	dos dele e cada placa da armadura pega o peso do osso certo, em vez de o
+	tronco seguir o braço e se espremer quando ele se move."""
+	dg = bpy.context.evaluated_depsgraph_get()
+	e = body.evaluated_get(dg)
+	m = e.to_mesh()
+	all_verts = [body.matrix_world @ v.co for v in m.vertices]
+	height = max(v.z for v in all_verts) - min(v.z for v in all_verts)
+	# Só o tronco do corpo do jogo (os braços dele pendem na mesma faixa).
+	trunk = {body.vertex_groups[n].index for n in ("hip", "spine", "spine1", "chest") if n in body.vertex_groups}
+	body_verts = [all_verts[v.index] for v in m.vertices
+		if v.groups and max(v.groups, key=lambda g: g.weight).group in trunk]
+	e.to_mesh_clear()
+	bw, bd = torso_size(body_verts, height)
+	char_verts = [char.matrix_world @ v.co for v in char.data.vertices]
+	cw, cd = torso_size(char_verts, height)
+	bs, cs = shoulder_width(all_verts, height), shoulder_width(char_verts, height)
+	log("   ombros %.2f (corpo do jogo %.2f)" % (cs, bs))
+	# Cintura fina e ombreiras enormes (Astartes): vale a maior das duas.
+	kx = min(1.6, max(1.0, cw / bw, cs / bs))
+	ky = min(1.5, max(1.0, cd / bd))
+	for o in (arm, body):
+		world = o.matrix_world.copy()
+		o.parent = None
+		o.matrix_world = Matrix.Diagonal((kx, ky, 1.0, 1.0)) @ world
+	bpy.context.view_layer.update()
+	em.select([arm, body])
+	bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+	log("   tronco %.2f x %.2f (corpo do jogo %.2f x %.2f): esqueleto alargado %.2f x %.2f" % (cw, cd, bw, bd, kx, ky))
 
 
 def transfer_weights(body, char):
@@ -434,6 +620,57 @@ def hip_blend(arm, char):
 	bpy.ops.object.vertex_group_limit_total(group_select_mode="ALL", limit=4)
 	bpy.ops.object.vertex_group_normalize_all(group_select_mode="ALL", lock_active=False)
 	log("   pélvis: %d vértices passam (em parte) para o quadril" % count)
+
+
+def arm_weights(arm, char):
+	"""Braços em pose T: os pesos de cada braço refeitos pela posição ao longo
+	dele. Os do corpo do jogo vêm pela superfície mais perto e, num braço bem
+	mais grosso (Ogryn, Astartes), o antebraço pega peso dos dedos e do peito:
+	quando a mão fecha ou gira ele vira um triângulo achatado. Do cotovelo para
+	fora, só ossos do braço (braço, antebraço, mão; os dedos vão com a mão), em
+	faixas com transição suave no cotovelo e no pulso; do ombro ao cotovelo, os
+	pesos do tronco ficam (a emenda com o peito) e o do braço junta os demais
+	ossos dele."""
+	groups = {g.name: g for g in char.vertex_groups}
+	for side, sign in (("L", 1.0), ("R", -1.0)):
+		def x_of(name):
+			return sign * (arm.matrix_world @ arm.pose.bones[name].head).x
+		chain = ["arm_" + side, "forearm_" + side, "hand_" + side, "finger_" + side, "fingertip_" + side]
+		chain_idx = {groups[n].index for n in chain if n in groups}
+		shoulder, elbow, wrist = x_of("arm_" + side), x_of("forearm_" + side), x_of("hand_" + side)
+		d_elbow, d_wrist = 0.12 * (elbow - shoulder), 0.1 * (wrist - elbow)
+		for g in chain[:3]:
+			if g not in groups:
+				groups[g] = char.vertex_groups.new(name=g)
+		# Só na altura dos braços (as pernas abertas e os espinhos dos joelhos
+		# passam do ombro em x).
+		low = 0.6 * (arm.matrix_world @ arm.pose.bones["arm_" + side].head).z
+		changed = 0
+		for v in char.data.vertices:
+			co = char.matrix_world @ v.co
+			x = sign * co.x
+			if x <= shoulder or co.z < low:
+				continue
+			weights = {e.group: e.weight for e in v.groups if e.weight > 0}
+			in_chain = sum(w for g, w in weights.items() if g in chain_idx)
+			if x < elbow - d_elbow:
+				if in_chain == 0:
+					continue
+				keep, total = {g: w for g, w in weights.items() if g not in chain_idx}, in_chain
+			else:
+				keep, total = {}, 1.0
+			# Parte do braço, antebraço e mão em x (rampas no cotovelo e no pulso).
+			t_e = min(1.0, max(0.0, (x - (elbow - d_elbow)) / (2 * d_elbow)))
+			t_w = min(1.0, max(0.0, (x - (wrist - d_wrist)) / (2 * d_wrist)))
+			share = {"arm_" + side: 1 - t_e, "forearm_" + side: t_e * (1 - t_w), "hand_" + side: t_w}
+			for g in list(weights):
+				if g not in keep:
+					char.vertex_groups[g].remove([v.index])
+			for name, w in share.items():
+				if w * total > 1e-4:
+					groups[name].add([v.index], w * total, "REPLACE")
+			changed += 1
+		log("   braço %s: pesos refeitos em %d vértices (ombro %.2f cotovelo %.2f pulso %.2f)" % (side, changed, shoulder, elbow, wrist))
 
 
 def rigid_parts(char, limit):
@@ -512,6 +749,36 @@ def split_legs(char, limit):
 		bm.to_mesh(char.data)
 	bm.free()
 	log("   %d triângulos emendando as pernas (ou mão e perna) apagados" % len(bad))
+
+
+def tear_arms(char):
+	"""Apaga os triângulos que emendam braço, mão ou arma presa na mão ao
+	tronco, e uma mão à outra (modelos numa pose de combate, de uma peça só:
+	o fuzil encostado na cintura e na mão esquerda, o braço colado no
+	flanco). Sem o corte, a emenda vira uma
+	placa esticada quando o braço se mexe. O ombro (braço com peito) fica."""
+	import bmesh
+	names = {g.index: g.name for g in char.vertex_groups}
+	upper = {"arm_L", "arm_R"}
+	trunk = {"spine", "spine1", "hip"}
+	kind = {}
+	for v in char.data.vertices:
+		if v.groups:
+			name = names[max(v.groups, key=lambda g: g.weight).group]
+			kind[v.index] = ("a" + name[-1]) if name in ARMS else "u" if name in upper else "t" if name in trunk else "c" if name == "chest" else "l" if name in LEFT_LEG | RIGHT_LEG else None
+	bm = bmesh.new()
+	bm.from_mesh(char.data)
+	def bridge(f):
+		k = {kind.get(v.index) for v in f.verts}
+		arm = k & {"aL", "aR"}
+		# antebraço/mão com tronco ou perna, braço com cintura, uma mão com a outra
+		return (arm and k & {"t", "c", "l"}) or ("u" in k and "t" in k) or len(arm) == 2
+	bad = [f for f in bm.faces if bridge(f)]
+	if bad:
+		bmesh.ops.delete(bm, geom=bad, context="FACES")
+		bm.to_mesh(char.data)
+	bm.free()
+	log("   %d triângulos emendando braço (ou arma) e tronco apagados" % len(bad))
 
 
 def rigid(char, boxes):
@@ -695,6 +962,8 @@ def build(name, cfg):
 		em.select([arm, body])
 		bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
 		log("   esqueleto na escala %.2f" % k)
+	if cfg.get("widen"):
+		widen(arm, body, char)
 
 	em.select([arm])
 	bpy.ops.object.mode_set(mode="POSE")
@@ -703,6 +972,8 @@ def build(name, cfg):
 	transfer_weights(body, char)
 	if cfg.get("hip_blend", True):
 		hip_blend(arm, char)
+	if cfg.get("arm_weights") and cfg["pose"] == "T":
+		arm_weights(arm, char)
 	if cfg.get("rigid_parts", 0.3):
 		rigid_parts(char, cfg.get("rigid_parts", 0.3))
 	if cfg.get("split_legs", 0.4):
@@ -710,7 +981,9 @@ def build(name, cfg):
 	bpy.data.objects.remove(body, do_unlink=True)
 	rigid(char, cfg.get("rigid", []))
 	if cfg.get("islands"):
-		rigid_islands(char, cfg["islands"])
+		rigid_islands(char, cfg["islands"], cfg.get("islands_all", False))
+	if cfg.get("tear_arms"):
+		tear_arms(char)
 
 	# A pose vira o repouso do esqueleto (pose de ligação do .dae).
 	em.select([arm])

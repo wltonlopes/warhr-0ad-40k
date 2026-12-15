@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Centro de Comunicações (arsenal) -->
+<!-- Posto de Comando Mont'ka (arsenal) -->
 <Entity parent="structures/rome/arsenal">
   <Cost>
     <BuildTime>60</BuildTime>
@@ -28,9 +28,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>tau</Civ>
-    <GenericName>Centro de Comunicações</GenericName>
+    <GenericName>Posto de Comando Mont'ka</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Estrutura de nível: exigida pelo Nível 3. Libera o poder especial da facção (Nível 3).</Tooltip>
+    <Tooltip>Posto de Comando Mont'ka: doutrina do golpe mortal. Exigido pelo Nível 3; libera o Golpe Mont'ka.</Tooltip>
     <Icon>structures/tau/tau_arsenal.png</Icon>
     <Classes datatype="tokens">DowTierBuilding DowArsenal</Classes>
     <Requirements>

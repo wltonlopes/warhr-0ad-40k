@@ -191,6 +191,10 @@ R_KANNON = ranged("Kannon", {"Pierce": 25, "Crush": 50}, 90, 4500, TR_CANNON, 20
 R_BIG_SHOOTA = ranged("Big Shoota", {"Pierce": 10}, 65, 260, TR_HEAVY, 260, 3.5, 6, IMP_BULLET)
 R_HELLFIRE = ranged("Fogo Infernal", {"Fire": 30, "Crush": 20}, 80, 2500, TR_CANNON, 160, 2.5, 7, IMP_CANNON, {"range": 6, "damage": {"Fire": 25}}, 8)
 
+# Pistola bolt do Berserker (atira correndo: ChargeFire).
+R_BPISTOL = ranged("Pistola Bolt", {"Pierce": 16, "Crush": 4}, 40, 1000, TR_HEAVY, 260, 2.2, 3.0, IMP_BULLET)
+# Bibliotecário: raio psíquico (projétil azul de pulso, explode em fogo da disformidade).
+R_SMITE = ranged("Raio Psíquico", {"Fire": 30, "Crush": 15}, 60, 1800, PULSE, 300, 1.0, 3.2, IMP_HEAVY, {"range": 4, "damage": {"Fire": 12}})
 M_CHAIN = melee("Espada-serra", {"Hack": 46, "Pierce": 8}, 900, 4.5)
 M_BASH = melee("Coronhada", {"Hack": 20, "Crush": 10}, 1000)
 M_BAYONET = melee("Baioneta", {"Hack": 8}, 1000)
@@ -231,10 +235,13 @@ ANIM_UNITS = "art/actors/units/"
 
 
 def U(name, src, hp, speed, armor, desc, tex=None, weapon=None, rng=None, mel=None, sound=None, extra=None, xp=100, cls="",
-      size=None, kind="infantry", turret=None, eye=None, parent=None):
-    """Unidade: src = actor de origem (copiado dos mods); tex/weapon trocam textura/arma."""
+      size=None, kind="infantry", turret=None, eye=None, parent=None, charge=None):
+    """Unidade: src = actor de origem (copiado dos mods); tex/weapon trocam textura/arma.
+    charge: (intervalo em ms, distância mínima) para atirar correndo até o corpo a
+    corpo (ChargeFire; rng é a arma desse tiro)."""
     return dict(name=name, src=src, hp=hp, speed=speed, armor=armor, desc=desc, tex=tex, weapon=weapon, ranged=rng, melee=mel,
-                sound=sound, sounds_extra=extra or {}, xp=xp, classes=cls, size=size, kind=kind, turret=turret, eye=eye, parent=parent)
+                sound=sound, sounds_extra=extra or {}, xp=xp, classes=cls, size=size, kind=kind, turret=turret, eye=eye, parent=parent,
+                charge=charge)
 
 
 WPN = "props/units/weapons/"
@@ -247,16 +254,26 @@ RACES = {
         desc="Os Anjos da Morte do Imperador: super-soldados em armadura energizada, poucos e devastadores.",
         leader="Capitão", structures="imperial",
         units={
-            "tactical": U("Fuzileiro Tático", "units/marines/marine_mk7.xml", 420, 11.5, A_MARINE, "Bolter, disciplina e fé.",
+            "tactical": U("Fuzileiro Tático", "units/tripo/marines/marine.xml", 420, 11.5, A_MARINE, "Bolter, disciplina e fé.",
                           rng=R_BOLTER, mel=M_BASH, sound=SND_BOLT),
-            "assault": U("Fuzileiro de Assalto", "units/marines/marine_mk7_assault.xml", 460, 13.5, A_MARINE, "Espada-serra e retrorreatores.",
+            "assault": U("Fuzileiro de Assalto", "units/tripo/marines/marine_assault.xml", 460, 13.5, A_MARINE, "Espada-serra e retrorreatores.",
                          mel=M_CHAIN, parent="swordsman"),
-            "flamer": U("Salamandra com Lança-chamas", "units/marines/salamander_marine_flamer.xml", 440, 10.5, dict(A_MARINE, Fire=20),
+            "flamer": U("Fuzileiro com Lança-chamas", "units/tripo/marines/marine_flamer.xml", 440, 10.5, dict(A_MARINE, Fire=20),
                         "Purifica o inimigo com promethium.", rng=R_HFLAMER, sound=SND_FLAME),
             "terminator": U("Exterminador", "units/marines/cataphractii_terminator.xml", 900, 9.0, A_TERM,
                             "Armadura tática dreadnought: quase indestrutível.", rng=R_STORM, mel=M_FIST, sound=SND_BOLT, xp=300),
-            "dreadnought": U("Dreadnought", "units/marines/dreadnought.xml", 2000, 7.5, A_WALKER, "Um herói caído, sepultado num sarcófago de guerra.",
+            "dreadnought": U("Dreadnought", "units/tripo/marines/dreadnought.xml", 2000, 7.5, A_WALKER, "Um herói caído, sepultado num sarcófago de guerra.",
                              rng=R_ASSAULT_CANNON, mel=M_STOMP, sound=SND_BOLT, extra=WALKER_SOUNDS, xp=500, size="large", kind="walker"),
+            "chaplain": U("Capelão", "units/tripo/marines/chaplain.xml", 900, 11.0, A_MARINE, "Guardião espiritual do Capítulo: o crozius esmaga hereges.",
+                          rng=R_BPISTOL, mel=melee("Crozius Arcanum", {"Crush": 55, "Hack": 20}, 1000, 4.5), sound=SND_BOLT, xp=200,
+                          parent="swordsman", charge=(1000, 8)),
+            "librarian": U("Bibliotecário", "units/tripo/marines/librarian.xml", 850, 10.5, A_MARINE, "Psíquico do Capítulo: espada de força e o poder da mente.",
+                           rng=R_SMITE, mel=M_POWER_SWORD, sound=SND_PULSE, xp=200),
+            "sister": U("Irmã de Batalha", "units/tripo/marines/sister.xml", 200, 10.0, A_MEDIUM, "Adepta Sororitas: bolter e fé inabalável.",
+                        rng=R_BOLTER, mel=M_BASH, sound=SND_BOLT, xp=40),
+            "seraphim": U("Serafim", "units/tripo/marines/seraphim.xml", 220, 14.0, A_MEDIUM, "Irmã com mochila de salto e duas pistolas bolt.",
+                          rng=dict(R_BPISTOL, repeat=700), mel=melee("Coronhada", {"Hack": 14, "Crush": 8}, 900, 4), sound=SND_BOLT, xp=60,
+                          parent="swordsman", charge=(700, 6)),
             "predator": U("Predador", "vehicle/imperial/leman_russ.xml", 2600, 7.5, A_TANK, "Tanque de apoio dos Capítulos.",
                           rng=R_BATTLECANNON, sound=SND_CANNON, extra=TANK_SOUNDS, xp=700, size="large", kind="vehicle", turret="vehicle/imperial/leman_russ_turret.xml"),
             "captain": U("Capitão dos Astartes", "units/marines/cataphractii_terminator.xml", 6000, 8.0, dict(A_TERM, Hack=28, Pierce=30),
@@ -301,6 +318,8 @@ RACES = {
             "ogryn": U("Ogryn", "units/imperial/ogryn.xml", 750, 10.0, dict(A_MEDIUM, Crush=10), "Ab-humano enorme e leal: arma ripper e coronhadas que derrubam.",
                        rng=R_RIPPER, mel=M_OGRYN, sound=SND_BOLT, xp=120),
             # Comissário e Tecnossacerdote: modelos do usuário (Tripo, pose T, textura original).
+            "kasrkin": U("Kasrkin", "units/tripo/imperial/kasrkin.xml", 240, 10.0, A_MEDIUM, "Tropa de elite de Cádia: carapaça completa e fuzil infernal.",
+                         rng=R_HELLGUN, mel=M_BAYONET, sound=SND_LAS, xp=60),
             "commissar": U("Comissário", "units/tripo/imperial/commissar.xml", 320, 10.0, A_MEDIUM, "Mantém a disciplina com a espada de energia.",
                            mel=dict(M_CHAIN, name="Espada de Energia"), xp=60, parent="swordsman"),
             "techpriest": U("Tecnossacerdote", "units/tripo/imperial/techpriest.xml", 220, 9.0, A_MEDIUM, "Sacerdote do Deus-Máquina: ergue e repara as obras da Guarda.",
@@ -345,7 +364,7 @@ RACES = {
             # Guerreiro do Fogo e Kroot: modelos do usuário (Tripo, pose T, textura original).
             "fire_warrior": U("Guerreiro do Fogo", "units/tau/fire_warrior_t.xml", 140, 10.0, A_LIGHT, "Fuzil de pulso: o melhor alcance da galáxia.",
                               rng=R_PULSE, mel=M_BAYONET, sound=SND_PULSE, xp=25),
-            "pathfinder": U("Desbravador", "units/tau/infantry_pathfinder.xml", 120, 10.5, A_LIGHT, "Fuzil de trilho e marcadores.",
+            "pathfinder": U("Desbravador", "units/tau/pathfinder_t.xml", 120, 10.5, A_LIGHT, "Fuzil de trilho e marcadores.",
                             rng=R_RAIL, mel=M_BAYONET, sound=SND_RAIL, xp=40),
             "breacher": U("Rompedor Blindado", "units/tau/tau_armored_trooper.xml", 300, 9.0, A_MEDIUM, "Infantaria pesada de abordagem.",
                           rng=dict(R_PULSE, name="Rifle de Pulso Pesado", damage={"Pierce": 22}, repeat=900, range=60), mel=M_BASH, sound=SND_PULSE, xp=60),
@@ -358,8 +377,8 @@ RACES = {
                        rng=R_DRONE, sound=SND_PULSE, xp=15, cls="Mechanical"),
             "commander": U("Shas'el", "units/tau/hero_shasel.xml", 900, 10.5, A_MEDIUM, "Oficial veterano da Casta do Fogo.",
                            rng=dict(R_PULSE, repeat=600), mel=M_BASH, sound=SND_PULSE, xp=300),
-            "crisis": U("Traje Crisis XV8", "vehicle/tau/xv8_crisis.xml", 1200, 10.0, A_WALKER, "Traje de batalha com canhão de rajada.",
-                        rng=R_BURST, sound=SND_PULSE, extra=WALKER_SOUNDS, xp=300, size="large", kind="vehicle"),
+            "crisis": U("Traje Crisis XV8", "units/tau/crisis_t.xml", 1200, 10.0, A_WALKER, "Traje de batalha com canhão de rajada.",
+                        rng=R_BURST, sound=SND_PULSE, extra=WALKER_SOUNDS, xp=300, size="large", kind="walker"),
             "battlesuit": U("Traje de Batalha Pesado", "units/tau/tau_battlesuit.xml", 2200, 8.0, A_HEAVY, "Traje Broadside com canhão de trilho.",
                             rng=R_RAILGUN, sound=SND_RAIL, extra=WALKER_SOUNDS, xp=600, size="large", kind="walker"),
             "shaso": U("Shas'O", "units/tau/tau_battlesuit.xml", 6000, 8.5, dict(A_HEAVY, Pierce=32), "Comandante supremo da Casta do Fogo.",
@@ -483,8 +502,10 @@ RACES = {
                          rng=R_LASGUN, mel=M_BAYONET, sound=SND_LAS, xp=15),
             "chaos_marine": U("Fuzileiro do Caos", "units/tripo/chaos/chaos_marine.xml", 420, 11.0, A_MARINE, "Traidor de dez mil anos.",
                               rng=R_BOLTER, mel=M_BASH, sound=SND_BOLT, xp=90),
-            "berserker": U("Berserker de Khorne", "units/marines/marine_mk7_assault.xml", 480, 13.5, A_MARINE, "Sangue para o Deus do Sangue!",
-                           tex=T40 + "khorne_berserker.png", weapon=WPN + "tripo_chaos_chainsword.xml", mel=dict(M_CHAIN, damage={"Hack": 55, "Pierce": 8}), xp=100, parent="swordsman"),
+            # Berserker de Khorne: modelo do usuário (chao_spacemarine_berzeker.zip) com o machado-serra.
+            "berserker": U("Berserker de Khorne", "units/tripo/chaos/berserker.xml", 480, 13.5, A_MARINE, "Sangue para o Deus do Sangue!",
+                           rng=R_BPISTOL, mel=dict(M_CHAIN, damage={"Hack": 55, "Pierce": 8}), sound=SND_BOLT, xp=100, parent="swordsman",
+                           charge=(1000, 8)),
             "chaos_terminator": U("Exterminador do Caos", "units/marines/cataphractii_terminator.xml", 950, 9.0, A_TERM, "Veterano da Longa Guerra.",
                                   tex=T40 + "chaos_terminator.png", weapon=WPN + "tripo_chaos_bolter.xml", rng=R_STORM, mel=M_FIST, sound=SND_BOLT, xp=300),
             "zombie": U("Zumbi da Peste", "units/chaos/chaos_zombie.xml", 70, 11.0, {"Hack": 1, "Pierce": 1, "Crush": 0}, "Carne podre de Nurgle.",
@@ -584,8 +605,12 @@ RACES = {
                       weapon=WPN + "tripo_orks_slugga.xml", rng=R_GROT, mel=M_CLAWS, sound=SND_RIFLE, xp=5),
             "ork_nob": U("Nob Ork", "units/orks/ork_nob.xml", 600, 11.0, dict(A_MEDIUM, Hack=10, Pierce=12), "O maior da turba: armadura de sucata, troféus e big choppa.",
                          weapon=WPN + "tripo_orks_big_choppa.xml", mel=melee("Big Choppa", {"Hack": 45, "Crush": 15}, 1100, 4.5), extra=ZOMBIE_SOUNDS, xp=80, parent="swordsman"),
-            "nob": U("Meganob", "units/orks/ork_mega.xml", 1100, 9.0, A_TERM, "Nob dos Goffs em mega-armadura: garra de força e kombi-shoota.",
-                     tex=T40 + "ork_meganob.png", rng=R_BIG_SHOOTA, mel=M_POWER_CLAW, sound=SND_BOLT, extra=ZOMBIE_SOUNDS, xp=250),
+            "nob": U("Meganob", "units/tripo/orks/meganob.xml", 1100, 9.0, A_TERM, "Nob dos Goffs em mega-armadura: garra de força e kombi-shoota.",
+                     rng=R_BIG_SHOOTA, mel=M_POWER_CLAW, sound=SND_BOLT, extra=ZOMBIE_SOUNDS, xp=250),
+            "mad_doc": U("Doutor Maluco", "units/tripo/orks/mad_doc.xml", 1400, 11.0, A_MEDIUM, "Painboy: serra, agulhas enormes e 'cirurgias' que às vezes funcionam.",
+                         mel=melee("Choppa", {"Hack": 26}, 900, 4), extra=ZOMBIE_SOUNDS, xp=200, parent="swordsman"),
+            "killa_kan": U("Killa Kan", "units/tripo/orks/killa_kan.xml", 900, 9.0, A_WALKER, "Lata andante pilotada por um gretchin: garra e big shoota.",
+                           rng=R_BIG_SHOOTA, mel=M_STOMP, sound=SND_BOLT, extra=WALKER_SOUNDS, xp=200, size="large", kind="walker"),
             "deff_dread": U("Deff Dread", "units/imperial/imperial_battle_mech.xml", 1300, 8.0, A_WALKER, "Lata de sucata com garras e big shootas.",
                             tex=T40 + "ork_deff_dread.png", rng=R_BIG_SHOOTA, mel=M_STOMP, sound=SND_BOLT, extra=WALKER_SOUNDS, xp=300, size="large", kind="walker"),
             "looted_wagon": U("Vagão Saqueado", "vehicle/orks/looted_wagon.xml", 2200, 8.5, A_TANK, "Tanque roubado e 'melhorado'.",

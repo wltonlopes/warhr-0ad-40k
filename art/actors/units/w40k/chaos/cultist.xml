@@ -4,7 +4,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/chaos_cultist_t/assault_rifle/relax_1.xml">
 			<mesh>skeletal/chaos/chaos_cultist_t.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/tripo_chaos_autogun.xml" attachpoint="weapon_R"/>
@@ -16,16 +16,12 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/attack_capture.xml"/>
-		<variant file="biped/build.xml"/>
-		<variant file="biped/death_infantry.xml"/>
-		<variant file="biped/jump_infantry.xml"/>
-	</group>
-	<group>
-		<variant frequency="1" name="fps_stand"/>
-		<variant frequency="0" file="biped/assault_rifle/crouched_1.xml" name="fps_crouch"/>
+		<variant file="biped/rt/chaos_cultist_t/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/chaos_cultist_t/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/chaos_cultist_t/attack_capture.xml"/>
+		<variant file="biped/rt/chaos_cultist_t/build.xml"/>
+		<variant file="biped/rt/chaos_cultist_t/death_infantry.xml"/>
+		<variant file="biped/rt/chaos_cultist_t/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

@@ -25,7 +25,7 @@
     <GenericName>Meganobz</GenericName>
     <SpecificName>Orks</SpecificName>
     <Tooltip>Mega-armadura e garras de força. Começa com 2, cresce até 4: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
-    <Icon>w40k/orks_inf/r1c1.png</Icon>
+    <Icon>units/orks/ork_meganob_t.png</Icon>
     <SelectionGroupName/>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_city</Techs>

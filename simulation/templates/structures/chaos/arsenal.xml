@@ -42,13 +42,14 @@
     <Bonus>20</Bonus>
   </Population>
   <AirSupportProvider>
-    <orbital_saturation>
-      <Cooldown>240</Cooldown>
-      <Template>special/orbital_saturation</Template>
+    <sandstorm>
+      <Cooldown>230</Cooldown>
+      <Template>special/dow/powers/chaos_warp_storm</Template>
       <RequiredTechnology>phase_city</RequiredTechnology>
+      <Icon>special/chaos_warp_storm.png</Icon>
       <Name>Tempestade Disforme</Name>
-      <Tooltip>A Disformidade transborda e raios profanos caem sobre a área escolhida.</Tooltip>
-    </orbital_saturation>
+      <Tooltip>A Disformidade transborda no ponto escolhido: uma tempestade púrpura vai à deriva, e os raios profanos só atingem os inimigos.</Tooltip>
+    </sandstorm>
   </AirSupportProvider>
   <StatusBars>
     <HeightOffset>18.7</HeightOffset>

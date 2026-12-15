@@ -1072,7 +1072,7 @@
 					"template": "units/w40k/marines/assault"
 				},
 				"flamer": {
-					"name": "Salamandra com Lança-chamas",
+					"name": "Fuzileiro com Lança-chamas",
 					"template": "units/w40k/marines/flamer"
 				},
 				"terminator": {
@@ -1082,6 +1082,22 @@
 				"dreadnought": {
 					"name": "Dreadnought",
 					"template": "units/w40k/marines/dreadnought"
+				},
+				"chaplain": {
+					"name": "Capelão",
+					"template": "units/w40k/marines/chaplain"
+				},
+				"librarian": {
+					"name": "Bibliotecário",
+					"template": "units/w40k/marines/librarian"
+				},
+				"sister": {
+					"name": "Irmã de Batalha",
+					"template": "units/w40k/marines/sister"
+				},
+				"seraphim": {
+					"name": "Serafim",
+					"template": "units/w40k/marines/seraphim"
 				},
 				"predator": {
 					"name": "Predador",
@@ -1275,7 +1291,7 @@
 			"roleNames": {
 				"line": "Fuzileiro Tático",
 				"melee": "Fuzileiro de Assalto",
-				"heavy": "Salamandra com Lança-chamas",
+				"heavy": "Fuzileiro com Lança-chamas",
 				"elite": "Exterminador",
 				"monster": "Exterminador",
 				"walker": "Dreadnought",
@@ -1315,6 +1331,10 @@
 				"ogryn": {
 					"name": "Ogryn",
 					"template": "units/w40k/imperial/ogryn"
+				},
+				"kasrkin": {
+					"name": "Kasrkin",
+					"template": "units/w40k/imperial/kasrkin"
 				},
 				"commissar": {
 					"name": "Comissário",
@@ -2784,6 +2804,14 @@
 				"nob": {
 					"name": "Meganob",
 					"template": "units/w40k/orks/nob"
+				},
+				"mad_doc": {
+					"name": "Doutor Maluco",
+					"template": "units/w40k/orks/mad_doc"
+				},
+				"killa_kan": {
+					"name": "Killa Kan",
+					"template": "units/w40k/orks/killa_kan"
 				},
 				"deff_dread": {
 					"name": "Deff Dread",

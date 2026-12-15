@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Kasrkin -->
+<Entity parent="dow_squad|units/imperial/kasrkin">
+  <Cost>
+    <Population>9</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>340</requisition>
+      <energy>100</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/imperial/member_kasrkin:7</MemberTemplates>
+    <InitialMembers>3</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/imperial/member_kasrkin</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Kasrkin</GenericName>
+    <SpecificName>Guarda Imperial</SpecificName>
+    <Tooltip>A elite de Cádia: carapaça completa e fuzis infernais. Cresce até oito. Começa com 4, cresce até 8: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/imperial/imperial_kasrkin_t.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

@@ -4,7 +4,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/sword_2h/relax.xml">
+		<variant file="biped/rt/eldar_scorpion/blade_1h/relax.xml">
 			<mesh>skeletal/eldar/eldar_scorpion.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/tripo_eldar_scorpion_chainsword.xml" attachpoint="weapon_R"/>
@@ -16,11 +16,11 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/sword_2h/ready.xml" name="ready"/>
-		<variant file="biped/attack_capture.xml"/>
-		<variant file="biped/build.xml"/>
-		<variant file="biped/death_infantry.xml"/>
-		<variant file="biped/jump_infantry.xml"/>
+		<variant file="biped/rt/eldar_scorpion/blade_1h/ready.xml" name="ready"/>
+		<variant file="biped/rt/eldar_scorpion/attack_capture.xml"/>
+		<variant file="biped/rt/eldar_scorpion/build.xml"/>
+		<variant file="biped/rt/eldar_scorpion/death_infantry.xml"/>
+		<variant file="biped/rt/eldar_scorpion/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

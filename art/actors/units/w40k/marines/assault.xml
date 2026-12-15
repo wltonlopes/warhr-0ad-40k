@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
-<!-- Fuzileiro de Assalto (de units/marines/marine_mk7_assault.xml) -->
+<!-- Fuzileiro de Assalto (de units/tripo/marines/marine_assault.xml) -->
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/astartes/sword_2h/relax.xml">
-			<mesh>skeletal/marines/marine_mk7.dae</mesh>
+		<variant file="biped/rt/marines_marine_t/sword_2h/relax.xml">
+			<mesh>skeletal/marines/marines_marine_t.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/tripo_marines_chainsword.xml" attachpoint="weapon_R"/>
 			</props>
 			<textures>
-				<texture file="skeletal/marines/marine_mk7.png" name="baseTex"/>
+				<texture file="skeletal/marines/marines_marine_t.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/astartes/sword_2h/ready.xml" name="ready"/>
-		<variant file="biped/astartes/attack_capture.xml"/>
-		<variant file="biped/astartes/build.xml"/>
-		<variant file="biped/astartes/death_infantry.xml"/>
-		<variant file="biped/astartes/jump_infantry.xml"/>
+		<variant file="biped/rt/marines_marine_t/sword_2h/ready.xml" name="ready"/>
+		<variant file="biped/rt/marines_marine_t/attack_capture.xml"/>
+		<variant file="biped/rt/marines_marine_t/build.xml"/>
+		<variant file="biped/rt/marines_marine_t/death_infantry.xml"/>
+		<variant file="biped/rt/marines_marine_t/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

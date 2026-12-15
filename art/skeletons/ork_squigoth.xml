@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (ork_squigoth). -->
+<skeletons>
+  <standard_skeleton title="ork_squigoth" id="ork_squigoth">
+    <bone name="ork_squigoth_root">
+      <bone name="ork_squigoth_body">
+        <bone name="ork_squigoth_head">
+        </bone>
+        <bone name="ork_squigoth_leg_FR">
+        </bone>
+        <bone name="ork_squigoth_leg_BR">
+        </bone>
+        <bone name="ork_squigoth_leg_FL">
+        </bone>
+        <bone name="ork_squigoth_leg_BL">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="ork_squigoth" target="ork_squigoth">
+    <identifier>
+      <root>ork_squigoth_root</root>
+    </identifier>
+    <bone name="ork_squigoth_root">
+      <target>ork_squigoth_root</target>
+      <bone name="ork_squigoth_body">
+        <target>ork_squigoth_body</target>
+        <bone name="ork_squigoth_head">
+          <target>ork_squigoth_head</target>
+        </bone>
+        <bone name="ork_squigoth_leg_FR">
+          <target>ork_squigoth_leg_FR</target>
+        </bone>
+        <bone name="ork_squigoth_leg_BR">
+          <target>ork_squigoth_leg_BR</target>
+        </bone>
+        <bone name="ork_squigoth_leg_FL">
+          <target>ork_squigoth_leg_FL</target>
+        </bone>
+        <bone name="ork_squigoth_leg_BL">
+          <target>ork_squigoth_leg_BL</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

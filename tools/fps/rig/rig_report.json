@@ -1,4 +1,20 @@
 {
+	"chaos_berzerker_t": {
+		"max": [
+			3.429,
+			1.107,
+			6.562
+		],
+		"mesh": "skeletal/chaos/chaos_berzerker_t.dae",
+		"min": [
+			-3.429,
+			-1.107,
+			0.0
+		],
+		"texture": "skeletal/chaos/chaos_berzerker_t.png",
+		"tris": 4812,
+		"tris_original": 4812
+	},
 	"chaos_cultist_t": {
 		"max": [
 			2.314,
@@ -17,19 +33,19 @@
 	},
 	"chaos_marine_t": {
 		"max": [
-			3.123,
-			0.77,
-			5.44
+			3.768,
+			1.519,
+			6.209
 		],
 		"mesh": "skeletal/chaos/chaos_marine_t.dae",
 		"min": [
-			-3.123,
-			-1.247,
+			-3.768,
+			-1.121,
 			0.0
 		],
 		"texture": "skeletal/chaos/chaos_marine_t.png",
-		"tris": 5004,
-		"tris_original": 5060
+		"tris": 4888,
+		"tris_original": 4888
 	},
 	"eldar_aspect_warrior": {
 		"max": [
@@ -44,7 +60,7 @@
 			0.0
 		],
 		"texture": "skeletal/eldar/eldar_aspect_warrior.png",
-		"tris": 6970,
+		"tris": 6711,
 		"tris_original": 1917067
 	},
 	"eldar_banshee": {
@@ -143,6 +159,22 @@
 		"tris": 4846,
 		"tris_original": 4846
 	},
+	"imperial_kasrkin_t": {
+		"max": [
+			2.078,
+			0.626,
+			3.928
+		],
+		"mesh": "skeletal/imperial/imperial_kasrkin_t.dae",
+		"min": [
+			-2.078,
+			-0.586,
+			0.0
+		],
+		"texture": "skeletal/imperial/imperial_kasrkin_t.png",
+		"tris": 4864,
+		"tris_original": 4864
+	},
 	"imperial_krieg": {
 		"max": [
 			2.1,
@@ -161,14 +193,14 @@
 	},
 	"imperial_ogryn": {
 		"max": [
-			3.417,
-			1.03,
-			5.39
+			4.027,
+			1.214,
+			6.352
 		],
 		"mesh": "skeletal/imperial/imperial_ogryn.dae",
 		"min": [
-			-3.417,
-			-1.123,
+			-4.027,
+			-1.324,
 			0.0
 		],
 		"texture": "skeletal/imperial/imperial_ogryn.png",
@@ -207,6 +239,102 @@
 		"tris": 5049,
 		"tris_original": 5049
 	},
+	"marines_chaplain_t": {
+		"max": [
+			3.193,
+			1.688,
+			6.957
+		],
+		"mesh": "skeletal/marines/marines_chaplain_t.dae",
+		"min": [
+			-3.193,
+			-1.266,
+			0.0
+		],
+		"texture": "skeletal/marines/marines_chaplain_t.png",
+		"tris": 7855,
+		"tris_original": 7855
+	},
+	"marines_dreadnought_t": {
+		"max": [
+			4.305,
+			2.755,
+			7.699
+		],
+		"mesh": "skeletal/marines/marines_dreadnought_t.dae",
+		"min": [
+			-4.305,
+			-2.755,
+			0.0
+		],
+		"texture": "skeletal/marines/marines_dreadnought_t.png",
+		"tris": 7804,
+		"tris_original": 7804
+	},
+	"marines_librarian_t": {
+		"max": [
+			3.138,
+			1.486,
+			6.277
+		],
+		"mesh": "skeletal/marines/marines_librarian_t.dae",
+		"min": [
+			-3.138,
+			-1.327,
+			0.0
+		],
+		"texture": "skeletal/marines/marines_librarian_t.png",
+		"tris": 7831,
+		"tris_original": 7831
+	},
+	"marines_marine_t": {
+		"max": [
+			3.26,
+			1.319,
+			5.774
+		],
+		"mesh": "skeletal/marines/marines_marine_t.dae",
+		"min": [
+			-3.26,
+			-0.92,
+			0.0
+		],
+		"texture": "skeletal/marines/marines_marine_t.png",
+		"tris": 9858,
+		"tris_original": 9877
+	},
+	"marines_seraphim_t": {
+		"max": [
+			1.809,
+			0.71,
+			4.192
+		],
+		"mesh": "skeletal/marines/marines_seraphim_t.dae",
+		"min": [
+			-1.809,
+			-0.496,
+			0.0
+		],
+		"texture": "skeletal/marines/marines_seraphim_t.png",
+		"tris": 7821,
+		"tris_original": 7821
+	},
+	"marines_sister_t": {
+		"max": [
+			1.886,
+			0.779,
+			3.773
+		],
+		"mesh": "skeletal/marines/marines_sister_t.dae",
+		"min": [
+			-1.886,
+			-0.425,
+			0.0
+		],
+		"texture": "skeletal/marines/marines_sister_t.png",
+		"tris": 7661,
+		"tris_original": 7661
+	},
 	"necron_overlord_t": {
 		"max": [
 			3.112,
@@ -225,14 +353,14 @@
 	},
 	"necron_skorpekh": {
 		"max": [
-			3.685,
-			1.421,
-			5.582
+			3.431,
+			1.323,
+			5.197
 		],
 		"mesh": "skeletal/necron/necron_skorpekh.dae",
 		"min": [
-			-3.685,
-			-1.19,
+			-3.431,
+			-1.108,
 			0.0
 		],
 		"texture": "skeletal/necron/necron_skorpekh.png",
@@ -257,30 +385,30 @@
 	},
 	"ork_boy": {
 		"max": [
-			3.733,
-			2.087,
-			6.585
+			2.441,
+			1.365,
+			4.306
 		],
 		"mesh": "skeletal/orks/ork_boy.dae",
 		"min": [
-			-3.733,
-			-2.551,
+			-2.441,
+			-1.668,
 			0.0
 		],
 		"texture": "skeletal/orks/ork_boy.png",
-		"tris": 5958,
+		"tris": 5959,
 		"tris_original": 86744
 	},
 	"ork_boy_t": {
 		"max": [
-			4.049,
-			0.959,
-			5.055
+			2.647,
+			0.627,
+			3.305
 		],
 		"mesh": "skeletal/orks/ork_boy_t.dae",
 		"min": [
-			-4.049,
-			-1.181,
+			-2.647,
+			-0.772,
 			0.0
 		],
 		"texture": "skeletal/orks/ork_boy_t.png",
@@ -289,30 +417,78 @@
 	},
 	"ork_grot": {
 		"max": [
-			2.079,
-			0.407,
-			2.937
+			1.545,
+			0.302,
+			2.183
 		],
 		"mesh": "skeletal/orks/ork_grot.dae",
 		"min": [
-			-2.079,
-			-1.049,
+			-1.545,
+			-0.78,
 			0.0
 		],
 		"texture": "skeletal/orks/ork_grot.png",
 		"tris": 5042,
 		"tris_original": 5042
 	},
+	"ork_killa_kan_t": {
+		"max": [
+			3.869,
+			2.642,
+			7.162
+		],
+		"mesh": "skeletal/orks/ork_killa_kan_t.dae",
+		"min": [
+			-3.869,
+			-2.642,
+			0.0
+		],
+		"texture": "skeletal/orks/ork_killa_kan_t.png",
+		"tris": 5508,
+		"tris_original": 5508
+	},
+	"ork_mad_doc_t": {
+		"max": [
+			3.446,
+			1.544,
+			5.031
+		],
+		"mesh": "skeletal/orks/ork_mad_doc_t.dae",
+		"min": [
+			-3.446,
+			-1.463,
+			0.0
+		],
+		"texture": "skeletal/orks/ork_mad_doc_t.png",
+		"tris": 5980,
+		"tris_original": 5980
+	},
+	"ork_meganob_t": {
+		"max": [
+			3.633,
+			1.379,
+			5.673
+		],
+		"mesh": "skeletal/orks/ork_meganob_t.dae",
+		"min": [
+			-3.633,
+			-1.82,
+			0.0
+		],
+		"texture": "skeletal/orks/ork_meganob_t.png",
+		"tris": 5944,
+		"tris_original": 5954
+	},
 	"ork_nob": {
 		"max": [
-			4.433,
-			1.431,
-			6.715
+			3.546,
+			1.145,
+			5.372
 		],
 		"mesh": "skeletal/orks/ork_nob.dae",
 		"min": [
-			-4.433,
-			-1.154,
+			-3.546,
+			-0.923,
 			0.0
 		],
 		"texture": "skeletal/orks/ork_nob.png",
@@ -335,16 +511,32 @@
 		"tris": 8952,
 		"tris_original": 86744
 	},
+	"tau_crisis_t": {
+		"max": [
+			2.751,
+			2.226,
+			7.834
+		],
+		"mesh": "skeletal/tau/tau_crisis_t.dae",
+		"min": [
+			-2.751,
+			-2.59,
+			0.0
+		],
+		"texture": "skeletal/tau/tau_crisis_t.png",
+		"tris": 8897,
+		"tris_original": 43870
+	},
 	"tau_fire_warrior_t": {
 		"max": [
-			2.171,
-			0.548,
-			4.052
+			1.997,
+			0.504,
+			3.728
 		],
 		"mesh": "skeletal/tau/tau_fire_warrior_t.dae",
 		"min": [
-			-2.171,
-			-0.412,
+			-1.997,
+			-0.379,
 			0.0
 		],
 		"texture": "skeletal/tau/tau_fire_warrior_t.png",
@@ -353,19 +545,35 @@
 	},
 	"tau_kroot": {
 		"max": [
-			2.461,
-			1.079,
-			4.363
+			2.774,
+			1.216,
+			4.919
 		],
 		"mesh": "skeletal/tau/tau_kroot.dae",
 		"min": [
-			-2.461,
-			-0.684,
+			-2.774,
+			-0.771,
 			0.0
 		],
 		"texture": "skeletal/tau/tau_kroot.png",
 		"tris": 4738,
 		"tris_original": 4747
+	},
+	"tau_pathfinder_t": {
+		"max": [
+			1.982,
+			0.62,
+			3.808
+		],
+		"mesh": "skeletal/tau/tau_pathfinder_t.dae",
+		"min": [
+			-1.982,
+			-0.547,
+			0.0
+		],
+		"texture": "skeletal/tau/tau_pathfinder_t.png",
+		"tris": 5352,
+		"tris_original": 5352
 	},
 	"tau_vespid": {
 		"max": [

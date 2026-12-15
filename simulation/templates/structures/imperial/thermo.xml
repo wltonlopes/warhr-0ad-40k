@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="21.0" depth="20.9"/>
-    <Height>18.4</Height>
+    <Square width="14.2" depth="19.0"/>
+    <Height>6.7</Height>
   </Footprint>
   <Obstruction>
-    <Static width="19.0" depth="18.9"/>
+    <Static width="12.2" depth="17.0"/>
   </Obstruction>
   <Health>
     <Max>1600</Max>
@@ -32,7 +32,7 @@
     <GenericName>Gerador Termoplasma</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
     <Tooltip>Gerador avançado: 3 de Energia por segundo. Limite de 2.</Tooltip>
-    <Icon>structures/imperial/imperial_thermo_generator.png</Icon>
+    <Icon>structures/imperial/imperial_reactor.png</Icon>
     <Classes datatype="tokens">DowThermo</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
@@ -46,7 +46,7 @@
     <Interval>1000</Interval>
   </ResourceTrickle>
   <StatusBars>
-    <HeightOffset>21.4</HeightOffset>
+    <HeightOffset>9.7</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/imperial/thermo.xml</Actor>

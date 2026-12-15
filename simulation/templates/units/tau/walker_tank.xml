@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Tanque Andador: Plataforma de quatro pernas da Casta da Terra: canhão de íons na torre. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Canhão de íons</AttackName>
+      <Damage>
+        <Pierce>60</Pierce>
+        <Fire>15</Fire>
+      </Damage>
+      <MaxRange>100</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>2200</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/pulse_bolt.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>360</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>4</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Fire>15</Fire>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>8</Population>
+    <BuildTime>55</BuildTime>
+    <Resources replace="">
+      <requisition>480</requisition>
+      <energy>340</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>3200</Max>
+  </Health>
+  <Identity>
+    <Civ>tau</Civ>
+    <GenericName>Tanque Andador</GenericName>
+    <SpecificName>Império Tau</SpecificName>
+    <Tooltip>Plataforma de quatro pernas da Casta da Terra: canhão de íons na torre.</Tooltip>
+    <Icon>w40k/tau/walker_tank.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>30</Hack>
+        <Pierce>30</Pierce>
+        <Crush>14</Crush>
+        <Fire>14</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/tau_suit/select.xml</select>
+      <order_walk>voice/w40k/tau_suit/walk.xml</order_walk>
+      <order_garrison>voice/w40k/tau_suit/walk.xml</order_garrison>
+      <order_attack>voice/w40k/tau_suit/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/tau_suit/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/railgun.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>8.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/tau/walker_tank.xml</Actor>
+  </VisualActor>
+</Entity>

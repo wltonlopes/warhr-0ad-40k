@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Mosteiro-Fortaleza (hq) -->
+<!-- Fortaleza (hq) -->
 <Entity parent="structures/rome/civil_centre">
   <Cost>
     <BuildTime>150</BuildTime>
@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="35.4" depth="41.0"/>
-    <Height>13.4</Height>
+    <Square width="37.0" depth="30.7"/>
+    <Height>18.7</Height>
   </Footprint>
   <Obstruction>
-    <Static width="33.4" depth="39.0"/>
+    <Static width="35.0" depth="28.7"/>
   </Obstruction>
   <Health>
     <Max>5000</Max>
@@ -28,10 +28,10 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>marines</Civ>
-    <GenericName>Mosteiro-Fortaleza</GenericName>
+    <GenericName>Fortaleza</GenericName>
     <SpecificName>Space Marines</SpecificName>
     <Tooltip>Quartel-General: treina o construtor, o esquadrão básico e o herói; pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
-    <Icon>structures/imperial/imperial_civil_centre.png</Icon>
+    <Icon>structures/marines/marines_stronghold.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowHq</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -60,10 +60,10 @@
     <Bonus>40</Bonus>
   </Population>
   <StatusBars>
-    <HeightOffset>16.4</HeightOffset>
+    <HeightOffset>21.7</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/marines/hq.xml</Actor>
-    <FoundationActor>structures/fndn_8x8.xml</FoundationActor>
+    <FoundationActor>structures/fndn_7x7.xml</FoundationActor>
   </VisualActor>
 </Entity>

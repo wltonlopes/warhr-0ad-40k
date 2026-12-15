@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_scenery.py (tabelas em tools/dow/scenery.py) -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="8.6" depth="8.6"/>
+    <Height>8.6</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Módulo da colmeia</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="110" g="104" b="96"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="7.7" depth="7.7"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/scenery/hive_block_03.xml</Actor>
+  </VisualActor>
+</Entity>

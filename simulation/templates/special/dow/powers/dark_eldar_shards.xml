@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Eldar Negros: caças Razorwing despejam estilhaços envenenados sobre a área. -->
+<Entity parent="special/orbital_saturation">
+  <Identity>
+    <Civ>dark_eldar</Civ>
+  </Identity>
+  <OrbitalSaturation>
+    <ShellCount>34</ShellCount>
+    <Radius>50</Radius>
+    <WarningTime>5</WarningTime>
+    <Duration>10</Duration>
+    <Shell>
+      <Damage replace="">
+        <Pierce>90</Pierce>
+        <Poison>35</Poison>
+      </Damage>
+      <Radius>6</Radius>
+      <FriendlyFire>false</FriendlyFire>
+      <ActorName>props/units/weapons/ammo/shard_shell.xml</ActorName>
+      <FallHeight>180</FallHeight>
+      <FallTime>0.9</FallTime>
+      <Slant>90</Slant>
+      <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
+      <ImpactSound>attack/destruction/explode_debris.xml</ImpactSound>
+    </Shell>
+  </OrbitalSaturation>
+</Entity>

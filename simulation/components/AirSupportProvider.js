@@ -16,12 +16,18 @@
  *   recon_aircraft   - Modern Wars: avião de sensoriamento remoto, o mesmo com mais alcance e mais difícil de abater (R-99 da rfs)
  *   drone_strike     - Modern Wars: drone de ataque orbita um ponto, dispara seus mísseis contra alvos no chão e vai embora
  *   air_patrol       - Modern Wars: caças orbitam um ponto e abatem aeronaves e apoio aéreo inimigos e atacam tropas no chão (Gripen da rfs)
+ *   sandstorm        - Mars Wars: tempestade (Sandstorm) convocada no ponto, vai à deriva com raios só contra inimigos
+ *   special_1..3     - warhr: ataques especiais de cada facção; cada um faz a missão de <Mission> (um dos tipos acima)
+ *                      com o próprio template (visual, dano), nome e descrição. Assim um prédio pode ter, por
+ *                      exemplo, dois bombardeios diferentes.
  *
  * A missão em si é executada pelo AirSupportManager.
  */
 function AirSupportProvider() {}
 
-AirSupportProvider.prototype.TYPES = ["strategic_bomber", "nuke", "orbital_laser", "orbital_saturation", "icbm", "mine_missile", "white_phosphorus", "vehicle_airdrop", "drop_pod", "tunnel", "parachute_bomb", "recon_drone", "recon_aircraft", "air_patrol", "drone_strike"];
+AirSupportProvider.prototype.MISSIONS = ["strategic_bomber", "nuke", "orbital_laser", "orbital_saturation", "icbm", "mine_missile", "white_phosphorus", "vehicle_airdrop", "drop_pod", "tunnel", "parachute_bomb", "recon_drone", "recon_aircraft", "air_patrol", "drone_strike", "sandstorm"];
+AirSupportProvider.prototype.SLOTS = ["special_1", "special_2", "special_3"];
+AirSupportProvider.prototype.TYPES = AirSupportProvider.prototype.MISSIONS.concat(AirSupportProvider.prototype.SLOTS);
 
 AirSupportProvider.prototype.Schema =
 	"<a:help>Special powers of this structure (air strikes and reinforcements). One child element per power, named after its type.</a:help>" +
@@ -86,6 +92,11 @@ AirSupportProvider.prototype.Schema =
 					"</element>" +
 				"</optional>" +
 				"<optional>" +
+					"<element name='Mission' a:help='special_N only: which mission this power runs (one of the other types). Default: the type itself.'>" +
+						"<choice>" + AirSupportProvider.prototype.MISSIONS.map(type => "<value>" + type + "</value>").join("") + "</choice>" +
+					"</element>" +
+				"</optional>" +
+				"<optional>" +
 					"<element name='RequiredTechnology' a:help='The power is locked until the owner has researched this technology (e.g. phase_city).'>" +
 						"<text/>" +
 					"</element>" +
@@ -110,6 +121,15 @@ AirSupportProvider.prototype.GetTypes = function()
 AirSupportProvider.prototype.HasType = function(type)
 {
 	return !!this.powers[type];
+};
+
+/**
+ * Missão que o poder executa: o próprio tipo ou, nos special_N, a de <Mission>.
+ */
+AirSupportProvider.prototype.GetMission = function(type)
+{
+	const power = this.template[type];
+	return power && power.Mission || type;
 };
 
 AirSupportProvider.prototype.GetTime = function()
@@ -198,7 +218,7 @@ AirSupportProvider.prototype.RequestSupport = function(type, target, battalion)
 	const power = this.template[type];
 	const origin = cmpPosition.GetPosition2D();
 	const cmpManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_AirSupportManager);
-	const missionId = cmpManager.RequestMission(this.entity, owner, type, target, {
+	const missionId = cmpManager.RequestMission(this.entity, owner, this.GetMission(type), target, {
 		"template": power.Template,
 		"origin": { "x": origin.x, "z": origin.y },
 		"bombCount": +(power.BombCount || 1),
@@ -224,7 +244,7 @@ AirSupportProvider.prototype.CheckTarget = function(type, owner, target, battali
 
 	const power = this.template[type];
 	const cmpManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_AirSupportManager);
-	if (this.GetStrikePoints(type, target).some(point => cmpManager.FindAirDefense(type, owner, point) != INVALID_ENTITY))
+	if (this.GetStrikePoints(type, target).some(point => cmpManager.FindAirDefense(this.GetMission(type), owner, point) != INVALID_ENTITY))
 		return markForTranslation("The target area is protected by enemy air defense.");
 
 	if (!battalion)
@@ -251,8 +271,9 @@ AirSupportProvider.prototype.CheckTarget = function(type, owner, target, battali
 AirSupportProvider.prototype.GetStrikePoints = function(type, target)
 {
 	const power = this.template[type];
-	const count = type == "strategic_bomber" ? +(power.BombCount || 1) : 1;
-	const length = type == "strategic_bomber" ? +(power.BombingLength || 0) : 0;
+	const bomber = this.GetMission(type) == "strategic_bomber";
+	const count = bomber ? +(power.BombCount || 1) : 1;
+	const length = bomber ? +(power.BombingLength || 0) : 0;
 	if (count <= 1 || !length)
 		return [target];
 
@@ -322,6 +343,7 @@ AirSupportProvider.prototype.GetStatus = function()
 {
 	return this.GetTypes().map(type => ({
 		"type": type,
+		"mission": this.GetMission(type),
 		"name": this.template[type].Name || "",
 		"tooltip": this.template[type].Tooltip || "",
 		"icon": this.template[type].Icon || "",

@@ -1,4 +1,5 @@
 [
+ "skeletal/chaos/chaos_berzerker_t.dae",
  "skeletal/chaos/chaos_daemon.dae",
  "skeletal/chaos/chaos_marine_t.dae",
  "skeletal/dark_eldar/dark_eldar_incubus.dae",
@@ -12,16 +13,15 @@
  "skeletal/imperial/imperial_krieg.dae",
  "skeletal/imperial/imperial_sentinel.dae",
  "skeletal/marines/cataphractii_terminator.dae",
- "skeletal/marines/marine_mk7.dae",
- "skeletal/marines/salamander_marine.dae",
+ "skeletal/marines/marines_marine_t.dae",
  "skeletal/necron/necron_overlord_t.dae",
  "skeletal/necron/necron_warrior.dae",
  "skeletal/necron/necron_warrior_t.dae",
  "skeletal/orks/ork_boy_t.dae",
+ "skeletal/orks/ork_meganob_t.dae",
  "skeletal/orks/ork_nob.dae",
- "skeletal/orks/ork_warboss.dae",
  "skeletal/tau/tau_battlesuit.dae",
- "skeletal/tau/tau_fire_warrior.dae",
  "skeletal/tau/tau_fire_warrior_t.dae",
+ "skeletal/tau/tau_pathfinder_t.dae",
  "skeletal/tau/tau_shasui.dae"
 ]

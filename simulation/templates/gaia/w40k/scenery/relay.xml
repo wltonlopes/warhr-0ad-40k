@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_scenery.py (tabelas em tools/dow/scenery.py) -->
+<Entity parent="template_scenery_point">
+  <ResourceTrickle>
+    <Rates>
+      <energy>1.0</energy>
+    </Rates>
+    <Interval>1000</Interval>
+  </ResourceTrickle>
+  <Footprint replace="">
+    <Square width="16.1" depth="20.6"/>
+    <Height>17.1</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Relé de comunicação</GenericName>
+    <SpecificName>Relé de comunicação</SpecificName>
+    <Tooltip>Capture com a infantaria: revela uma área grande ao redor e rende 1 de Energia por segundo.</Tooltip>
+  </Identity>
+  <Obstruction>
+    <Static width="14.5" depth="18.5"/>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>20.1</HeightOffset>
+  </StatusBars>
+  <Vision>
+    <Range>110</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>props/scenery/relay.xml</Actor>
+  </VisualActor>
+</Entity>

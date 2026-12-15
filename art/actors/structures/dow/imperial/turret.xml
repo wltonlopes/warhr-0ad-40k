@@ -6,9 +6,6 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/imperial/imperial_sentry_tower.dae</mesh>
-			<props>
-				<prop actor="structures/imperial/base_sentry_tower.xml" attachpoint="root"/>
-			</props>
 			<textures>
 				<texture file="structural/imperial/imperial_sentry_tower.png" name="baseTex"/>
 			</textures>

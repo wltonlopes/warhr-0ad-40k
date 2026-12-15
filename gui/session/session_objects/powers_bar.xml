@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- warhr: barra de poderes especiais (bombardeios, ataques especiais,
+     reforços), sempre visível na esquerda da tela, sem precisar selecionar o
+     prédio. Atalhos F1 a F6. Preenchida por gui/session/zz_powers_bar.js. -->
+<object name="dowPowersBar" size="6 84 264 84" hidden="true" z="40">
+	<object name="dowPowersTitle" size="0 0 100% 22" type="text" font="sans-bold-stroke-14" textcolor="255 210 120" text_align="left" ghost="true">Apoio especial</object>
+	<repeat count="6">
+		<object name="dowPower[n]" size="0 24 100% 88" hidden="true">
+			<object name="dowPowerBack[n]" size="0 0 100% 100%" type="image" sprite="color:0 0 0 130" ghost="true"/>
+			<object name="dowPowerFrame[n]" size="2 2 62 62" type="image" sprite="color:255 190 40 255" ghost="true"/>
+			<object name="dowPowerButton[n]" size="5 5 59 59" type="button" style="iconButton" tooltip_style="sessionToolTip">
+				<object name="dowPowerIcon[n]" size="0 0 100% 100%" type="image" ghost="true"/>
+				<object name="dowPowerCount[n]" size="0 0 100% 100%" type="text" font="sans-bold-stroke-20" textcolor="255 255 255" text_align="center" text_valign="center" ghost="true"/>
+			</object>
+			<object name="dowPowerName[n]" size="66 4 100%-4 26" type="text" font="sans-bold-stroke-14" textcolor="255 236 200" text_align="left" ghost="true"/>
+			<object name="dowPowerState[n]" size="66 28 100%-4 60" type="text" font="sans-stroke-13" textcolor="200 200 200" text_align="left" text_valign="top" ghost="true"/>
+		</object>
+	</repeat>
+</object>

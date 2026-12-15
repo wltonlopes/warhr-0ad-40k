@@ -1,40 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
-<!-- Avatar: Desbravador (de units/tau/infantry_pathfinder.xml) -->
+<!-- Avatar: Desbravador (de units/tau/pathfinder_t.xml) -->
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/assault_rifle/crouched_1.xml">
-			<mesh>skeletal/tau/tau_fire_warrior.dae</mesh>
+		<variant file="biped/rt/tau_pathfinder_t/assault_rifle/crouched_1.xml">
+			<mesh>skeletal/tau/tau_pathfinder_t.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/tripo_tau_rail_rifle.xml" attachpoint="weapon_R"/>
 			</props>
 			<textures>
-				<texture file="skeletal/tau/tau_fire_warrior.png" name="baseTex"/>
+				<texture file="skeletal/tau/tau_pathfinder_t.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/attack_capture.xml"/>
-		<variant file="biped/build.xml"/>
-		<variant file="biped/death_infantry.xml"/>
-		<variant file="biped/jump_infantry.xml"/>
-	</group>
-	<group>
-		<variant frequency="1" name="fps_stand"/>
-		<variant frequency="0" file="biped/assault_rifle/crouched_1.xml" name="fps_crouch"/>
+		<variant file="biped/rt/tau_pathfinder_t/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/tau_pathfinder_t/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/tau_pathfinder_t/attack_capture.xml"/>
+		<variant file="biped/rt/tau_pathfinder_t/build.xml"/>
+		<variant file="biped/rt/tau_pathfinder_t/death_infantry.xml"/>
+		<variant file="biped/rt/tau_pathfinder_t/jump_infantry.xml"/>
 	</group>
 	<group>
 		<variant frequency="1" name="fps_visible"/>
 		<variant frequency="0" name="fps_hidden">
-			<mesh>skeletal/fps_hidden/tau_tau_fire_warrior_hidden.dae</mesh>
+			<mesh>skeletal/fps_hidden/tau_tau_pathfinder_t_hidden.dae</mesh>
 			<props>
+				<prop actor="" attachpoint="ammo"/>
 				<prop actor="" attachpoint="projectile"/>
-				<prop actor="" attachpoint="shoot"/>
+				<prop actor="" attachpoint="shield"/>
+				<prop actor="" attachpoint="shield_arm"/>
 				<prop actor="" attachpoint="weapon_R"/>
+				<prop actor="" attachpoint="weapon_bow"/>
 			</props>
 		</variant>
 	</group>

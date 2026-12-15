@@ -4,7 +4,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/grot/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/ork_grot/assault_rifle/relax_1.xml">
 			<mesh>skeletal/orks/ork_grot.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/tripo_orks_slugga.xml" attachpoint="weapon_R"/>
@@ -16,16 +16,12 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/grot/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/grot/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/grot/attack_capture.xml"/>
-		<variant file="biped/grot/build.xml"/>
-		<variant file="biped/grot/death_infantry.xml"/>
-		<variant file="biped/grot/jump_infantry.xml"/>
-	</group>
-	<group>
-		<variant frequency="1" name="fps_stand"/>
-		<variant frequency="0" file="biped/grot/assault_rifle/crouched_1.xml" name="fps_crouch"/>
+		<variant file="biped/rt/ork_grot/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/ork_grot/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/ork_grot/attack_capture.xml"/>
+		<variant file="biped/rt/ork_grot/build.xml"/>
+		<variant file="biped/rt/ork_grot/death_infantry.xml"/>
+		<variant file="biped/rt/ork_grot/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

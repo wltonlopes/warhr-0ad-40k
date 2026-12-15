@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<particles>
+    <texture>art/textures/particles/fairy_glow_green.png</texture>
+    <blend mode="add"/>
+    <start_full/>
+
+    <constant name="emissionrate" value="900.0"/>
+    <uniform name="lifetime" min="0.2" max="0.35"/>
+
+    <uniform name="position.x" min="-1.0" max="1.0"/>
+    <uniform name="position.z" min="-1.0" max="1.0"/>
+    <uniform name="position.y" min="0.0" max="150.0"/>
+
+    <uniform name="velocity.angle" min="-2.0" max="2.0"/>
+
+    <uniform name="size" min="10.0" max="13.0"/>
+
+    <constant name="color.r" value="0.0000"/>
+    <uniform name="color.g" min="0.5250" max="0.7000"/>
+    <uniform name="color.b" min="0.0009" max="0.0012"/>
+</particles>

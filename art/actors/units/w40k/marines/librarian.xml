@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Bibliotecário (de units/tripo/marines/librarian.xml) -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/marines_librarian_t/psyker/relax.xml">
+			<mesh>skeletal/marines/marines_librarian_t.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_imperial_power_sword.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/marines/marines_librarian_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/marines_librarian_t/psyker/ready.xml" name="ready"/>
+		<variant file="biped/rt/marines_librarian_t/attack_capture.xml"/>
+		<variant file="biped/rt/marines_librarian_t/build.xml"/>
+		<variant file="biped/rt/marines_librarian_t/death_infantry.xml"/>
+		<variant file="biped/rt/marines_librarian_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

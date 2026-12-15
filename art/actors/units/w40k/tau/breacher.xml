@@ -4,7 +4,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/assault_rifle/crouched_1.xml">
+		<variant file="biped/rt/tau_armored_trooper/assault_rifle/crouched_1.xml">
 			<mesh>skeletal/tau/tau_armored_trooper.dae</mesh>
 			<textures>
 				<texture file="skeletal/tau/tau_armored_trooper.png" name="baseTex"/>
@@ -13,16 +13,12 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/attack_capture.xml"/>
-		<variant file="biped/build.xml"/>
-		<variant file="biped/death_infantry.xml"/>
-		<variant file="biped/jump_infantry.xml"/>
-	</group>
-	<group>
-		<variant frequency="1" name="fps_stand"/>
-		<variant frequency="0" file="biped/assault_rifle/crouched_1.xml" name="fps_crouch"/>
+		<variant file="biped/rt/tau_armored_trooper/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/tau_armored_trooper/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/tau_armored_trooper/attack_capture.xml"/>
+		<variant file="biped/rt/tau_armored_trooper/build.xml"/>
+		<variant file="biped/rt/tau_armored_trooper/death_infantry.xml"/>
+		<variant file="biped/rt/tau_armored_trooper/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

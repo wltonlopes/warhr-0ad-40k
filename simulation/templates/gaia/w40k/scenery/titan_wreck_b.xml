@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_scenery.py (tabelas em tools/dow/scenery.py) -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="26.7" depth="33.2"/>
+    <Height>9.5</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Destroços de Titã</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="110" g="104" b="96"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="24.1" depth="29.9"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/scenery/titan_wreck_b.xml</Actor>
+  </VisualActor>
+</Entity>

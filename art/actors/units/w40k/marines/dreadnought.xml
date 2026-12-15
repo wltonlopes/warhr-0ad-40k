@@ -1,28 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
-<!-- Dreadnought (de units/marines/dreadnought.xml) -->
+<!-- Dreadnought (de units/tripo/marines/dreadnought.xml) -->
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/dreadnought/assault_rifle/relax_1.xml">
-			<mesh>skeletal/marines/dreadnought.dae</mesh>
+		<variant file="biped/rt/marines_dreadnought_t/assault_rifle/relax_1.xml">
+			<mesh>skeletal/marines/marines_dreadnought_t.dae</mesh>
 			<textures>
-				<texture file="skeletal/marines/dreadnought.png" name="baseTex"/>
+				<texture file="skeletal/marines/marines_dreadnought_t.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/dreadnought/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/dreadnought/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/dreadnought/attack_capture.xml"/>
-		<variant file="biped/dreadnought/build.xml"/>
-		<variant file="biped/dreadnought/death_infantry.xml"/>
-		<variant file="biped/dreadnought/jump_infantry.xml"/>
-	</group>
-	<group>
-		<variant frequency="1" name="fps_stand"/>
-		<variant frequency="0" file="biped/dreadnought/assault_rifle/crouched_1.xml" name="fps_crouch"/>
+		<variant file="biped/rt/marines_dreadnought_t/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/marines_dreadnought_t/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/marines_dreadnought_t/attack_capture.xml"/>
+		<variant file="biped/rt/marines_dreadnought_t/build.xml"/>
+		<variant file="biped/rt/marines_dreadnought_t/death_infantry.xml"/>
+		<variant file="biped/rt/marines_dreadnought_t/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

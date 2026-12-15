@@ -3,7 +3,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/astartes/sword_2h/relax.xml">
+		<variant file="biped/rt/ork_boy_t/sword_2h/relax.xml">
 			<mesh>skeletal/orks/ork_boy_t.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/tripo_orks_choppa.xml" attachpoint="weapon_R"/>
@@ -15,11 +15,11 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/astartes/sword_2h/ready.xml" name="ready"/>
-		<variant file="biped/astartes/attack_capture.xml"/>
-		<variant file="biped/astartes/build.xml"/>
-		<variant file="biped/astartes/death_infantry.xml"/>
-		<variant file="biped/astartes/jump_infantry.xml"/>
+		<variant file="biped/rt/ork_boy_t/sword_2h/ready.xml" name="ready"/>
+		<variant file="biped/rt/ork_boy_t/attack_capture.xml"/>
+		<variant file="biped/rt/ork_boy_t/build.xml"/>
+		<variant file="biped/rt/ork_boy_t/death_infantry.xml"/>
+		<variant file="biped/rt/ork_boy_t/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

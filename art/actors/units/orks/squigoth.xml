@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Squigoth (squigoth.zip, modelo Tripo do usuário): squig gigante com presas e torre de garotos. Esqueleto próprio e animações: tools/fps/rig/rig_creature.py ork_squigoth. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>skeletal/orks/ork_squigoth.dae</mesh>
+			<textures>
+				<texture file="skeletal/orks/ork_squigoth.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle">
+			<animations>
+				<animation file="creature/ork_squigoth/idle.dae" name="Idle" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="Walk">
+			<animations>
+				<animation file="creature/ork_squigoth/walk.dae" name="Walk" speed="8"/>
+			</animations>
+		</variant>
+		<variant name="Run">
+			<animations>
+				<animation file="creature/ork_squigoth/walk.dae" name="Run" speed="11"/>
+			</animations>
+		</variant>
+		<variant name="attack_melee">
+			<animations>
+				<animation event="0.5" file="creature/ork_squigoth/attack.dae" name="attack_melee" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="attack_ranged">
+			<animations>
+				<animation event="0.4" load="0.8" file="creature/ork_squigoth/idle.dae" name="attack_ranged" speed="300"/>
+			</animations>
+			<props>
+				<prop actor="particle/muzzleflash_1.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="death">
+			<animations>
+				<animation file="creature/ork_squigoth/death.dae" name="Death" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

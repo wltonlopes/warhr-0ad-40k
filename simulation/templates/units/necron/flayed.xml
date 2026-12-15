@@ -46,6 +46,15 @@
       </Damage>
     </Entity>
   </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/flayed/select.xml</select>
+      <order_walk>voice/w40k/flayed/walk.xml</order_walk>
+      <order_garrison>voice/w40k/flayed/walk.xml</order_garrison>
+      <order_attack>voice/w40k/flayed/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/flayed/attack.xml</order_attack_move>
+    </SoundGroups>
+  </Sound>
   <UnitMotion>
     <WalkSpeed>12.0</WalkSpeed>
     <RunMultiplier>1.6</RunMultiplier>

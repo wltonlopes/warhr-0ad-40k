@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tau_walker_tank). -->
+<skeletons>
+  <standard_skeleton title="tau_walker_tank" id="tau_walker_tank">
+    <bone name="tau_walker_tank_root">
+      <bone name="tau_walker_tank_body">
+        <bone name="tau_walker_tank_turret">
+        </bone>
+        <bone name="tau_walker_tank_leg_FR">
+        </bone>
+        <bone name="tau_walker_tank_leg_BR">
+        </bone>
+        <bone name="tau_walker_tank_leg_FL">
+        </bone>
+        <bone name="tau_walker_tank_leg_BL">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tau_walker_tank" target="tau_walker_tank">
+    <identifier>
+      <root>tau_walker_tank_root</root>
+    </identifier>
+    <bone name="tau_walker_tank_root">
+      <target>tau_walker_tank_root</target>
+      <bone name="tau_walker_tank_body">
+        <target>tau_walker_tank_body</target>
+        <bone name="tau_walker_tank_turret">
+          <target>tau_walker_tank_turret</target>
+        </bone>
+        <bone name="tau_walker_tank_leg_FR">
+          <target>tau_walker_tank_leg_FR</target>
+        </bone>
+        <bone name="tau_walker_tank_leg_BR">
+          <target>tau_walker_tank_leg_BR</target>
+        </bone>
+        <bone name="tau_walker_tank_leg_FL">
+          <target>tau_walker_tank_leg_FL</target>
+        </bone>
+        <bone name="tau_walker_tank_leg_BL">
+          <target>tau_walker_tank_leg_BL</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

@@ -65,6 +65,11 @@
   </Resistance>
   <Sound>
     <SoundGroups>
+      <select>voice/w40k/marine/select.xml</select>
+      <order_walk>voice/w40k/marine/walk.xml</order_walk>
+      <order_garrison>voice/w40k/marine/walk.xml</order_garrison>
+      <order_attack>voice/w40k/marine/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/marine/attack.xml</order_attack_move>
       <attack_ranged>attack/weapon/flamethrower.xml</attack_ranged>
       <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
     </SoundGroups>

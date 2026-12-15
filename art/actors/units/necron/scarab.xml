@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Escaravelho Canóptico (Builder Scarabs.zip): construtor dos Necrons. Esqueleto próprio e animações: tools/fps/rig/rig_creature.py necron_scarab. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>skeletal/necron/necron_scarab.dae</mesh>
+			<textures>
+				<texture file="skeletal/necron/necron_scarab.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle">
+			<animations>
+				<animation file="creature/necron_scarab/idle.dae" name="Idle" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="Walk">
+			<animations>
+				<animation file="creature/necron_scarab/walk.dae" name="Walk" speed="3"/>
+			</animations>
+		</variant>
+		<variant name="Run">
+			<animations>
+				<animation file="creature/necron_scarab/walk.dae" name="Run" speed="5"/>
+			</animations>
+		</variant>
+		<variant name="attack_melee">
+			<animations>
+				<animation event="0.4" load="0.8" file="creature/necron_scarab/attack.dae" name="attack_melee" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="attack_ranged">
+			<animations>
+				<animation event="0.4" load="0.8" file="creature/necron_scarab/attack.dae" name="attack_ranged" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="Build">
+			<animations>
+				<animation event="0.5" file="creature/necron_scarab/build.dae" name="Build" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="death">
+			<animations>
+				<animation file="creature/necron_scarab/death.dae" name="Death" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

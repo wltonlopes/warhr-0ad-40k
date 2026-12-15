@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_scenery.py (tabelas em tools/dow/scenery.py) -->
+<!-- Depósito de suprimentos: modelo de impressão 3D (refs/cenario/, grimdark_block_structures), reduzido e pintado por bake. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/scenery/supply_stack.dae</mesh>
+			<textures>
+				<texture file="props/scenery/supply_stack.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>default.xml</material>
+</actor>

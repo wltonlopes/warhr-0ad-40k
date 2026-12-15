@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Dragão do Vácuo: Fragmento do C'tan das máquinas, preso em necrodermes: ninguém resiste à Lança do Vácuo. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Lança do Vácuo</AttackName>
+      <Damage>
+        <Pierce>45</Pierce>
+        <Fire>25</Fire>
+      </Damage>
+      <MaxRange>90</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>1500</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/gauss_bolt.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>280</Speed>
+        <Spread>1.4</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>4</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Fire>20</Fire>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Garras e lança</AttackName>
+      <Damage>
+        <Hack>90</Hack>
+        <Pierce>20</Pierce>
+      </Damage>
+      <MaxRange>7</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1500</RepeatTime>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>4</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Hack>40</Hack>
+        </Damage>
+      </Splash>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Population>12</Population>
+    <BuildTime>100</BuildTime>
+    <Resources replace="">
+      <requisition>1000</requisition>
+      <energy>800</energy>
+    </Resources>
+  </Cost>
+  <TrainingRestrictions>
+    <Category>Relic</Category>
+  </TrainingRestrictions>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>5000</Max>
+    <RegenRate>5.0</RegenRate>
+  </Health>
+  <Identity>
+    <Civ>necron</Civ>
+    <GenericName>Dragão do Vácuo</GenericName>
+    <SpecificName>Necrons</SpecificName>
+    <Tooltip>Fragmento do C'tan das máquinas, preso em necrodermes: ninguém resiste à Lança do Vácuo.</Tooltip>
+    <Icon>w40k/necrons/void_dragon.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Tank Necron</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>20</Hack>
+        <Pierce>26</Pierce>
+        <Crush>12</Crush>
+        <Fire>12</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/ctan/select.xml</select>
+      <order_walk>voice/w40k/ctan/walk.xml</order_walk>
+      <order_garrison>voice/w40k/ctan/walk.xml</order_garrison>
+      <order_attack>voice/w40k/ctan/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/ctan/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/gauss.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>9.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/necron/void_dragon.xml</Actor>
+  </VisualActor>
+</Entity>

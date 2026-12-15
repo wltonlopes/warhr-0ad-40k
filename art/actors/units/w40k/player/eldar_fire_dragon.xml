@@ -4,7 +4,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/eldar_aspect_warrior/assault_rifle/relax_1.xml">
 			<mesh>skeletal/eldar/eldar_aspect_warrior.dae</mesh>
 			<textures>
 				<texture file="skeletal/eldar/eldar_aspect_warrior.png" name="baseTex"/>
@@ -13,25 +13,23 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/attack_capture.xml"/>
-		<variant file="biped/build.xml"/>
-		<variant file="biped/death_infantry.xml"/>
-		<variant file="biped/jump_infantry.xml"/>
-	</group>
-	<group>
-		<variant frequency="1" name="fps_stand"/>
-		<variant frequency="0" file="biped/assault_rifle/crouched_1.xml" name="fps_crouch"/>
+		<variant file="biped/rt/eldar_aspect_warrior/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/eldar_aspect_warrior/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/eldar_aspect_warrior/attack_capture.xml"/>
+		<variant file="biped/rt/eldar_aspect_warrior/build.xml"/>
+		<variant file="biped/rt/eldar_aspect_warrior/death_infantry.xml"/>
+		<variant file="biped/rt/eldar_aspect_warrior/jump_infantry.xml"/>
 	</group>
 	<group>
 		<variant frequency="1" name="fps_visible"/>
 		<variant frequency="0" name="fps_hidden">
 			<mesh>skeletal/fps_hidden/eldar_eldar_aspect_warrior_hidden.dae</mesh>
 			<props>
-				<prop actor="" attachpoint="projectile"/>
-				<prop actor="" attachpoint="shoot"/>
+				<prop actor="" attachpoint="ammo"/>
+				<prop actor="" attachpoint="shield"/>
+				<prop actor="" attachpoint="shield_arm"/>
 				<prop actor="" attachpoint="weapon_R"/>
+				<prop actor="" attachpoint="weapon_bow"/>
 			</props>
 		</variant>
 	</group>

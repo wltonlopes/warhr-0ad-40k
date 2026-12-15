@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Núcleo Necron (hq) -->
+<!-- Monólito Adormecido (hq) -->
 <Entity parent="structures/rome/civil_centre">
   <Cost>
     <BuildTime>150</BuildTime>
@@ -28,9 +28,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>necron</Civ>
-    <GenericName>Núcleo Necron</GenericName>
+    <GenericName>Monólito Adormecido</GenericName>
     <SpecificName>Necrons</SpecificName>
-    <Tooltip>Quartel-General: treina o construtor, o esquadrão básico e o herói; pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
+    <Tooltip>Monólito Adormecido: o coração da base. Desperta o Construtor Canóptico, a Falange de Guerreiros e o Senhor Necron; pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
     <Icon>structures/necron/necron_civil_centre.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowHq</Classes>
     <Requirements disable=""/>

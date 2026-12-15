@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_scenery.py (tabelas em tools/dow/scenery.py) -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="10.1" depth="1.4"/>
+    <Height>8.7</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Arco partido</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="110" g="104" b="96"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="9.1" depth="1.5"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/scenery/gothic_wall_13.xml</Actor>
+  </VisualActor>
+</Entity>

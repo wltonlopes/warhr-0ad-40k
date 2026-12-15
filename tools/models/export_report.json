@@ -57,14 +57,14 @@
 	},
 	"cataphractii_terminator": {
 		"max": [
-			2.365,
-			0.859,
-			5.39
+			2.787,
+			1.013,
+			6.352
 		],
 		"mesh": "skeletal/marines/cataphractii_terminator.dae",
 		"min": [
-			-2.365,
-			-0.859,
+			-2.787,
+			-1.013,
 			0.0
 		],
 		"texture": "skeletal/marines/cataphractii_terminator.png",
@@ -92,13 +92,13 @@
 		"max": [
 			11.373,
 			12.0,
-			15.681
+			13.556
 		],
 		"mesh": "structural/chaos/chaos_arsenal.dae",
 		"min": [
 			-11.373,
 			-12.0,
-			0.0
+			-2.124
 		],
 		"props": {},
 		"texture": "structural/chaos/chaos_arsenal.png",
@@ -109,13 +109,13 @@
 		"max": [
 			5.0,
 			4.999,
-			13.395
+			11.544
 		],
 		"mesh": "structural/chaos/chaos_at_position.dae",
 		"min": [
 			-5.0,
 			-4.999,
-			0.0
+			-1.851
 		],
 		"props": {},
 		"texture": "structural/chaos/chaos_at_position.png",
@@ -188,13 +188,13 @@
 		"max": [
 			7.0,
 			4.95,
-			13.559
+			12.798
 		],
 		"mesh": "structural/chaos/chaos_comms_centre.dae",
 		"min": [
 			-7.0,
 			-4.95,
-			0.0
+			-0.761
 		],
 		"props": {},
 		"texture": "structural/chaos/chaos_comms_centre.png",
@@ -238,13 +238,13 @@
 		"max": [
 			6.077,
 			7.0,
-			6.038
+			5.649
 		],
 		"mesh": "structural/chaos/chaos_field.dae",
 		"min": [
 			-6.077,
 			-7.0,
-			0.0
+			-0.389
 		],
 		"props": {},
 		"texture": "structural/chaos/chaos_field.png",
@@ -255,13 +255,13 @@
 		"max": [
 			10.802,
 			11.0,
-			13.369
+			11.582
 		],
 		"mesh": "structural/chaos/chaos_forge.dae",
 		"min": [
 			-10.802,
 			-11.0,
-			0.0
+			-1.787
 		],
 		"props": {},
 		"texture": "structural/chaos/chaos_forge.png",
@@ -323,13 +323,13 @@
 		"max": [
 			8.486,
 			9.0,
-			7.796
+			7.251
 		],
 		"mesh": "structural/chaos/chaos_reactor.dae",
 		"min": [
 			-8.486,
 			-9.0,
-			0.0
+			-0.545
 		],
 		"props": {},
 		"texture": "structural/chaos/chaos_reactor.png",
@@ -340,13 +340,13 @@
 		"max": [
 			4.0,
 			3.999,
-			10.716
+			9.214
 		],
 		"mesh": "structural/chaos/chaos_sentry_tower.dae",
 		"min": [
 			-4.0,
 			-3.999,
-			0.0
+			-1.502
 		],
 		"props": {},
 		"texture": "structural/chaos/chaos_sentry_tower.png",
@@ -548,13 +548,13 @@
 		"max": [
 			6.023,
 			9.0,
-			12.371
+			11.417
 		],
 		"mesh": "structural/dark_eldar/dark_eldar_comms_centre.dae",
 		"min": [
 			-6.023,
 			-9.0,
-			0.0
+			-0.954
 		],
 		"props": {},
 		"texture": "structural/dark_eldar/dark_eldar_comms_centre.png",
@@ -599,13 +599,13 @@
 		"max": [
 			11.0,
 			7.268,
-			13.006
+			12.189
 		],
 		"mesh": "structural/dark_eldar/dark_eldar_forge.dae",
 		"min": [
 			-11.0,
 			-7.268,
-			0.0
+			-0.817
 		],
 		"props": {},
 		"texture": "structural/dark_eldar/dark_eldar_forge.png",
@@ -700,13 +700,13 @@
 		"max": [
 			3.865,
 			4.0,
-			10.482
+			9.529
 		],
 		"mesh": "structural/dark_eldar/dark_eldar_sentry_tower.dae",
 		"min": [
 			-3.865,
 			-4.0,
-			0.0
+			-0.953
 		],
 		"props": {},
 		"texture": "structural/dark_eldar/dark_eldar_sentry_tower.png",
@@ -866,13 +866,13 @@
 		"max": [
 			9.365,
 			11.0,
-			30.001
+			26.507
 		],
 		"mesh": "structural/eldar/eldar_civil_centre.dae",
 		"min": [
 			-9.365,
 			-11.0,
-			0.0
+			-3.494
 		],
 		"props": {},
 		"texture": "structural/eldar/eldar_civil_centre.png",
@@ -917,13 +917,13 @@
 		"max": [
 			4.5,
 			4.116,
-			19.229
+			18.461
 		],
 		"mesh": "structural/eldar/eldar_field.dae",
 		"min": [
 			-4.5,
 			-4.116,
-			0.0
+			-0.768
 		],
 		"props": {},
 		"texture": "structural/eldar/eldar_field.png",
@@ -1048,6 +1048,22 @@
 		"texture": "props/imperial/escape_pod.png",
 		"tris": 3136,
 		"tris_original": 12544
+	},
+	"fighta_bommer": {
+		"max": [
+			7.5,
+			6.649,
+			8.131
+		],
+		"mesh": "vehicle/orks/fighta_bommer.dae",
+		"min": [
+			-7.5,
+			-6.649,
+			0.0
+		],
+		"texture": "vehicle/orks/fighta_bommer.png",
+		"tris": 5844,
+		"tris_original": 5844
 	},
 	"heavy_flamer": {
 		"max": [
@@ -1228,6 +1244,23 @@
 		"texture": "structural/imperial/imperial_civil_centre.png",
 		"tris": 4804,
 		"tris_original": 4701
+	},
+	"imperial_command_post": {
+		"max": [
+			13.887,
+			14.0,
+			18.642
+		],
+		"mesh": "structural/imperial/imperial_command_post.dae",
+		"min": [
+			-13.887,
+			-14.0,
+			-0.877
+		],
+		"props": {},
+		"texture": "structural/imperial/imperial_command_post.png",
+		"tris": 1708,
+		"tris_original": 1679
 	},
 	"imperial_comms_centre": {
 		"max": [
@@ -1413,6 +1446,23 @@
 		"texture": "structural/imperial/imperial_lascannon_battery.png",
 		"tris": 2876,
 		"tris_original": 2876
+	},
+	"imperial_mars_pattern": {
+		"max": [
+			15.0,
+			14.847,
+			11.654
+		],
+		"mesh": "structural/imperial/imperial_mars_pattern.dae",
+		"min": [
+			-15.0,
+			-14.847,
+			-0.066
+		],
+		"props": {},
+		"texture": "structural/imperial/imperial_mars_pattern.png",
+		"tris": 3374,
+		"tris_original": 3217
 	},
 	"imperial_mechanized_command": {
 		"max": [
@@ -1740,6 +1790,22 @@
 		"tris": 1650,
 		"tris_original": 1650
 	},
+	"looted_tank": {
+		"max": [
+			3.799,
+			5.5,
+			7.427
+		],
+		"mesh": "vehicle/orks/looted_tank.dae",
+		"min": [
+			-3.799,
+			-5.5,
+			0.0
+		],
+		"texture": "vehicle/orks/looted_tank.png",
+		"tris": 5452,
+		"tris_original": 5452
+	},
 	"marine_mk7": {
 		"max": [
 			2.568,
@@ -1755,6 +1821,166 @@
 		"texture": "skeletal/marines/marine_mk7.png",
 		"tris": 6128,
 		"tris_original": 24610
+	},
+	"marines_armoury": {
+		"max": [
+			13.75,
+			8.261,
+			10.194
+		],
+		"mesh": "structural/marines/armoury.dae",
+		"min": [
+			-13.75,
+			-8.261,
+			-0.3
+		],
+		"texture": "structural/marines/armoury.png",
+		"tris": 6446,
+		"tris_original": 6446
+	},
+	"marines_chapel_barracks": {
+		"max": [
+			14.0,
+			12.63,
+			15.764
+		],
+		"mesh": "structural/marines/chapel_barracks.dae",
+		"min": [
+			-14.0,
+			-12.63,
+			-0.4
+		],
+		"texture": "structural/marines/chapel_barracks.png",
+		"tris": 6711,
+		"tris_original": 6711
+	},
+	"marines_heavy_bolter_turret": {
+		"max": [
+			4.5,
+			4.306,
+			4.855
+		],
+		"mesh": "structural/marines/heavy_bolter_turret.dae",
+		"min": [
+			-4.5,
+			-4.306,
+			-0.2
+		],
+		"texture": "structural/marines/heavy_bolter_turret.png",
+		"tris": 7555,
+		"tris_original": 7555
+	},
+	"marines_listerning_post": {
+		"max": [
+			6.5,
+			6.195,
+			12.189
+		],
+		"mesh": "structural/marines/listerning_post.dae",
+		"min": [
+			-6.5,
+			-6.195,
+			-0.2
+		],
+		"texture": "structural/marines/listerning_post.png",
+		"tris": 6737,
+		"tris_original": 6737
+	},
+	"marines_machine_cult": {
+		"max": [
+			16.25,
+			10.272,
+			12.511
+		],
+		"mesh": "structural/marines/machine_cult.dae",
+		"min": [
+			-16.25,
+			-10.272,
+			-0.4
+		],
+		"texture": "structural/marines/machine_cult.png",
+		"tris": 6582,
+		"tris_original": 6582
+	},
+	"marines_orbtal_relay": {
+		"max": [
+			11.0,
+			9.02,
+			14.381
+		],
+		"mesh": "structural/marines/orbtal_relay.dae",
+		"min": [
+			-11.0,
+			-9.02,
+			-0.3
+		],
+		"texture": "structural/marines/orbtal_relay.png",
+		"tris": 6636,
+		"tris_original": 6636
+	},
+	"marines_reator_level1": {
+		"max": [
+			8.0,
+			5.245,
+			6.181
+		],
+		"mesh": "structural/marines/reator_level1.dae",
+		"min": [
+			-8.0,
+			-5.245,
+			-0.3
+		],
+		"texture": "structural/marines/reator_level1.png",
+		"tris": 6571,
+		"tris_original": 6571
+	},
+	"marines_reator_level2": {
+		"max": [
+			9.0,
+			8.648,
+			10.796
+		],
+		"mesh": "structural/marines/reator_level2.dae",
+		"min": [
+			-9.0,
+			-8.648,
+			-0.3
+		],
+		"texture": "structural/marines/reator_level2.png",
+		"tris": 7459,
+		"tris_original": 7459
+	},
+	"marines_sacret_arctefact": {
+		"max": [
+			10.0,
+			6.399,
+			16.099
+		],
+		"mesh": "structural/marines/sacret_arctefact.dae",
+		"min": [
+			-10.0,
+			-6.399,
+			-0.3
+		],
+		"texture": "structural/marines/sacret_arctefact.png",
+		"tris": 6847,
+		"tris_original": 6847
+	},
+	"marines_stronghold": {
+		"max": [
+			18.0,
+			14.83,
+			18.269
+		],
+		"mesh": "structural/marines/stronghold.dae",
+		"min": [
+			-18.0,
+			-14.83,
+			-0.4
+		],
+		"texture": "structural/marines/stronghold.png",
+		"tris": 6579,
+		"tris_original": 6579
 	},
 	"monolith": {
 		"max": [
@@ -1793,13 +2019,13 @@
 		"max": [
 			13.0,
 			11.269,
-			18.82
+			18.752
 		],
 		"mesh": "structural/necron/necron_arsenal.dae",
 		"min": [
 			-13.0,
 			-11.269,
-			0.0
+			-0.068
 		],
 		"props": {},
 		"texture": "structural/necron/necron_arsenal.png",
@@ -1844,13 +2070,13 @@
 		"max": [
 			20.0,
 			17.974,
-			19.172
+			18.684
 		],
 		"mesh": "structural/necron/necron_civil_centre.dae",
 		"min": [
 			-20.0,
 			-17.974,
-			0.0
+			-0.488
 		],
 		"props": {},
 		"texture": "structural/necron/necron_civil_centre.png",
@@ -1912,13 +2138,13 @@
 		"max": [
 			8.0,
 			7.949,
-			18.181
+			18.094
 		],
 		"mesh": "structural/necron/necron_forge.dae",
 		"min": [
 			-8.0,
 			-7.949,
-			0.0
+			-0.087
 		],
 		"props": {},
 		"texture": "structural/necron/necron_forge.png",
@@ -2042,6 +2268,134 @@
 		"tris": 6000,
 		"tris_original": 173068
 	},
+	"orks_da_boys_hut": {
+		"max": [
+			13.5,
+			9.801,
+			13.391
+		],
+		"mesh": "structural/orks/da_boys_hut.dae",
+		"min": [
+			-13.5,
+			-9.801,
+			-0.4
+		],
+		"texture": "structural/orks/da_boys_hut.png",
+		"tris": 4444,
+		"tris_original": 4444
+	},
+	"orks_da_mek_shop": {
+		"max": [
+			13.5,
+			6.684,
+			12.334
+		],
+		"mesh": "structural/orks/da_mek_shop.dae",
+		"min": [
+			-13.5,
+			-6.684,
+			-0.4
+		],
+		"texture": "structural/orks/da_mek_shop.png",
+		"tris": 4851,
+		"tris_original": 4851
+	},
+	"orks_listem_post": {
+		"max": [
+			4.925,
+			5.5,
+			19.385
+		],
+		"mesh": "structural/orks/listem_post.dae",
+		"min": [
+			-4.925,
+			-5.5,
+			-0.2
+		],
+		"texture": "structural/orks/listem_post.png",
+		"tris": 4677,
+		"tris_original": 4677
+	},
+	"orks_pile_a_gunz": {
+		"max": [
+			11.0,
+			6.91,
+			9.817
+		],
+		"mesh": "structural/orks/pile_a_gunz.dae",
+		"min": [
+			-11.0,
+			-6.91,
+			-0.3
+		],
+		"texture": "structural/orks/pile_a_gunz.png",
+		"tris": 4864,
+		"tris_original": 4864
+	},
+	"orks_power_reator": {
+		"max": [
+			8.5,
+			5.905,
+			7.917
+		],
+		"mesh": "structural/orks/power_reator.dae",
+		"min": [
+			-8.5,
+			-5.905,
+			-0.3
+		],
+		"texture": "structural/orks/power_reator.png",
+		"tris": 4794,
+		"tris_original": 4794
+	},
+	"orks_settlement": {
+		"max": [
+			17.0,
+			9.748,
+			18.164
+		],
+		"mesh": "structural/orks/settlement.dae",
+		"min": [
+			-17.0,
+			-9.748,
+			-0.4
+		],
+		"texture": "structural/orks/settlement.png",
+		"tris": 4570,
+		"tris_original": 4570
+	},
+	"orks_wagaag_banner": {
+		"max": [
+			6.0,
+			3.762,
+			14.094
+		],
+		"mesh": "structural/orks/wagaag_banner.dae",
+		"min": [
+			-6.0,
+			-3.762,
+			-0.2
+		],
+		"texture": "structural/orks/wagaag_banner.png",
+		"tris": 5101,
+		"tris_original": 5101
+	},
+	"point_control": {
+		"max": [
+			2.25,
+			2.207,
+			7.147
+		],
+		"mesh": "props/dow/point_control.dae",
+		"min": [
+			-2.25,
+			-2.207,
+			-0.2
+		],
+		"texture": "props/dow/point_control.png",
+		"tris": 4766,
+		"tris_original": 4766
+	},
 	"pulse_rifle": {
 		"max": [
 			0.525,
@@ -2163,13 +2517,13 @@
 		"max": [
 			4.387,
 			4.5,
-			8.427
+			8.407
 		],
 		"mesh": "structural/tau/tau_at_position.dae",
 		"min": [
 			-4.387,
 			-4.5,
-			0.0
+			-0.02
 		],
 		"props": {},
 		"texture": "structural/tau/tau_at_position.png",
@@ -2180,13 +2534,13 @@
 		"max": [
 			14.0,
 			11.767,
-			15.25
+			15.178
 		],
 		"mesh": "structural/tau/tau_barracks.dae",
 		"min": [
 			-14.0,
 			-11.766,
-			0.0
+			-0.072
 		],
 		"props": {},
 		"texture": "structural/tau/tau_barracks.png",
@@ -2197,13 +2551,13 @@
 		"max": [
 			20.0,
 			16.088,
-			25.715
+			25.707
 		],
 		"mesh": "structural/tau/tau_civil_centre.dae",
 		"min": [
 			-20.0,
 			-16.088,
-			0.0
+			-0.008
 		],
 		"props": {},
 		"texture": "structural/tau/tau_civil_centre.png",
@@ -2332,13 +2686,13 @@
 		"max": [
 			4.5,
 			4.5,
-			7.921
+			7.9
 		],
 		"mesh": "structural/tau/tau_sentry_tower.dae",
 		"min": [
 			-4.5,
 			-4.5,
-			0.0
+			-0.02
 		],
 		"props": {},
 		"texture": "structural/tau/tau_sentry_tower.png",
@@ -2365,13 +2719,13 @@
 		"max": [
 			13.0,
 			13.0,
-			2.442
+			2.361
 		],
 		"mesh": "structural/tau/tau_stable.dae",
 		"min": [
 			-13.0,
 			-13.0,
-			0.0
+			-0.081
 		],
 		"props": {},
 		"texture": "structural/tau/tau_stable.png",
@@ -2460,6 +2814,22 @@
 		"texture": "vehicle/imperial/valkyrie.png",
 		"tris": 6991,
 		"tris_original": 33223
+	},
+	"wartrak": {
+		"max": [
+			2.668,
+			4.75,
+			6.165
+		],
+		"mesh": "vehicle/orks/wartrak.dae",
+		"min": [
+			-2.668,
+			-4.75,
+			-0.1
+		],
+		"texture": "vehicle/orks/wartrak.png",
+		"tris": 5600,
+		"tris_original": 5600
 	},
 	"xv8_crisis": {
 		"max": [

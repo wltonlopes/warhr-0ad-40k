@@ -27,6 +27,12 @@ COLORS = {
 }
 
 
+
+def icon_of(rel):
+	"""Retrato da unidade: os pintados do 40k_wars ficam em w40k/; os feitos dos
+	próprios modelos ("units/<civ>/<malha>.png") já vêm com o caminho certo."""
+	return rel if rel.startswith("units/") else "w40k/" + rel
+
 def save(img, rel):
 	path = os.path.join(OUT, rel)
 	os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -247,11 +253,11 @@ def roster():
 		items = []
 		for key, s in f["squads"].items():
 			leader = s.get("leader") or s["members"][0][0]
-			items.append({"name": s["name"], "icon": "w40k/" + units[leader]["portrait"], "kind": "Esquadrão"})
+			items.append({"name": s["name"], "icon": icon_of(units[leader]["portrait"]), "kind": "Esquadrão"})
 		for key in [v["unit"] for v in f.get("vehicles", {}).values()][:3]:
-			items.append({"name": units[key]["name"], "icon": "w40k/" + units[key]["portrait"], "kind": "Veículo"})
+			items.append({"name": units[key]["name"], "icon": icon_of(units[key]["portrait"]), "kind": "Veículo"})
 		for key in f.get("heroes", {}):
-			items.append({"name": units[key]["name"], "icon": "w40k/" + units[key]["portrait"], "kind": "Herói"})
+			items.append({"name": units[key]["name"], "icon": icon_of(units[key]["portrait"]), "kind": "Herói"})
 		entry["roster"] = items[:8]
 		entry["color"] = "%d %d %d" % tuple(min(255, int(c * 1.5)) for c in COLORS[entry["civ"]])
 		entry["hero"] = "dow/civs/hero_%s.png" % entry["civ"]

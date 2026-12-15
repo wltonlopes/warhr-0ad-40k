@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Câmara de Despertar (barracks) -->
+<!-- Núcleo de Invocação (barracks) -->
 <Entity parent="structures/rome/barracks">
   <Cost>
     <BuildTime>45</BuildTime>
@@ -28,9 +28,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>necron</Civ>
-    <GenericName>Câmara de Despertar</GenericName>
+    <GenericName>Núcleo de Invocação</GenericName>
     <SpecificName>Necrons</SpecificName>
-    <Tooltip>Treina os esquadrões de infantaria.</Tooltip>
+    <Tooltip>Núcleo de Invocação: desperta a infantaria (Guerreiros e Esfolados). Abre as tumbas no ponto escolhido (Despertar das Tumbas).</Tooltip>
     <Icon>structures/necron/necron_barracks.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
     <Requirements disable=""/>
@@ -42,8 +42,6 @@
     <Entities datatype="tokens" replace="">
       units/necron/squad_warriors
       units/necron/squad_flayed
-      units/necron/squad_skorpekh
-      units/necron/squad_immortals
     </Entities>
   </Trainer>
   <Population>

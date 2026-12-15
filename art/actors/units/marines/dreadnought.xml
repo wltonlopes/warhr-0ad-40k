@@ -7,7 +7,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/dreadnought/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/dreadnought/assault_rifle/relax_1.xml">
 			<mesh>skeletal/marines/dreadnought.dae</mesh>
 			<textures>
 				<texture file="skeletal/marines/dreadnought.png" name="baseTex"/>
@@ -16,12 +16,12 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/dreadnought/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/dreadnought/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/dreadnought/attack_capture.xml"/>
-		<variant file="biped/dreadnought/build.xml"/>
-		<variant file="biped/dreadnought/death_infantry.xml"/>
-		<variant file="biped/dreadnought/jump_infantry.xml"/>
+		<variant file="biped/rt/dreadnought/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/dreadnought/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/dreadnought/attack_capture.xml"/>
+		<variant file="biped/rt/dreadnought/build.xml"/>
+		<variant file="biped/rt/dreadnought/death_infantry.xml"/>
+		<variant file="biped/rt/dreadnought/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

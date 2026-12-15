@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Orks: um Fighta-Bommer (modelo do usuário) passa rasante e despeja bombas ao longo da linha. -->
+<Entity parent="special/strategic_bomber">
+  <Identity>
+    <Civ>orks</Civ>
+  </Identity>
+  <StrategicBomber>
+    <Speed>46</Speed>
+    <FlightAltitude>24</FlightAltitude>
+    <Bomb>
+      <Damage replace="">
+        <Crush>90</Crush>
+        <Pierce>30</Pierce>
+        <Fire>20</Fire>
+      </Damage>
+      <Radius>7</Radius>
+      <ActorName>props/units/weapons/frag_grenade.xml</ActorName>
+      <ImpactActorName>props/units/explosions/large_explosion.xml</ImpactActorName>
+    </Bomb>
+  </StrategicBomber>
+  <VisualActor>
+    <Actor>vehicle/orks/fighta_bommer.xml</Actor>
+  </VisualActor>
+</Entity>

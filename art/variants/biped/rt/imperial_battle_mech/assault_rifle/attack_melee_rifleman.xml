@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/assault_rifle/attack_melee_rifleman.xml, malha imperial_battle_mech): não edite à mão. -->
+<variant name="attack_melee">
+  <animations>
+    <animation event="0.5" file="biped/rt/imperial_battle_mech/infantry/swordsman/attack_melee_shield_01.dae" name="Attack_melee" id="attack1" speed="120" />
+    <animation event="0.5" file="biped/rt/imperial_battle_mech/infantry/swordsman/attack_melee_shield_03.dae" name="Attack_melee" id="attack2" speed="120" />
+    <animation event="0.5" file="biped/rt/imperial_battle_mech/infantry/swordsman/attack_melee_shield_04.dae" name="Attack_melee" id="attack3" speed="120" />
+    <animation event="0.5" file="biped/rt/imperial_battle_mech/infantry/swordsman/attack_melee_shield_05.dae" name="Attack_melee" id="attack4" speed="120" />
+  </animations>
+</variant>

@@ -46,7 +46,7 @@
     <Civ>marines</Civ>
     <GenericName>Posto de Escuta</GenericName>
     <SpecificName>Space Marines</SpecificName>
-    <Icon>structures/imperial/imperial_comms_centre.png</Icon>
+    <Icon>structures/marines/marines_listerning_post.png</Icon>
   </Identity>
   <VisualActor>
     <Actor>structures/dow/marines/listening_post.xml</Actor>

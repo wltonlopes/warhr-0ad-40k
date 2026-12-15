@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ponto do cenário (relé, capela, depósito, relicário, sucata de titã...):
+     peça do mapa feita dos modelos de refs/cenario/, de Gaia no começo,
+     capturada pela infantaria e indestrutível. A guarnição ajuda a segurar
+     a captura. Cada peça (simulation/templates/gaia/w40k/scenery/, gerada por
+     tools/dow/gen_scenery.py) acrescenta o que rende: guarnição e tiro,
+     Energia, Requisição, visão ou aura. A classe ScenePoint põe a peça na
+     lista de pontos que a IA captura. -->
+<Entity parent="template_structure">
+  <Auras disable=""/>
+  <BuildRestrictions disable=""/>
+  <Capturable>
+    <CapturePoints>500</CapturePoints>
+    <RegenRate>0</RegenRate>
+    <GarrisonRegenRate>4</GarrisonRegenRate>
+  </Capturable>
+  <Cost>
+    <BuildTime>1</BuildTime>
+    <Resources replace="">
+      <requisition>0</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <GarrisonHolder disable=""/>
+  <Health disable=""/>
+  <Identity>
+    <Civ>gaia</Civ>
+    <Classes datatype="tokens" replace="">ScenePoint</Classes>
+    <VisibleClasses datatype="tokens" replace="">ScenePoint</VisibleClasses>
+    <Undeletable>true</Undeletable>
+    <Icon>structures/control_point.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Repairable disable=""/>
+  <TerritoryDecay disable=""/>
+  <TerritoryInfluence disable=""/>
+</Entity>

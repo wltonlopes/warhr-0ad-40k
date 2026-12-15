@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Oficina do Mek (armory) -->
+<!-- Pilha di Armas (armory) -->
 <Entity parent="structures/rome/forge">
   <Cost>
     <BuildTime>45</BuildTime>
@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="22.8" depth="23.0"/>
-    <Height>15.3</Height>
+    <Square width="23.0" depth="14.8"/>
+    <Height>10.1</Height>
   </Footprint>
   <Obstruction>
-    <Static width="20.8" depth="21.0"/>
+    <Static width="21.0" depth="12.8"/>
   </Obstruction>
   <Health>
     <Max>2000</Max>
@@ -28,10 +28,10 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>orks</Civ>
-    <GenericName>Oficina do Mek</GenericName>
+    <GenericName>Pilha di Armas</GenericName>
     <SpecificName>Orks</SpecificName>
-    <Tooltip>Pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2.</Tooltip>
-    <Icon>structures/imperial/imperial_forge.png</Icon>
+    <Tooltip>Pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Chuva de Sucata.</Tooltip>
+    <Icon>structures/orks/orks_pile_a_gunz.png</Icon>
     <Classes datatype="tokens">DowArmory DowArmory</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -52,8 +52,19 @@
     </Technologies>
   </Researcher>
   <Trainer disable=""/>
+  <AirSupportProvider>
+    <special_1>
+      <Cooldown>170</Cooldown>
+      <Template>special/dow/powers/orks_scrap_meteor</Template>
+      <Mission>orbital_saturation</Mission>
+      <RequiredTechnology>phase_town</RequiredTechnology>
+      <Icon>special/orks_scrap_meteor.png</Icon>
+      <Name>Chuva de Sucata</Name>
+      <Tooltip>Os Meks puxam do céu um enxame de sucata e destroços em chamas: cada pedaço esmaga o que estiver embaixo e fica ardendo no chão. Os Orks não ligam se acertar os próprios garotos.</Tooltip>
+    </special_1>
+  </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>18.3</HeightOffset>
+    <HeightOffset>13.1</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/orks/armory.xml</Actor>

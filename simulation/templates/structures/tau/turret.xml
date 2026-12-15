@@ -30,7 +30,7 @@
     <Civ>tau</Civ>
     <GenericName>Torre de Pulso</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Defesa contra infantaria.</Tooltip>
+    <Tooltip>Torre de Pulso: defesa contra infantaria.</Tooltip>
     <Icon>structures/tau/tau_sentry_tower.png</Icon>
     <Classes datatype="tokens">DowTurret</Classes>
     <Requirements disable=""/>

@@ -31,7 +31,7 @@
     <Civ>tau</Civ>
     <GenericName>Gerador de Plasma</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Gera 1 de Energia por segundo. Limite de 4, mais 2 por Quartel-General.</Tooltip>
+    <Tooltip>Gerador de Plasma: 1 de Energia por segundo. Limite de 4, mais 2 por Quadro.</Tooltip>
     <Icon>structures/tau/tau_field.png</Icon>
     <Classes datatype="tokens">DowGenerator</Classes>
     <Requirements disable=""/>

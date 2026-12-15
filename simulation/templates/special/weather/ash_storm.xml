@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Tempestade de cinzas (WeatherManager): céu escuro e brasas; poucos raios, mas a visão cai muito. -->
+<Entity parent="special/weather/sandstorm">
+  <Sandstorm>
+    <Radius>95</Radius>
+    <Speed>4.0</Speed>
+    <VisionMultiplier>0.4</VisionMultiplier>
+    <WalkSpeedMultiplier>0.8</WalkSpeedMultiplier>
+    <SpreadMultiplier>1.8</SpreadMultiplier>
+    <CloudTemplate>special/weather/ash_cloud</CloudTemplate>
+    <Lightning>
+      <Templates datatype="tokens">
+        special/weather/ash_lightning_1
+        special/weather/ash_lightning_2
+        special/weather/ash_lightning_3
+      </Templates>
+      <ImpactActor>props/weather/ash_lightning_impact.xml</ImpactActor>
+      <MinInterval>4</MinInterval>
+      <MaxInterval>8</MaxInterval>
+      <TargetChance>0.25</TargetChance>
+      <Damage replace="">
+        <Crush>20</Crush>
+        <Fire>40</Fire>
+      </Damage>
+    </Lightning>
+  </Sandstorm>
+</Entity>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_scenery.py (tabelas em tools/dow/scenery.py) -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="7.2" depth="7.5"/>
+    <Height>6.6</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Escombros da colmeia</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="110" g="104" b="96"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="6.4" depth="6.8"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/scenery/scatter_07.xml</Actor>
+  </VisualActor>
+</Entity>

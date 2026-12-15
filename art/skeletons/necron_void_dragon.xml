@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (necron_void_dragon). -->
+<skeletons>
+  <standard_skeleton title="necron_void_dragon" id="necron_void_dragon">
+    <bone name="necron_void_dragon_root">
+      <bone name="necron_void_dragon_body">
+        <bone name="necron_void_dragon_wing_R">
+        </bone>
+        <bone name="necron_void_dragon_wing_L">
+        </bone>
+        <bone name="necron_void_dragon_tail1">
+          <bone name="necron_void_dragon_tail2">
+            <bone name="necron_void_dragon_tail3">
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="necron_void_dragon" target="necron_void_dragon">
+    <identifier>
+      <root>necron_void_dragon_root</root>
+    </identifier>
+    <bone name="necron_void_dragon_root">
+      <target>necron_void_dragon_root</target>
+      <bone name="necron_void_dragon_body">
+        <target>necron_void_dragon_body</target>
+        <bone name="necron_void_dragon_wing_R">
+          <target>necron_void_dragon_wing_R</target>
+        </bone>
+        <bone name="necron_void_dragon_wing_L">
+          <target>necron_void_dragon_wing_L</target>
+        </bone>
+        <bone name="necron_void_dragon_tail1">
+          <target>necron_void_dragon_tail1</target>
+          <bone name="necron_void_dragon_tail2">
+            <target>necron_void_dragon_tail2</target>
+            <bone name="necron_void_dragon_tail3">
+              <target>necron_void_dragon_tail3</target>
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

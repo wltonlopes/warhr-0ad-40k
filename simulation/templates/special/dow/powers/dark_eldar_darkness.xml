@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Eldar Negros: um véu de trevas de Commorragh: quase sem visão lá dentro, e raios violeta nos inimigos. -->
+<Entity parent="special/weather/sandstorm">
+  <Identity>
+    <Civ>dark_eldar</Civ>
+    <GenericName>Véu da Escuridão</GenericName>
+    <Icon>special/sandstorm.png</Icon>
+    <Undeletable>true</Undeletable>
+  </Identity>
+  <Ownership/>
+  <Sandstorm>
+    <Radius>60</Radius>
+    <Speed>2.0</Speed>
+    <CloudCount>6</CloudCount>
+    <CloudRing>40</CloudRing>
+    <VisionMultiplier>0.3</VisionMultiplier>
+    <WalkSpeedMultiplier>0.8</WalkSpeedMultiplier>
+    <SpreadMultiplier>2.2</SpreadMultiplier>
+    <MissionDuration>36</MissionDuration>
+    <FriendlyFire>false</FriendlyFire>
+    <CloudTemplate>special/weather/dark_cloud</CloudTemplate>
+    <Lightning>
+      <Templates datatype="tokens">
+        special/weather/dark_lightning_1
+        special/weather/dark_lightning_2
+        special/weather/dark_lightning_3
+      </Templates>
+      <ImpactActor>props/weather/dark_lightning_impact.xml</ImpactActor>
+      <MinInterval>1.5</MinInterval>
+      <MaxInterval>3.5</MaxInterval>
+      <TargetChance>0.6</TargetChance>
+      <Damage replace="">
+        <Fire>40</Fire>
+        <Poison>40</Poison>
+      </Damage>
+      <Radius>6</Radius>
+    </Lightning>
+  </Sandstorm>
+</Entity>

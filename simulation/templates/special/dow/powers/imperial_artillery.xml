@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Guarda Imperial: as coordenadas vão para as baterias Basilisk fora do mapa; os obuses chegam em arco. -->
+<Entity parent="special/orbital_saturation">
+  <Identity>
+    <Civ>imperial</Civ>
+  </Identity>
+  <OrbitalSaturation>
+    <ShellCount>26</ShellCount>
+    <Radius>42</Radius>
+    <WarningTime>5</WarningTime>
+    <Duration>11</Duration>
+    <Shell>
+      <Damage replace="">
+        <Crush>140</Crush>
+        <Fire>20</Fire>
+      </Damage>
+      <Radius>8</Radius>
+      <FriendlyFire>true</FriendlyFire>
+      <ActorName>props/units/weapons/ammo/tracer_cannon.xml</ActorName>
+      <FallHeight>140</FallHeight>
+      <FallTime>2.4</FallTime>
+      <Slant>170</Slant>
+      <ImpactActorName>props/units/explosions/large_explosion.xml</ImpactActorName>
+      <ImpactSound>attack/destruction/explode_debris.xml</ImpactSound>
+    </Shell>
+  </OrbitalSaturation>
+</Entity>

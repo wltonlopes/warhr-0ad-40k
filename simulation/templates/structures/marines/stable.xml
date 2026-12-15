@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Forja de Veículos (stable) -->
+<!-- Culto da Máquina (stable) -->
 <Entity parent="structures/rome/stable">
   <Cost>
     <BuildTime>60</BuildTime>
@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="24.1" depth="27.0"/>
-    <Height>29.8</Height>
+    <Square width="33.5" depth="21.5"/>
+    <Height>12.9</Height>
   </Footprint>
   <Obstruction>
-    <Static width="22.1" depth="25.0"/>
+    <Static width="31.5" depth="19.5"/>
   </Obstruction>
   <Health>
     <Max>2800</Max>
@@ -28,10 +28,10 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>marines</Civ>
-    <GenericName>Forja de Veículos</GenericName>
+    <GenericName>Culto da Máquina</GenericName>
     <SpecificName>Space Marines</SpecificName>
     <Tooltip>Treina veículos e andadores.</Tooltip>
-    <Icon>structures/imperial/imperial_stable.png</Icon>
+    <Icon>structures/marines/marines_machine_cult.png</Icon>
     <Classes datatype="tokens">DowStable</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -48,10 +48,10 @@
     <Bonus>10</Bonus>
   </Population>
   <StatusBars>
-    <HeightOffset>32.8</HeightOffset>
+    <HeightOffset>15.9</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/marines/stable.xml</Actor>
-    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
   </VisualActor>
 </Entity>

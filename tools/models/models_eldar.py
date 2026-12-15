@@ -63,6 +63,9 @@ for _role, (_obj, _size, _tris) in _DARK.items():
 	MODELS_ELDAR["dark_eldar_" + _role] = _kit_dark_eldar("dark_eldar_" + _role, _obj, _size, _tris)
 for _role, (_obj, _size, _tris) in _ELDAR.items():
 	MODELS_ELDAR["eldar_" + _role] = _kit_eldar("eldar_" + _role, _obj, _size, _tris)
+# Torre fina: o tronco é estreito demais para solid_ground (enterraria metade
+# da torre); o chão fica no ponto mais baixo.
+MODELS_ELDAR["dark_eldar_fortress"]["lowest_ground"] = True
 
 # Armas dos Eldar Sombrios (props do Poser, já na mão da figura):
 # rifle estilhaçador (com baioneta) e klaive (espada do Íncubo).

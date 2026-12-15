@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Pilone de Lança (at_turret) -->
+<!-- Pilone de Lança Gauss (at_turret) -->
 <Entity parent="structures/rome/tower_artillery">
   <Cost>
     <BuildTime>40</BuildTime>
@@ -28,9 +28,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>necron</Civ>
-    <GenericName>Pilone de Lança</GenericName>
+    <GenericName>Pilone de Lança Gauss</GenericName>
     <SpecificName>Necrons</SpecificName>
-    <Tooltip>Defesa contra veículos.</Tooltip>
+    <Tooltip>Pilone de Lança Gauss: raios que atravessam blindagem.</Tooltip>
     <Icon>structures/necron/necron_at_position.png</Icon>
     <Classes datatype="tokens">DowAtTurret</Classes>
     <Requirements>

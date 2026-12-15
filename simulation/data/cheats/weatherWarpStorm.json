@@ -1,0 +1,7 @@
+{
+	"Name": "clima disforme",
+	"Data": {
+		"Action": "weather",
+		"Type": "warp_storm"
+	}
+}

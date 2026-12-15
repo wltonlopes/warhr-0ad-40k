@@ -6,9 +6,6 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/dark_eldar/dark_eldar_arsenal.dae</mesh>
-			<props>
-				<prop actor="structures/dark_eldar/base_dow_arsenal.xml" attachpoint="root"/>
-			</props>
 			<textures>
 				<texture file="structural/dark_eldar/dark_eldar_arsenal.png" name="baseTex"/>
 			</textures>

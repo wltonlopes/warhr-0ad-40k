@@ -30,7 +30,7 @@
     <Civ>eldar</Civ>
     <GenericName>Coração do Mundo-Nave</GenericName>
     <SpecificName>Eldar</SpecificName>
-    <Tooltip>Estrutura suprema (Nível 3): treina a unidade suprema da facção.</Tooltip>
+    <Tooltip>Coração do Mundo-Nave (Nível 3): a estrutura suprema dos Eldar.</Tooltip>
     <Icon>structures/eldar/eldar_storehouse_light.png</Icon>
     <Classes datatype="tokens">DowSummoned DowFortress</Classes>
     <Requirements>

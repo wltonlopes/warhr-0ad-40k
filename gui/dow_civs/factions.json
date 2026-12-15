@@ -21,6 +21,7 @@
 			"Pelotão de Guardas de Cádia",
 			"Granadeiros de Krieg",
 			"Cavaleiros da Morte de Krieg",
+			"Kasrkin",
 			"Ogryns"
 		],
 		"roster": [
@@ -37,6 +38,11 @@
 			{
 				"name": "Cavaleiros da Morte de Krieg",
 				"icon": "w40k/krieg/r1c3.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Kasrkin",
+				"icon": "units/imperial/imperial_kasrkin_t.png",
 				"kind": "Esquadrão"
 			},
 			{
@@ -85,7 +91,9 @@
 		"squads": [
 			"Esquadra Tática",
 			"Esquadra de Assalto",
-			"Exterminadores"
+			"Exterminadores",
+			"Irmãs de Batalha",
+			"Serafins"
 		],
 		"roster": [
 			{
@@ -104,8 +112,18 @@
 				"kind": "Esquadrão"
 			},
 			{
+				"name": "Irmãs de Batalha",
+				"icon": "units/marines/marines_sister_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Serafins",
+				"icon": "units/marines/marines_seraphim_t.png",
+				"kind": "Esquadrão"
+			},
+			{
 				"name": "Dreadnought",
-				"icon": "w40k/imperium/dreadnought.png",
+				"icon": "units/marines/marines_dreadnought_t.png",
 				"kind": "Veículo"
 			},
 			{
@@ -165,17 +183,22 @@
 			},
 			{
 				"name": "Meganobz",
-				"icon": "w40k/orks_inf/r1c1.png",
+				"icon": "units/orks/ork_meganob_t.png",
 				"kind": "Esquadrão"
+			},
+			{
+				"name": "Wartrak",
+				"icon": "units/orks/wartrak.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Killa Kan",
+				"icon": "units/orks/ork_killa_kan_t.png",
+				"kind": "Veículo"
 			},
 			{
 				"name": "Deff Dread",
 				"icon": "w40k/orks_veh/r3c1.png",
-				"kind": "Veículo"
-			},
-			{
-				"name": "Vagão Saqueado",
-				"icon": "w40k/orks_veh/r1c2.png",
 				"kind": "Veículo"
 			},
 			{
@@ -395,7 +418,7 @@
 				"desc": "As estruturas se erguem sozinhas (devagar, mas sem construtor)."
 			}
 		],
-		"builder": "Construtor Canóptico",
+		"builder": "Escaravelho Construtor",
 		"mode": "build",
 		"squads": [
 			"Falange de Guerreiros",
@@ -427,6 +450,11 @@
 			{
 				"name": "Aranha Canóptica",
 				"icon": "w40k/necrons/r2c2.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Destruidor Pesado",
+				"icon": "w40k/necrons/r3c0.png",
 				"kind": "Veículo"
 			},
 			{
@@ -492,6 +520,11 @@
 			{
 				"name": "Traje Broadside",
 				"icon": "w40k/tau/r2c2.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Tanque Andador",
+				"icon": "w40k/tau/walker_tank.png",
 				"kind": "Veículo"
 			},
 			{

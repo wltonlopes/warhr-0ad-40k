@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Torre do Bem Maior (fortress) -->
+<!-- Centro de Coalizão (fortress) -->
 <Entity parent="structures/rome/fortress">
   <Cost>
     <BuildTime>120</BuildTime>
@@ -28,9 +28,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>tau</Civ>
-    <GenericName>Torre do Bem Maior</GenericName>
+    <GenericName>Centro de Coalizão</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Estrutura suprema (Nível 3): treina a unidade suprema da facção.</Tooltip>
+    <Tooltip>Centro de Coalizão (Nível 3): reúne as castas e treina o Shas'O.</Tooltip>
     <Icon>structures/tau/tau_arsenal.png</Icon>
     <Classes datatype="tokens">DowFortress</Classes>
     <Requirements>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Câmara Canóptica (stable) -->
+<!-- Núcleo de Invocação Maior (stable) -->
 <Entity parent="structures/rome/stable">
   <Cost>
     <BuildTime>60</BuildTime>
@@ -28,9 +28,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>necron</Civ>
-    <GenericName>Câmara Canóptica</GenericName>
+    <GenericName>Núcleo de Invocação Maior</GenericName>
     <SpecificName>Necrons</SpecificName>
-    <Tooltip>Treina veículos e andadores.</Tooltip>
+    <Tooltip>Núcleo de Invocação Maior (Nível 2): desperta as tropas fortes: Imortais, Destruidores Skorpekh, Destruidores Pesados e a Aranha Canóptica.</Tooltip>
     <Icon>structures/necron/necron_stable.png</Icon>
     <Classes datatype="tokens">DowStable</Classes>
     <Requirements disable=""/>
@@ -40,7 +40,10 @@
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">
+      units/necron/squad_skorpekh
+      units/necron/squad_immortals
       units/necron/tomb_spyder
+      units/necron/destroyer
     </Entities>
   </Trainer>
   <Population>

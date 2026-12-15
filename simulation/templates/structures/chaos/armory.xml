@@ -30,7 +30,7 @@
     <Civ>chaos</Civ>
     <GenericName>Armaria do Caos</GenericName>
     <SpecificName>Caos</SpecificName>
-    <Tooltip>Pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2.</Tooltip>
+    <Tooltip>Pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Fogo Infernal da Frota Negra.</Tooltip>
     <Icon>structures/chaos/chaos_forge.png</Icon>
     <Classes datatype="tokens">DowArmory DowSummoned DowArmory</Classes>
     <Requirements disable=""/>
@@ -52,6 +52,17 @@
     </Technologies>
   </Researcher>
   <Trainer disable=""/>
+  <AirSupportProvider>
+    <special_1>
+      <Cooldown>170</Cooldown>
+      <Template>special/dow/powers/chaos_hellfire</Template>
+      <Mission>orbital_saturation</Mission>
+      <RequiredTechnology>phase_town</RequiredTechnology>
+      <Icon>special/chaos_hellfire.png</Icon>
+      <Name>Fogo Infernal da Frota Negra</Name>
+      <Tooltip>A Frota Negra em órbita despeja fogo infernal sobre a área: projéteis vermelhos que incendeiam tudo, inclusive os seus.</Tooltip>
+    </special_1>
+  </AirSupportProvider>
   <StatusBars>
     <HeightOffset>16.4</HeightOffset>
   </StatusBars>

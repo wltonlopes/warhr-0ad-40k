@@ -1,0 +1,7 @@
+{
+	"Name": "clima tempestade",
+	"Data": {
+		"Action": "weather",
+		"Type": "sandstorm"
+	}
+}

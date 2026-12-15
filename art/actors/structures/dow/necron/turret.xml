@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Pilone Gauss -->
+<!-- Torre Gauss -->
 <actor version="1">
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/necron/necron_sentry_tower.dae</mesh>
-			<props>
-				<prop actor="structures/necron/base_sentry_tower.xml" attachpoint="root"/>
-			</props>
 			<textures>
 				<texture file="structural/necron/necron_sentry_tower.png" name="baseTex"/>
 			</textures>

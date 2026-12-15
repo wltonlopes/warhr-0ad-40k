@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Obelisco Vigia: ponto estratégico fortificado. -->
+<!-- Obelisco: ponto estratégico fortificado. -->
 <Entity parent="template_dow_listening_post">
   <Attack>
     <Ranged>
@@ -44,7 +44,7 @@
   </Sound>
   <Identity>
     <Civ>necron</Civ>
-    <GenericName>Obelisco Vigia</GenericName>
+    <GenericName>Obelisco</GenericName>
     <SpecificName>Necrons</SpecificName>
     <Icon>structures/necron/necron_comms_centre.png</Icon>
   </Identity>

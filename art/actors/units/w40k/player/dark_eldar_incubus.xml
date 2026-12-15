@@ -4,7 +4,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/sword_2h/relax.xml">
+		<variant file="biped/rt/dark_eldar_incubus/blade_1h/relax.xml">
 			<mesh>skeletal/dark_eldar/dark_eldar_incubus.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/dark_eldar_klaive.xml" attachpoint="weapon_R"/>
@@ -16,18 +16,22 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/sword_2h/ready.xml" name="ready"/>
-		<variant file="biped/attack_capture.xml"/>
-		<variant file="biped/build.xml"/>
-		<variant file="biped/death_infantry.xml"/>
-		<variant file="biped/jump_infantry.xml"/>
+		<variant file="biped/rt/dark_eldar_incubus/blade_1h/ready.xml" name="ready"/>
+		<variant file="biped/rt/dark_eldar_incubus/attack_capture.xml"/>
+		<variant file="biped/rt/dark_eldar_incubus/build.xml"/>
+		<variant file="biped/rt/dark_eldar_incubus/death_infantry.xml"/>
+		<variant file="biped/rt/dark_eldar_incubus/jump_infantry.xml"/>
 	</group>
 	<group>
 		<variant frequency="1" name="fps_visible"/>
 		<variant frequency="0" name="fps_hidden">
 			<mesh>skeletal/fps_hidden/dark_eldar_dark_eldar_incubus_hidden.dae</mesh>
 			<props>
+				<prop actor="" attachpoint="ammo"/>
+				<prop actor="" attachpoint="shield"/>
+				<prop actor="" attachpoint="shield_arm"/>
 				<prop actor="" attachpoint="weapon_R"/>
+				<prop actor="" attachpoint="weapon_bow"/>
 			</props>
 		</variant>
 	</group>

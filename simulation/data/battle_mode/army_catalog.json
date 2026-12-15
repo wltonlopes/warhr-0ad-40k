@@ -43,6 +43,12 @@
 				"Max": 8
 			},
 			{
+				"Template": "units/imperial/squad_kasrkin",
+				"Category": "infantry",
+				"Cost": 173,
+				"Max": 8
+			},
+			{
 				"Template": "units/imperial/squad_ogryn",
 				"Category": "infantry",
 				"Cost": 160,
@@ -78,6 +84,18 @@
 				"Template": "units/marines/squad_terminator",
 				"Category": "infantry",
 				"Cost": 260,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines/squad_sisters",
+				"Category": "infantry",
+				"Cost": 133,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines/squad_seraphim",
+				"Category": "infantry",
+				"Cost": 146,
 				"Max": 8
 			},
 			{
@@ -119,6 +137,18 @@
 				"Max": 8
 			},
 			{
+				"Template": "units/orks/wartrak",
+				"Category": "armor",
+				"Cost": 166,
+				"Max": 4
+			},
+			{
+				"Template": "units/orks/killa_kan",
+				"Category": "armor",
+				"Cost": 180,
+				"Max": 4
+			},
+			{
 				"Template": "units/orks/deff_dread",
 				"Category": "armor",
 				"Cost": 213,
@@ -127,7 +157,13 @@
 			{
 				"Template": "units/orks/looted_wagon",
 				"Category": "armor",
-				"Cost": 240,
+				"Cost": 246,
+				"Max": 4
+			},
+			{
+				"Template": "units/orks/squigoth",
+				"Category": "armor",
+				"Cost": 270,
 				"Max": 4
 			}
 		],
@@ -269,6 +305,12 @@
 				"Category": "armor",
 				"Cost": 220,
 				"Max": 4
+			},
+			{
+				"Template": "units/necron/destroyer",
+				"Category": "armor",
+				"Cost": 200,
+				"Max": 4
 			}
 		],
 		"tau": [
@@ -306,6 +348,12 @@
 				"Template": "units/tau/battlesuit",
 				"Category": "armor",
 				"Cost": 266,
+				"Max": 4
+			},
+			{
+				"Template": "units/tau/walker_tank",
+				"Category": "armor",
+				"Cost": 280,
 				"Max": 4
 			}
 		]

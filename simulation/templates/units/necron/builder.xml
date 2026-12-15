@@ -1,29 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Construtor Canóptico: Desperta as estruturas da rocha. -->
+<!-- Escaravelho Construtor: Escaravelho canóptico: desperta as estruturas da rocha. -->
 <Entity parent="template_unit_support_civilian">
   <Attack replace="">
-    <Ranged>
-      <AttackName>Esfolador gauss</AttackName>
+    <Melee>
+      <AttackName>Mandíbulas</AttackName>
       <Damage>
-        <Pierce>8</Pierce>
+        <Hack>10</Hack>
       </Damage>
-      <MaxRange>50</MaxRange>
-      <MinRange>0</MinRange>
-      <PrepareTime>300</PrepareTime>
-      <RepeatTime>1300</RepeatTime>
-      <Projectile>
-        <ActorName>props/units/weapons/ammo/gauss_bolt.xml</ActorName>
-        <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
-        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
-        <Speed>280</Speed>
-        <Spread>1.4</Spread>
-        <Gravity>9.81</Gravity>
-        <FriendlyFire>false</FriendlyFire>
-        <LaunchPoint y="2.2"/>
-      </Projectile>
-      <PreferredClasses datatype="tokens">Human</PreferredClasses>
-    </Ranged>
+      <MaxRange>4.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+    </Melee>
   </Attack>
   <Cost>
     <Population>1</Population>
@@ -59,9 +47,9 @@
   </Health>
   <Identity>
     <Civ>necron</Civ>
-    <GenericName>Construtor Canóptico</GenericName>
+    <GenericName>Escaravelho Construtor</GenericName>
     <SpecificName>Necrons</SpecificName>
-    <Tooltip>Desperta as estruturas da rocha.</Tooltip>
+    <Tooltip>Escaravelho canóptico: desperta as estruturas da rocha.</Tooltip>
     <Icon>w40k/necrons/r2c0.png</Icon>
     <Classes datatype="tokens">Necron</Classes>
     <Classes datatype="tokens">Worker DowBuilder</Classes>
@@ -79,8 +67,13 @@
   </Resistance>
   <Sound>
     <SoundGroups>
-      <attack_ranged>attack/weapon/w40k/gauss.xml</attack_ranged>
-      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+      <select>voice/w40k/scarab/select.xml</select>
+      <order_walk>voice/w40k/scarab/walk.xml</order_walk>
+      <order_garrison>voice/w40k/scarab/walk.xml</order_garrison>
+      <order_attack>voice/w40k/scarab/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/scarab/attack.xml</order_attack_move>
+      <order_build>voice/w40k/scarab/build.xml</order_build>
+      <order_repair>voice/w40k/scarab/build.xml</order_repair>
     </SoundGroups>
   </Sound>
   <UnitMotion>
@@ -92,6 +85,6 @@
   </Vision>
   <ResourceGatherer disable=""/>
   <VisualActor>
-    <Actor>units/w40k/necron/warrior.xml</Actor>
+    <Actor>units/necron/scarab.xml</Actor>
   </VisualActor>
 </Entity>

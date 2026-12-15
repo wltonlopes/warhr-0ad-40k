@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Posto de Vigília Eldar -->
+<!-- Santuário de Escuta -->
 <actor version="1">
 	<castshadow/>
 	<group>

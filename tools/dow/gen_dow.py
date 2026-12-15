@@ -34,6 +34,7 @@ MODS = os.path.dirname(MOD)
 W40K = os.path.join(MODS, "40k_wars")
 sys.path.insert(0, HERE)
 import factions as F  # noqa: E402
+import gen_powers  # noqa: E402
 
 MARK = "Gerado por tools/dow/gen_dow.py"
 HEADER = "<!-- %s: mude as tabelas em tools/dow/factions.py e rode de novo. -->\n" % MARK
@@ -132,7 +133,12 @@ CAPTURE = ('    <Capture>\n      <AttackName>Capturar</AttackName>\n      <Captu
 
 
 def portrait(rel):
-	"""Copia um retrato pintado do 40k_wars (128 x 128) para session/portraits/w40k/."""
+	"""Copia um retrato pintado do 40k_wars (128 x 128) para session/portraits/w40k/.
+	"units/<civ>/<malha>.png": retrato do próprio modelo (tools/models/render_icons.py), usado como está."""
+	if rel.startswith("units/"):
+		if not os.path.isfile(os.path.join(MOD, "art/textures/ui/session/portraits", rel)):
+			sys.exit("retrato não encontrado: %s (rode tools/models/render_icons.py)" % rel)
+		return rel
 	src = os.path.join(W40K, "art/textures/ui/wh40k/portraits", rel)
 	dst = os.path.join(MOD, "art/textures/ui/session/portraits", F.P40, rel)
 	if os.path.isfile(src) and not os.path.isfile(dst):
@@ -142,6 +148,42 @@ def portrait(rel):
 
 
 # ------------------------------------------------------------- unidades
+VOICE_GROUPS = [("select", "select"), ("order_walk", "walk"), ("order_garrison", "walk"), ("order_attack", "attack"),
+	("order_attack_move", "attack")]
+
+
+def voice(civ, key):
+	"""Voz da unidade (factions.VOICES; arquivos de tools/audio/gen_voices.py)."""
+	table = F.VOICES[civ]
+	return table.get(key, table["_"])
+
+
+def voice_sounds(name, builder=False):
+	"""Linhas <SoundGroups> da voz `name`: seleção e ordens (e obra, para o construtor)."""
+	groups = VOICE_GROUPS + ([("order_build", "build"), ("order_repair", "build")] if builder else [])
+	out = ""
+	for tag, group in groups:
+		for ph in ("male", "female") if "{phenotype}" in name else (None,):
+			path = "audio/voice/w40k/%s/%s.xml" % (name.replace("{phenotype}", ph) if ph else name, group)
+			if not os.path.isfile(os.path.join(MOD, path)):
+				sys.exit("voz sem o grupo %s (rode tools/audio/gen_voices.py)" % path)
+		out += "      <%s>voice/w40k/%s/%s.xml</%s>\n" % (tag, name, group, tag)
+	return out
+
+
+def add_voice(path, name):
+	"""Põe a voz num template já gravado (veículos e aeronaves de gen_civs.py)."""
+	full = os.path.join(MOD, "simulation/templates", path + ".xml")
+	text = open(full, encoding="utf-8").read()
+	if "<SoundGroups>\n" in text:
+		text = text.replace("<SoundGroups>\n", "<SoundGroups>\n" + voice_sounds(name), 1)
+	else:
+		# O último </Entity> (a Resistance também tem um <Entity> dentro).
+		head, tail = text.rsplit("</Entity>", 1)
+		text = head + "  <Sound>\n    <SoundGroups>\n%s    </SoundGroups>\n  </Sound>\n</Entity>" % voice_sounds(name) + tail
+	write("simulation/templates/" + path + ".xml", text)
+
+
 def unit_template(civ, key, u, f, role="soldier"):
 	"""role: soldier (base dos esquadrões), hero, vehicle, builder."""
 	kind = u["kind"]
@@ -152,7 +194,7 @@ def unit_template(civ, key, u, f, role="soldier"):
 	elif kind == "cavalry":
 		parent = "template_unit_champion_cavalry_archer" if u["ranged"] else "template_unit_champion_cavalry_swordsman"
 	else:
-		parent = "template_unit_champion_infantry_archer" if u["ranged"] else "template_unit_champion_infantry_swordsman"
+		parent = "template_unit_champion_infantry_archer" if u["ranged"] and not u.get("charge") else "template_unit_champion_infantry_swordsman"
 	attack = (ranged_xml(u["ranged"]) if u["ranged"] else "") + (melee_xml(u["melee"]) if u["melee"] else "")
 	if role in ("soldier", "hero") and kind in ("infantry", "cavalry"):
 		attack += CAPTURE
@@ -161,6 +203,8 @@ def unit_template(civ, key, u, f, role="soldier"):
 		classes = ["-Human", "-Organic", "Vehicle", "Mechanical", "Walker" if kind == "walker" else "Tank"]
 	if civ in ("necron",):
 		classes.append("Necron")
+	if u.get("heal"):
+		classes.append("Healer")
 	h, p, c = u["armor"]
 	snd = F.SND[u["ranged"]["snd"]] if u["ranged"] else None
 	out = XML + HEADER + "<!-- %s%s -->\n<Entity parent=\"%s\">\n" % (escape(u["name"]), (": " + escape(u["desc"])) if u["desc"] else "", parent)
@@ -169,6 +213,9 @@ def unit_template(civ, key, u, f, role="soldier"):
 	out += "  <Health>\n    <Max>%d</Max>\n%s  </Health>\n" % (u["hp"], "    <RegenRate>%s</RegenRate>\n" % u["regen"] if u["regen"] else "")
 	out += "  <Identity>\n    <Civ>%s</Civ>\n    <GenericName>%s</GenericName>\n    <SpecificName>%s</SpecificName>\n" % (
 		civ, escape(u["name"]), escape(f["name"]))
+	speech = voice(civ, key)
+	if "{phenotype}" in speech:
+		out += '    <Phenotype datatype="tokens">male female</Phenotype>\n'
 	if u["desc"]:
 		out += "    <Tooltip>%s</Tooltip>\n" % escape(u["desc"])
 	out += "    <Icon>%s</Icon>\n" % portrait(u["portrait"])
@@ -180,13 +227,22 @@ def unit_template(civ, key, u, f, role="soldier"):
 	out += "  </Identity>\n"
 	out += ('  <Resistance>\n    <Entity>\n      <Damage replace="">\n        <Hack>%d</Hack>\n        <Pierce>%d</Pierce>\n        <Crush>%d</Crush>\n'
 		"        <Fire>%d</Fire>\n        <Poison>%d</Poison>\n      </Damage>\n    </Entity>\n  </Resistance>\n") % (h, p, c, c, 10 if kind not in ("infantry", "cavalry") or civ == "necron" else 0)
+	out += "  <Sound>\n    <SoundGroups>\n%s" % voice_sounds(speech, role == "builder")
 	if snd:
-		out += "  <Sound>\n    <SoundGroups>\n      <attack_ranged>%s</attack_ranged>\n      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>\n    </SoundGroups>\n  </Sound>\n" % snd
+		out += "      <attack_ranged>%s</attack_ranged>\n      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>\n" % snd
+	out += "    </SoundGroups>\n  </Sound>\n"
 	out += "  <UnitMotion>\n    <WalkSpeed>%s</WalkSpeed>\n    <RunMultiplier>1.6</RunMultiplier>\n%s  </UnitMotion>\n" % (
 		u["speed"], "    <PassabilityClass>large</PassabilityClass>\n" if kind not in ("infantry", "cavalry") else "")
+	if u.get("charge"):
+		# Atira correndo até o corpo a corpo (simulation/components/ChargeFire.js).
+		out += "  <ChargeFire>\n    <RepeatTime>%d</RepeatTime>\n    <MinRange>%s</MinRange>\n  </ChargeFire>\n" % u["charge"]
 	out += "  <Vision>\n    <Range>%d</Range>\n  </Vision>\n" % (u["vision"] + (20 if kind != "infantry" else 0))
 	if role == "builder":
 		out += '  <ResourceGatherer disable=""/>\n'
+	if u.get("heal"):
+		out += ("  <Heal>\n    <Range>%s</Range>\n    <Health>%s</Health>\n    <Interval>%d</Interval>\n"
+			'    <UnhealableClasses datatype="tokens">Mechanical</UnhealableClasses>\n'
+			'    <HealableClasses datatype="tokens">Organic</HealableClasses>\n  </Heal>\n') % u["heal"]
 	out += "  <VisualActor>\n    <Actor>%s</Actor>\n  </VisualActor>\n</Entity>\n" % u["model"]
 	return out
 
@@ -266,7 +322,7 @@ def gen_units(civ, f):
 		# hq e barracks como antes; outro prédio (cavalaria no Comando
 		# Mecanizado) treina o esquadrão ele mesmo
 		trains.setdefault(s["at"] if s["at"] not in ("hq",) else "hq", []).append(base + name)
-		if s["at"] == "hq":
+		if s["at"] == "hq" and not s.get("hq_only"):
 			trains["barracks"].append(base + name)
 	# Veículos e andadores.
 	for name, v in list(f["vehicles"].items()) + list(f["relic"].items()):
@@ -292,8 +348,8 @@ def gen_units(civ, f):
 		trains.setdefault(h.get("at", "hq"), []).append(base + "hero_" + name)
 	# Construtor.
 	b = units[f["builder"]]
-	text = unit_template(civ, "builder", b, f, "builder")
-	builds = "".join("      structures/%s/%s\n" % (civ, r) for r in F.ROLES)
+	text = unit_template(civ, f["builder"], b, f, "builder")
+	builds = "".join("      structures/%s/%s\n" % (civ, r) for r in roles_of(f))
 	text = text.replace("  <Auras disable=\"\"/>\n", cost_xml(60, 0, 1, 15) +
 		'  <Builder>\n    <Rate>1.0</Rate>\n    <Entities datatype="tokens" replace="">\n%s    </Entities>\n  </Builder>\n' % builds +
 		"  <TrainingRestrictions>\n    <Category>Worker</Category>\n  </TrainingRestrictions>\n  <Auras disable=\"\"/>\n", 1)
@@ -305,12 +361,29 @@ def gen_units(civ, f):
 		G["vehicles"](civ, {k: G["IMPERIAL"]["vehicles"][k] for k in f["turret_vehicles"]})
 		G["aircraft"](civ, {k: G["IMPERIAL"]["aircraft"][k] for k in f.get("aircraft", [])})
 		for k in f["turret_vehicles"] + f.get("aircraft", []):
+			add_voice(base + k, F.VOICES[civ].get("vehicles", F.VOICES[civ]["_"]))
 			trains.setdefault(f.get("vehicle_at", {}).get(k, "stable"), []).append(base + k)
+	# Aeronave própria da facção (mesmo gerador da Valkyrie, outra tabela).
+	for k, a in f.get("own_aircraft", {}).items():
+		spec = dict(a)
+		args, ammo, kw = spec.pop("weapon")
+		spec["attack"] = lambda args=args, ammo=ammo, kw=kw: G["ranged"](*args, **dict(G[ammo], **kw))
+		G["aircraft"](civ, {k: spec})
+		add_voice(base + k, F.VOICES[civ].get("vehicles", F.VOICES[civ]["_"]))
+		trains.setdefault(spec.get("at", "stable"), []).append(base + k)
 	return trains
 
 
 # ------------------------------------------------------------ estruturas
+def roles_of(f):
+	"""Prédios da facção: todos os de F.ROLES, ou só os de f["roles"]."""
+	return f.get("roles", F.ROLES)
+
+
 def kit_model(civ, f, role):
+	# Modelo próprio da facção (tools/models/tripo_structures.py): usado como está.
+	if role in f.get("structures", {}):
+		return f["structures"][role]
 	model = f.get("models", {}).get(role, F.ROLE_MODEL[role])
 	name = "%s_%s" % (f["kit"], model)
 	if name not in REPORT:
@@ -371,26 +444,14 @@ def faction_texture(civ, f, model, src):
 
 STRUCT_ACTOR = XML + "%s<!-- %s -->\n<actor version=\"1\">\n\t<castshadow/>\n\t<group>\n\t\t<variant frequency=\"1\" name=\"Base\">\n\t\t\t<mesh>%s</mesh>\n%s\t\t\t<textures>\n\t\t\t\t<texture file=\"%s\" name=\"baseTex\"/>\n\t\t\t</textures>\n\t\t</variant>\n\t</group>\n\t<group>\n\t\t<variant frequency=\"1\" name=\"alive\"/>\n\t\t<variant name=\"death\">\n\t\t\t<props>\n\t\t\t\t<prop actor=\"particle/destruction_smoke_med.xml\" attachpoint=\"root\"/>\n\t\t\t\t<prop actor=\"particle/destruction_dust_med.xml\" attachpoint=\"root\"/>\n\t\t\t\t<prop actor=\"particle/exp_big.xml\" attachpoint=\"root\"/>\n\t\t\t</props>\n\t\t</variant>\n\t</group>\n\t<material>player_trans.xml</material>\n</actor>\n"
 
-PLINTHS = {"eldar": ((214, 216, 214), (172, 176, 178), (120, 190, 235)), "dark_eldar": ((70, 64, 78), (40, 36, 46), (150, 60, 90)),
-	"chaos": ((92, 70, 62), (54, 38, 34), (170, 50, 30)), "orks": ((120, 104, 80), (80, 64, 48), None), "marines": ((140, 146, 156), (100, 104, 112), None)}
-
 
 def struct_actor(civ, f, role):
 	model = kit_model(civ, f, role)
 	r = REPORT[model]
-	tex = faction_texture(civ, f, model, r["texture"])
-	w, d, _ = box(model)
-	if civ not in ("imperial", "necron", "tau"):
-		if civ in PLINTHS:
-			plinth_png = os.path.join(MOD, "art/textures/skins/structural/%s/base.png" % civ)
-			if not os.path.isfile(plinth_png) or f.get("lighten"):
-				G["plinth_texture"](civ, PLINTHS[civ])
-		G["plinth"](civ, "dow_" + role, f["names"][role], w + 1.0, d + 1.0)
-		props = '\t\t\t<props>\n\t\t\t\t<prop actor="structures/%s/base_dow_%s.xml" attachpoint="root"/>\n\t\t\t</props>\n' % (civ, role)
-	else:
-		base = model.split("_", 1)[1]
-		has = os.path.isfile(os.path.join(MOD, "art/actors/structures/%s/base_%s.xml" % (civ, base)))
-		props = '\t\t\t<props>\n\t\t\t\t<prop actor="structures/%s/base_%s.xml" attachpoint="root"/>\n\t\t\t</props>\n' % (civ, base) if has else ""
+	tex = r["texture"] if role in f.get("structures", {}) else faction_texture(civ, f, model, r["texture"])
+	# Sem base (pedestal) embaixo: a malha já sai com o chão na base sólida
+	# do prédio (export_models.solid_ground), encostada no terreno.
+	props = ""
 	write("art/actors/structures/dow/%s/%s.xml" % (civ, role), STRUCT_ACTOR % (HEADER, escape(f["names"][role]), r["mesh"], props, tex))
 	return "structures/dow/%s/%s.xml" % (civ, role), model
 
@@ -401,6 +462,12 @@ def box(model):
 
 
 def struct_icon(civ, f, model):
+	if model in f.get("structures", {}).values():
+		# Retrato de tools/models/render_icons.py.
+		rel = "structures/%s/%s.png" % (civ, model)
+		if os.path.isfile(os.path.join(MOD, "art/textures/ui/session/portraits", rel)):
+			return rel
+		return "emblems/emblem_%s.png" % civ
 	kit = f["kit"]
 	rel = "structures/%s/%s.png" % (kit, model)
 	if os.path.isfile(os.path.join(MOD, "art/textures/ui/session/portraits", rel)):
@@ -430,12 +497,14 @@ TURRETS = {
 
 PARENTS = dict(hq="structures/rome/civil_centre", barracks="structures/rome/barracks", generator="structures/rome/field",
 	thermo="structures/rome/field", armory="structures/rome/forge", stable="structures/rome/stable", arsenal="structures/rome/arsenal",
-	turret="structures/rome/sentry_tower", at_turret="structures/rome/tower_artillery", fortress="structures/rome/fortress")
+	turret="structures/rome/sentry_tower", at_turret="structures/rome/tower_artillery", fortress="structures/rome/fortress",
+	banner="structures/rome/sentry_tower")
 COSTS = dict(hq=(1200, 400, 150), barracks=(250, 0, 45), generator=(80, 0, 30), thermo=(200, 100, 60), armory=(200, 0, 45),
-	stable=(250, 100, 60), arsenal=(300, 150, 60), turret=(100, 30, 30), at_turret=(150, 80, 40), fortress=(500, 400, 120))
-HP = dict(hq=5000, barracks=2500, generator=900, thermo=1600, armory=2000, stable=2800, arsenal=2600, turret=900, at_turret=1000, fortress=6000)
+	stable=(250, 100, 60), arsenal=(300, 150, 60), turret=(100, 30, 30), at_turret=(150, 80, 40), fortress=(500, 400, 120),
+	banner=(220, 60, 40))
+HP = dict(hq=5000, barracks=2500, generator=900, thermo=1600, armory=2000, stable=2800, arsenal=2600, turret=900, at_turret=1000, fortress=6000, banner=1800)
 TIER = dict(stable=1, arsenal=2, thermo=2, at_turret=2, fortress=3)
-POP = dict(hq=40, barracks=20, stable=10, arsenal=20, fortress=30)
+POP = dict(hq=40, barracks=20, stable=10, arsenal=20, fortress=30, banner=10)
 FORGE = '''  <Researcher>
     <Technologies datatype="tokens" replace="">
       soldier_attack_ranged_01
@@ -455,30 +524,62 @@ FORGE = '''  <Researcher>
 '''
 
 
+# Prédios com poderes especiais e o nível que os libera.
+POWER_TECH = {"barracks": None, "armory": "phase_town", "stable": "phase_town", "arsenal": "phase_city", "banner": "phase_city",
+	"fortress": "phase_town"}
+# Bombardeio: bombas por passagem e comprimento do tapete (m), se o poder não disser.
+BOMBER_DEFAULT = (10, 60)
+
+
 def powers_xml(civ, f, where):
+	"""Poderes (AirSupportProvider) do prédio `where`. Cada poder:
+	(tipo, recarga, template, nome, descrição, esquadrões[, missão[, ícone[, bombas, comprimento]]]).
+	tipo special_N roda a `missão` com o próprio template (tools/dow/gen_powers.py);
+	ícone: chave do ícone tingido special/<civ>_<chave>.png."""
 	items = f["powers"].get(where, [])
 	if not items:
 		return ""
 	out = "  <AirSupportProvider>\n"
-	for kind, cd, template, name, tip, squads in items:
+	for item in items:
+		kind, cd, template, name, tip, squads = item[:6]
+		mission = item[6] if len(item) > 6 and item[6] else None
+		icon = item[7] if len(item) > 7 else None
 		out += "    <%s>\n      <Cooldown>%d</Cooldown>\n      <Template>%s</Template>\n" % (kind, cd, template)
+		if mission:
+			out += "      <Mission>%s</Mission>\n" % mission
+		if (mission or kind) == "strategic_bomber":
+			count, length = item[8:10] if len(item) > 9 else BOMBER_DEFAULT
+			out += "      <BombCount>%d</BombCount>\n      <BombingLength>%d</BombingLength>\n" % (count, length)
 		if squads:
 			out += '      <Battalion datatype="tokens">%s</Battalion>\n' % " ".join("units/%s/%s" % (civ, s) for s in squads)
 			if kind == "tunnel":
 				out += "      <MinDistanceFromEnemyStructures>40</MinDistanceFromEnemyStructures>\n"
-		if where == "arsenal":
-			out += "      <RequiredTechnology>phase_city</RequiredTechnology>\n"
+		if POWER_TECH.get(where):
+			out += "      <RequiredTechnology>%s</RequiredTechnology>\n" % POWER_TECH[where]
+		if icon:
+			out += "      <Icon>%s</Icon>\n" % gen_powers.gen_icon(civ, icon, mission or kind)
 		out += "      <Name>%s</Name>\n      <Tooltip>%s</Tooltip>\n    </%s>\n" % (escape(name), escape(tip), kind)
 	return out + "  </AirSupportProvider>\n"
+
+
+def powers_note(f, role):
+	"""Frase do tooltip do prédio sobre os poderes novos (arsenal e caserna já falam deles)."""
+	items = f["powers"].get(role, []) if role in ("armory", "stable") else []
+	if not items:
+		return ""
+	return " Poder especial (Nível 2): %s." % ", ".join(item[3] for item in items)
 
 
 def gen_structures(civ, f, trains):
 	mode = f["mode"]
 	auto = f.get("autobuild", 1.6 if mode == "summon" else 0.3)
-	for role in F.ROLES:
+	lost = [r for r, units in trains.items() if units and r not in roles_of(f)]
+	if lost:
+		sys.exit("%s: unidades treinadas em prédios que a facção não tem: %s" % (civ, lost))
+	for role in roles_of(f):
 		actor, model = struct_actor(civ, f, role)
 		w, d, h = box(model)
-		req, en, time = COSTS[role]
+		req, en, time = f.get("costs", {}).get(role, COSTS[role])
 		if mode == "summon":
 			time = int(time * 0.8)
 		name = f["names"][role]
@@ -494,6 +595,7 @@ def gen_structures(civ, f, trains):
 			"turret": "Defesa contra infantaria.",
 			"at_turret": "Defesa contra veículos.",
 			"fortress": "Estrutura suprema (Nível 3): treina a unidade suprema da facção.",
+			"banner": "Estandarte: atira na infantaria que chega perto e dá +10 de população. É a estrutura de nível (exigida pelo Nível 3) e libera o poder especial da facção (Nível 3).",
 		}[role]
 		tooltip = f.get("tooltips", {}).get(role, tooltip)
 		if role == "hq":
@@ -507,7 +609,7 @@ def gen_structures(civ, f, trains):
 		elif role in ("generator", "thermo"):
 			extra += ('  <ResourceSupply disable=""/>\n'
 				'  <ResourceTrickle>\n    <Rates>\n      <energy>%s</energy>\n    </Rates>\n    <Interval>1000</Interval>\n  </ResourceTrickle>\n') % (
-				"1.0" if role == "generator" else "3.0")
+				"%.1f" % f.get("energy", 1.0) if role == "generator" else "3.0")
 		elif role == "armory":
 			classes += ["DowArmory"]
 			extra += FORGE
@@ -515,6 +617,10 @@ def gen_structures(civ, f, trains):
 			extra += '  <Researcher>\n    <Technologies datatype="tokens" replace=""/>\n  </Researcher>\n'
 		elif role == "arsenal":
 			classes += ["DowTierBuilding"]
+		elif role == "banner":
+			classes += ["DowTierBuilding"]
+			am, sn, _, _ = TURRETS[civ]
+			extra += tower_attack("Big shootas", 65, 700, am, sn, (2, 4), Pierce=10, Crush=2) + '  <GarrisonHolder>\n    <Max>3</Max>\n  </GarrisonHolder>\n  <Upgrade disable=""/>\n'
 		elif role == "turret":
 			am, sn, _, _ = TURRETS[civ]
 			extra += tower_attack("Arma pesada", 70, 600, am, sn, (2, 4), Pierce=12, Crush=2) + '  <GarrisonHolder>\n    <Max>2</Max>\n  </GarrisonHolder>\n  <Upgrade disable=""/>\n'
@@ -527,13 +633,14 @@ def gen_structures(civ, f, trains):
 			extra += "  <GarrisonHolder>\n    <Max>10</Max>\n  </GarrisonHolder>\n"
 		if role in trains:
 			extra += '  <Trainer>\n    <Entities datatype="tokens" replace="">\n%s    </Entities>\n  </Trainer>\n' % "".join("      %s\n" % t for t in trains[role])
-		elif role not in ("turret", "at_turret", "generator", "thermo"):
+		elif role not in ("turret", "at_turret", "generator", "thermo", "banner"):
 			extra += '  <Trainer disable=""/>\n'
 		if role in POP:
 			extra += "  <Population>\n    <Bonus>%d</Bonus>\n  </Population>\n" % POP[role]
-		if role in ("barracks", "arsenal"):
+		if role in POWER_TECH:
 			extra += powers_xml(civ, f, role)
-		tier = TIER.get(role, 1)
+			tooltip += powers_note(f, role)
+		tier = f.get("tiers", {}).get(role, TIER.get(role, 1))
 		out = XML + HEADER + "<!-- %s (%s) -->\n<Entity parent=\"%s\">\n" % (escape(name), role, PARENTS[role])
 		out += cost_xml(req, en, None, time)
 		out += ('  <Footprint replace="">\n    <Square width="%.1f" depth="%.1f"/>\n    <Height>%.1f</Height>\n  </Footprint>\n'
@@ -793,6 +900,10 @@ def main():
 	battle_catalog()
 	grid_data()
 	print("arquivos gravados:", len(written))
+	# Por último: as animações bípedes ajustadas a cada malha (os actors
+	# acabaram de ser escritos com as variantes originais).
+	import subprocess
+	subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "animation", "retarget_actors.py")], check=True)
 
 
 if __name__ == "__main__":

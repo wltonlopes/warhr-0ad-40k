@@ -16,12 +16,12 @@
 		</variant>
 	</group>
 	<group>
-		<variant file="biped/rider/cavalry/base_swordsman_relax.xml" frequency="1" name="Swordsman-Relax"/>
+		<variant file="biped/rt/imperial_krieg/rider/cavalry/base_swordsman_relax.xml" frequency="1" name="Swordsman-Relax"/>
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rider/promotion.xml"/>
-		<variant file="biped/rider/death.xml"/>
+		<variant file="biped/rt/imperial_krieg/rider/promotion.xml"/>
+		<variant file="biped/rt/imperial_krieg/rider/death.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

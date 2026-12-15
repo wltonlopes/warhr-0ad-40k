@@ -4,7 +4,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/terminator/sword_2h/relax.xml">
+		<variant file="biped/rt/necron_skorpekh/sword_2h/relax.xml">
 			<mesh>skeletal/necron/necron_skorpekh.dae</mesh>
 			<textures>
 				<texture file="skeletal/necron/necron_skorpekh.png" name="baseTex"/>
@@ -13,11 +13,11 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/terminator/sword_2h/ready.xml" name="ready"/>
-		<variant file="biped/terminator/attack_capture.xml"/>
-		<variant file="biped/terminator/build.xml"/>
-		<variant file="biped/terminator/death_infantry.xml"/>
-		<variant file="biped/terminator/jump_infantry.xml"/>
+		<variant file="biped/rt/necron_skorpekh/sword_2h/ready.xml" name="ready"/>
+		<variant file="biped/rt/necron_skorpekh/attack_capture.xml"/>
+		<variant file="biped/rt/necron_skorpekh/build.xml"/>
+		<variant file="biped/rt/necron_skorpekh/death_infantry.xml"/>
+		<variant file="biped/rt/necron_skorpekh/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

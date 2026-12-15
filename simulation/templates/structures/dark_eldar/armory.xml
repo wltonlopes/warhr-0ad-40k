@@ -30,7 +30,7 @@
     <Civ>dark_eldar</Civ>
     <GenericName>Laboratório do Hemónculo</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
-    <Tooltip>Pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2.</Tooltip>
+    <Tooltip>Pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Véu da Escuridão.</Tooltip>
     <Icon>structures/dark_eldar/dark_eldar_forge.png</Icon>
     <Classes datatype="tokens">DowArmory DowSummoned DowArmory</Classes>
     <Requirements disable=""/>
@@ -52,6 +52,16 @@
     </Technologies>
   </Researcher>
   <Trainer disable=""/>
+  <AirSupportProvider>
+    <sandstorm>
+      <Cooldown>170</Cooldown>
+      <Template>special/dow/powers/dark_eldar_darkness</Template>
+      <RequiredTechnology>phase_town</RequiredTechnology>
+      <Icon>special/dark_eldar_darkness.png</Icon>
+      <Name>Véu da Escuridão</Name>
+      <Tooltip>Uma nuvem de trevas de Commorragh cobre o ponto escolhido e vai à deriva: lá dentro o inimigo quase não enxerga nem acerta, e raios violeta o atingem.</Tooltip>
+    </sandstorm>
+  </AirSupportProvider>
   <StatusBars>
     <HeightOffset>16.0</HeightOffset>
   </StatusBars>

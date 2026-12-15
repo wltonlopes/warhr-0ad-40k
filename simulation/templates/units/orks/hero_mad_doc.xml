@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Doutor Maluco: Herói: o Painboy costura os garotos feridos em volta (cura os aliados próximos) e serra quem chegar perto. -->
+<Entity parent="template_unit_hero_infantry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Serra e choppa</AttackName>
+      <Damage>
+        <Hack>28</Hack>
+      </Damage>
+      <MaxRange>4.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>900</RepeatTime>
+    </Melee>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Cost>
+    <Population>3</Population>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>220</requisition>
+      <energy>60</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>1400</Max>
+  </Health>
+  <Identity>
+    <Civ>orks</Civ>
+    <GenericName>Doutor Maluco</GenericName>
+    <SpecificName>Orks</SpecificName>
+    <Tooltip>Herói: o Painboy costura os garotos feridos em volta (cura os aliados próximos) e serra quem chegar perto.</Tooltip>
+    <Icon>units/orks/ork_mad_doc_t.png</Icon>
+    <Classes datatype="tokens">Healer</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>10</Hack>
+        <Pierce>10</Pierce>
+        <Crush>6</Crush>
+        <Fire>6</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/painboy/select.xml</select>
+      <order_walk>voice/w40k/painboy/walk.xml</order_walk>
+      <order_garrison>voice/w40k/painboy/walk.xml</order_garrison>
+      <order_attack>voice/w40k/painboy/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/painboy/attack.xml</order_attack_move>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>11.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <Heal>
+    <Range>14</Range>
+    <Health>10</Health>
+    <Interval>1500</Interval>
+    <UnhealableClasses datatype="tokens">Mechanical</UnhealableClasses>
+    <HealableClasses datatype="tokens">Organic</HealableClasses>
+  </Heal>
+  <VisualActor>
+    <Actor>units/w40k/orks/mad_doc.xml</Actor>
+  </VisualActor>
+</Entity>

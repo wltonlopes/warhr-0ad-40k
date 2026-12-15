@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Gerador de Fusão -->
+<!-- Gerador Termoplasma -->
 <actor version="1">
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/tau/tau_field.dae</mesh>
-			<props>
-				<prop actor="structures/tau/base_field.xml" attachpoint="root"/>
-			</props>
 			<textures>
 				<texture file="structural/tau/tau_field.png" name="baseTex"/>
 			</textures>

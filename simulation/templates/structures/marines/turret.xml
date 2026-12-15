@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="11.0" depth="8.7"/>
-    <Height>6.0</Height>
+    <Square width="10.0" depth="9.6"/>
+    <Height>5.1</Height>
   </Footprint>
   <Obstruction>
-    <Static width="9.0" depth="6.7"/>
+    <Static width="8.0" depth="7.6"/>
   </Obstruction>
   <Health>
     <Max>900</Max>
@@ -31,7 +31,7 @@
     <GenericName>Torre de Bólter Pesado</GenericName>
     <SpecificName>Space Marines</SpecificName>
     <Tooltip>Defesa contra infantaria.</Tooltip>
-    <Icon>structures/imperial/imperial_sentry_tower.png</Icon>
+    <Icon>structures/marines/marines_heavy_bolter_turret.png</Icon>
     <Classes datatype="tokens">DowTurret</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -80,7 +80,7 @@
   </GarrisonHolder>
   <Upgrade disable=""/>
   <StatusBars>
-    <HeightOffset>9.0</HeightOffset>
+    <HeightOffset>8.1</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/marines/turret.xml</Actor>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Estandarte da WAAAGH! (banner) -->
+<Entity parent="structures/rome/sentry_tower">
+  <Cost>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>220</requisition>
+      <energy>60</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="13.0" depth="8.5"/>
+    <Height>14.3</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="11.0" depth="6.5"/>
+  </Obstruction>
+  <Health>
+    <Max>1800</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>orks</Civ>
+    <GenericName>Estandarte da WAAAGH!</GenericName>
+    <SpecificName>Orks</SpecificName>
+    <Tooltip>Estandarte: atira na infantaria que chega perto e dá +10 de população. É a estrutura de nível (exigida pelo Nível 3) e libera o poder especial da facção (Nível 3).</Tooltip>
+    <Icon>structures/orks/orks_wagaag_banner.png</Icon>
+    <Classes datatype="tokens">DowTierBuilding DowBanner</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Attack>
+    <Ranged>
+      <AttackName>Big shootas</AttackName>
+      <Damage>
+        <Pierce>10</Pierce>
+        <Crush>2</Crush>
+      </Damage>
+      <Origin>
+        <X>0</X>
+        <Y>4</Y>
+        <Z>0</Z>
+      </Origin>
+      <MaxRange>65</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>700</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>280</Speed>
+        <Spread>2.2</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="4"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <BuildingAI>
+    <DefaultArrowCount>2</DefaultArrowCount>
+    <MaxArrowCount>4</MaxArrowCount>
+    <GarrisonArrowMultiplier>1</GarrisonArrowMultiplier>
+    <GarrisonArrowClasses>Infantry</GarrisonArrowClasses>
+  </BuildingAI>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/machine_gun.xml</attack_ranged>
+    </SoundGroups>
+  </Sound>
+  <GarrisonHolder>
+    <Max>3</Max>
+  </GarrisonHolder>
+  <Upgrade disable=""/>
+  <Population>
+    <Bonus>10</Bonus>
+  </Population>
+  <AirSupportProvider>
+    <special_1>
+      <Cooldown>200</Cooldown>
+      <Template>special/dow/powers/orks_fighta_bommer</Template>
+      <Mission>strategic_bomber</Mission>
+      <BombCount>12</BombCount>
+      <BombingLength>70</BombingLength>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Icon>special/orks_bommerz.png</Icon>
+      <Name>Ataque dos Bommerz</Name>
+      <Tooltip>Um Fighta-Bommer vem da direção do estandarte e despeja um tapete de bombas sobre o alvo.</Tooltip>
+    </special_1>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>17.3</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/orks/banner.xml</Actor>
+    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
+  </VisualActor>
+</Entity>

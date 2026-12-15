@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_scenery.py (tabelas em tools/dow/scenery.py) -->
+<Entity parent="template_scenery_point">
+  <Attack>
+    <Ranged>
+      <AttackName>Fogo da guarnição</AttackName>
+      <Damage>
+        <Pierce>9</Pierce>
+        <Crush>2</Crush>
+      </Damage>
+      <Origin>
+        <X>0</X>
+        <Y>2.9</Y>
+        <Z>0</Z>
+      </Origin>
+      <MaxRange>55</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>260</Speed>
+        <Spread>1.8</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.9"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <BuildingAI>
+    <DefaultArrowCount>0</DefaultArrowCount>
+    <MaxArrowCount>4</MaxArrowCount>
+    <GarrisonArrowMultiplier>1</GarrisonArrowMultiplier>
+    <GarrisonArrowClasses>Infantry</GarrisonArrowClasses>
+  </BuildingAI>
+  <GarrisonHolder>
+    <Max>4</Max>
+    <EjectHealth>0</EjectHealth>
+    <EjectClassesOnDestroy datatype="tokens">Unit</EjectClassesOnDestroy>
+    <List datatype="tokens">Infantry</List>
+    <BuffHeal>1</BuffHeal>
+    <LoadingRange>4</LoadingRange>
+  </GarrisonHolder>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/machine_gun.xml</attack_ranged>
+    </SoundGroups>
+  </Sound>
+  <Footprint replace="">
+    <Square width="16.4" depth="18.0"/>
+    <Height>4.8</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Plataforma de canhões</GenericName>
+    <SpecificName>Plataforma de canhões</SpecificName>
+    <Tooltip>Capture com a infantaria. O dono guarnece até 4 soldados de infantaria, que atiram de dentro (alcance 55) e defendem a posição.</Tooltip>
+  </Identity>
+  <Obstruction>
+    <Static width="14.8" depth="16.2"/>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>7.8</HeightOffset>
+  </StatusBars>
+  <Vision>
+    <Range>60</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>props/scenery/gun_platform.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Pedra-Espírito Ancestral (thermo) -->
+<!-- Gerador Termoplasma (thermo) -->
 <Entity parent="structures/rome/field">
   <Cost>
     <BuildTime>48</BuildTime>
@@ -29,9 +29,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>eldar</Civ>
-    <GenericName>Pedra-Espírito Ancestral</GenericName>
+    <GenericName>Gerador Termoplasma</GenericName>
     <SpecificName>Eldar</SpecificName>
-    <Tooltip>Gerador avançado: 3 de Energia por segundo. Limite de 2.</Tooltip>
+    <Tooltip>Gerador Termoplasma: 3 de Energia por segundo. Limite de 2.</Tooltip>
     <Icon>structures/eldar/eldar_field_light.png</Icon>
     <Classes datatype="tokens">DowSummoned DowThermo</Classes>
     <Requirements>

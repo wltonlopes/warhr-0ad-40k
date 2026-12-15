@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Necrons: uma nave tumular em órbita varre o alvo com o feixe de transposição. -->
+<Entity parent="special/orbital_laser">
+  <Identity>
+    <Civ>necron</Civ>
+  </Identity>
+  <OrbitalStrike>
+    <Phases>
+      <Targeting>
+        <Actor>props/units/explosions/orbital_laser_green/targeting.xml</Actor>
+      </Targeting>
+      <FullPower>
+        <Actor>props/units/explosions/orbital_laser_green/full.xml</Actor>
+      </FullPower>
+      <Fading>
+        <Actor>props/units/explosions/orbital_laser_green/fade.xml</Actor>
+      </Fading>
+      <Vanishing>
+        <Actor>props/units/explosions/orbital_laser_green/vanish.xml</Actor>
+      </Vanishing>
+    </Phases>
+    <Damage replace="">
+    <Crush>25</Crush>
+    <Fire>65</Fire>
+    <Pierce>35</Pierce>
+    </Damage>
+    <Radius>12</Radius>
+  </OrbitalStrike>
+</Entity>

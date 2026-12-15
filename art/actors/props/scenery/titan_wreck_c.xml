@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_scenery.py (tabelas em tools/dow/scenery.py) -->
+<!-- Destroços de Titã: modelo de impressão 3D (refs/cenario/, titan_graveyard_part_2), reduzido e pintado por bake. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/scenery/titan_wreck_c.dae</mesh>
+			<textures>
+				<texture file="props/scenery/titan_wreck_c.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>default.xml</material>
+</actor>

@@ -1,31 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
-<!-- Fuzileiro Tático (de units/marines/marine_mk7.xml) -->
+<!-- Fuzileiro Tático (de units/tripo/marines/marine.xml) -->
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/astartes/assault_rifle/relax_1.xml">
-			<mesh>skeletal/marines/marine_mk7.dae</mesh>
+		<variant file="biped/rt/marines_marine_t/assault_rifle/relax_1.xml">
+			<mesh>skeletal/marines/marines_marine_t.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/tripo_marines_bolter.xml" attachpoint="weapon_R"/>
 			</props>
 			<textures>
-				<texture file="skeletal/marines/marine_mk7.png" name="baseTex"/>
+				<texture file="skeletal/marines/marines_marine_t.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/astartes/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/astartes/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/astartes/attack_capture.xml"/>
-		<variant file="biped/astartes/build.xml"/>
-		<variant file="biped/astartes/death_infantry.xml"/>
-		<variant file="biped/astartes/jump_infantry.xml"/>
-	</group>
-	<group>
-		<variant frequency="1" name="fps_stand"/>
-		<variant frequency="0" file="biped/astartes/assault_rifle/crouched_1.xml" name="fps_crouch"/>
+		<variant file="biped/rt/marines_marine_t/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/marines_marine_t/attack_melee_chainsword.xml"/>
+		<variant file="biped/rt/marines_marine_t/attack_capture.xml"/>
+		<variant file="biped/rt/marines_marine_t/build.xml"/>
+		<variant file="biped/rt/marines_marine_t/death_infantry.xml"/>
+		<variant file="biped/rt/marines_marine_t/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

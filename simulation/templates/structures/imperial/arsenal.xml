@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Depósito de Tanques (arsenal) -->
+<!-- Comando Padrão Marte (arsenal) -->
 <Entity parent="structures/rome/arsenal">
   <Cost>
     <BuildTime>60</BuildTime>
@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="24.4" depth="27.0"/>
-    <Height>13.2</Height>
+    <Square width="31.0" depth="30.7"/>
+    <Height>11.7</Height>
   </Footprint>
   <Obstruction>
-    <Static width="22.4" depth="25.0"/>
+    <Static width="29.0" depth="28.7"/>
   </Obstruction>
   <Health>
     <Max>2600</Max>
@@ -28,10 +28,10 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>imperial</Civ>
-    <GenericName>Depósito de Tanques</GenericName>
+    <GenericName>Comando Padrão Marte</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
-    <Tooltip>Depósito de Tanques (Nível 2): treina o Leman Russ e a Armadura Pesada (Nível 3). Exigido pelo Nível 3; libera o Bombardeio Orbital.</Tooltip>
-    <Icon>structures/imperial/imperial_arsenal.png</Icon>
+    <Tooltip>Comando Padrão Marte (Nível 2): forja dos blindados pesados; treina o Leman Russ e a Armadura Pesada (Nível 3). Exigido pelo Nível 3; libera o Bombardeio Orbital.</Tooltip>
+    <Icon>structures/imperial/imperial_mars_pattern.png</Icon>
     <Classes datatype="tokens">DowTierBuilding DowArsenal</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
@@ -56,10 +56,10 @@
     </orbital_laser>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>16.2</HeightOffset>
+    <HeightOffset>14.7</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/imperial/arsenal.xml</Actor>
-    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
   </VisualActor>
 </Entity>

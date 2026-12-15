@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<actor version="1">
+  <group>
+    <variant name="Base">
+      <mesh>props/lightning_2.dae</mesh>
+      <props>
+        <prop actor="particle/dark_lightning_flash_ground.xml" attachpoint="root"/>
+        <prop actor="particle/dark_lightning_flash_sky.xml" attachpoint="root"/>
+      </props>
+      <textures>
+        <texture file="props/lightning_dark.png" name="baseTex"/>
+        <texture file="props/tracer_norm.png" name="normTex"/>
+        <texture file="props/tracer_spec.png" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>basic_glow_norm_spec.xml</material>
+</actor>

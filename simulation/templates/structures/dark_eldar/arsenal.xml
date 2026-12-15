@@ -44,10 +44,11 @@
   <AirSupportProvider>
     <orbital_saturation>
       <Cooldown>220</Cooldown>
-      <Template>special/orbital_saturation</Template>
+      <Template>special/dow/powers/dark_eldar_shards</Template>
       <RequiredTechnology>phase_city</RequiredTechnology>
+      <Icon>special/dark_eldar_shards.png</Icon>
       <Name>Chuva de Estilhaços</Name>
-      <Tooltip>Caças de Commorragh despejam estilhaços envenenados sobre a área escolhida.</Tooltip>
+      <Tooltip>Caças Razorwing de Commorragh despejam estilhaços envenenados sobre a área escolhida. Não ferem os seus.</Tooltip>
     </orbital_saturation>
   </AirSupportProvider>
   <StatusBars>

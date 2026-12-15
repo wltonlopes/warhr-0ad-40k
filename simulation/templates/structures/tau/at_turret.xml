@@ -30,7 +30,7 @@
     <Civ>tau</Civ>
     <GenericName>Torre de Trilho</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Defesa contra veículos.</Tooltip>
+    <Tooltip>Torre de Trilho: defesa contra veículos.</Tooltip>
     <Icon>structures/tau/tau_at_position.png</Icon>
     <Classes datatype="tokens">DowAtTurret</Classes>
     <Requirements>

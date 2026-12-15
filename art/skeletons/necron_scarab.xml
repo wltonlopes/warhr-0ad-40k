@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (necron_scarab). -->
+<skeletons>
+  <standard_skeleton title="necron_scarab" id="necron_scarab">
+    <bone name="necron_scarab_root">
+      <bone name="necron_scarab_body">
+        <bone name="necron_scarab_claw_R">
+        </bone>
+        <bone name="necron_scarab_claw_L">
+        </bone>
+        <bone name="necron_scarab_leg_FR">
+        </bone>
+        <bone name="necron_scarab_leg_MR">
+        </bone>
+        <bone name="necron_scarab_leg_BR">
+        </bone>
+        <bone name="necron_scarab_leg_FL">
+        </bone>
+        <bone name="necron_scarab_leg_ML">
+        </bone>
+        <bone name="necron_scarab_leg_BL">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="necron_scarab" target="necron_scarab">
+    <identifier>
+      <root>necron_scarab_root</root>
+    </identifier>
+    <bone name="necron_scarab_root">
+      <target>necron_scarab_root</target>
+      <bone name="necron_scarab_body">
+        <target>necron_scarab_body</target>
+        <bone name="necron_scarab_claw_R">
+          <target>necron_scarab_claw_R</target>
+        </bone>
+        <bone name="necron_scarab_claw_L">
+          <target>necron_scarab_claw_L</target>
+        </bone>
+        <bone name="necron_scarab_leg_FR">
+          <target>necron_scarab_leg_FR</target>
+        </bone>
+        <bone name="necron_scarab_leg_MR">
+          <target>necron_scarab_leg_MR</target>
+        </bone>
+        <bone name="necron_scarab_leg_BR">
+          <target>necron_scarab_leg_BR</target>
+        </bone>
+        <bone name="necron_scarab_leg_FL">
+          <target>necron_scarab_leg_FL</target>
+        </bone>
+        <bone name="necron_scarab_leg_ML">
+          <target>necron_scarab_leg_ML</target>
+        </bone>
+        <bone name="necron_scarab_leg_BL">
+          <target>necron_scarab_leg_BL</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

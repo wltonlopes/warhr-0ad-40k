@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Gerador Plasmático (generator) -->
+<!-- Gerador de Plasma (generator) -->
 <Entity parent="structures/rome/field">
   <Cost>
     <BuildTime>30</BuildTime>
@@ -29,9 +29,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>necron</Civ>
-    <GenericName>Gerador Plasmático</GenericName>
+    <GenericName>Gerador de Plasma</GenericName>
     <SpecificName>Necrons</SpecificName>
-    <Tooltip>Gera 1 de Energia por segundo. Limite de 4, mais 2 por Quartel-General.</Tooltip>
+    <Tooltip>Gerador de Plasma: 1 de Energia por segundo. Limite de 4, mais 2 por Monólito.</Tooltip>
     <Icon>structures/necron/necron_field.png</Icon>
     <Classes datatype="tokens">DowGenerator</Classes>
     <Requirements disable=""/>

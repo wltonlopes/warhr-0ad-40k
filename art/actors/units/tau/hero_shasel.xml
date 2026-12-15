@@ -6,7 +6,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/assault_rifle/ready_1.xml">
+		<variant file="biped/rt/tau_shasui/assault_rifle/ready_1.xml">
 			<mesh>skeletal/tau/tau_shasui.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/tripo_tau_burst_rifle.xml" attachpoint="weapon_R"/>
@@ -18,12 +18,12 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/attack_capture.xml"/>
-		<variant file="biped/build.xml"/>
-		<variant file="biped/death_infantry.xml"/>
-		<variant file="biped/jump_infantry.xml"/>
+		<variant file="biped/rt/tau_shasui/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/tau_shasui/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/tau_shasui/attack_capture.xml"/>
+		<variant file="biped/rt/tau_shasui/build.xml"/>
+		<variant file="biped/rt/tau_shasui/death_infantry.xml"/>
+		<variant file="biped/rt/tau_shasui/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

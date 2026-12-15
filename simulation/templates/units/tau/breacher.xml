@@ -50,6 +50,7 @@
     <Civ>tau</Civ>
     <GenericName>Rompedor Blindado</GenericName>
     <SpecificName>Império Tau</SpecificName>
+    <Phenotype datatype="tokens">male female</Phenotype>
     <Icon>w40k/tau/r0c1.png</Icon>
     <Requirements disable=""/>
   </Identity>
@@ -66,6 +67,11 @@
   </Resistance>
   <Sound>
     <SoundGroups>
+      <select>voice/w40k/tau_{phenotype}/select.xml</select>
+      <order_walk>voice/w40k/tau_{phenotype}/walk.xml</order_walk>
+      <order_garrison>voice/w40k/tau_{phenotype}/walk.xml</order_garrison>
+      <order_attack>voice/w40k/tau_{phenotype}/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/tau_{phenotype}/attack.xml</order_attack_move>
       <attack_ranged>attack/weapon/w40k/pulse.xml</attack_ranged>
       <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
     </SoundGroups>

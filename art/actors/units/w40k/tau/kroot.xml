@@ -4,7 +4,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/tau_kroot/assault_rifle/relax_1.xml">
 			<mesh>skeletal/tau/tau_kroot.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/tripo_kroot_rifle.xml" attachpoint="weapon_R"/>
@@ -16,16 +16,12 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/attack_capture.xml"/>
-		<variant file="biped/build.xml"/>
-		<variant file="biped/death_infantry.xml"/>
-		<variant file="biped/jump_infantry.xml"/>
-	</group>
-	<group>
-		<variant frequency="1" name="fps_stand"/>
-		<variant frequency="0" file="biped/assault_rifle/crouched_1.xml" name="fps_crouch"/>
+		<variant file="biped/rt/tau_kroot/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/tau_kroot/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/tau_kroot/attack_capture.xml"/>
+		<variant file="biped/rt/tau_kroot/build.xml"/>
+		<variant file="biped/rt/tau_kroot/death_infantry.xml"/>
+		<variant file="biped/rt/tau_kroot/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

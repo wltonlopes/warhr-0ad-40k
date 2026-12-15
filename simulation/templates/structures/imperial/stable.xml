@@ -30,7 +30,7 @@
     <Civ>imperial</Civ>
     <GenericName>Comando Mecanizado</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
-    <Tooltip>Treina os Cavaleiros da Morte de Krieg e os veículos leves: Sentinela, Chimera e Valkyrie.</Tooltip>
+    <Tooltip>Comando Mecanizado: treina os Cavaleiros da Morte de Krieg e os veículos leves: Sentinela, Chimera e Valkyrie. Poder especial (Nível 2): Ataque de Valquírias.</Tooltip>
     <Icon>structures/imperial/imperial_mechanized_command.png</Icon>
     <Classes datatype="tokens">DowStable</Classes>
     <Requirements disable=""/>
@@ -49,6 +49,19 @@
   <Population>
     <Bonus>10</Bonus>
   </Population>
+  <AirSupportProvider>
+    <special_1>
+      <Cooldown>140</Cooldown>
+      <Template>special/dow/powers/imperial_valkyrie</Template>
+      <Mission>strategic_bomber</Mission>
+      <BombCount>12</BombCount>
+      <BombingLength>70</BombingLength>
+      <RequiredTechnology>phase_town</RequiredTechnology>
+      <Icon>special/imperial_valkyrie.png</Icon>
+      <Name>Ataque de Valquírias</Name>
+      <Tooltip>Uma Valkyrie vem da direção do Comando Mecanizado e passa rasante sobre o alvo disparando uma salva de foguetes ao longo da linha.</Tooltip>
+    </special_1>
+  </AirSupportProvider>
   <StatusBars>
     <HeightOffset>16.0</HeightOffset>
   </StatusBars>

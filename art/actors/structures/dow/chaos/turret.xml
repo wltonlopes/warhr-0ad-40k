@@ -6,9 +6,6 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/chaos/chaos_sentry_tower.dae</mesh>
-			<props>
-				<prop actor="structures/chaos/base_dow_turret.xml" attachpoint="root"/>
-			</props>
 			<textures>
 				<texture file="structural/chaos/chaos_sentry_tower.png" name="baseTex"/>
 			</textures>

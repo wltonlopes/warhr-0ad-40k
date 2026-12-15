@@ -30,7 +30,7 @@
     <Civ>imperial</Civ>
     <GenericName>Controle Tático</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
-    <Tooltip>Controle Tático: pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2.</Tooltip>
+    <Tooltip>Controle Tático: arma e treina a infantaria avançada; pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Bombardeio de Artilharia.</Tooltip>
     <Icon>structures/imperial/imperial_comms_centre.png</Icon>
     <Classes datatype="tokens">DowArmory DowArmory</Classes>
     <Requirements disable=""/>
@@ -52,6 +52,17 @@
     </Technologies>
   </Researcher>
   <Trainer disable=""/>
+  <AirSupportProvider>
+    <special_1>
+      <Cooldown>150</Cooldown>
+      <Template>special/dow/powers/imperial_artillery</Template>
+      <Mission>orbital_saturation</Mission>
+      <RequiredTechnology>phase_town</RequiredTechnology>
+      <Icon>special/imperial_artillery.png</Icon>
+      <Name>Bombardeio de Artilharia</Name>
+      <Tooltip>O Controle Tático manda as coordenadas para as baterias Basilisk fora do mapa: uma barragem de obuses cai em arco sobre a área. Fere também quem for seu.</Tooltip>
+    </special_1>
+  </AirSupportProvider>
   <StatusBars>
     <HeightOffset>34.7</HeightOffset>
   </StatusBars>

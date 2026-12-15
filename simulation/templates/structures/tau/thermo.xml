@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Gerador de Fusão (thermo) -->
+<!-- Gerador Termoplasma (thermo) -->
 <Entity parent="structures/rome/field">
   <Cost>
     <BuildTime>60</BuildTime>
@@ -29,9 +29,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>tau</Civ>
-    <GenericName>Gerador de Fusão</GenericName>
+    <GenericName>Gerador Termoplasma</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Gerador avançado: 3 de Energia por segundo. Limite de 2.</Tooltip>
+    <Tooltip>Gerador Termoplasma: 3 de Energia por segundo. Limite de 2.</Tooltip>
     <Icon>structures/tau/tau_field.png</Icon>
     <Classes datatype="tokens">DowThermo</Classes>
     <Requirements>

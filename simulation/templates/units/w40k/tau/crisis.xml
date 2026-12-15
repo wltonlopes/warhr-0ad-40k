@@ -68,9 +68,6 @@
     <RunMultiplier>1.6</RunMultiplier>
     <PassabilityClass>large</PassabilityClass>
   </UnitMotion>
-  <Position>
-    <Anchor>roll</Anchor>
-  </Position>
   <Vision>
     <Range>90</Range>
   </Vision>

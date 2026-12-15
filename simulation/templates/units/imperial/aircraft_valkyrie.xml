@@ -76,6 +76,11 @@
   </Identity>
   <Sound>
     <SoundGroups>
+      <select>voice/w40k/guard_crew/select.xml</select>
+      <order_walk>voice/w40k/guard_crew/walk.xml</order_walk>
+      <order_garrison>voice/w40k/guard_crew/walk.xml</order_garrison>
+      <order_attack>voice/w40k/guard_crew/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/guard_crew/attack.xml</order_attack_move>
       <attack_ranged>attack/weapon/rifle_real.xml</attack_ranged>
       <attack_impact_ranged>attack/impact/siegeprojectilehit.xml</attack_impact_ranged>
     </SoundGroups>

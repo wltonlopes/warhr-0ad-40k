@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Fábrica de Trajes (stable) -->
+<!-- Farol de Veículos (stable) -->
 <Entity parent="structures/rome/stable">
   <Cost>
     <BuildTime>60</BuildTime>
@@ -28,9 +28,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>tau</Civ>
-    <GenericName>Fábrica de Trajes</GenericName>
+    <GenericName>Farol de Veículos</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Treina veículos e andadores.</Tooltip>
+    <Tooltip>Farol de Veículos: a Manta desce os trajes de batalha: Crisis XV8 (Nível 2), Broadside e o Tanque Andador (Nível 3).</Tooltip>
     <Icon>structures/tau/tau_stable.png</Icon>
     <Classes datatype="tokens">DowStable</Classes>
     <Requirements disable=""/>
@@ -42,6 +42,7 @@
     <Entities datatype="tokens" replace="">
       units/tau/crisis
       units/tau/battlesuit
+      units/tau/walker_tank
     </Entities>
   </Trainer>
   <Population>

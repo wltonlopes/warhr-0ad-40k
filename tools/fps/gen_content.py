@@ -192,6 +192,14 @@ def parent_of(u):
     return "template_unit_champion_infantry_archer"
 
 
+def charge_xml(u):
+    """Atira correndo até o corpo a corpo (simulation/components/ChargeFire.js)."""
+    if not u.get("charge"):
+        return ""
+    repeat, minr = u["charge"]
+    return f"  <ChargeFire>\n    <RepeatTime>{repeat}</RepeatTime>\n    <MinRange>{minr}</MinRange>\n  </ChargeFire>\n"
+
+
 def unit_template(race, uid, u, actor):
     attack = (ranged_xml(u["ranged"]) if u["ranged"] else "") + (melee_xml(u["melee"]) if u["melee"] else "")
     sounds = {}
@@ -247,7 +255,7 @@ def unit_template(race, uid, u, actor):
     <WalkSpeed>{speed}</WalkSpeed>
     <RunMultiplier>{run}</RunMultiplier>
 {passability}  </UnitMotion>
-{anchor}  <Vision>
+{anchor}{charge_xml(u)}  <Vision>
     <Range>90</Range>
   </Vision>
   <VisualActor>

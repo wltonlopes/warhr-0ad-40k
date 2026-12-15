@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Torre de Lança Brilhante (at_turret) -->
+<!-- Plataforma de Lança Brilhante (at_turret) -->
 <Entity parent="structures/rome/tower_artillery">
   <Cost>
     <BuildTime>32</BuildTime>
@@ -28,9 +28,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>eldar</Civ>
-    <GenericName>Torre de Lança Brilhante</GenericName>
+    <GenericName>Plataforma de Lança Brilhante</GenericName>
     <SpecificName>Eldar</SpecificName>
-    <Tooltip>Defesa contra veículos.</Tooltip>
+    <Tooltip>Plataforma de Lança Brilhante: defesa contra veículos.</Tooltip>
     <Icon>structures/eldar/eldar_at_position_light.png</Icon>
     <Classes datatype="tokens">DowSummoned DowAtTurret</Classes>
     <Requirements>

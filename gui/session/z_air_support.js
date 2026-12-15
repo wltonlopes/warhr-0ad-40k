@@ -126,6 +126,38 @@ var g_AirSupportTypes = {
 		"readyText": markForTranslation("A suborbital capsule lands anywhere on the map, damages everything around the impact and releases an infantry battalion (%(pop)s population)."),
 		"activeText": markForTranslation("The drop pod is on its way.")
 	},
+	"sandstorm": {
+		"action": 120,
+		"icon": "special/orbital.png",
+		"name": "Tempestade Convocada",
+		"cursorTooltip": "Clique esquerdo para escolher onde a tempestade se forma, direito para cancelar.",
+		"readyText": "Uma tempestade se forma no ponto escolhido e vai à deriva: dentro dela a visão, a velocidade e a pontaria caem, e os raios só atingem os inimigos.",
+		"activeText": "A tempestade está ativa."
+	},
+	"special_1": {
+		"action": 121,
+		"icon": "special/orbital.png",
+		"name": "Ataque Especial",
+		"cursorTooltip": "Clique esquerdo para escolher o alvo, direito para cancelar.",
+		"readyText": "Escolha o alvo do ataque especial.",
+		"activeText": "O ataque especial está em andamento."
+	},
+	"special_2": {
+		"action": 122,
+		"icon": "special/orbital.png",
+		"name": "Ataque Especial",
+		"cursorTooltip": "Clique esquerdo para escolher o alvo, direito para cancelar.",
+		"readyText": "Escolha o alvo do ataque especial.",
+		"activeText": "O ataque especial está em andamento."
+	},
+	"special_3": {
+		"action": 123,
+		"icon": "special/orbital.png",
+		"name": "Ataque Especial",
+		"cursorTooltip": "Clique esquerdo para escolher o alvo, direito para cancelar.",
+		"readyText": "Escolha o alvo do ataque especial.",
+		"activeText": "O ataque especial está em andamento."
+	},
 	"tunnel": {
 		"action": 103,
 		"icon": "special/infiltration_tunnel.png",
@@ -162,6 +194,7 @@ for (const type in g_AirSupportTypes)
 			});
 
 			DrawTargetMarker(position);
+			g_DowPowerEnt = undefined;
 			return true;
 		},
 		"getActionInfo": function(entState, targetState)
@@ -174,6 +207,17 @@ for (const type in g_AirSupportTypes)
 		{
 			if (preSelectedAction != info.action)
 				return false;
+
+			// Poder chamado pela barra (zz_powers_bar.js): sai do prédio que o
+			// tem pronto, seja qual for a seleção.
+			if (g_DowPowerEnt !== undefined)
+				return {
+					"type": name,
+					"cursor": "action-attack",
+					"tooltip": translate(info.cursorTooltip),
+					"target": target,
+					"firstAbleEntity": g_DowPowerEnt
+				};
 
 			const actionInfo = getActionInfo(name, target, selection);
 			return actionInfo.possible && {
@@ -236,6 +280,7 @@ for (const type in g_AirSupportTypes)
 				const providers = statusesOf(entStates);
 				const battalions = providers.length && providers[0].battalions || [];
 				g_AirSupportBattalion = choice >= 0 && battalions[choice] ? battalions[choice].template : undefined;
+				g_DowPowerEnt = undefined;
 				inputState = INPUT_PRESELECTEDACTION;
 				preSelectedAction = info.action;
 			},

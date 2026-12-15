@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<actor version="1">
+  <group>
+    <variant name="Base">
+      <particles file="dark_sandstorm_streaks.xml"/>
+    </variant>
+  </group>
+  <material>basic_trans.xml</material>
+</actor>

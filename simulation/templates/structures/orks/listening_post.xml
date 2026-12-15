@@ -46,7 +46,7 @@
     <Civ>orks</Civ>
     <GenericName>Posto de Vigia Ork</GenericName>
     <SpecificName>Orks</SpecificName>
-    <Icon>structures/imperial/imperial_comms_centre.png</Icon>
+    <Icon>structures/orks/orks_listem_post.png</Icon>
   </Identity>
   <VisualActor>
     <Actor>structures/dow/orks/listening_post.xml</Actor>

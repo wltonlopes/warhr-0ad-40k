@@ -588,6 +588,12 @@ Attack.prototype.GetBestAttackAgainst = function(target, allowCapture)
 		types.indexOf("Capture") != -1 && this.CanAttack(target, ["Capture"]))
 		return "Capture";
 
+	// Atira correndo (ChargeFire): o tiro sai durante a investida; o ataque
+	// escolhido é sempre o corpo a corpo.
+	if (Engine.QueryInterface(this.entity, IID_ChargeFire) && types.indexOf("Melee") != -1 &&
+		this.CanAttack(target, ["Melee"]))
+		return "Melee";
+
 	// Battalion/squad units carry an Ammo component.  Like Grapejuice's
 	// secondary-weapon logic, they use the melee weapon when an enemy is too
 	// close or the magazine is empty.  Other mod units retain vanilla choice.
@@ -999,21 +1005,21 @@ Attack.prototype.PerformAttack = function(type, target)
 	if (this.GetTypeTemplate(type).RequireStationary == "true" && this.IsMoving())
 		return;
 
-	if (type == "Ranged" && this.template.Grenade && !this.throwingGrenade && this.TryThrowGrenade(target))
+	if (type == "Ranged" && this.template.Grenade && !this.throwingGrenade && !this.chargeShot && this.TryThrowGrenade(target))
 		return;
 
 	const cmpAmmo = Engine.QueryInterface(this.entity, IID_Ammo);
 	// Arma secundária corpo a corpo: a cada golpe/disparo confere se a outra
 	// arma ficou melhor (inimigo encostou ou se afastou) e troca.
 	if (!cmpAmmo && this.template.Ranged && this.template.Melee && (type == "Ranged" || type == "Melee") &&
-		!this.throwingGrenade)
+		!this.throwingGrenade && !this.chargeShot)
 	{
 		const best = this.ChooseRangedOrMelee(target, type);
 		const cmpUnitAI = Engine.QueryInterface(this.entity, IID_UnitAI);
 		if (best && best != type && cmpUnitAI?.SwitchAttackType(best))
 			return;
 	}
-	if (type == "Ranged" && cmpAmmo && !this.throwingGrenade && !this.IsUsingSecondary(type))
+	if (type == "Ranged" && cmpAmmo && !this.throwingGrenade && !this.chargeShot && !this.IsUsingSecondary(type))
 	{
 		if (!cmpAmmo.HasAmmo() || this.template.Melee && this.IsTargetWithinWeaponSwitchRange(target, cmpAmmo))
 		{

@@ -44,7 +44,6 @@
       structures/marines/stable
       structures/marines/arsenal
       structures/marines/turret
-      structures/marines/at_turret
       structures/marines/fortress
     </Entities>
   </Builder>
@@ -77,6 +76,13 @@
   </Resistance>
   <Sound>
     <SoundGroups>
+      <select>voice/w40k/marine/select.xml</select>
+      <order_walk>voice/w40k/marine/walk.xml</order_walk>
+      <order_garrison>voice/w40k/marine/walk.xml</order_garrison>
+      <order_attack>voice/w40k/marine/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/marine/attack.xml</order_attack_move>
+      <order_build>voice/w40k/marine/build.xml</order_build>
+      <order_repair>voice/w40k/marine/build.xml</order_repair>
       <attack_ranged>attack/weapon/machine_gun.xml</attack_ranged>
       <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
     </SoundGroups>

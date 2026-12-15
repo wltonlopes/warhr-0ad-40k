@@ -233,6 +233,52 @@ STYLES = {
 		"attack": ["biped/infantry/swordsman/attack_melee_2h_01.dae", "biped/infantry/swordsman/attack_melee_2h_02.dae",
 			"biped/infantry/swordsman/attack_melee_2h_03.dae"],
 	},
+	# Lâmina de uma mão, ágil (Banshee, Escorpião, Wych, Íncubo, Arconte):
+	# guarda baixa do espadachim sem escudo (shieldarm), trote no lugar da
+	# caminhada, golpes de espada de uma mão e estocadas rápidas de faca.
+	"blade_1h": {
+		"relax": [("Idle", "biped/infantry/swordsman/idle_ready_shieldarm_01.dae", 80), ("Idle", "biped/infantry/swordsman/idle_ready_shieldarm_02.dae", 80),
+			("Idle", "biped/infantry/swordsman/idle_ready_shieldarm_03.dae", 80), ("Idle", "biped/infantry/swordsman/idle_ready_shieldarm_04.dae", 80),
+			("Walk", "biped/infantry/swordsman/jog_relax_shieldarm.dae", 10), ("Walk", "biped/infantry/swordsman/jog_relax_shieldarm.dae", 11),
+			("Run", "biped/infantry/swordsman/run_relax_shieldarm.dae", 8), ("Run", "biped/infantry/swordsman/run_relax_shieldarm.dae", 9)],
+		"ready": [("Idle", "biped/infantry/swordsman/idle_ready_shieldarm_01.dae", 90), ("Idle", "biped/infantry/swordsman/idle_ready_shieldarm_02.dae", 90),
+			("Idle", "biped/infantry/swordsman/idle_ready_shieldarm_04.dae", 90),
+			("Walk", "biped/infantry/swordsman/jog_ready_shieldarm.dae", 10), ("Walk", "biped/infantry/swordsman/jog_ready_shieldarm.dae", 11),
+			("Run", "biped/infantry/swordsman/run_ready_shieldarm.dae", 8), ("Run", "biped/infantry/swordsman/run_ready_shieldarm.dae", 9)],
+		"attack": ["biped/infantry/swordsman/attack_melee_shieldarm_01.dae", "biped/infantry/swordsman/attack_melee_shieldarm_02.dae",
+			"biped/infantry/swordsman/attack_melee_shieldarm_03.dae", "biped/infantry/knife/attack_melee_knife_a.dae",
+			"biped/infantry/knife/attack_melee_knife_b.dae", "biped/infantry/knife/attack_melee_knife_c.dae"],
+	},
+	# Machado de uma mão, furioso (Berserker de Khorne): guarda baixa de
+	# espadachim sem escudo, sempre em investida (trote e corrida de ataque),
+	# machadadas e cortes de uma mão.
+	"axe_1h": {
+		"relax": [("Idle", "biped/infantry/swordsman/idle_ready_shieldarm_01.dae", 90), ("Idle", "biped/infantry/swordsman/idle_ready_shieldarm_03.dae", 90),
+			("Idle", "biped/infantry/swordsman/idle_ready_shieldarm_04.dae", 90),
+			("Walk", "biped/infantry/swordsman/jog_ready_shieldarm.dae", 10), ("Walk", "biped/infantry/swordsman/jog_ready_shieldarm.dae", 11),
+			("Run", "biped/infantry/swordsman/run_ready_shieldarm.dae", 8), ("Run", "biped/infantry/swordsman/run_ready_shieldarm.dae", 9)],
+		"ready": [("Idle", "biped/infantry/swordsman/idle_ready_shieldarm_01.dae", 100), ("Idle", "biped/infantry/swordsman/idle_ready_shieldarm_02.dae", 100),
+			("Walk", "biped/infantry/swordsman/jog_ready_shieldarm.dae", 10), ("Walk", "biped/infantry/swordsman/jog_ready_shieldarm.dae", 11),
+			("Run", "biped/infantry/swordsman/run_ready_shieldarm.dae", 8), ("Run", "biped/infantry/swordsman/run_ready_shieldarm.dae", 9)],
+		"attack": ["biped/infantry/axe/attack_melee_shield_01.dae", "biped/infantry/axe/attack_melee_shieldarm_01.dae",
+			"biped/infantry/swordsman/attack_melee_shieldarm_01.dae", "biped/infantry/swordsman/attack_melee_shieldarm_02.dae",
+			"biped/infantry/swordsman/attack_melee_shieldarm_03.dae"],
+	},
+	# Berserker com pistola bolt na mão esquerda: o axe_1h, mas o trote e a
+	# corrida com o braço esquerdo apontado para a frente (atira correndo:
+	# simulation/components/ChargeFire.js; "#aimL": tools/animation/retarget_actors.py).
+	"axe_pistol": {
+		"relax": [("Idle", "biped/infantry/swordsman/idle_ready_shieldarm_01.dae", 90), ("Idle", "biped/infantry/swordsman/idle_ready_shieldarm_03.dae", 90),
+			("Idle", "biped/infantry/swordsman/idle_ready_shieldarm_04.dae", 90),
+			("Walk", "biped/infantry/swordsman/jog_ready_shieldarm.dae#aimL", 10), ("Walk", "biped/infantry/swordsman/jog_ready_shieldarm.dae#aimL", 11),
+			("Run", "biped/infantry/swordsman/run_ready_shieldarm.dae#aimL", 8), ("Run", "biped/infantry/swordsman/run_ready_shieldarm.dae#aimL", 9)],
+		"ready": [("Idle", "biped/infantry/swordsman/idle_ready_shieldarm_01.dae", 100), ("Idle", "biped/infantry/swordsman/idle_ready_shieldarm_02.dae", 100),
+			("Walk", "biped/infantry/swordsman/jog_ready_shieldarm.dae#aimL", 10), ("Walk", "biped/infantry/swordsman/jog_ready_shieldarm.dae#aimL", 11),
+			("Run", "biped/infantry/swordsman/run_ready_shieldarm.dae#aimL", 8), ("Run", "biped/infantry/swordsman/run_ready_shieldarm.dae#aimL", 9)],
+		"attack": ["biped/infantry/axe/attack_melee_shield_01.dae", "biped/infantry/axe/attack_melee_shieldarm_01.dae",
+			"biped/infantry/swordsman/attack_melee_shieldarm_01.dae", "biped/infantry/swordsman/attack_melee_shieldarm_02.dae",
+			"biped/infantry/swordsman/attack_melee_shieldarm_03.dae"],
+	},
 	# Garras e mãos nuas (demônio, zumbi): andar agressivo de cidadão e golpes de faca.
 	"brute": {
 		"relax": [("Idle", "biped/citizen/idle_relax_m_a.dae", 80), ("Idle", "biped/citizen/idle_relax_m_d.dae", 80),
@@ -414,11 +460,11 @@ ART_UNITS = {
 		"Mech pesado com lançador de mísseis e canhão nos ombros (refs/tripo_convert_89d1087d-*.zip)."),
 	"dark_eldar_warrior": ("dark_eldar", "dark_eldar_warrior", "dark_eldar_splinter_rifle", None,
 		"Guerreiro dos Eldar Sombrios com rifle estilhaçador (refs/58-runtime-warrior-de.rar)."),
-	"dark_eldar_incubus": ("dark_eldar", "dark_eldar_incubus", "dark_eldar_klaive", "sword_2h",
+	"dark_eldar_incubus": ("dark_eldar", "dark_eldar_incubus", "dark_eldar_klaive", "blade_1h",
 		"Íncubo dos Eldar Sombrios com a klaive (refs/58-runtime-warrior-de.rar)."),
-	"dark_eldar_wych": ("dark_eldar", "dark_eldar_wych", "dark_eldar_klaive", "sword_2h",
+	"dark_eldar_wych": ("dark_eldar", "dark_eldar_wych", "dark_eldar_klaive", "blade_1h",
 		"Wych dos Eldar Sombrios (refs/79-runtime-wych-sucubus-dark-eldar.rar)."),
-	"dark_eldar_yvraine": ("dark_eldar", "dark_eldar_yvraine", "dark_eldar_klaive", "sword_2h",
+	"dark_eldar_yvraine": ("dark_eldar", "dark_eldar_yvraine", "dark_eldar_klaive", "blade_1h",
 		"Yvraine (refs/92-runtime-yvraine-dark-eldar.rar)."),
 	"chaos_daemon": ("chaos", "chaos_daemon", None, "terminator/brute",
 		"Demônio do Caos (refs/tripo_convert_71fd91c1-*.zip); garras presas às mãos."),

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Eldar: os Videntes conjuram uma tempestade de raios psíquicos que vai à deriva e só fere inimigos. -->
+<Entity parent="special/weather/sandstorm">
+  <Identity>
+    <Civ>eldar</Civ>
+    <GenericName>Tempestade Eldritch</GenericName>
+    <Icon>special/sandstorm.png</Icon>
+    <Undeletable>true</Undeletable>
+  </Identity>
+  <Ownership/>
+  <Sandstorm>
+    <Radius>55</Radius>
+    <Speed>2.5</Speed>
+    <CloudCount>5</CloudCount>
+    <CloudRing>36</CloudRing>
+    <VisionMultiplier>0.6</VisionMultiplier>
+    <WalkSpeedMultiplier>0.8</WalkSpeedMultiplier>
+    <SpreadMultiplier>1.5</SpreadMultiplier>
+    <MissionDuration>32</MissionDuration>
+    <FriendlyFire>false</FriendlyFire>
+    <CloudTemplate>special/weather/eldritch_cloud</CloudTemplate>
+    <Lightning>
+      <Templates datatype="tokens">
+        special/weather/eldritch_lightning_1
+        special/weather/eldritch_lightning_2
+        special/weather/eldritch_lightning_3
+      </Templates>
+      <ImpactActor>props/weather/eldritch_lightning_impact.xml</ImpactActor>
+      <MinInterval>0.6</MinInterval>
+      <MaxInterval>1.6</MaxInterval>
+      <TargetChance>0.7</TargetChance>
+      <Damage replace="">
+        <Fire>70</Fire>
+        <Crush>25</Crush>
+      </Damage>
+      <Radius>7</Radius>
+    </Lightning>
+  </Sandstorm>
+</Entity>

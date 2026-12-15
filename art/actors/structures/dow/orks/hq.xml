@@ -5,12 +5,9 @@
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
-			<mesh>structural/imperial/imperial_civil_centre.dae</mesh>
-			<props>
-				<prop actor="structures/orks/base_dow_hq.xml" attachpoint="root"/>
-			</props>
+			<mesh>structural/orks/settlement.dae</mesh>
 			<textures>
-				<texture file="structural/orks/imperial_civil_centre.png" name="baseTex"/>
+				<texture file="structural/orks/settlement.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>

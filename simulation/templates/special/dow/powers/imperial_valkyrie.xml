@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Guarda Imperial: uma Valkyrie passa rasante e dispara a salva de foguetes sobre a linha escolhida. -->
+<Entity parent="special/strategic_bomber">
+  <Identity>
+    <Civ>imperial</Civ>
+  </Identity>
+  <StrategicBomber>
+    <Speed>42</Speed>
+    <FlightAltitude>26</FlightAltitude>
+    <Bomb>
+      <Damage replace="">
+        <Pierce>70</Pierce>
+        <Crush>70</Crush>
+        <Fire>20</Fire>
+      </Damage>
+      <Radius>7</Radius>
+      <ActorName>props/units/weapons/ammo/sam_interceptor.xml</ActorName>
+      <ImpactActorName>props/units/explosions/large_explosion.xml</ImpactActorName>
+    </Bomb>
+  </StrategicBomber>
+  <VisualActor>
+    <Actor>vehicle/imperial/valkyrie.xml</Actor>
+  </VisualActor>
+</Entity>

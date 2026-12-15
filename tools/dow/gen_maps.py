@@ -1,7 +1,7 @@
 """Mundos do 40k: grava os mapas aleatórios (maps/random/w40k_<id>.json e
 maps/random/w40k/<id>.js, que usam o gerador comum maps/random/w40k/world.js),
 os biomas (maps/random/rmbiome/warhr/), as ruínas e destroços de gaia
-(simulation/templates/gaia/w40k/) e as imagens: a prévia do jogo
+(simulation/templates/gaia/w40k/), as peças do cenário (gen_scenery.py) e as imagens: a prévia do jogo
 (art/textures/ui/session/icons/mappreview/w40k/<id>.png) e o cartão do
 seletor de mapas (art/textures/ui/dow/maps/<id>.png), uma "varredura auspex"
 desenhada a partir do tema.
@@ -18,6 +18,8 @@ import random
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+import gen_scenery
 
 MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 MARK = "Gerado por tools/dow/gen_maps.py"
@@ -231,6 +233,8 @@ MAPS = [
 def maps():
 	for m in MAPS:
 		theme = dict(m["theme"], biome="warhr/" + m["biome"])
+		# peças do cenário (modelos de refs/cenario/): ruínas e pontos capturáveis
+		theme["decor"] = gen_scenery.map_decor(m["id"]) + theme["decor"]
 		write("maps/random/w40k/%s.js" % m["id"], """/* %s: tema do mapa "%s" (o gerador é world.js). */
 Engine.LoadLibrary("rmgen");
 Engine.LoadLibrary("rmgen-common");
@@ -390,6 +394,7 @@ def images():
 
 def main():
 	decor_templates()
+	gen_scenery.main()
 	biomes()
 	maps()
 	images()

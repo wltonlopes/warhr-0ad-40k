@@ -30,7 +30,7 @@
     <Civ>eldar</Civ>
     <GenericName>Portal de Apoio</GenericName>
     <SpecificName>Eldar</SpecificName>
-    <Tooltip>Treina veículos e andadores.</Tooltip>
+    <Tooltip>Portal de Apoio (Nível 2): os veículos e constructos espectrais chegam por aqui: o Senhor Espectral.</Tooltip>
     <Icon>structures/eldar/eldar_stable_light.png</Icon>
     <Classes datatype="tokens">DowSummoned DowStable</Classes>
     <Requirements disable=""/>

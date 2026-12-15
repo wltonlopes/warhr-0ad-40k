@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_scenery.py (tabelas em tools/dow/scenery.py) -->
+<!-- Torre do subnível: modelo de impressão 3D (refs/cenario/, sump77terrain_02), reduzido e pintado por bake. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/scenery/sump_11.dae</mesh>
+			<textures>
+				<texture file="props/scenery/sump_11.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>default.xml</material>
+</actor>

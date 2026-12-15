@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Torre de Catapulta Shuriken (turret) -->
+<!-- Plataforma de Apoio (turret) -->
 <Entity parent="structures/rome/sentry_tower">
   <Cost>
     <BuildTime>24</BuildTime>
@@ -28,9 +28,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>eldar</Civ>
-    <GenericName>Torre de Catapulta Shuriken</GenericName>
+    <GenericName>Plataforma de Apoio</GenericName>
     <SpecificName>Eldar</SpecificName>
-    <Tooltip>Defesa contra infantaria.</Tooltip>
+    <Tooltip>Plataforma de Apoio: plataforma antigravitacional com arma pesada contra infantaria.</Tooltip>
     <Icon>structures/eldar/eldar_sentry_tower_light.png</Icon>
     <Classes datatype="tokens">DowSummoned DowTurret</Classes>
     <Requirements disable=""/>

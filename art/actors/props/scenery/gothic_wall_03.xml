@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_scenery.py (tabelas em tools/dow/scenery.py) -->
+<!-- Muro gótico em ruínas: modelo de impressão 3D (refs/cenario/, modular_gothic_terrain_c11), reduzido e pintado por bake. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/scenery/gothic_wall_03.dae</mesh>
+			<textures>
+				<texture file="props/scenery/gothic_wall_03.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>default.xml</material>
+</actor>

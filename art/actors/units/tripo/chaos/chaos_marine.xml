@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fuzileiro do Caos (modelo Tripo do usuário em pose T, tools/fps/rig/rig_infantry.py chaos_marine_t; polígonos e textura originais). Esqueleto e animações Astartes (escala 1,25). -->
+<!-- Fuzileiro do Caos da Legião Negra (modelo Tripo do usuário em pose T, chao_spacemarine_blacklegion.zip; tools/fps/rig/rig_infantry.py chaos_marine_t; ~2,7 m). Animações ajustadas à malha: tools/animation/retarget_actors.py. -->
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/astartes/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/chaos_marine_t/assault_rifle/relax_1.xml">
 			<mesh>skeletal/chaos/chaos_marine_t.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/tripo_chaos_bolter.xml" attachpoint="weapon_R"/>
@@ -15,12 +15,12 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/astartes/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/astartes/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/astartes/attack_capture.xml"/>
-		<variant file="biped/astartes/build.xml"/>
-		<variant file="biped/astartes/death_infantry.xml"/>
-		<variant file="biped/astartes/jump_infantry.xml"/>
+		<variant file="biped/rt/chaos_marine_t/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/chaos_marine_t/attack_melee_chainsword_chaos.xml"/>
+		<variant file="biped/rt/chaos_marine_t/attack_capture.xml"/>
+		<variant file="biped/rt/chaos_marine_t/build.xml"/>
+		<variant file="biped/rt/chaos_marine_t/death_infantry.xml"/>
+		<variant file="biped/rt/chaos_marine_t/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

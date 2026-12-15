@@ -6,7 +6,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/brute/relax.xml">
+		<variant file="biped/rt/chaos_zombie/brute/relax.xml">
 			<mesh>skeletal/chaos/chaos_zombie.dae</mesh>
 			<textures>
 				<texture file="skeletal/chaos/chaos_zombie.png" name="baseTex"/>
@@ -15,11 +15,11 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/brute/ready.xml" name="ready"/>
-		<variant file="biped/attack_capture.xml"/>
-		<variant file="biped/build.xml"/>
-		<variant file="biped/death_infantry.xml"/>
-		<variant file="biped/jump_infantry.xml"/>
+		<variant file="biped/rt/chaos_zombie/brute/ready.xml" name="ready"/>
+		<variant file="biped/rt/chaos_zombie/attack_capture.xml"/>
+		<variant file="biped/rt/chaos_zombie/build.xml"/>
+		<variant file="biped/rt/chaos_zombie/death_infantry.xml"/>
+		<variant file="biped/rt/chaos_zombie/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

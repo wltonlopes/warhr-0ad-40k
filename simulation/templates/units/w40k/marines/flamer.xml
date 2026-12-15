@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
-<!-- Salamandra com Lança-chamas: Purifica o inimigo com promethium. -->
+<!-- Fuzileiro com Lança-chamas: Purifica o inimigo com promethium. -->
 <Entity parent="template_unit_champion_infantry_archer">
   <Attack replace="">
     <Ranged>
@@ -42,7 +42,7 @@
   </Health>
   <Identity>
     <Civ>w40k_marines</Civ>
-    <GenericName>Salamandra com Lança-chamas</GenericName>
+    <GenericName>Fuzileiro com Lança-chamas</GenericName>
     <SpecificName>Adeptus Astartes</SpecificName>
     <Tooltip>Purifica o inimigo com promethium.</Tooltip>
     <Classes datatype="tokens">Marines</Classes>

@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Torre de Lança Brilhante -->
+<!-- Plataforma de Lança Brilhante -->
 <actor version="1">
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/eldar/eldar_at_position.dae</mesh>
-			<props>
-				<prop actor="structures/eldar/base_dow_at_turret.xml" attachpoint="root"/>
-			</props>
 			<textures>
 				<texture file="structural/eldar/eldar_at_position_light.png" name="baseTex"/>
 			</textures>

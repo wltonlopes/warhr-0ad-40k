@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<particles>
+    <texture>art/textures/particles/tracer_glow_hellfire_shell_glow.png</texture>
+    <blend mode="add"/>
+
+    <constant name="emissionrate" value="180"/>
+    <uniform name="lifetime" min="0.12" max="0.2"/>
+
+    <uniform name="size" min="2.8" max="3.6"/>
+    <constant name="size.growthRate" value="-12.0"/>
+
+    <constant name="color.r" value="1.0000"/>
+    <constant name="color.g" value="0.1800"/>
+    <constant name="color.b" value="0.1200"/>
+</particles>

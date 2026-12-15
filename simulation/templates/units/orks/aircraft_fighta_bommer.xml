@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Fighta-Bommer: caça-bombardeiro Ork (modelo Tripo do usuário). Big shootas e rokkits. -->
+<Entity parent="template_unit_aircraft">
+  <Attack>
+    <Ranged>
+      <AttackName>Big shootas e rokkits</AttackName>
+      <Damage>
+        <Pierce>22</Pierce>
+        <Crush>30</Crush>
+      </Damage>
+      <MaxRange>70</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>1100</RepeatTime>
+      <PreferredClasses datatype="tokens" replace="">Human Vehicle</PreferredClasses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/sam_interceptor.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/cannon_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>1.0</ImpactAnimationLifetime>
+        <Speed>110</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>4</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Pierce>6</Pierce>
+          <Crush>14</Crush>
+        </Damage>
+        <Knockback>
+          <Distance>3</Distance>
+          <Chance>60</Chance>
+        </Knockback>
+      </Splash>
+    </Ranged>
+  </Attack>
+  <BuildingAI disable=""/>
+  <Cost>
+    <Population>5</Population>
+    <BuildTime>45</BuildTime>
+    <Resources replace="">
+      <requisition>200</requisition>
+      <energy>350</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="15.0" depth="13.3"/>
+    <Height>8.1</Height>
+    <MaxSpawnDistance>10</MaxSpawnDistance>
+  </Footprint>
+  <Health>
+    <Max>700</Max>
+  </Health>
+  <Identity>
+    <Civ>orks</Civ>
+    <GenericName>Caça-Bombardeiro</GenericName>
+    <SpecificName>Fighta-Bommer</SpecificName>
+    <Tooltip>Caça-bombardeiro Ork (Nível 3): rápido, barulhento, metralha e despeja rokkits em quem estiver embaixo.</Tooltip>
+    <Icon>units/orks/fighta_bommer.png</Icon>
+    <Classes datatype="tokens">Helicopter</Classes>
+    <Requirements>
+      <Techs datatype="tokens">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/ork_machine/select.xml</select>
+      <order_walk>voice/w40k/ork_machine/walk.xml</order_walk>
+      <order_garrison>voice/w40k/ork_machine/walk.xml</order_garrison>
+      <order_attack>voice/w40k/ork_machine/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/ork_machine/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/rifle_real.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/siegeprojectilehit.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotionFlying>
+    <MaxSpeed>26.0</MaxSpeed>
+    <StationaryDistance>50</StationaryDistance>
+    <TakeoffSpeed>8.0</TakeoffSpeed>
+    <LandingSpeed>7.0</LandingSpeed>
+    <AccelRate>14.0</AccelRate>
+    <SlowingRate>10.0</SlowingRate>
+    <BrakingRate>24.0</BrakingRate>
+    <TurnRate>5.0</TurnRate>
+    <OvershootTime>0.35</OvershootTime>
+    <FlyingHeight>20.0</FlyingHeight>
+    <ClimbRate>8.0</ClimbRate>
+  </UnitMotionFlying>
+  <VehicleSound>
+    <MoveSound>actor/warsounds/heli_template.xml</MoveSound>
+    <Interval>1950</Interval>
+  </VehicleSound>
+  <VerticalFlight>
+    <LandDelay>6</LandDelay>
+  </VerticalFlight>
+  <VisualActor>
+    <Actor>vehicle/orks/fighta_bommer.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -44,6 +44,15 @@
       </Damage>
     </Entity>
   </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/banshee/select.xml</select>
+      <order_walk>voice/w40k/banshee/walk.xml</order_walk>
+      <order_garrison>voice/w40k/banshee/walk.xml</order_garrison>
+      <order_attack>voice/w40k/banshee/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/banshee/attack.xml</order_attack_move>
+    </SoundGroups>
+  </Sound>
   <UnitMotion>
     <WalkSpeed>14.5</WalkSpeed>
     <RunMultiplier>1.6</RunMultiplier>

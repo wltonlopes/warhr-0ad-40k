@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/build.xml, malha dreadnought): não edite à mão. -->
+<variant name="Build">
+  <animations>
+    <animation event="0.5" file="biped/rt/dreadnought/citizen/build.dae" name="Build" speed="100" />
+  </animations>
+  <props>
+    <prop actor="props/units/tools/mallet.xml" attachpoint="weapon_R" />
+    <prop attachpoint="shield" />
+    <prop attachpoint="shield_arm" />
+    <prop attachpoint="ammo" />
+    <prop attachpoint="weapon_bow" />
+  </props>
+</variant>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Tau: marcadores de luz guiam uma salva de mísseis buscadores; poucos tiros, quase sem erro e sem fogo amigo. -->
+<Entity parent="special/orbital_saturation">
+  <Identity>
+    <Civ>tau</Civ>
+  </Identity>
+  <OrbitalSaturation>
+    <ShellCount>12</ShellCount>
+    <Radius>26</Radius>
+    <WarningTime>4</WarningTime>
+    <Duration>6</Duration>
+    <Shell>
+      <Damage replace="">
+        <Pierce>130</Pierce>
+        <Crush>90</Crush>
+      </Damage>
+      <Radius>8</Radius>
+      <FriendlyFire>false</FriendlyFire>
+      <ActorName>props/units/weapons/ammo/sam_interceptor.xml</ActorName>
+      <FallHeight>90</FallHeight>
+      <FallTime>1.6</FallTime>
+      <Slant>160</Slant>
+      <ImpactActorName>props/units/explosions/large_explosion.xml</ImpactActorName>
+      <ImpactSound>attack/destruction/explode_debris.xml</ImpactSound>
+    </Shell>
+  </OrbitalSaturation>
+</Entity>

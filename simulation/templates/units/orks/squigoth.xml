@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Squigoth: Squig gigante com presas que derrubam muralhas e uma torre de garotos atirando das costas. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Shootas da torre</AttackName>
+      <Damage>
+        <Pierce>9</Pierce>
+      </Damage>
+      <MaxRange>60</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>500</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_rifle.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>260</Speed>
+        <Spread>2.4</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Presas e pisoteio</AttackName>
+      <Damage>
+        <Hack>60</Hack>
+        <Crush>60</Crush>
+      </Damage>
+      <MaxRange>7</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1600</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>2.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>4</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Crush>30</Crush>
+        </Damage>
+      </Splash>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Population>8</Population>
+    <BuildTime>55</BuildTime>
+    <Resources replace="">
+      <requisition>450</requisition>
+      <energy>220</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>3600</Max>
+  </Health>
+  <Identity>
+    <Civ>orks</Civ>
+    <GenericName>Squigoth</GenericName>
+    <SpecificName>Orks</SpecificName>
+    <Tooltip>Squig gigante com presas que derrubam muralhas e uma torre de garotos atirando das costas.</Tooltip>
+    <Icon>units/orks/ork_squigoth.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>16</Hack>
+        <Pierce>14</Pierce>
+        <Crush>10</Crush>
+        <Fire>10</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/ork_boss/select.xml</select>
+      <order_walk>voice/w40k/ork_boss/walk.xml</order_walk>
+      <order_garrison>voice/w40k/ork_boss/walk.xml</order_garrison>
+      <order_attack>voice/w40k/ork_boss/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/ork_boss/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/rifle_real.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>8.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/orks/squigoth.xml</Actor>
+  </VisualActor>
+</Entity>

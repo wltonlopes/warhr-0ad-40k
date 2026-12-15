@@ -1,16 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Oficina do Mek -->
+<!-- Pilha di Armas -->
 <actor version="1">
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
-			<mesh>structural/imperial/imperial_forge.dae</mesh>
-			<props>
-				<prop actor="structures/orks/base_dow_armory.xml" attachpoint="root"/>
-			</props>
+			<mesh>structural/orks/pile_a_gunz.dae</mesh>
 			<textures>
-				<texture file="structural/orks/imperial_forge.png" name="baseTex"/>
+				<texture file="structural/orks/pile_a_gunz.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>

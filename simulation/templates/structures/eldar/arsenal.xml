@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Templo de Khaine (arsenal) -->
+<!-- Altar de Khaine (arsenal) -->
 <Entity parent="structures/rome/arsenal">
   <Cost>
     <BuildTime>48</BuildTime>
@@ -28,9 +28,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>eldar</Civ>
-    <GenericName>Templo de Khaine</GenericName>
+    <GenericName>Altar de Khaine</GenericName>
     <SpecificName>Eldar</SpecificName>
-    <Tooltip>Estrutura de nível: exigida pelo Nível 3. Libera o poder especial da facção (Nível 3).</Tooltip>
+    <Tooltip>Altar de Khaine: o mundo-nave se mobiliza para a guerra. Exigido pelo Nível 3; libera a Tempestade Eldritch.</Tooltip>
     <Icon>structures/eldar/eldar_range_light.png</Icon>
     <Classes datatype="tokens">DowTierBuilding DowSummoned DowArsenal</Classes>
     <Requirements>
@@ -42,13 +42,14 @@
     <Bonus>20</Bonus>
   </Population>
   <AirSupportProvider>
-    <orbital_saturation>
-      <Cooldown>240</Cooldown>
-      <Template>special/orbital_saturation</Template>
+    <sandstorm>
+      <Cooldown>230</Cooldown>
+      <Template>special/dow/powers/eldar_eldritch_storm</Template>
       <RequiredTechnology>phase_city</RequiredTechnology>
+      <Icon>special/eldar_eldritch_storm.png</Icon>
       <Name>Tempestade Eldritch</Name>
-      <Tooltip>Os videntes conjuram uma tempestade de raios sobre a área escolhida.</Tooltip>
-    </orbital_saturation>
+      <Tooltip>Os Videntes conjuram uma tempestade de raios psíquicos no ponto escolhido. Ela vai à deriva, cega e atrasa quem está dentro, e os raios só atingem os inimigos.</Tooltip>
+    </sandstorm>
   </AirSupportProvider>
   <StatusBars>
     <HeightOffset>12.7</HeightOffset>

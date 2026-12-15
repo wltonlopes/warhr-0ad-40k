@@ -1,16 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Gerador Ork -->
+<!-- Reator Ork -->
 <actor version="1">
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
-			<mesh>structural/imperial/imperial_field.dae</mesh>
-			<props>
-				<prop actor="structures/orks/base_dow_generator.xml" attachpoint="root"/>
-			</props>
+			<mesh>structural/orks/power_reator.dae</mesh>
 			<textures>
-				<texture file="structural/orks/imperial_field.png" name="baseTex"/>
+				<texture file="structural/orks/power_reator.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>

@@ -60,7 +60,7 @@
   <Decay disable=""/>
   <Footprint>
     <Square width="11.0" depth="11.0"/>
-    <Height>14.4</Height>
+    <Height>13.4</Height>
   </Footprint>
   <Identity>
     <Civ>w40k_chaos</Civ>

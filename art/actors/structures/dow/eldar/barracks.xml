@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Santuário de Aspecto -->
+<!-- Portal de Aspecto -->
 <actor version="1">
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/eldar/eldar_barracks.dae</mesh>
-			<props>
-				<prop actor="structures/eldar/base_dow_barracks.xml" attachpoint="root"/>
-			</props>
 			<textures>
 				<texture file="structural/eldar/eldar_barracks_light.png" name="baseTex"/>
 			</textures>

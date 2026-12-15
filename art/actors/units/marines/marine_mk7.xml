@@ -7,7 +7,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/astartes/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/marine_mk7/assault_rifle/relax_1.xml">
 			<mesh>skeletal/marines/marine_mk7.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/tripo_marines_bolter.xml" attachpoint="weapon_R"/>
@@ -19,12 +19,12 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/astartes/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/astartes/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/astartes/attack_capture.xml"/>
-		<variant file="biped/astartes/build.xml"/>
-		<variant file="biped/astartes/death_infantry.xml"/>
-		<variant file="biped/astartes/jump_infantry.xml"/>
+		<variant file="biped/rt/marine_mk7/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/marine_mk7/attack_melee_chainsword.xml"/>
+		<variant file="biped/rt/marine_mk7/attack_capture.xml"/>
+		<variant file="biped/rt/marine_mk7/build.xml"/>
+		<variant file="biped/rt/marine_mk7/death_infantry.xml"/>
+		<variant file="biped/rt/marine_mk7/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

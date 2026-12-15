@@ -30,7 +30,7 @@
     <Civ>imperial</Civ>
     <GenericName>Bateria de Canhão Laser</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
-    <Tooltip>Defesa contra veículos.</Tooltip>
+    <Tooltip>Bateria de Canhão Laser: defesa contra veículos.</Tooltip>
     <Icon>structures/imperial/imperial_lascannon_battery.png</Icon>
     <Classes datatype="tokens">DowAtTurret</Classes>
     <Requirements>

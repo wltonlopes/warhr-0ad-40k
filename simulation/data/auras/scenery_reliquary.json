@@ -1,0 +1,35 @@
+{
+	"type": "range",
+	"radius": 50,
+	"affects": [
+		"Unit"
+	],
+	"affectedPlayers": [
+		"Player"
+	],
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Hack",
+			"add": 2
+		},
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 2
+		},
+		{
+			"value": "Resistance/Entity/Damage/Crush",
+			"add": 2
+		},
+		{
+			"value": "Attack/Ranged/RepeatTime",
+			"multiply": 0.9
+		},
+		{
+			"value": "Attack/Melee/RepeatTime",
+			"multiply": 0.9
+		}
+	],
+	"auraName": "Bênção do relicário",
+	"auraDescription": "Tropas a até 50 metros: +2 de armadura e +10% de velocidade de ataque.",
+	"overlayIcon": "art/textures/ui/session/auras/attack_bonus.png"
+}

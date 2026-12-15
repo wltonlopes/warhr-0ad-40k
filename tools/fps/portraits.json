@@ -1,20 +1,20 @@
 [
  {
   "id": "marines_tactical",
-  "mesh": "skeletal/marines/marine_mk7.dae",
-  "texture": "skeletal/marines/marine_mk7.png",
+  "mesh": "skeletal/marines/marines_marine_t.dae",
+  "texture": "skeletal/marines/marines_marine_t.png",
   "weapon": "props/units/weapons/tripo_marines_bolter.xml"
  },
  {
   "id": "marines_assault",
-  "mesh": "skeletal/marines/marine_mk7.dae",
-  "texture": "skeletal/marines/marine_mk7.png",
+  "mesh": "skeletal/marines/marines_marine_t.dae",
+  "texture": "skeletal/marines/marines_marine_t.png",
   "weapon": "props/units/weapons/tripo_marines_chainsword.xml"
  },
  {
   "id": "marines_flamer",
-  "mesh": "skeletal/marines/salamander_marine.dae",
-  "texture": "skeletal/marines/salamander_marine.png",
+  "mesh": "skeletal/marines/marines_marine_t.dae",
+  "texture": "skeletal/marines/marines_marine_t.png",
   "weapon": "props/units/weapons/marines_heavy_flamer.xml"
  },
  {
@@ -55,8 +55,8 @@
  },
  {
   "id": "tau_pathfinder",
-  "mesh": "skeletal/tau/tau_fire_warrior.dae",
-  "texture": "skeletal/tau/tau_fire_warrior.png",
+  "mesh": "skeletal/tau/tau_pathfinder_t.dae",
+  "texture": "skeletal/tau/tau_pathfinder_t.png",
   "weapon": "props/units/weapons/tripo_tau_rail_rifle.xml"
  },
  {
@@ -127,9 +127,9 @@
  },
  {
   "id": "chaos_berserker",
-  "mesh": "skeletal/marines/marine_mk7.dae",
-  "texture": "skeletal/w40k/khorne_berserker.png",
-  "weapon": "props/units/weapons/tripo_chaos_chainsword.xml"
+  "mesh": "skeletal/chaos/chaos_berzerker_t.dae",
+  "texture": "skeletal/chaos/chaos_berzerker_t.png",
+  "weapon": "props/units/weapons/chaos_chainaxe.xml"
  },
  {
   "id": "chaos_chaos_terminator",
@@ -187,8 +187,8 @@
  },
  {
   "id": "orks_nob",
-  "mesh": "skeletal/orks/ork_warboss.dae",
-  "texture": "skeletal/w40k/ork_meganob.png",
-  "weapon": null
+  "mesh": "skeletal/orks/ork_meganob_t.dae",
+  "texture": "skeletal/orks/ork_meganob_t.png",
+  "weapon": "props/units/weapons/tripo_orks_shoota.xml"
  }
 ]

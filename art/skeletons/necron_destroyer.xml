@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (necron_destroyer). -->
+<skeletons>
+  <standard_skeleton title="necron_destroyer" id="necron_destroyer">
+    <bone name="necron_destroyer_root">
+      <bone name="necron_destroyer_body">
+        <bone name="necron_destroyer_gun">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="necron_destroyer" target="necron_destroyer">
+    <identifier>
+      <root>necron_destroyer_root</root>
+    </identifier>
+    <bone name="necron_destroyer_root">
+      <target>necron_destroyer_root</target>
+      <bone name="necron_destroyer_body">
+        <target>necron_destroyer_body</target>
+        <bone name="necron_destroyer_gun">
+          <target>necron_destroyer_gun</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

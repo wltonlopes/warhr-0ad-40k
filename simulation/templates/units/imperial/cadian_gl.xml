@@ -55,6 +55,7 @@
     <Civ>imperial</Civ>
     <GenericName>Guarda com Lança-granadas</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
+    <Phenotype datatype="tokens">male female</Phenotype>
     <Icon>w40k/astra_inf/r0c2.png</Icon>
     <Requirements disable=""/>
   </Identity>
@@ -71,6 +72,11 @@
   </Resistance>
   <Sound>
     <SoundGroups>
+      <select>voice/w40k/guard_{phenotype}/select.xml</select>
+      <order_walk>voice/w40k/guard_{phenotype}/walk.xml</order_walk>
+      <order_garrison>voice/w40k/guard_{phenotype}/walk.xml</order_garrison>
+      <order_attack>voice/w40k/guard_{phenotype}/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/guard_{phenotype}/attack.xml</order_attack_move>
       <attack_ranged>attack/weapon/cannon_heavy.xml</attack_ranged>
       <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
     </SoundGroups>

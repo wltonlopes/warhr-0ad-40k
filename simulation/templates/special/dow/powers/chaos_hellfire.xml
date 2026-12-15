@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Caos: a Frota Negra em órbita despeja fogo infernal sobre a área. -->
+<Entity parent="special/orbital_saturation">
+  <Identity>
+    <Civ>chaos</Civ>
+  </Identity>
+  <OrbitalSaturation>
+    <ShellCount>30</ShellCount>
+    <Radius>48</Radius>
+    <WarningTime>6</WarningTime>
+    <Duration>11</Duration>
+    <Shell>
+      <Damage replace="">
+        <Crush>170</Crush>
+        <Fire>90</Fire>
+      </Damage>
+      <Radius>9</Radius>
+      <FriendlyFire>true</FriendlyFire>
+      <ActorName>props/units/weapons/ammo/hellfire_shell.xml</ActorName>
+      <FallHeight>260</FallHeight>
+      <FallTime>1.2</FallTime>
+      <Slant>55</Slant>
+      <ImpactActorName>props/units/explosions/large_explosion.xml</ImpactActorName>
+      <ImpactSound>attack/destruction/explode_debris.xml</ImpactSound>
+    </Shell>
+  </OrbitalSaturation>
+</Entity>

@@ -1,30 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
-<!-- Traje Crisis XV8 (de vehicle/tau/xv8_crisis.xml) -->
+<!-- Traje Crisis XV8 (de units/tau/crisis_t.xml) -->
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant frequency="1" name="Base">
-			<mesh>vehicle/tau/xv8_crisis.dae</mesh>
+		<variant file="biped/rt/tau_crisis_t/assault_rifle/relax_1.xml">
+			<mesh>skeletal/tau/tau_crisis_t.dae</mesh>
 			<textures>
-				<texture file="vehicle/tau/xv8_crisis.png" name="baseTex"/>
+				<texture file="skeletal/tau/tau_crisis_t.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant name="attack_ranged">
-			<props>
-				<prop actor="particle/muzzleflash_1.xml" attachpoint="projectile"/>
-			</props>
-		</variant>
-		<variant name="death">
-			<props>
-				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
-				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
-				<prop actor="particle/flame_med.xml" attachpoint="root"/>
-			</props>
-		</variant>
+		<variant file="biped/rt/tau_crisis_t/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/tau_crisis_t/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/tau_crisis_t/attack_capture.xml"/>
+		<variant file="biped/rt/tau_crisis_t/build.xml"/>
+		<variant file="biped/rt/tau_crisis_t/death_infantry.xml"/>
+		<variant file="biped/rt/tau_crisis_t/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_scenery.py (tabelas em tools/dow/scenery.py) -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="7.9" depth="20.8"/>
+    <Height>8.8</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Comporta do subnível</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="110" g="104" b="96"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="7.1" depth="18.7"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/scenery/sump_08.xml</Actor>
+  </VisualActor>
+</Entity>

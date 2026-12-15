@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Caos: a Disformidade transborda: uma tempestade disforme com raios profanos que só ferem inimigos. -->
+<Entity parent="special/weather/sandstorm">
+  <Identity>
+    <Civ>chaos</Civ>
+    <GenericName>Tempestade Disforme</GenericName>
+    <Icon>special/sandstorm.png</Icon>
+    <Undeletable>true</Undeletable>
+  </Identity>
+  <Ownership/>
+  <Sandstorm>
+    <Radius>60</Radius>
+    <Speed>2.5</Speed>
+    <CloudCount>6</CloudCount>
+    <CloudRing>40</CloudRing>
+    <VisionMultiplier>0.55</VisionMultiplier>
+    <WalkSpeedMultiplier>0.75</WalkSpeedMultiplier>
+    <SpreadMultiplier>1.6</SpreadMultiplier>
+    <MissionDuration>34</MissionDuration>
+    <FriendlyFire>false</FriendlyFire>
+    <CloudTemplate>special/weather/warp_cloud</CloudTemplate>
+    <Lightning>
+      <Templates datatype="tokens">
+        special/weather/warp_lightning_1
+        special/weather/warp_lightning_2
+        special/weather/warp_lightning_3
+      </Templates>
+      <ImpactActor>props/weather/warp_lightning_impact.xml</ImpactActor>
+      <MinInterval>0.6</MinInterval>
+      <MaxInterval>1.5</MaxInterval>
+      <TargetChance>0.65</TargetChance>
+      <Damage replace="">
+        <Fire>85</Fire>
+        <Crush>30</Crush>
+      </Damage>
+      <Radius>7</Radius>
+    </Lightning>
+  </Sandstorm>
+</Entity>

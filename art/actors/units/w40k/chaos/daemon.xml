@@ -4,7 +4,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/terminator/brute/relax.xml">
+		<variant file="biped/rt/chaos_daemon/brute/relax.xml">
 			<mesh>skeletal/chaos/chaos_daemon.dae</mesh>
 			<textures>
 				<texture file="skeletal/chaos/chaos_daemon.png" name="baseTex"/>
@@ -13,11 +13,11 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/terminator/brute/ready.xml" name="ready"/>
-		<variant file="biped/terminator/attack_capture.xml"/>
-		<variant file="biped/terminator/build.xml"/>
-		<variant file="biped/terminator/death_infantry.xml"/>
-		<variant file="biped/terminator/jump_infantry.xml"/>
+		<variant file="biped/rt/chaos_daemon/brute/ready.xml" name="ready"/>
+		<variant file="biped/rt/chaos_daemon/attack_capture.xml"/>
+		<variant file="biped/rt/chaos_daemon/build.xml"/>
+		<variant file="biped/rt/chaos_daemon/death_infantry.xml"/>
+		<variant file="biped/rt/chaos_daemon/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

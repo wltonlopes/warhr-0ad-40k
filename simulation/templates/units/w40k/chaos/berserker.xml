@@ -3,6 +3,28 @@
 <!-- Berserker de Khorne: Sangue para o Deus do Sangue! -->
 <Entity parent="template_unit_champion_infantry_swordsman">
   <Attack replace="">
+    <Ranged>
+      <AttackName>Pistola Bolt</AttackName>
+      <Damage>
+        <Pierce>16</Pierce>
+        <Crush>4</Crush>
+      </Damage>
+      <MaxRange>40</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>250</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.8</ImpactAnimationLifetime>
+        <Speed>260</Speed>
+        <Spread>2.2</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="3.0"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
     <Melee>
       <AttackName>Espada-serra</AttackName>
       <Damage>
@@ -47,6 +69,7 @@
   </Resistance>
   <Sound>
     <SoundGroups>
+      <attack_ranged>attack/weapon/machine_gun.xml</attack_ranged>
       <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
     </SoundGroups>
   </Sound>
@@ -54,6 +77,10 @@
     <WalkSpeed>13.5</WalkSpeed>
     <RunMultiplier>1.6</RunMultiplier>
   </UnitMotion>
+  <ChargeFire>
+    <RepeatTime>1000</RepeatTime>
+    <MinRange>8</MinRange>
+  </ChargeFire>
   <Vision>
     <Range>90</Range>
   </Vision>

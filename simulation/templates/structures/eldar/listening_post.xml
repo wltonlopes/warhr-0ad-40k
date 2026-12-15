@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Posto de Vigília Eldar: ponto estratégico fortificado. -->
+<!-- Santuário de Escuta: ponto estratégico fortificado. -->
 <Entity parent="template_dow_listening_post">
   <Attack>
     <Ranged>
@@ -44,7 +44,7 @@
   </Sound>
   <Identity>
     <Civ>eldar</Civ>
-    <GenericName>Posto de Vigília Eldar</GenericName>
+    <GenericName>Santuário de Escuta</GenericName>
     <SpecificName>Eldar</SpecificName>
     <Icon>structures/eldar/eldar_comms_centre_light.png</Icon>
   </Identity>

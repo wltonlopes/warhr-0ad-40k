@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Templo do Vidente (armory) -->
+<!-- Santuário das Almas (armory) -->
 <Entity parent="structures/rome/forge">
   <Cost>
     <BuildTime>36</BuildTime>
@@ -28,9 +28,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>eldar</Civ>
-    <GenericName>Templo do Vidente</GenericName>
+    <GenericName>Santuário das Almas</GenericName>
     <SpecificName>Eldar</SpecificName>
-    <Tooltip>Pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2.</Tooltip>
+    <Tooltip>Santuário das Almas: guarda as pedras-espírito; pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Lança do Mundo-Nave.</Tooltip>
     <Icon>structures/eldar/eldar_forge_light.png</Icon>
     <Classes datatype="tokens">DowArmory DowSummoned DowArmory</Classes>
     <Requirements disable=""/>
@@ -52,6 +52,17 @@
     </Technologies>
   </Researcher>
   <Trainer disable=""/>
+  <AirSupportProvider>
+    <special_1>
+      <Cooldown>150</Cooldown>
+      <Template>special/dow/powers/eldar_lance</Template>
+      <Mission>orbital_laser</Mission>
+      <RequiredTechnology>phase_town</RequiredTechnology>
+      <Icon>special/eldar_lance.png</Icon>
+      <Name>Lança do Mundo-Nave</Name>
+      <Tooltip>O Mundo-Nave em órbita dispara a lança de luz azul sobre o ponto escolhido: um feixe preciso que queima por alguns segundos.</Tooltip>
+    </special_1>
+  </AirSupportProvider>
   <StatusBars>
     <HeightOffset>16.9</HeightOffset>
   </StatusBars>

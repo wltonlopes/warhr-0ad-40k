@@ -132,7 +132,7 @@ INFANTRY["marine_mk7"] = {
 # são as pontas mais afastadas, como na pose T). Maior que o Astartes.
 INFANTRY["cataphractii_terminator"] = {
 	"civ": "marines", "src": "red_hunters_cataphractii_terminator/inner/cataphractii_armor_extras.fbx",
-	"height": 1.4, "anim_scale": 1.4, "pose": "T",
+	"height": 1.65, "anim_scale": 1.65, "pose": "T",
 	"tex": ["red_hunters_cataphractii_terminator/inner/cataphractii_comb (1)_{m}_BaseColor.png"],
 	"tris": 6000, "atlas": 1024,
 }

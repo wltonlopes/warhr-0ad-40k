@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Necrons: naves tumulares disparam uma salva de raios gauss sobre a área. -->
+<Entity parent="special/orbital_saturation">
+  <Identity>
+    <Civ>necron</Civ>
+  </Identity>
+  <OrbitalSaturation>
+    <ShellCount>36</ShellCount>
+    <Radius>60</Radius>
+    <WarningTime>6</WarningTime>
+    <Duration>12</Duration>
+    <Shell>
+      <Damage replace="">
+        <Crush>160</Crush>
+        <Fire>40</Fire>
+        <Pierce>30</Pierce>
+      </Damage>
+      <Radius>9</Radius>
+      <FriendlyFire>true</FriendlyFire>
+      <ActorName>props/units/weapons/ammo/gauss_shell.xml</ActorName>
+      <FallHeight>260</FallHeight>
+      <FallTime>1.1</FallTime>
+      <Slant>40</Slant>
+      <ImpactActorName>props/units/explosions/large_explosion.xml</ImpactActorName>
+      <ImpactSound>attack/destruction/explode_debris.xml</ImpactSound>
+    </Shell>
+  </OrbitalSaturation>
+</Entity>

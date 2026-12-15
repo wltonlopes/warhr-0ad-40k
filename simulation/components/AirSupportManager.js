@@ -35,8 +35,15 @@ AirSupportManager.prototype.LAUNCH_MESSAGES = {
 	"orbital_saturation": [
 		markForTranslation("Orbital saturation strike inbound. First impacts in %(time)s."),
 		markForTranslation("WARNING: Orbital saturation strike detected! First impacts in %(time)s.")
+	],
+	"sandstorm": [
+		"Tempestade convocada. Ela se dissipa em %(time)s.",
+		"Aten\u00e7\u00e3o: o inimigo convocou uma tempestade! Ela se dissipa em %(time)s."
 	]
 };
+
+/** Avisos já em português (sem tradução). */
+AirSupportManager.prototype.UNTRANSLATED_MESSAGES = ["sandstorm"];
 
 /** Avisos de interceptação: [dono do ataque, dono da defesa aérea]. */
 AirSupportManager.prototype.INTERCEPT_MESSAGES = {
@@ -108,7 +115,9 @@ AirSupportManager.prototype.VEHICLE_INTERFACES = {
 	"air_patrol": "IID_ReconDrone",
 	"drone_strike": "IID_ReconDrone",
 	"drop_pod": "IID_ReinforcementDelivery",
-	"tunnel": "IID_ReinforcementDelivery"
+	"tunnel": "IID_ReinforcementDelivery",
+	// Mars Wars: tempestade convocada (Sandstorm).
+	"sandstorm": "IID_Sandstorm"
 };
 
 AirSupportManager.prototype.Init = function()
@@ -196,6 +205,11 @@ AirSupportManager.prototype.RequestMission = function(provider, owner, type, tar
 	}
 	else if (type == "orbital_laser")
 		cmpVehicle.StartMission(missionId, provider, target);
+	else if (type == "sandstorm")
+	{
+		const duration = cmpVehicle.StartMission(missionId, provider, parameters.origin, target);
+		this.missions[missionId].notifications = this.NotifyLaunch(type, owner, duration);
+	}
 	else if (type == "orbital_saturation")
 	{
 		const warningTime = cmpVehicle.StartMission(missionId, provider, target);
@@ -216,17 +230,18 @@ AirSupportManager.prototype.NotifyLaunch = function(type, owner, flightTime)
 	const cmpGuiInterface = Engine.QueryInterface(SYSTEM_ENTITY, IID_GuiInterface);
 	const others = Engine.QueryInterface(SYSTEM_ENTITY, IID_PlayerManager).GetNonGaiaPlayers().filter(p => p != owner);
 	const [ownMessage, othersMessage] = this.LAUNCH_MESSAGES[type];
+	const translate = this.UNTRANSLATED_MESSAGES.indexOf(type) == -1;
 
 	return [
 		cmpGuiInterface.AddTimeNotification({
 			"players": [owner],
 			"message": ownMessage,
-			"translateMessage": true
+			"translateMessage": translate
 		}, flightTime),
 		cmpGuiInterface.AddTimeNotification({
 			"players": others.concat([-1]),
 			"message": othersMessage,
-			"translateMessage": true
+			"translateMessage": translate
 		}, flightTime)
 	];
 };

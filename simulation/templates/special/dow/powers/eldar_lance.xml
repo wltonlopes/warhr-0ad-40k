@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Eldar: o Mundo-Nave em órbita dispara a lança de luz sobre o ponto escolhido. -->
+<Entity parent="special/orbital_laser">
+  <Identity>
+    <Civ>eldar</Civ>
+  </Identity>
+  <OrbitalStrike>
+    <Phases>
+      <Targeting>
+        <Actor>props/units/explosions/orbital_laser_blue/targeting.xml</Actor>
+      </Targeting>
+      <FullPower>
+        <Actor>props/units/explosions/orbital_laser_blue/full.xml</Actor>
+      </FullPower>
+      <Fading>
+        <Actor>props/units/explosions/orbital_laser_blue/fade.xml</Actor>
+      </Fading>
+      <Vanishing>
+        <Actor>props/units/explosions/orbital_laser_blue/vanish.xml</Actor>
+      </Vanishing>
+    </Phases>
+    <Damage replace="">
+    <Crush>20</Crush>
+    <Fire>70</Fire>
+    <Pierce>30</Pierce>
+    </Damage>
+    <Radius>11</Radius>
+  </OrbitalStrike>
+</Entity>

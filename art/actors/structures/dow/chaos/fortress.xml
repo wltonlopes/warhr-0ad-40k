@@ -6,9 +6,6 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/chaos/chaos_monument.dae</mesh>
-			<props>
-				<prop actor="structures/chaos/base_dow_fortress.xml" attachpoint="root"/>
-			</props>
 			<textures>
 				<texture file="structural/chaos/chaos_monument.png" name="baseTex"/>
 			</textures>

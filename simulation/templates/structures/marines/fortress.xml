@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Relicário do Capítulo (fortress) -->
+<!-- Artefato Sagrado (fortress) -->
 <Entity parent="structures/rome/fortress">
   <Cost>
-    <BuildTime>120</BuildTime>
+    <BuildTime>80</BuildTime>
     <Resources replace="">
-      <requisition>500</requisition>
-      <energy>400</energy>
+      <requisition>350</requisition>
+      <energy>200</energy>
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="31.2" depth="35.0"/>
-    <Height>38.9</Height>
+    <Square width="21.0" depth="13.8"/>
+    <Height>16.4</Height>
   </Footprint>
   <Obstruction>
-    <Static width="29.2" depth="33.0"/>
+    <Static width="19.0" depth="11.8"/>
   </Obstruction>
   <Health>
     <Max>6000</Max>
@@ -28,13 +28,13 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>marines</Civ>
-    <GenericName>Relicário do Capítulo</GenericName>
+    <GenericName>Artefato Sagrado</GenericName>
     <SpecificName>Space Marines</SpecificName>
-    <Tooltip>Estrutura suprema (Nível 3): treina a unidade suprema da facção.</Tooltip>
-    <Icon>structures/imperial/imperial_fortress.png</Icon>
+    <Tooltip>Santuário da Eclesiarquia (Nível 2): treina as Irmãs de Batalha e as Serafins e as chama em cápsulas (poder especial).</Tooltip>
+    <Icon>structures/marines/marines_sacret_arctefact.png</Icon>
     <Classes datatype="tokens">DowFortress</Classes>
     <Requirements>
-      <Techs datatype="tokens" replace="">phase_city</Techs>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>
   </Identity>
   <Attack>
@@ -82,16 +82,28 @@
   </GarrisonHolder>
   <Trainer>
     <Entities datatype="tokens" replace="">
+      units/marines/squad_sisters
+      units/marines/squad_seraphim
     </Entities>
   </Trainer>
   <Population>
     <Bonus>30</Bonus>
   </Population>
+  <AirSupportProvider>
+    <drop_pod>
+      <Cooldown>150</Cooldown>
+      <Template>special/imperial/drop_pod</Template>
+      <Battalion datatype="tokens">units/marines/squad_sisters units/marines/squad_seraphim</Battalion>
+      <RequiredTechnology>phase_town</RequiredTechnology>
+      <Name>Reforços da Eclesiarquia</Name>
+      <Tooltip>Uma cápsula da Eclesiarquia cai no ponto escolhido com Irmãs de Batalha ou Serafins.</Tooltip>
+    </drop_pod>
+  </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>41.9</HeightOffset>
+    <HeightOffset>19.4</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/marines/fortress.xml</Actor>
-    <FoundationActor>structures/fndn_7x7.xml</FoundationActor>
+    <FoundationActor>structures/fndn_4x4.xml</FoundationActor>
   </VisualActor>
 </Entity>

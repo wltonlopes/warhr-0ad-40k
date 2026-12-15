@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_scenery.py (tabelas em tools/dow/scenery.py) -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="13.4" depth="24.6"/>
+    <Height>11.3</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Quarteirão em ruínas</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="110" g="104" b="96"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="12.0" depth="22.2"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/scenery/ruined_block_a.xml</Actor>
+  </VisualActor>
+</Entity>

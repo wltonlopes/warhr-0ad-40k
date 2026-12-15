@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Portal da Teia (hq) -->
+<!-- Assembleia da Teia (hq) -->
 <Entity parent="structures/rome/civil_centre">
   <Cost>
     <BuildTime>120</BuildTime>
@@ -28,9 +28,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>eldar</Civ>
-    <GenericName>Portal da Teia</GenericName>
+    <GenericName>Assembleia da Teia</GenericName>
     <SpecificName>Eldar</SpecificName>
-    <Tooltip>Quartel-General: treina o construtor, o esquadrão básico e o herói; pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
+    <Tooltip>Assembleia da Teia: o centro da base. Treina o Cantor dos Ossos e a Hoste de Guardiões; pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
     <Icon>structures/eldar/eldar_civil_centre_light.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowSummoned DowHq</Classes>
     <Requirements disable=""/>
@@ -53,7 +53,6 @@
     <Entities datatype="tokens" replace="">
       units/eldar/builder
       units/eldar/squad_guardians
-      units/eldar/hero_autarch
     </Entities>
   </Trainer>
   <Population>

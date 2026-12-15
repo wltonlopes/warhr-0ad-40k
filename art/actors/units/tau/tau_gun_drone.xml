@@ -4,7 +4,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/assault_rifle/ready_1.xml">
+		<variant file="biped/rt/tau_gun_drone/assault_rifle/ready_1.xml">
 			<mesh>skeletal/tau/tau_gun_drone.dae</mesh>
 			<textures>
 				<texture file="skeletal/tau/tau_gun_drone.png" name="baseTex"/>
@@ -13,10 +13,10 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/attack_capture.xml"/>
-		<variant file="biped/build.xml"/>
+		<variant file="biped/rt/tau_gun_drone/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/tau_gun_drone/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/tau_gun_drone/attack_capture.xml"/>
+		<variant file="biped/rt/tau_gun_drone/build.xml"/>
 		<!-- Morte sem sangue: fumaça e fogo (a animação é a da infantaria). -->
 		<variant name="Death">
 			<animations>
@@ -29,7 +29,7 @@
 				<prop actor="particle/flame_med.xml" attachpoint="root"/>
 			</props>
 		</variant>
-		<variant file="biped/jump_infantry.xml"/>
+		<variant file="biped/rt/tau_gun_drone/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

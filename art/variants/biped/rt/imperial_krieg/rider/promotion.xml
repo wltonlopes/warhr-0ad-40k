@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/rider/promotion.xml, malha imperial_krieg): não edite à mão. -->
+<variant name="promotion">
+  <animations>
+    <animation file="biped/rt/imperial_krieg/rider/cavalry/promotion.dae" name="promotion" speed="118" />
+  </animations>
+</variant>

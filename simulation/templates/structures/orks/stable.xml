@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Garagem do Mek (stable) -->
+<!-- Oficina do Mek (stable) -->
 <Entity parent="structures/rome/stable">
   <Cost>
     <BuildTime>60</BuildTime>
@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="24.1" depth="27.0"/>
-    <Height>29.8</Height>
+    <Square width="28.0" depth="14.4"/>
+    <Height>12.7</Height>
   </Footprint>
   <Obstruction>
-    <Static width="22.1" depth="25.0"/>
+    <Static width="26.0" depth="12.4"/>
   </Obstruction>
   <Health>
     <Max>2800</Max>
@@ -28,10 +28,10 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>orks</Civ>
-    <GenericName>Garagem do Mek</GenericName>
+    <GenericName>Oficina do Mek</GenericName>
     <SpecificName>Orks</SpecificName>
     <Tooltip>Treina veículos e andadores.</Tooltip>
-    <Icon>structures/imperial/imperial_stable.png</Icon>
+    <Icon>structures/orks/orks_da_mek_shop.png</Icon>
     <Classes datatype="tokens">DowStable</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -40,15 +40,19 @@
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">
+      units/orks/wartrak
+      units/orks/killa_kan
       units/orks/deff_dread
       units/orks/looted_wagon
+      units/orks/squigoth
+      units/orks/aircraft_fighta_bommer
     </Entities>
   </Trainer>
   <Population>
     <Bonus>10</Bonus>
   </Population>
   <StatusBars>
-    <HeightOffset>32.8</HeightOffset>
+    <HeightOffset>15.7</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/orks/stable.xml</Actor>

@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Fábrica de Trajes -->
+<!-- Farol de Veículos -->
 <actor version="1">
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/tau/tau_stable.dae</mesh>
-			<props>
-				<prop actor="structures/tau/base_stable.xml" attachpoint="root"/>
-			</props>
 			<textures>
 				<texture file="structural/tau/tau_stable.png" name="baseTex"/>
 			</textures>

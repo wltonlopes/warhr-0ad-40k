@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Killa Kan (modelo Tripo do usuário, killa_kan.zip; rig_infantry.py ork_killa_kan_t): andador de grot, canhão e garra no casco; casco inteiro com o quadril, pernas em peças rígidas. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/ork_killa_kan_t/assault_rifle/relax_1.xml">
+			<mesh>skeletal/orks/ork_killa_kan_t.dae</mesh>
+			<textures>
+				<texture file="skeletal/orks/ork_killa_kan_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/ork_killa_kan_t/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/ork_killa_kan_t/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/ork_killa_kan_t/attack_capture.xml"/>
+		<variant file="biped/rt/ork_killa_kan_t/build.xml"/>
+		<variant file="biped/rt/ork_killa_kan_t/death_infantry.xml"/>
+		<variant file="biped/rt/ork_killa_kan_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

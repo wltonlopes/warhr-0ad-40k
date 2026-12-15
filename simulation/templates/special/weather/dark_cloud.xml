@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Um trecho visual da tempestade (dark), movido pelo Sandstorm. -->
+<Entity parent="special/weather/sandstorm_cloud">
+  <VisualActor>
+    <Actor>props/weather/dark_cloud.xml</Actor>
+  </VisualActor>
+</Entity>

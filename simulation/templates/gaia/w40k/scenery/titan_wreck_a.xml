@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_scenery.py (tabelas em tools/dow/scenery.py) -->
+<Entity parent="template_scenery_point">
+  <ResourceTrickle>
+    <Rates>
+      <requisition>0.6</requisition>
+      <energy>0.6</energy>
+    </Rates>
+    <Interval>1000</Interval>
+  </ResourceTrickle>
+  <Footprint replace="">
+    <Square width="22.2" depth="44.6"/>
+    <Height>11.0</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Carcaça de Titã</GenericName>
+    <SpecificName>Carcaça de Titã</SpecificName>
+    <Tooltip>Capture com a infantaria: a sucata rende 0,6 de Requisição e 0,6 de Energia por segundo.</Tooltip>
+  </Identity>
+  <Obstruction>
+    <Static width="20.0" depth="40.1"/>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>14.0</HeightOffset>
+  </StatusBars>
+  <Vision>
+    <Range>40</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>props/scenery/titan_wreck_a.xml</Actor>
+  </VisualActor>
+</Entity>

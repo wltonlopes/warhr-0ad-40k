@@ -1,0 +1,7 @@
+{
+	"Name": "clima cinzas",
+	"Data": {
+		"Action": "weather",
+		"Type": "ash_storm"
+	}
+}

@@ -38,11 +38,14 @@
 	 */
 	AIStrategist.prototype.BUILD_ORDER = [
 		// Nível 1 (tools/dow/gen_dow.py): geradores (categoria Field), quartel, armaria (libera o Nível 2).
-		["generator", 2], ["barracks", 1], ["armory", 1], ["generator", 4], ["turret", 2], ["stable", 1],
+		// O estandarte dos Orks (torre, casa e estrutura de nível) entra no
+		// lugar das torres, do arsenal e da fortaleza que eles não têm; as
+		// linhas de prédios que a civ não tem são puladas.
+		["generator", 2], ["barracks", 1], ["armory", 1], ["generator", 4], ["turret", 2], ["banner", 1], ["stable", 1],
 		// Nível 2: termogerador (categoria Reactor), arsenal (libera o Nível 3), defesa antitanque.
-		["thermo", 1], ["arsenal", 1], ["at_turret", 2], ["thermo", 2], ["barracks", 2], ["generator", 6],
+		["thermo", 1], ["arsenal", 1], ["at_turret", 2], ["thermo", 2], ["barracks", 2], ["generator", 6], ["banner", 3],
 		// Nível 3: fortaleza (relíquia).
-		["fortress", 1], ["turret", 4], ["stable", 2]
+		["fortress", 1], ["turret", 4], ["stable", 2], ["banner", 5]
 	];
 	/** Quartéis a mais, feitos só para subir a população, param aqui. */
 	AIStrategist.prototype.MAX_BARRACKS = 4;
@@ -502,7 +505,8 @@
 
 	// ---------------------------------------------------- pontos de controle
 
-	// Os pontos de controle rendem Requisição: entram na mesma rotina que
+	// Os pontos de controle e os do cenário (ScenePoint: relé, depósito,
+	// capela...) rendem recursos: entram na mesma rotina que
 	// manda a infantaria ociosa capturar os parques solares.
 	const getSolarParks = AIStrategist.prototype.GetSolarParks;
 	AIStrategist.prototype.GetSolarParks = function()
@@ -515,7 +519,7 @@
 		const numPlayers = Engine.QueryInterface(SYSTEM_ENTITY, IID_PlayerManager).GetNumPlayers();
 		for (let owner = 0; owner < numPlayers; ++owner)
 			for (const ent of cmpRangeManager.GetEntitiesByPlayer(owner))
-				if (Engine.QueryInterface(ent, IID_Capturable) && (this.HasClass(ent, "ControlPoint") || this.HasClass(ent, "StrategicPoint") && !this.HasClass(ent, "ListeningPost")) && parks.indexOf(ent) == -1)
+				if (Engine.QueryInterface(ent, IID_Capturable) && (this.HasClass(ent, "ControlPoint") || this.HasClass(ent, "ScenePoint") || this.HasClass(ent, "StrategicPoint") && !this.HasClass(ent, "ListeningPost")) && parks.indexOf(ent) == -1)
 					parks.push(ent);
 		return parks;
 	};
@@ -618,8 +622,9 @@
 	const useStrike = AIStrategist.prototype.UseStrike;
 	AIStrategist.prototype.UseStrike = function(player, power, context)
 	{
-		const used = this.RECON_POWERS.indexOf(power.type) != -1 ? this.UseRecon(player, power, context) :
-			power.type == "air_patrol" || power.type == "drone_strike" ? this.UsePatrol(player, power, context) :
+		const mission = power.mission || power.type;
+		const used = this.RECON_POWERS.indexOf(mission) != -1 ? this.UseRecon(player, power, context) :
+			mission == "air_patrol" || mission == "drone_strike" ? this.UsePatrol(player, power, context) :
 			useStrike.call(this, player, power, context);
 		if (used)
 			count(this, player, power.type);

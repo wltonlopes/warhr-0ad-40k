@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Vagão Saqueado -->
+<!-- Tanque Saqueado: Tanque imperial roubado e 'melhorado' com chapas, espigões e um kannon ainda maior. -->
 <Entity parent="template_unit_champion_infantry_archer">
   <Attack replace="">
     <Ranged>
@@ -44,20 +44,21 @@
     <Population>6</Population>
     <BuildTime>40</BuildTime>
     <Resources replace="">
-      <requisition>360</requisition>
-      <energy>260</energy>
+      <requisition>380</requisition>
+      <energy>280</energy>
     </Resources>
   </Cost>
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>2400</Max>
+    <Max>2800</Max>
   </Health>
   <Identity>
     <Civ>orks</Civ>
-    <GenericName>Vagão Saqueado</GenericName>
+    <GenericName>Tanque Saqueado</GenericName>
     <SpecificName>Orks</SpecificName>
-    <Icon>w40k/orks_veh/r1c2.png</Icon>
+    <Tooltip>Tanque imperial roubado e 'melhorado' com chapas, espigões e um kannon ainda maior.</Tooltip>
+    <Icon>units/orks/looted_tank.png</Icon>
     <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Tank</Classes>
     <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
     <Requirements>
@@ -77,12 +78,17 @@
   </Resistance>
   <Sound>
     <SoundGroups>
+      <select>voice/w40k/ork_machine/select.xml</select>
+      <order_walk>voice/w40k/ork_machine/walk.xml</order_walk>
+      <order_garrison>voice/w40k/ork_machine/walk.xml</order_garrison>
+      <order_attack>voice/w40k/ork_machine/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/ork_machine/attack.xml</order_attack_move>
       <attack_ranged>attack/weapon/cannon_heavy.xml</attack_ranged>
       <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
     </SoundGroups>
   </Sound>
   <UnitMotion>
-    <WalkSpeed>9.0</WalkSpeed>
+    <WalkSpeed>8.5</WalkSpeed>
     <RunMultiplier>1.6</RunMultiplier>
     <PassabilityClass>large</PassabilityClass>
   </UnitMotion>
@@ -90,6 +96,6 @@
     <Range>100</Range>
   </Vision>
   <VisualActor>
-    <Actor>units/w40k/orks/looted_wagon.xml</Actor>
+    <Actor>vehicle/orks/looted_tank.xml</Actor>
   </VisualActor>
 </Entity>

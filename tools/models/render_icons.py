@@ -20,6 +20,18 @@ from mathutils import Vector
 MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 ONLY = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 REPORT = json.load(open(os.path.join(MOD, "tools", "models", "export_report.json"), encoding="utf-8"))
+# Personagens rigados por tools/fps/rig/rig_infantry.py (modelos Tripo).
+RIG_REPORT = os.path.join(MOD, "tools", "fps", "rig", "rig_report.json")
+if os.path.isfile(RIG_REPORT):
+	for _k, _v in json.load(open(RIG_REPORT, encoding="utf-8")).items():
+		REPORT.setdefault(_k, _v)
+# Criaturas de tools/fps/rig/rig_creature.py (esqueleto próprio): retrato do
+# corpo inteiro, como os veículos, sem a pose de bípede.
+CREATURES = {"ork_squigoth": "orks"}
+for _k, _civ in CREATURES.items():
+	REPORT.setdefault(_k, {"mesh": "skeletal/%s/%s.dae" % (_civ, _k), "texture": "skeletal/%s/%s.png" % (_civ, _k), "whole": True})
+# Altura do corpo do jogo (guarda): o busto dos maiores sai proporcionalmente mais aberto.
+HUMAN = 4.64
 MOUNTS = {"leman_russ": ["leman_russ_turret"], "chimera": ["chimera_turret"]}
 SKIP = {"lasgun"}
 
@@ -94,7 +106,8 @@ def render(name, path, bust):
 		# Do peito para cima, centrado no osso da cabeça (a arma não conta).
 		arm = next(o for o in scene.objects if o.type == "ARMATURE")
 		head = arm.matrix_world @ arm.pose.bones["head"].head
-		centre, radius = head - Vector((0, 0, 0.35)), 1.05
+		k = max(1.0, (hi.z - lo.z) / HUMAN)
+		centre, radius = head - Vector((0, 0, 0.35 * k)), 1.05 * k
 	scene.render.engine = "BLENDER_EEVEE_NEXT"
 	scene.render.film_transparent = True
 	scene.render.resolution_x = scene.render.resolution_y = 256
@@ -134,10 +147,11 @@ def main():
 		load(name)
 		for turret in MOUNTS.get(name, []):
 			load(turret, REPORT[turret]["mount"])
-		if cat == "skeletal":
+		bust = cat == "skeletal" and not entry.get("whole")
+		if bust:
 			pose_like_game()
 		path = os.path.join(MOD, "art", "textures", "ui", "session", "portraits", kind, civ, name + ".png")
-		render(name, path, cat == "skeletal")
+		render(name, path, bust)
 		print("@@", name, "->", os.path.relpath(path, MOD), flush=True)
 
 

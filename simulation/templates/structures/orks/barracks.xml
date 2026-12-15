@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="28.8" depth="29.0"/>
-    <Height>19.5</Height>
+    <Square width="28.0" depth="20.6"/>
+    <Height>13.8</Height>
   </Footprint>
   <Obstruction>
-    <Static width="26.8" depth="27.0"/>
+    <Static width="26.0" depth="18.6"/>
   </Obstruction>
   <Health>
     <Max>2500</Max>
@@ -31,7 +31,7 @@
     <GenericName>Kabana dos Garotos</GenericName>
     <SpecificName>Orks</SpecificName>
     <Tooltip>Treina os esquadrões de infantaria.</Tooltip>
-    <Icon>structures/imperial/imperial_barracks.png</Icon>
+    <Icon>structures/orks/orks_da_boys_hut.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -44,6 +44,7 @@
       units/orks/squad_shoota
       units/orks/squad_nobz
       units/orks/squad_meganobz
+      units/orks/hero_mad_doc
     </Entities>
   </Trainer>
   <Population>
@@ -59,10 +60,10 @@
     </drop_pod>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>22.5</HeightOffset>
+    <HeightOffset>16.8</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/orks/barracks.xml</Actor>
-    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
+    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
   </VisualActor>
 </Entity>

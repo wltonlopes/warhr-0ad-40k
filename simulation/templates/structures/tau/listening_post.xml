@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Relé de Vigia: ponto estratégico fortificado. -->
+<!-- Posto de Escuta: ponto estratégico fortificado. -->
 <Entity parent="template_dow_listening_post">
   <Attack>
     <Ranged>
@@ -44,7 +44,7 @@
   </Sound>
   <Identity>
     <Civ>tau</Civ>
-    <GenericName>Relé de Vigia</GenericName>
+    <GenericName>Posto de Escuta</GenericName>
     <SpecificName>Império Tau</SpecificName>
     <Icon>structures/tau/tau_comms_centre.png</Icon>
   </Identity>

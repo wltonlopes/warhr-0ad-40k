@@ -2,11 +2,11 @@
 <!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
 <!-- Wych dos Eldar Sombrios (refs/79-runtime-wych-sucubus-dark-eldar.rar).
      Malha com o esqueleto bípede do jogo: tools/models/rig_infantry.py.
-     Animações de corpo a corpo do jogo base (biped/sword_2h, STYLES em gen_civs.py). -->
+     Animações de corpo a corpo do jogo base (biped/blade_1h, STYLES em gen_civs.py). -->
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/sword_2h/relax.xml">
+		<variant file="biped/rt/dark_eldar_wych/blade_1h/relax.xml">
 			<mesh>skeletal/dark_eldar/dark_eldar_wych.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/dark_eldar_klaive.xml" attachpoint="weapon_R"/>
@@ -18,11 +18,11 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/sword_2h/ready.xml" name="ready"/>
-		<variant file="biped/attack_capture.xml"/>
-		<variant file="biped/build.xml"/>
-		<variant file="biped/death_infantry.xml"/>
-		<variant file="biped/jump_infantry.xml"/>
+		<variant file="biped/rt/dark_eldar_wych/blade_1h/ready.xml" name="ready"/>
+		<variant file="biped/rt/dark_eldar_wych/attack_capture.xml"/>
+		<variant file="biped/rt/dark_eldar_wych/build.xml"/>
+		<variant file="biped/rt/dark_eldar_wych/death_infantry.xml"/>
+		<variant file="biped/rt/dark_eldar_wych/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

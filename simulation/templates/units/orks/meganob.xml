@@ -57,7 +57,7 @@
     <Civ>orks</Civ>
     <GenericName>Meganob</GenericName>
     <SpecificName>Orks</SpecificName>
-    <Icon>w40k/orks_inf/r1c1.png</Icon>
+    <Icon>units/orks/ork_meganob_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>
@@ -73,6 +73,11 @@
   </Resistance>
   <Sound>
     <SoundGroups>
+      <select>voice/w40k/ork_boss/select.xml</select>
+      <order_walk>voice/w40k/ork_boss/walk.xml</order_walk>
+      <order_garrison>voice/w40k/ork_boss/walk.xml</order_garrison>
+      <order_attack>voice/w40k/ork_boss/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/ork_boss/attack.xml</order_attack_move>
       <attack_ranged>attack/weapon/rifle_real.xml</attack_ranged>
       <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
     </SoundGroups>

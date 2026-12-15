@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Quartel-General (hq) -->
+<!-- Comando de Campo (hq) -->
 <Entity parent="structures/rome/civil_centre">
   <Cost>
     <BuildTime>150</BuildTime>
@@ -28,9 +28,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>imperial</Civ>
-    <GenericName>Quartel-General</GenericName>
+    <GenericName>Comando de Campo</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
-    <Tooltip>Quartel-General: treina o Tecnossacerdote e pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
+    <Tooltip>Comando de Campo: o centro da base. Treina o Tecnossacerdote e pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
     <Icon>structures/imperial/imperial_civil_centre.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowHq</Classes>
     <Requirements disable=""/>

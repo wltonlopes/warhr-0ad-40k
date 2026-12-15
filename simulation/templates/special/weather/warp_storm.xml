@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Tempestade disforme (WeatherManager): a Disformidade vaza para o espaço real; raios profanos frequentes e fortes atingem todos. -->
+<Entity parent="special/weather/sandstorm">
+  <Sandstorm>
+    <Radius>80</Radius>
+    <Speed>3.5</Speed>
+    <VisionMultiplier>0.6</VisionMultiplier>
+    <WalkSpeedMultiplier>0.85</WalkSpeedMultiplier>
+    <SpreadMultiplier>1.4</SpreadMultiplier>
+    <CloudTemplate>special/weather/warp_cloud</CloudTemplate>
+    <Lightning>
+      <Templates datatype="tokens">
+        special/weather/warp_lightning_1
+        special/weather/warp_lightning_2
+        special/weather/warp_lightning_3
+      </Templates>
+      <ImpactActor>props/weather/warp_lightning_impact.xml</ImpactActor>
+      <MinInterval>1.0</MinInterval>
+      <MaxInterval>2.8</MaxInterval>
+      <TargetChance>0.45</TargetChance>
+      <Damage replace="">
+        <Crush>30</Crush>
+        <Fire>90</Fire>
+      </Damage>
+    </Lightning>
+  </Sandstorm>
+</Entity>

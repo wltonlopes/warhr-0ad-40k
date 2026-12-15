@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Laboratório da Casta da Terra (armory) -->
+<!-- Caminho da Iluminação (armory) -->
 <Entity parent="structures/rome/forge">
   <Cost>
     <BuildTime>45</BuildTime>
@@ -28,9 +28,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>tau</Civ>
-    <GenericName>Laboratório da Casta da Terra</GenericName>
+    <GenericName>Caminho da Iluminação</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2.</Tooltip>
+    <Tooltip>Caminho da Iluminação: pesquisa as melhorias da Casta da Terra. Exigido pelo Nível 2. Poder especial (Nível 2): Mísseis Buscadores.</Tooltip>
     <Icon>structures/tau/tau_forge.png</Icon>
     <Classes datatype="tokens">DowArmory DowArmory</Classes>
     <Requirements disable=""/>
@@ -52,6 +52,17 @@
     </Technologies>
   </Researcher>
   <Trainer disable=""/>
+  <AirSupportProvider>
+    <special_1>
+      <Cooldown>130</Cooldown>
+      <Template>special/dow/powers/tau_seekers</Template>
+      <Mission>orbital_saturation</Mission>
+      <RequiredTechnology>phase_town</RequiredTechnology>
+      <Icon>special/tau_seekers.png</Icon>
+      <Name>Mísseis Buscadores</Name>
+      <Tooltip>Marcadores de luz guiam uma salva de mísseis buscadores disparada de longe: poucos mísseis, quase sem erro e sem fogo amigo.</Tooltip>
+    </special_1>
+  </AirSupportProvider>
   <StatusBars>
     <HeightOffset>25.9</HeightOffset>
   </StatusBars>

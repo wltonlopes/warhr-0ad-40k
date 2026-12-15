@@ -1001,7 +1001,7 @@ def build(model, cfg):
 		alo, _ = bounds([i["obj"] for i in infos])
 		if "ground" in cfg:
 			ground = cfg["ground"]
-		elif cfg.get("cat") == "structural":
+		elif cfg.get("cat") == "structural" and not cfg.get("lowest_ground"):
 			ground = solid_ground([i["obj"] for i in infos])
 			if ground - alo.z > 1e-6:
 				log("   chão na base das peças grandes: %.3f (unidades do original) acima do ponto mais baixo; restos finos ficam enterrados" % (ground - alo.z))

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_scenery.py (tabelas em tools/dow/scenery.py) -->
+<!-- Destroço de nave gótica: modelo de impressão 3D (refs/cenario/, gothic_spaceship_wreck_a), reduzido e pintado por bake. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/scenery/ship_wreck_gunport_b.dae</mesh>
+			<textures>
+				<texture file="props/scenery/ship_wreck_gunport_b.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>default.xml</material>
+</actor>

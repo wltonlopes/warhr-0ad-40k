@@ -127,6 +127,12 @@ MODELS_IMPERIAL = {
 	"imperial_thermo_generator": _structure("imperial_thermo_generator", _kit_guardia("1", 20.0, 5000)),
 	"imperial_lascannon_battery": _structure("imperial_lascannon_battery", _kit_guardia("2.005", 10.0, 3000)),
 	"imperial_bastion": _structure("imperial_bastion", _kit_imperskaya("2.007", 34.0, 7000)),
+	# Comando de Infantaria: o posto octogonal com antena ("101" no teto), a
+	# mesma peça do Gerador de Plasma antigo (imperial_field), em tamanho de
+	# caserna (escolha do usuário).
+	"imperial_command_post": _structure("imperial_command_post", _kit_imperskaya("2.010", 28.0)),
+	# Comando Padrão Marte (blindados pesados): o bunker redondo (usuário).
+	"imperial_mars_pattern": _structure("imperial_mars_pattern", _kit_imperskaya("2.004", 30.0, 6000)),
 }
 
 # ------------------------------------------------- arte extra (ainda sem papel)

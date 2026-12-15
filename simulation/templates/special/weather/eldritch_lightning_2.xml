@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Raio da tempestade (eldritch), vive uma fração de segundo. -->
+<Entity parent="special/weather/lightning_2">
+  <VisualActor>
+    <Actor>props/weather/eldritch_lightning_2.xml</Actor>
+  </VisualActor>
+</Entity>

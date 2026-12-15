@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Orks: os Meks derrubam do céu um enxame de sucata e destroços em chamas (WAAAGH!). -->
+<Entity parent="special/orbital_saturation">
+  <Identity>
+    <Civ>orks</Civ>
+  </Identity>
+  <OrbitalSaturation>
+    <ShellCount>16</ShellCount>
+    <Radius>46</Radius>
+    <WarningTime>6</WarningTime>
+    <Duration>12</Duration>
+    <Shell>
+      <Damage replace="">
+        <Crush>260</Crush>
+        <Hack>40</Hack>
+        <Fire>30</Fire>
+      </Damage>
+      <Radius>11</Radius>
+      <FriendlyFire>true</FriendlyFire>
+      <ActorName>props/units/weapons/ammo/scrap_meteor.xml</ActorName>
+      <FallHeight>320</FallHeight>
+      <FallTime>2.6</FallTime>
+      <Slant>130</Slant>
+      <ImpactActorName>props/units/explosions/large_explosion.xml</ImpactActorName>
+      <ImpactSound>attack/destruction/explode_debris.xml</ImpactSound>
+      <ScorchActor>props/special/orks_scrap_pile.xml</ScorchActor>
+      <ScorchTime>45</ScorchTime>
+    </Shell>
+  </OrbitalSaturation>
+</Entity>

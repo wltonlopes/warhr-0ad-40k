@@ -5,9 +5,9 @@
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
-			<mesh>structural/imperial/imperial_comms_centre.dae</mesh>
+			<mesh>structural/marines/listerning_post.dae</mesh>
 			<textures>
-				<texture file="structural/marines/imperial_comms_centre.png" name="baseTex"/>
+				<texture file="structural/marines/listerning_post.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>

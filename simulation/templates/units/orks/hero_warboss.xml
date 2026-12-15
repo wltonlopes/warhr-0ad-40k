@@ -90,6 +90,11 @@
   </Resistance>
   <Sound>
     <SoundGroups>
+      <select>voice/w40k/ork_boss/select.xml</select>
+      <order_walk>voice/w40k/ork_boss/walk.xml</order_walk>
+      <order_garrison>voice/w40k/ork_boss/walk.xml</order_garrison>
+      <order_attack>voice/w40k/ork_boss/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/ork_boss/attack.xml</order_attack_move>
       <attack_ranged>attack/weapon/machine_gun.xml</attack_ranged>
       <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
     </SoundGroups>

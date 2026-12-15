@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="22.8" depth="23.0"/>
-    <Height>15.3</Height>
+    <Square width="28.5" depth="17.5"/>
+    <Height>10.5</Height>
   </Footprint>
   <Obstruction>
-    <Static width="20.8" depth="21.0"/>
+    <Static width="26.5" depth="15.5"/>
   </Obstruction>
   <Health>
     <Max>2000</Max>
@@ -30,8 +30,8 @@
     <Civ>marines</Civ>
     <GenericName>Armaria</GenericName>
     <SpecificName>Space Marines</SpecificName>
-    <Tooltip>Pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2.</Tooltip>
-    <Icon>structures/imperial/imperial_forge.png</Icon>
+    <Tooltip>Pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Baterias de Lança.</Tooltip>
+    <Icon>structures/marines/marines_armoury.png</Icon>
     <Classes datatype="tokens">DowArmory DowArmory</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -52,11 +52,22 @@
     </Technologies>
   </Researcher>
   <Trainer disable=""/>
+  <AirSupportProvider>
+    <special_1>
+      <Cooldown>160</Cooldown>
+      <Template>special/dow/powers/marines_lance_battery</Template>
+      <Mission>orbital_saturation</Mission>
+      <RequiredTechnology>phase_town</RequiredTechnology>
+      <Icon>special/marines_lance_battery.png</Icon>
+      <Name>Baterias de Lança</Name>
+      <Tooltip>A barca de batalha do Capítulo dispara as baterias de lança: poucos impactos azuis, quase verticais e devastadores sobre a área.</Tooltip>
+    </special_1>
+  </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>18.3</HeightOffset>
+    <HeightOffset>13.5</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/marines/armory.xml</Actor>
-    <FoundationActor>structures/fndn_4x4.xml</FoundationActor>
+    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
   </VisualActor>
 </Entity>

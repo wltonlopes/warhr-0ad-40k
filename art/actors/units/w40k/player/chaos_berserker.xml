@@ -1,35 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
-<!-- Avatar: Berserker de Khorne (de units/marines/marine_mk7_assault.xml) -->
+<!-- Avatar: Berserker de Khorne (de units/tripo/chaos/berserker.xml) -->
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/astartes/sword_2h/relax.xml">
-			<mesh>skeletal/marines/marine_mk7.dae</mesh>
+		<variant file="biped/rt/chaos_berzerker_t/axe_pistol/relax.xml">
+			<mesh>skeletal/chaos/chaos_berzerker_t.dae</mesh>
 			<props>
-				<prop actor="props/units/weapons/tripo_chaos_chainsword.xml" attachpoint="weapon_R"/>
+				<prop actor="props/units/weapons/chaos_chainaxe.xml" attachpoint="weapon_R"/>
+				<prop actor="props/units/weapons/tripo_marines_bolt_pistol.xml" attachpoint="weapon_L"/>
 			</props>
 			<textures>
-				<texture file="skeletal/w40k/khorne_berserker.png" name="baseTex"/>
+				<texture file="skeletal/chaos/chaos_berzerker_t.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/astartes/sword_2h/ready.xml" name="ready"/>
-		<variant file="biped/astartes/attack_capture.xml"/>
-		<variant file="biped/astartes/build.xml"/>
-		<variant file="biped/astartes/death_infantry.xml"/>
-		<variant file="biped/astartes/jump_infantry.xml"/>
+		<variant file="biped/rt/chaos_berzerker_t/axe_pistol/ready.xml" name="ready"/>
+		<variant file="biped/rt/chaos_berzerker_t/attack_capture.xml"/>
+		<variant file="biped/rt/chaos_berzerker_t/build.xml"/>
+		<variant file="biped/rt/chaos_berzerker_t/death_infantry.xml"/>
+		<variant file="biped/rt/chaos_berzerker_t/jump_infantry.xml"/>
 	</group>
 	<group>
 		<variant frequency="1" name="fps_visible"/>
 		<variant frequency="0" name="fps_hidden">
-			<mesh>skeletal/fps_hidden/marines_marine_mk7_hidden.dae</mesh>
+			<mesh>skeletal/fps_hidden/chaos_chaos_berzerker_t_hidden.dae</mesh>
 			<props>
 				<prop actor="" attachpoint="ammo"/>
 				<prop actor="" attachpoint="shield"/>
 				<prop actor="" attachpoint="shield_arm"/>
+				<prop actor="" attachpoint="weapon_L"/>
 				<prop actor="" attachpoint="weapon_R"/>
 				<prop actor="" attachpoint="weapon_bow"/>
 			</props>

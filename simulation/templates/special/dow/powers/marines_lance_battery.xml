@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Space Marines: a barca de batalha do Capítulo dispara as baterias de lança sobre a área. -->
+<Entity parent="special/orbital_saturation">
+  <Identity>
+    <Civ>marines</Civ>
+  </Identity>
+  <OrbitalSaturation>
+    <ShellCount>14</ShellCount>
+    <Radius>34</Radius>
+    <WarningTime>5</WarningTime>
+    <Duration>8</Duration>
+    <Shell>
+      <Damage replace="">
+        <Crush>240</Crush>
+        <Fire>60</Fire>
+      </Damage>
+      <Radius>10</Radius>
+      <FriendlyFire>true</FriendlyFire>
+      <ActorName>props/units/weapons/ammo/lance_shell.xml</ActorName>
+      <FallHeight>300</FallHeight>
+      <FallTime>1.0</FallTime>
+      <Slant>25</Slant>
+      <ImpactActorName>props/units/explosions/large_explosion.xml</ImpactActorName>
+      <ImpactSound>attack/destruction/explode_debris.xml</ImpactSound>
+    </Shell>
+  </OrbitalSaturation>
+</Entity>

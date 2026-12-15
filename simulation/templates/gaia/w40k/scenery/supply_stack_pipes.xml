@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_scenery.py (tabelas em tools/dow/scenery.py) -->
+<Entity parent="template_scenery_point">
+  <ResourceTrickle>
+    <Rates>
+      <requisition>1.2</requisition>
+    </Rates>
+    <Interval>1000</Interval>
+  </ResourceTrickle>
+  <Footprint replace="">
+    <Square width="13.7" depth="11.3"/>
+    <Height>11.0</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Depósito de suprimentos</GenericName>
+    <SpecificName>Depósito de suprimentos</SpecificName>
+    <Tooltip>Capture com a infantaria: rende 1,2 de Requisição por segundo.</Tooltip>
+  </Identity>
+  <Obstruction>
+    <Static width="12.3" depth="10.1"/>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>14.0</HeightOffset>
+  </StatusBars>
+  <Vision>
+    <Range>40</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>props/scenery/supply_stack_pipes.xml</Actor>
+  </VisualActor>
+</Entity>

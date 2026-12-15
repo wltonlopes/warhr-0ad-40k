@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_scenery.py (tabelas em tools/dow/scenery.py) -->
+<!-- Fortim de sucata: modelo de impressão 3D (refs/cenario/, batiment_ork_1), reduzido e pintado por bake. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/scenery/ork_fort.dae</mesh>
+			<props>
+				<prop actor="particle/smoke_med.xml" attachpoint="root"/>
+				<prop actor="particle/flame_firepit_1.xml" attachpoint="root"/>
+			</props>
+			<textures>
+				<texture file="props/scenery/ork_fort.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>default.xml</material>
+</actor>

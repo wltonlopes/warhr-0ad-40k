@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Monólito Sepulcral (fortress) -->
+<!-- Cripta da Restauração (fortress) -->
 <Entity parent="structures/rome/fortress">
   <Cost>
     <BuildTime>120</BuildTime>
@@ -28,9 +28,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>necron</Civ>
-    <GenericName>Monólito Sepulcral</GenericName>
+    <GenericName>Cripta da Restauração</GenericName>
     <SpecificName>Necrons</SpecificName>
-    <Tooltip>Estrutura suprema (Nível 3): treina a unidade suprema da facção.</Tooltip>
+    <Tooltip>Cripta da Restauração (Nível 3): desperta o Monólito, a fortaleza voadora, ou o Dragão do Vácuo, fragmento de um C'tan.</Tooltip>
     <Icon>structures/necron/necron_arsenal.png</Icon>
     <Classes datatype="tokens">DowFortress</Classes>
     <Requirements>
@@ -83,6 +83,7 @@
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/necron/monolith
+      units/necron/void_dragon
     </Entities>
   </Trainer>
   <Population>

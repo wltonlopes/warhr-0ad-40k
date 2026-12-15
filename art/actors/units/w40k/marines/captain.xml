@@ -4,7 +4,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/terminator/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/cataphractii_terminator/assault_rifle/relax_1.xml">
 			<mesh>skeletal/marines/cataphractii_terminator.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/tripo_marines_storm_bolter.xml" attachpoint="weapon_R"/>
@@ -16,16 +16,12 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/terminator/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/terminator/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/terminator/attack_capture.xml"/>
-		<variant file="biped/terminator/build.xml"/>
-		<variant file="biped/terminator/death_infantry.xml"/>
-		<variant file="biped/terminator/jump_infantry.xml"/>
-	</group>
-	<group>
-		<variant frequency="1" name="fps_stand"/>
-		<variant frequency="0" file="biped/terminator/assault_rifle/crouched_1.xml" name="fps_crouch"/>
+		<variant file="biped/rt/cataphractii_terminator/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/cataphractii_terminator/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/cataphractii_terminator/attack_capture.xml"/>
+		<variant file="biped/rt/cataphractii_terminator/build.xml"/>
+		<variant file="biped/rt/cataphractii_terminator/death_infantry.xml"/>
+		<variant file="biped/rt/cataphractii_terminator/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

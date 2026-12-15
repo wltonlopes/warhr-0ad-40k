@@ -3,7 +3,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/imperial_techpriest/assault_rifle/relax_1.xml">
 			<mesh>skeletal/imperial/imperial_techpriest.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/tripo_imperial_laspistol.xml" attachpoint="weapon_R"/>
@@ -15,12 +15,12 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/attack_capture.xml"/>
-		<variant file="biped/build.xml"/>
-		<variant file="biped/death_infantry.xml"/>
-		<variant file="biped/jump_infantry.xml"/>
+		<variant file="biped/rt/imperial_techpriest/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/imperial_techpriest/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/imperial_techpriest/attack_capture.xml"/>
+		<variant file="biped/rt/imperial_techpriest/build.xml"/>
+		<variant file="biped/rt/imperial_techpriest/death_infantry.xml"/>
+		<variant file="biped/rt/imperial_techpriest/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

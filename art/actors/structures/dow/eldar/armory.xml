@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Templo do Vidente -->
+<!-- Santuário das Almas -->
 <actor version="1">
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/eldar/eldar_forge.dae</mesh>
-			<props>
-				<prop actor="structures/eldar/base_dow_armory.xml" attachpoint="root"/>
-			</props>
 			<textures>
 				<texture file="structural/eldar/eldar_forge_light.png" name="baseTex"/>
 			</textures>

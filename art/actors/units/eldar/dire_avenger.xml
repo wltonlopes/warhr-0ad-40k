@@ -3,7 +3,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/eldar_dire_avenger/assault_rifle/relax_1.xml">
 			<mesh>skeletal/eldar/eldar_dire_avenger.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/tripo_eldar_shuriken_catapult.xml" attachpoint="weapon_R"/>
@@ -15,12 +15,12 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/attack_capture.xml"/>
-		<variant file="biped/build.xml"/>
-		<variant file="biped/death_infantry.xml"/>
-		<variant file="biped/jump_infantry.xml"/>
+		<variant file="biped/rt/eldar_dire_avenger/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/eldar_dire_avenger/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/eldar_dire_avenger/attack_capture.xml"/>
+		<variant file="biped/rt/eldar_dire_avenger/build.xml"/>
+		<variant file="biped/rt/eldar_dire_avenger/death_infantry.xml"/>
+		<variant file="biped/rt/eldar_dire_avenger/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

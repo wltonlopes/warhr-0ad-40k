@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Pilone Gauss (turret) -->
+<!-- Torre Gauss (turret) -->
 <Entity parent="structures/rome/sentry_tower">
   <Cost>
     <BuildTime>30</BuildTime>
@@ -28,9 +28,9 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>necron</Civ>
-    <GenericName>Pilone Gauss</GenericName>
+    <GenericName>Torre Gauss</GenericName>
     <SpecificName>Necrons</SpecificName>
-    <Tooltip>Defesa contra infantaria.</Tooltip>
+    <Tooltip>Torre Gauss: defesa contra infantaria.</Tooltip>
     <Icon>structures/necron/necron_sentry_tower.png</Icon>
     <Classes datatype="tokens">DowTurret</Classes>
     <Requirements disable=""/>
