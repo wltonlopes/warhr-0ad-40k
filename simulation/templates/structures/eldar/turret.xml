@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="4.0" depth="7.0"/>
-    <Height>12.9</Height>
+    <Square width="11.0" depth="7.7"/>
+    <Height>3.2</Height>
   </Footprint>
   <Obstruction>
-    <Static width="2.0" depth="5.0"/>
+    <Static width="9.0" depth="5.7"/>
   </Obstruction>
   <Health>
     <Max>900</Max>
@@ -31,7 +31,7 @@
     <GenericName>Plataforma de Apoio</GenericName>
     <SpecificName>Eldar</SpecificName>
     <Tooltip>Plataforma de Apoio: plataforma antigravitacional com arma pesada contra infantaria.</Tooltip>
-    <Icon>structures/eldar/eldar_sentry_tower_light.png</Icon>
+    <Icon>structures/eldar/eldar_support_plataform.png</Icon>
     <Classes datatype="tokens">DowSummoned DowTurret</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -80,7 +80,7 @@
   </GarrisonHolder>
   <Upgrade disable=""/>
   <StatusBars>
-    <HeightOffset>15.9</HeightOffset>
+    <HeightOffset>6.2</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/eldar/turret.xml</Actor>

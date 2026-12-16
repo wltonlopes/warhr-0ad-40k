@@ -81,6 +81,12 @@
 				"Max": 8
 			},
 			{
+				"Template": "units/marines/squad_scouts",
+				"Category": "infantry",
+				"Cost": 120,
+				"Max": 8
+			},
+			{
 				"Template": "units/marines/squad_terminator",
 				"Category": "infantry",
 				"Cost": 260,
@@ -99,6 +105,12 @@
 				"Max": 8
 			},
 			{
+				"Template": "units/marines/land_speeder",
+				"Category": "armor",
+				"Cost": 180,
+				"Max": 4
+			},
+			{
 				"Template": "units/marines/dreadnought",
 				"Category": "armor",
 				"Cost": 226,
@@ -108,6 +120,12 @@
 				"Template": "units/marines/predator",
 				"Category": "armor",
 				"Cost": 246,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines/land_raider",
+				"Category": "armor",
+				"Cost": 293,
 				"Max": 4
 			}
 		],
@@ -203,6 +221,18 @@
 				"Category": "infantry",
 				"Cost": 173,
 				"Max": 8
+			},
+			{
+				"Template": "units/eldar/brightlance_grav",
+				"Category": "armor",
+				"Cost": 170,
+				"Max": 4
+			},
+			{
+				"Template": "units/eldar/falcon",
+				"Category": "armor",
+				"Cost": 233,
+				"Max": 4
 			},
 			{
 				"Template": "units/eldar/wraithlord",

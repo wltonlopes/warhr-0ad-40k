@@ -66,7 +66,7 @@
     <Civ>eldar</Civ>
     <GenericName>Senhor Espectral</GenericName>
     <SpecificName>Eldar</SpecificName>
-    <Icon>w40k/eldar/r3c1.png</Icon>
+    <Icon>units/eldar/eldar_wraithlord_t.png</Icon>
     <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker</Classes>
     <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
     <Requirements>

@@ -10,7 +10,7 @@ import os, re, shutil, sys, zipfile, xml.etree.ElementTree as ET
 MOD = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # warhr/tools/fps -> warhr
 MODS = os.path.dirname(MOD)
 SOURCES = ["warhr", "40k_wars/legacy_3d", "mars_wars", "modern_wars", "40k_wars", "apocalypse_mod", "post_finem_0ad"]
-PUBLIC = "/snap/0ad/current/binaries/data/mods/public/public.zip"
+PUBLIC = (next(d for d in [(next(d for d in ["/snap/0ad/current"] + sorted(__import__("glob").glob("/snap/0ad/[0-9]*"), key=lambda p: int(p.rsplit("/", 1)[1]), reverse=True) if __import__("os").path.isfile(d + "/binaries/data/mods/public/public.zip")))] + sorted(__import__("glob").glob("/snap/0ad/[0-9]*"), key=lambda p: int(p.rsplit("/", 1)[1]), reverse=True) if __import__("os").path.isfile(d + "/binaries/data/mods/public/public.zip"))) + "/binaries/data/mods/public/public.zip"
 public = set(zipfile.ZipFile(PUBLIC).namelist())
 
 ACTORS = [l.strip() for l in open(os.path.join(MOD, "tools/fps/assets_actors.txt")) if l.strip() and not l.startswith("#")]

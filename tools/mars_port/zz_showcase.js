@@ -14,6 +14,13 @@ const SHOWCASE = {
 	"tau": {
 		"units": ["support_worker", "battalion_infantry_fire_warrior", "battalion_infantry_pathfinder", "hero_shasel", "vehicle_xv8_crisis", "vehicle_xv8_crisis"],
 	},
+	// Facções DoW (tools/dow/factions.py): templates de units/<civ>/.
+	"eldar": {
+		"units": ["builder", "member_guardian", "wraithlord", "brightlance_grav", "falcon", "aircraft_nightwing"],
+	},
+	"marines": {
+		"units": ["builder", "member_scout", "member_tactical", "land_speeder", "land_raider", "dreadnought"],
+	},
 	"structures": ["fortress", "reactor", "field", "barracks", "stable", "storehouse", "arsenal", "range", "comms_centre", "forge", "sentry_tower", "defense_tower", "at_position", "outpost",
 		// Papéis das facções DoW (tools/dow/factions.py).
 		"generator", "thermo", "armory", "banner", "fortress_dow", "turret", "listening_post"],

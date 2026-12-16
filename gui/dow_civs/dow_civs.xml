@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Seletor de facções (warhr): arte grande da facção à esquerda, cartões
-     visuais à direita. Aberto pelo botão da facção de cada jogador na
-     configuração da partida; devolve a civ escolhida (ou nada). -->
+<!-- Seletor de facções (warhr), no padrão do atlas de interface do mod
+     (refs/ui/atlas_interface.png): arte grande e ficha da facção à esquerda,
+     abas, busca e cartões à direita. Aberto pelo botão da facção de cada
+     jogador na configuração da partida; devolve a civ escolhida (ou nada). -->
 <objects>
 	<script file="gui/dow_civs/dow_civs.js"/>
 
@@ -9,54 +10,91 @@
 
 		<!-- Arte da facção (em foco ou escolhida) -->
 		<object name="heroArt" type="image" size="0 0 58% 100%" ghost="true"/>
-		<object type="image" sprite="DowFadeBottom" size="0 45% 58% 100%" ghost="true"/>
+		<object type="image" sprite="DowFadeBottom" size="0 40% 58% 100%" ghost="true"/>
 
 		<!-- Ficha da facção, sobre a arte -->
-		<object name="infoPanel" type="image" sprite="DowPanelLight" size="28 100%-316 58%-20 100%-24">
-			<object name="infoEmblem" type="image" size="16 14 104 102" ghost="true"/>
-			<object name="infoName" type="text" font="sans-bold-stroke-24" textcolor="255 220 140" size="116 10 100%-16 48" ghost="true"/>
-			<object name="infoTags" type="text" font="sans-bold-stroke-14" textcolor="200 180 140" size="116 48 100%-16 72" ghost="true"/>
-			<object type="image" sprite="DowDivider" size="116 74 100%-16 90" ghost="true"/>
-			<object name="infoHistory" type="text" font="sans-16" textcolor="225 215 195" size="116 92 100%-16 158" ghost="true"/>
-			<object name="infoBonus[0]" type="text" font="sans-14" textcolor="225 215 195" size="16 160 50%-8 206" ghost="true"/>
-			<object name="infoBonus[1]" type="text" font="sans-14" textcolor="225 215 195" size="50%+8 160 100%-16 206" ghost="true"/>
-			<object type="text" font="sans-bold-stroke-13" textcolor="214 168 82" size="16 208 200 226" ghost="true">FORÇAS</object>
-			<repeat count="8" var="n">
+		<object name="infoPanel" type="image" sprite="DowPanel" size="24 100%-372 58%-16 100%-20">
+			<object type="image" sprite="DowRoundel" size="14 14 122 122" ghost="true"/>
+			<object name="infoEmblem" type="image" size="26 26 110 110" ghost="true"/>
+			<object name="infoName" type="text" font="sans-bold-stroke-24" textcolor="255 220 140" size="136 12 100%-16 48" ghost="true"/>
+			<object name="infoTags" type="text" font="sans-bold-stroke-13" textcolor="200 180 140" size="136 48 100%-16 70" ghost="true"/>
+			<object name="infoHistory" type="text" font="sans-15" textcolor="225 215 195" size="136 74 100%-16 132" ghost="true"/>
+			<object type="image" sprite="DowDivider" size="14 134 100%-14 150" ghost="true"/>
+
+			<!-- Destaque e estilo de jogo (os dois bônus da facção) -->
+			<object type="image" sprite="stretched:dow/atlas/structures.png" size="14 154 40 180" ghost="true"/>
+			<object type="text" font="sans-bold-stroke-14" textcolor="214 168 82" size="46 156 50%-8 178" ghost="true">Destaque da Facção</object>
+			<object name="infoBonus[0]" type="text" font="sans-13" textcolor="225 215 195" size="14 182 50%-10 252" ghost="true"/>
+			<object type="image" sprite="stretched:dow/atlas/playstyle.png" size="50%+6 154 50%+32 180" ghost="true"/>
+			<object type="text" font="sans-bold-stroke-14" textcolor="214 168 82" size="50%+38 156 100%-14 178" ghost="true">Estilo de Jogo</object>
+			<object name="infoBonus[1]" type="text" font="sans-13" textcolor="225 215 195" size="50%+6 182 100%-14 252" ghost="true"/>
+
+			<!-- Unidades notáveis (páginas de 7) -->
+			<object type="text" font="sans-bold-stroke-14" textcolor="214 168 82" size="14 256 300 278" ghost="true">UNIDADES NOTÁVEIS</object>
+			<repeat count="7" var="n">
 				<object name="roster[n]" type="button" tooltip_style="onscreenToolTip">
 					<object name="rosterIcon[n]" type="image" size="2 2 100%-2 100%-2" ghost="true"/>
 					<object type="image" sprite="DowFrame" ghost="true"/>
 				</object>
 			</repeat>
+			<repeat count="3" var="n">
+				<object name="rosterDot[n]" type="button" sprite="DowDot" hidden="true"/>
+			</repeat>
+		</object>
+
+		<!-- Título com os louros, no alto -->
+		<object size="58%+12 0 100%-24 96">
+			<object type="image" sprite="stretched:dow/atlas/laurel.png" size="0 6 64 70" ghost="true"/>
+			<object type="image" sprite="stretched:dow/atlas/laurel_r.png" size="100%-64 6 100% 70" ghost="true"/>
+			<object name="title" type="text" font="sans-bold-stroke-24" textcolor="255 214 130" text_align="center" size="64 14 100%-64 48">ESCOLHA SUA FACÇÃO</object>
+			<object name="subtitle" type="text" font="sans-bold-stroke-14" textcolor="200 180 140" text_align="center" size="64 48 100%-64 68"/>
+			<object type="image" sprite="DowDivider" size="0 72 100% 90" ghost="true"/>
 		</object>
 
 		<!-- Coluna da direita -->
-		<object size="58%+12 0 100%-24 100%">
-			<object name="title" type="text" font="sans-bold-stroke-24" textcolor="255 214 130" text_align="center" size="0 18 100% 52">ESCOLHA SUA FACÇÃO</object>
-			<object name="subtitle" type="text" font="sans-bold-stroke-14" textcolor="200 180 140" text_align="center" size="0 52 100% 72"/>
-			<object type="image" sprite="DowDivider" size="0 74 100% 92" ghost="true"/>
-
+		<object size="58%+12 96 100%-24 100%">
 			<repeat count="4" var="n">
 				<object name="filter[n]" type="button" font="sans-bold-stroke-14" textcolor="235 220 190" text_align="center" text_valign="center"/>
 			</repeat>
 
-			<object name="grid" size="0 140 100% 100%-90">
+			<object type="image" sprite="DowSearch" size="0 44 100%-46 78" ghost="true"/>
+			<object type="image" sprite="stretched:dow/atlas/search.png" size="10 51 30 71" ghost="true"/>
+			<object name="search" type="input" font="sans-15" textcolor="235 220 190" textcolor_selected="20 12 10"
+				sprite_selectarea="DowSelectArea" size="34 46 100%-52 76" max_length="40"
+				placeholder_text="Buscar facção..." placeholder_color="150 130 100"/>
+			<object name="filterReset" type="button" sprite="DowButtonDark" sprite_over="DowButtonDarkOver" size="100%-40 44 100% 78"
+				tooltip_style="onscreenToolTip" tooltip="Limpar a busca e mostrar todas">
+				<object type="image" sprite="stretched:dow/atlas/filter.png" size="9 6 100%-9 100%-6" ghost="true"/>
+			</object>
+
+			<object name="grid" size="0 88 100% 100%-90">
 				<repeat count="8" var="n">
 					<object name="card[n]" type="button" hidden="true">
 						<object name="cardArt[n]" type="image" size="3 3 100%-3 100%-3" ghost="true"/>
-						<object type="image" sprite="DowFadeBottom" size="3 40% 100%-3 100%-3" ghost="true"/>
+						<object type="image" sprite="DowFadeBottom" size="3 35% 100%-3 100%-3" ghost="true"/>
+						<object name="cardIcon[n]" type="image" size="8 100%-104 64 100%-48" ghost="true"/>
 						<object name="cardName[n]" type="text" font="sans-bold-stroke-16" textcolor="255 230 170" size="12 100%-48 100%-12 100%-24" ghost="true"/>
 						<object name="cardGroup[n]" type="text" font="sans-bold-stroke-12" textcolor="200 180 140" size="12 100%-26 100%-12 100%-6" ghost="true"/>
 						<object name="cardFrame[n]" type="image" sprite="DowFrame" ghost="true"/>
 					</object>
 				</repeat>
+				<object name="noResult" type="text" font="sans-bold-stroke-16" textcolor="200 180 140" text_align="center" hidden="true" ghost="true">
+					Nenhuma facção encontrada.
+				</object>
 			</object>
 
-			<object name="randomButton" type="button" font="sans-bold-stroke-14" textcolor="235 220 190" text_align="center" text_valign="center"
-				sprite="DowButtonDark" sprite_over="DowButtonDarkOver" size="0 100%-74 32%-6 100%-30">ALEATÓRIA</object>
-			<object name="backButton" type="button" font="sans-bold-stroke-14" textcolor="235 220 190" text_align="center" text_valign="center"
-				sprite="DowButtonDark" sprite_over="DowButtonDarkOver" size="32% 100%-74 58%-6 100%-30" hotkey="cancel">VOLTAR</object>
+			<object name="randomButton" type="button" sprite="DowButtonDark" sprite_over="DowButtonDarkOver" size="0 100%-74 28%-6 100%-30">
+				<object type="image" sprite="stretched:dow/atlas/dice.png" size="10 50%-12 34 50%+12" ghost="true"/>
+				<object type="text" font="sans-bold-stroke-14" textcolor="235 220 190" text_align="center" text_valign="center" size="30 0 100% 100%" ghost="true">ALEATÓRIA</object>
+			</object>
+			<object name="backButton" type="button" sprite="DowButtonDark" sprite_over="DowButtonDarkOver" size="28% 100%-74 54%-6 100%-30" hotkey="cancel">
+				<object type="image" sprite="stretched:dow/atlas/back.png" size="10 50%-12 34 50%+12" ghost="true"/>
+				<object type="text" font="sans-bold-stroke-14" textcolor="235 220 190" text_align="center" text_valign="center" size="30 0 100% 100%" ghost="true">VOLTAR</object>
+			</object>
 			<object name="chooseButton" type="button" font="sans-bold-stroke-18" textcolor="255 235 180" text_align="center" text_valign="center"
-				sprite="DowButtonGold" sprite_over="DowButtonGoldOver" sprite_disabled="DowButtonDisabled" size="58% 100%-80 100% 100%-24" hotkey="confirm">CONFIRMAR</object>
+				sprite="DowButtonGold" sprite_over="DowButtonGoldOver" sprite_disabled="DowButtonDisabled" size="54% 100%-80 100% 100%-24" hotkey="confirm">CONFIRMAR</object>
 		</object>
 	</object>
+	<!-- Dica flutuante (tooltip_style="onscreenToolTip", definido em gamesetup/setup.xml). -->
+	<object name="onscreenToolTip" type="text" text_valign="center" font="sans-14" textcolor="235 220 190" sprite="BackgroundTranslucent"/>
 </objects>

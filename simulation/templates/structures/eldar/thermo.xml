@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="10.0" depth="9.2"/>
-    <Height>19.2</Height>
+    <Square width="19.0" depth="17.0"/>
+    <Height>8.1</Height>
   </Footprint>
   <Obstruction>
-    <Static width="8.0" depth="7.2"/>
+    <Static width="17.0" depth="15.0"/>
   </Obstruction>
   <Health>
     <Max>1600</Max>
@@ -32,7 +32,7 @@
     <GenericName>Gerador Termoplasma</GenericName>
     <SpecificName>Eldar</SpecificName>
     <Tooltip>Gerador Termoplasma: 3 de Energia por segundo. Limite de 2.</Tooltip>
-    <Icon>structures/eldar/eldar_field_light.png</Icon>
+    <Icon>structures/eldar/eldar_reator_eldar_02.png</Icon>
     <Classes datatype="tokens">DowSummoned DowThermo</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
@@ -46,10 +46,10 @@
     <Interval>1000</Interval>
   </ResourceTrickle>
   <StatusBars>
-    <HeightOffset>22.2</HeightOffset>
+    <HeightOffset>11.1</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/eldar/thermo.xml</Actor>
-    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
+    <FoundationActor>structures/fndn_4x4.xml</FoundationActor>
   </VisualActor>
 </Entity>

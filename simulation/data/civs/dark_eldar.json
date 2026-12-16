@@ -90,7 +90,16 @@
 		"skirmish/structures/default_farmstead": "",
 		"skirmish/structures/default_storehouse": "",
 		"skirmish/structures/default_dock": "",
-		"skirmish/structures/default_barracks": "structures/dark_eldar/barracks"
+		"skirmish/structures/default_barracks": "structures/dark_eldar/barracks",
+		"skirmish/structures/default_field": "structures/dark_eldar/generator",
+		"skirmish/structures/default_forge": "structures/dark_eldar/armory",
+		"skirmish/structures/default_stable": "structures/dark_eldar/stable",
+		"skirmish/structures/default_arsenal": "structures/dark_eldar/arsenal",
+		"skirmish/structures/default_range": "",
+		"skirmish/structures/default_sentry_tower": "structures/dark_eldar/turret",
+		"skirmish/structures/default_defense_tower": "structures/dark_eldar/turret",
+		"skirmish/structures/default_outpost": "",
+		"skirmish/units/special_starting_unit": ""
 	},
 	"SelectableInGameSetup": true
 }

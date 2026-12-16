@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="26.7" depth="29.0"/>
-    <Height>14.9</Height>
+    <Square width="29.0" depth="14.3"/>
+    <Height>11.0</Height>
   </Footprint>
   <Obstruction>
-    <Static width="24.7" depth="27.0"/>
+    <Static width="27.0" depth="12.3"/>
   </Obstruction>
   <Health>
     <Max>2500</Max>
@@ -31,7 +31,7 @@
     <GenericName>Portal de Aspecto</GenericName>
     <SpecificName>Eldar</SpecificName>
     <Tooltip>Portal de Aspecto: treina os Templos de Aspecto (Vingadores, Banshees, Escorpiões, Dragões de Fogo, Ceifadores Sombrios) e o Autarca. Abre o Portal da Teia no ponto escolhido.</Tooltip>
-    <Icon>structures/eldar/eldar_barracks_light.png</Icon>
+    <Icon>structures/eldar/eldar_aspect_portal.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowSummoned DowBarracks</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -62,7 +62,7 @@
     </tunnel>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>17.9</HeightOffset>
+    <HeightOffset>14.0</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/eldar/barracks.xml</Actor>

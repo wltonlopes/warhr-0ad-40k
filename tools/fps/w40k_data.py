@@ -176,6 +176,7 @@ R_DEATHRAY = ranged("Raio Mortal", {"Pierce": 40, "Fire": 40}, 100, 3000, GAUSS,
 R_PARTICLE = ranged("Projetor de Partículas", {"Pierce": 20, "Fire": 12}, 70, 900, GAUSS, 300, 1.8, 3, IMP_HEAVY, {"range": 3, "damage": {"Fire": 8}})
 R_SPLINTER = ranged("Fuzil de Estilhaços", {"Pierce": 9, "Poison": 3}, 65, 900, TR_RIFLE, 300, 1.8, 2.2)
 R_SPISTOL = ranged("Pistola de Estilhaços", {"Pierce": 8}, 40, 1000, TR_RIFLE, 300, 2.0, 2.2)
+R_SNIPER = ranged("Fuzil de Precisão", {"Pierce": 34}, 95, 2400, TR_RIFLE, 400, 0.6, 2.2, prepare=500)
 R_SHURIKEN = ranged("Catapulta Shuriken", {"Pierce": 11, "Hack": 2}, 65, 800, TR_RIFLE, 320, 1.6, 2.2)
 R_AVENGER = ranged("Catapulta Vingadora", {"Pierce": 13, "Hack": 3}, 70, 750, TR_RIFLE, 320, 1.5, 2.2)
 R_FUSION = ranged("Arma de Fusão", {"Pierce": 90, "Fire": 30}, 35, 2500, PULSE, 400, 0.8, 2.2, IMP_HEAVY, prepare=400)
@@ -269,6 +270,8 @@ RACES = {
                           parent="swordsman", charge=(1000, 8)),
             "librarian": U("Bibliotecário", "units/tripo/marines/librarian.xml", 850, 10.5, A_MARINE, "Psíquico do Capítulo: espada de força e o poder da mente.",
                            rng=R_SMITE, mel=M_POWER_SWORD, sound=SND_PULSE, xp=200),
+            "scout": U("Escoteiro", "units/tripo/marines/scout.xml", 160, 12.0, A_LIGHT, "Neófito do Capítulo, ainda sem a armadura energizada: fuzil de precisão.",
+                       weapon=WPN + "tripo_imperial_longlas.xml", rng=R_SNIPER, mel=M_BAYONET, sound=SND_LAS, xp=30),
             "sister": U("Irmã de Batalha", "units/tripo/marines/sister.xml", 200, 10.0, A_MEDIUM, "Adepta Sororitas: bolter e fé inabalável.",
                         rng=R_BOLTER, mel=M_BASH, sound=SND_BOLT, xp=40),
             "seraphim": U("Serafim", "units/tripo/marines/seraphim.xml", 220, 14.0, A_MEDIUM, "Irmã com mochila de salto e duas pistolas bolt.",
@@ -562,8 +565,10 @@ RACES = {
                           weapon=WPN + "tripo_eldar_scorpion_chainsword.xml", mel=M_SCORPION, xp=45, parent="swordsman"),
             "reaper": U("Ceifador Sombrio", "units/eldar/aspect_warrior.xml", 210, 10.5, A_MEDIUM, "Lançador de mísseis de longo alcance.",
                         tex=T40 + "eldar_reaper.png", rng=R_REAPER, mel=M_BAYONET, sound=SND_CANNON, xp=60),
-            "wraithlord": U("Senhor Espectral", "units/imperial/imperial_battle_mech.xml", 1600, 8.0, A_WALKER, "Constructo de osso-espectral guiado por um espírito.",
-                            tex=T40 + "eldar_wraithlord.png", rng=R_BRIGHTLANCE, mel=M_STOMP, sound=SND_RAIL, extra=WALKER_SOUNDS, xp=400, size="large", kind="walker"),
+            "wraithlord": U("Senhor Espectral", "units/tripo/eldar/wraithlord.xml", 1600, 8.0, A_WALKER, "Constructo de osso-espectral guiado por um espírito.",
+                            rng=R_BRIGHTLANCE, mel=M_STOMP, sound=SND_RAIL, extra=WALKER_SOUNDS, xp=400, size="large", kind="walker"),
+            "bonesinger": U("Cantor dos Ossos", "units/tripo/eldar/bonesinger.xml", 200, 12.0, A_LIGHT, "Canta as estruturas de osso-espectral através da Teia.",
+                            weapon=WPN + "tripo_eldar_shuriken_catapult.xml", rng=R_SHURIKEN, mel=M_BAYONET, sound=SND_SPLINTER, xp=30),
             "autarch": U("Autarca", "units/eldar/aspect_warrior.xml", 5200, 13.0, dict(A_MEDIUM, Hack=16, Pierce=18), "Mestre de todos os Aspectos.",
                          tex=T40 + "eldar_autarch.png", rng=dict(R_FUSION, range=50), mel=dict(M_POWER_SWORD, damage={"Hack": 110, "Pierce": 30}, repeat=650),
                          sound=SND_RAIL, xp=3000, cls="Boss", parent="hero"),

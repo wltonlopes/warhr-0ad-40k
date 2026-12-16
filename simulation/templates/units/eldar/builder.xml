@@ -44,8 +44,6 @@
       structures/eldar/stable
       structures/eldar/arsenal
       structures/eldar/turret
-      structures/eldar/at_turret
-      structures/eldar/fortress
     </Entities>
   </Builder>
   <TrainingRestrictions>
@@ -61,7 +59,7 @@
     <GenericName>Cantor dos Ossos</GenericName>
     <SpecificName>Eldar</SpecificName>
     <Tooltip>Canta as estruturas de osso-espectral através da Teia.</Tooltip>
-    <Icon>w40k/eldar/r0c2.png</Icon>
+    <Icon>units/eldar/eldar_bonesinger_t.png</Icon>
     <Classes datatype="tokens">Worker DowBuilder</Classes>
   </Identity>
   <Resistance>
@@ -97,6 +95,6 @@
   </Vision>
   <ResourceGatherer disable=""/>
   <VisualActor>
-    <Actor>units/w40k/eldar/guardian.xml</Actor>
+    <Actor>units/w40k/eldar/bonesinger.xml</Actor>
   </VisualActor>
 </Entity>

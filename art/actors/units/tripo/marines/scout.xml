@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Escoteiro dos Astartes (modelo Tripo do usuário em pose T, soldier_human _spacemarine.zip; tools/fps/rig/rig_infantry.py marines_scout_t): fuzil de precisão, animações de fuzil. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/marines_scout_t/assault_rifle/relax_1.xml">
+			<mesh>skeletal/marines/marines_scout_t.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_imperial_longlas.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/marines/marines_scout_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/marines_scout_t/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/marines_scout_t/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/marines_scout_t/attack_capture.xml"/>
+		<variant file="biped/rt/marines_scout_t/build.xml"/>
+		<variant file="biped/rt/marines_scout_t/death_infantry.xml"/>
+		<variant file="biped/rt/marines_scout_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

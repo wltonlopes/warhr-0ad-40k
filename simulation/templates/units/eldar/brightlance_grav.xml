@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Plataforma Grav de Lança Brilhante: Plataforma antigravitacional leve com lança brilhante: rápida e frágil, caça blindados de longe. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Lança brilhante</AttackName>
+      <Damage>
+        <Pierce>80</Pierce>
+        <Fire>15</Fire>
+      </Damage>
+      <MaxRange>95</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>2800</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/pulse_bolt.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>360</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>3</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>150</requisition>
+      <energy>80</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>650</Max>
+  </Health>
+  <Identity>
+    <Civ>eldar</Civ>
+    <GenericName>Plataforma Grav de Lança Brilhante</GenericName>
+    <SpecificName>Eldar</SpecificName>
+    <Phenotype datatype="tokens">male female</Phenotype>
+    <Tooltip>Plataforma antigravitacional leve com lança brilhante: rápida e frágil, caça blindados de longe.</Tooltip>
+    <Icon>units/eldar/brightlance_grav.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Tank</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>8</Hack>
+        <Pierce>10</Pierce>
+        <Crush>6</Crush>
+        <Fire>6</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/eldar_{phenotype}/select.xml</select>
+      <order_walk>voice/w40k/eldar_{phenotype}/walk.xml</order_walk>
+      <order_garrison>voice/w40k/eldar_{phenotype}/walk.xml</order_garrison>
+      <order_attack>voice/w40k/eldar_{phenotype}/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/eldar_{phenotype}/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/pulse.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>16.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>vehicle/eldar/brightlance_grav.xml</Actor>
+  </VisualActor>
+</Entity>

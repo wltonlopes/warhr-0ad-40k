@@ -92,7 +92,16 @@
 		"skirmish/structures/default_farmstead": "",
 		"skirmish/structures/default_storehouse": "",
 		"skirmish/structures/default_dock": "",
-		"skirmish/structures/default_barracks": "structures/imperial/barracks"
+		"skirmish/structures/default_barracks": "structures/imperial/barracks",
+		"skirmish/structures/default_field": "structures/imperial/generator",
+		"skirmish/structures/default_forge": "structures/imperial/armory",
+		"skirmish/structures/default_stable": "structures/imperial/stable",
+		"skirmish/structures/default_arsenal": "structures/imperial/arsenal",
+		"skirmish/structures/default_range": "",
+		"skirmish/structures/default_sentry_tower": "structures/imperial/turret",
+		"skirmish/structures/default_defense_tower": "structures/imperial/turret",
+		"skirmish/structures/default_outpost": "",
+		"skirmish/units/special_starting_unit": ""
 	},
 	"SelectableInGameSetup": true
 }

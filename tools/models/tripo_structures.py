@@ -33,6 +33,7 @@ MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 REPORT = os.path.join(MOD, "tools", "models", "export_report.json")
 
 # nome (subpasta): (civ, maior lado da planta no jogo, afundamento[, categoria[, nome no jogo]])
+# Afundamento negativo levanta a malha (veículos antigravitacionais Eldar flutuam).
 # Categoria "structural" (padrão: chave "<civ>_<nome>" no relatório); "vehicle" e
 # "props" (veículos de malha fixa, peças do mapa) gravam art/meshes/<categoria>/<civ>/
 # e entram no relatório com o nome no jogo (o gen_civs.py procura o veículo por ele).
@@ -69,6 +70,23 @@ STRUCTURES = {
 	"mars_partner_command": ("imperial", 32.0, 0.4),   # Comando Padrão Marte (blindados; estrutura de nível)
 	"listerning_outpost": ("imperial", 13.0, 0.2),     # Posto de Escuta
 	"heavy_botter_tower": ("imperial", 9.0, 0.2),      # Torre de Bólter Pesado
+	# Eldar (osso-espectral; os zips em refs/structures/eldar/; os dois
+	# reatores renomeados reator_eldar_0N para não colidir com os da Guarda).
+	"webway_assembly": ("eldar", 36.0, 0.4),           # Assembleia da Teia (QG)
+	"aspect_portal": ("eldar", 28.0, 0.4),             # Portal de Aspecto (caserna)
+	"reator_eldar_01": ("eldar", 16.0, 0.3),           # Gerador de Plasma
+	"reator_eldar_02": ("eldar", 18.0, 0.3),           # Gerador Termoplasma
+	"soul_shrine": ("eldar", 16.0, 0.3),               # Santuário das Almas (armaria / pesquisa)
+	"support_portal": ("eldar", 30.0, 0.4),            # Portal de Apoio (veículos)
+	"webway_gate": ("eldar", 22.0, 0.3),               # Portal da Teia (estrutura de nível)
+	"support_plataform": ("eldar", 10.0, 0.2),         # Plataforma de Apoio (torre)
+	"listening_shirine": ("eldar", 13.0, 0.2),         # Santuário de Escuta
+	# Veículos de malha fixa (os zips em refs/fps/).
+	"dl_falcon_grav": ("eldar", 14.0, -1.2, "vehicle", "falcon"),                  # Falcon (tanque antigravitacional)
+	"dl_brightlance_grav": ("eldar", 9.0, -1.2, "vehicle", "brightlance_grav"),    # Plataforma grav de lança brilhante
+	"dl_nightwing": ("eldar", 16.0, 0.0, "vehicle", "nightwing"),                 # Nightwing (caça)
+	"dl_land_raider": ("marines", 16.0, 0.0, "vehicle", "land_raider"),           # Land Raider
+	"dl_land_speeder": ("marines", 8.0, 0.0, "vehicle", "land_speeder"),          # Land Speeder
 }
 
 

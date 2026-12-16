@@ -46,7 +46,7 @@
     <Civ>eldar</Civ>
     <GenericName>Santuário de Escuta</GenericName>
     <SpecificName>Eldar</SpecificName>
-    <Icon>structures/eldar/eldar_comms_centre_light.png</Icon>
+    <Icon>structures/eldar/eldar_listening_shirine.png</Icon>
   </Identity>
   <VisualActor>
     <Actor>structures/dow/eldar/listening_post.xml</Actor>

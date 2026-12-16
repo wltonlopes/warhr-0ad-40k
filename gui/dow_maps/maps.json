@@ -6,7 +6,11 @@
 		"world": "Armageddon",
 		"desc": "Ermos queimados por séculos de guerra de atrito: crateras de artilharia, trincheiras abandonadas e carcaças de blindados até o horizonte.",
 		"accent": "255 150 60",
-		"biome": "Planícies de Cinza"
+		"biome": "Planícies de Cinza",
+		"type": "random",
+		"players": "2 – 8",
+		"size": "À escolha",
+		"relief": "Irregular"
 	},
 	{
 		"id": "hive_ruins",
@@ -15,7 +19,11 @@
 		"world": "Necromunda",
 		"desc": "Os níveis inferiores de uma cidade-colmeia que desabou. Quarteirões de escombros, catedrais partidas e avenidas que viram corredores de morte.",
 		"accent": "255 200 90",
-		"biome": "Colmeia em Ruínas"
+		"biome": "Colmeia em Ruínas",
+		"type": "random",
+		"players": "2 – 8",
+		"size": "À escolha",
+		"relief": "Ondulado"
 	},
 	{
 		"id": "forge_world",
@@ -24,7 +32,11 @@
 		"world": "Lucius",
 		"desc": "Fábricas sem fim sob um céu de fuligem. Reatores abandonados, lagos de óleo e serras de escória dividem o campo.",
 		"accent": "255 110 40",
-		"biome": "Mundo-Forja"
+		"biome": "Mundo-Forja",
+		"type": "random",
+		"players": "2 – 8",
+		"size": "À escolha",
+		"relief": "Montanhoso"
 	},
 	{
 		"id": "ice_world",
@@ -33,7 +45,11 @@
 		"world": "Valhalla",
 		"desc": "Tundra congelada varrida por nevascas. Lagos de gelo, florestas de pinheiros e destroços de uma guerra esquecida sob a neve.",
 		"accent": "140 200 255",
-		"biome": "Mundo Gelado"
+		"biome": "Mundo Gelado",
+		"type": "random",
+		"players": "2 – 8",
+		"size": "À escolha",
+		"relief": "Montanhoso"
 	},
 	{
 		"id": "death_world",
@@ -42,7 +58,11 @@
 		"world": "Catachan",
 		"desc": "Selva onde tudo quer matar. Pântanos, morros cobertos de mata e clareiras estreitas para as bases.",
 		"accent": "160 255 90",
-		"biome": "Mundo Mortal"
+		"biome": "Mundo Mortal",
+		"type": "random",
+		"players": "2 – 8",
+		"size": "À escolha",
+		"relief": "Montanhoso"
 	},
 	{
 		"id": "tomb_world",
@@ -51,7 +71,11 @@
 		"world": "Solemnace",
 		"desc": "Dunas sobre necrópoles que despertam. Obeliscos verdes, pilares de gauss e um Monólito adormecido guardam o centro.",
 		"accent": "90 255 140",
-		"biome": "Mundo-Tumba"
+		"biome": "Mundo-Tumba",
+		"type": "random",
+		"players": "2 – 8",
+		"size": "À escolha",
+		"relief": "Irregular"
 	},
 	{
 		"id": "warp_rift",
@@ -60,7 +84,11 @@
 		"world": "Olho do Terror",
 		"desc": "Onde o Imaterium sangra na realidade: chão rubro, altares profanos e portais da disformidade. Nada aqui é estável.",
 		"accent": "255 60 90",
-		"biome": "Fenda Disforme"
+		"biome": "Fenda Disforme",
+		"type": "random",
+		"players": "2 – 8",
+		"size": "À escolha",
+		"relief": "Montanhoso"
 	},
 	{
 		"id": "hive_city",
@@ -69,6 +97,10 @@
 		"world": "Necromunda",
 		"desc": "Uma cidade-colmeia inteira em guerra: pátio ferroviário ao norte, a praça do Santo no centro e o distrito industrial ao sul. Cinco pontos ao longo da grande avenida; portais e becos entre os quarteirões.",
 		"accent": "255 190 90",
-		"biome": "Cidade Colmeia"
+		"biome": "Cidade Colmeia",
+		"type": "random",
+		"players": "2 – 8",
+		"size": "À escolha",
+		"relief": "Urbano"
 	}
 ]

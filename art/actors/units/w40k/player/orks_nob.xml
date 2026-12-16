@@ -24,17 +24,15 @@
 		<variant file="biped/rt/ork_meganob_t/jump_infantry.xml"/>
 	</group>
 	<group>
-		<variant frequency="1" name="fps_stand"/>
-		<variant frequency="0" file="biped/rt/ork_meganob_t/assault_rifle/crouched_1.xml" name="fps_crouch"/>
-	</group>
-	<group>
 		<variant frequency="1" name="fps_visible"/>
 		<variant frequency="0" name="fps_hidden">
 			<mesh>skeletal/fps_hidden/orks_ork_meganob_t_hidden.dae</mesh>
 			<props>
-				<prop actor="" attachpoint="projectile"/>
-				<prop actor="" attachpoint="shoot"/>
+				<prop actor="" attachpoint="ammo"/>
+				<prop actor="" attachpoint="shield"/>
+				<prop actor="" attachpoint="shield_arm"/>
 				<prop actor="" attachpoint="weapon_R"/>
+				<prop actor="" attachpoint="weapon_bow"/>
 			</props>
 		</variant>
 	</group>

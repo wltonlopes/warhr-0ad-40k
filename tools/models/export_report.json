@@ -55,6 +55,22 @@
 		"tris": 1500,
 		"tris_original": 27215
 	},
+	"brightlance_grav": {
+		"max": [
+			3.69,
+			4.5,
+			7.241
+		],
+		"mesh": "vehicle/eldar/brightlance_grav.dae",
+		"min": [
+			-3.69,
+			-4.5,
+			1.2
+		],
+		"texture": "vehicle/eldar/brightlance_grav.png",
+		"tris": 5111,
+		"tris_original": 5111
+	},
 	"cataphractii_terminator": {
 		"max": [
 			2.787,
@@ -828,6 +844,25 @@
 		"tris": 3662,
 		"tris_original": 3662
 	},
+	"eldar_aspect_portal": {
+		"ao": "structural/eldar/ao/aspect_portal.png",
+		"max": [
+			14.0,
+			6.658,
+			10.614
+		],
+		"mesh": "structural/eldar/aspect_portal.dae",
+		"min": [
+			-14.0,
+			-6.658,
+			-0.4
+		],
+		"norm": "structural/eldar/aspect_portal_norm.png",
+		"spec": "structural/eldar/aspect_portal_spec.png",
+		"texture": "structural/eldar/aspect_portal.png",
+		"tris": 7802,
+		"tris_original": 7802
+	},
 	"eldar_at_position": {
 		"max": [
 			1.98,
@@ -947,6 +982,25 @@
 		"tris": 4378,
 		"tris_original": 4795
 	},
+	"eldar_listening_shirine": {
+		"ao": "structural/eldar/ao/listening_shirine.png",
+		"max": [
+			6.5,
+			5.47,
+			14.025
+		],
+		"mesh": "structural/eldar/listening_shirine.dae",
+		"min": [
+			-6.5,
+			-5.47,
+			-0.2
+		],
+		"norm": "structural/eldar/listening_shirine_norm.png",
+		"spec": "structural/eldar/listening_shirine_spec.png",
+		"texture": "structural/eldar/listening_shirine.png",
+		"tris": 4967,
+		"tris_original": 4967
+	},
 	"eldar_outpost": {
 		"max": [
 			2.25,
@@ -981,6 +1035,44 @@
 		"tris": 3074,
 		"tris_original": 2434
 	},
+	"eldar_reator_eldar_01": {
+		"ao": "structural/eldar/ao/reator_eldar_01.png",
+		"max": [
+			8.0,
+			6.56,
+			8.373
+		],
+		"mesh": "structural/eldar/reator_eldar_01.dae",
+		"min": [
+			-8.0,
+			-6.56,
+			-0.3
+		],
+		"norm": "structural/eldar/reator_eldar_01_norm.png",
+		"spec": "structural/eldar/reator_eldar_01_spec.png",
+		"texture": "structural/eldar/reator_eldar_01.png",
+		"tris": 4867,
+		"tris_original": 4867
+	},
+	"eldar_reator_eldar_02": {
+		"ao": "structural/eldar/ao/reator_eldar_02.png",
+		"max": [
+			9.0,
+			8.014,
+			7.767
+		],
+		"mesh": "structural/eldar/reator_eldar_02.dae",
+		"min": [
+			-9.0,
+			-8.014,
+			-0.3
+		],
+		"norm": "structural/eldar/reator_eldar_02_norm.png",
+		"spec": "structural/eldar/reator_eldar_02_spec.png",
+		"texture": "structural/eldar/reator_eldar_02.png",
+		"tris": 7837,
+		"tris_original": 7837
+	},
 	"eldar_sentry_tower": {
 		"max": [
 			1.491,
@@ -997,6 +1089,25 @@
 		"texture": "structural/eldar/eldar_sentry_tower.png",
 		"tris": 2840,
 		"tris_original": 2722
+	},
+	"eldar_soul_shrine": {
+		"ao": "structural/eldar/ao/soul_shrine.png",
+		"max": [
+			8.0,
+			6.933,
+			21.503
+		],
+		"mesh": "structural/eldar/soul_shrine.dae",
+		"min": [
+			-8.0,
+			-6.933,
+			-0.3
+		],
+		"norm": "structural/eldar/soul_shrine_norm.png",
+		"spec": "structural/eldar/soul_shrine_spec.png",
+		"texture": "structural/eldar/soul_shrine.png",
+		"tris": 4894,
+		"tris_original": 4894
 	},
 	"eldar_stable": {
 		"max": [
@@ -1032,6 +1143,82 @@
 		"tris": 2356,
 		"tris_original": 1200
 	},
+	"eldar_support_plataform": {
+		"ao": "structural/eldar/ao/support_plataform.png",
+		"max": [
+			5.0,
+			3.337,
+			2.951
+		],
+		"mesh": "structural/eldar/support_plataform.dae",
+		"min": [
+			-5.0,
+			-3.337,
+			-0.2
+		],
+		"norm": "structural/eldar/support_plataform_norm.png",
+		"spec": "structural/eldar/support_plataform_spec.png",
+		"texture": "structural/eldar/support_plataform.png",
+		"tris": 5154,
+		"tris_original": 5154
+	},
+	"eldar_support_portal": {
+		"ao": "structural/eldar/ao/support_portal.png",
+		"max": [
+			15.0,
+			8.542,
+			13.749
+		],
+		"mesh": "structural/eldar/support_portal.dae",
+		"min": [
+			-15.0,
+			-8.542,
+			-0.4
+		],
+		"norm": "structural/eldar/support_portal_norm.png",
+		"spec": "structural/eldar/support_portal_spec.png",
+		"texture": "structural/eldar/support_portal.png",
+		"tris": 4878,
+		"tris_original": 4878
+	},
+	"eldar_webway_assembly": {
+		"ao": "structural/eldar/ao/webway_assembly.png",
+		"max": [
+			18.0,
+			12.012,
+			16.438
+		],
+		"mesh": "structural/eldar/webway_assembly.dae",
+		"min": [
+			-18.0,
+			-12.012,
+			-0.4
+		],
+		"norm": "structural/eldar/webway_assembly_norm.png",
+		"spec": "structural/eldar/webway_assembly_spec.png",
+		"texture": "structural/eldar/webway_assembly.png",
+		"tris": 6079,
+		"tris_original": 6079
+	},
+	"eldar_webway_gate": {
+		"ao": "structural/eldar/ao/webway_gate.png",
+		"max": [
+			11.0,
+			3.681,
+			18.686
+		],
+		"mesh": "structural/eldar/webway_gate.dae",
+		"min": [
+			-11.0,
+			-3.681,
+			-0.3
+		],
+		"norm": "structural/eldar/webway_gate_norm.png",
+		"spec": "structural/eldar/webway_gate_spec.png",
+		"texture": "structural/eldar/webway_gate.png",
+		"tris": 5008,
+		"tris_original": 5008
+	},
 	"escape_pod": {
 		"max": [
 			3.515,
@@ -1048,6 +1235,22 @@
 		"texture": "props/imperial/escape_pod.png",
 		"tris": 3136,
 		"tris_original": 12544
+	},
+	"falcon": {
+		"max": [
+			5.603,
+			7.0,
+			9.447
+		],
+		"mesh": "vehicle/eldar/falcon.dae",
+		"min": [
+			-5.603,
+			-7.0,
+			1.2
+		],
+		"texture": "vehicle/eldar/falcon.png",
+		"tris": 4786,
+		"tris_original": 4786
 	},
 	"fighta_bommer": {
 		"max": [
@@ -2119,6 +2322,38 @@
 		"tris": 3593,
 		"tris_original": 58111
 	},
+	"land_raider": {
+		"max": [
+			6.998,
+			8.0,
+			9.299
+		],
+		"mesh": "vehicle/marines/land_raider.dae",
+		"min": [
+			-6.998,
+			-8.0,
+			0.0
+		],
+		"texture": "vehicle/marines/land_raider.png",
+		"tris": 5260,
+		"tris_original": 5260
+	},
+	"land_speeder": {
+		"max": [
+			2.951,
+			4.0,
+			5.119
+		],
+		"mesh": "vehicle/marines/land_speeder.dae",
+		"min": [
+			-2.951,
+			-4.0,
+			0.0
+		],
+		"texture": "vehicle/marines/land_speeder.png",
+		"tris": 4981,
+		"tris_original": 4981
+	},
 	"lasgun": {
 		"max": [
 			0.083,
@@ -2738,6 +2973,22 @@
 		"texture": "skeletal/necron/necron_warrior.png",
 		"tris": 6000,
 		"tris_original": 173068
+	},
+	"nightwing": {
+		"max": [
+			8.0,
+			7.969,
+			6.106
+		],
+		"mesh": "vehicle/eldar/nightwing.dae",
+		"min": [
+			-8.0,
+			-7.969,
+			0.0
+		],
+		"texture": "vehicle/eldar/nightwing.png",
+		"tris": 7513,
+		"tris_original": 7513
 	},
 	"orks_da_boys_hut": {
 		"ao": "structural/orks/ao/da_boys_hut.png",

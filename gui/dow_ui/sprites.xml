@@ -15,4 +15,12 @@
 	<sprite name="DowDivider"><image texture="dow/ui/divider.png" size="0 0 100% 100%"/></sprite>
 	<sprite name="DowShade"><image texture="dow/ui/shade.png" size="0 0 100% 100%"/></sprite>
 	<sprite name="DowFadeBottom"><image texture="dow/ui/fade_bottom.png" size="0 0 100% 100%"/></sprite>
+	<!-- Peças no padrão do atlas de interface (tools/dow/gen_ui.py: atlas_chrome). -->
+	<sprite name="DowBrackets"><image texture="dow/ui/frame_brackets.png" size="0 0 100% 100%"/></sprite>
+	<sprite name="DowRoundel"><image texture="dow/ui/roundel.png" size="0 0 100% 100%"/></sprite>
+	<sprite name="DowSearch"><image texture="dow/ui/search_field.png" size="0 0 100% 100%"/></sprite>
+	<sprite name="DowSearchFocus"><image texture="dow/ui/search_field_focus.png" size="0 0 100% 100%"/></sprite>
+	<sprite name="DowDot"><image texture="dow/ui/dot.png" size="0 0 100% 100%"/></sprite>
+	<sprite name="DowDotActive"><image texture="dow/ui/dot_active.png" size="0 0 100% 100%"/></sprite>
+	<sprite name="DowSelectArea"><image backcolor="212 175 55 110" size="0 0 100% 100%"/></sprite>
 </sprites>

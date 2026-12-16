@@ -92,7 +92,16 @@
 		"skirmish/structures/default_farmstead": "",
 		"skirmish/structures/default_storehouse": "",
 		"skirmish/structures/default_dock": "",
-		"skirmish/structures/default_barracks": "structures/orks/barracks"
+		"skirmish/structures/default_barracks": "structures/orks/barracks",
+		"skirmish/structures/default_field": "structures/orks/generator",
+		"skirmish/structures/default_forge": "structures/orks/armory",
+		"skirmish/structures/default_stable": "structures/orks/stable",
+		"skirmish/structures/default_arsenal": "",
+		"skirmish/structures/default_range": "",
+		"skirmish/structures/default_sentry_tower": "",
+		"skirmish/structures/default_defense_tower": "",
+		"skirmish/structures/default_outpost": "",
+		"skirmish/units/special_starting_unit": ""
 	},
 	"SelectableInGameSetup": true
 }

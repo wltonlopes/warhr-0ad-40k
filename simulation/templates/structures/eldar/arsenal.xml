@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Altar de Khaine (arsenal) -->
+<!-- Portal da Teia (arsenal) -->
 <Entity parent="structures/rome/arsenal">
   <Cost>
     <BuildTime>48</BuildTime>
@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="17.6" depth="21.0"/>
-    <Height>9.7</Height>
+    <Square width="23.0" depth="8.4"/>
+    <Height>19.0</Height>
   </Footprint>
   <Obstruction>
-    <Static width="15.6" depth="19.0"/>
+    <Static width="21.0" depth="6.4"/>
   </Obstruction>
   <Health>
     <Max>2600</Max>
@@ -28,10 +28,10 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>eldar</Civ>
-    <GenericName>Altar de Khaine</GenericName>
+    <GenericName>Portal da Teia</GenericName>
     <SpecificName>Eldar</SpecificName>
-    <Tooltip>Altar de Khaine: o mundo-nave se mobiliza para a guerra. Exigido pelo Nível 3; libera a Tempestade Eldritch.</Tooltip>
-    <Icon>structures/eldar/eldar_range_light.png</Icon>
+    <Tooltip>Portal da Teia: arco de osso-espectral ligado à Teia; o mundo-nave se mobiliza para a guerra. Exigido pelo Nível 3; libera a Tempestade Eldritch.</Tooltip>
+    <Icon>structures/eldar/eldar_webway_gate.png</Icon>
     <Classes datatype="tokens">DowTierBuilding DowSummoned DowArsenal</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
@@ -52,7 +52,7 @@
     </sandstorm>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>12.7</HeightOffset>
+    <HeightOffset>22.0</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/eldar/arsenal.xml</Actor>

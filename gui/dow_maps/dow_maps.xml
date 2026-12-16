@@ -1,31 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Seletor de campos de batalha (warhr), no padrão do atlas de interface do
+     mod (refs/ui/atlas_interface.png): varredura do mundo e ficha à esquerda,
+     grade de mundos à direita. Lista os mapas aleatórios do mod
+     (gui/dow_maps/maps.json) e os de escaramuça feitos à mão
+     (maps/skirmishes/, palavra-chave "w40k"). -->
 <objects>
 	<script file="gui/dow_maps/dow_maps.js"/>
 
 	<object type="image" sprite="DowBackground" z="0">
 
 		<!-- Varredura do mundo em foco -->
-		<object size="28 24 54% 100%-24">
-			<object type="text" font="sans-bold-stroke-24" textcolor="255 214 130" size="0 0 100% 34">CAMPO DE BATALHA</object>
-			<object type="text" font="sans-bold-stroke-14" textcolor="200 180 140" size="0 34 100% 54">Varredura auspex do mundo-alvo</object>
-			<object type="image" sprite="DowDivider" size="0 56 100% 72" ghost="true"/>
-			<object size="0 80 100% 100%-210">
-				<object name="mapArt" type="image" size="4 4 100%-4 100%-4" ghost="true"/>
-				<object type="image" sprite="DowFrameSelected" ghost="true"/>
+		<object size="28 18 54% 100%-96">
+			<object type="image" sprite="stretched:dow/atlas/globe_big.png" size="0 4 60 64" ghost="true"/>
+			<object type="text" font="sans-bold-stroke-24" textcolor="255 214 130" size="70 6 100% 40">CAMPO DE BATALHA</object>
+			<object type="text" font="sans-bold-stroke-14" textcolor="200 180 140" size="70 40 100% 60">Varredura do mundo-alvo</object>
+			<object type="image" sprite="DowDivider" size="0 68 100% 84" ghost="true"/>
+			<object size="0 92 100% 100%-250">
+				<object name="mapArt" type="image" size="6 6 100%-6 100%-6" ghost="true"/>
+				<object type="image" sprite="DowBrackets" ghost="true"/>
 			</object>
-			<object type="image" sprite="DowPanelLight" size="0 100%-200 100% 100%">
-				<object name="mapName" type="text" font="sans-bold-stroke-24" textcolor="255 220 140" size="18 12 100%-18 46" ghost="true"/>
-				<object name="mapWorld" type="text" font="sans-bold-stroke-14" textcolor="200 180 140" size="18 46 100%-18 68" ghost="true"/>
-				<object type="image" sprite="DowDivider" size="18 70 100%-18 86" ghost="true"/>
-				<object name="mapDesc" type="text" font="sans-16" textcolor="225 215 195" size="18 90 100%-18 100%-12" ghost="true"/>
+			<object type="image" sprite="DowPanel" size="0 100%-240 100% 100%">
+				<object type="image" sprite="stretched:dow/atlas/world.png" size="14 12 62 60" ghost="true"/>
+				<object name="mapName" type="text" font="sans-bold-stroke-24" textcolor="255 220 140" size="72 10 100%-16 42" ghost="true"/>
+				<object type="image" sprite="stretched:dow/atlas/pin.png" size="72 44 88 62" ghost="true"/>
+				<object name="mapWorld" type="text" font="sans-bold-stroke-14" textcolor="200 180 140" size="92 42 100%-16 64" ghost="true"/>
+				<object type="image" sprite="DowDivider" size="14 68 100%-14 84" ghost="true"/>
+				<object name="mapDesc" type="text" font="sans-15" textcolor="225 215 195" size="16 88 100%-150 100%-66" ghost="true"/>
+				<object size="100%-140 88 100%-16 100%-70">
+					<object name="mapMini" type="image" size="3 3 100%-3 100%-3" ghost="true"/>
+					<object type="image" sprite="DowFrame" ghost="true"/>
+				</object>
+				<!-- Ficha: jogadores, tamanho, tipo, relevo -->
+				<repeat count="4" var="n">
+					<object name="stat[n]" size="0 100%-62 25% 100%-8">
+						<object name="statIcon[n]" type="image" size="16 6 42 32" ghost="true"/>
+						<object name="statLabel[n]" type="text" font="sans-bold-stroke-12" textcolor="214 168 82" size="48 2 100% 22" ghost="true"/>
+						<object name="statValue[n]" type="text" font="sans-bold-stroke-14" textcolor="235 220 190" size="48 22 100% 46" ghost="true"/>
+					</object>
+				</repeat>
 			</object>
 		</object>
 
 		<!-- Grade de mundos -->
-		<object size="54%+24 24 100%-28 100%">
-			<object type="text" font="sans-bold-stroke-20" textcolor="255 214 130" text_align="center" size="0 6 100% 40">MUNDOS EM GUERRA</object>
-			<object type="image" sprite="DowDivider" size="0 56 100% 72" ghost="true"/>
-			<object name="grid" size="0 80 100% 100%-90">
+		<object size="54%+24 18 100%-28 100%">
+			<object type="image" sprite="stretched:dow/atlas/globe_big.png" size="100%-300 8 100%-256 52" ghost="true"/>
+			<object type="text" font="sans-bold-stroke-20" textcolor="255 214 130" text_align="right" size="0 16 100% 48">MUNDOS EM GUERRA</object>
+			<object type="image" sprite="DowDivider" size="0 68 100% 84" ghost="true"/>
+			<object name="grid" size="0 92 100% 100%-124">
 				<repeat count="8" var="n">
 					<object name="card[n]" type="button" hidden="true">
 						<object name="cardArt[n]" type="image" size="3 3 100%-3 100%-3" ghost="true"/>
@@ -36,10 +57,30 @@
 					</object>
 				</repeat>
 			</object>
-			<object name="backButton" type="button" font="sans-bold-stroke-14" textcolor="235 220 190" text_align="center" text_valign="center"
-				sprite="DowButtonDark" sprite_over="DowButtonDarkOver" size="0 100%-74 40%-6 100%-30" hotkey="cancel">VOLTAR</object>
-			<object name="chooseButton" type="button" font="sans-bold-stroke-18" textcolor="255 235 180" text_align="center" text_valign="center"
-				sprite="DowButtonGold" sprite_over="DowButtonGoldOver" size="40% 100%-80 100% 100%-24" hotkey="confirm">LANÇAR ATAQUE</object>
+			<!-- Páginas da grade -->
+			<object name="pagePrev" type="button" font="sans-bold-stroke-18" textcolor="235 220 190" text_align="center" text_valign="center"
+				sprite="DowButtonDark" sprite_over="DowButtonDarkOver" size="0 100%-118 40 100%-90" hidden="true">‹</object>
+			<repeat count="6" var="n">
+				<object name="pageDot[n]" type="button" sprite="DowDot" hidden="true"/>
+			</repeat>
+			<object name="pageNext" type="button" font="sans-bold-stroke-18" textcolor="235 220 190" text_align="center" text_valign="center"
+				sprite="DowButtonDark" sprite_over="DowButtonDarkOver" size="100%-40 100%-118 100% 100%-90" hidden="true">›</object>
+
+			<object name="optionsButton" type="button" sprite="DowButtonDark" sprite_over="DowButtonDarkOver" size="0 100%-74 30%-6 100%-30"
+				tooltip_style="onscreenToolTip" tooltip="Mostrar todos os mundos, só os aleatórios ou só os mapas feitos à mão.">
+				<object type="image" sprite="stretched:dow/atlas/gear.png" size="10 50%-12 34 50%+12" ghost="true"/>
+				<object name="optionsText" type="text" font="sans-bold-stroke-13" textcolor="235 220 190" text_align="center" text_valign="center" size="34 0 100%-4 100%" ghost="true"/>
+			</object>
+			<object name="backButton" type="button" sprite="DowButtonDark" sprite_over="DowButtonDarkOver" size="30% 100%-74 54%-6 100%-30" hotkey="cancel">
+				<object type="image" sprite="stretched:dow/atlas/back.png" size="10 50%-12 34 50%+12" ghost="true"/>
+				<object type="text" font="sans-bold-stroke-14" textcolor="235 220 190" text_align="center" text_valign="center" size="30 0 100% 100%" ghost="true">VOLTAR</object>
+			</object>
+			<object name="chooseButton" type="button" sprite="DowButtonGold" sprite_over="DowButtonGoldOver" size="54% 100%-80 100% 100%-24" hotkey="confirm">
+				<object type="image" sprite="stretched:dow/atlas/swords.png" size="14 50%-15 44 50%+15" ghost="true"/>
+				<object type="text" font="sans-bold-stroke-18" textcolor="255 235 180" text_align="center" text_valign="center" size="40 0 100% 100%" ghost="true">LANÇAR ATAQUE</object>
+			</object>
 		</object>
 	</object>
+	<!-- Dica flutuante (tooltip_style="onscreenToolTip", definido em gamesetup/setup.xml). -->
+	<object name="onscreenToolTip" type="text" text_valign="center" font="sans-14" textcolor="235 220 190" sprite="BackgroundTranslucent"/>
 </objects>

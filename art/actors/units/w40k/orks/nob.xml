@@ -23,9 +23,5 @@
 		<variant file="biped/rt/ork_meganob_t/death_infantry.xml"/>
 		<variant file="biped/rt/ork_meganob_t/jump_infantry.xml"/>
 	</group>
-	<group>
-		<variant frequency="1" name="fps_stand"/>
-		<variant frequency="0" file="biped/rt/ork_meganob_t/assault_rifle/crouched_1.xml" name="fps_crouch"/>
-	</group>
 	<material>player_trans.xml</material>
 </actor>

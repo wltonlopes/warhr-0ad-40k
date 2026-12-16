@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="24.9" depth="27.0"/>
-    <Height>13.9</Height>
+    <Square width="17.0" depth="14.9"/>
+    <Height>21.8</Height>
   </Footprint>
   <Obstruction>
-    <Static width="22.9" depth="25.0"/>
+    <Static width="15.0" depth="12.9"/>
   </Obstruction>
   <Health>
     <Max>2000</Max>
@@ -31,7 +31,7 @@
     <GenericName>Santuário das Almas</GenericName>
     <SpecificName>Eldar</SpecificName>
     <Tooltip>Santuário das Almas: guarda as pedras-espírito; pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Lança do Mundo-Nave.</Tooltip>
-    <Icon>structures/eldar/eldar_forge_light.png</Icon>
+    <Icon>structures/eldar/eldar_soul_shrine.png</Icon>
     <Classes datatype="tokens">DowArmory DowSummoned DowArmory</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -64,10 +64,10 @@
     </special_1>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>16.9</HeightOffset>
+    <HeightOffset>24.8</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/eldar/armory.xml</Actor>
-    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+    <FoundationActor>structures/fndn_3x3.xml</FoundationActor>
   </VisualActor>
 </Entity>

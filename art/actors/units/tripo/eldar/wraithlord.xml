@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Senhor Espectral (modelo Tripo do usuário em pose T, wrharthlord.zip; tools/fps/rig/rig_infantry.py eldar_wraithlord_t): armas no corpo, animações de fuzil. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/eldar_wraithlord_t/assault_rifle/relax_1.xml">
+			<mesh>skeletal/eldar/eldar_wraithlord_t.dae</mesh>
+			<textures>
+				<texture file="skeletal/eldar/eldar_wraithlord_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/eldar_wraithlord_t/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/eldar_wraithlord_t/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/eldar_wraithlord_t/attack_capture.xml"/>
+		<variant file="biped/rt/eldar_wraithlord_t/build.xml"/>
+		<variant file="biped/rt/eldar_wraithlord_t/death_infantry.xml"/>
+		<variant file="biped/rt/eldar_wraithlord_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

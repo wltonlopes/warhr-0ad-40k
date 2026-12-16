@@ -92,7 +92,16 @@
 		"skirmish/structures/default_farmstead": "",
 		"skirmish/structures/default_storehouse": "",
 		"skirmish/structures/default_dock": "",
-		"skirmish/structures/default_barracks": "structures/chaos/barracks"
+		"skirmish/structures/default_barracks": "structures/chaos/barracks",
+		"skirmish/structures/default_field": "structures/chaos/generator",
+		"skirmish/structures/default_forge": "structures/chaos/armory",
+		"skirmish/structures/default_stable": "structures/chaos/stable",
+		"skirmish/structures/default_arsenal": "structures/chaos/arsenal",
+		"skirmish/structures/default_range": "",
+		"skirmish/structures/default_sentry_tower": "structures/chaos/turret",
+		"skirmish/structures/default_defense_tower": "structures/chaos/turret",
+		"skirmish/structures/default_outpost": "",
+		"skirmish/units/special_starting_unit": ""
 	},
 	"SelectableInGameSetup": true
 }

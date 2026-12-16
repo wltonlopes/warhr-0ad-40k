@@ -79,6 +79,22 @@
 		"tris": 5150,
 		"tris_original": 5154
 	},
+	"eldar_bonesinger_t": {
+		"max": [
+			2.452,
+			1.889,
+			4.924
+		],
+		"mesh": "skeletal/eldar/eldar_bonesinger_t.dae",
+		"min": [
+			-2.452,
+			-0.877,
+			0.0
+		],
+		"texture": "skeletal/eldar/eldar_bonesinger_t.png",
+		"tris": 4881,
+		"tris_original": 4881
+	},
 	"eldar_dire_avenger": {
 		"max": [
 			2.462,
@@ -110,6 +126,22 @@
 		"texture": "skeletal/eldar/eldar_scorpion.png",
 		"tris": 4961,
 		"tris_original": 4965
+	},
+	"eldar_wraithlord_t": {
+		"max": [
+			4.672,
+			2.217,
+			9.725
+		],
+		"mesh": "skeletal/eldar/eldar_wraithlord_t.dae",
+		"min": [
+			-4.672,
+			-1.418,
+			0.0
+		],
+		"texture": "skeletal/eldar/eldar_wraithlord_t.png",
+		"tris": 6868,
+		"tris_original": 6868
 	},
 	"imperial_cadian_f": {
 		"max": [
@@ -302,6 +334,22 @@
 		"texture": "skeletal/marines/marines_marine_t.png",
 		"tris": 9858,
 		"tris_original": 9877
+	},
+	"marines_scout_t": {
+		"max": [
+			2.021,
+			0.459,
+			4.042
+		],
+		"mesh": "skeletal/marines/marines_scout_t.dae",
+		"min": [
+			-2.021,
+			-0.514,
+			0.0
+		],
+		"texture": "skeletal/marines/marines_scout_t.png",
+		"tris": 4930,
+		"tris_original": 4930
 	},
 	"marines_seraphim_t": {
 		"max": [

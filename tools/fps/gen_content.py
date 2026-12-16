@@ -71,7 +71,7 @@ def hidden_mesh(mesh):
 
 
 import zipfile
-PUBLIC_FILES = set(zipfile.ZipFile("/snap/0ad/current/binaries/data/mods/public/public.zip").namelist())
+PUBLIC_FILES = set(zipfile.ZipFile((next(d for d in [(next(d for d in ["/snap/0ad/current"] + sorted(__import__("glob").glob("/snap/0ad/[0-9]*"), key=lambda p: int(p.rsplit("/", 1)[1]), reverse=True) if __import__("os").path.isfile(d + "/binaries/data/mods/public/public.zip")))] + sorted(__import__("glob").glob("/snap/0ad/[0-9]*"), key=lambda p: int(p.rsplit("/", 1)[1]), reverse=True) if __import__("os").path.isfile(d + "/binaries/data/mods/public/public.zip"))) + "/binaries/data/mods/public/public.zip").namelist())
 
 
 def derive_actor(src, desc, tex=None, weapon=None, turret=None, hidden=False):

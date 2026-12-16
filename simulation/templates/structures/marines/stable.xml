@@ -40,8 +40,10 @@
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">
+      units/marines/land_speeder
       units/marines/dreadnought
       units/marines/predator
+      units/marines/land_raider
     </Entities>
   </Trainer>
   <Population>

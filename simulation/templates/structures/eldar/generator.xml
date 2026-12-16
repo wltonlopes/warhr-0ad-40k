@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="10.0" depth="9.2"/>
-    <Height>19.2</Height>
+    <Square width="17.0" depth="14.1"/>
+    <Height>8.7</Height>
   </Footprint>
   <Obstruction>
-    <Static width="8.0" depth="7.2"/>
+    <Static width="15.0" depth="12.1"/>
   </Obstruction>
   <Health>
     <Max>900</Max>
@@ -32,7 +32,7 @@
     <GenericName>Gerador de Plasma</GenericName>
     <SpecificName>Eldar</SpecificName>
     <Tooltip>Gerador de Plasma: 1 de Energia por segundo. Limite de 4, mais 2 por Assembleia da Teia.</Tooltip>
-    <Icon>structures/eldar/eldar_field_light.png</Icon>
+    <Icon>structures/eldar/eldar_reator_eldar_01.png</Icon>
     <Classes datatype="tokens">DowSummoned DowGenerator</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -44,10 +44,10 @@
     <Interval>1000</Interval>
   </ResourceTrickle>
   <StatusBars>
-    <HeightOffset>22.2</HeightOffset>
+    <HeightOffset>11.7</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/eldar/generator.xml</Actor>
-    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
+    <FoundationActor>structures/fndn_3x3.xml</FoundationActor>
   </VisualActor>
 </Entity>

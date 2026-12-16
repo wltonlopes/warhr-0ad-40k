@@ -378,6 +378,26 @@ INFANTRY["ork_killa_kan_t"] = {
 }
 
 
+# Lote 10 (dez/2026; os .zip em refs/fps/): pastas dl_bonesinger/ (bonesinger.zip),
+# dl_wraithlord/ (wrharthlord.zip) e dl_sm_scout/ ("soldier_human _spacemarine.zip").
+# Cantor dos Ossos: túnica longa até os pés e cocar alto (as pernas não se
+# separam: a túnica acompanha as duas).
+INFANTRY["eldar_bonesinger_t"] = dict(_TPOSE, civ="eldar",
+	src="dl_bonesinger/tripo_convert_dad8b633-f7c5-40f6-ba59-6ff6921686f4.obj",
+	tex_file="dl_bonesinger/bonesinger_basecolor.jpg", height=1.1, top=0.86, split_legs=0,
+	# Mangas largas penduradas dos braços: pesos refeitos ao longo do braço
+	# (sem isso a ponta das mangas ia com o quadril e esticava no passo).
+	arm_weights=True)
+# Senhor Espectral: constructo de osso-espectral em pose T, uns 4,5 m.
+INFANTRY["eldar_wraithlord_t"] = dict(_TPOSE, civ="eldar",
+	src="dl_wraithlord/tripo_convert_b1f74935-3c05-4276-aa7a-d2ac6859d9df.obj",
+	tex_file="dl_wraithlord/wrharthlord_basecolor.jpg", height=2.4, anim_scale=2.4, top=0.95, split_legs=0)
+# Escoteiro dos Astartes (neófito sem a armadura energizada): humano, altura da Guarda.
+INFANTRY["marines_scout_t"] = dict(_TPOSE, civ="marines",
+	src="dl_sm_scout/tripo_convert_cb59a437-4e1b-4db9-b34e-e23b5ca1eae9.obj",
+	tex_file="dl_sm_scout/soldier_human__spacemarine_basecolor.jpg", height=1.05, top=1.0)
+
+
 def log(*a):
 	print("@@", *a, flush=True)
 

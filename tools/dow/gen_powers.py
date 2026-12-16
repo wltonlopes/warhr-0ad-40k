@@ -34,7 +34,7 @@ import zipfile
 from PIL import Image, ImageEnhance
 
 MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-PUBLIC = "/snap/0ad/current/binaries/data/mods/public/public.zip"
+PUBLIC = (next(d for d in [(next(d for d in ["/snap/0ad/current"] + sorted(__import__("glob").glob("/snap/0ad/[0-9]*"), key=lambda p: int(p.rsplit("/", 1)[1]), reverse=True) if __import__("os").path.isfile(d + "/binaries/data/mods/public/public.zip")))] + sorted(__import__("glob").glob("/snap/0ad/[0-9]*"), key=lambda p: int(p.rsplit("/", 1)[1]), reverse=True) if __import__("os").path.isfile(d + "/binaries/data/mods/public/public.zip"))) + "/binaries/data/mods/public/public.zip"
 HEADER = "<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->\n"
 
 

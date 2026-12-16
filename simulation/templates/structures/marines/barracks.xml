@@ -42,6 +42,7 @@
     <Entities datatype="tokens" replace="">
       units/marines/squad_tactical
       units/marines/squad_assault
+      units/marines/squad_scouts
       units/marines/squad_terminator
       units/marines/hero_chaplain
       units/marines/hero_librarian

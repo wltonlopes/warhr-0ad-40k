@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plataforma grav de lança brilhante (modelo Tripo do usuário, bringhtlance_grav.zip; malha fixa, levantada 1,2 m): caçadora de blindados Eldar. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>vehicle/eldar/brightlance_grav.dae</mesh>
+			<textures>
+				<texture file="vehicle/eldar/brightlance_grav.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant name="Walk">
+			<props>
+				<prop actor="particle/dust_cav.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="Run">
+			<props>
+				<prop actor="particle/dust_cav.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="attack_ranged">
+			<props>
+				<prop actor="particle/pulse_bolt_glow.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="death">
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+				<prop actor="particle/flame_med.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

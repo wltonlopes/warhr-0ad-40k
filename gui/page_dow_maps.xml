@@ -8,6 +8,7 @@
 	<include>common/setup.xml</include>
 	<include>common/sprites.xml</include>
 	<include>common/styles.xml</include>
+	<include>gamesetup/setup.xml</include>
 	<include>dow_ui/sprites.xml</include>
 	<include>dow_maps/dow_maps.xml</include>
 </page>

@@ -5,9 +5,12 @@
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
-			<mesh>structural/eldar/eldar_stable.dae</mesh>
+			<mesh>structural/eldar/support_portal.dae</mesh>
 			<textures>
-				<texture file="structural/eldar/eldar_stable_light.png" name="baseTex"/>
+				<texture file="structural/eldar/support_portal.png" name="baseTex"/>
+				<texture file="structural/eldar/support_portal_norm.png" name="normTex"/>
+				<texture file="structural/eldar/support_portal_spec.png" name="specTex"/>
+				<texture file="structural/eldar/ao/support_portal.png" name="aoTex"/>
 			</textures>
 		</variant>
 	</group>
@@ -21,5 +24,5 @@
 			</props>
 		</variant>
 	</group>
-	<material>player_trans.xml</material>
+	<material>player_trans_ao_parallax_spec.xml</material>
 </actor>

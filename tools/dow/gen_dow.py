@@ -679,7 +679,7 @@ def gen_structures(civ, f, trains):
 	model = kit_model(civ, f, "listening_post")
 	actor = "structures/dow/%s/listening_post.xml" % civ
 	r = REPORT[model]
-	write("art/actors/" + actor, STRUCT_ACTOR % (HEADER, escape(f["names"]["listening_post"]), r["mesh"], "", *struct_textures(r, faction_texture(civ, f, model, r["texture"]))))
+	write("art/actors/" + actor, STRUCT_ACTOR % (HEADER, escape(f["names"]["listening_post"]), r["mesh"], "", *struct_textures(r, r["texture"] if "listening_post" in f.get("structures", {}) else faction_texture(civ, f, model, r["texture"]))))
 	am, sn, _, _ = TURRETS[civ]
 	write("simulation/templates/structures/%s/listening_post.xml" % civ, XML + HEADER + '''<!-- %s: ponto estratégico fortificado. -->
 <Entity parent="template_dow_listening_post">
@@ -716,6 +716,11 @@ MUSIC = {
 }
 
 
+# Peças de escaramuça do jogo base -> papel da estrutura nas facções DoW.
+SKIRMISH_ROLES = {"field": "generator", "forge": "armory", "stable": "stable", "arsenal": "arsenal", "range": "",
+	"sentry_tower": "turret", "defense_tower": "turret", "outpost": ""}
+
+
 def civ_json(civ, f):
 	tracks = MUSIC[f["group"]]
 	music = [{"File": "w40k/%s.ogg" % t, "Type": "peace" if i < 2 else "battle"} for i, t in enumerate(tracks[:5])]
@@ -748,6 +753,11 @@ def civ_json(civ, f):
 			"skirmish/structures/default_wall_tower": "", "skirmish/structures/default_wonder": "",
 			"skirmish/structures/default_farmstead": "", "skirmish/structures/default_storehouse": "",
 			"skirmish/structures/default_dock": "", "skirmish/structures/default_barracks": "structures/%s/barracks" % civ,
+			# Prédios de mapas feitos à mão (Atlas): viram o papel equivalente da
+			# facção, ou somem quando ela não o tem.
+			**{"skirmish/structures/default_" + k: ("structures/%s/%s" % (civ, role) if role in roles_of(f) else "")
+				for k, role in SKIRMISH_ROLES.items()},
+			"skirmish/units/special_starting_unit": "",
 		},
 		"SelectableInGameSetup": True,
 	}

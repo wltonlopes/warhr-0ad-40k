@@ -1091,6 +1091,10 @@
 					"name": "Bibliotecário",
 					"template": "units/w40k/marines/librarian"
 				},
+				"scout": {
+					"name": "Escoteiro",
+					"template": "units/w40k/marines/scout"
+				},
 				"sister": {
 					"name": "Irmã de Batalha",
 					"template": "units/w40k/marines/sister"
@@ -2561,6 +2565,10 @@
 				"wraithlord": {
 					"name": "Senhor Espectral",
 					"template": "units/w40k/eldar/wraithlord"
+				},
+				"bonesinger": {
+					"name": "Cantor dos Ossos",
+					"template": "units/w40k/eldar/bonesinger"
 				},
 				"autarch": {
 					"name": "Autarca",

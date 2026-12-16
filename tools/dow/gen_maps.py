@@ -411,8 +411,22 @@ def images():
 		img.alpha_composite(e.resize((k, k)), ((size[0] - k) // 2, (size[1] - k) // 2))
 		img.save(dow + name)
 	# Dados para o seletor de mapas (gui/dow_maps).
+	# Ficha do mundo (seletor, como no atlas de interface): tipo, jogadores,
+	# tamanho e relevo. Os mapas de escaramuça (feitos à mão) o seletor acha
+	# sozinho em maps/skirmishes/ (palavra-chave "w40k").
 	dump("gui/dow_maps/maps.json", [{"id": m["id"], "file": "maps/random/w40k_%s" % m["id"], "name": m["name"], "world": m["world"],
-		"desc": m["desc"], "accent": "%d %d %d" % m["accent"], "biome": BIOMES[m["biome"]]["title"]} for m in MAPS])
+		"desc": m["desc"], "accent": "%d %d %d" % m["accent"], "biome": BIOMES[m["biome"]]["title"],
+		"type": "random", "players": "2 – 8", "size": "À escolha", "relief": relief_of(m)} for m in MAPS])
+
+
+def relief_of(m):
+	t = m.get("theme", {})
+	if m.get("custom"):
+		return "Urbano"
+	if t.get("mountains"):
+		return "Montanhoso"
+	r = t.get("relief", [0])[0]
+	return "Irregular" if r >= 8 else "Ondulado" if r >= 5 else "Plano"
 
 
 def main():

@@ -24,7 +24,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.normpath(os.path.join(HERE, "..", ".."))
-GAME = "/snap/0ad/current"
+GAME = (next(d for d in ["/snap/0ad/current"] + sorted(__import__("glob").glob("/snap/0ad/[0-9]*"), key=lambda p: int(p.rsplit("/", 1)[1]), reverse=True) if __import__("os").path.isfile(d + "/binaries/data/mods/public/public.zip")))
 if "binaries/system" not in os.environ.get("LD_LIBRARY_PATH", ""):
 	os.environ["LD_LIBRARY_PATH"] = "%s/binaries/system:%s/usr/lib/x86_64-linux-gnu" % (GAME, GAME)
 	os.execv(sys.executable, [sys.executable] + sys.argv)

@@ -242,6 +242,123 @@ def chrome():
 	save(Image.fromarray(arr.astype(np.uint8), "RGBA"), "ui/fade_bottom.png")
 
 
+# ------------------------------------------------ elementos do atlas
+# Atlas de interface do usuário (refs/ui/atlas_interface.png, 1672x941, fora
+# do git): ícones de facção, ícones da interface, louros e ícones da ficha
+# do mapa, recortados e com o fundo escuro tirado pelo brilho.
+ATLAS = os.path.join(MOD, "refs", "ui", "atlas_interface.png")
+_TILE_X, _TILE_Y = [899, 971, 1044, 1116, 1189], [679, 755, 830]
+ATLAS_FACTIONS = {"imperial": (0, 0), "marines": (1, 0), "orks": (2, 0), "eldar": (3, 0), "dark_eldar": (4, 0),
+	"chaos": (0, 1), "necron": (1, 1), "tau": (2, 1)}
+ATLAS_GLYPHS = {name: (x - 13, 878, x + 13, 904) for name, x in zip(
+	["home", "globe", "swords", "gear", "people", "info", "help", "dice"], [565, 604, 644, 683, 723, 762, 801, 840])}
+ATLAS_GLYPHS.update({
+	"laurel": (228, 38, 282, 96), "globe_big": (868, 50, 930, 108), "world": (882, 348, 930, 396),
+	"stat_players": (880, 462, 906, 486), "stat_size": (966, 462, 992, 486), "stat_resources": (1044, 462, 1072, 486),
+	"stat_relief": (1124, 464, 1150, 488), "structures": (32, 412, 60, 432), "playstyle": (264, 412, 292, 432),
+	"filter": (790, 150, 806, 165), "search": (478, 148, 500, 166), "back": (598, 548, 622, 570), "pin": (936, 376, 952, 392),
+	"laurel_wreath": (272, 800, 340, 860),
+})
+
+
+def atlas_cut(atlas, box, size, gold=False):
+	"""Recorte do atlas, ampliado, com alfa pelo brilho acima do fundo (a borda do recorte)."""
+	img = atlas.crop(box)
+	w, h = img.size
+	k = max(1, size * 2 // max(w, h))
+	img = img.resize((w * k, h * k), Image.LANCZOS)
+	arr = np.asarray(img).astype(np.float32) / 255.0
+	m = arr.max(axis=2)
+	border = np.concatenate([m[0], m[-1], m[:, 0], m[:, -1]])
+	bg = float(np.median(border))
+	alpha = np.clip((m - bg - 0.05) / 0.25, 0, 1)
+	if gold:
+		# Só os tons dourados (tira o céu da arte que aparece atrás dos louros).
+		alpha *= np.clip((arr[..., 0] - arr[..., 2] - 0.08) / 0.15, 0, 1)
+	out = Image.fromarray(np.dstack((arr * 255, alpha * 255)).astype(np.uint8), "RGBA")
+	# Quadrado potência de dois, centrado.
+	out.thumbnail((size, size), Image.LANCZOS)
+	sq = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+	sq.alpha_composite(out, ((size - out.width) // 2, (size - out.height) // 2))
+	return sq
+
+
+BANNERS = os.path.join(MOD, "refs", "ui", "faction_banners.png")
+# Emblema de cada estandarte (lado esquerdo da faixa) no PNG de bandeiras das facções.
+BANNER_EMBLEMS = {"imperial": (32, 22, 250, 200), "marines": (930, 18, 1100, 200), "orks": (55, 238, 225, 418),
+	"eldar": (940, 238, 1070, 418), "dark_eldar": (65, 458, 215, 638), "chaos": (920, 458, 1100, 638),
+	"necron": (55, 678, 205, 858), "tau": (935, 678, 1100, 858)}
+
+
+def banner_emblems():
+	"""Ícones do seletor de civs: emblemas das bandeiras, com alfa pelo brilho acima do fundo."""
+	if not os.path.isfile(BANNERS):
+		print("bandeiras ausentes (%s): ícones do atlas mantidos" % BANNERS)
+		return
+	src = Image.open(BANNERS).convert("RGB")
+	for civ, box in BANNER_EMBLEMS.items():
+		arr = np.asarray(src.crop(box)).astype(np.float32) / 255.0
+		m = arr.max(axis=2)
+		bg = float(np.percentile(np.concatenate([m[0], m[-1], m[:, 0], m[:, -1]]), 90))
+		alpha = np.clip((m - bg - 0.08) / 0.2, 0, 1)
+		out = Image.fromarray(np.dstack((arr * 255, alpha * 255)).astype(np.uint8), "RGBA")
+		out.thumbnail((240, 240), Image.LANCZOS)
+		sq = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+		sq.alpha_composite(out, ((256 - out.width) // 2, (256 - out.height) // 2))
+		save(sq, "atlas/banner_%s.png" % civ)
+
+
+def atlas_assets():
+	if not os.path.isfile(ATLAS):
+		print("atlas de interface ausente (%s): ícones do atlas mantidos" % ATLAS)
+		return
+	atlas = Image.open(ATLAS).convert("RGB")
+	for civ, (cx, cy) in ATLAS_FACTIONS.items():
+		x, y = _TILE_X[cx], _TILE_Y[cy]
+		save(atlas_cut(atlas, (x + 5, y + 5, x + 58, y + 45), 128), "atlas/faction_%s.png" % civ)
+	for name, box in ATLAS_GLYPHS.items():
+		size = 128 if name in ("laurel", "globe_big", "world", "laurel_wreath") else 64
+		save(atlas_cut(atlas, box, size, gold=name.startswith("laurel")), "atlas/%s.png" % name)
+	# Louro da direita: o da esquerda espelhado.
+	Image.open(os.path.join(OUT, "atlas/laurel.png")).transpose(Image.FLIP_LEFT_RIGHT).save(os.path.join(OUT, "atlas/laurel_r.png"))
+
+
+def atlas_chrome():
+	"""Peças no padrão do atlas: moldura de cantoneiras, medalhão, campo de busca e pontos de página."""
+	w = h = 512
+	img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+	d = ImageDraw.Draw(img)
+	d.rectangle((10, 10, w - 11, h - 11), outline=GOLD + (150,), width=2)
+	arm, t = 96, 9
+	for cx, cy, sx, sy in ((0, 0, 1, 1), (w - 1, 0, -1, 1), (0, h - 1, 1, -1), (w - 1, h - 1, -1, -1)):
+		d.polygon([(cx, cy), (cx + sx * arm, cy), (cx + sx * arm, cy + sy * t), (cx + sx * t, cy + sy * t),
+			(cx + sx * t, cy + sy * arm), (cx, cy + sy * arm)], fill=GOLD_HI + (255,))
+		d.line((cx + sx * (t + 6), cy + sy * (t + 6), cx + sx * (arm - 20), cy + sy * (t + 6)), fill=GOLD + (220,), width=2)
+		d.line((cx + sx * (t + 6), cy + sy * (t + 6), cx + sx * (t + 6), cy + sy * (arm - 20)), fill=GOLD + (220,), width=2)
+	save(img, "ui/frame_brackets.png")
+	# Medalhão: disco escuro com aro dourado duplo.
+	n = 256
+	img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+	d = ImageDraw.Draw(img)
+	d.ellipse((4, 4, n - 5, n - 5), fill=(20, 12, 10, 240), outline=GOLD + (255,), width=7)
+	d.ellipse((18, 18, n - 19, n - 19), outline=GOLD + (200,), width=2)
+	save(img, "ui/roundel.png")
+	# Campo de busca.
+	w, h = 512, 64
+	img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+	d = ImageDraw.Draw(img)
+	d.rounded_rectangle((1, 1, w - 2, h - 2), radius=10, fill=(16, 11, 10, 230), outline=(120, 96, 56, 255), width=2)
+	save(img, "ui/search_field.png")
+	img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+	ImageDraw.Draw(img).rounded_rectangle((1, 1, w - 2, h - 2), radius=10, fill=(24, 16, 14, 240), outline=GOLD + (255,), width=2)
+	save(img, "ui/search_field_focus.png")
+	# Pontos de página.
+	for name, fill in (("dot", (90, 74, 50, 255)), ("dot_active", GOLD_HI + (255,))):
+		img = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+		ImageDraw.Draw(img).ellipse((8, 8, 23, 23), fill=fill)
+		save(img, "ui/%s.png" % name)
+
+
 # ----------------------------------------------------------------- dados
 def roster():
 	"""factions.json com o elenco: retrato e nome de cada esquadrão, veículo e herói."""
@@ -258,7 +375,7 @@ def roster():
 			items.append({"name": units[key]["name"], "icon": icon_of(units[key]["portrait"]), "kind": "Veículo"})
 		for key in f.get("heroes", {}):
 			items.append({"name": units[key]["name"], "icon": icon_of(units[key]["portrait"]), "kind": "Herói"})
-		entry["roster"] = items[:8]
+		entry["roster"] = items[:21]
 		entry["color"] = "%d %d %d" % tuple(min(255, int(c * 1.5)) for c in COLORS[entry["civ"]])
 		entry["hero"] = "dow/civs/hero_%s.png" % entry["civ"]
 		entry["card"] = "dow/civs/card_%s.png" % entry["civ"]
@@ -269,6 +386,9 @@ def roster():
 def main():
 	backgrounds()
 	chrome()
+	atlas_assets()
+	banner_emblems()
+	atlas_chrome()
 	for i, civ in enumerate(F.ORDER):
 		hero_art(civ, i)
 		card_art(civ, i)
