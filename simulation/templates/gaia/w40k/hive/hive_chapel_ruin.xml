@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="30.0" depth="15.4"/>
+    <Height>19.5</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Capela em ruínas</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="27.0" depth="13.9"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_chapel_ruin.xml</Actor>
+  </VisualActor>
+</Entity>

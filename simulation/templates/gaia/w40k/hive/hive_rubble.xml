@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="11.0" depth="7.0"/>
+    <Height>3.7</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Entulho</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="9.9" depth="6.3"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_rubble.xml</Actor>
+  </VisualActor>
+</Entity>

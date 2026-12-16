@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py (textura do usuário: Piso industrial de placas metálicas-1.png) -->
+<terrain>
+	<textures>
+		<texture name="baseTex" file="types/warhr_hive/warhr_hive_metal.png"/>
+		<texture name="normTex" file="types/warhr_hive/warhr_hive_metal_norm.png"/>
+		<texture name="specTex" file="types/warhr_hive/warhr_hive_metal_spec.png"/>
+	</textures>
+	<props size="20.0" angle="0.0"/>
+	<material>terrain_normweak_spec.xml</material>
+</terrain>

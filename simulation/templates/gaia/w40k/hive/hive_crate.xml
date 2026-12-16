@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="2.8" depth="1.8"/>
+    <Height>1.2</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Caixa de munição</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="2.5" depth="1.6"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_crate.xml</Actor>
+  </VisualActor>
+</Entity>

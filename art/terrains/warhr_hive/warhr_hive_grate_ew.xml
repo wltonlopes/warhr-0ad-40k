@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py (textura do usuário: Passarela de ferro da subcidade-5.png) -->
+<terrain>
+	<textures>
+		<texture name="baseTex" file="types/warhr_hive/warhr_hive_grate.png"/>
+		<texture name="normTex" file="types/warhr_hive/warhr_hive_grate_norm.png"/>
+		<texture name="specTex" file="types/warhr_hive/warhr_hive_grate_spec.png"/>
+	</textures>
+	<props size="12.0" angle="90.0"/>
+	<material>terrain_normweak_spec.xml</material>
+</terrain>

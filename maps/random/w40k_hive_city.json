@@ -1,0 +1,12 @@
+{
+	"settings": {
+		"Name": "Cidade Colmeia",
+		"Script": "w40k/hive_city.js",
+		"Description": "Necromunda — Uma cidade-colmeia inteira em guerra: pátio ferroviário ao norte, a praça do Santo no centro e o distrito industrial ao sul. Cinco pontos ao longo da grande avenida; portais e becos entre os quarteirões.",
+		"Preview": "w40k/hive_city.png",
+		"Keywords": [
+			"w40k"
+		],
+		"CircularMap": false
+	}
+}

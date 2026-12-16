@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="7.5" depth="5.7"/>
+    <Height>7.5</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Guarita</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="6.8" depth="5.1"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_kiosk.xml</Actor>
+  </VisualActor>
+</Entity>

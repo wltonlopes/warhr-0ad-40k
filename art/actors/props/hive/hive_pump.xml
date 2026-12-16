@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<!-- Estação de bombas: modelo Tripo3D do usuário (kit hivecity_props, tools/models/tripo_kits.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/hive/hive_pump.dae</mesh>
+			<props>
+				<prop actor="particle/smoke_small_light.xml" attachpoint="root"/>
+			</props>
+			<textures>
+				<texture file="props/hive/hivecity_props.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>default.xml</material>
+</actor>

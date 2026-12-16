@@ -1093,6 +1093,312 @@
 		"tris": 1499,
 		"tris_original": 18231
 	},
+	"hive_barrel": {
+		"kit": "industrial_props",
+		"max": [
+			0.725,
+			0.739,
+			1.8
+		],
+		"mesh": "props/hive/hive_barrel.dae",
+		"min": [
+			-0.725,
+			-0.739,
+			0.0
+		],
+		"texture": "props/hive/industrial_props.png",
+		"tris": 630,
+		"tris_original": 630
+	},
+	"hive_barrier": {
+		"kit": "industrial_props",
+		"max": [
+			1.971,
+			2.25,
+			0.986
+		],
+		"mesh": "props/hive/hive_barrier.dae",
+		"min": [
+			-1.971,
+			-2.25,
+			0.0
+		],
+		"texture": "props/hive/industrial_props.png",
+		"tris": 969,
+		"tris_original": 969
+	},
+	"hive_boxcar": {
+		"kit": "hivecity_props",
+		"max": [
+			4.509,
+			3.036,
+			7.5
+		],
+		"mesh": "props/hive/hive_boxcar.dae",
+		"min": [
+			-4.509,
+			-3.036,
+			0.0
+		],
+		"texture": "props/hive/hivecity_props.png",
+		"tris": 251,
+		"tris_original": 251
+	},
+	"hive_chapel_ruin": {
+		"kit": "gothic_ruins",
+		"max": [
+			15.0,
+			7.703,
+			19.459
+		],
+		"mesh": "props/hive/hive_chapel_ruin.dae",
+		"min": [
+			-15.0,
+			-7.703,
+			0.0
+		],
+		"texture": "props/hive/gothic_ruins.png",
+		"tris": 1648,
+		"tris_original": 1648
+	},
+	"hive_cogitator": {
+		"kit": "industrial_props",
+		"max": [
+			1.423,
+			1.084,
+			4.2
+		],
+		"mesh": "props/hive/hive_cogitator.dae",
+		"min": [
+			-1.423,
+			-1.084,
+			0.0
+		],
+		"texture": "props/hive/industrial_props.png",
+		"tris": 2370,
+		"tris_original": 2370
+	},
+	"hive_crate": {
+		"kit": "industrial_props",
+		"max": [
+			1.4,
+			0.889,
+			1.217
+		],
+		"mesh": "props/hive/hive_crate.dae",
+		"min": [
+			-1.4,
+			-0.889,
+			0.0
+		],
+		"texture": "props/hive/industrial_props.png",
+		"tris": 2009,
+		"tris_original": 2009
+	},
+	"hive_flatcar": {
+		"kit": "hivecity_props",
+		"max": [
+			4.391,
+			5.0,
+			3.478
+		],
+		"mesh": "props/hive/hive_flatcar.dae",
+		"min": [
+			-4.391,
+			-5.0,
+			0.0
+		],
+		"texture": "props/hive/hivecity_props.png",
+		"tris": 1561,
+		"tris_original": 1561
+	},
+	"hive_gate": {
+		"kit": "gothic_ruins",
+		"max": [
+			17.0,
+			5.507,
+			22.028
+		],
+		"mesh": "props/hive/hive_gate.dae",
+		"min": [
+			-17.0,
+			-5.507,
+			0.0
+		],
+		"texture": "props/hive/gothic_ruins.png",
+		"tris": 720,
+		"tris_original": 720
+	},
+	"hive_kiosk": {
+		"kit": "hivecity_props",
+		"max": [
+			3.75,
+			2.834,
+			7.5
+		],
+		"mesh": "props/hive/hive_kiosk.dae",
+		"min": [
+			-3.75,
+			-2.834,
+			0.0
+		],
+		"texture": "props/hive/hivecity_props.png",
+		"tris": 379,
+		"tris_original": 379
+	},
+	"hive_lantern": {
+		"kit": "industrial_props",
+		"max": [
+			0.627,
+			1.329,
+			3.0
+		],
+		"mesh": "props/hive/hive_lantern.dae",
+		"min": [
+			-0.627,
+			-1.329,
+			0.0
+		],
+		"texture": "props/hive/industrial_props.png",
+		"tris": 4363,
+		"tris_original": 4363
+	},
+	"hive_pipe_bridge": {
+		"kit": "hivecity_props",
+		"max": [
+			13.0,
+			3.473,
+			13.695
+		],
+		"mesh": "props/hive/hive_pipe_bridge.dae",
+		"min": [
+			-13.0,
+			-3.473,
+			0.0
+		],
+		"texture": "props/hive/hivecity_props.png",
+		"tris": 1110,
+		"tris_original": 1110
+	},
+	"hive_pump": {
+		"kit": "hivecity_props",
+		"max": [
+			4.024,
+			3.11,
+			7.5
+		],
+		"mesh": "props/hive/hive_pump.dae",
+		"min": [
+			-4.024,
+			-3.11,
+			0.0
+		],
+		"texture": "props/hive/hivecity_props.png",
+		"tris": 989,
+		"tris_original": 989
+	},
+	"hive_rubble": {
+		"kit": "gothic_ruins",
+		"max": [
+			5.5,
+			3.479,
+			3.711
+		],
+		"mesh": "props/hive/hive_rubble.dae",
+		"min": [
+			-5.5,
+			-3.479,
+			0.0
+		],
+		"texture": "props/hive/gothic_ruins.png",
+		"tris": 886,
+		"tris_original": 886
+	},
+	"hive_sandbags": {
+		"kit": "gothic_ruins",
+		"max": [
+			4.5,
+			1.509,
+			2.392
+		],
+		"mesh": "props/hive/hive_sandbags.dae",
+		"min": [
+			-4.5,
+			-1.509,
+			0.0
+		],
+		"texture": "props/hive/gothic_ruins.png",
+		"tris": 213,
+		"tris_original": 213
+	},
+	"hive_statue": {
+		"kit": "hivecity_props",
+		"max": [
+			4.04,
+			3.535,
+			17.0
+		],
+		"mesh": "props/hive/hive_statue.dae",
+		"min": [
+			-4.04,
+			-3.535,
+			0.0
+		],
+		"texture": "props/hive/hivecity_props.png",
+		"tris": 517,
+		"tris_original": 517
+	},
+	"hive_streetlamp": {
+		"kit": "industrial_props",
+		"max": [
+			2.354,
+			1.113,
+			9.5
+		],
+		"mesh": "props/hive/hive_streetlamp.dae",
+		"min": [
+			-2.354,
+			-1.113,
+			0.0
+		],
+		"texture": "props/hive/industrial_props.png",
+		"tris": 2989,
+		"tris_original": 2989
+	},
+	"hive_townhouse": {
+		"kit": "gothic_ruins",
+		"max": [
+			9.286,
+			5.339,
+			26.0
+		],
+		"mesh": "props/hive/hive_townhouse.dae",
+		"min": [
+			-9.286,
+			-5.339,
+			0.0
+		],
+		"texture": "props/hive/gothic_ruins.png",
+		"tris": 726,
+		"tris_original": 726
+	},
+	"hive_wall": {
+		"kit": "gothic_ruins",
+		"max": [
+			9.0,
+			2.475,
+			6.75
+		],
+		"mesh": "props/hive/hive_wall.dae",
+		"min": [
+			-9.0,
+			-2.475,
+			0.0
+		],
+		"texture": "props/hive/gothic_ruins.png",
+		"tris": 484,
+		"tris_original": 484
+	},
 	"imperial_arsenal": {
 		"max": [
 			11.676,
@@ -1314,6 +1620,7 @@
 		"tris_original": 1679
 	},
 	"imperial_field_command": {
+		"ao": "structural/imperial/ao/field_command.png",
 		"max": [
 			18.0,
 			11.025,
@@ -1325,6 +1632,8 @@
 			-11.025,
 			-0.4
 		],
+		"norm": "structural/imperial/field_command_norm.png",
+		"spec": "structural/imperial/field_command_spec.png",
 		"texture": "structural/imperial/field_command.png",
 		"tris": 8415,
 		"tris_original": 8415
@@ -1397,6 +1706,7 @@
 		"tris_original": 2482
 	},
 	"imperial_heavy_botter_tower": {
+		"ao": "structural/imperial/ao/heavy_botter_tower.png",
 		"max": [
 			4.5,
 			4.447,
@@ -1408,6 +1718,8 @@
 			-4.447,
 			-0.2
 		],
+		"norm": "structural/imperial/heavy_botter_tower_norm.png",
+		"spec": "structural/imperial/heavy_botter_tower_spec.png",
 		"texture": "structural/imperial/heavy_botter_tower.png",
 		"tris": 8227,
 		"tris_original": 8227
@@ -1427,23 +1739,6 @@
 		"texture": "skeletal/imperial/imperial_heavy_mech.png",
 		"tris": 6999,
 		"tris_original": 976397
-	},
-	"imperial_helmet_monument": {
-		"max": [
-			7.997,
-			7.979,
-			15.567
-		],
-		"mesh": "structural/imperial/imperial_helmet_monument.dae",
-		"min": [
-			-7.995,
-			-7.969,
-			0.003
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_helmet_monument.png",
-		"tris": 6000,
-		"tris_original": 1995206
 	},
 	"imperial_infantry_command": {
 		"max": [
@@ -1480,6 +1775,7 @@
 		"tris_original": 2876
 	},
 	"imperial_listerning_outpost": {
+		"ao": "structural/imperial/ao/listerning_outpost.png",
 		"max": [
 			6.442,
 			6.5,
@@ -1491,11 +1787,14 @@
 			-6.5,
 			-0.2
 		],
+		"norm": "structural/imperial/listerning_outpost_norm.png",
+		"spec": "structural/imperial/listerning_outpost_spec.png",
 		"texture": "structural/imperial/listerning_outpost.png",
 		"tris": 8118,
 		"tris_original": 8118
 	},
 	"imperial_mars_partner_command": {
+		"ao": "structural/imperial/ao/mars_partner_command.png",
 		"max": [
 			16.0,
 			14.059,
@@ -1507,6 +1806,8 @@
 			-14.059,
 			-0.4
 		],
+		"norm": "structural/imperial/mars_partner_command_norm.png",
+		"spec": "structural/imperial/mars_partner_command_spec.png",
 		"texture": "structural/imperial/mars_partner_command.png",
 		"tris": 8477,
 		"tris_original": 8477
@@ -1529,6 +1830,7 @@
 		"tris_original": 3217
 	},
 	"imperial_mechanical_control": {
+		"ao": "structural/imperial/ao/mechanical_control.png",
 		"max": [
 			14.296,
 			15.0,
@@ -1540,6 +1842,8 @@
 			-15.0,
 			-0.4
 		],
+		"norm": "structural/imperial/mechanical_control_norm.png",
+		"spec": "structural/imperial/mechanical_control_spec.png",
 		"texture": "structural/imperial/mechanical_control.png",
 		"tris": 8030,
 		"tris_original": 8030
@@ -1562,6 +1866,7 @@
 		"tris_original": 2588
 	},
 	"imperial_military_barracks": {
+		"ao": "structural/imperial/ao/military_barracks.png",
 		"max": [
 			14.0,
 			6.493,
@@ -1573,6 +1878,8 @@
 			-6.493,
 			-0.4
 		],
+		"norm": "structural/imperial/military_barracks_norm.png",
+		"spec": "structural/imperial/military_barracks_spec.png",
 		"texture": "structural/imperial/military_barracks.png",
 		"tris": 8040,
 		"tris_original": 8040
@@ -1646,6 +1953,7 @@
 		"tris_original": 2752
 	},
 	"imperial_reator_level_01": {
+		"ao": "structural/imperial/ao/reator_level_01.png",
 		"max": [
 			8.0,
 			5.339,
@@ -1657,6 +1965,8 @@
 			-5.339,
 			-0.3
 		],
+		"norm": "structural/imperial/reator_level_01_norm.png",
+		"spec": "structural/imperial/reator_level_01_spec.png",
 		"texture": "structural/imperial/reator_level_01.png",
 		"tris": 8229,
 		"tris_original": 8229
@@ -1713,6 +2023,7 @@
 		"tris_original": 2588
 	},
 	"imperial_tatical_control": {
+		"ao": "structural/imperial/ao/tatical_control.png",
 		"max": [
 			13.0,
 			9.896,
@@ -1724,6 +2035,8 @@
 			-9.896,
 			-0.3
 		],
+		"norm": "structural/imperial/tatical_control_norm.png",
+		"spec": "structural/imperial/tatical_control_spec.png",
 		"texture": "structural/imperial/tatical_control.png",
 		"tris": 8369,
 		"tris_original": 8369
@@ -1951,6 +2264,7 @@
 		"tris_original": 24610
 	},
 	"marines_armoury": {
+		"ao": "structural/marines/ao/armoury.png",
 		"max": [
 			13.75,
 			8.261,
@@ -1962,11 +2276,14 @@
 			-8.261,
 			-0.3
 		],
+		"norm": "structural/marines/armoury_norm.png",
+		"spec": "structural/marines/armoury_spec.png",
 		"texture": "structural/marines/armoury.png",
 		"tris": 6446,
 		"tris_original": 6446
 	},
 	"marines_chapel_barracks": {
+		"ao": "structural/marines/ao/chapel_barracks.png",
 		"max": [
 			14.0,
 			12.63,
@@ -1978,11 +2295,14 @@
 			-12.63,
 			-0.4
 		],
+		"norm": "structural/marines/chapel_barracks_norm.png",
+		"spec": "structural/marines/chapel_barracks_spec.png",
 		"texture": "structural/marines/chapel_barracks.png",
 		"tris": 6711,
 		"tris_original": 6711
 	},
 	"marines_heavy_bolter_turret": {
+		"ao": "structural/marines/ao/heavy_bolter_turret.png",
 		"max": [
 			4.5,
 			4.306,
@@ -1994,11 +2314,14 @@
 			-4.306,
 			-0.2
 		],
+		"norm": "structural/marines/heavy_bolter_turret_norm.png",
+		"spec": "structural/marines/heavy_bolter_turret_spec.png",
 		"texture": "structural/marines/heavy_bolter_turret.png",
 		"tris": 7555,
 		"tris_original": 7555
 	},
 	"marines_listerning_post": {
+		"ao": "structural/marines/ao/listerning_post.png",
 		"max": [
 			6.5,
 			6.195,
@@ -2010,11 +2333,14 @@
 			-6.195,
 			-0.2
 		],
+		"norm": "structural/marines/listerning_post_norm.png",
+		"spec": "structural/marines/listerning_post_spec.png",
 		"texture": "structural/marines/listerning_post.png",
 		"tris": 6737,
 		"tris_original": 6737
 	},
 	"marines_machine_cult": {
+		"ao": "structural/marines/ao/machine_cult.png",
 		"max": [
 			16.25,
 			10.272,
@@ -2026,11 +2352,14 @@
 			-10.272,
 			-0.4
 		],
+		"norm": "structural/marines/machine_cult_norm.png",
+		"spec": "structural/marines/machine_cult_spec.png",
 		"texture": "structural/marines/machine_cult.png",
 		"tris": 6582,
 		"tris_original": 6582
 	},
 	"marines_orbtal_relay": {
+		"ao": "structural/marines/ao/orbtal_relay.png",
 		"max": [
 			11.0,
 			9.02,
@@ -2042,11 +2371,14 @@
 			-9.02,
 			-0.3
 		],
+		"norm": "structural/marines/orbtal_relay_norm.png",
+		"spec": "structural/marines/orbtal_relay_spec.png",
 		"texture": "structural/marines/orbtal_relay.png",
 		"tris": 6636,
 		"tris_original": 6636
 	},
 	"marines_reator_level1": {
+		"ao": "structural/marines/ao/reator_level1.png",
 		"max": [
 			8.0,
 			5.245,
@@ -2058,11 +2390,14 @@
 			-5.245,
 			-0.3
 		],
+		"norm": "structural/marines/reator_level1_norm.png",
+		"spec": "structural/marines/reator_level1_spec.png",
 		"texture": "structural/marines/reator_level1.png",
 		"tris": 6571,
 		"tris_original": 6571
 	},
 	"marines_reator_level2": {
+		"ao": "structural/marines/ao/reator_level2.png",
 		"max": [
 			9.0,
 			8.648,
@@ -2074,11 +2409,14 @@
 			-8.648,
 			-0.3
 		],
+		"norm": "structural/marines/reator_level2_norm.png",
+		"spec": "structural/marines/reator_level2_spec.png",
 		"texture": "structural/marines/reator_level2.png",
 		"tris": 7459,
 		"tris_original": 7459
 	},
 	"marines_sacret_arctefact": {
+		"ao": "structural/marines/ao/sacret_arctefact.png",
 		"max": [
 			10.0,
 			6.399,
@@ -2090,11 +2428,14 @@
 			-6.399,
 			-0.3
 		],
+		"norm": "structural/marines/sacret_arctefact_norm.png",
+		"spec": "structural/marines/sacret_arctefact_spec.png",
 		"texture": "structural/marines/sacret_arctefact.png",
 		"tris": 6847,
 		"tris_original": 6847
 	},
 	"marines_stronghold": {
+		"ao": "structural/marines/ao/stronghold.png",
 		"max": [
 			18.0,
 			14.83,
@@ -2106,6 +2447,8 @@
 			-14.83,
 			-0.4
 		],
+		"norm": "structural/marines/stronghold_norm.png",
+		"spec": "structural/marines/stronghold_spec.png",
 		"texture": "structural/marines/stronghold.png",
 		"tris": 6579,
 		"tris_original": 6579
@@ -2397,6 +2740,7 @@
 		"tris_original": 173068
 	},
 	"orks_da_boys_hut": {
+		"ao": "structural/orks/ao/da_boys_hut.png",
 		"max": [
 			13.5,
 			9.801,
@@ -2408,11 +2752,14 @@
 			-9.801,
 			-0.4
 		],
+		"norm": "structural/orks/da_boys_hut_norm.png",
+		"spec": "structural/orks/da_boys_hut_spec.png",
 		"texture": "structural/orks/da_boys_hut.png",
 		"tris": 4444,
 		"tris_original": 4444
 	},
 	"orks_da_mek_shop": {
+		"ao": "structural/orks/ao/da_mek_shop.png",
 		"max": [
 			13.5,
 			6.684,
@@ -2424,11 +2771,14 @@
 			-6.684,
 			-0.4
 		],
+		"norm": "structural/orks/da_mek_shop_norm.png",
+		"spec": "structural/orks/da_mek_shop_spec.png",
 		"texture": "structural/orks/da_mek_shop.png",
 		"tris": 4851,
 		"tris_original": 4851
 	},
 	"orks_listem_post": {
+		"ao": "structural/orks/ao/listem_post.png",
 		"max": [
 			4.925,
 			5.5,
@@ -2440,11 +2790,14 @@
 			-5.5,
 			-0.2
 		],
+		"norm": "structural/orks/listem_post_norm.png",
+		"spec": "structural/orks/listem_post_spec.png",
 		"texture": "structural/orks/listem_post.png",
 		"tris": 4677,
 		"tris_original": 4677
 	},
 	"orks_pile_a_gunz": {
+		"ao": "structural/orks/ao/pile_a_gunz.png",
 		"max": [
 			11.0,
 			6.91,
@@ -2456,11 +2809,14 @@
 			-6.91,
 			-0.3
 		],
+		"norm": "structural/orks/pile_a_gunz_norm.png",
+		"spec": "structural/orks/pile_a_gunz_spec.png",
 		"texture": "structural/orks/pile_a_gunz.png",
 		"tris": 4864,
 		"tris_original": 4864
 	},
 	"orks_power_reator": {
+		"ao": "structural/orks/ao/power_reator.png",
 		"max": [
 			8.5,
 			5.905,
@@ -2472,11 +2828,14 @@
 			-5.905,
 			-0.3
 		],
+		"norm": "structural/orks/power_reator_norm.png",
+		"spec": "structural/orks/power_reator_spec.png",
 		"texture": "structural/orks/power_reator.png",
 		"tris": 4794,
 		"tris_original": 4794
 	},
 	"orks_settlement": {
+		"ao": "structural/orks/ao/settlement.png",
 		"max": [
 			17.0,
 			9.748,
@@ -2488,11 +2847,14 @@
 			-9.748,
 			-0.4
 		],
+		"norm": "structural/orks/settlement_norm.png",
+		"spec": "structural/orks/settlement_spec.png",
 		"texture": "structural/orks/settlement.png",
 		"tris": 4570,
 		"tris_original": 4570
 	},
 	"orks_wagaag_banner": {
+		"ao": "structural/orks/ao/wagaag_banner.png",
 		"max": [
 			6.0,
 			3.762,
@@ -2504,11 +2866,14 @@
 			-3.762,
 			-0.2
 		],
+		"norm": "structural/orks/wagaag_banner_norm.png",
+		"spec": "structural/orks/wagaag_banner_spec.png",
 		"texture": "structural/orks/wagaag_banner.png",
 		"tris": 5101,
 		"tris_original": 5101
 	},
 	"point_control": {
+		"ao": "props/dow/ao/point_control.png",
 		"max": [
 			4.5,
 			4.414,
@@ -2520,6 +2885,8 @@
 			-4.414,
 			-0.4
 		],
+		"norm": "props/dow/point_control_norm.png",
+		"spec": "props/dow/point_control_spec.png",
 		"texture": "props/dow/point_control.png",
 		"tris": 4766,
 		"tris_original": 4766

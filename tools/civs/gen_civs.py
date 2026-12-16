@@ -478,7 +478,6 @@ ART_STRUCTURES = {
 		"cathedral": ("imperial_cathedral", "Catedral gótica (refs/wh40k-athedral-draft.zip): maravilha."),
 		"cathedral_colossal": ("imperial_cathedral_colossal", "Catedral colossal (refs/bsp-colossal-gothic-cathedral.zip): maravilha."),
 		"barracks_long": ("imperial_barracks_long", "Quartel comprido (refs/barracks.zip)."),
-		"helmet_monument": ("imperial_helmet_monument", "Capacete gigante, monumento (refs/Hi3D_GLB0_*.obj; só cor por vértice: cinza)."),
 	},
 }
 ART_KITS = (("eldar", "Eldar", ELDAR_ROLES), ("dark_eldar", "Eldar Sombrios", ELDAR_ROLES),

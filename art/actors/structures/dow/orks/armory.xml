@@ -8,6 +8,9 @@
 			<mesh>structural/orks/pile_a_gunz.dae</mesh>
 			<textures>
 				<texture file="structural/orks/pile_a_gunz.png" name="baseTex"/>
+				<texture file="structural/orks/pile_a_gunz_norm.png" name="normTex"/>
+				<texture file="structural/orks/pile_a_gunz_spec.png" name="specTex"/>
+				<texture file="structural/orks/ao/pile_a_gunz.png" name="aoTex"/>
 			</textures>
 		</variant>
 	</group>
@@ -21,5 +24,5 @@
 			</props>
 		</variant>
 	</group>
-	<material>player_trans.xml</material>
+	<material>player_trans_ao_parallax_spec.xml</material>
 </actor>

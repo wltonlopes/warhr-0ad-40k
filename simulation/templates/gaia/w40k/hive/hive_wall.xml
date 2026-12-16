@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="18.0" depth="5.0"/>
+    <Height>6.8</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Muralha gótica</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="16.2" depth="4.5"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_wall.xml</Actor>
+  </VisualActor>
+</Entity>

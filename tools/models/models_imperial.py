@@ -207,12 +207,4 @@ MODELS_IMPERIAL.update({
 		"tris": {"imperial_barracks_long": 4000},
 		"atlas": 1024, "kind": "none", "cat": "structural",
 	},
-	"imperial_helmet_monument": {
-		# Não vem em pacote: o .obj solto em refs/ (caminho absoluto vence WORK).
-		"civ": "imperial", "src": os.path.join(MOD, "refs", "Hi3D_GLB0_part01_20260830_223532.obj"),
-		"scale": ("all", 16.0, 1.0, "xy"),
-		"colors": {"*": (0.42, 0.42, 0.40, 1.0)},
-		"tris": {"imperial_helmet_monument": 6000},
-		"atlas": 512, "kind": "none", "cat": "structural",
-	},
 })

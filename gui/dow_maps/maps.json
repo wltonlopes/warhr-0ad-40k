@@ -61,5 +61,14 @@
 		"desc": "Onde o Imaterium sangra na realidade: chão rubro, altares profanos e portais da disformidade. Nada aqui é estável.",
 		"accent": "255 60 90",
 		"biome": "Fenda Disforme"
+	},
+	{
+		"id": "hive_city",
+		"file": "maps/random/w40k_hive_city",
+		"name": "Cidade Colmeia",
+		"world": "Necromunda",
+		"desc": "Uma cidade-colmeia inteira em guerra: pátio ferroviário ao norte, a praça do Santo no centro e o distrito industrial ao sul. Cinco pontos ao longo da grande avenida; portais e becos entre os quarteirões.",
+		"accent": "255 190 90",
+		"biome": "Cidade Colmeia"
 	}
 ]

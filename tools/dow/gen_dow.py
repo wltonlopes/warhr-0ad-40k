@@ -442,7 +442,17 @@ def faction_texture(civ, f, model, src):
 	return src
 
 
-STRUCT_ACTOR = XML + "%s<!-- %s -->\n<actor version=\"1\">\n\t<castshadow/>\n\t<group>\n\t\t<variant frequency=\"1\" name=\"Base\">\n\t\t\t<mesh>%s</mesh>\n%s\t\t\t<textures>\n\t\t\t\t<texture file=\"%s\" name=\"baseTex\"/>\n\t\t\t</textures>\n\t\t</variant>\n\t</group>\n\t<group>\n\t\t<variant frequency=\"1\" name=\"alive\"/>\n\t\t<variant name=\"death\">\n\t\t\t<props>\n\t\t\t\t<prop actor=\"particle/destruction_smoke_med.xml\" attachpoint=\"root\"/>\n\t\t\t\t<prop actor=\"particle/destruction_dust_med.xml\" attachpoint=\"root\"/>\n\t\t\t\t<prop actor=\"particle/exp_big.xml\" attachpoint=\"root\"/>\n\t\t\t</props>\n\t\t</variant>\n\t</group>\n\t<material>player_trans.xml</material>\n</actor>\n"
+STRUCT_ACTOR = XML + "%s<!-- %s -->\n<actor version=\"1\">\n\t<castshadow/>\n\t<group>\n\t\t<variant frequency=\"1\" name=\"Base\">\n\t\t\t<mesh>%s</mesh>\n%s\t\t\t<textures>\n%s\t\t\t</textures>\n\t\t</variant>\n\t</group>\n\t<group>\n\t\t<variant frequency=\"1\" name=\"alive\"/>\n\t\t<variant name=\"death\">\n\t\t\t<props>\n\t\t\t\t<prop actor=\"particle/destruction_smoke_med.xml\" attachpoint=\"root\"/>\n\t\t\t\t<prop actor=\"particle/destruction_dust_med.xml\" attachpoint=\"root\"/>\n\t\t\t\t<prop actor=\"particle/exp_big.xml\" attachpoint=\"root\"/>\n\t\t\t</props>\n\t\t</variant>\n\t</group>\n\t<material>%s</material>\n</actor>\n"
+
+
+def struct_textures(r, base):
+	"""Texturas e material do actor do prédio: os do Tripo trazem AO, normal e
+	especular (tools/models/tripo_structures.py) e usam o material completo."""
+	tex = [(base, "baseTex")]
+	if "ao" in r:
+		tex += [(r["norm"], "normTex"), (r["spec"], "specTex"), (r["ao"], "aoTex")]
+	lines = "".join("\t\t\t\t<texture file=\"%s\" name=\"%s\"/>\n" % t for t in tex)
+	return lines, ("player_trans_ao_parallax_spec.xml" if "ao" in r else "player_trans.xml")
 
 
 def struct_actor(civ, f, role):
@@ -452,7 +462,7 @@ def struct_actor(civ, f, role):
 	# Sem base (pedestal) embaixo: a malha já sai com o chão na base sólida
 	# do prédio (export_models.solid_ground), encostada no terreno.
 	props = ""
-	write("art/actors/structures/dow/%s/%s.xml" % (civ, role), STRUCT_ACTOR % (HEADER, escape(f["names"][role]), r["mesh"], props, tex))
+	write("art/actors/structures/dow/%s/%s.xml" % (civ, role), STRUCT_ACTOR % (HEADER, escape(f["names"][role]), r["mesh"], props, *struct_textures(r, tex)))
 	return "structures/dow/%s/%s.xml" % (civ, role), model
 
 
@@ -669,7 +679,7 @@ def gen_structures(civ, f, trains):
 	model = kit_model(civ, f, "listening_post")
 	actor = "structures/dow/%s/listening_post.xml" % civ
 	r = REPORT[model]
-	write("art/actors/" + actor, STRUCT_ACTOR % (HEADER, escape(f["names"]["listening_post"]), r["mesh"], "", faction_texture(civ, f, model, r["texture"])))
+	write("art/actors/" + actor, STRUCT_ACTOR % (HEADER, escape(f["names"]["listening_post"]), r["mesh"], "", *struct_textures(r, faction_texture(civ, f, model, r["texture"]))))
 	am, sn, _, _ = TURRETS[civ]
 	write("simulation/templates/structures/%s/listening_post.xml" % civ, XML + HEADER + '''<!-- %s: ponto estratégico fortificado. -->
 <Entity parent="template_dow_listening_post">

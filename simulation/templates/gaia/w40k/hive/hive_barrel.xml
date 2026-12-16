@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="1.4" depth="1.5"/>
+    <Height>1.8</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Barril de promethium</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="1.5" depth="1.5"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_barrel.xml</Actor>
+  </VisualActor>
+</Entity>

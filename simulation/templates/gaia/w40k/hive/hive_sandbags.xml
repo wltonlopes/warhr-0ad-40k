@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="9.0" depth="3.0"/>
+    <Height>2.4</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Barricada de sacos de areia</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="8.1" depth="2.7"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_sandbags.xml</Actor>
+  </VisualActor>
+</Entity>

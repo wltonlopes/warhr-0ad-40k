@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="18.6" depth="10.7"/>
+    <Height>26.0</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Habitação da colmeia</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="16.7" depth="9.6"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_townhouse.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -13,7 +13,7 @@ Engine.LoadLibrary("rmbiome");
 /** Raio (em metros) que cada estrutura precisa de chão plano e limpo. */
 const STRUCTURE_RADIUS = {
 	"fortress": 30, "reactor": 13, "comms": 14, "forge": 17, "bunker": 13, "gun_nest": 9, "sentry": 9,
-	"ruin_barracks": 21, "ruin_storehouse": 18, "ruin_hall": 27, "monument": 7
+	"ruin_barracks": 21, "ruin_storehouse": 18, "ruin_hall": 27
 };
 
 export function* generateMap(mapSettings)

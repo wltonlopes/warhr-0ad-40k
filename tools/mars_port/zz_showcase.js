@@ -14,7 +14,9 @@ const SHOWCASE = {
 	"tau": {
 		"units": ["support_worker", "battalion_infantry_fire_warrior", "battalion_infantry_pathfinder", "hero_shasel", "vehicle_xv8_crisis", "vehicle_xv8_crisis"],
 	},
-	"structures": ["fortress", "reactor", "field", "barracks", "stable", "storehouse", "arsenal", "range", "comms_centre", "forge", "sentry_tower", "defense_tower", "at_position", "outpost"],
+	"structures": ["fortress", "reactor", "field", "barracks", "stable", "storehouse", "arsenal", "range", "comms_centre", "forge", "sentry_tower", "defense_tower", "at_position", "outpost",
+		// Papéis das facções DoW (tools/dow/factions.py).
+		"generator", "thermo", "armory", "banner", "fortress_dow", "turret", "listening_post"],
 };
 
 Trigger.prototype.ShowcaseSay = function(text)
@@ -37,7 +39,7 @@ Trigger.prototype.ShowcaseStart = function()
 	const civ = QueryPlayerIDInterface(1, IID_Identity).GetCiv();
 	const cmpRangeManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager);
 	const cmpTemplateManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager);
-	const centre = cmpRangeManager.GetEntitiesByPlayer(1).find(ent => cmpTemplateManager.GetCurrentTemplateName(ent).endsWith("/civil_centre"));
+	const centre = cmpRangeManager.GetEntitiesByPlayer(1).find(ent => /\/(civil_centre|hq)$/.test(cmpTemplateManager.GetCurrentTemplateName(ent)));
 	const c = Engine.QueryInterface(centre, IID_Position).GetPosition2D();
 	// Para dentro do mapa: as fileiras crescem na direção do centro dele.
 	const cmpTerrain = Engine.QueryInterface(SYSTEM_ENTITY, IID_Terrain);
@@ -49,7 +51,7 @@ Trigger.prototype.ShowcaseStart = function()
 		Engine.DestroyEntity(ent);
 
 	const stops = [];
-	const units = SHOWCASE[civ].units;
+	const units = (SHOWCASE[civ] || { "units": [] }).units;
 	units.forEach((name, i) => {
 		const x = c.x + dx * (35 + (i % 3) * 22);
 		const z = c.y + dz * (25 + Math.floor(i / 3) * 26);

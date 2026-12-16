@@ -1,0 +1,417 @@
+{
+	"border": 0.035,
+	"bases": [
+		[
+			0.1,
+			0.2
+		],
+		[
+			0.1,
+			0.8
+		],
+		[
+			0.9,
+			0.2
+		],
+		[
+			0.9,
+			0.8
+		],
+		[
+			0.3,
+			0.075
+		],
+		[
+			0.7,
+			0.925
+		],
+		[
+			0.7,
+			0.075
+		],
+		[
+			0.3,
+			0.925
+		]
+	],
+	"baseRadius": 15,
+	"zones": [
+		[
+			"warhr_hive_metal",
+			0.16,
+			0.13,
+			0.84,
+			0.27,
+			"yard"
+		],
+		[
+			"warhr_hive_soot",
+			0.16,
+			0.73,
+			0.84,
+			0.87,
+			"industrial"
+		],
+		[
+			"warhr_hive_gothic",
+			0.415,
+			0.29,
+			0.585,
+			0.71,
+			"plaza"
+		]
+	],
+	"roads": [
+		[
+			"warhr_hive_concrete_ew",
+			"x",
+			0.52,
+			0.035,
+			0.965,
+			12
+		],
+		[
+			"warhr_hive_basalt",
+			"z",
+			0.285,
+			0.035,
+			0.965,
+			9
+		],
+		[
+			"warhr_hive_basalt",
+			"z",
+			0.715,
+			0.035,
+			0.965,
+			9
+		],
+		[
+			"warhr_hive_basalt",
+			"z",
+			0.075,
+			0.2,
+			0.8,
+			6
+		],
+		[
+			"warhr_hive_basalt",
+			"z",
+			0.925,
+			0.2,
+			0.8,
+			6
+		],
+		[
+			"warhr_hive_basalt",
+			"x",
+			0.2,
+			0.035,
+			0.16,
+			8
+		],
+		[
+			"warhr_hive_basalt",
+			"x",
+			0.2,
+			0.84,
+			0.965,
+			8
+		],
+		[
+			"warhr_hive_concrete_ew",
+			"x",
+			0.8,
+			0.035,
+			0.965,
+			9
+		]
+	],
+	"rails": {
+		"y": [
+			0.165,
+			0.2,
+			0.235
+		],
+		"from": 0.17,
+		"to": 0.83,
+		"width": 2
+	},
+	"points": [
+		[
+			0.14,
+			0.52
+		],
+		[
+			0.33,
+			0.52
+		],
+		[
+			0.5,
+			0.52
+		],
+		[
+			0.67,
+			0.52
+		],
+		[
+			0.86,
+			0.52
+		],
+		[
+			0.5,
+			0.2
+		],
+		[
+			0.5,
+			0.8
+		]
+	],
+	"landmarks": [
+		[
+			"hive_statue",
+			0.5,
+			0.37,
+			180
+		],
+		[
+			"hive_gate",
+			0.285,
+			0.285,
+			0
+		],
+		[
+			"hive_gate",
+			0.715,
+			0.285,
+			0
+		],
+		[
+			"hive_gate",
+			0.285,
+			0.715,
+			0
+		],
+		[
+			"hive_gate",
+			0.715,
+			0.715,
+			0
+		],
+		[
+			"hive_pipe_bridge",
+			0.075,
+			0.36,
+			0
+		],
+		[
+			"hive_pipe_bridge",
+			0.925,
+			0.36,
+			0
+		],
+		[
+			"hive_pipe_bridge",
+			0.075,
+			0.64,
+			0
+		],
+		[
+			"hive_pipe_bridge",
+			0.925,
+			0.64,
+			0
+		]
+	],
+	"facades": {
+		"gothic": [
+			"hive_townhouse",
+			"hive_townhouse",
+			"hive_chapel_ruin",
+			"hive_kiosk",
+			"hive_wall"
+		],
+		"industrial": [
+			"hive_pump",
+			"gaia/w40k/imperial_reactor",
+			"gaia/w40k/imperial_generator",
+			"hive_cogitator",
+			"hive_pump",
+			"hive_boxcar"
+		],
+		"yard": [
+			"hive_kiosk",
+			"hive_boxcar",
+			"hive_pump",
+			"hive_townhouse"
+		],
+		"ruin": [
+			"hive_chapel_ruin",
+			"hive_rubble",
+			"hive_wall",
+			"hive_rubble",
+			"hive_townhouse"
+		]
+	},
+	"bands": [
+		[
+			0.0,
+			0.13,
+			"gothic"
+		],
+		[
+			0.27,
+			0.46,
+			"gothic"
+		],
+		[
+			0.58,
+			0.73,
+			"industrial"
+		],
+		[
+			0.87,
+			1.0,
+			"industrial"
+		]
+	],
+	"interior": {
+		"cell": 10,
+		"courtyard": 0.4,
+		"gothic": [
+			"hive_townhouse",
+			"hive_townhouse",
+			"hive_chapel_ruin",
+			"hive_wall",
+			"hive_townhouse"
+		],
+		"industrial": [
+			"hive_pump",
+			"gaia/w40k/imperial_reactor",
+			"gaia/w40k/imperial_generator",
+			"hive_townhouse",
+			"hive_wall"
+		],
+		"ruin": [
+			"hive_chapel_ruin",
+			"hive_rubble",
+			"hive_wall",
+			"hive_townhouse"
+		]
+	},
+	"clutter": {
+		"gothic": [
+			"hive_rubble",
+			"hive_barrel",
+			"hive_crate",
+			"hive_sandbags",
+			"hive_cogitator"
+		],
+		"industrial": [
+			"hive_barrel",
+			"hive_barrel",
+			"hive_crate",
+			"hive_cogitator",
+			"hive_pump",
+			"hive_barrier"
+		],
+		"yard": [
+			"hive_crate",
+			"hive_crate",
+			"hive_barrel",
+			"hive_barrier",
+			"hive_cogitator",
+			"hive_flatcar"
+		],
+		"ruin": [
+			"hive_rubble",
+			"hive_rubble",
+			"hive_sandbags",
+			"hive_barrel"
+		]
+	},
+	"catalog": {
+		"gaia/w40k/imperial_generator": [
+			15.87,
+			16.0
+		],
+		"gaia/w40k/imperial_reactor": [
+			13.16,
+			18.0
+		],
+		"gaia/w40k/hive/hive_barrel": [
+			1.45,
+			1.48
+		],
+		"gaia/w40k/hive/hive_barrier": [
+			3.94,
+			4.5
+		],
+		"gaia/w40k/hive/hive_boxcar": [
+			9.02,
+			6.07
+		],
+		"gaia/w40k/hive/hive_chapel_ruin": [
+			30.0,
+			15.41
+		],
+		"gaia/w40k/hive/hive_cogitator": [
+			2.85,
+			2.17
+		],
+		"gaia/w40k/hive/hive_crate": [
+			2.8,
+			1.78
+		],
+		"gaia/w40k/hive/hive_flatcar": [
+			8.78,
+			10.0
+		],
+		"gaia/w40k/hive/hive_gate": [
+			34.0,
+			11.01
+		],
+		"gaia/w40k/hive/hive_kiosk": [
+			7.5,
+			5.67
+		],
+		"gaia/w40k/hive/hive_lantern": [
+			1.25,
+			2.66
+		],
+		"gaia/w40k/hive/hive_pipe_bridge": [
+			26.0,
+			6.95
+		],
+		"gaia/w40k/hive/hive_pump": [
+			8.05,
+			6.22
+		],
+		"gaia/w40k/hive/hive_rubble": [
+			11.0,
+			6.96
+		],
+		"gaia/w40k/hive/hive_sandbags": [
+			9.0,
+			3.02
+		],
+		"gaia/w40k/hive/hive_statue": [
+			8.08,
+			7.07
+		],
+		"gaia/w40k/hive/hive_streetlamp": [
+			4.71,
+			2.23
+		],
+		"gaia/w40k/hive/hive_townhouse": [
+			18.57,
+			10.68
+		],
+		"gaia/w40k/hive/hive_wall": [
+			18.0,
+			4.95
+		]
+	},
+	"prefix": "gaia/w40k/hive/",
+	"_comment": "Gerado por tools/dow/gen_hive.py: planta do mapa Hive City (maps/random/w40k/hive_city.js)."
+}

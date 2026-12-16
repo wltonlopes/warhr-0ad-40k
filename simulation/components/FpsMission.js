@@ -120,7 +120,7 @@ FpsMission.prototype.SpawnAllTest = function()
 		for (const t in R.structures)
 			list.push(R.structures[t]);
 	}
-	for (const t of ["ruin_barracks", "ruin_storehouse", "ruin_hall", "monument"])
+	for (const t of ["ruin_barracks", "ruin_storehouse", "ruin_hall"])
 		list.push(this.StructureTemplate(t));
 	list.push("special/w40k/fx_grenade", "special/w40k/fx_droppod", "special/w40k/fx_aircraft", "gaia/w40k/wreck_chimera", "gaia/w40k/wreck_tank");
 	let ok = 0;
@@ -175,7 +175,7 @@ FpsMission.prototype.StructureTemplate = function(t)
 {
 	if (t.indexOf("/") != -1)
 		return t;
-	if (t.startsWith("ruin_") || t == "monument")
+	if (t.startsWith("ruin_"))
 		return "structures/w40k/ruins/" + t;
 	return this.enemyRace.structures[t] || "structures/w40k/" + this.enemyId + "/" + t;
 };

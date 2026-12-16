@@ -8,6 +8,9 @@
 			<mesh>structural/marines/chapel_barracks.dae</mesh>
 			<textures>
 				<texture file="structural/marines/chapel_barracks.png" name="baseTex"/>
+				<texture file="structural/marines/chapel_barracks_norm.png" name="normTex"/>
+				<texture file="structural/marines/chapel_barracks_spec.png" name="specTex"/>
+				<texture file="structural/marines/ao/chapel_barracks.png" name="aoTex"/>
 			</textures>
 		</variant>
 	</group>
@@ -21,5 +24,5 @@
 			</props>
 		</variant>
 	</group>
-	<material>player_trans.xml</material>
+	<material>player_trans_ao_parallax_spec.xml</material>
 </actor>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<!-- Barricada de sacos de areia: modelo Tripo3D do usuário (kit gothic_ruins, tools/models/tripo_kits.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/hive/hive_sandbags.dae</mesh>
+			<textures>
+				<texture file="props/hive/gothic_ruins.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>default.xml</material>
+</actor>

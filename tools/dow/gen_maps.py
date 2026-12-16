@@ -19,6 +19,7 @@ import random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+import gen_hive
 import gen_scenery
 
 MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -47,7 +48,6 @@ DECOR = {
 	"wreck_carriage": ("vehicle/chaos/chaos_carriage.xml", "chaos_carriage", "Carruagem profana destruída", (110, 60, 60)),
 	"cathedral": ("structures/imperial/cathedral.xml", "imperial_cathedral", "Catedral em ruínas", (120, 110, 95)),
 	"cathedral_colossal": ("structures/imperial/cathedral_colossal.xml", "imperial_cathedral_colossal", "Basílica colossal", (120, 110, 95)),
-	"helmet_monument": ("structures/imperial/helmet_monument.xml", "imperial_helmet_monument", "Memorial dos caídos", (120, 110, 95)),
 	"imperial_reactor": ("structures/imperial/reactor.xml", "imperial_reactor", "Reator abandonado", (100, 100, 90)),
 	"imperial_generator": ("structures/imperial/field.xml", "imperial_field", "Gerador abandonado", (100, 100, 90)),
 	"chaos_monument": ("structures/chaos/monument.xml", "chaos_monument", "Altar profano", (130, 40, 40)),
@@ -115,6 +115,13 @@ BIOMES = {
 			tier2Terrain="steppe_rocks_dirt_01", tier3Terrain="dirt_burned", cliff=["desert_cliff_badlands", "desert_cliff_badlands_2"],
 			road="medit_road_broken", roadWild="desert_dirt_persia_rocky", crater="india_mud_01", pavement="medit_city_pavement"),
 		gaia=dict(tree1="gaia/tree/oak_dead", tree2="gaia/tree/poplar_dead")),
+	# Cidade Colmeia (mapa hive_city): terrenos do usuário (tools/dow/gen_hive.py).
+	"hive": dict(title="Cidade Colmeia", environment=env("overcast", (1.0, 0.82, 0.62), (0.3, 0.29, 0.3), (0.32, 0.0045, (0.36, 0.33, 0.3)),
+			saturation=0.62, contrast=1.18, bloom=0.22),
+		terrains=dict(mainTerrain="warhr_hive_soot", tier1Terrain="warhr_hive_basalt", tier2Terrain="warhr_hive_metal",
+			tier3Terrain="warhr_hive_soot", cliff="warhr_hive_soot", road="warhr_hive_concrete", roadWild="warhr_hive_basalt",
+			crater="warhr_hive_soot", pavement="warhr_hive_gothic"),
+		gaia=dict(tree1="gaia/tree/oak_dead", tree2="gaia/tree/poplar_dead")),
 	"forge": dict(title="Mundo-Forja", environment=env("fog", (1.0, 0.6, 0.35), (0.3, 0.24, 0.22), (0.35, 0.005, (0.38, 0.28, 0.22)),
 			water=((0.05, 0.04, 0.03), (0.1, 0.08, 0.05), 0.99), saturation=0.65, contrast=1.2, bloom=0.25),
 		terrains=dict(mainTerrain=["india_mud_01", "desert_dirt_persia_rocky", "medit_road_broken"], tier1Terrain="medit_city_pavement",
@@ -171,7 +178,7 @@ MAPS = [
 		theme=dict(relief=[10, 5], craters=[120, 300], trenches=True, roads=True,
 			forests=dict(trees=["gaia/tree/baobab_4_dead", "gaia/tree/bush_badlands"], count=[2, 8], size=10, gap=16),
 			decor=[dict(t=W + "wreck_tank", count=[4, 14]), dict(t=W + "wreck_chimera", count=[4, 12]), dict(t=W + "wreck_valkyrie", count=[1, 3]),
-				dict(t=W + "helmet_monument", count=[1, 2], avoidPlayer=30), dict(t="rubble/rubble_stone_4x4", count=[10, 40]),
+				dict(t="rubble/rubble_stone_4x4", count=[10, 40]),
 				dict(t="actor|geology/stone_desert_badlands_furrowed.xml", count=[30, 100], group=[1, 3]),
 				dict(t=SMOKE, count=[6, 18], where="crater"), dict(t="actor|props/flora/bush_dry_a.xml", count=[30, 120], group=[2, 4])])),
 	dict(id="hive_ruins", name="Colmeia em Ruínas", world="Necromunda", biome="ruins",
@@ -183,7 +190,7 @@ MAPS = [
 				dict(t="rubble/rubble_stone_5x5", count=[40, 120], where="hive", gap=1), dict(t="rubble/rubble_stone_wall_medium", count=[30, 100], where="hive", gap=1),
 				dict(t="actor|geology/stone_granite_small.xml", count=[60, 200], group=[2, 5], where="hive"), dict(t=W + "wreck_tank", count=[2, 6]), dict(t="gaia/ruins/stone_structure_tower", count=[4, 14], where="hive"),
 				dict(t="gaia/ruins/stone_structure_house", count=[6, 20], where="hive"), dict(t=W + "wreck_chimera", count=[3, 9]),
-				dict(t=W + "helmet_monument", count=[1, 2], avoidPlayer=30), dict(t=SMOKE, count=[4, 14], where="hive")])),
+				dict(t=SMOKE, count=[4, 14], where="hive")])),
 	dict(id="forge_world", name="Mundo-Forja", world="Lucius", biome="forge",
 		desc="Fábricas sem fim sob um céu de fuligem. Reatores abandonados, lagos de óleo e serras de escória dividem o campo.",
 		palette=((48, 40, 36), (92, 74, 60), (130, 100, 80)), accent=(255, 110, 40),
@@ -199,7 +206,7 @@ MAPS = [
 		palette=((150, 160, 172), (196, 206, 216), (236, 242, 248)), accent=(140, 200, 255),
 		theme=dict(relief=[10, 6], mountains=[2, 14, 24], craters=[30, 80], lakes=[3, 3.8, "polar_ice"],
 			forests=dict(trees=["gaia/tree/fir_winter", "gaia/tree/pine_w"], count=[6, 22], size=14, floor="alpine_forrestfloor_snow"),
-			decor=[dict(t=W + "wreck_tank", count=[2, 8]), dict(t=W + "wreck_valkyrie", count=[1, 3]), dict(t=W + "helmet_monument", count=[1, 2], avoidPlayer=30),
+			decor=[dict(t=W + "wreck_tank", count=[2, 8]), dict(t=W + "wreck_valkyrie", count=[1, 3]),
 				dict(t="actor|particle/blowing_snow.xml", count=[6, 20]), dict(t="actor|geology/stone_granite_med.xml", count=[20, 80], group=[1, 3])])),
 	dict(id="death_world", name="Mundo Mortal", world="Catachan", biome="jungle",
 		desc="Selva onde tudo quer matar. Pântanos, morros cobertos de mata e clareiras estreitas para as bases.",
@@ -227,11 +234,25 @@ MAPS = [
 				dict(t=W + "wreck_carriage", count=[2, 6]), dict(t=W + "wreck_tank", count=[2, 6]),
 				dict(t="actor|particle/flame_firepit_1.xml", count=[8, 24], where="crater"), dict(t=SMOKE, count=[6, 18], where="crater"),
 				dict(t="actor|geology/stone_desert_badlands_furrowed.xml", count=[20, 80], group=[1, 3])])),
+	# Planta fixa (tools/dow/gen_hive.py, maps/random/w40k/hive_city.js), não usa world.js.
+	dict(id="hive_city", name="Cidade Colmeia", world="Necromunda", biome="hive", custom=True,
+		desc="Uma cidade-colmeia inteira em guerra: pátio ferroviário ao norte, a praça do Santo no centro e o distrito industrial ao sul. Cinco pontos ao longo da grande avenida; portais e becos entre os quarteirões.",
+		palette=((40, 38, 36), (92, 88, 82), (140, 132, 120)), accent=(255, 190, 90), theme={}),
 ]
 
 
 def maps():
 	for m in MAPS:
+		if m.get("custom"):
+			dump("maps/random/w40k_%s.json" % m["id"], {"settings": {
+				"Name": m["name"],
+				"Script": "w40k/%s.js" % m["id"],
+				"Description": "%s — %s" % (m["world"], m["desc"]),
+				"Preview": "w40k/%s.png" % m["id"],
+				"Keywords": ["w40k"],
+				"CircularMap": False,
+			}})
+			continue
 		theme = dict(m["theme"], biome="warhr/" + m["biome"])
 		# peças do cenário (modelos de refs/cenario/): ruínas e pontos capturáveis
 		theme["decor"] = gen_scenery.map_decor(m["id"]) + theme["decor"]
@@ -274,6 +295,8 @@ def fbm(n, seed, octaves=6):
 
 
 def auspex(m, w, h, seed):
+	if m.get("custom"):
+		return gen_hive.plan_image(w, h, tuple(m["accent"]))
 	"""Vista orbital estilizada do mundo: relevo sombreado nas cores do tema,
 	crateras, estradas, colmeia, lagos e as posições de partida."""
 	n = max(w, h)
@@ -393,6 +416,7 @@ def images():
 
 
 def main():
+	gen_hive.main()
 	decor_templates()
 	gen_scenery.main()
 	biomes()

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="2.8" depth="2.2"/>
+    <Height>4.2</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Terminal cogitador</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="2.6" depth="2.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_cogitator.xml</Actor>
+  </VisualActor>
+</Entity>

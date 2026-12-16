@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="3.9" depth="4.5"/>
+    <Height>1.0</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Barreira de perigo</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="3.5" depth="4.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_barrier.xml</Actor>
+  </VisualActor>
+</Entity>

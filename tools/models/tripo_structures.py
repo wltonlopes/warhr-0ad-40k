@@ -19,10 +19,14 @@ Uso (na pasta do mod):
 """
 import glob
 import json
+import math
 import os
+import struct
 import sys
+import zlib
 
 import bpy
+import numpy as np
 from mathutils import Vector
 
 MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -68,6 +72,133 @@ STRUCTURES = {
 }
 
 
+# ------------------------------------------------- mapas do material completo
+# Prédios e o ponto de controle (não os veículos) saem com o material
+# player_trans_ao_parallax_spec.xml: além da basecolor, um mapa de oclusão
+# (AO, assado no Cycles num segundo UV, que o jogo lê em a_uv1), um normal
+# map (relevo tirado da luminância da basecolor; verde no padrão do jogo,
+# altura do parallax no alfa) e um mapa especular (metal claro e pouco
+# saturado brilha, pedra e tinta não). Tudo em 1024, ao lado da textura:
+# <nome>_norm.png, <nome>_spec.png e ao/<nome>.png.
+MAPS_SIZE = 1024
+AO_SAMPLES = 96
+
+
+def write_png(path, arr):
+	"""Grava um array (altura, largura, canais) 0..1 com a linha 0 embaixo (como o Blender)."""
+	a = (np.clip(arr, 0, 1) * 255 + 0.5).astype(np.uint8)[::-1]
+	h, w, c = a.shape
+	raw = b"".join(b"\0" + a[y].tobytes() for y in range(h))
+	chunk = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+	color = {1: 0, 3: 2, 4: 6}[c]
+	os.makedirs(os.path.dirname(path), exist_ok=True)
+	with open(path, "wb") as f:
+		f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, color, 0, 0, 0))
+			+ chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
+
+
+def pixels(img):
+	if img.colorspace_settings.name != "Non-Color":  # trocar de novo apaga uma imagem gerada (o AO assado)
+		img.colorspace_settings.name = "Non-Color"
+	w, h = img.size
+	a = np.empty(w * h * 4, dtype=np.float32)
+	img.pixels.foreach_get(a)
+	return a.reshape(h, w, 4)
+
+
+def blur(a, r):
+	"""Borrão de caixa separável (com borda repetida), raio r em pixels."""
+	for axis in (0, 1):
+		pad = [(0, 0)] * a.ndim
+		pad[axis] = (r + 1, r)
+		c = np.cumsum(np.pad(a, pad, mode="edge"), axis=axis)
+		a = (np.take(c, range(2 * r + 1, c.shape[axis]), axis=axis) - np.take(c, range(0, c.shape[axis] - 2 * r - 1), axis=axis)) / (2 * r + 1)
+	return a
+
+
+def surface_maps(base_png, norm_png, spec_png):
+	img = bpy.data.images.load(base_png, check_existing=False)
+	if tuple(img.size) != (MAPS_SIZE, MAPS_SIZE):
+		img.scale(MAPS_SIZE, MAPS_SIZE)
+	rgb = pixels(img)[..., :3]
+	bpy.data.images.remove(img)
+	lum = rgb @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
+	# Fundo do atlas (preto entre as ilhas de UV): preenchido com a cor das
+	# bordas, para o relevo não ver um degrau na beira de cada ilha.
+	mask = (blur((rgb.max(axis=2) > 0.02).astype(np.float32), 1) > 0.99).astype(np.float32)
+	fill = lum * mask
+	for r in (2, 4, 8, 16, 32, 64):
+		w = blur(mask, r)
+		est = blur(fill * mask, r) / np.maximum(w, 1e-4)
+		fill = np.where(mask > 0, fill, np.where(w > 1e-3, est, fill))
+		mask = np.maximum(mask, (w > 1e-3).astype(np.float32))
+	lum_f = fill
+	# Relevo: detalhe fino (raio 1) mais forma larga (raio 5), sem o tom geral.
+	fine = blur(lum_f, 1)
+	broad = blur(lum_f, 5)
+	height = fine * 0.6 + broad * 0.4 - blur(lum_f, 24)
+	lo, hi = np.percentile(height, (2, 98))
+	height = np.clip((height - lo) / max(hi - lo, 1e-4), 0, 1)
+	dy, dx = np.gradient(fine * 0.7 + broad * 0.3)
+	k = 6.0 / max(np.percentile(lum_f, 95), 0.1)  # texturas escuras do Tripo: relevo pela variação relativa
+	n = np.dstack((-dx * k, dy * k, np.ones_like(dx)))  # verde invertido: o shader do jogo desfaz (y = -y)
+	n /= np.linalg.norm(n, axis=2, keepdims=True)
+	write_png(norm_png, np.dstack((n * 0.5 + 0.5, height)))
+	# Especular: claro e pouco saturado (metal, vidro) brilha; cores fortes e
+	# escuros, não. Brilho relativo ao da própria textura.
+	rel = lum / max(np.percentile(lum, 97), 0.1)
+	sat = (rgb.max(axis=2) - rgb.min(axis=2)) / np.maximum(rgb.max(axis=2), 0.05)
+	spec = np.clip((rel - 0.25) / 0.75, 0, 1) ** 1.4 * np.clip(1.15 - sat * 1.6, 0, 1) * 0.7 + 0.04
+	write_png(spec_png, np.repeat(blur(spec, 1)[..., None], 3, axis=2))
+
+
+def bake_ao(o, size, ao_png):
+	"""Segundo UV (projeção inteligente) e oclusão ambiente assada nele, com o chão."""
+	mesh = o.data
+	base_uv = mesh.uv_layers[0]
+	ao_uv = mesh.uv_layers.new(name="ao")
+	mesh.uv_layers.active = ao_uv
+	bpy.ops.object.mode_set(mode="EDIT")
+	bpy.ops.mesh.select_all(action="SELECT")
+	bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=0.004, area_weight=0.0, scale_to_bounds=True)
+	bpy.ops.object.mode_set(mode="OBJECT")
+	base_uv.active_render = True
+	# Chão em z = 0 (o terreno): escurece o pé das paredes.
+	bpy.ops.mesh.primitive_plane_add(size=size * 3, location=(0, 0, 0))
+	ground = bpy.context.active_object
+	ground.select_set(False)
+	scene = bpy.context.scene
+	scene.render.engine = "CYCLES"
+	scene.cycles.device = "CPU"
+	scene.cycles.samples = AO_SAMPLES
+	if scene.world is None:
+		scene.world = bpy.data.worlds.new("w")
+	scene.world.light_settings.distance = max(2.5, size * 0.12)
+	img = bpy.data.images.new("ao", MAPS_SIZE, MAPS_SIZE, alpha=False, float_buffer=True)
+	img.colorspace_settings.name = "Non-Color"
+	mat = o.active_material or bpy.data.materials.new("m")
+	if not o.data.materials:
+		o.data.materials.append(mat)
+	mat.use_nodes = True
+	for m in o.data.materials:
+		node = m.node_tree.nodes.new("ShaderNodeTexImage")
+		node.image = img
+		m.node_tree.nodes.active = node
+	bpy.ops.object.select_all(action="DESELECT")
+	o.select_set(True)
+	bpy.context.view_layer.objects.active = o
+	bpy.ops.object.bake(type="AO", uv_layer="ao", margin=6, use_clear=True)
+	ao = pixels(img)[..., 0]
+	# Clareia um pouco (o AO só escurece a luz ambiente) e suaviza o ruído.
+	ao = np.clip(0.18 + 0.82 * blur(ao, 1), 0, 1)
+	write_png(ao_png, np.repeat(ao[..., None], 3, axis=2))
+	for m in o.data.materials:
+		m.node_tree.nodes.remove(m.node_tree.nodes.active)
+	bpy.data.objects.remove(ground)
+	mesh.uv_layers.active = base_uv
+	o.select_set(True)
+
+
 def build(name, folder):
 	entry = STRUCTURES[name]
 	civ, size, sink = entry[:3]
@@ -104,6 +235,13 @@ def build(name, folder):
 	scene.view_settings.view_transform = "Standard"
 	img.save_render(tex_abs, scene=scene)
 	img.filepath = tex_abs  # o .dae aponta para a cópia do mod, não para a pasta de trabalho
+	maps = {}
+	if cat != "vehicle":
+		stem = tex_rel[:-4]
+		maps = {"norm": stem + "_norm.png", "spec": stem + "_spec.png", "ao": "%s/%s/ao/%s.png" % (cat, civ, out)}
+		skins = os.path.join(MOD, "art/textures/skins")
+		surface_maps(tex_abs, os.path.join(skins, maps["norm"]), os.path.join(skins, maps["spec"]))
+		bake_ao(o, size, os.path.join(skins, maps["ao"]))
 	mesh_rel = "%s/%s/%s.dae" % (cat, civ, out)
 	mesh_abs = os.path.join(MOD, "art/meshes", mesh_rel)
 	os.makedirs(os.path.dirname(mesh_abs), exist_ok=True)
@@ -113,12 +251,14 @@ def build(name, folder):
 	open(mesh_abs, "w", encoding="utf-8").write(text)
 	if text.count("<triangles") != 1:
 		sys.exit("%s: o jogo só aceita um bloco <triangles>" % mesh_abs)
+	if maps and 'set="1"' not in text:
+		sys.exit("%s: o segundo UV (AO) não foi exportado" % mesh_abs)
 	pts = [v.co for v in o.data.vertices]
 	lo = [round(min(p[i] for p in pts), 3) for i in range(3)]
 	hi = [round(max(p[i] for p in pts), 3) for i in range(3)]
 	tris = sum(len(p.vertices) - 2 for p in o.data.polygons)
 	print("  %s: %s x %s x %s, %d tris" % (out, *(round(b - a, 1) for a, b in zip(lo, hi)), tris))
-	return ("%s_%s" % (civ, name) if cat == "structural" else out), {"mesh": mesh_rel, "texture": tex_rel, "min": lo, "max": hi, "tris": tris, "tris_original": tris}
+	return ("%s_%s" % (civ, name) if cat == "structural" else out), {"mesh": mesh_rel, "texture": tex_rel, "min": lo, "max": hi, "tris": tris, "tris_original": tris, **maps}
 
 
 def main():
@@ -135,4 +275,5 @@ def main():
 	print("relatório:", REPORT)
 
 
-main()
+if __name__ == "__main__":
+	main()

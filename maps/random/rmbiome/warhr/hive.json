@@ -1,0 +1,67 @@
+{
+	"Description": {
+		"Title": "Cidade Colmeia",
+		"Description": "Gerado por tools/dow/gen_maps.py"
+	},
+	"Environment": {
+		"SkySet": "overcast",
+		"SunColor": {
+			"r": 1.0,
+			"g": 0.82,
+			"b": 0.62
+		},
+		"SunElevation": 0.45,
+		"SunRotation": -0.6,
+		"AmbientColor": {
+			"r": 0.3,
+			"g": 0.29,
+			"b": 0.3
+		},
+		"Water": {
+			"WaterBody": {
+				"Color": {
+					"r": 0.2,
+					"g": 0.18,
+					"b": 0.15
+				},
+				"Tint": {
+					"r": 0.3,
+					"g": 0.25,
+					"b": 0.2
+				},
+				"Murkiness": 0.95,
+				"Waviness": 2
+			}
+		},
+		"Fog": {
+			"FogThickness": 0.32,
+			"FogFactor": 0.0045,
+			"FogColor": {
+				"r": 0.36,
+				"g": 0.33,
+				"b": 0.3
+			}
+		},
+		"Postproc": {
+			"PostprocEffect": "hdr",
+			"Saturation": 0.62,
+			"Contrast": 1.18,
+			"Bloom": 0.22
+		}
+	},
+	"Terrains": {
+		"mainTerrain": "warhr_hive_soot",
+		"tier1Terrain": "warhr_hive_basalt",
+		"tier2Terrain": "warhr_hive_metal",
+		"tier3Terrain": "warhr_hive_soot",
+		"cliff": "warhr_hive_soot",
+		"road": "warhr_hive_concrete",
+		"roadWild": "warhr_hive_basalt",
+		"crater": "warhr_hive_soot",
+		"pavement": "warhr_hive_gothic"
+	},
+	"Gaia": {
+		"tree1": "gaia/tree/oak_dead",
+		"tree2": "gaia/tree/poplar_dead"
+	}
+}

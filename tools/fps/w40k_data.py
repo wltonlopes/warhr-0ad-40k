@@ -679,7 +679,6 @@ RUINS = {
     "ruin_barracks": ("structures/imperial/barracks.xml", "Ruína de Quartel"),
     "ruin_storehouse": ("structures/imperial/storehouse.xml", "Ruína de Armazém"),
     "ruin_hall": ("structures/imperial/civil_centre.xml", "Ruína de Arcologia"),
-    "monument": ("structures/imperial/helmet_monument.xml", "Monumento Imperial"),
 }
 
 # Grito de guerra de cada raça (textos das missões: {cry}).

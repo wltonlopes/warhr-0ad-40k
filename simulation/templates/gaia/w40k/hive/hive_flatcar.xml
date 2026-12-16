@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="8.8" depth="10.0"/>
+    <Height>3.5</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Vagonete</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="7.9" depth="9.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_flatcar.xml</Actor>
+  </VisualActor>
+</Entity>
