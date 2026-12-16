@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="35.4" depth="41.0"/>
-    <Height>13.4</Height>
+    <Square width="37.0" depth="23.1"/>
+    <Height>15.3</Height>
   </Footprint>
   <Obstruction>
-    <Static width="33.4" depth="39.0"/>
+    <Static width="35.0" depth="21.1"/>
   </Obstruction>
   <Health>
     <Max>5000</Max>
@@ -31,7 +31,7 @@
     <GenericName>Comando de Campo</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
     <Tooltip>Comando de Campo: o centro da base. Treina o Tecnossacerdote e pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
-    <Icon>structures/imperial/imperial_civil_centre.png</Icon>
+    <Icon>structures/imperial/imperial_field_command.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowHq</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -58,10 +58,10 @@
     <Bonus>40</Bonus>
   </Population>
   <StatusBars>
-    <HeightOffset>16.4</HeightOffset>
+    <HeightOffset>18.3</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/imperial/hq.xml</Actor>
-    <FoundationActor>structures/fndn_8x8.xml</FoundationActor>
+    <FoundationActor>structures/fndn_7x7.xml</FoundationActor>
   </VisualActor>
 </Entity>

@@ -180,7 +180,8 @@ FACTIONS["imperial"] = dict(
 	# Chimera, Valkyrie) e o Comando Padrão Marte os blindados pesados.
 	vehicle_at=dict(vehicle_leman_russ="arsenal"),
 	heroes=dict(commissar=dict(cost=(250, 50), at="barracks", tier=1)),
-	relic=dict(knight=V("knight", (900, 600), at="fortress", tier=3, pop=12, time=90)),
+	# Sem Bastião: o Cavaleiro sai do Comando Padrão Marte, a estrutura de nível.
+	relic=dict(knight=V("knight", (900, 600), at="arsenal", tier=3, pop=12, time=90)),
 	builder="engineer",
 	powers=dict(barracks=[("drop_pod", 150, "special/imperial/drop_pod", "Cápsula de Desembarque",
 		"Uma cápsula cai no ponto escolhido, esmaga quem estiver embaixo e libera um pelotão.", ["squad_guardsmen", "squad_krieg"])],
@@ -192,23 +193,27 @@ FACTIONS["imperial"] = dict(
 		None, "strategic_bomber", "valkyrie", 12, 70)],
 		arsenal=[("orbital_laser", 240, "special/orbital_laser", "Bombardeio Orbital",
 		"Uma nave da frota imperial dispara sua lança contra o ponto escolhido.", None)]),
-	names=dict(hq="Comando de Campo", barracks="Comando de Infantaria", generator="Gerador de Plasma", thermo="Gerador Termoplasma",
+	names=dict(hq="Comando de Campo", barracks="Comando de Infantaria", generator="Gerador de Plasma",
 		armory="Controle Tático", stable="Comando Mecanizado", arsenal="Comando Padrão Marte", turret="Torre de Bólter Pesado",
-		at_turret="Bateria de Canhão Laser", fortress="Bastião Imperial", aerodrome="Plataforma de Pouso", listening_post="Posto de Escuta",
+		listening_post="Posto de Escuta",
 		mine="Campo Minado"),
-	# Prédios do kit da Guarda no papel que têm no Dawn of War (models_imperial.py).
-	models=dict(barracks="command_post", generator="plasma_generator", thermo="reactor", armory="comms_centre",
-		stable="mechanized_command", arsenal="mars_pattern", turret="sentry_tower", at_turret="lascannon_battery", fortress="bastion",
-		listening_post="outpost"),
+	# Só os prédios da Guarda do usuário (Tripo3D, tools/models/tripo_structures.py):
+	# sem termogerador, bateria antitanque nem Bastião. O Comando Padrão Marte é a
+	# estrutura de nível (Nível 3) e faz os blindados pesados e o Cavaleiro.
+	roles=["hq", "barracks", "generator", "armory", "stable", "arsenal", "turret"],
+	structures=dict(hq="imperial_field_command", barracks="imperial_military_barracks", generator="imperial_reator_level_01",
+		armory="imperial_tatical_control", stable="imperial_mechanical_control", arsenal="imperial_mars_partner_command",
+		turret="imperial_heavy_botter_tower", listening_post="imperial_listerning_outpost"),
+	# Sem o termogerador, o gerador rende mais.
+	energy=1.5,
 	tooltips=dict(
 		hq="Comando de Campo: o centro da base. Treina o Tecnossacerdote e pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.",
 		barracks="Treina os pelotões de infantaria (Guardas de Cádia, Granadeiros de Krieg, Ogryns) e o Comissário. Chama a Cápsula de Desembarque.",
 		armory="Controle Tático: arma e treina a infantaria avançada; pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2.",
-		turret="Torre de Bólter Pesado: defesa barata contra infantaria.",
-		at_turret="Bateria de Canhão Laser: defesa contra veículos.",
+		generator="Gerador de Plasma: 1,5 de Energia por segundo (a Guarda não tem gerador avançado). Limite de 4, mais 2 por Quartel-General.",
+		turret="Torre de Bólter Pesado: a única defesa fixa da Guarda; barata, segura a infantaria. Contra blindados, use os Leman Russ e os lança-granadas.",
 		stable="Comando Mecanizado: treina os Cavaleiros da Morte de Krieg e os veículos leves: Sentinela, Chimera e Valkyrie.",
-		arsenal="Comando Padrão Marte (Nível 2): forja dos blindados pesados; treina o Leman Russ e a Armadura Pesada (Nível 3). Exigido pelo Nível 3; libera o Bombardeio Orbital.",
-		fortress="Bastião Imperial (Nível 3): treina o Cavaleiro Imperial."),
+		arsenal="Comando Padrão Marte (Nível 2): forja dos blindados pesados; treina o Leman Russ, a Armadura Pesada e o Cavaleiro Imperial (Nível 3). Exigido pelo Nível 3; libera o Bombardeio Orbital."),
 	tint=None,
 )
 

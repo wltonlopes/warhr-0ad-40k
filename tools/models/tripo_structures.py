@@ -54,8 +54,17 @@ STRUCTURES = {
 	# Orks, lote 2: veículos e o ponto de controle (todas as facções).
 	"dl_wartrack": ("orks", 9.5, 0.1, "vehicle", "wartrak"),             # Wartrak (lagartas, lança-rokkits)
 	"dl_fighta_bomb": ("orks", 15.0, 0.0, "vehicle", "fighta_bommer"),   # Fighta-Bommer (aeronave e o bombardeiro do poder)
-	"dl_point_control": ("dow", 4.5, 0.2, "props", "point_control"),
-	"dl_looted_tank": ("orks", 11.0, 0.0, "vehicle", "looted_tank"),     # ponto estratégico neutro
+	"dl_point_control": ("dow", 9.0, 0.4, "props", "point_control"),    # ponto estratégico neutro
+	"dl_looted_tank": ("orks", 11.0, 0.0, "vehicle", "looted_tank"),     # Tanque Saqueado
+	# Guarda Imperial (Astra Militarum).
+	"field_command": ("imperial", 36.0, 0.4),          # Comando de Campo (QG)
+	"military_barracks": ("imperial", 28.0, 0.4),      # Comando de Infantaria (caserna)
+	"reator_level_01": ("imperial", 16.0, 0.3),        # Gerador de Plasma
+	"tatical_control": ("imperial", 26.0, 0.3),        # Controle Tático (armaria / pesquisa)
+	"mechanical_control": ("imperial", 30.0, 0.4),     # Comando Mecanizado (veículos leves)
+	"mars_partner_command": ("imperial", 32.0, 0.4),   # Comando Padrão Marte (blindados; estrutura de nível)
+	"listerning_outpost": ("imperial", 13.0, 0.2),     # Posto de Escuta
+	"heavy_botter_tower": ("imperial", 9.0, 0.2),      # Torre de Bólter Pesado
 }
 
 

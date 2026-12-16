@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="16.9" depth="19.0"/>
-    <Height>31.7</Height>
+    <Square width="27.0" depth="20.8"/>
+    <Height>16.1</Height>
   </Footprint>
   <Obstruction>
-    <Static width="14.9" depth="17.0"/>
+    <Static width="25.0" depth="18.8"/>
   </Obstruction>
   <Health>
     <Max>2000</Max>
@@ -31,7 +31,7 @@
     <GenericName>Controle Tático</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
     <Tooltip>Controle Tático: arma e treina a infantaria avançada; pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Bombardeio de Artilharia.</Tooltip>
-    <Icon>structures/imperial/imperial_comms_centre.png</Icon>
+    <Icon>structures/imperial/imperial_tatical_control.png</Icon>
     <Classes datatype="tokens">DowArmory DowArmory</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -64,10 +64,10 @@
     </special_1>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>34.7</HeightOffset>
+    <HeightOffset>19.1</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/imperial/armory.xml</Actor>
-    <FoundationActor>structures/fndn_4x4.xml</FoundationActor>
+    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
   </VisualActor>
 </Entity>

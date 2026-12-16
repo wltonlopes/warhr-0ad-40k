@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="31.0" depth="30.7"/>
-    <Height>11.7</Height>
+    <Square width="33.0" depth="29.1"/>
+    <Height>18.6</Height>
   </Footprint>
   <Obstruction>
-    <Static width="29.0" depth="28.7"/>
+    <Static width="31.0" depth="27.1"/>
   </Obstruction>
   <Health>
     <Max>2600</Max>
@@ -30,8 +30,8 @@
     <Civ>imperial</Civ>
     <GenericName>Comando Padrão Marte</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
-    <Tooltip>Comando Padrão Marte (Nível 2): forja dos blindados pesados; treina o Leman Russ e a Armadura Pesada (Nível 3). Exigido pelo Nível 3; libera o Bombardeio Orbital.</Tooltip>
-    <Icon>structures/imperial/imperial_mars_pattern.png</Icon>
+    <Tooltip>Comando Padrão Marte (Nível 2): forja dos blindados pesados; treina o Leman Russ, a Armadura Pesada e o Cavaleiro Imperial (Nível 3). Exigido pelo Nível 3; libera o Bombardeio Orbital.</Tooltip>
+    <Icon>structures/imperial/imperial_mars_partner_command.png</Icon>
     <Classes datatype="tokens">DowTierBuilding DowArsenal</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
@@ -40,6 +40,7 @@
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/imperial/heavy_knight
+      units/imperial/knight
       units/imperial/vehicle_leman_russ
     </Entities>
   </Trainer>
@@ -56,7 +57,7 @@
     </orbital_laser>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>14.7</HeightOffset>
+    <HeightOffset>21.6</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/imperial/arsenal.xml</Actor>

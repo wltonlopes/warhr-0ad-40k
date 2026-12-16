@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="28.8" depth="29.0"/>
-    <Height>19.5</Height>
+    <Square width="29.0" depth="14.0"/>
+    <Height>8.8</Height>
   </Footprint>
   <Obstruction>
-    <Static width="26.8" depth="27.0"/>
+    <Static width="27.0" depth="12.0"/>
   </Obstruction>
   <Health>
     <Max>2500</Max>
@@ -31,7 +31,7 @@
     <GenericName>Comando de Infantaria</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
     <Tooltip>Treina os pelotões de infantaria (Guardas de Cádia, Granadeiros de Krieg, Ogryns) e o Comissário. Chama a Cápsula de Desembarque.</Tooltip>
-    <Icon>structures/imperial/imperial_command_post.png</Icon>
+    <Icon>structures/imperial/imperial_military_barracks.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -60,7 +60,7 @@
     </drop_pod>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>22.5</HeightOffset>
+    <HeightOffset>11.8</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/imperial/barracks.xml</Actor>

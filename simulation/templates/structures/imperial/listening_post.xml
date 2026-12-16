@@ -46,7 +46,7 @@
     <Civ>imperial</Civ>
     <GenericName>Posto de Escuta</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
-    <Icon>structures/imperial/imperial_outpost.png</Icon>
+    <Icon>structures/imperial/imperial_listerning_outpost.png</Icon>
   </Identity>
   <VisualActor>
     <Actor>structures/dow/imperial/listening_post.xml</Actor>

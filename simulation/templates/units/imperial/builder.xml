@@ -39,13 +39,10 @@
       structures/imperial/hq
       structures/imperial/barracks
       structures/imperial/generator
-      structures/imperial/thermo
       structures/imperial/armory
       structures/imperial/stable
       structures/imperial/arsenal
       structures/imperial/turret
-      structures/imperial/at_turret
-      structures/imperial/fortress
     </Entities>
   </Builder>
   <TrainingRestrictions>

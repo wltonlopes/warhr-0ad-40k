@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="27.0" depth="24.7"/>
-    <Height>13.0</Height>
+    <Square width="29.6" depth="31.0"/>
+    <Height>13.6</Height>
   </Footprint>
   <Obstruction>
-    <Static width="25.0" depth="22.7"/>
+    <Static width="27.6" depth="29.0"/>
   </Obstruction>
   <Health>
     <Max>2800</Max>
@@ -31,7 +31,7 @@
     <GenericName>Comando Mecanizado</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
     <Tooltip>Comando Mecanizado: treina os Cavaleiros da Morte de Krieg e os veículos leves: Sentinela, Chimera e Valkyrie. Poder especial (Nível 2): Ataque de Valquírias.</Tooltip>
-    <Icon>structures/imperial/imperial_mechanized_command.png</Icon>
+    <Icon>structures/imperial/imperial_mechanical_control.png</Icon>
     <Classes datatype="tokens">DowStable</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -63,10 +63,10 @@
     </special_1>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>16.0</HeightOffset>
+    <HeightOffset>16.6</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/imperial/stable.xml</Actor>
-    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
   </VisualActor>
 </Entity>

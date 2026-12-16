@@ -1313,6 +1313,22 @@
 		"tris": 1708,
 		"tris_original": 1679
 	},
+	"imperial_field_command": {
+		"max": [
+			18.0,
+			11.025,
+			14.888
+		],
+		"mesh": "structural/imperial/field_command.dae",
+		"min": [
+			-18.0,
+			-11.025,
+			-0.4
+		],
+		"texture": "structural/imperial/field_command.png",
+		"tris": 8415,
+		"tris_original": 8415
+	},
 	"imperial_field_gun": {
 		"max": [
 			6.691,
@@ -1379,6 +1395,22 @@
 		"texture": "structural/imperial/imperial_fortress.png",
 		"tris": 2530,
 		"tris_original": 2482
+	},
+	"imperial_heavy_botter_tower": {
+		"max": [
+			4.5,
+			4.447,
+			6.158
+		],
+		"mesh": "structural/imperial/heavy_botter_tower.dae",
+		"min": [
+			-4.5,
+			-4.447,
+			-0.2
+		],
+		"texture": "structural/imperial/heavy_botter_tower.png",
+		"tris": 8227,
+		"tris_original": 8227
 	},
 	"imperial_heavy_mech": {
 		"max": [
@@ -1447,6 +1479,38 @@
 		"tris": 2876,
 		"tris_original": 2876
 	},
+	"imperial_listerning_outpost": {
+		"max": [
+			6.442,
+			6.5,
+			14.595
+		],
+		"mesh": "structural/imperial/listerning_outpost.dae",
+		"min": [
+			-6.442,
+			-6.5,
+			-0.2
+		],
+		"texture": "structural/imperial/listerning_outpost.png",
+		"tris": 8118,
+		"tris_original": 8118
+	},
+	"imperial_mars_partner_command": {
+		"max": [
+			16.0,
+			14.059,
+			18.199
+		],
+		"mesh": "structural/imperial/mars_partner_command.dae",
+		"min": [
+			-16.0,
+			-14.059,
+			-0.4
+		],
+		"texture": "structural/imperial/mars_partner_command.png",
+		"tris": 8477,
+		"tris_original": 8477
+	},
 	"imperial_mars_pattern": {
 		"max": [
 			15.0,
@@ -1464,6 +1528,22 @@
 		"tris": 3374,
 		"tris_original": 3217
 	},
+	"imperial_mechanical_control": {
+		"max": [
+			14.296,
+			15.0,
+			13.162
+		],
+		"mesh": "structural/imperial/mechanical_control.dae",
+		"min": [
+			-14.296,
+			-15.0,
+			-0.4
+		],
+		"texture": "structural/imperial/mechanical_control.png",
+		"tris": 8030,
+		"tris_original": 8030
+	},
 	"imperial_mechanized_command": {
 		"max": [
 			13.0,
@@ -1480,6 +1560,22 @@
 		"texture": "structural/imperial/imperial_mechanized_command.png",
 		"tris": 2588,
 		"tris_original": 2588
+	},
+	"imperial_military_barracks": {
+		"max": [
+			14.0,
+			6.493,
+			8.422
+		],
+		"mesh": "structural/imperial/military_barracks.dae",
+		"min": [
+			-14.0,
+			-6.493,
+			-0.4
+		],
+		"texture": "structural/imperial/military_barracks.png",
+		"tris": 8040,
+		"tris_original": 8040
 	},
 	"imperial_outpost": {
 		"max": [
@@ -1549,6 +1645,22 @@
 		"tris": 2998,
 		"tris_original": 2752
 	},
+	"imperial_reator_level_01": {
+		"max": [
+			8.0,
+			5.339,
+			5.555
+		],
+		"mesh": "structural/imperial/reator_level_01.dae",
+		"min": [
+			-8.0,
+			-5.339,
+			-0.3
+		],
+		"texture": "structural/imperial/reator_level_01.png",
+		"tris": 8229,
+		"tris_original": 8229
+	},
 	"imperial_sentry_tower": {
 		"max": [
 			5.0,
@@ -1599,6 +1711,22 @@
 		"texture": "structural/imperial/imperial_storehouse.png",
 		"tris": 2588,
 		"tris_original": 2588
+	},
+	"imperial_tatical_control": {
+		"max": [
+			13.0,
+			9.896,
+			15.829
+		],
+		"mesh": "structural/imperial/tatical_control.dae",
+		"min": [
+			-13.0,
+			-9.896,
+			-0.3
+		],
+		"texture": "structural/imperial/tatical_control.png",
+		"tris": 8369,
+		"tris_original": 8369
 	},
 	"imperial_thermo_generator": {
 		"max": [
@@ -2382,15 +2510,15 @@
 	},
 	"point_control": {
 		"max": [
-			2.25,
-			2.207,
-			7.147
+			4.5,
+			4.414,
+			14.293
 		],
 		"mesh": "props/dow/point_control.dae",
 		"min": [
-			-2.25,
-			-2.207,
-			-0.2
+			-4.5,
+			-4.414,
+			-0.4
 		],
 		"texture": "props/dow/point_control.png",
 		"tris": 4766,

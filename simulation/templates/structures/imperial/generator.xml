@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="11.7" depth="13.0"/>
-    <Height>13.7</Height>
+    <Square width="17.0" depth="11.7"/>
+    <Height>5.9</Height>
   </Footprint>
   <Obstruction>
-    <Static width="9.7" depth="11.0"/>
+    <Static width="15.0" depth="9.7"/>
   </Obstruction>
   <Health>
     <Max>900</Max>
@@ -31,23 +31,23 @@
     <Civ>imperial</Civ>
     <GenericName>Gerador de Plasma</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
-    <Tooltip>Gera 1 de Energia por segundo. Limite de 4, mais 2 por Quartel-General.</Tooltip>
-    <Icon>structures/imperial/imperial_plasma_generator.png</Icon>
+    <Tooltip>Gerador de Plasma: 1,5 de Energia por segundo (a Guarda não tem gerador avançado). Limite de 4, mais 2 por Quartel-General.</Tooltip>
+    <Icon>structures/imperial/imperial_reator_level_01.png</Icon>
     <Classes datatype="tokens">DowGenerator</Classes>
     <Requirements disable=""/>
   </Identity>
   <ResourceSupply disable=""/>
   <ResourceTrickle>
     <Rates>
-      <energy>1.0</energy>
+      <energy>1.5</energy>
     </Rates>
     <Interval>1000</Interval>
   </ResourceTrickle>
   <StatusBars>
-    <HeightOffset>16.7</HeightOffset>
+    <HeightOffset>8.9</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/imperial/generator.xml</Actor>
-    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
+    <FoundationActor>structures/fndn_3x3.xml</FoundationActor>
   </VisualActor>
 </Entity>

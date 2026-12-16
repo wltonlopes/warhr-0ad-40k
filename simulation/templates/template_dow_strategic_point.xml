@@ -20,8 +20,8 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Circle radius="4.0"/>
-    <Height>8.0</Height>
+    <Circle radius="8.0"/>
+    <Height>15.0</Height>
   </Footprint>
   <GarrisonHolder disable=""/>
   <Health disable=""/>
@@ -37,7 +37,7 @@
     <Requirements disable=""/>
   </Identity>
   <Obstruction>
-    <Static width="3.0" depth="3.0"/>
+    <Static width="6.0" depth="6.0"/>
   </Obstruction>
   <Repairable disable=""/>
   <ResourceTrickle>
@@ -47,7 +47,7 @@
     <Interval>1000</Interval>
   </ResourceTrickle>
   <StatusBars>
-    <HeightOffset>10.0</HeightOffset>
+    <HeightOffset>17.0</HeightOffset>
   </StatusBars>
   <TerritoryDecay disable=""/>
   <TerritoryInfluence disable=""/>
