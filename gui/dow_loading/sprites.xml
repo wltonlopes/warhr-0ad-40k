@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tela de carregamento (gui/dow_loading/loading.xml). -->
+<sprites>
+	<!-- Faixa do título e moldura da arte -->
+	<sprite name="DowLoadTopBand">
+		<image backcolor="8 6 5 200" size="0 0 100% 100%"/>
+		<image backcolor="140 108 52 255" size="0 100%-2 100% 100%"/>
+	</sprite>
+	<sprite name="DowLoadVignette"><image texture="dow/ui/fade_bottom.png" size="0 0 100% 100%"/></sprite>
+
+	<!-- Barra de progresso: trilho escuro com fio dourado e o preenchimento em ouro -->
+	<sprite name="DowLoadBarBack">
+		<image backcolor="140 108 52 255" size="0 0 100% 100%"/>
+		<image backcolor="10 8 6 235" size="1 1 100%-1 100%-1"/>
+	</sprite>
+	<sprite name="DowLoadBarFill">
+		<image backcolor="168 120 40 255" size="0 0 100% 100%"/>
+		<image backcolor="236 196 104 255" size="0 0 100% 40%"/>
+	</sprite>
+	<sprite name="DowLoadBarGlow">
+		<image backcolor="255 236 170 255" size="0 0 100% 100%"/>
+	</sprite>
+
+	<!-- Etiqueta da arte (canto de cima) -->
+	<sprite name="DowLoadTag">
+		<image backcolor="8 6 5 190" size="0 0 100% 100%"/>
+		<image backcolor="214 168 82 255" size="0 0 3 100%"/>
+	</sprite>
+</sprites>

@@ -1,0 +1,30 @@
+{
+	"chaos": [
+		"dow/loading/chaos_1.png",
+		"dow/loading/chaos_2.png"
+	],
+	"dark_eldar": [
+		"dow/loading/dark_eldar_1.png"
+	],
+	"eldar": [
+		"dow/loading/eldar_1.png",
+		"dow/loading/eldar_2.png"
+	],
+	"imperial": [
+		"dow/loading/imperial_1.png",
+		"dow/loading/imperial_2.png"
+	],
+	"marines": [
+		"dow/loading/marines_1.png",
+		"dow/loading/marines_2.png"
+	],
+	"necron": [
+		"dow/loading/necron_1.png"
+	],
+	"orks": [
+		"dow/loading/orks_1.png"
+	],
+	"tau": [
+		"dow/loading/tau_1.png"
+	]
+}

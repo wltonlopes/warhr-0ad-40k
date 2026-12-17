@@ -1,0 +1,68 @@
+{
+	"_": "Tela de carregamento do warhr (gui/dow_loading/loading.js): dicas do mod, frases do 41º milênio (escritas para o mod) e o lema de cada facção na etiqueta da arte. ícones: art/textures/ui/dow/atlas/<icon>.png.",
+	"subtitles": [
+		"No 41º milênio, só existe a guerra",
+		"Prepare as suas tropas, comandante",
+		"A galáxia arde; escolha onde lutar",
+		"Os astrópatas confirmam: o inimigo se aproxima"
+	],
+	"stages": [
+		"Consultando os astrópatas...",
+		"Traçando o mapa do setor...",
+		"Despertando os espíritos da máquina...",
+		"Reunindo os esquadrões...",
+		"Carregando as armas...",
+		"Abençoando a munição...",
+		"Aguardando a ordem de ataque..."
+	],
+	"factions": {
+		"imperial": { "name": "Guarda Imperial", "motto": "Regimentos sem fim, blindados aos milhares" },
+		"marines": { "name": "Space Marines", "motto": "Anjos da Morte do Imperador" },
+		"orks": { "name": "Orks", "motto": "WAAAGH! Mais dakka, mais barulho" },
+		"eldar": { "name": "Eldar", "motto": "Graça, precisão e a Teia" },
+		"dark_eldar": { "name": "Eldar Sombrios", "motto": "Piratas de Commorragh" },
+		"chaos": { "name": "Caos", "motto": "Servos dos Deuses Sombrios" },
+		"necron": { "name": "Necrons", "motto": "Legiões de metal que não morrem" },
+		"tau": { "name": "Império Tau", "motto": "Pelo Bem Maior" }
+	},
+	"tips": [
+		{ "icon": "people", "title": "Esquadrões crescem em campo", "text": "Os soldados lutam em esquadrões. Selecione o esquadrão e compre reforços em qualquer lugar do mapa: não é preciso voltar à base. Armas especiais ocupam vagas próprias e custam o dobro." },
+		{ "icon": "pin", "title": "Pontos estratégicos", "text": "Capture os pontos estratégicos e as relíquias para receber requisição. Um posto de escuta construído sobre o ponto o protege e aumenta a renda; sem ele, o inimigo o toma de volta com facilidade." },
+		{ "icon": "structures", "title": "Energia move a guerra", "text": "Geradores e geradores térmicos produzem energia, necessária para veículos, tropas de elite e os níveis de tecnologia. Proteja-os: são o alvo preferido dos ataques rápidos." },
+		{ "icon": "playstyle", "title": "Avance de nível", "text": "O Nível 2 e o Nível 3 liberam os esquadrões de elite, os veículos pesados e os heróis mais poderosos. Construa os prédios que pedem cada nível antes que o inimigo chegue lá." },
+		{ "icon": "swords", "title": "Poderes da facção", "text": "Cada facção tem poderes especiais na barra à esquerda (F1, F2, F3): bombardeios, tempestades, portais e reforços que caem do céu. Eles recarregam com o tempo; use-os no momento certo." },
+		{ "icon": "globe", "title": "Unidades voadoras", "text": "Fuzileiros de Assalto, Serafins, Vespids, Gaviões Planadores, Aranhas da Disformidade e Trajes Crisis voam quando andam ou atacam: ficam mais rápidos e enxergam mais longe, mas recebem mais dano no ar. A barra fina acima da vida é o combustível." },
+		{ "icon": "swords", "title": "Saltar para o corpo a corpo", "text": "As mochilas de salto dos Fuzileiros de Assalto servem para chegar rápido: no ar eles atravessam o campo e descem para lutar com as espadas-serra." },
+		{ "icon": "people", "title": "Um herói de cada vez", "text": "Heróis como o Avatar de Khaine, o Vidente ou o Chefão Ork são únicos: só um de cada em campo. Proteja-os, pois perdê-los custa caro." },
+		{ "icon": "structures", "title": "Construtores diferentes", "text": "Eldar, Eldar Sombrios e Caos invocam as estruturas por portais e pela Disformidade; os Necrons as fazem crescer da rocha; Imperiais, Orks e Tau constroem com as próprias mãos." },
+		{ "icon": "playstyle", "title": "Alcance é poder", "text": "As armas de pulso dos Tau atiram mais longe que quase todas as outras. Mantenha a distância com os Guerreiros do Fogo e deixe os Kroot segurarem o corpo a corpo." },
+		{ "icon": "swords", "title": "Antitanque", "text": "Lança-mísseis, lanças brilhantes, armas de fusão e canhões de trilho fazem dano extra em veículos e prédios. Leve sempre alguns contra os blindados inimigos." },
+		{ "icon": "gear", "title": "Câmera de perto", "text": "No warhr o zoom chega bem mais perto do campo: use a roda do mouse para ver os detalhes das unidades e dos efeitos, e afaste para comandar a batalha." },
+		{ "icon": "people", "title": "Experiência", "text": "Esquadrões que sobrevivem ganham experiência e lutam melhor. Recue os veteranos feridos e reforce-os em vez de sacrificá-los." },
+		{ "icon": "globe", "title": "A Teia Eldar", "text": "O Portal da Teia dos Eldar abre caminho pelo labirinto entre as dimensões. Os Eldar são frágeis: ataque e recue antes que o inimigo responda." },
+		{ "icon": "structures", "title": "Defenda a base", "text": "Torres, bunkers e posições antitanque seguram o inimigo enquanto o exército está longe. Coloque-as nos caminhos de entrada da base." },
+		{ "icon": "info", "title": "Inimigo no radar", "text": "Os postos de escuta e as torres revelam a área em volta. Saber onde o inimigo está vale tanto quanto um esquadrão a mais." }
+	],
+	"quotes": [
+		{ "text": "A coragem não se mede pela armadura, mas por quem continua de pé quando ela se parte.", "author": "Comissário de Cádia" },
+		{ "text": "Cada bala tem um alvo. Cada soldado, um dever. Cada mundo, um preço.", "author": "Manual do Guarda Imperial" },
+		{ "text": "Recuar não está nas nossas ordens. Nem nas nossas lendas.", "author": "Capitão dos Fuzileiros Espaciais" },
+		{ "text": "Mais grande, mais barulhento, mais vermelho. É assim que se ganha!", "author": "Mekboy Ork" },
+		{ "text": "Lutamos a mesma guerra há dez mil anos. Apenas os mortos mudam.", "author": "Vidente Eldar" },
+		{ "text": "A dor dos outros é o nosso vinho mais doce.", "author": "Arconte de Commorragh" },
+		{ "text": "Os falsos deuses do Imperador estão cegos. Os nossos veem tudo.", "author": "Senhor do Caos" },
+		{ "text": "Dormimos sessenta milhões de anos. Podemos esperar mais um pouco por vocês.", "author": "Senhor Necron" },
+		{ "text": "Um tiro preciso de longe vale por cem golpes desesperados.", "author": "Shas'el da Casta do Fogo" },
+		{ "text": "Pelo Bem Maior, até os inimigos de hoje serão os aliados de amanhã.", "author": "Etéreo Tau" },
+		{ "text": "Fé é o escudo que nenhum canhão atravessa.", "author": "Irmã de Batalha" },
+		{ "text": "O espírito da máquina está satisfeito. Agora, atire.", "author": "Tecnossacerdote" },
+		{ "text": "Quem cai lutando não é esquecido. Quem foge, nunca é lembrado.", "author": "Capelão dos Fuzileiros" },
+		{ "text": "Tanques não têm medo. Por isso há tantos deles.", "author": "Coronel de Krieg" },
+		{ "text": "A Disformidade sussurra para todos. Os fortes respondem com aço.", "author": "Bibliotecário" },
+		{ "text": "O destino é uma teia, e eu sei qual fio cortar.", "author": "Vidente Eldar" },
+		{ "text": "WAAAGH!", "author": "Todo Ork, sempre" },
+		{ "text": "A galáxia é grande demais para a paz e pequena demais para todos nós.", "author": "Inquisidor desconhecido" },
+		{ "text": "Um mundo perdido é uma lição. Dois, uma desgraça. Três, um julgamento.", "author": "Alto Comando do Segmentum" },
+		{ "text": "Silêncio no rádio. Brilho no céu. A cápsula está chegando.", "author": "Sargento de Assalto" }
+	]
+}

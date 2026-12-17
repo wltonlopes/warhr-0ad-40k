@@ -6,10 +6,10 @@
  */
 const SHOWCASE = {
 	"imperial": {
-		"units": ["support_worker", "battalion_infantry_guardsman", "battalion_infantry_grenadier", "vehicle_chimera", "vehicle_leman_russ", "aircraft_valkyrie"],
+		"units": ["member_cadian", "member_cadian", "member_kasrkin", "ogryn", "sentinel", "vehicle_leman_russ"],
 	},
 	"necron": {
-		"units": ["support_worker", "support_worker", "battalion_infantry_warrior", "battalion_infantry_immortal", "hero_necron_lord", "vehicle_monolith"],
+		"units": ["member_warrior", "member_warrior", "member_immortal", "destroyer", "tomb_spyder", "monolith"],
 	},
 	"tau": {
 		"units": ["builder", "member_fire_warrior", "member_pathfinder", "member_vespid", "member_vespid", "crisis"],
@@ -17,6 +17,15 @@ const SHOWCASE = {
 	// Facções DoW (tools/dow/factions.py): templates de units/<civ>/.
 	"eldar": {
 		"units": ["builder", "member_swooping_hawk", "member_warp_spider", "member_swooping_hawk", "member_harlequin", "member_fire_dragon"],
+	},
+	"orks": {
+		"units": ["member_boy", "member_shoota", "member_nob", "member_meganob", "killa_kan", "deff_dread"],
+	},
+	"chaos": {
+		"units": ["member_chaos_marine", "member_berserker", "member_cultist", "member_havoc", "helbrute", "defiler"],
+	},
+	"dark_eldar": {
+		"units": ["member_kabalite", "member_wych", "member_incubus", "member_trueborn", "raider", "raider"],
 	},
 	"marines": {
 		"units": ["builder", "member_assault", "member_seraphim", "member_assault", "member_seraphim", "member_tactical"],

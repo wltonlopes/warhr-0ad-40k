@@ -435,7 +435,45 @@ def roster():
 		out.write(json.dumps(data, indent="\t", ensure_ascii=False) + "\n")
 
 
+# Arte da tela de carregamento (gui/dow_loading/): capturas do próprio mod
+# (janela de 3840x2064 de tools/mars_port/showcase.sh) escolhidas à mão e
+# guardadas em refs/ui/loading/<civ>_<n>.png (refs/ não vai para o git). Corta
+# a barra da janela e as linhas de aviso do alto, centra em 16:9 e grava em
+# 2048x1024 (o conversor de texturas só aceita lados potência de 2; a tela
+# estica de volta para 16:9 ao desenhar); a interface não pode listar art/,
+# então a lista vai para gui/dow_loading/art.json.
+LOADING_SRC = os.path.join(MOD, "refs", "ui", "loading")
+LOADING_TOP = 0.135  # barra da janela + avisos do jogo, em fração da altura
+
+
+def loading_art():
+	import glob
+	import re
+	art = {}
+	for path in sorted(glob.glob(os.path.join(LOADING_SRC, "*.png"))):
+		name = os.path.basename(path)
+		m = re.match(r"([a-z_]+)_(\d+)\.png$", name)
+		if not m:
+			continue
+		img = Image.open(path).convert("RGB")
+		w, h = img.size
+		top = int(h * LOADING_TOP)
+		ch = h - top
+		cw = min(w, int(ch * 16 / 9))
+		ch = int(cw * 9 / 16)
+		x0 = (w - cw) // 2
+		img = img.crop((x0, top, x0 + cw, top + ch)).resize((2048, 1024), Image.LANCZOS)
+		save(img, "loading/" + name)
+		art.setdefault(m.group(1), []).append("dow/loading/" + name)
+	if art:
+		with open(os.path.join(MOD, "gui", "dow_loading", "art.json"), "w", encoding="utf-8") as f:
+			json.dump(art, f, indent="\t", sort_keys=True)
+			f.write("\n")
+	print("tela de carregamento: %d imagens" % sum(len(v) for v in art.values()))
+
+
 def main():
+	loading_art()
 	backgrounds()
 	chrome()
 	atlas_assets()

@@ -94,12 +94,35 @@ STRUCTURES = {
 # Prédios e o ponto de controle (não os veículos) saem com o material
 # player_trans_ao_parallax_spec.xml: além da basecolor, um mapa de oclusão
 # (AO, assado no Cycles num segundo UV, que o jogo lê em a_uv1), um normal
-# map (relevo tirado da luminância da basecolor; verde no padrão do jogo,
-# altura do parallax no alfa) e um mapa especular (metal claro e pouco
-# saturado brilha, pedra e tinta não). Tudo em 1024, ao lado da textura:
-# <nome>_norm.png, <nome>_spec.png e ao/<nome>.png.
-MAPS_SIZE = 1024
-AO_SAMPLES = 96
+# map (relevo tirado da luminância da basecolor em duas escalas, fina e
+# média, com uma máscara que tira o relevo das áreas de pintura lisa; verde
+# no padrão do jogo, altura do parallax no alfa) e um mapa especular (metal
+# claro e pouco saturado brilha, pedra e tinta não). Especular em MAPS_SIZE,
+# normal em NORM_SIZE, o AO em AO_SIZE, ao lado da textura: <nome>_norm.png,
+# <nome>_spec.png e ao/<nome>.png.
+MAPS_SIZE = 2048
+NORM_SIZE = 512  # o normal map é calculado em MAPS_SIZE e reduzido (média 4x4) para caber no repositório
+AO_SIZE = 2048
+AO_SAMPLES = 160
+AO_MARGIN = 12
+
+# Limpeza da malha do Tripo antes do sombreamento: junta vértices repetidos
+# (distância em metros, já na escala do jogo), apaga faces degeneradas e
+# peças soltas e vira para fora as normais invertidas.
+MERGE_DIST = 0.002
+
+# Sombreamento suave por ângulo (o "Shade Auto Smooth" do Blender) nos prédios
+# e no ponto de controle: o OBJ do Tripo traz normais suaves em tudo (as quinas
+# ficam arredondadas, borradas); sem elas, faces que se encontram em menos de
+# SMOOTH_ANGLE graus são suavizadas e as quinas mais vivas que isso ficam
+# marcadas (o usuário testou 30 e 50 graus: ambos ficam melhores).
+SMOOTH_ANGLE = 50
+
+# Depois do smooth, normais ponderadas pela área das faces (modificador
+# Weighted Normal, na exportação): as faces grandes mandam, então
+# paredes e placas ficam planas de fato, sem os degradês de sombra da malha
+# irregular, e as quinas marcadas pelo ângulo continuam marcadas.
+WEIGHTED_NORMAL_WEIGHT = 100
 
 
 def write_png(path, arr):
@@ -134,8 +157,20 @@ def blur(a, r):
 	return a
 
 
+def shrink_normal(a, size):
+	"""Reduz um normal map (RGB = normal, A = altura) pela média de blocos e renormaliza."""
+	f = a.shape[0] // size
+	if f <= 1:
+		return a
+	a = a.reshape(size, f, size, f, a.shape[2]).mean(axis=(1, 3))
+	n = a[..., :3] * 2 - 1
+	n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-6)
+	return np.dstack((n * 0.5 + 0.5, a[..., 3:]))
+
+
 def surface_maps(base_png, norm_png, spec_png):
 	img = bpy.data.images.load(base_png, check_existing=False)
+	img.colorspace_settings.name = "Non-Color"  # antes de ampliar: trocar depois recarrega do disco (volta a 1024)
 	if tuple(img.size) != (MAPS_SIZE, MAPS_SIZE):
 		img.scale(MAPS_SIZE, MAPS_SIZE)
 	rgb = pixels(img)[..., :3]
@@ -151,23 +186,34 @@ def surface_maps(base_png, norm_png, spec_png):
 		fill = np.where(mask > 0, fill, np.where(w > 1e-3, est, fill))
 		mask = np.maximum(mask, (w > 1e-3).astype(np.float32))
 	lum_f = fill
-	# Relevo: detalhe fino (raio 1) mais forma larga (raio 5), sem o tom geral.
-	fine = blur(lum_f, 1)
-	broad = blur(lum_f, 5)
-	height = fine * 0.6 + broad * 0.4 - blur(lum_f, 24)
+	# Raios proporcionais ao tamanho (valores pensados para 1024).
+	sc = MAPS_SIZE / 1024.0
+	R = lambda r: max(1, int(round(r * sc)))
+	# Máscara de pintura lisa: onde a cor quase não varia em volta (desvio
+	# local pequeno em relação ao brilho), não há relevo a mostrar.
+	mean = blur(lum_f, R(3))
+	dev = np.sqrt(np.maximum(blur(lum_f * lum_f, R(3)) - mean * mean, 0)) / np.maximum(mean, 0.05)
+	detail = np.clip((dev - 0.02) / 0.06, 0, 1)
+	detail = blur(detail, R(2))
+	# Relevo em duas escalas: fino (riscos, rebites, bordas de placa) e
+	# médio (painéis, volumes), sem o tom geral.
+	fine = blur(lum_f, R(0.75)) - blur(lum_f, R(3))
+	medium = blur(lum_f, R(3)) - blur(lum_f, R(16))
+	relief = (fine * 0.55 + medium * 0.45) * (0.15 + 0.85 * detail)
+	height = relief + 0.5 * (blur(lum_f, R(16)) - blur(lum_f, R(40)))
 	lo, hi = np.percentile(height, (2, 98))
 	height = np.clip((height - lo) / max(hi - lo, 1e-4), 0, 1)
-	dy, dx = np.gradient(fine * 0.7 + broad * 0.3)
-	k = 6.0 / max(np.percentile(lum_f, 95), 0.1)  # texturas escuras do Tripo: relevo pela variação relativa
+	dy, dx = np.gradient(relief)
+	k = 9.0 * sc / max(np.percentile(lum_f, 95), 0.1)  # texturas escuras do Tripo: relevo pela variação relativa
 	n = np.dstack((-dx * k, dy * k, np.ones_like(dx)))  # verde invertido: o shader do jogo desfaz (y = -y)
 	n /= np.linalg.norm(n, axis=2, keepdims=True)
-	write_png(norm_png, np.dstack((n * 0.5 + 0.5, height)))
+	write_png(norm_png, shrink_normal(np.dstack((n * 0.5 + 0.5, height)), NORM_SIZE))
 	# Especular: claro e pouco saturado (metal, vidro) brilha; cores fortes e
 	# escuros, não. Brilho relativo ao da própria textura.
 	rel = lum / max(np.percentile(lum, 97), 0.1)
 	sat = (rgb.max(axis=2) - rgb.min(axis=2)) / np.maximum(rgb.max(axis=2), 0.05)
 	spec = np.clip((rel - 0.25) / 0.75, 0, 1) ** 1.4 * np.clip(1.15 - sat * 1.6, 0, 1) * 0.7 + 0.04
-	write_png(spec_png, np.repeat(blur(spec, 1)[..., None], 3, axis=2))
+	write_png(spec_png, np.repeat(blur(spec, R(0.75))[..., None], 3, axis=2))
 
 
 def bake_ao(o, size, ao_png):
@@ -192,7 +238,7 @@ def bake_ao(o, size, ao_png):
 	if scene.world is None:
 		scene.world = bpy.data.worlds.new("w")
 	scene.world.light_settings.distance = max(2.5, size * 0.12)
-	img = bpy.data.images.new("ao", MAPS_SIZE, MAPS_SIZE, alpha=False, float_buffer=True)
+	img = bpy.data.images.new("ao", AO_SIZE, AO_SIZE, alpha=False, float_buffer=True)
 	img.colorspace_settings.name = "Non-Color"
 	mat = o.active_material or bpy.data.materials.new("m")
 	if not o.data.materials:
@@ -205,16 +251,55 @@ def bake_ao(o, size, ao_png):
 	bpy.ops.object.select_all(action="DESELECT")
 	o.select_set(True)
 	bpy.context.view_layer.objects.active = o
-	bpy.ops.object.bake(type="AO", uv_layer="ao", margin=6, use_clear=True)
+	bpy.ops.object.bake(type="AO", uv_layer="ao", margin=AO_MARGIN, use_clear=True)
 	ao = pixels(img)[..., 0]
 	# Clareia um pouco (o AO só escurece a luz ambiente) e suaviza o ruído.
-	ao = np.clip(0.18 + 0.82 * blur(ao, 1), 0, 1)
+	ao = np.clip(0.18 + 0.82 * blur(ao, max(1, AO_SIZE // 1024)), 0, 1)
 	write_png(ao_png, np.repeat(ao[..., None], 3, axis=2))
 	for m in o.data.materials:
 		m.node_tree.nodes.remove(m.node_tree.nodes.active)
 	bpy.data.objects.remove(ground)
 	mesh.uv_layers.active = base_uv
 	o.select_set(True)
+
+
+def clean_mesh(o):
+	"""Junta vértices repetidos, apaga faces degeneradas e peças soltas, normais para fora."""
+	# bmesh, não os operadores do modo de edição: depois deles o Cycles cai
+	# ao assar o AO.
+	import bmesh
+	before = (len(o.data.vertices), len(o.data.polygons))
+	bm = bmesh.new()
+	bm.from_mesh(o.data)
+	bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=MERGE_DIST)
+	bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=MERGE_DIST * 0.5)
+	bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+	bmesh.ops.delete(bm, geom=[e for e in bm.edges if not e.link_faces], context="EDGES")
+	bm.faces.ensure_lookup_table()
+	old = [f.normal.copy() for f in bm.faces]
+	bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+	flipped = sum(1 for f, n in zip(bm.faces, old) if f.normal.dot(n) < 0)
+	bm.to_mesh(o.data)
+	bm.free()
+	o.data.update()
+	print("  limpeza: %d -> %d vértices, %d -> %d faces, %d viradas para fora" % (before[0], len(o.data.vertices), before[1], len(o.data.polygons), flipped), flush=True)
+
+
+def shade_hard_surface(o):
+	"""Normais do Tripo fora, limpeza e smooth por ângulo."""
+	if o.data.has_custom_normals:
+		bpy.ops.mesh.customdata_custom_splitnormals_clear()
+	clean_mesh(o)
+	bpy.ops.object.shade_smooth_by_angle(angle=math.radians(SMOOTH_ANGLE), keep_sharp_edges=True)
+
+
+def weighted_normals(o):
+	"""Modificador Weighted Normal, aplicado na exportação. Vai depois do AO:
+	o Cycles cai ao assar malhas com normais próprias (custom normals)."""
+	mod = o.modifiers.new("weighted", "WEIGHTED_NORMAL")
+	mod.mode = "FACE_AREA"
+	mod.weight = WEIGHTED_NORMAL_WEIGHT
+	mod.keep_sharp = True
 
 
 def build(name, folder):
@@ -242,6 +327,8 @@ def build(name, folder):
 		v.co = (v.co - shift) * k - Vector((0, 0, sink))
 	o.data.update()
 	o.name = out
+	if cat != "vehicle":
+		shade_hard_surface(o)
 	# Textura: PNG ao lado das outras do mod; o material aponta para ela.
 	tex_rel = "%s/%s/%s.png" % (cat, civ, out)
 	tex_abs = os.path.join(MOD, "art/textures/skins", tex_rel)
@@ -260,6 +347,8 @@ def build(name, folder):
 		skins = os.path.join(MOD, "art/textures/skins")
 		surface_maps(tex_abs, os.path.join(skins, maps["norm"]), os.path.join(skins, maps["spec"]))
 		bake_ao(o, size, os.path.join(skins, maps["ao"]))
+	if cat != "vehicle":
+		weighted_normals(o)
 	mesh_rel = "%s/%s/%s.dae" % (cat, civ, out)
 	mesh_abs = os.path.join(MOD, "art/meshes", mesh_rel)
 	os.makedirs(os.path.dirname(mesh_abs), exist_ok=True)
