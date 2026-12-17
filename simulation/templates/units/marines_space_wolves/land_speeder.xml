@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Land Speeder: Veículo antigravitacional de ataque rápido: bolter pesado contra infantaria. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Bolter pesado e multimelta</AttackName>
+      <Damage>
+        <Pierce>14</Pierce>
+        <Crush>4</Crush>
+      </Damage>
+      <MaxRange>70</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>600</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>280</Speed>
+        <Spread>2.2</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>3</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>180</requisition>
+      <energy>80</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>800</Max>
+  </Health>
+  <Identity>
+    <Civ>marines_space_wolves</Civ>
+    <GenericName>Land Speeder</GenericName>
+    <SpecificName>Space Wolves</SpecificName>
+    <Tooltip>Veículo antigravitacional de ataque rápido: bolter pesado contra infantaria.</Tooltip>
+    <Icon>units/marines/land_speeder.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Tank</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>8</Hack>
+        <Pierce>10</Pierce>
+        <Crush>6</Crush>
+        <Fire>6</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/marine/select.xml</select>
+      <order_walk>voice/w40k/marine/walk.xml</order_walk>
+      <order_garrison>voice/w40k/marine/walk.xml</order_garrison>
+      <order_attack>voice/w40k/marine/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/marine/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/machine_gun.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>18.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>vehicle/chapters/space_wolves/land_speeder.xml</Actor>
+  </VisualActor>
+</Entity>

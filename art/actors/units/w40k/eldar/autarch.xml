@@ -6,6 +6,9 @@
 	<group>
 		<variant file="biped/rt/eldar_aspect_warrior/assault_rifle/relax_1.xml">
 			<mesh>skeletal/eldar/eldar_aspect_warrior.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_eldar_fusion_gun.xml" attachpoint="weapon_R"/>
+			</props>
 			<textures>
 				<texture file="skeletal/w40k/eldar_autarch.png" name="baseTex"/>
 			</textures>

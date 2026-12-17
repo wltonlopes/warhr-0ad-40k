@@ -113,11 +113,13 @@ TRIPO = {
 	"units/w40k/tau/drone.xml", "units/w40k/tau/battlesuit.xml", "units/w40k/tau/shaso.xml",
 	"units/w40k/tau/pathfinder.xml", "units/w40k/tau/crisis.xml",
 	"units/w40k/orks/boy.xml", "units/w40k/orks/shoota.xml", "units/w40k/orks/burna.xml", "units/w40k/orks/grot.xml",
-	"units/w40k/orks/ork_nob.xml", "units/w40k/orks/nob.xml", "units/w40k/orks/warboss.xml", "units/w40k/orks/deff_dread.xml",
+	"units/w40k/orks/ork_nob.xml", "units/w40k/orks/nob.xml", "units/w40k/orks/warboss.xml",
 	"units/w40k/orks/mad_doc.xml", "units/w40k/orks/killa_kan.xml",
 	"units/w40k/eldar/guardian.xml", "units/w40k/eldar/dire_avenger.xml", "units/w40k/eldar/banshee.xml", "units/w40k/eldar/scorpion.xml",
 	"units/w40k/eldar/fire_dragon.xml", "units/w40k/eldar/reaper.xml", "units/w40k/eldar/autarch.xml", "units/w40k/eldar/wraithlord.xml",
 	"units/w40k/chaos/daemon.xml", "units/w40k/chaos/daemon_prince.xml", "units/w40k/chaos/defiler.xml",
+	"units/w40k/chaos/havoc.xml", "units/w40k/chaos/possessed.xml", "units/w40k/chaos/horror.xml", "units/w40k/chaos/obliterator.xml",
+	"units/w40k/chaos/lord.xml", "units/w40k/chaos/sorcerer.xml", "units/w40k/eldar/swooping_hawk.xml", "units/w40k/eldar/warp_spider.xml",
 	"units/w40k/dark_eldar/chaos_carriage.xml",
 	# Lote 6: comissário, tecnossacerdote, cultista, fuzileiro do Caos, guerreiro,
 	# senhor e senhor supremo Necron, destruidor Skorpekh.
@@ -359,8 +361,6 @@ FACTIONS["orks"] = dict(
 		wartrak=U("Wartrak", "vehicle/orks/wartrak.xml", "units/orks/wartrak.png", 700, (8, 10, 6), 17.0,
 			R("Lança-rokkits", 70, 2400, ammo="rocket", snd="cannon", splash=(3, {"Crush": 10}), vs=AT, Pierce=30, Crush=20), kind="vehicle",
 			desc="Moto de lagartas com lança-rokkits: rápida, frágil e boa caçadora de veículos."),
-		deff_dread=U("Deff Dread", "units/w40k/orks/deff_dread.xml", "orks_veh/r3c1.png", 1600, A_WALKER, 8.5,
-			R("Big shootas", 65, 300, ammo="heavy", snd="bolt", Pierce=10), M("Garras", 1500, rng=6, vs=AT, Hack=50, Crush=40), kind="walker"),
 		looted_wagon=U("Tanque Saqueado", "vehicle/orks/looted_tank.xml", "units/orks/looted_tank.png", 2800, A_TANK, 8.5,
 			R("Kannon", 90, 4200, ammo="cannon", snd="cannon", splash=(6, {"Crush": 35}), vs=AT, minr=8, Pierce=25, Crush=50),
 			kind="vehicle", desc="Tanque imperial roubado e 'melhorado' com chapas, espigões e um kannon ainda maior."),
@@ -379,7 +379,7 @@ FACTIONS["orks"] = dict(
 		squad_meganobz=S("Meganobz", "Mega-armadura e garras de força.", [("meganob", 4)], 2, (520, 260), (200, 90), tier=3, profile="defense"),
 	),
 	vehicles=dict(wartrak=V("wartrak", (140, 60), tier=1, pop=3, time=25), killa_kan=V("killa_kan", (180, 100), tier=2, pop=3, time=30),
-		deff_dread=V("deff_dread", (280, 160), tier=2, pop=5), looted_wagon=V("looted_wagon", (380, 280), tier=2, pop=6),
+		looted_wagon=V("looted_wagon", (380, 280), tier=2, pop=6),
 		squigoth=V("squigoth", (450, 220), tier=3, pop=8, time=55)),
 	heroes=dict(warboss=dict(cost=(320, 40), at="hq", tier=1), mad_doc=dict(cost=(220, 60), at="barracks", tier=2)),
 	# Aeronave própria (gen_civs.aircraft): weapon = (args de ranged, munição de gen_civs, kwargs).
@@ -589,25 +589,46 @@ FACTIONS["chaos"] = dict(
 			R("Fuzil laser", 60, 1300, Pierce=8), M("Faca", 900, Hack=8)),
 		chaos_marine=U("Fuzileiro do Caos", "units/w40k/chaos/chaos_marine.xml", "chaos/r0c1.png", 420, A_MARINE, 10.5,
 			R("Bolter", 70, 800, ammo="bolt", snd="bolt", Pierce=20, Crush=5), M("Coronhada", 1000, Hack=18, Crush=8)),
-		havoc=U("Havoc", "units/w40k/chaos/chaos_marine.xml", "chaos/r0c2.png", 430, A_MARINE, 9.5,
+		havoc=U("Havoc", "units/w40k/chaos/havoc.xml", "chaos/r0c2.png", 430, A_MARINE, 9.5,
 			R("Lança-mísseis", 95, 3200, ammo="rocket", snd="cannon", splash=(4, {"Crush": 15}), vs=AT, minr=6, Pierce=45, Crush=30)),
 		berserker=U("Berserker de Khorne", "units/w40k/chaos/berserker.xml", "khorne/r0c1.png", 480, A_MARINE, 13.5,
 			R("Pistola bolt", 35, 1000, ammo="bolt", snd="bolt", Pierce=14, Crush=4), M("Machado-serra", 900, Hack=55, Pierce=8),
 			desc="Corre atirando com a pistola bolt e chega no machado-serra.", charge=(1000, 8)),
-		chaos_terminator=U("Exterminador do Caos", "units/w40k/chaos/chaos_terminator.xml", "chaos/r1c2.png", 980, A_TERM, 8.5,
-			R("Bolter combinado", 75, 500, ammo="bolt", snd="bolt", Pierce=30, Crush=10), M("Garra relâmpago", 1300, Hack=60, Crush=20)),
-		lord=U("Senhor do Caos", "units/w40k/chaos/chaos_terminator.xml", "chaos/r1c1.png", 2000, A_TERM, 9.5,
-			R("Bolter combinado", 75, 450, ammo="bolt", snd="bolt", Pierce=30, Crush=10), M("Espada demoníaca", 1100, Hack=90, Crush=20),
-			desc="Herói: campeão dos Deuses Sombrios."),
+		# Lote do Caos (modelos Tripo do usuário): Possuídos, Horrores, Obliteradores
+		# (no lugar dos Exterminadores do Caos), Senhor, Feiticeiro, Devorador de Sangue,
+		# Príncipe-Demônio alado, Profanador, Predator, Rhino e Hell Talon.
+		possessed=U("Possuído", "units/w40k/chaos/possessed.xml", "units/chaos/chaos_possessed_t.png", 620, A_MARINE, 13.0, None,
+			M("Garras mutantes", 850, Hack=50, Pierce=10), desc="Fuzileiro tomado por um demônio: rápido e brutal no corpo a corpo.", regen=2),
+		horror=U("Horror Rosa", "units/w40k/chaos/horror.xml", "units/chaos/chaos_horror_t.png", 200, A_LIGHT, 10.0,
+			R("Fogo da Disformidade", 30, 700, ammo="flame", snd="flame", splash=(5, {"Fire": 10}), Fire=16), M("Garras", 800, Hack=9),
+			desc="Demônio de Tzeentch: cospe o fogo da disformidade em leque."),
+		obliterator=U("Obliterador", "units/w40k/chaos/obliterator.xml", "units/chaos/chaos_obliterator_t.png", 1100, A_TERM, 8.0,
+			R("Canhão-braço", 80, 600, ammo="heavy", snd="bolt", splash=(3, {"Crush": 10}), vs=AT, Pierce=30, Crush=15),
+			M("Garras de força", 1400, rng=5.5, Hack=60, Crush=40), desc="Fuzileiro fundido ao vírus tecnológico: as armas brotam da carne."),
+		lord=U("Senhor do Caos", "units/w40k/chaos/lord.xml", "units/chaos/chaos_lord_t.png", 2000, A_TERM, 10.0,
+			R("Pistola bolt", 40, 1000, ammo="bolt", snd="bolt", Pierce=16, Crush=4), M("Machado demoníaco", 1100, Hack=90, Crush=20),
+			desc="Herói: campeão dos Deuses Sombrios. Corre atirando com a pistola bolt e chega no machado demoníaco.", charge=(1000, 8)),
+		sorcerer=U("Feiticeiro do Caos", "units/w40k/chaos/sorcerer.xml", "units/chaos/chaos_sorcerer_t.png", 1600, A_TERM, 10.5,
+			R("Raio da disformidade", 55, 1800, ammo="pulse_heavy", snd="rail", splash=(4, {"Fire": 15}), Fire=40, Crush=15),
+			M("Cajado de força", 900, Hack=40, Crush=15), desc="Herói: sacerdote sombrio. Raios da disformidade de longe, cajado de força de perto."),
 		helbrute=U("Brutamontes Infernal", "units/w40k/chaos/helbrute.xml", "chaos/r3c0.png", 2100, A_WALKER, 8.0,
 			R("Multimelta", 45, 2200, ammo="pulse_heavy", snd="rail", vs=AT, Pierce=80), M("Punho", 1700, rng=6, splash=(4, {"Crush": 30}), Crush=70),
 			kind="walker"),
-		defiler=U("Profanador", "units/w40k/chaos/defiler.xml", "chaos/r3c3.png", 2600, A_HEAVY, 7.5,
+		chaos_rhino=U("Rhino do Caos", "vehicle/chaos/chaos_rhino.xml", "units/chaos/chaos_rhino.png", 1800, A_TANK, 12.0,
+			R("Bolter combinado", 75, 500, ammo="bolt", snd="bolt", Pierce=22, Crush=6), kind="vehicle",
+			desc="Transporte blindado: leva um esquadrão inteiro para a linha de frente."),
+		chaos_predator=U("Predator do Caos", "vehicle/chaos/chaos_predator.xml", "units/chaos/chaos_predator.png", 2600, A_TANK, 9.0,
+			R("Autocanhão e canhões laser", 90, 2500, ammo="cannon", snd="cannon", splash=(4, {"Crush": 20}), vs=AT, Pierce=40, Crush=50),
+			kind="vehicle", desc="Tanque de apoio das Legiões Traidoras."),
+		defiler=U("Profanador", "units/w40k/chaos/defiler.xml", "units/chaos/chaos_defiler.png", 2600, A_HEAVY, 7.5,
 			R("Canhão de batalha", 100, 4200, ammo="cannon", snd="cannon", splash=(6, {"Crush": 35}), vs=AT, minr=10, Pierce=40, Crush=80),
 			M("Garras", 1600, rng=7, Hack=60, Crush=40), kind="walker"),
-		daemon_prince=U("Príncipe-Demônio", "units/w40k/chaos/daemon_prince.xml", "chaos/r1c3.png", 6000, (22, 24, 10), 9.5, None,
-			M("Garras demoníacas", 1500, rng=6, splash=(4, {"Crush": 30}), vs=AT, Hack=90, Crush=60), kind="walker",
-			desc="O campeão ascendido: a unidade suprema do Caos."),
+		daemon_prince=U("Príncipe-Demônio", "units/w40k/chaos/daemon_prince.xml", "units/chaos/chaos_daemon_prince_t.png", 4500, (22, 24, 10), 10.5, None,
+			M("Espada demoníaca", 1300, rng=6, splash=(4, {"Crush": 25}), vs=AT, Hack=90, Crush=50), kind="walker",
+			desc="Herói: o campeão ascendido, de asas e espada demoníaca."),
+		bloodthirster=U("Devorador de Sangue", "units/w40k/chaos/daemon.xml", "units/chaos/chaos_bloodthirster_t.png", 6500, (22, 24, 10), 10.0, None,
+			M("Machado de Khorne", 1500, rng=7, splash=(5, {"Crush": 35}), vs=AT, Hack=110, Crush=60), kind="walker",
+			desc="Demônio maior de Khorne: a unidade suprema do Caos."),
 	),
 	squads=dict(
 		squad_cultists=S("Bando de Cultistas", "Fanáticos baratos com fuzis laser roubados. Cresce até dez.",
@@ -615,12 +636,24 @@ FACTIONS["chaos"] = dict(
 		squad_marines=S("Fuzileiros do Caos", "Traidores de dez mil anos; o Havoc leva o lança-mísseis.",
 			[("chaos_marine", 6), ("havoc", 2)], 4, (320, 0), (65, 0), tier=1),
 		squad_berserkers=S("Berserkers de Khorne", "Sangue para o Deus do Sangue!", [("berserker", 6)], 3, (380, 100), (90, 20), tier=2),
-		squad_terminators=S("Exterminadores do Caos", "Veteranos da Longa Guerra.", [("chaos_terminator", 5)], 3, (620, 300), (190, 80), tier=3,
-			profile="defense", time=40),
+		squad_possessed=S("Possuídos", "Fuzileiros tomados por demônios: garras, tentáculos e regeneração.", [("possessed", 5)], 3, (420, 120),
+			(100, 25), tier=2),
+		squad_horrors=S("Horrores Rosados", "Demônios de Tzeentch que cospem o fogo da disformidade. Cresce até oito.", [("horror", 8)], 4, (240, 80),
+			(30, 10), tier=1, profile="skirmisher"),
+		squad_obliterators=S("Obliteradores", "Fuzileiros fundidos ao vírus tecnológico: canhões-braço contra tudo o que se mexe.",
+			[("obliterator", 4)], 2, (620, 300), (220, 90), tier=3, profile="defense", time=40),
 	),
-	vehicles=dict(helbrute=V("helbrute", (320, 220), tier=2, pop=5), defiler=V("defiler", (440, 340), tier=3, pop=7)),
-	heroes=dict(lord=dict(cost=(300, 60), at="hq", tier=1)),
-	relic=dict(daemon_prince=V("daemon_prince", (900, 650), at="fortress", tier=3, pop=12, time=90)),
+	vehicles=dict(chaos_rhino=V("chaos_rhino", (200, 60), tier=1, pop=3, time=25, garrison=8), helbrute=V("helbrute", (320, 220), tier=2, pop=5),
+		chaos_predator=V("chaos_predator", (380, 300), tier=2, pop=6), defiler=V("defiler", (440, 340), tier=3, pop=7)),
+	heroes=dict(lord=dict(cost=(300, 60), at="hq", tier=1), sorcerer=dict(cost=(280, 100), at="barracks", tier=2),
+		daemon_prince=dict(cost=(700, 500), at="arsenal", tier=3)),
+	# Aeronave própria (modelo Tripo do usuário, hell_talon.zip).
+	own_aircraft=dict(aircraft_hell_talon=dict(model="hell_talon", generic="Caça", specific="Hell Talon",
+		comment="Hell Talon: caça-bombardeiro do Caos (modelo Tripo do usuário). Autocanhões e bombas infernais.",
+		tooltip="Caça do Caos (Nível 3): metralha a infantaria e despeja bombas infernais nos blindados.",
+		cost=(220, 330, 5, 45), hp=700, phase="phase_city", at="stable",
+		weapon=(("Autocanhões e bombas infernais", 24, 32, 70, 1000, "Human Vehicle"), "ROCKET", dict(splash=(4, 8, 14))))),
+	relic=dict(bloodthirster=V("bloodthirster", (900, 650), at="fortress", tier=3, pop=12, time=90)),
 	builder="heretic",
 	powers=dict(arsenal=[("sandstorm", 230, "special/dow/powers/chaos_warp_storm", "Tempestade Disforme",
 		"A Disformidade transborda no ponto escolhido: uma tempestade púrpura vai à deriva, e os raios profanos só atingem os inimigos.", None, None, "warp_storm")],
@@ -800,7 +833,7 @@ VOICES = {
 		commissar="commissar", sentinel="guard_crew", knight="knight", heavy_knight="knight", vehicles="guard_crew"),
 	"marines": dict(_="marine", terminator="marine_elite", captain="marine_elite", dreadnought="dreadnought", predator="marine_crew",
 		chaplain="chaplain", librarian="librarian", sister="sister", seraphim="sister"),
-	"orks": dict(_="ork", grot="grot", nob="ork_boss", meganob="ork_boss", warboss="ork_boss", deff_dread="ork_machine",
+	"orks": dict(_="ork", grot="grot", nob="ork_boss", meganob="ork_boss", warboss="ork_boss",
 		looted_wagon="ork_machine",
 		mad_doc="painboy", squigoth="ork_boss", killa_kan="ork_machine", wartrak="ork_machine", vehicles="ork_machine"),
 	"eldar": dict(_="eldar_{phenotype}", bonesinger="eldar_female", banshee="banshee", scorpion="eldar_male", fire_dragon="eldar_male",
@@ -808,13 +841,26 @@ VOICES = {
 	"dark_eldar": dict(_="dark_eldar_{phenotype}", slave="slave", wych="wych", incubus="dark_eldar_male", archon="dark_eldar_male",
 		raider="dark_eldar_male"),
 	"chaos": dict(_="chaos", heretic="cultist", cultist="cultist", berserker="berserker", helbrute="daemon", defiler="daemon",
-		daemon_prince="daemon"),
+		daemon_prince="daemon", bloodthirster="daemon", possessed="daemon", horror="daemon"),
 	"necron": dict(_="necron", scarab="scarab", lord="necron_lord", monolith="necron_lord", flayed="flayed", void_dragon="ctan"),
 	"tau": dict(_="tau_{phenotype}", drone="drone", kroot="kroot", vespid="vespid", commander="tau_suit", crisis="tau_suit",
 		battlesuit="tau_suit", walker_tank="tau_suit", shaso="tau_suit"),
 }
 
 ORDER = ["imperial", "marines", "orks", "eldar", "dark_eldar", "chaos", "necron", "tau"]
+
+# Capítulos dos Space Marines (subfacções; tools/dow/chapters.py): civs
+# marines_<capítulo> logo depois dos Ultramarines.
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import chapters as CHAPTERS  # noqa: E402
+CHAPTERS.derive(FACTIONS, VOICES, ORDER)
+
+
+def base(civ):
+	"""Civ de origem (os capítulos usam as tabelas dos Ultramarines)."""
+	return FACTIONS[civ].get("parent", civ)
 
 # Funções das estruturas (papel -> modelo padrão do kit e regras).
 ROLES = ["hq", "barracks", "generator", "thermo", "armory", "stable", "arsenal", "turret", "at_turret", "fortress"]

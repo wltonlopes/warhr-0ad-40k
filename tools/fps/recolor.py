@@ -85,7 +85,6 @@ recolor("necron/necron_lord.png", "necron_overlord.png", [((0.2, 0.45, 0.3), (0.
 recolor("tau/tau_battlesuit.png", "tau_shaso.png", [], tint=(90, 120, 160, 0.5))
 
 # ---- Orks ----
-recolor("imperial/imperial_battle_mech.png", "ork_deff_dread.png", [(BLUE, (0.12, 0.9, 0.9))], tint=(150, 110, 50, 0.55))
 # Modelo Ork (Tripo, tools/rig/rig_infantry.py): armadura vermelha dos Evil
 # Sunz no original; cores de clã para os garotos e os meganobs.
 recolor("orks/ork_boy.png", "ork_boy_goff.png", [(RED, (0.0, 0.05, 0.35))])

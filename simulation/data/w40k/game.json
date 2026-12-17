@@ -2313,12 +2313,44 @@
 					"name": "Exterminador do Caos",
 					"template": "units/w40k/chaos/chaos_terminator"
 				},
+				"havoc": {
+					"name": "Havoc",
+					"template": "units/w40k/chaos/havoc"
+				},
+				"possessed": {
+					"name": "Possuído",
+					"template": "units/w40k/chaos/possessed"
+				},
+				"sorcerer": {
+					"name": "Feiticeiro do Caos",
+					"template": "units/w40k/chaos/sorcerer"
+				},
+				"horror": {
+					"name": "Horror Rosa",
+					"template": "units/w40k/chaos/horror"
+				},
+				"obliterator": {
+					"name": "Obliterador",
+					"template": "units/w40k/chaos/obliterator"
+				},
+				"lord": {
+					"name": "Senhor do Caos",
+					"template": "units/w40k/chaos/lord"
+				},
+				"chaos_predator": {
+					"name": "Predator do Caos",
+					"template": "units/w40k/chaos/chaos_predator"
+				},
+				"chaos_rhino": {
+					"name": "Rhino do Caos",
+					"template": "units/w40k/chaos/chaos_rhino"
+				},
 				"zombie": {
 					"name": "Zumbi da Peste",
 					"template": "units/w40k/chaos/zombie"
 				},
 				"daemon": {
-					"name": "Demônio Maior",
+					"name": "Devorador de Sangue",
 					"template": "units/w40k/chaos/daemon"
 				},
 				"helbrute": {
@@ -2341,13 +2373,17 @@
 				],
 				"melee": [
 					"units/w40k/chaos/zombie",
-					"units/w40k/chaos/berserker"
+					"units/w40k/chaos/berserker",
+					"units/w40k/chaos/possessed",
+					"units/w40k/chaos/horror"
 				],
 				"heavy": [
-					"units/w40k/chaos/chaos_marine"
+					"units/w40k/chaos/havoc"
 				],
 				"elite": [
-					"units/w40k/chaos/chaos_terminator"
+					"units/w40k/chaos/obliterator",
+					"units/w40k/chaos/chaos_terminator",
+					"units/w40k/chaos/sorcerer"
 				],
 				"monster": [
 					"units/w40k/chaos/daemon"
@@ -2359,7 +2395,9 @@
 					"units/w40k/chaos/defiler"
 				],
 				"vehicle": [
-					"units/w40k/chaos/defiler"
+					"units/w40k/chaos/defiler",
+					"units/w40k/chaos/chaos_predator",
+					"units/w40k/chaos/chaos_rhino"
 				],
 				"boss": [
 					"units/w40k/chaos/daemon_prince"
@@ -2513,9 +2551,9 @@
 			"roleNames": {
 				"line": "Cultista",
 				"melee": "Zumbi da Peste",
-				"heavy": "Fuzileiro do Caos",
-				"elite": "Exterminador do Caos",
-				"monster": "Demônio Maior",
+				"heavy": "Havoc",
+				"elite": "Obliterador",
+				"monster": "Devorador de Sangue",
 				"walker": "Brutamontes Infernal",
 				"heavy_walker": "Profanador",
 				"vehicle": "Profanador",
@@ -2841,10 +2879,6 @@
 					"name": "Killa Kan",
 					"template": "units/w40k/orks/killa_kan"
 				},
-				"deff_dread": {
-					"name": "Deff Dread",
-					"template": "units/w40k/orks/deff_dread"
-				},
 				"looted_wagon": {
 					"name": "Vagão Saqueado",
 					"template": "units/w40k/orks/looted_wagon"
@@ -2876,10 +2910,10 @@
 					"units/w40k/orks/nob"
 				],
 				"walker": [
-					"units/w40k/orks/deff_dread"
+					"units/w40k/orks/killa_kan"
 				],
 				"heavy_walker": [
-					"units/w40k/orks/deff_dread"
+					"units/w40k/orks/killa_kan"
 				],
 				"vehicle": [
 					"units/w40k/orks/looted_wagon"
@@ -3052,8 +3086,8 @@
 				"heavy": "Garoto Burna",
 				"elite": "Meganob",
 				"monster": "Meganob",
-				"walker": "Deff Dread",
-				"heavy_walker": "Deff Dread",
+				"walker": "Killa Kan",
+				"heavy_walker": "Killa Kan",
 				"vehicle": "Vagão Saqueado",
 				"boss": "Chefão de Guerra Ork"
 			},

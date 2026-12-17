@@ -89,6 +89,6 @@
     <Range>80</Range>
   </Vision>
   <VisualActor>
-    <Actor>units/w40k/chaos/chaos_marine.xml</Actor>
+    <Actor>units/w40k/chaos/havoc.xml</Actor>
   </VisualActor>
 </Entity>

@@ -40,8 +40,11 @@
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">
+      units/chaos/chaos_rhino
       units/chaos/helbrute
+      units/chaos/chaos_predator
       units/chaos/defiler
+      units/chaos/aircraft_hell_talon
     </Entities>
   </Trainer>
   <Population>

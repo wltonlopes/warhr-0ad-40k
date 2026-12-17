@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reator de Plasma (generator) -->
+<Entity parent="structures/rome/field">
+  <Cost>
+    <BuildTime>30</BuildTime>
+    <Resources replace="">
+      <requisition>80</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="17.0" depth="11.5"/>
+    <Height>6.5</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="15.0" depth="9.5"/>
+  </Obstruction>
+  <Health>
+    <Max>900</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+    <Category>Field</Category>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>marines_space_wolves</Civ>
+    <GenericName>Reator de Plasma</GenericName>
+    <SpecificName>Space Wolves</SpecificName>
+    <Tooltip>Gera 1 de Energia por segundo. Limite de 4, mais 2 por Quartel-General.</Tooltip>
+    <Icon>emblems/emblem_marines_space_wolves.png</Icon>
+    <Classes datatype="tokens">DowGenerator</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <ResourceSupply disable=""/>
+  <ResourceTrickle>
+    <Rates>
+      <energy>1.0</energy>
+    </Rates>
+    <Interval>1000</Interval>
+  </ResourceTrickle>
+  <StatusBars>
+    <HeightOffset>9.5</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/marines_space_wolves/generator.xml</Actor>
+    <FoundationActor>structures/fndn_3x3.xml</FoundationActor>
+  </VisualActor>
+</Entity>

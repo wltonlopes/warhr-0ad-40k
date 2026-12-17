@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Culto da Máquina (stable) -->
+<Entity parent="structures/rome/stable">
+  <Cost>
+    <BuildTime>60</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>100</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="33.5" depth="21.5"/>
+    <Height>12.9</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="31.5" depth="19.5"/>
+  </Obstruction>
+  <Health>
+    <Max>3919</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>marines_imperial_fists</Civ>
+    <GenericName>Culto da Máquina</GenericName>
+    <SpecificName>Imperial Fists</SpecificName>
+    <Tooltip>Treina veículos e andadores.</Tooltip>
+    <Icon>emblems/emblem_marines_imperial_fists.png</Icon>
+    <Classes datatype="tokens">DowStable</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/marines_imperial_fists/land_speeder
+      units/marines_imperial_fists/dreadnought
+      units/marines_imperial_fists/predator
+      units/marines_imperial_fists/land_raider
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>10</Bonus>
+  </Population>
+  <StatusBars>
+    <HeightOffset>15.9</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/marines_imperial_fists/stable.xml</Actor>
+    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
+  </VisualActor>
+</Entity>

@@ -6,7 +6,7 @@
 		<variant file="biped/rt/eldar_fire_dragon_t/assault_rifle/relax_1.xml">
 			<mesh>skeletal/eldar/eldar_fire_dragon_t.dae</mesh>
 			<props>
-				<prop actor="props/units/weapons/tripo_eldar_shuriken_catapult.xml" attachpoint="weapon_R"/>
+				<prop actor="props/units/weapons/tripo_eldar_fusion_gun.xml" attachpoint="weapon_R"/>
 			</props>
 			<textures>
 				<texture file="skeletal/eldar/eldar_fire_dragon_t.png" name="baseTex"/>

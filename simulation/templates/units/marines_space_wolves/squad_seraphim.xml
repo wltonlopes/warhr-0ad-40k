@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Serafins -->
+<Entity parent="dow_squad|units/marines_space_wolves/seraphim">
+  <Cost>
+    <Population>7</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>260</requisition>
+      <energy>80</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/marines_space_wolves/member_seraphim:5</MemberTemplates>
+    <InitialMembers>2</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/marines_space_wolves/member_seraphim</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Serafins</GenericName>
+    <SpecificName>Space Wolves</SpecificName>
+    <Tooltip>Irmãs com mochilas de salto e duas pistolas bolt: rápidas, atiram enquanto avançam. Cresce até seis. Começa com 3, cresce até 6: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/marines/marines_seraphim_t.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

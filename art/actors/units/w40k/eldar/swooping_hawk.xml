@@ -7,7 +7,7 @@
 		<variant file="biped/rt/eldar_swooping_hawk_t/assault_rifle/relax_1.xml">
 			<mesh>skeletal/eldar/eldar_swooping_hawk_t.dae</mesh>
 			<props>
-				<prop actor="props/units/weapons/tripo_eldar_shuriken_catapult.xml" attachpoint="weapon_R"/>
+				<prop actor="props/units/weapons/tripo_eldar_lasblaster.xml" attachpoint="weapon_R"/>
 			</props>
 			<textures>
 				<texture file="skeletal/eldar/eldar_swooping_hawk_t.png" name="baseTex"/>
@@ -22,10 +22,6 @@
 		<variant file="biped/rt/eldar_swooping_hawk_t/build.xml"/>
 		<variant file="biped/rt/eldar_swooping_hawk_t/death_infantry.xml"/>
 		<variant file="biped/rt/eldar_swooping_hawk_t/jump_infantry.xml"/>
-	</group>
-	<group>
-		<variant frequency="1" name="fps_stand"/>
-		<variant frequency="0" file="biped/rt/eldar_swooping_hawk_t/assault_rifle/crouched_1.xml" name="fps_crouch"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

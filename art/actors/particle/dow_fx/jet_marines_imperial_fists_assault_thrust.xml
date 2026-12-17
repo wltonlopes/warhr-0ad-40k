@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/flight_fx.py (gen_dow.py): mude lá e rode de novo. -->
+<actor version="1">
+  <group>
+    <variant name="Base">
+      <particles file="dow_fx/jet_marines_imperial_fists_assault_thrust.xml"/>
+    </variant>
+  </group>
+  <material>basic_trans.xml</material>
+</actor>

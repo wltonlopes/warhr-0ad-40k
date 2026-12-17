@@ -43,7 +43,10 @@
       units/chaos/squad_cultists
       units/chaos/squad_marines
       units/chaos/squad_berserkers
-      units/chaos/squad_terminators
+      units/chaos/squad_possessed
+      units/chaos/squad_horrors
+      units/chaos/squad_obliterators
+      units/chaos/hero_sorcerer
     </Entities>
   </Trainer>
   <Population>

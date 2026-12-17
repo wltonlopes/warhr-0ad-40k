@@ -139,9 +139,9 @@
  },
  {
   "id": "chaos_daemon",
-  "mesh": "skeletal/chaos/chaos_daemon.dae",
-  "texture": "skeletal/chaos/chaos_daemon.png",
-  "weapon": null
+  "mesh": "skeletal/chaos/chaos_bloodthirster_t.dae",
+  "texture": "skeletal/chaos/chaos_bloodthirster_t.png",
+  "weapon": "props/units/weapons/tripo_chaos_blood_axe.xml"
  },
  {
   "id": "eldar_guardian",
@@ -159,13 +159,13 @@
   "id": "eldar_fire_dragon",
   "mesh": "skeletal/eldar/eldar_fire_dragon_t.dae",
   "texture": "skeletal/eldar/eldar_fire_dragon_t.png",
-  "weapon": "props/units/weapons/tripo_eldar_shuriken_catapult.xml"
+  "weapon": "props/units/weapons/tripo_eldar_fusion_gun.xml"
  },
  {
   "id": "eldar_banshee",
   "mesh": "skeletal/eldar/eldar_banshee.dae",
   "texture": "skeletal/eldar/eldar_banshee.png",
-  "weapon": "props/units/weapons/tripo_eldar_witchblade.xml"
+  "weapon": "props/units/weapons/tripo_eldar_power_sword.xml"
  },
  {
   "id": "orks_boy",

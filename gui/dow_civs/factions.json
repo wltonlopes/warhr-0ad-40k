@@ -96,6 +96,9 @@
 			"Irmãs de Batalha",
 			"Serafins"
 		],
+		"parent": null,
+		"chapter": "Ultramarines",
+		"primarch": "Roboute Guilliman",
 		"roster": [
 			{
 				"name": "Esquadra Tática",
@@ -163,6 +166,576 @@
 		"card": "dow/civs/card_marines.png"
 	},
 	{
+		"civ": "marines_salamanders",
+		"name": "Salamanders",
+		"group": "Imperium",
+		"emblem": "dow/emblems/marines_salamanders.png",
+		"history": "Filhos de Vulkan, forjados no fogo de Nocturne: artesãos da guerra que protegem o povo do Imperium. Armas incendiárias e uma resistência lendária.",
+		"bonuses": [
+			{
+				"name": "Forjados no Fogo",
+				"desc": "Lança-chamas mais fortes e duas vagas de lança-chamas por esquadra tática."
+			},
+			{
+				"name": "Pele de Brasa",
+				"desc": "Todos os Astartes têm 15% mais vida."
+			}
+		],
+		"builder": "Tecnomarine",
+		"mode": "build",
+		"squads": [
+			"Esquadra Tática",
+			"Esquadra de Assalto",
+			"Esquadra de Escoteiros",
+			"Exterminadores",
+			"Irmãs de Batalha",
+			"Serafins"
+		],
+		"parent": "marines",
+		"chapter": "Salamanders",
+		"primarch": "Vulkan",
+		"roster": [
+			{
+				"name": "Esquadra Tática",
+				"icon": "w40k/ultramarines/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Esquadra de Assalto",
+				"icon": "w40k/ultramarines/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Esquadra de Escoteiros",
+				"icon": "units/marines/marines_scout_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Exterminadores",
+				"icon": "w40k/imperium/terminator.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Irmãs de Batalha",
+				"icon": "units/marines/marines_sister_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Serafins",
+				"icon": "units/marines/marines_seraphim_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Land Speeder",
+				"icon": "units/marines/land_speeder.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Dreadnought",
+				"icon": "units/marines/marines_dreadnought_t.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Predator",
+				"icon": "w40k/ultramarines/r3c3.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Capitão",
+				"icon": "w40k/ultramarines/r2c3.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Capelão",
+				"icon": "units/marines/marines_chaplain_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Bibliotecário",
+				"icon": "units/marines/marines_librarian_t.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "102 255 112",
+		"hero": "dow/civs/hero_marines_salamanders.png",
+		"card": "dow/civs/card_marines_salamanders.png"
+	},
+	{
+		"civ": "marines_blood_angels",
+		"name": "Blood Angels",
+		"group": "Imperium",
+		"emblem": "dow/emblems/marines_blood_angels.png",
+		"history": "Os nobres filhos de Sanguinius, amaldiçoados pela Sede Rubra: assalto aéreo e fúria no corpo a corpo, em vermelho e ouro.",
+		"bonuses": [
+			{
+				"name": "Assalto Aéreo",
+				"desc": "Esquadras de assalto mais baratas, maiores e mais rápidas."
+			},
+			{
+				"name": "Sede Rubra",
+				"desc": "Espadas-serra e punhos de combate com 25% mais dano."
+			}
+		],
+		"builder": "Tecnomarine",
+		"mode": "build",
+		"squads": [
+			"Esquadra Tática",
+			"Esquadra de Assalto",
+			"Esquadra de Escoteiros",
+			"Exterminadores",
+			"Irmãs de Batalha",
+			"Serafins"
+		],
+		"parent": "marines",
+		"chapter": "Blood Angels",
+		"primarch": "Sanguinius",
+		"roster": [
+			{
+				"name": "Esquadra Tática",
+				"icon": "w40k/ultramarines/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Esquadra de Assalto",
+				"icon": "w40k/ultramarines/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Esquadra de Escoteiros",
+				"icon": "units/marines/marines_scout_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Exterminadores",
+				"icon": "w40k/imperium/terminator.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Irmãs de Batalha",
+				"icon": "units/marines/marines_sister_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Serafins",
+				"icon": "units/marines/marines_seraphim_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Land Speeder",
+				"icon": "units/marines/land_speeder.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Dreadnought",
+				"icon": "units/marines/marines_dreadnought_t.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Predator",
+				"icon": "w40k/ultramarines/r3c3.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Capitão",
+				"icon": "w40k/ultramarines/r2c3.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Capelão",
+				"icon": "units/marines/marines_chaplain_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Bibliotecário",
+				"icon": "units/marines/marines_librarian_t.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "255 55 58",
+		"hero": "dow/civs/hero_marines_blood_angels.png",
+		"card": "dow/civs/card_marines_blood_angels.png"
+	},
+	{
+		"civ": "marines_dark_angels",
+		"name": "Dark Angels",
+		"group": "Imperium",
+		"emblem": "dow/emblems/marines_dark_angels.png",
+		"history": "A Primeira Legião, filhos do Leão: guardam segredos de dez mil anos. Infantaria de elite, a Deathwing em armadura de exterminador e armas de plasma.",
+		"bonuses": [
+			{
+				"name": "A Deathwing",
+				"desc": "Exterminadores no Nível 2, mais baratos e com mais vida."
+			},
+			{
+				"name": "Armas de Plasma",
+				"desc": "Os lança-mísseis viram canhões de plasma: mais dano contra tudo."
+			}
+		],
+		"builder": "Tecnomarine",
+		"mode": "build",
+		"squads": [
+			"Esquadra Tática",
+			"Esquadra de Assalto",
+			"Esquadra de Escoteiros",
+			"Deathwing",
+			"Irmãs de Batalha",
+			"Serafins"
+		],
+		"parent": "marines",
+		"chapter": "Dark Angels",
+		"primarch": "Lion El'Jonson",
+		"roster": [
+			{
+				"name": "Esquadra Tática",
+				"icon": "w40k/ultramarines/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Esquadra de Assalto",
+				"icon": "w40k/ultramarines/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Esquadra de Escoteiros",
+				"icon": "units/marines/marines_scout_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Deathwing",
+				"icon": "w40k/imperium/terminator.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Irmãs de Batalha",
+				"icon": "units/marines/marines_sister_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Serafins",
+				"icon": "units/marines/marines_seraphim_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Land Speeder",
+				"icon": "units/marines/land_speeder.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Dreadnought",
+				"icon": "units/marines/marines_dreadnought_t.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Predator",
+				"icon": "w40k/ultramarines/r3c3.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Capitão",
+				"icon": "w40k/ultramarines/r2c3.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Capelão",
+				"icon": "units/marines/marines_chaplain_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Bibliotecário",
+				"icon": "units/marines/marines_librarian_t.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "94 255 153",
+		"hero": "dow/civs/hero_marines_dark_angels.png",
+		"card": "dow/civs/card_marines_dark_angels.png"
+	},
+	{
+		"civ": "marines_space_wolves",
+		"name": "Space Wolves",
+		"group": "Imperium",
+		"emblem": "dow/emblems/marines_space_wolves.png",
+		"history": "Os Lobos de Fenris, filhos de Leman Russ: guerreiros selvagens que vivem para a caçada e o combate corpo a corpo.",
+		"bonuses": [
+			{
+				"name": "Garras de Fenris",
+				"desc": "Corpo a corpo de todos os Astartes com 20% mais dano."
+			},
+			{
+				"name": "A Caçada",
+				"desc": "Infantaria 10% mais rápida."
+			}
+		],
+		"builder": "Tecnomarine",
+		"mode": "build",
+		"squads": [
+			"Esquadra Tática",
+			"Esquadra de Assalto",
+			"Esquadra de Escoteiros",
+			"Exterminadores",
+			"Irmãs de Batalha",
+			"Serafins"
+		],
+		"parent": "marines",
+		"chapter": "Space Wolves",
+		"primarch": "Leman Russ",
+		"roster": [
+			{
+				"name": "Esquadra Tática",
+				"icon": "w40k/ultramarines/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Esquadra de Assalto",
+				"icon": "w40k/ultramarines/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Esquadra de Escoteiros",
+				"icon": "units/marines/marines_scout_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Exterminadores",
+				"icon": "w40k/imperium/terminator.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Irmãs de Batalha",
+				"icon": "units/marines/marines_sister_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Serafins",
+				"icon": "units/marines/marines_seraphim_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Land Speeder",
+				"icon": "units/marines/land_speeder.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Dreadnought",
+				"icon": "units/marines/marines_dreadnought_t.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Predator",
+				"icon": "w40k/ultramarines/r3c3.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Capitão",
+				"icon": "w40k/ultramarines/r2c3.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Capelão",
+				"icon": "units/marines/marines_chaplain_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Bibliotecário",
+				"icon": "units/marines/marines_librarian_t.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "187 222 255",
+		"hero": "dow/civs/hero_marines_space_wolves.png",
+		"card": "dow/civs/card_marines_space_wolves.png"
+	},
+	{
+		"civ": "marines_imperial_fists",
+		"name": "Imperial Fists",
+		"group": "Imperium",
+		"emblem": "dow/emblems/marines_imperial_fists.png",
+		"history": "Os Punhos de Dorn, mestres das muralhas: guardiões de Terra que constroem fortificações inquebráveis e conduzem os cercos.",
+		"bonuses": [
+			{
+				"name": "Muralhas de Dorn",
+				"desc": "Estruturas com 40% mais vida; torres com mais dano."
+			},
+			{
+				"name": "Mestres do Cerco",
+				"desc": "Lança-mísseis e canhões com mais dano contra estruturas."
+			}
+		],
+		"builder": "Tecnomarine",
+		"mode": "build",
+		"squads": [
+			"Esquadra Tática",
+			"Esquadra de Assalto",
+			"Esquadra de Escoteiros",
+			"Exterminadores",
+			"Irmãs de Batalha",
+			"Serafins"
+		],
+		"parent": "marines",
+		"chapter": "Imperial Fists",
+		"primarch": "Rogal Dorn",
+		"roster": [
+			{
+				"name": "Esquadra Tática",
+				"icon": "w40k/ultramarines/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Esquadra de Assalto",
+				"icon": "w40k/ultramarines/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Esquadra de Escoteiros",
+				"icon": "units/marines/marines_scout_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Exterminadores",
+				"icon": "w40k/imperium/terminator.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Irmãs de Batalha",
+				"icon": "units/marines/marines_sister_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Serafins",
+				"icon": "units/marines/marines_seraphim_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Land Speeder",
+				"icon": "units/marines/land_speeder.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Dreadnought",
+				"icon": "units/marines/marines_dreadnought_t.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Predator",
+				"icon": "w40k/ultramarines/r3c3.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Capitão",
+				"icon": "w40k/ultramarines/r2c3.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Capelão",
+				"icon": "units/marines/marines_chaplain_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Bibliotecário",
+				"icon": "units/marines/marines_librarian_t.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "255 199 45",
+		"hero": "dow/civs/hero_marines_imperial_fists.png",
+		"card": "dow/civs/card_marines_imperial_fists.png"
+	},
+	{
+		"civ": "marines_black_templars",
+		"name": "Black Templars",
+		"group": "Imperium",
+		"emblem": "dow/emblems/marines_black_templars.png",
+		"history": "A Cruzada Eterna dos filhos de Dorn: zelotes em preto e branco que lutam de perto, em esquadras enormes, sem nunca recuar.",
+		"bonuses": [
+			{
+				"name": "Cruzada Eterna",
+				"desc": "Esquadras táticas e de assalto crescem dois soldados a mais."
+			},
+			{
+				"name": "Zelo",
+				"desc": "Corpo a corpo com 20% mais dano."
+			}
+		],
+		"builder": "Tecnomarine",
+		"mode": "build",
+		"squads": [
+			"Esquadra Tática",
+			"Esquadra de Assalto",
+			"Esquadra de Escoteiros",
+			"Exterminadores",
+			"Irmãs de Batalha",
+			"Serafins"
+		],
+		"parent": "marines",
+		"chapter": "Black Templars",
+		"primarch": "Rogal Dorn",
+		"roster": [
+			{
+				"name": "Esquadra Tática",
+				"icon": "w40k/ultramarines/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Esquadra de Assalto",
+				"icon": "w40k/ultramarines/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Esquadra de Escoteiros",
+				"icon": "units/marines/marines_scout_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Exterminadores",
+				"icon": "w40k/imperium/terminator.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Irmãs de Batalha",
+				"icon": "units/marines/marines_sister_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Serafins",
+				"icon": "units/marines/marines_seraphim_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Land Speeder",
+				"icon": "units/marines/land_speeder.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Dreadnought",
+				"icon": "units/marines/marines_dreadnought_t.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Predator",
+				"icon": "w40k/ultramarines/r3c3.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Capitão",
+				"icon": "w40k/ultramarines/r2c3.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Capelão",
+				"icon": "units/marines/marines_chaplain_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Bibliotecário",
+				"icon": "units/marines/marines_librarian_t.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "238 238 255",
+		"hero": "dow/civs/hero_marines_black_templars.png",
+		"card": "dow/civs/card_marines_black_templars.png"
+	},
+	{
 		"civ": "orks",
 		"name": "Orks",
 		"group": "Xenos",
@@ -218,8 +791,8 @@
 				"kind": "Veículo"
 			},
 			{
-				"name": "Deff Dread",
-				"icon": "w40k/orks_veh/r3c1.png",
+				"name": "Tanque Saqueado",
+				"icon": "units/orks/looted_tank.png",
 				"kind": "Veículo"
 			},
 			{
@@ -423,7 +996,9 @@
 			"Bando de Cultistas",
 			"Fuzileiros do Caos",
 			"Berserkers de Khorne",
-			"Exterminadores do Caos"
+			"Possuídos",
+			"Horrores Rosados",
+			"Obliteradores"
 		],
 		"roster": [
 			{
@@ -442,9 +1017,24 @@
 				"kind": "Esquadrão"
 			},
 			{
-				"name": "Exterminadores do Caos",
-				"icon": "w40k/chaos/r1c2.png",
+				"name": "Possuídos",
+				"icon": "units/chaos/chaos_possessed_t.png",
 				"kind": "Esquadrão"
+			},
+			{
+				"name": "Horrores Rosados",
+				"icon": "units/chaos/chaos_horror_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Obliteradores",
+				"icon": "units/chaos/chaos_obliterator_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Rhino do Caos",
+				"icon": "units/chaos/chaos_rhino.png",
+				"kind": "Veículo"
 			},
 			{
 				"name": "Brutamontes Infernal",
@@ -452,13 +1042,23 @@
 				"kind": "Veículo"
 			},
 			{
-				"name": "Profanador",
-				"icon": "w40k/chaos/r3c3.png",
+				"name": "Predator do Caos",
+				"icon": "units/chaos/chaos_predator.png",
 				"kind": "Veículo"
 			},
 			{
 				"name": "Senhor do Caos",
-				"icon": "w40k/chaos/r1c1.png",
+				"icon": "units/chaos/chaos_lord_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Feiticeiro do Caos",
+				"icon": "units/chaos/chaos_sorcerer_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Príncipe-Demônio",
+				"icon": "units/chaos/chaos_daemon_prince_t.png",
 				"kind": "Herói"
 			}
 		],

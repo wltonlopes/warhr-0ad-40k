@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Esquadra de Assalto -->
+<Entity parent="dow_squad|units/marines_space_wolves/assault">
+  <Cost>
+    <Population>7</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>380</requisition>
+      <energy>60</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/marines_space_wolves/member_assault:5</MemberTemplates>
+    <InitialMembers>3</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/marines_space_wolves/member_assault</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Esquadra de Assalto</GenericName>
+    <SpecificName>Space Wolves</SpecificName>
+    <Tooltip>Retrorreatores e espadas-serra: chega rápido ao corpo a corpo. Começa com 4, cresce até 6: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>w40k/ultramarines/r0c1.png</Icon>
+    <SelectionGroupName/>
+    <Requirements disable=""/>
+  </Identity>
+</Entity>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (chaos_defiler). -->
+<skeletons>
+  <standard_skeleton title="chaos_defiler" id="chaos_defiler">
+    <bone name="chaos_defiler_root">
+      <bone name="chaos_defiler_body">
+        <bone name="chaos_defiler_claw_R">
+        </bone>
+        <bone name="chaos_defiler_claw_L">
+        </bone>
+        <bone name="chaos_defiler_leg_FR">
+        </bone>
+        <bone name="chaos_defiler_leg_BR">
+        </bone>
+        <bone name="chaos_defiler_leg_FL">
+        </bone>
+        <bone name="chaos_defiler_leg_BL">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="chaos_defiler" target="chaos_defiler">
+    <identifier>
+      <root>chaos_defiler_root</root>
+    </identifier>
+    <bone name="chaos_defiler_root">
+      <target>chaos_defiler_root</target>
+      <bone name="chaos_defiler_body">
+        <target>chaos_defiler_body</target>
+        <bone name="chaos_defiler_claw_R">
+          <target>chaos_defiler_claw_R</target>
+        </bone>
+        <bone name="chaos_defiler_claw_L">
+          <target>chaos_defiler_claw_L</target>
+        </bone>
+        <bone name="chaos_defiler_leg_FR">
+          <target>chaos_defiler_leg_FR</target>
+        </bone>
+        <bone name="chaos_defiler_leg_BR">
+          <target>chaos_defiler_leg_BR</target>
+        </bone>
+        <bone name="chaos_defiler_leg_FL">
+          <target>chaos_defiler_leg_FL</target>
+        </bone>
+        <bone name="chaos_defiler_leg_BL">
+          <target>chaos_defiler_leg_BL</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

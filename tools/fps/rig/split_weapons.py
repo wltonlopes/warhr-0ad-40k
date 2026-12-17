@@ -29,7 +29,8 @@ def box(isl):
     xs = [WC[i].x for i in isl]; zs = [WC[i].z for i in isl]
     return [min(xs), min(zs), max(xs), max(zs)]
 boxes = [box(i) for i in islands]
-big = [k for k, b in enumerate(boxes) if b[2] - b[0] > 0.3 or b[3] - b[1] > 0.3]
+BIG = float(os.environ.get("SPLIT_BIG", "0.3"))  # peças maiores que isso ficam de fora (moldura)
+big = [k for k, b in enumerate(boxes) if b[2] - b[0] > BIG or b[3] - b[1] > BIG]
 print("@@ peças grandes (fora):", [(k, len(islands[k]), [round(v, 3) for v in boxes[k]]) for k in big])
 islands = [isl for k, isl in enumerate(islands) if k not in big]
 boxes = [b for k, b in enumerate(boxes) if k not in big]

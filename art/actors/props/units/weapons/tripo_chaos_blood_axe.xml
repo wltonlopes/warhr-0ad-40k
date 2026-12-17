@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machado de sangue (Devorador de Sangue, ~6,5 m): arma do usuário (Tripo3D, refs/fps/eldar_chaos_weapons.zip), tools/fps/rig/tripo_weapons.py.
+     Lâmina para +Z, origem no punho. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/tripo/chaos_blood_axe.dae</mesh>
+			<textures>
+				<texture file="props/tripo/eldar_chaos.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

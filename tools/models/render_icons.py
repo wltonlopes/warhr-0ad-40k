@@ -27,9 +27,13 @@ if os.path.isfile(RIG_REPORT):
 		REPORT.setdefault(_k, _v)
 # Criaturas de tools/fps/rig/rig_creature.py (esqueleto próprio): retrato do
 # corpo inteiro, como os veículos, sem a pose de bípede.
-CREATURES = {"ork_squigoth": "orks"}
+CREATURES = {"ork_squigoth": "orks", "chaos_defiler": "chaos"}
 for _k, _civ in CREATURES.items():
 	REPORT.setdefault(_k, {"mesh": "skeletal/%s/%s.dae" % (_civ, _k), "texture": "skeletal/%s/%s.png" % (_civ, _k), "whole": True})
+# Demônios alados: as asas tapam o busto; retrato do corpo inteiro.
+for _k in ("chaos_daemon_prince_t", "chaos_bloodthirster_t"):
+	if _k in REPORT:
+		REPORT[_k] = dict(REPORT[_k], whole=True)
 # Altura do corpo do jogo (guarda): o busto dos maiores sai proporcionalmente mais aberto.
 HUMAN = 4.64
 MOUNTS = {"leman_russ": ["leman_russ_turret"], "chimera": ["chimera_turret"]}

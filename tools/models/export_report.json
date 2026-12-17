@@ -321,6 +321,25 @@
 		"tris": 6854,
 		"tris_original": 3805
 	},
+	"chaos_predator": {
+		"ao": "vehicle/chaos/ao/chaos_predator.png",
+		"max": [
+			5.482,
+			6.5,
+			9.642
+		],
+		"mesh": "vehicle/chaos/chaos_predator.dae",
+		"min": [
+			-5.482,
+			-6.5,
+			0.0
+		],
+		"norm": "vehicle/chaos/chaos_predator_norm.png",
+		"spec": "vehicle/chaos/chaos_predator_spec.png",
+		"texture": "vehicle/chaos/chaos_predator.png",
+		"tris": 2785,
+		"tris_original": 2785
+	},
 	"chaos_range": {
 		"max": [
 			11.329,
@@ -354,6 +373,25 @@
 		"texture": "structural/chaos/chaos_reactor.png",
 		"tris": 1664,
 		"tris_original": 1663
+	},
+	"chaos_rhino": {
+		"ao": "vehicle/chaos/ao/chaos_rhino.png",
+		"max": [
+			3.882,
+			5.75,
+			6.594
+		],
+		"mesh": "vehicle/chaos/chaos_rhino.dae",
+		"min": [
+			-3.882,
+			-5.75,
+			0.0
+		],
+		"norm": "vehicle/chaos/chaos_rhino_norm.png",
+		"spec": "vehicle/chaos/chaos_rhino_spec.png",
+		"texture": "vehicle/chaos/chaos_rhino.png",
+		"tris": 2887,
+		"tris_original": 2887
 	},
 	"chaos_sentry_tower": {
 		"max": [
@@ -1305,6 +1343,25 @@
 		"tris": 1499,
 		"tris_original": 18231
 	},
+	"hell_talon": {
+		"ao": "vehicle/chaos/ao/hell_talon.png",
+		"max": [
+			8.0,
+			6.873,
+			8.297
+		],
+		"mesh": "vehicle/chaos/hell_talon.dae",
+		"min": [
+			-8.0,
+			-6.873,
+			0.0
+		],
+		"norm": "vehicle/chaos/hell_talon_norm.png",
+		"spec": "vehicle/chaos/hell_talon_spec.png",
+		"texture": "vehicle/chaos/hell_talon.png",
+		"tris": 5056,
+		"tris_original": 5056
+	},
 	"hive_barrel": {
 		"kit": "industrial_props",
 		"max": [
@@ -1495,14 +1552,14 @@
 	"hive_pump": {
 		"kit": "hivecity_props",
 		"max": [
-			4.024,
-			3.11,
-			7.5
+			1.824,
+			1.41,
+			3.4
 		],
 		"mesh": "props/hive/hive_pump.dae",
 		"min": [
-			-4.024,
-			-3.11,
+			-1.824,
+			-1.41,
 			0.0
 		],
 		"texture": "props/hive/hivecity_props.png",

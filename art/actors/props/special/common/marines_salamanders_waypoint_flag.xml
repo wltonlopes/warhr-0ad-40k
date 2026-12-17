@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<actor version="1">
+  <castshadow/>
+  <float/>
+  <group>
+    <variant file="others/waypoints/base.xml" frequency="1" name="Bandeira">
+      <textures>
+        <texture file="props/banner_marines_salamanders.png" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>basic_trans_norm_spec.xml</material>
+</actor>

@@ -42,7 +42,6 @@
     <Entities datatype="tokens" replace="">
       units/orks/wartrak
       units/orks/killa_kan
-      units/orks/deff_dread
       units/orks/looted_wagon
       units/orks/squigoth
       units/orks/aircraft_fighta_bommer

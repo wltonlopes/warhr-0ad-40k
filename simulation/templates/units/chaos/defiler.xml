@@ -67,7 +67,7 @@
     <Civ>chaos</Civ>
     <GenericName>Profanador</GenericName>
     <SpecificName>Caos</SpecificName>
-    <Icon>w40k/chaos/r3c3.png</Icon>
+    <Icon>units/chaos/chaos_defiler.png</Icon>
     <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker</Classes>
     <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
     <Requirements>

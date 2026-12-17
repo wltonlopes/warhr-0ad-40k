@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Horror Rosa de Tzeentch (modelo Tripo do usuário em pose T, horror_squad.zip; rig_infantry.py chaos_horror_t): lança o fogo da Disformidade com as mãos (biped/psyker). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/chaos_horror_t/psyker/relax.xml">
+			<mesh>skeletal/chaos/chaos_horror_t.dae</mesh>
+			<textures>
+				<texture file="skeletal/chaos/chaos_horror_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/chaos_horror_t/psyker/ready.xml" name="ready"/>
+		<variant file="biped/rt/chaos_horror_t/attack_capture.xml"/>
+		<variant file="biped/rt/chaos_horror_t/build.xml"/>
+		<variant file="biped/rt/chaos_horror_t/death_infantry.xml"/>
+		<variant file="biped/rt/chaos_horror_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

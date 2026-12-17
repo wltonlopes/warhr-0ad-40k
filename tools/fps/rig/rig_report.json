@@ -15,6 +15,22 @@
 		"tris": 4812,
 		"tris_original": 4812
 	},
+	"chaos_bloodthirster_t": {
+		"max": [
+			10.61,
+			11.233,
+			16.901
+		],
+		"mesh": "skeletal/chaos/chaos_bloodthirster_t.dae",
+		"min": [
+			-10.61,
+			-2.429,
+			0.0
+		],
+		"texture": "skeletal/chaos/chaos_bloodthirster_t.png",
+		"tris": 5059,
+		"tris_original": 5073
+	},
 	"chaos_cultist_t": {
 		"max": [
 			2.314,
@@ -31,6 +47,54 @@
 		"tris": 4741,
 		"tris_original": 4762
 	},
+	"chaos_daemon_prince_t": {
+		"max": [
+			9.905,
+			6.435,
+			12.832
+		],
+		"mesh": "skeletal/chaos/chaos_daemon_prince_t.dae",
+		"min": [
+			-9.905,
+			-1.667,
+			0.0
+		],
+		"texture": "skeletal/chaos/chaos_daemon_prince_t.png",
+		"tris": 4872,
+		"tris_original": 4902
+	},
+	"chaos_horror_t": {
+		"max": [
+			3.544,
+			0.7,
+			4.924
+		],
+		"mesh": "skeletal/chaos/chaos_horror_t.dae",
+		"min": [
+			-3.544,
+			-0.978,
+			0.0
+		],
+		"texture": "skeletal/chaos/chaos_horror_t.png",
+		"tris": 4807,
+		"tris_original": 4807
+	},
+	"chaos_lord_t": {
+		"max": [
+			3.85,
+			2.057,
+			7.699
+		],
+		"mesh": "skeletal/chaos/chaos_lord_t.dae",
+		"min": [
+			-3.85,
+			-1.092,
+			0.0
+		],
+		"texture": "skeletal/chaos/chaos_lord_t.png",
+		"tris": 4820,
+		"tris_original": 4820
+	},
 	"chaos_marine_t": {
 		"max": [
 			3.768,
@@ -46,6 +110,54 @@
 		"texture": "skeletal/chaos/chaos_marine_t.png",
 		"tris": 4888,
 		"tris_original": 4888
+	},
+	"chaos_obliterator_t": {
+		"max": [
+			4.562,
+			1.151,
+			7.874
+		],
+		"mesh": "skeletal/chaos/chaos_obliterator_t.dae",
+		"min": [
+			-4.562,
+			-4.081,
+			0.0
+		],
+		"texture": "skeletal/chaos/chaos_obliterator_t.png",
+		"tris": 4986,
+		"tris_original": 4999
+	},
+	"chaos_possessed_t": {
+		"max": [
+			4.055,
+			2.246,
+			6.999
+		],
+		"mesh": "skeletal/chaos/chaos_possessed_t.dae",
+		"min": [
+			-4.055,
+			-1.357,
+			0.0
+		],
+		"texture": "skeletal/chaos/chaos_possessed_t.png",
+		"tris": 4914,
+		"tris_original": 4925
+	},
+	"chaos_sorcerer_t": {
+		"max": [
+			3.256,
+			1.639,
+			7.218
+		],
+		"mesh": "skeletal/chaos/chaos_sorcerer_t.dae",
+		"min": [
+			-3.256,
+			-1.229,
+			0.0
+		],
+		"texture": "skeletal/chaos/chaos_sorcerer_t.png",
+		"tris": 4841,
+		"tris_original": 4841
 	},
 	"eldar_aspect_warrior": {
 		"max": [

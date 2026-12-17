@@ -3,6 +3,10 @@
  * e tools/dow/gen_ui.py). Passar o mouse num cartão mostra a facção na arte
  * grande; clique escolhe, duplo clique confirma. Abas e busca filtram os
  * cartões. Devolve a civ (ou nada).
+ *
+ * Capítulos dos Space Marines (tools/dow/chapters.py): na grade só aparece a
+ * civ de origem ("marines", os Ultramarines); com ela em foco, a fileira de
+ * capítulos acima da ficha escolhe entre os Ultramarines e os outros seis.
  */
 var g_Factions = [];
 var g_Selected;
@@ -23,6 +27,26 @@ const g_Filters = [
 /** Emblema da bandeira da facção (tools/dow/gen_ui.py, banner_emblems). */
 const icon = civ => "stretched:dow/atlas/banner_" + civ + ".png";
 const g_ModeTitle = { "build": "Construção", "summon": "Invocação" };
+
+/** Civ de origem (o capítulo aponta para "marines"). */
+function family(civ)
+{
+	const faction = g_Factions.find(f => f.civ == civ);
+	return faction && faction.parent || civ;
+}
+
+/** Capítulos da família da civ (a de origem primeiro), ou nenhum. */
+function chapters(civ)
+{
+	const root = family(civ);
+	return g_Factions.filter(f => f.chapter && (f.civ == root || f.parent == root));
+}
+
+/** O cartão de uma família escolhe o capítulo já escolhido nela, ou a civ de origem. */
+function pick(civ)
+{
+	return family(g_Selected) == civ ? g_Selected : civ;
+}
 
 function tags(text, font, color)
 {
@@ -86,7 +110,7 @@ function init(data)
 function visibleFactions()
 {
 	const query = plain(g_Query.trim());
-	return g_Factions.filter(f => (g_Filter == "all" || f.group == g_Filter) &&
+	return g_Factions.filter(f => !f.parent && (g_Filter == "all" || f.group == g_Filter) &&
 		(!query || plain(f.name + " " + f.group + " " + (f.builder || "")).indexOf(query) != -1));
 }
 
@@ -119,18 +143,18 @@ function renderGrid()
 		Engine.GetGUIObjectByName("cardIcon[" + i + "]").sprite = icon(faction.civ);
 		Engine.GetGUIObjectByName("cardName[" + i + "]").caption = faction.name.toUpperCase();
 		Engine.GetGUIObjectByName("cardGroup[" + i + "]").caption = faction.group + "  •  " + g_ModeTitle[faction.mode];
-		card.onPress = () => select(faction.civ);
-		card.onMouseLeftDoubleClick = () => g_Close(faction.civ);
-		card.onMouseEnter = () => { g_Hovered = faction.civ; g_RosterPage = 0; renderGrid(); renderInfo(); };
+		card.onPress = () => select(pick(faction.civ));
+		card.onMouseLeftDoubleClick = () => g_Close(pick(faction.civ));
+		card.onMouseEnter = () => { g_Hovered = pick(faction.civ); g_RosterPage = 0; renderGrid(); renderInfo(); };
 		card.onMouseLeave = () => {
-			if (g_Hovered == faction.civ)
+			if (family(g_Hovered) == faction.civ)
 				g_Hovered = undefined;
 			g_RosterPage = 0;
 			renderGrid();
 			renderInfo();
 		};
 		Engine.GetGUIObjectByName("cardFrame[" + i + "]").sprite =
-			faction.civ == g_Selected ? "DowFrameSelected" : faction.civ == g_Hovered ? "DowFrameHover" : "DowFrame";
+			faction.civ == family(g_Selected) ? "DowFrameSelected" : faction.civ == family(g_Hovered) ? "DowFrameHover" : "DowFrame";
 	}
 }
 
@@ -149,7 +173,8 @@ function renderInfo()
 		return;
 	Engine.GetGUIObjectByName("heroArt").sprite = "stretched:" + faction.hero;
 	Engine.GetGUIObjectByName("infoEmblem").sprite = icon(faction.civ);
-	Engine.GetGUIObjectByName("infoName").caption = faction.name.toUpperCase();
+	Engine.GetGUIObjectByName("infoName").caption = (faction.parent ? "Space Marines: " + faction.name : faction.name).toUpperCase();
+	renderChapters(faction);
 	Engine.GetGUIObjectByName("infoTags").caption = [faction.group, g_ModeTitle[faction.mode],
 		faction.mode == "summon" ? "Estruturas invocadas" : "Estruturas construídas", faction.builder].join("  •  ");
 	Engine.GetGUIObjectByName("infoHistory").caption = faction.history;
@@ -180,4 +205,32 @@ function renderInfo()
 		dot.sprite = i == g_RosterPage ? "DowDotActive" : "DowDot";
 	}
 	Engine.GetGUIObjectByName("chooseButton").caption = "CONFIRMAR";
+}
+
+/** Fileira de capítulos (só na família dos Space Marines). */
+function renderChapters(faction)
+{
+	const list = chapters(faction.civ);
+	Engine.GetGUIObjectByName("chapterPanel").hidden = !list.length;
+	if (!list.length)
+		return;
+	Engine.GetGUIObjectByName("chapterTitle").caption = tags("CAPÍTULO", "sans-bold-stroke-14", "214 168 82") + "\n" +
+		tags(faction.chapter.toUpperCase(), "sans-bold-stroke-16", "255 220 140") + "\n" +
+		tags("Primarca: " + faction.primarch, "sans-13", "200 180 140");
+	for (let i = 0; i < 7; ++i)
+	{
+		const button = Engine.GetGUIObjectByName("chapter[" + i + "]");
+		const chapter = list[i];
+		button.hidden = !chapter;
+		if (!chapter)
+			continue;
+		button.size = (190 + i * 60) + " 6 " + (246 + i * 60) + " 62";
+		Engine.GetGUIObjectByName("chapterIcon[" + i + "]").sprite = icon(chapter.civ);
+		Engine.GetGUIObjectByName("chapterFrame[" + i + "]").sprite =
+			chapter.civ == g_Selected ? "DowFrameSelected" : chapter.civ == faction.civ ? "DowFrameHover" : "DowFrame";
+		button.tooltip = tags(chapter.chapter, "sans-bold-14") + "\nPrimarca: " + chapter.primarch + "\n" +
+			chapter.bonuses.map(b => "• " + b.name + ": " + b.desc).join("\n");
+		button.onPress = () => { g_Hovered = undefined; select(chapter.civ); };
+		button.onMouseLeftDoubleClick = () => g_Close(chapter.civ);
+	}
 }

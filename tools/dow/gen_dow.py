@@ -340,6 +340,9 @@ def gen_units(civ, f):
 		ident = tier_req(v["tier"])
 		if name in f["relic"]:
 			extra += "  <TrainingRestrictions>\n    <Category>Relic</Category>\n  </TrainingRestrictions>\n"
+		if v.get("garrison"):
+			# Transporte (Rhino): leva a infantaria (gen_civs.garrison).
+			extra += G["garrison"](v["garrison"])
 		text = text.replace("  <Auras disable=\"\"/>\n", extra + "  <Auras disable=\"\"/>\n", 1)
 		text = text.replace('    <Requirements disable=""/>\n', ident, 1)
 		write("simulation/templates/%s%s.xml" % (base, name), text)
@@ -500,6 +503,12 @@ def struct_icon(civ, f, model):
 	return "emblems/emblem_%s.png" % civ
 
 
+def arrows(f, lo, hi):
+	"""Flechas (tiros) das torres; os Imperial Fists (chapters.py) têm mais."""
+	k = f.get("turret_arrows", 1.0)
+	return int(round(lo * k)), int(round(hi * k))
+
+
 def tower_attack(name, rng, repeat, ammo, snd, arrows, vs=None, minr=0, splash=None, **dmg):
 	r = F.R(name, rng, repeat, ammo=ammo, snd=snd, vs=vs, minr=minr, splash=splash, pref="Human" if not vs else "Vehicle", **dmg)
 	text = ranged_xml(r).replace('<LaunchPoint y="2.2"/>', '<LaunchPoint y="4"/>')
@@ -638,17 +647,17 @@ def gen_structures(civ, f, trains):
 			classes += ["DowTierBuilding"]
 		elif role == "banner":
 			classes += ["DowTierBuilding"]
-			am, sn, _, _ = TURRETS[civ]
-			extra += tower_attack("Big shootas", 65, 700, am, sn, (2, 4), Pierce=10, Crush=2) + '  <GarrisonHolder>\n    <Max>3</Max>\n  </GarrisonHolder>\n  <Upgrade disable=""/>\n'
+			am, sn, _, _ = TURRETS[F.base(civ)]
+			extra += tower_attack("Big shootas", 65, 700, am, sn, arrows(f, 2, 4), Pierce=10, Crush=2) + '  <GarrisonHolder>\n    <Max>3</Max>\n  </GarrisonHolder>\n  <Upgrade disable=""/>\n'
 		elif role == "turret":
-			am, sn, _, _ = TURRETS[civ]
-			extra += tower_attack("Arma pesada", 70, 600, am, sn, (2, 4), Pierce=12, Crush=2) + '  <GarrisonHolder>\n    <Max>2</Max>\n  </GarrisonHolder>\n  <Upgrade disable=""/>\n'
+			am, sn, _, _ = TURRETS[F.base(civ)]
+			extra += tower_attack("Arma pesada", 70, 600, am, sn, arrows(f, 2, 4), Pierce=12, Crush=2) + '  <GarrisonHolder>\n    <Max>2</Max>\n  </GarrisonHolder>\n  <Upgrade disable=""/>\n'
 		elif role == "at_turret":
-			_, _, am, sn = TURRETS[civ]
-			extra += tower_attack("Arma antitanque", 85, 3500, am, sn, (1, 2), vs=F.AT, minr=6, Pierce=50, Crush=30) + '  <GarrisonHolder>\n    <Max>2</Max>\n  </GarrisonHolder>\n'
+			_, _, am, sn = TURRETS[F.base(civ)]
+			extra += tower_attack("Arma antitanque", 85, 3500, am, sn, arrows(f, 1, 2), vs=F.AT, minr=6, Pierce=50, Crush=30) + '  <GarrisonHolder>\n    <Max>2</Max>\n  </GarrisonHolder>\n'
 		elif role == "fortress":
-			am, sn, _, _ = TURRETS[civ]
-			extra += tower_attack("Defesas da fortaleza", 80, 900, am, sn, (4, 12), Pierce=16, Crush=4)
+			am, sn, _, _ = TURRETS[F.base(civ)]
+			extra += tower_attack("Defesas da fortaleza", 80, 900, am, sn, arrows(f, 4, 12), Pierce=16, Crush=4)
 			extra += "  <GarrisonHolder>\n    <Max>10</Max>\n  </GarrisonHolder>\n"
 		if role in trains:
 			extra += '  <Trainer>\n    <Entities datatype="tokens" replace="">\n%s    </Entities>\n  </Trainer>\n' % "".join("      %s\n" % t for t in trains[role])
@@ -664,7 +673,7 @@ def gen_structures(civ, f, trains):
 		out += cost_xml(req, en, None, time)
 		out += ('  <Footprint replace="">\n    <Square width="%.1f" depth="%.1f"/>\n    <Height>%.1f</Height>\n  </Footprint>\n'
 			'  <Obstruction>\n    <Static width="%.1f" depth="%.1f"/>\n  </Obstruction>\n') % (w + 1.0, d + 1.0, h, max(2.0, w - 1.0), max(2.0, d - 1.0))
-		out += "  <Health>\n    <Max>%d</Max>\n  </Health>\n" % HP[role]
+		out += "  <Health>\n    <Max>%d</Max>\n  </Health>\n" % int(HP[role] * f.get("structure_hp", 1.0))
 		# Planta que se constrói sozinha (AutoBuildable do jogo base): a taxa é
 		# em "construtores"; as invocadas levam a classe DowSummoned (efeito).
 		out += "  <AutoBuildable>\n    <Rate>%s</Rate>\n  </AutoBuildable>\n" % auto
@@ -691,7 +700,7 @@ def gen_structures(civ, f, trains):
 	fx = struct_fx.props_for(civ, "listening_post", model, r)
 	fx = "\t\t\t<props>\n%s\t\t\t</props>\n" % fx if fx else ""
 	write("art/actors/" + actor, STRUCT_ACTOR % (HEADER, escape(f["names"]["listening_post"]), r["mesh"], fx, *struct_textures(r, r["texture"] if "listening_post" in f.get("structures", {}) else faction_texture(civ, f, model, r["texture"]))))
-	am, sn, _, _ = TURRETS[civ]
+	am, sn, _, _ = TURRETS[F.base(civ)]
 	write("simulation/templates/structures/%s/listening_post.xml" % civ, XML + HEADER + '''<!-- %s: ponto estratégico fortificado. -->
 <Entity parent="template_dow_listening_post">
 %s  <Identity>
@@ -887,6 +896,12 @@ def grid_data():
 			"history": f["history"], "bonuses": [{"name": n, "desc": d} for n, d in f["bonuses"]],
 			"builder": f["units"][f["builder"]]["name"], "mode": f["mode"],
 			"squads": [s["name"] for s in f["squads"].values()]})
+		if f.get("chapter"):
+			# Capítulos dos Space Marines (tools/dow/chapters.py): só a civ de origem
+			# aparece na grade; a ficha dela mostra a fileira de capítulos.
+			c = F.CHAPTERS.CHAPTERS.get(f["chapter"])
+			out[-1].update(parent=f.get("parent"), chapter=c["name"] if c else "Ultramarines",
+				primarch=f.get("primarch", "Roboute Guilliman"))
 	write("gui/dow_civs/factions.json", json.dumps(out, indent="\t", ensure_ascii=False) + "\n")
 
 
@@ -916,6 +931,8 @@ def main():
 	specials()
 	techs()
 	hide_base_civs()
+	# Capítulos dos Space Marines: texturas, actors e emblemas (tools/dow/chapters.py).
+	F.CHAPTERS.assets(write)
 	for civ in F.ORDER:
 		f = F.FACTIONS[civ]
 		emblem(civ, f)
@@ -924,7 +941,11 @@ def main():
 		player(civ, f)
 		civ_json(civ, f)
 		tint = {"imperial": (1.25, 0.95, 0.75), "marines": (0.7, 0.9, 1.4), "orks": (0.8, 1.3, 0.6), "eldar": (0.9, 1.1, 1.4),
-			"dark_eldar": (1.1, 0.7, 1.2), "chaos": (1.4, 0.7, 0.6), "necron": (0.7, 1.4, 0.8), "tau": (1.3, 1.1, 0.8)}[civ]
+			"dark_eldar": (1.1, 0.7, 1.2), "chaos": (1.4, 0.7, 0.6), "necron": (0.7, 1.4, 0.8), "tau": (1.3, 1.1, 0.8)}.get(civ)
+		if tint is None:
+			# Capítulo: a cor da armadura, clareada.
+			c = [max(v, 40) / 255.0 for v in f["color"]]
+			tint = tuple(round(0.6 + 0.9 * v / max(c), 2) for v in c)
 		G["minimap_circle"](civ, tint)
 		G["waypoint_flag"](civ, tint)
 		print(civ, "ok")

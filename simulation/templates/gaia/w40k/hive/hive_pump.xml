@@ -2,8 +2,8 @@
 <!-- Gerado por tools/dow/gen_hive.py -->
 <Entity parent="template_gaia">
   <Footprint>
-    <Square width="8.0" depth="6.2"/>
-    <Height>7.5</Height>
+    <Square width="3.6" depth="2.8"/>
+    <Height>3.4</Height>
   </Footprint>
   <Identity>
     <GenericName>Estação de bombas</GenericName>
@@ -13,7 +13,7 @@
     <Color r="96" g="92" b="86"/>
   </Minimap>
   <Obstruction>
-    <Static width="7.2" depth="5.6"/>
+    <Static width="3.3" depth="2.5"/>
   </Obstruction>
   <VisualActor>
     <Actor>props/hive/hive_pump.xml</Actor>

@@ -82,7 +82,7 @@
   </GarrisonHolder>
   <Trainer>
     <Entities datatype="tokens" replace="">
-      units/chaos/daemon_prince
+      units/chaos/bloodthirster
     </Entities>
   </Trainer>
   <Population>

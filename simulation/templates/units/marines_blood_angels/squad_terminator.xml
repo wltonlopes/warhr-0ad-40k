@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Exterminadores -->
+<Entity parent="dow_squad|units/marines_blood_angels/terminator">
+  <Cost>
+    <Population>6</Population>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>600</requisition>
+      <energy>300</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>defense</Role>
+    <Columns>4</Columns>
+    <Spacing>3.0</Spacing>
+    <MemberTemplates>units/marines_blood_angels/member_terminator:4</MemberTemplates>
+    <InitialMembers>2</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/marines_blood_angels/member_terminator</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Exterminadores</GenericName>
+    <SpecificName>Blood Angels</SpecificName>
+    <Tooltip>A Primeira Companhia em armadura tática dreadnought: quase indestrutíveis. Começa com 3, cresce até 5: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>w40k/imperium/terminator.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

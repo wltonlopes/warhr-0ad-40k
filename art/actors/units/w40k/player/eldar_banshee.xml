@@ -7,7 +7,7 @@
 		<variant file="biped/rt/eldar_banshee/blade_1h/relax.xml">
 			<mesh>skeletal/eldar/eldar_banshee.dae</mesh>
 			<props>
-				<prop actor="props/units/weapons/tripo_eldar_witchblade.xml" attachpoint="weapon_R"/>
+				<prop actor="props/units/weapons/tripo_eldar_power_sword.xml" attachpoint="weapon_R"/>
 			</props>
 			<textures>
 				<texture file="skeletal/eldar/eldar_banshee.png" name="baseTex"/>

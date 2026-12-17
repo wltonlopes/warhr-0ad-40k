@@ -1,0 +1,102 @@
+{
+	"Code": "marines_black_templars",
+	"Culture": "w40k",
+	"Name": "Black Templars",
+	"Region": "Imperium",
+	"Emblem": "session/portraits/emblems/emblem_marines_black_templars.png",
+	"History": "A Cruzada Eterna dos filhos de Dorn: zelotes em preto e branco que lutam de perto, em esquadras enormes, sem nunca recuar.",
+	"Music": [
+		{
+			"File": "w40k/Crusade.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Gregorian_Chant.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Five_Armies.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Clash_Defiant.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "Cruzada Eterna",
+			"History": "",
+			"Description": "Esquadras táticas e de assalto crescem dois soldados a mais."
+		},
+		{
+			"Name": "Zelo",
+			"History": "",
+			"Description": "Corpo a corpo com 20% mais dano."
+		}
+	],
+	"WallSets": [],
+	"StartEntities": [
+		{
+			"Template": "structures/marines_black_templars/hq"
+		},
+		{
+			"Template": "units/marines_black_templars/builder"
+		},
+		{
+			"Template": "units/marines_black_templars/squad_tactical"
+		}
+	],
+	"AINames": [
+		"Black Templars"
+	],
+	"SkirmishReplacements": {
+		"skirmish/structures/default_civil_centre": "structures/marines_black_templars/hq",
+		"skirmish/units/default_support_female_citizen": "units/marines_black_templars/builder",
+		"skirmish/units/default_support_civilian": "",
+		"skirmish/units/default_infantry_melee_b": "units/marines_black_templars/squad_tactical",
+		"skirmish/units/default_infantry_ranged_b": "",
+		"skirmish/units/default_cavalry": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/structures/default_house_10": "",
+		"skirmish/structures/default_house_5": "",
+		"skirmish/structures/default_corral": "",
+		"skirmish/structures/default_fortress": "",
+		"skirmish/structures/default_market": "",
+		"skirmish/structures/default_temple": "",
+		"skirmish/structures/default_wall_gate": "",
+		"skirmish/structures/default_wall_long": "",
+		"skirmish/structures/default_wall_medium": "",
+		"skirmish/structures/default_wall_short": "",
+		"skirmish/structures/default_wall_tower": "",
+		"skirmish/structures/default_wonder": "",
+		"skirmish/structures/default_farmstead": "",
+		"skirmish/structures/default_storehouse": "",
+		"skirmish/structures/default_dock": "",
+		"skirmish/structures/default_barracks": "structures/marines_black_templars/barracks",
+		"skirmish/structures/default_field": "structures/marines_black_templars/generator",
+		"skirmish/structures/default_forge": "structures/marines_black_templars/armory",
+		"skirmish/structures/default_stable": "structures/marines_black_templars/stable",
+		"skirmish/structures/default_arsenal": "structures/marines_black_templars/arsenal",
+		"skirmish/structures/default_range": "",
+		"skirmish/structures/default_sentry_tower": "structures/marines_black_templars/turret",
+		"skirmish/structures/default_defense_tower": "structures/marines_black_templars/turret",
+		"skirmish/structures/default_outpost": "",
+		"skirmish/units/special_starting_unit": ""
+	},
+	"SelectableInGameSetup": true
+}

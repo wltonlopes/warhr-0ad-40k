@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Armaria (armory) -->
+<Entity parent="structures/rome/forge">
+  <Cost>
+    <BuildTime>45</BuildTime>
+    <Resources replace="">
+      <requisition>200</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="28.5" depth="17.5"/>
+    <Height>10.5</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="26.5" depth="15.5"/>
+  </Obstruction>
+  <Health>
+    <Max>2000</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>marines_black_templars</Civ>
+    <GenericName>Armaria</GenericName>
+    <SpecificName>Black Templars</SpecificName>
+    <Tooltip>Pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Baterias de Lança.</Tooltip>
+    <Icon>emblems/emblem_marines_black_templars.png</Icon>
+    <Classes datatype="tokens">DowArmory DowArmory</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      soldier_attack_ranged_01
+      soldier_attack_ranged_02
+      soldier_attack_ranged_03
+      soldier_attack_melee_01
+      soldier_attack_melee_02
+      soldier_attack_melee_03
+      soldier_resistance_hack_01
+      soldier_resistance_hack_02
+      soldier_resistance_hack_03
+      soldier_resistance_pierce_01
+      soldier_resistance_pierce_02
+      soldier_resistance_pierce_03
+    </Technologies>
+  </Researcher>
+  <Trainer disable=""/>
+  <AirSupportProvider>
+    <special_1>
+      <Cooldown>160</Cooldown>
+      <Template>special/dow/powers/marines_lance_battery</Template>
+      <Mission>orbital_saturation</Mission>
+      <RequiredTechnology>phase_town</RequiredTechnology>
+      <Icon>special/marines_black_templars_lance_battery.png</Icon>
+      <Name>Baterias de Lança</Name>
+      <Tooltip>A barca de batalha do Capítulo dispara as baterias de lança: poucos impactos azuis, quase verticais e devastadores sobre a área.</Tooltip>
+    </special_1>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>13.5</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/marines_black_templars/armory.xml</Actor>
+    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

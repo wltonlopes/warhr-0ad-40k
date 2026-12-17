@@ -129,6 +129,378 @@
 				"Max": 4
 			}
 		],
+		"marines_salamanders": [
+			{
+				"Template": "units/marines_salamanders/squad_tactical",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_salamanders/squad_assault",
+				"Category": "infantry",
+				"Cost": 186,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_salamanders/squad_scouts",
+				"Category": "infantry",
+				"Cost": 120,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_salamanders/squad_terminator",
+				"Category": "infantry",
+				"Cost": 260,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_salamanders/squad_sisters",
+				"Category": "infantry",
+				"Cost": 133,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_salamanders/squad_seraphim",
+				"Category": "infantry",
+				"Cost": 146,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_salamanders/land_speeder",
+				"Category": "armor",
+				"Cost": 180,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_salamanders/dreadnought",
+				"Category": "armor",
+				"Cost": 226,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_salamanders/predator",
+				"Category": "armor",
+				"Cost": 246,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_salamanders/land_raider",
+				"Category": "armor",
+				"Cost": 293,
+				"Max": 4
+			}
+		],
+		"marines_blood_angels": [
+			{
+				"Template": "units/marines_blood_angels/squad_tactical",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_blood_angels/squad_assault",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_blood_angels/squad_scouts",
+				"Category": "infantry",
+				"Cost": 120,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_blood_angels/squad_terminator",
+				"Category": "infantry",
+				"Cost": 260,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_blood_angels/squad_sisters",
+				"Category": "infantry",
+				"Cost": 133,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_blood_angels/squad_seraphim",
+				"Category": "infantry",
+				"Cost": 146,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_blood_angels/land_speeder",
+				"Category": "armor",
+				"Cost": 180,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_blood_angels/dreadnought",
+				"Category": "armor",
+				"Cost": 226,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_blood_angels/predator",
+				"Category": "armor",
+				"Cost": 246,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_blood_angels/land_raider",
+				"Category": "armor",
+				"Cost": 293,
+				"Max": 4
+			}
+		],
+		"marines_dark_angels": [
+			{
+				"Template": "units/marines_dark_angels/squad_tactical",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_dark_angels/squad_assault",
+				"Category": "infantry",
+				"Cost": 186,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_dark_angels/squad_scouts",
+				"Category": "infantry",
+				"Cost": 120,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_dark_angels/squad_terminator",
+				"Category": "infantry",
+				"Cost": 220,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_dark_angels/squad_sisters",
+				"Category": "infantry",
+				"Cost": 133,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_dark_angels/squad_seraphim",
+				"Category": "infantry",
+				"Cost": 146,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_dark_angels/land_speeder",
+				"Category": "armor",
+				"Cost": 180,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_dark_angels/dreadnought",
+				"Category": "armor",
+				"Cost": 226,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_dark_angels/predator",
+				"Category": "armor",
+				"Cost": 246,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_dark_angels/land_raider",
+				"Category": "armor",
+				"Cost": 293,
+				"Max": 4
+			}
+		],
+		"marines_space_wolves": [
+			{
+				"Template": "units/marines_space_wolves/squad_tactical",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_space_wolves/squad_assault",
+				"Category": "infantry",
+				"Cost": 186,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_space_wolves/squad_scouts",
+				"Category": "infantry",
+				"Cost": 120,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_space_wolves/squad_terminator",
+				"Category": "infantry",
+				"Cost": 260,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_space_wolves/squad_sisters",
+				"Category": "infantry",
+				"Cost": 133,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_space_wolves/squad_seraphim",
+				"Category": "infantry",
+				"Cost": 146,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_space_wolves/land_speeder",
+				"Category": "armor",
+				"Cost": 180,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_space_wolves/dreadnought",
+				"Category": "armor",
+				"Cost": 226,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_space_wolves/predator",
+				"Category": "armor",
+				"Cost": 246,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_space_wolves/land_raider",
+				"Category": "armor",
+				"Cost": 293,
+				"Max": 4
+			}
+		],
+		"marines_imperial_fists": [
+			{
+				"Template": "units/marines_imperial_fists/squad_tactical",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_imperial_fists/squad_assault",
+				"Category": "infantry",
+				"Cost": 186,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_imperial_fists/squad_scouts",
+				"Category": "infantry",
+				"Cost": 120,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_imperial_fists/squad_terminator",
+				"Category": "infantry",
+				"Cost": 260,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_imperial_fists/squad_sisters",
+				"Category": "infantry",
+				"Cost": 133,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_imperial_fists/squad_seraphim",
+				"Category": "infantry",
+				"Cost": 146,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_imperial_fists/land_speeder",
+				"Category": "armor",
+				"Cost": 180,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_imperial_fists/dreadnought",
+				"Category": "armor",
+				"Cost": 226,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_imperial_fists/predator",
+				"Category": "armor",
+				"Cost": 246,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_imperial_fists/land_raider",
+				"Category": "armor",
+				"Cost": 293,
+				"Max": 4
+			}
+		],
+		"marines_black_templars": [
+			{
+				"Template": "units/marines_black_templars/squad_tactical",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_black_templars/squad_assault",
+				"Category": "infantry",
+				"Cost": 186,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_black_templars/squad_scouts",
+				"Category": "infantry",
+				"Cost": 120,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_black_templars/squad_terminator",
+				"Category": "infantry",
+				"Cost": 260,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_black_templars/squad_sisters",
+				"Category": "infantry",
+				"Cost": 133,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_black_templars/squad_seraphim",
+				"Category": "infantry",
+				"Cost": 146,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_black_templars/land_speeder",
+				"Category": "armor",
+				"Cost": 180,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_black_templars/dreadnought",
+				"Category": "armor",
+				"Cost": 226,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_black_templars/predator",
+				"Category": "armor",
+				"Cost": 246,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_black_templars/land_raider",
+				"Category": "armor",
+				"Cost": 293,
+				"Max": 4
+			}
+		],
 		"orks": [
 			{
 				"Template": "units/orks/squad_boyz",
@@ -164,12 +536,6 @@
 				"Template": "units/orks/killa_kan",
 				"Category": "armor",
 				"Cost": 180,
-				"Max": 4
-			},
-			{
-				"Template": "units/orks/deff_dread",
-				"Category": "armor",
-				"Cost": 213,
 				"Max": 4
 			},
 			{
@@ -305,15 +671,39 @@
 				"Max": 8
 			},
 			{
-				"Template": "units/chaos/squad_terminators",
+				"Template": "units/chaos/squad_possessed",
+				"Category": "infantry",
+				"Cost": 200,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos/squad_horrors",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos/squad_obliterators",
 				"Category": "infantry",
 				"Cost": 266,
 				"Max": 8
 			},
 			{
+				"Template": "units/chaos/chaos_rhino",
+				"Category": "armor",
+				"Cost": 186,
+				"Max": 4
+			},
+			{
 				"Template": "units/chaos/helbrute",
 				"Category": "armor",
 				"Cost": 226,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos/chaos_predator",
+				"Category": "armor",
+				"Cost": 246,
 				"Max": 4
 			},
 			{

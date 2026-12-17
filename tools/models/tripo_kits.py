@@ -59,7 +59,7 @@ KITS = {
 		("hive_pipe_bridge", ("l", 26.0)),   # ponte de canos (passa-se por baixo)
 		("hive_statue", ("h", 17.0)),        # estátua encapuzada da praça
 		("hive_kiosk", ("l", 7.5)),          # guarita gótica
-		("hive_pump", ("h", 7.5)),           # estação de bombas com válvulas
+		("hive_pump", ("h", 3.4)),           # estação de bombas com válvulas (45% do tamanho original, a pedido)
 	],
 }
 

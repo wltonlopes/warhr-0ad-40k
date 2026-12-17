@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Possuído: Fuzileiro do Caos tomado por um demônio: garras e tentáculos. -->
+<Entity parent="template_unit_champion_infantry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Garras Mutantes</AttackName>
+      <Damage>
+        <Hack>50</Hack>
+        <Pierce>10</Pierce>
+      </Damage>
+      <MaxRange>4.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>850</RepeatTime>
+    </Melee>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>10</BuildTime>
+    <Resources replace=""/>
+  </Cost>
+  <Health>
+    <Max>620</Max>
+  </Health>
+  <Identity>
+    <Civ>w40k_chaos</Civ>
+    <GenericName>Possuído</GenericName>
+    <SpecificName>Legiões do Caos</SpecificName>
+    <Tooltip>Fuzileiro do Caos tomado por um demônio: garras e tentáculos.</Tooltip>
+    <Classes datatype="tokens">Chaos</Classes>
+    <Icon>fps/emblems/chaos.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Loot replace="">
+    <xp>160</xp>
+  </Loot>
+  <Promotion disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>12</Hack>
+        <Pierce>14</Pierce>
+        <Crush>8</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+      <attack_melee>actor/zombie/attack.xml</attack_melee>
+      <death>actor/zombie/death.xml</death>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>13.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/chaos/possessed.xml</Actor>
+  </VisualActor>
+</Entity>

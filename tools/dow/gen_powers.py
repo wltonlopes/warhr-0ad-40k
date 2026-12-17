@@ -318,7 +318,8 @@ def gen_icon(civ, key, mission):
 	src = path("art/textures/ui/session/icons/special", BASE_ICON[mission])
 	im = Image.open(src).convert("RGBA")
 	gray = ImageEnhance.Color(im).enhance(0.0)
-	tint = Image.new("RGBA", im.size, tuple(int(c * 255) for c in CIV_TINT[civ]) + (255,))
+	import factions as F  # capítulos dos Space Marines: a cor dos Ultramarines
+	tint = Image.new("RGBA", im.size, tuple(int(c * 255) for c in CIV_TINT[F.base(civ)]) + (255,))
 	out = Image.blend(gray, tint, 0.45)
 	out.putalpha(im.split()[3])
 	out.save(path("art/textures/ui/session/icons/special", "%s_%s.png" % (civ, key)))

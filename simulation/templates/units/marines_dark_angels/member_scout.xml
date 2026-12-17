@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reforço de esquadrão: Escoteiro (comprado com o esquadrão selecionado). -->
+<Entity parent="dow_member|units/marines_dark_angels/scout">
+  <Cost>
+    <Population>0</Population>
+    <BuildTime>8</BuildTime>
+    <Resources replace="">
+      <requisition>35</requisition>
+      <energy>5</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <GenericName>Escoteiro</GenericName>
+    <Tooltip>Reforço: mais um soldado para o esquadrão selecionado.</Tooltip>
+    <SelectionGroupName>units/marines_dark_angels/squad_scouts</SelectionGroupName>
+  </Identity>
+</Entity>

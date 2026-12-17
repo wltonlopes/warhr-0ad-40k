@@ -1,0 +1,102 @@
+{
+	"Code": "marines_salamanders",
+	"Culture": "w40k",
+	"Name": "Salamanders",
+	"Region": "Imperium",
+	"Emblem": "session/portraits/emblems/emblem_marines_salamanders.png",
+	"History": "Filhos de Vulkan, forjados no fogo de Nocturne: artesãos da guerra que protegem o povo do Imperium. Armas incendiárias e uma resistência lendária.",
+	"Music": [
+		{
+			"File": "w40k/Crusade.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Gregorian_Chant.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Five_Armies.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Clash_Defiant.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "Forjados no Fogo",
+			"History": "",
+			"Description": "Lança-chamas mais fortes e duas vagas de lança-chamas por esquadra tática."
+		},
+		{
+			"Name": "Pele de Brasa",
+			"History": "",
+			"Description": "Todos os Astartes têm 15% mais vida."
+		}
+	],
+	"WallSets": [],
+	"StartEntities": [
+		{
+			"Template": "structures/marines_salamanders/hq"
+		},
+		{
+			"Template": "units/marines_salamanders/builder"
+		},
+		{
+			"Template": "units/marines_salamanders/squad_tactical"
+		}
+	],
+	"AINames": [
+		"Salamanders"
+	],
+	"SkirmishReplacements": {
+		"skirmish/structures/default_civil_centre": "structures/marines_salamanders/hq",
+		"skirmish/units/default_support_female_citizen": "units/marines_salamanders/builder",
+		"skirmish/units/default_support_civilian": "",
+		"skirmish/units/default_infantry_melee_b": "units/marines_salamanders/squad_tactical",
+		"skirmish/units/default_infantry_ranged_b": "",
+		"skirmish/units/default_cavalry": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/structures/default_house_10": "",
+		"skirmish/structures/default_house_5": "",
+		"skirmish/structures/default_corral": "",
+		"skirmish/structures/default_fortress": "",
+		"skirmish/structures/default_market": "",
+		"skirmish/structures/default_temple": "",
+		"skirmish/structures/default_wall_gate": "",
+		"skirmish/structures/default_wall_long": "",
+		"skirmish/structures/default_wall_medium": "",
+		"skirmish/structures/default_wall_short": "",
+		"skirmish/structures/default_wall_tower": "",
+		"skirmish/structures/default_wonder": "",
+		"skirmish/structures/default_farmstead": "",
+		"skirmish/structures/default_storehouse": "",
+		"skirmish/structures/default_dock": "",
+		"skirmish/structures/default_barracks": "structures/marines_salamanders/barracks",
+		"skirmish/structures/default_field": "structures/marines_salamanders/generator",
+		"skirmish/structures/default_forge": "structures/marines_salamanders/armory",
+		"skirmish/structures/default_stable": "structures/marines_salamanders/stable",
+		"skirmish/structures/default_arsenal": "structures/marines_salamanders/arsenal",
+		"skirmish/structures/default_range": "",
+		"skirmish/structures/default_sentry_tower": "structures/marines_salamanders/turret",
+		"skirmish/structures/default_defense_tower": "structures/marines_salamanders/turret",
+		"skirmish/structures/default_outpost": "",
+		"skirmish/units/special_starting_unit": ""
+	},
+	"SelectableInGameSetup": true
+}

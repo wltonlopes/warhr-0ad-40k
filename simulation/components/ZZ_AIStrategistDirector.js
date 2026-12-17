@@ -28,7 +28,10 @@
  */
 {
 	/** Civs conduzidas por este diretor. */
-	AIStrategist.prototype.DIRECTED_CIVS = ["imperial", "marines", "orks", "eldar", "dark_eldar", "chaos", "necron", "tau"];
+	AIStrategist.prototype.DIRECTED_CIVS = ["imperial", "marines", "orks", "eldar", "dark_eldar", "chaos", "necron", "tau",
+		// Capítulos dos Space Marines (tools/dow/chapters.py).
+		"marines_salamanders", "marines_blood_angels", "marines_dark_angels", "marines_space_wolves", "marines_imperial_fists",
+		"marines_black_templars"];
 
 	/**
 	 * Ordem de construção: [template, quantidade]. Vale a primeira linha

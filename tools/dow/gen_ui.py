@@ -109,9 +109,23 @@ BANNER_ART = {"imperial": (508, 18, 864, 204), "marines": (1366, 18, 1750, 204),
 
 
 def banner_art(civ):
+	f = F.FACTIONS[civ]
+	if f.get("parent"):
+		# Capítulo dos Space Marines: a arte dos Ultramarines nas cores dele.
+		art = banner_art(f["parent"])
+		return F.CHAPTERS.recolor(art, f["color"]).convert("RGB") if art else None
 	if civ not in BANNER_ART or not os.path.isfile(BANNERS):
 		return None
 	return Image.open(BANNERS).convert("RGB").crop(BANNER_ART[civ])
+
+
+def color_of(civ):
+	"""Cor da facção (fundos, aura); os capítulos usam a da armadura."""
+	if civ in COLORS:
+		return COLORS[civ]
+	c = F.FACTIONS[civ]["color"]
+	k = 150.0 / max(max(c), 1)
+	return tuple(min(255, int(v * k) + 20) for v in c)
 
 
 def cover(img, w, h, fx=0.5):
@@ -158,7 +172,7 @@ def hero_art(civ, idx):
 	"""Arte grande (1024 x 1024): fumaça e brilho na cor da facção, a formação
 	e um esmaecimento embaixo para o texto."""
 	w = h = 1024
-	color = COLORS[civ]
+	color = color_of(civ)
 	img = to_img(smoke_backdrop(w, h, color, 100 + idx, glow=(0.5, 0.42, 0.62)))
 	art = keyart(civ)
 	bbox = art.getbbox() or (0, 0, art.width, art.height)
@@ -186,7 +200,7 @@ def card_art(civ, idx):
 	"""Cartão da grade (512 x 256): a formação cortada na altura do peito, à
 	direita, sobre o fundo da facção, e o emblema apagado à esquerda."""
 	w, h = 512, 256
-	color = COLORS[civ]
+	color = color_of(civ)
 	img = to_img(smoke_backdrop(w, h, color, 200 + idx, glow=(0.7, 0.5, 0.7)))
 	emblem = Image.open(os.path.join(MOD, "art/textures/ui/dow/emblems/%s.png" % civ)).convert("RGBA").resize((300, 300), Image.LANCZOS)
 	emblem.putalpha(emblem.getchannel("A").point(lambda a: a * 30 // 255))
@@ -358,6 +372,19 @@ def banner_emblems():
 		sq = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
 		sq.alpha_composite(out, ((256 - out.width) // 2, (256 - out.height) // 2))
 		save(sq, "atlas/banner_%s.png" % civ)
+	chapter_banners()
+
+
+def chapter_banners():
+	"""Ícone do seletor de cada capítulo: o medalhão (emblema) dele."""
+	for civ in F.ORDER:
+		if not F.FACTIONS[civ].get("parent"):
+			continue
+		img = Image.open(os.path.join(MOD, "art/textures/ui/dow/emblems/%s.png" % civ)).convert("RGBA")
+		img.thumbnail((240, 240), Image.LANCZOS)
+		sq = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+		sq.alpha_composite(img, ((256 - img.width) // 2, (256 - img.height) // 2))
+		save(sq, "atlas/banner_%s.png" % civ)
 
 
 def atlas_assets():
@@ -428,7 +455,7 @@ def roster():
 		for key in f.get("heroes", {}):
 			items.append({"name": units[key]["name"], "icon": icon_of(units[key]["portrait"]), "kind": "Herói"})
 		entry["roster"] = items[:21]
-		entry["color"] = "%d %d %d" % tuple(min(255, int(c * 1.5)) for c in COLORS[entry["civ"]])
+		entry["color"] = "%d %d %d" % tuple(min(255, int(c * 1.5)) for c in color_of(entry["civ"]))
 		entry["hero"] = "dow/civs/hero_%s.png" % entry["civ"]
 		entry["card"] = "dow/civs/card_%s.png" % entry["civ"]
 	with open(path, "w", encoding="utf-8") as out:

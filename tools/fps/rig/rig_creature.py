@@ -214,6 +214,44 @@ CREATURES["ork_squigoth"] = {
 	"anims": _squig_anims(),
 }
 
+# Profanador (defiler.zip, Tripo): máquina-demônio do Caos com quatro patas
+# nos cantos (pés na frente em 0,2 e atrás em 0,95 da profundidade), duas
+# garras na frente e o canhão de batalha em cima. Frente em -Y no arquivo.
+DEFILER_LEGS = [("leg_FR", 0.0), ("leg_BL", 0.0), ("leg_FL", 0.5), ("leg_BR", 0.5)]
+_DF = []
+for side, x0, x1, xh, xf in (("R", 0.0, 0.36, 0.32, 0.15), ("L", 0.64, 1.0, 0.68, 0.85)):
+	for row, y0, y1, yh, yf, z1 in (("F", 0.0, 0.48, 0.32, 0.2, 0.38), ("B", 0.68, 1.0, 0.75, 0.95, 0.42)):
+		_DF.append(("leg_%s%s" % (row, side), "body", (xh, yh, z1), (xf, yf, 0.0), (x0, y0, 0.0), (x1, y1, z1)))
+
+
+def _defiler_anims():
+	walk = gait(DEFILER_LEGS, 16, 14, 32, bob=0.1)
+	walk["keys"] += [("claw_R", "rot", "x", 6, 0.0, "sin"), ("claw_L", "rot", "x", 6, 0.5, "sin")]
+	idle = {"frames": 90, "loop": True, "keys": [("body", "move", "z", 0.06, 0.0, "sin"), ("claw_R", "rot", "x", 7, 0.0, "sin"),
+		("claw_L", "rot", "x", 7, 0.4, "sin")]}
+	# Garras: as duas descem juntas e o corpo dá um tranco para a frente.
+	attack = {"frames": 24, "loop": False, "keys": [("claw_R", "rot", "x", -38, 0.0, "pulse"), ("claw_L", "rot", "x", -38, 0.1, "pulse"),
+		("body", "move", "y", -0.4, 0.0, "pulse")]}
+	# Canhão de batalha: coice do corpo inteiro para trás.
+	shoot = {"frames": 20, "loop": False, "keys": [("body", "move", "y", 0.45, 0.0, "pulse"), ("body", "rot", "x", 3, 0.0, "pulse")]}
+	death = {"frames": 45, "loop": False, "keys": [("body", "move", "z", -1.4, 0.0, "ramp"), ("body", "rot", "y", 14, 0.0, "ramp")]
+		+ [(b, "rot", "out", 40, 0.0, "ramp") for b, _ in DEFILER_LEGS]}
+	return {"idle": idle, "walk": walk, "attack": attack, "shoot": shoot, "death": death}
+
+
+CREATURES["chaos_defiler"] = {
+	"civ": "chaos", "src": "dl_defiler/tripo_convert_bb2cd70e-8994-44fa-86ec-37d49bd49cba.obj",
+	"tex_file": "dl_defiler/defiler_basecolor.jpg", "length": 11.0,
+	"bones": [("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.42), (0.5, 0.5, 0.75)),
+		("claw_R", "body", (0.3, 0.32, 0.5), (0.05, 0.05, 0.45)), ("claw_L", "body", (0.7, 0.32, 0.5), (0.95, 0.05, 0.45))]
+		+ [(n, p, h, t) for n, p, h, t, _, _ in _DF],
+	# garras primeiro (ficam acima das patas da frente), depois as patas
+	"parts": [((0.0, 0.0, 0.38), (0.26, 0.42, 0.66), "claw_R"), ((0.74, 0.0, 0.38), (1.0, 0.42, 0.66), "claw_L")]
+		+ [(a, b, n) for n, _, _, _, a, b in _DF],
+	"anims": _defiler_anims(),
+}
+
+
 # ------------------------------------------------------------ montagem
 def frac(lo, hi, f):
 	return Vector([lo[i] + f[i] * (hi[i] - lo[i]) for i in range(3)])

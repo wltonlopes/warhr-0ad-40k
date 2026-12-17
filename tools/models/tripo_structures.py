@@ -87,6 +87,9 @@ STRUCTURES = {
 	"dl_nightwing": ("eldar", 16.0, 0.0, "vehicle", "nightwing"),                 # Nightwing (caça)
 	"dl_land_raider": ("marines", 16.0, 0.0, "vehicle", "land_raider"),           # Land Raider
 	"dl_land_speeder": ("marines", 8.0, 0.0, "vehicle", "land_speeder"),          # Land Speeder
+	"dl_predator_chaos": ("chaos", 13.0, 0.0, "vehicle", "chaos_predator"),       # Predator do Caos
+	"dl_rhino_chaos": ("chaos", 11.5, 0.0, "vehicle", "chaos_rhino"),             # Rhino do Caos
+	"dl_hell_talon": ("chaos", 16.0, 0.0, "vehicle", "hell_talon"),               # Hell Talon (caça)
 }
 
 
@@ -126,7 +129,7 @@ WEIGHTED_NORMAL_WEIGHT = 100
 
 
 # Aeronaves: AO sem o chão.
-AIRCRAFT = {"dl_fighta_bomb", "dl_nightwing"}
+AIRCRAFT = {"dl_fighta_bomb", "dl_nightwing", "dl_hell_talon"}
 
 
 def write_png(path, arr):

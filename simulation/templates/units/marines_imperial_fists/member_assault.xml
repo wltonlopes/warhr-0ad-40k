@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reforço de esquadrão: Fuzileiro de Assalto (comprado com o esquadrão selecionado). -->
+<Entity parent="dow_member|units/marines_imperial_fists/assault">
+  <Cost>
+    <Population>0</Population>
+    <BuildTime>8</BuildTime>
+    <Resources replace="">
+      <requisition>75</requisition>
+      <energy>10</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <GenericName>Fuzileiro de Assalto</GenericName>
+    <Tooltip>Reforço: mais um soldado para o esquadrão selecionado.</Tooltip>
+    <SelectionGroupName>units/marines_imperial_fists/squad_assault</SelectionGroupName>
+  </Identity>
+</Entity>

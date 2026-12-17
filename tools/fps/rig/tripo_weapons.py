@@ -11,8 +11,12 @@ Todas usam a mesma textura (art/textures/skins/props/tripo/armas.png).
 
 Grava art/meshes/props/tripo/<nome>.dae e art/actors/props/units/weapons/tripo_<nome>.xml.
 
+Segunda folha (refs/fps/eldar_chaos_weapons.zip): armas Eldar e do Caos,
+grupos em tools/fps/rig/eldar_chaos_clusters.json e textura própria
+(props/tripo/eldar_chaos.png); escolhida com --sheet=eldar_chaos.
+
 Uso (na pasta do mod):
-  blender -b --python tools/fps/rig/tripo_weapons.py -- <pasta com o OBJ e armas_basecolor.jpg> [arma ...]
+  blender -b --python tools/fps/rig/tripo_weapons.py -- <pasta com o OBJ e a basecolor> [--sheet=eldar_chaos] [arma ...]
   (com nomes de armas, refaz só elas)
 """
 import glob
@@ -76,6 +80,34 @@ WEAPONS = {
 	"chaos_chainsword": ([43], "blade", 3.0, 0.08, "Espada-serra do Caos"),
 	"chaos_bolter": ([45], "gun", 3.3, 0.25, "Bolter do Caos"),
 }
+# Folha Eldar e Caos (ELDAR_E _CHAOS_WEAPONS.zip). Machados e o cajado têm a
+# cabeça à esquerda na folha (o contrário das outras): "flip" gira 180 graus
+# antes de pôr no padrão, e a empunhadura conta a partir do cabo. O prop não
+# acompanha a escala do esqueleto: as armas dos demônios grandes já saem no
+# tamanho deles.
+WEAPONS_EC = {
+	"eldar_power_sword": ([0], "blade", 2.8, 0.1, "Espada de energia curva (Banshee)"),
+	"eldar_singing_spear": ([1], "staff", 4.6, 0.4, "Lança cantante (Eldar)"),
+	"chaos_missile_launcher": ([2], "gun", 3.3, 0.3, "Lança-mísseis do Caos (Havoc)"),
+	"eldar_lasblaster": ([3], "gun", 2.8, 0.3, "Lasblaster (Gavião Planador)"),
+	"eldar_fusion_gun": ([4], "gun", 2.6, 0.35, "Arma de fusão (Dragão de Fogo)"),
+	"eldar_long_rifle": ([5, 6], "gun", 3.8, 0.28, "Fuzil longo Eldar"),
+	"eldar_dagger": ([7], "blade", 2.0, 0.14, "Adaga curva Eldar"),
+	"eldar_lance": ([8], "staff", 4.4, 0.4, "Lança de gemas (Eldar)", "flip"),
+	"chaos_daemon_sword": ([9], "blade", 9.0, 0.09, "Espada demoníaca flamejante (Príncipe-Demônio, ~5 m)"),
+	"eldar_death_spinner": ([10], "gun", 2.6, 0.35, "Fiandeira mortal (Aranha da Disformidade)"),
+	"eldar_shuriken_pistol": ([11], "gun", 1.7, 0.4, "Pistola shuriken (Eldar)"),
+	"chaos_wheel_axe": ([12, 13, 14], "blade", 4.2, 0.12, "Machado da Estrela do Caos (Senhor do Caos)", "flip"),
+	"chaos_sorcerer_staff": ([15, 16], "blade", 4.6, 0.3, "Cajado do Feiticeiro (Caos), em pé como a espada", "flip"),
+	"chaos_blood_axe": ([17], "blade", 9.0, 0.1, "Machado de sangue (Devorador de Sangue, ~6,5 m)", "flip"),
+	"chaos_whip": ([18], "blade", 3.0, 0.1, "Chicote de espinhos (Caos)", "flip"),
+}
+SHEETS = {
+	"armas": dict(weapons=WEAPONS, clusters=CLUSTERS, texture="armas", zip="armas.zip"),
+	"eldar_chaos": dict(weapons=WEAPONS_EC, clusters=os.path.join(os.path.dirname(CLUSTERS), "eldar_chaos_clusters.json"),
+		texture="eldar_chaos", zip="eldar_chaos_weapons.zip"),
+}
+
 # altura da empunhadura (fração da altura da arma, de baixo; padrão 0,35).
 # As armas Tau têm cabo fundo e corpo alto: com 0,35 o cano fica meio metro
 # acima da mão e a arma cobre a cabeça ao mirar; mais alto, o cano fica na
@@ -89,7 +121,7 @@ DEPTH = {"gun": 0.075, "staff": 0.06, "blade": 0.035}
 SPLIT8_Z = 0.64
 
 ACTOR = '''<?xml version="1.0" encoding="utf-8"?>
-<!-- %s: arma do usuário (Tripo3D, refs/fps/armas.zip), tools/fps/rig/tripo_weapons.py.
+<!-- %s: arma do usuário (Tripo3D, refs/fps/%s), tools/fps/rig/tripo_weapons.py.
      %s -->
 <actor version="1">
 	<castshadow/>
@@ -97,7 +129,7 @@ ACTOR = '''<?xml version="1.0" encoding="utf-8"?>
 		<variant frequency="1" name="Base">
 			<mesh>props/tripo/%s.dae</mesh>
 			<textures>
-				<texture file="props/tripo/armas.png" name="baseTex"/>
+				<texture file="props/tripo/%s.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>
@@ -134,8 +166,10 @@ def piece(sheet, verts, name):
 	return o
 
 
-def place(o, kind, length, grip, zgrip=0.35):
+def place(o, kind, length, grip, zgrip=0.35, flip=False):
 	"""Folha: boca/ponta para +X, cima +Z. Leva ao padrão do prop."""
+	if flip:
+		o.data.transform(Matrix.Rotation(math.pi, 4, "Z"))
 	co = [v.co for v in o.data.vertices]
 	x0, x1 = min(c.x for c in co), max(c.x for c in co)
 	z0, z1 = min(c.z for c in co), max(c.z for c in co)
@@ -162,7 +196,7 @@ def place(o, kind, length, grip, zgrip=0.35):
 	return muzzle
 
 
-def export(o, name, kind, muzzle):
+def export(o, name, kind, muzzle, mat="armas"):
 	for v in bpy.context.scene.objects:
 		v.select_set(False)
 	sel = [o]
@@ -174,7 +208,7 @@ def export(o, name, kind, muzzle):
 			e.parent = o
 			sel.append(e)
 	o.data.materials.clear()
-	o.data.materials.append(bpy.data.materials.get("armas") or bpy.data.materials.new("armas"))
+	o.data.materials.append(bpy.data.materials.get(mat) or bpy.data.materials.new(mat))
 	for v in sel:
 		v.select_set(True)
 	bpy.context.view_layer.objects.active = o
@@ -186,14 +220,14 @@ def export(o, name, kind, muzzle):
 	return path
 
 
-def texture(src):
+def texture(src, name="armas"):
 	"""JPG da folha -> PNG (o motor lê PNG/DDS)."""
 	try:
 		from PIL import Image
 	except ImportError:
-		log("sem PIL no Python do Blender: converta armas_basecolor.jpg para art/textures/skins/props/tripo/armas.png")
+		log("sem PIL no Python do Blender: converta a basecolor para art/textures/skins/props/tripo/%s.png" % name)
 		return
-	path = os.path.join(MOD, "art/textures/skins/props/tripo/armas.png")
+	path = os.path.join(MOD, "art/textures/skins/props/tripo/%s.png" % name)
 	os.makedirs(os.path.dirname(path), exist_ok=True)
 	img = Image.open(glob.glob(os.path.join(src, "*basecolor*"))[0]).convert("RGB")
 	img.save(path)
@@ -202,12 +236,14 @@ def texture(src):
 
 def main():
 	args = sys.argv[sys.argv.index("--") + 1:]
-	src, only = args[0], set(args[1:])
-	clusters = {c["id"]: c for c in json.load(open(CLUSTERS))}
+	sheet_name = next((a.split("=", 1)[1] for a in args[1:] if a.startswith("--sheet=")), "armas")
+	cfg = SHEETS[sheet_name]
+	src, only = args[0], {a for a in args[1:] if not a.startswith("--")}
+	clusters = {c["id"]: c for c in json.load(open(cfg["clusters"]))}
 	sheet = load(src)
 	z = [v.co.z for v in sheet.data.vertices]
-	texture(src)
-	for name, (groups, kind, length, grip, label) in WEAPONS.items():
+	texture(src, cfg["texture"])
+	for name, (groups, kind, length, grip, label, *opts) in cfg["weapons"].items():
 		if only and name not in only:
 			continue
 		verts = set()
@@ -217,13 +253,13 @@ def main():
 			else:
 				verts |= set(clusters[g]["verts"])
 		o = piece(sheet, verts, name)
-		muzzle = place(o, kind, length, grip, ZGRIP.get(name, 0.35))
-		path = export(o, name, kind, muzzle)
+		muzzle = place(o, kind, length, grip, ZGRIP.get(name, 0.35), "flip" in opts)
+		path = export(o, name, kind, muzzle, cfg["texture"])
 		bb = [tuple(round(f(v.co[k] for v in o.data.vertices), 2) for f in (min, max)) for k in range(3)]
 		bpy.data.objects.remove(o)
 		kinddesc = "Lâmina para +Z, origem no punho." if kind == "blade" else "Cano para -Y, origem na empunhadura; prop_shoot e prop_projectile na ponta."
 		actor = os.path.join(MOD, "art/actors/props/units/weapons/tripo_%s.xml" % name)
-		open(actor, "w", encoding="utf-8").write(ACTOR % (label, kinddesc, name))
+		open(actor, "w", encoding="utf-8").write(ACTOR % (label, cfg["zip"], kinddesc, name, cfg["texture"]))
 		log(name, len(verts), "vértices", bb, "boca", tuple(round(c, 2) for c in muzzle), "->", os.path.relpath(path, MOD))
 
 

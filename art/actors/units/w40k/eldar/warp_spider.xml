@@ -7,7 +7,7 @@
 		<variant file="biped/rt/eldar_warp_spider_t/assault_rifle/relax_1.xml">
 			<mesh>skeletal/eldar/eldar_warp_spider_t.dae</mesh>
 			<props>
-				<prop actor="props/units/weapons/tripo_eldar_shuriken_catapult.xml" attachpoint="weapon_R"/>
+				<prop actor="props/units/weapons/tripo_eldar_death_spinner.xml" attachpoint="weapon_R"/>
 			</props>
 			<textures>
 				<texture file="skeletal/eldar/eldar_warp_spider_t.png" name="baseTex"/>

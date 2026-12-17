@@ -1,0 +1,102 @@
+{
+	"Code": "marines_dark_angels",
+	"Culture": "w40k",
+	"Name": "Dark Angels",
+	"Region": "Imperium",
+	"Emblem": "session/portraits/emblems/emblem_marines_dark_angels.png",
+	"History": "A Primeira Legião, filhos do Leão: guardam segredos de dez mil anos. Infantaria de elite, a Deathwing em armadura de exterminador e armas de plasma.",
+	"Music": [
+		{
+			"File": "w40k/Crusade.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Gregorian_Chant.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Five_Armies.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Clash_Defiant.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "A Deathwing",
+			"History": "",
+			"Description": "Exterminadores no Nível 2, mais baratos e com mais vida."
+		},
+		{
+			"Name": "Armas de Plasma",
+			"History": "",
+			"Description": "Os lança-mísseis viram canhões de plasma: mais dano contra tudo."
+		}
+	],
+	"WallSets": [],
+	"StartEntities": [
+		{
+			"Template": "structures/marines_dark_angels/hq"
+		},
+		{
+			"Template": "units/marines_dark_angels/builder"
+		},
+		{
+			"Template": "units/marines_dark_angels/squad_tactical"
+		}
+	],
+	"AINames": [
+		"Dark Angels"
+	],
+	"SkirmishReplacements": {
+		"skirmish/structures/default_civil_centre": "structures/marines_dark_angels/hq",
+		"skirmish/units/default_support_female_citizen": "units/marines_dark_angels/builder",
+		"skirmish/units/default_support_civilian": "",
+		"skirmish/units/default_infantry_melee_b": "units/marines_dark_angels/squad_tactical",
+		"skirmish/units/default_infantry_ranged_b": "",
+		"skirmish/units/default_cavalry": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/structures/default_house_10": "",
+		"skirmish/structures/default_house_5": "",
+		"skirmish/structures/default_corral": "",
+		"skirmish/structures/default_fortress": "",
+		"skirmish/structures/default_market": "",
+		"skirmish/structures/default_temple": "",
+		"skirmish/structures/default_wall_gate": "",
+		"skirmish/structures/default_wall_long": "",
+		"skirmish/structures/default_wall_medium": "",
+		"skirmish/structures/default_wall_short": "",
+		"skirmish/structures/default_wall_tower": "",
+		"skirmish/structures/default_wonder": "",
+		"skirmish/structures/default_farmstead": "",
+		"skirmish/structures/default_storehouse": "",
+		"skirmish/structures/default_dock": "",
+		"skirmish/structures/default_barracks": "structures/marines_dark_angels/barracks",
+		"skirmish/structures/default_field": "structures/marines_dark_angels/generator",
+		"skirmish/structures/default_forge": "structures/marines_dark_angels/armory",
+		"skirmish/structures/default_stable": "structures/marines_dark_angels/stable",
+		"skirmish/structures/default_arsenal": "structures/marines_dark_angels/arsenal",
+		"skirmish/structures/default_range": "",
+		"skirmish/structures/default_sentry_tower": "structures/marines_dark_angels/turret",
+		"skirmish/structures/default_defense_tower": "structures/marines_dark_angels/turret",
+		"skirmish/structures/default_outpost": "",
+		"skirmish/units/special_starting_unit": ""
+	},
+	"SelectableInGameSetup": true
+}

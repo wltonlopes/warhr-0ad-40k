@@ -25,7 +25,7 @@ SIZE = (900, 900)
 LINEUP = {
 	"imperial": [("imperial/knight", 0, 3.0, 0), ("imperial/commissar", 0, -1.2, 0), ("imperial/cadian", -1.9, 0, 18), ("imperial/guardsman", 1.9, 0, -18)],
 	"marines": [("marines/dreadnought", 0, 3.5, 0), ("marines/captain", 0, -1.2, 0), ("marines/tactical", -2.2, 0, 18), ("marines/assault", 2.2, 0, -18)],
-	"orks": [("orks/deff_dread", 0, 4.0, 0), ("orks/warboss", 0, -1.2, 0), ("orks/boy", -2.2, 0, 18), ("orks/shoota", 2.2, 0, -18)],
+	"orks": [("orks/killa_kan", 0, 4.0, 0), ("orks/warboss", 0, -1.2, 0), ("orks/boy", -2.2, 0, 18), ("orks/shoota", 2.2, 0, -18)],
 	"eldar": [("eldar/wraithlord", 0, 3.8, 0), ("eldar/autarch", 0, -1.2, 0), ("eldar/dire_avenger", -1.9, 0, 18), ("eldar/banshee", 1.9, 0, -18)],
 	"dark_eldar": [("dark_eldar/archon", 0, -1.2, 0), ("dark_eldar/incubus", 0, 1.6, 0), ("dark_eldar/kabalite", -1.9, 0, 18), ("dark_eldar/wych", 1.9, 0, -18)],
 	"chaos": [("chaos/daemon_prince", 0, 4.0, 0), ("chaos/chaos_terminator", 0, -1.2, 0), ("chaos/chaos_marine", -2.2, 0, 18), ("chaos/berserker", 2.2, 0, -18)],

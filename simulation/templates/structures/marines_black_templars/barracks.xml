@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Capela-Quartel (barracks) -->
+<Entity parent="structures/rome/barracks">
+  <Cost>
+    <BuildTime>45</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="29.0" depth="26.3"/>
+    <Height>16.2</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="27.0" depth="24.3"/>
+  </Obstruction>
+  <Health>
+    <Max>2500</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>marines_black_templars</Civ>
+    <GenericName>Capela-Quartel</GenericName>
+    <SpecificName>Black Templars</SpecificName>
+    <Tooltip>Treina os esquadrões de infantaria.</Tooltip>
+    <Icon>emblems/emblem_marines_black_templars.png</Icon>
+    <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/marines_black_templars/squad_tactical
+      units/marines_black_templars/squad_assault
+      units/marines_black_templars/squad_scouts
+      units/marines_black_templars/squad_terminator
+      units/marines_black_templars/hero_chaplain
+      units/marines_black_templars/hero_librarian
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <AirSupportProvider>
+    <drop_pod>
+      <Cooldown>150</Cooldown>
+      <Template>special/imperial/drop_pod</Template>
+      <Battalion datatype="tokens">units/marines_black_templars/squad_tactical units/marines_black_templars/squad_assault</Battalion>
+      <Name>Cápsula de Desembarque</Name>
+      <Tooltip>Uma cápsula cai no ponto escolhido e libera uma esquadra tática.</Tooltip>
+    </drop_pod>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>19.2</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/marines_black_templars/barracks.xml</Actor>
+    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
+  </VisualActor>
+</Entity>

@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Senhor do Caos: Herói: campeão dos Deuses Sombrios. -->
+<!-- Senhor do Caos: Herói: campeão dos Deuses Sombrios. Corre atirando com a pistola bolt e chega no machado demoníaco. -->
 <Entity parent="template_unit_hero_infantry_archer">
   <Attack replace="">
     <Ranged>
-      <AttackName>Bolter combinado</AttackName>
+      <AttackName>Pistola bolt</AttackName>
       <Damage>
-        <Pierce>30</Pierce>
-        <Crush>10</Crush>
+        <Pierce>16</Pierce>
+        <Crush>4</Crush>
       </Damage>
-      <MaxRange>75</MaxRange>
+      <MaxRange>40</MaxRange>
       <MinRange>0</MinRange>
       <PrepareTime>300</PrepareTime>
-      <RepeatTime>450</RepeatTime>
+      <RepeatTime>1000</RepeatTime>
       <Projectile>
         <ActorName>props/units/weapons/ammo/tracer_heavy.xml</ActorName>
         <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
@@ -26,7 +26,7 @@
       <PreferredClasses datatype="tokens">Human</PreferredClasses>
     </Ranged>
     <Melee>
-      <AttackName>Espada demoníaca</AttackName>
+      <AttackName>Machado demoníaco</AttackName>
       <Damage>
         <Hack>90</Hack>
         <Crush>20</Crush>
@@ -60,8 +60,8 @@
     <Civ>chaos</Civ>
     <GenericName>Senhor do Caos</GenericName>
     <SpecificName>Caos</SpecificName>
-    <Tooltip>Herói: campeão dos Deuses Sombrios.</Tooltip>
-    <Icon>w40k/chaos/r1c1.png</Icon>
+    <Tooltip>Herói: campeão dos Deuses Sombrios. Corre atirando com a pistola bolt e chega no machado demoníaco.</Tooltip>
+    <Icon>units/chaos/chaos_lord_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>
@@ -87,13 +87,17 @@
     </SoundGroups>
   </Sound>
   <UnitMotion>
-    <WalkSpeed>9.5</WalkSpeed>
+    <WalkSpeed>10.0</WalkSpeed>
     <RunMultiplier>1.6</RunMultiplier>
   </UnitMotion>
+  <ChargeFire>
+    <RepeatTime>1000</RepeatTime>
+    <MinRange>8</MinRange>
+  </ChargeFire>
   <Vision>
     <Range>80</Range>
   </Vision>
   <VisualActor>
-    <Actor>units/w40k/chaos/chaos_terminator.xml</Actor>
+    <Actor>units/w40k/chaos/lord.xml</Actor>
   </VisualActor>
 </Entity>

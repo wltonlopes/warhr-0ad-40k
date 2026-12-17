@@ -436,6 +436,58 @@ INFANTRY["eldar_farseer_t"] = dict(_TPOSE, civ="eldar",
 	src="dl_farseer/tripo_convert_095193f1-9527-4692-83c1-9091fa04746c.obj",
 	tex_file="dl_farseer/farseer_basecolor.jpg", height=1.1, top=0.82, split_legs=0, arm_weights=True)
 
+# Lote Caos (dez/2026): zips na pasta principal, guardados em refs/fps/;
+# pastas de trabalho dl_chaos_*/, dl_daemon_prince/, dl_bloodthirster/.
+# Senhor do Caos (chao_lord.zip): armadura negra e dourada, capa vermelha
+# até os pés (pernas juntas), troféus e chifres acima da cabeça.
+INFANTRY["chaos_lord_t"] = dict(_TPOSE, civ="chaos",
+	src="dl_chaos_lord/tripo_convert_d278f76d-48cf-4ec1-b2c3-6ebbf04df218.obj",
+	tex_file="dl_chaos_lord/chao_lord_basecolor.jpg", height=1.6, anim_scale=1.6, top=0.8, widen=True, arm_weights=True, split_legs=0)
+# Possuído (chaos space marine_possessed.zip): braço esquerdo mutado em garras,
+# auréola e esferas acima das costas.
+INFANTRY["chaos_possessed_t"] = dict(_TPOSE, civ="chaos",
+	src="dl_chaos_possessed/tripo_convert_765d9a2b-6e6a-4293-84ab-94e868ab8749.obj",
+	tex_file="dl_chaos_possessed/chaos_space_marine_possessed_basecolor.jpg", height=1.6, anim_scale=1.6, top=0.88, widen=True, arm_weights=True)
+# Feiticeiro do Caos (dark priest sorceres.zip): manto roxo até o chão, chamas
+# psíquicas nos ombros e auréola acima do elmo.
+INFANTRY["chaos_sorcerer_t"] = dict(_TPOSE, civ="chaos",
+	src="dl_chaos_sorcerer/tripo_convert_d26b52d7-615b-496f-bed9-c066d145fdc1.obj",
+	tex_file="dl_chaos_sorcerer/dark_priest_sorceres_basecolor.jpg", height=1.5, anim_scale=1.5, top=0.8, widen=True, arm_weights=True, split_legs=0)
+# Horror Rosa de Tzeentch (horror_squad.zip): demônio magro de braços longos,
+# chifres altos.
+INFANTRY["chaos_horror_t"] = dict(_TPOSE, civ="chaos",
+	src="dl_chaos_horror/tripo_convert_8933a89a-deda-4cb9-9990-e4e7c031e782.obj",
+	tex_file="dl_chaos_horror/horror_squad_basecolor.jpg", height=1.1, top=0.86)
+# Obliterador (chaos_obliterators.zip; OBLITERATER.zip é o mesmo modelo): massa
+# de carne e metal, canhão fundido no braço direito, garras no esquerdo, os dois
+# braços abertos para a frente. Canhão e garras inteiros com as mãos.
+INFANTRY["chaos_obliterator_t"] = {
+	"civ": "chaos", "src": "dl_chaos_obliterator/tripo_convert_5b8bfdec-5eb5-49da-8124-2d834c2b8a82.obj",
+	"tex_file": "dl_chaos_obliterator/chaos_obliterators_basecolor.jpg", "keep_texture": True, "tris": None,
+	"height": 1.8, "anim_scale": 1.8, "top": 0.88, "center": (0.5, 0.78), "widen": True,
+	"pose": {"hand_R": (0.12, 0.35, 0.59), "elbow_R": (0.22, 0.6, 0.6),
+		"hand_L": (0.88, 0.45, 0.6), "elbow_L": (0.78, 0.7, 0.6)},
+	"rigid": [((0.0, 0.0, 0.42), (0.2, 0.6, 0.78), "hand_R"), ((0.8, 0.0, 0.42), (1.0, 0.65, 0.78), "hand_L")],
+}
+# Príncipe-Demônio (demon_prince.zip): asas de morcego abertas atrás dos braços
+# (a pose T medida pelas pontas pegaria as asas): mãos e cotovelos medidos na
+# frente (profundidade 0 a 0,3) e tudo atrás de 0,6 vai inteiro com o peito.
+INFANTRY["chaos_daemon_prince_t"] = dict(_TPOSE, civ="chaos",
+	src="dl_daemon_prince/tripo_convert_87748e69-b331-4ef6-bd10-1e1f804471dc.obj",
+	tex_file="dl_daemon_prince/demon_prince_basecolor.jpg", height=2.8, anim_scale=2.8, top=0.84, widen=True,
+	pose={"hand_R": (0.17, 0.15, 0.6), "elbow_R": (0.31, 0.15, 0.62),
+		"hand_L": (0.83, 0.15, 0.6), "elbow_L": (0.69, 0.15, 0.62)},
+	rigid=[((0.0, 0.6, 0.3), (1.0, 1.0, 1.0), "chest")])
+# Devorador de Sangue (bloodthrister_daemon.zip): demônio maior de Khorne, asas
+# de morcego (meio da profundidade, de 0,38 para trás, e as pontas de cima).
+INFANTRY["chaos_bloodthirster_t"] = dict(_TPOSE, civ="chaos",
+	src="dl_bloodthirster/tripo_convert_7cba7274-6cda-4ea9-b252-28487007cffa.obj",
+	tex_file="dl_bloodthirster/bloodthrister_daemon_basecolor.jpg", height=3.6, anim_scale=3.6, top=0.82, widen=True,
+	pose={"hand_R": (0.11, 0.17, 0.56), "elbow_R": (0.25, 0.17, 0.57),
+		"hand_L": (0.89, 0.17, 0.56), "elbow_L": (0.75, 0.17, 0.57)},
+	rigid=[((0.0, 0.38, 0.38), (0.36, 1.0, 1.0), "chest"), ((0.64, 0.38, 0.38), (1.0, 1.0, 1.0), "chest"),
+		((0.0, 0.0, 0.7), (0.38, 1.0, 1.0), "chest"), ((0.62, 0.0, 0.7), (1.0, 1.0, 1.0), "chest")])
+
 
 def log(*a):
 	print("@@", *a, flush=True)

@@ -12,6 +12,17 @@
 		<object name="heroArt" type="image" size="0 0 58% 100%" ghost="true"/>
 		<object type="image" sprite="DowFadeBottom" size="0 40% 58% 100%" ghost="true"/>
 
+		<!-- Capítulos dos Space Marines (gui/dow_civs/dow_civs.js, renderChapters) -->
+		<object name="chapterPanel" type="image" sprite="DowPanel" size="24 100%-444 58%-16 100%-376" hidden="true">
+			<object name="chapterTitle" type="text" size="14 4 186 100%-4" text_valign="center" ghost="true"/>
+			<repeat count="7" var="n">
+				<object name="chapter[n]" type="button" tooltip_style="onscreenToolTip" hidden="true">
+					<object name="chapterIcon[n]" type="image" size="3 3 100%-3 100%-3" ghost="true"/>
+					<object name="chapterFrame[n]" type="image" sprite="DowFrame" ghost="true"/>
+				</object>
+			</repeat>
+		</object>
+
 		<!-- Ficha da facção, sobre a arte -->
 		<object name="infoPanel" type="image" sprite="DowPanel" size="24 100%-372 58%-16 100%-20">
 			<object type="image" sprite="DowRoundel" size="14 14 122 122" ghost="true"/>

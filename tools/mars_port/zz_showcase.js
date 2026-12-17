@@ -19,13 +19,16 @@ const SHOWCASE = {
 		"units": ["builder", "member_swooping_hawk", "member_warp_spider", "member_swooping_hawk", "member_harlequin", "member_fire_dragon", "falcon", "brightlance_grav", "aircraft_nightwing"],
 	},
 	"orks": {
-		"units": ["member_boy", "member_shoota", "member_nob", "member_meganob", "killa_kan", "deff_dread", "wartrak", "looted_wagon", "aircraft_fighta_bommer"],
+		"units": ["member_boy", "member_shoota", "member_nob", "member_meganob", "killa_kan", "wartrak", "looted_wagon", "aircraft_fighta_bommer"],
 	},
 	"chaos": {
-		"units": ["member_chaos_marine", "member_berserker", "member_cultist", "member_havoc", "helbrute", "defiler"],
+		"units": ["member_havoc", "member_possessed", "member_horror", "member_obliterator", "hero_lord", "hero_sorcerer", "hero_daemon_prince", "bloodthirster", "defiler", "chaos_predator", "chaos_rhino", "aircraft_hell_talon"],
 	},
 	"dark_eldar": {
 		"units": ["member_kabalite", "member_wych", "member_incubus", "member_trueborn", "raider", "raider"],
+	},
+	"marines_blood_angels": {
+		"units": ["builder", "member_assault", "member_tactical", "member_tactical_flamer", "member_terminator", "dreadnought", "land_speeder", "land_raider"],
 	},
 	"marines": {
 		"units": ["builder", "member_assault", "member_seraphim", "member_assault", "member_seraphim", "member_tactical", "land_speeder", "land_raider"],

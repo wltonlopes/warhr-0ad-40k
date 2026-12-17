@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Land Speeder (modelo Tripo do usuário, landspeed.zip; malha fixa: tools/models/tripo_structures.py): veículo antigravitacional rápido dos Astartes. -->
+<!-- Black Templars: cores do capítulo (tools/dow/chapters.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>vehicle/marines/land_speeder.dae</mesh>
+			<textures>
+				<texture file="chapters/black_templars/land_speeder.png" name="baseTex"/>
+				<texture file="vehicle/marines/land_speeder_norm.png" name="normTex"/>
+				<texture file="vehicle/marines/land_speeder_spec.png" name="specTex"/>
+				<texture file="vehicle/marines/ao/land_speeder.png" name="aoTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant name="Walk">
+			<props>
+				<prop actor="particle/dust_cav.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="Run">
+			<props>
+				<prop actor="particle/dust_cav.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="attack_ranged">
+			<props>
+				<prop actor="particle/muzzleflash_1.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="death">
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+				<prop actor="particle/flame_med.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans_ao_parallax_spec.xml</material>
+</actor>

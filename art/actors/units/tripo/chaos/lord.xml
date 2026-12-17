@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Senhor do Caos (modelo Tripo do usuário em pose T, chao_lord.zip; rig_infantry.py chaos_lord_t; ~2,9 m). Machado da Estrela do Caos (folha eldar_chaos_weapons) e pistola bolt: atira correndo e chega no machado (biped/axe_pistol). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/chaos_lord_t/axe_pistol/relax.xml">
+			<mesh>skeletal/chaos/chaos_lord_t.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_chaos_wheel_axe.xml" attachpoint="weapon_R"/>
+				<prop actor="props/units/weapons/tripo_marines_bolt_pistol.xml" attachpoint="weapon_L"/>
+			</props>
+			<textures>
+				<texture file="skeletal/chaos/chaos_lord_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/chaos_lord_t/axe_pistol/ready.xml" name="ready"/>
+		<variant file="biped/rt/chaos_lord_t/attack_capture.xml"/>
+		<variant file="biped/rt/chaos_lord_t/build.xml"/>
+		<variant file="biped/rt/chaos_lord_t/death_infantry.xml"/>
+		<variant file="biped/rt/chaos_lord_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

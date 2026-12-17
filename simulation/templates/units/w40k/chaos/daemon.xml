@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
-<!-- Demônio Maior: Criatura da Disformidade. -->
+<!-- Devorador de Sangue: Demônio maior de Khorne. -->
 <Entity parent="template_unit_champion_infantry_swordsman">
   <Attack replace="">
     <Melee>
@@ -33,9 +33,9 @@
   </Health>
   <Identity>
     <Civ>w40k_chaos</Civ>
-    <GenericName>Demônio Maior</GenericName>
+    <GenericName>Devorador de Sangue</GenericName>
     <SpecificName>Legiões do Caos</SpecificName>
-    <Tooltip>Criatura da Disformidade.</Tooltip>
+    <Tooltip>Demônio maior de Khorne.</Tooltip>
     <Classes datatype="tokens">Chaos</Classes>
     <Icon>fps/emblems/chaos.png</Icon>
     <Requirements disable=""/>

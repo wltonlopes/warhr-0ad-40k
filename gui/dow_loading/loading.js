@@ -38,8 +38,26 @@ function playerCiv(data)
 	return undefined;
 }
 
+/** Capítulo dos Space Marines (tools/dow/chapters.py): nome e emblema dele, arte e frases dos Ultramarines. */
+function chapterOf(civ)
+{
+	const factions = Engine.ReadJSONFile("gui/dow_civs/factions.json") || [];
+	return factions.find(f => f.civ == civ && f.parent);
+}
+
 function showArt(civ)
 {
+	const chapter = chapterOf(civ);
+	if (chapter)
+	{
+		showArt(chapter.parent);
+		if (g_Loading.hasArt)
+		{
+			Engine.GetGUIObjectByName("artEmblem").sprite = "stretched:dow/atlas/banner_" + civ + ".png";
+			Engine.GetGUIObjectByName("artFaction").caption = "Space Marines: " + chapter.chapter;
+		}
+		return;
+	}
 	const files = g_Loading.art[civ];
 	if (!files)
 		return;
@@ -136,7 +154,7 @@ async function init(data)
 	Engine.GetGUIObjectByName("loadingRoot").onWindowResized = fitLayout;
 	const civs = Object.keys(g_Loading.art);
 	let civ = playerCiv(data);
-	if (!g_Loading.art[civ])
+	if (!g_Loading.art[civ] && !(civ && chapterOf(civ)))
 		civ = civs.length ? pickRandom(civs) : undefined;
 	if (civ)
 		showArt(civ);
