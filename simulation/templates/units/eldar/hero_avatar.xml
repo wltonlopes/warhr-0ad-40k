@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Avatar de Khaine: Herói (Nível 3): o deus da guerra Eldar encarnado em ferro em brasa, com a espada Suin Daellae. Só um em campo. -->
+<Entity parent="template_unit_hero_infantry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Suin Daellae</AttackName>
+      <Damage>
+        <Hack>140</Hack>
+        <Fire>40</Fire>
+      </Damage>
+      <MaxRange>7</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1200</RepeatTime>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>4</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Fire>30</Fire>
+        </Damage>
+      </Splash>
+    </Melee>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Cost>
+    <Population>3</Population>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>800</requisition>
+      <energy>600</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>6000</Max>
+  </Health>
+  <Identity>
+    <Civ>eldar</Civ>
+    <GenericName>Avatar de Khaine</GenericName>
+    <SpecificName>Eldar</SpecificName>
+    <Phenotype datatype="tokens">male female</Phenotype>
+    <Tooltip>Herói (Nível 3): o deus da guerra Eldar encarnado em ferro em brasa, com a espada Suin Daellae. Só um em campo.</Tooltip>
+    <Icon>units/eldar/eldar_avatar_t.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>18</Hack>
+        <Pierce>20</Pierce>
+        <Crush>8</Crush>
+        <Fire>8</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/eldar_{phenotype}/select.xml</select>
+      <order_walk>voice/w40k/eldar_{phenotype}/walk.xml</order_walk>
+      <order_garrison>voice/w40k/eldar_{phenotype}/walk.xml</order_garrison>
+      <order_attack>voice/w40k/eldar_{phenotype}/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/eldar_{phenotype}/attack.xml</order_attack_move>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>11.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/eldar/avatar.xml</Actor>
+  </VisualActor>
+</Entity>

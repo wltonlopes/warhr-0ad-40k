@@ -79,7 +79,19 @@
   <Vision>
     <Range>100</Range>
   </Vision>
+  <JetPack>
+    <FlightHeight>4</FlightHeight>
+    <ClimbRate>4</ClimbRate>
+    <Fuel>20</Fuel>
+    <Refuel>2</Refuel>
+    <MinTakeOff>0.4</MinTakeOff>
+    <SpeedMultiplier>1.35</SpeedMultiplier>
+    <VisionMultiplier>1.25</VisionMultiplier>
+    <ArmourPenalty>1</ArmourPenalty>
+    <BlockMultiplier>0.7</BlockMultiplier>
+    <LandDelay>1500</LandDelay>
+  </JetPack>
   <VisualActor>
-    <Actor>units/w40k/tau/crisis.xml</Actor>
+    <Actor>units/dow_jet/tau_crisis.xml</Actor>
   </VisualActor>
 </Entity>

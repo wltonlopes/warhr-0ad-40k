@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/struct_fx.py (gen_dow.py): mude lá e rode de novo. -->
+<actor version="1">
+  <group>
+    <variant name="Base">
+      <particles file="dow_fx/eldar_reator_eldar_02_field_n1.xml"/>
+    </variant>
+  </group>
+  <material>basic_trans.xml</material>
+</actor>

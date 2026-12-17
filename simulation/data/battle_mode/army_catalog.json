@@ -211,6 +211,24 @@
 				"Max": 8
 			},
 			{
+				"Template": "units/eldar/squad_harlequins",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			},
+			{
+				"Template": "units/eldar/squad_spiders",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			},
+			{
+				"Template": "units/eldar/squad_hawks",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			},
+			{
 				"Template": "units/eldar/squad_dragons",
 				"Category": "infantry",
 				"Cost": 166,

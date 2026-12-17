@@ -37,7 +37,11 @@
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>
   </Identity>
-  <Trainer disable=""/>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/eldar/hero_avatar
+    </Entities>
+  </Trainer>
   <Population>
     <Bonus>20</Bonus>
   </Population>

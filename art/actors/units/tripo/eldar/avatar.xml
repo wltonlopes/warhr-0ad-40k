@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avatar de Khaine (modelo Tripo do usuário em pose T, avatar_kane.zip; rig_infantry.py eldar_avatar_t, 2,6 da Guarda): Suin Daellae (avatar_swords.zip, tools/fps/rig/tripo_props.py), lâmina de uma mão (blade_1h). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/eldar_avatar_t/blade_1h/relax.xml">
+			<mesh>skeletal/eldar/eldar_avatar_t.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_eldar_avatar_sword.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/eldar/eldar_avatar_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/eldar_avatar_t/blade_1h/ready.xml" name="ready"/>
+		<variant file="biped/rt/eldar_avatar_t/attack_capture.xml"/>
+		<variant file="biped/rt/eldar_avatar_t/build.xml"/>
+		<variant file="biped/rt/eldar_avatar_t/death_infantry.xml"/>
+		<variant file="biped/rt/eldar_avatar_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

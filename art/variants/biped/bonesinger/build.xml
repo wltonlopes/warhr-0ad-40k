@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/gen_biped_anims.py: mude lá e rode de novo.
+     Cantor dos Ossos constrói cantando: oração e ovação de braços erguidos, com o cajado (sem a marreta). -->
+<variant name="Build">
+  <animations>
+    <animation file="biped/w40k/bonesinger_chant.dae" name="Build" event="0.5" speed="100"/>
+  </animations>
+  <props>
+    <prop attachpoint="shield"/>
+    <prop attachpoint="shield_arm"/>
+  </props>
+</variant>

@@ -12,14 +12,14 @@ const SHOWCASE = {
 		"units": ["support_worker", "support_worker", "battalion_infantry_warrior", "battalion_infantry_immortal", "hero_necron_lord", "vehicle_monolith"],
 	},
 	"tau": {
-		"units": ["support_worker", "battalion_infantry_fire_warrior", "battalion_infantry_pathfinder", "hero_shasel", "vehicle_xv8_crisis", "vehicle_xv8_crisis"],
+		"units": ["builder", "member_fire_warrior", "member_pathfinder", "member_vespid", "member_vespid", "crisis"],
 	},
 	// Facções DoW (tools/dow/factions.py): templates de units/<civ>/.
 	"eldar": {
-		"units": ["builder", "member_guardian", "wraithlord", "brightlance_grav", "falcon", "aircraft_nightwing"],
+		"units": ["builder", "member_swooping_hawk", "member_warp_spider", "member_swooping_hawk", "member_harlequin", "member_fire_dragon"],
 	},
 	"marines": {
-		"units": ["builder", "member_scout", "member_tactical", "land_speeder", "land_raider", "dreadnought"],
+		"units": ["builder", "member_assault", "member_seraphim", "member_assault", "member_seraphim", "member_tactical"],
 	},
 	"structures": ["fortress", "reactor", "field", "barracks", "stable", "storehouse", "arsenal", "range", "comms_centre", "forge", "sentry_tower", "defense_tower", "at_position", "outpost",
 		// Papéis das facções DoW (tools/dow/factions.py).
@@ -59,11 +59,20 @@ Trigger.prototype.ShowcaseStart = function()
 
 	const stops = [];
 	const units = (SHOWCASE[civ] || { "units": [] }).units;
+	const flyers = [];
 	units.forEach((name, i) => {
 		const x = c.x + dx * (35 + (i % 3) * 22);
 		const z = c.y + dz * (25 + Math.floor(i / 3) * 26);
-		this.ShowcaseSpawn("units/" + civ + "/" + name, x, z, Math.PI);
+		const ent = this.ShowcaseSpawn("units/" + civ + "/" + name, x, z, Math.PI);
+		if (Engine.QueryInterface(ent, IID_JetPack))
+			flyers.push({ "ent": ent, "x": x, "z": z });
 	});
+	// Quem voa (JetPack.js) só decola andando: vai e volta sem parar.
+	if (flyers.length)
+	{
+		this.ShowcaseSay("voadores: " + flyers.length);
+		this.DoAfterDelay(1500, "ShowcaseFly", { "flyers": flyers, "dx": dx, "dz": dz, "leg": 0 });
+	}
 	stops.push({ "label": "unidades", "x": c.x + dx * 57, "z": c.y + dz * 38 });
 	const structures = SHOWCASE.structures.filter(name => cmpTemplateManager.TemplateExists("structures/" + civ + "/" + name));
 	structures.forEach((name, i) => {
@@ -79,12 +88,35 @@ Trigger.prototype.ShowcaseStart = function()
 			this.ShowcaseSay("inclinação " + name + ": desnível " + (ground ? ground.drop.toFixed(1) + " de " + cmpBuild.MaxGroundDrop(ground.size).toFixed(1) : "?") +
 				" -> " + (check.success ? "aceita" : check.message));
 		}
-		if (i % 2)
-			stops.push({ "label": structures[i - 1] + " e " + name, "x": c.x + dx * 32, "z": z });
+		// Uma parada por prédio (câmera perto: efeitos e detalhes).
+		stops.push({ "label": name, "x": c.x + dx * (i % 2 ? 60 : 5), "z": z });
 	});
 	stops.unshift({ "label": "centro", "x": c.x, "z": c.y });
 	this.ShowcaseSay("civ " + civ + ", " + stops.length + " paradas");
 	this.DoAfterDelay(2000, "ShowcaseCamera", { "stops": stops, "index": 0 });
+};
+
+Trigger.prototype.ShowcaseFly = function(data)
+{
+	const away = data.leg % 2 == 0;
+	for (const f of data.flyers)
+	{
+		const cmpUnitAI = Engine.QueryInterface(f.ent, IID_UnitAI);
+		if (cmpUnitAI)
+			cmpUnitAI.Walk(f.x + (away ? data.dx * 60 : 0), f.z + (away ? data.dz * 15 : 0), false);
+	}
+	++data.leg;
+	this.DoAfterDelay(1200, "ShowcaseFlyLog", data);
+	this.DoAfterDelay(7000, "ShowcaseFly", data);
+};
+
+Trigger.prototype.ShowcaseFlyLog = function(data)
+{
+	const state = data.flyers.map(f => {
+		const cmpJetPack = Engine.QueryInterface(f.ent, IID_JetPack);
+		return cmpJetPack ? (cmpJetPack.IsFlying() ? "voando" : "no chão") + " h" + cmpJetPack.height.toFixed(1) + " comb " + cmpJetPack.GetFuel().toFixed(0) : "?";
+	});
+	this.ShowcaseSay("voo: " + state.join(", "));
 };
 
 Trigger.prototype.ShowcaseCamera = function(data)
@@ -100,7 +132,7 @@ Trigger.prototype.ShowcaseCamera = function(data)
 		"type": "showcase-camera", "players": [1], "x": stop.x, "z": stop.z
 	});
 	++data.index;
-	this.DoAfterDelay(9000, "ShowcaseCamera", data);
+	this.DoAfterDelay(6000, "ShowcaseCamera", data);
 };
 
 Engine.QueryInterface(SYSTEM_ENTITY, IID_Trigger).DoAfterDelay(1500, "ShowcaseStart", {});

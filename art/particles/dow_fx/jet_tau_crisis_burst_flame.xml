@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/flight_fx.py (gen_dow.py): mude lá e rode de novo. -->
+<particles>
+    <texture>art/textures/particles/flame.png</texture>
+    <blend mode="add"/>
+    <constant name="emissionrate" value="140.00"/>
+    <uniform name="lifetime" min="0.10" max="0.20"/>
+    <uniform name="position.x" min="-0.70" max="0.70"/>
+    <uniform name="position.y" min="4.50" max="4.70"/>
+    <uniform name="position.z" min="2.05" max="2.30"/>
+    <uniform name="angle" min="-3.14" max="3.14"/>
+    <uniform name="velocity.x" min="-1.20" max="1.20"/>
+    <uniform name="velocity.y" min="-14.00" max="-9.00"/>
+    <uniform name="velocity.z" min="-1.20" max="1.20"/>
+    <uniform name="velocity.angle" min="-2.00" max="2.00"/>
+    <uniform name="size" min="1.44" max="2.16"/>
+    <constant name="size.growthRate" value="2.50"/>
+    <constant name="color.r" value="1.000"/>
+    <uniform name="color.g" min="0.600" max="0.780"/>
+    <uniform name="color.b" min="0.350" max="0.550"/>
+</particles>

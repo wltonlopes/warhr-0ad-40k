@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vidente (modelo Tripo do usuário em pose T, farseer.zip; rig_infantry.py eldar_farseer_t): espada de energia da Banshee e o raio psíquico (estilo farseer, tools/animation/gen_biped_anims.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/eldar_farseer_t/farseer/relax.xml">
+			<mesh>skeletal/eldar/eldar_farseer_t.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_eldar_witchblade.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/eldar/eldar_farseer_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/eldar_farseer_t/farseer/ready.xml" name="ready"/>
+		<variant file="biped/rt/eldar_farseer_t/attack_capture.xml"/>
+		<variant file="biped/rt/eldar_farseer_t/build.xml"/>
+		<variant file="biped/rt/eldar_farseer_t/death_infantry.xml"/>
+		<variant file="biped/rt/eldar_farseer_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

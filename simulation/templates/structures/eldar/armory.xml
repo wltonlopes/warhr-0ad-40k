@@ -51,7 +51,11 @@
       soldier_resistance_pierce_03
     </Technologies>
   </Researcher>
-  <Trainer disable=""/>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/eldar/hero_farseer
+    </Entities>
+  </Trainer>
   <AirSupportProvider>
     <special_1>
       <Cooldown>150</Cooldown>

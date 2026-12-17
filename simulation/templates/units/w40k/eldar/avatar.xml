@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Avatar de Khaine: O deus da guerra encarnado em ferro em brasa, com Suin Daellae. -->
+<Entity parent="template_unit_hero_infantry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Espada de Energia</AttackName>
+      <Damage>
+        <Hack>140</Hack>
+        <Fire>40</Fire>
+      </Damage>
+      <MaxRange>4.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1200</RepeatTime>
+    </Melee>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>10</BuildTime>
+    <Resources replace=""/>
+  </Cost>
+  <Health>
+    <Max>6000</Max>
+  </Health>
+  <Identity>
+    <Civ>w40k_eldar</Civ>
+    <GenericName>Avatar de Khaine</GenericName>
+    <SpecificName>Aeldari</SpecificName>
+    <Tooltip>O deus da guerra encarnado em ferro em brasa, com Suin Daellae.</Tooltip>
+    <Classes datatype="tokens">Eldar Boss</Classes>
+    <Icon>fps/emblems/eldar.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Loot replace="">
+    <xp>4000</xp>
+  </Loot>
+  <Promotion disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>20</Hack>
+        <Pierce>20</Pierce>
+        <Crush>4</Crush>
+        <Fire>30</Fire>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>11.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/eldar/avatar.xml</Actor>
+  </VisualActor>
+</Entity>

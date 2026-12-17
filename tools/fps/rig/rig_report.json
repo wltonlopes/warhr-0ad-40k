@@ -63,6 +63,22 @@
 		"tris": 6711,
 		"tris_original": 1917067
 	},
+	"eldar_avatar_t": {
+		"max": [
+			4.952,
+			1.48,
+			11.374
+		],
+		"mesh": "skeletal/eldar/eldar_avatar_t.dae",
+		"min": [
+			-4.952,
+			-1.213,
+			0.0
+		],
+		"texture": "skeletal/eldar/eldar_avatar_t.png",
+		"tris": 4931,
+		"tris_original": 4941
+	},
 	"eldar_banshee": {
 		"max": [
 			2.193,
@@ -111,6 +127,54 @@
 		"tris": 4962,
 		"tris_original": 4976
 	},
+	"eldar_farseer_t": {
+		"max": [
+			2.521,
+			1.657,
+			5.164
+		],
+		"mesh": "skeletal/eldar/eldar_farseer_t.dae",
+		"min": [
+			-2.521,
+			-0.839,
+			0.0
+		],
+		"texture": "skeletal/eldar/eldar_farseer_t.png",
+		"tris": 4823,
+		"tris_original": 4823
+	},
+	"eldar_fire_dragon_t": {
+		"max": [
+			2.462,
+			0.867,
+			4.924
+		],
+		"mesh": "skeletal/eldar/eldar_fire_dragon_t.dae",
+		"min": [
+			-2.462,
+			-0.491,
+			0.0
+		],
+		"texture": "skeletal/eldar/eldar_fire_dragon_t.png",
+		"tris": 4803,
+		"tris_original": 4814
+	},
+	"eldar_harlequin_t": {
+		"max": [
+			1.973,
+			0.848,
+			4.812
+		],
+		"mesh": "skeletal/eldar/eldar_harlequin_t.dae",
+		"min": [
+			-1.973,
+			-0.518,
+			0.0
+		],
+		"texture": "skeletal/eldar/eldar_harlequin_t.png",
+		"tris": 4916,
+		"tris_original": 4919
+	},
 	"eldar_scorpion": {
 		"max": [
 			2.52,
@@ -126,6 +190,38 @@
 		"texture": "skeletal/eldar/eldar_scorpion.png",
 		"tris": 4961,
 		"tris_original": 4965
+	},
+	"eldar_swooping_hawk_t": {
+		"max": [
+			2.098,
+			1.512,
+			5.293
+		],
+		"mesh": "skeletal/eldar/eldar_swooping_hawk_t.dae",
+		"min": [
+			-2.098,
+			-0.632,
+			0.0
+		],
+		"texture": "skeletal/eldar/eldar_swooping_hawk_t.png",
+		"tris": 4889,
+		"tris_original": 4899
+	},
+	"eldar_warp_spider_t": {
+		"max": [
+			2.25,
+			1.079,
+			4.924
+		],
+		"mesh": "skeletal/eldar/eldar_warp_spider_t.dae",
+		"min": [
+			-2.25,
+			-0.569,
+			0.0
+		],
+		"texture": "skeletal/eldar/eldar_warp_spider_t.png",
+		"tris": 4992,
+		"tris_original": 4992
 	},
 	"eldar_wraithlord_t": {
 		"max": [

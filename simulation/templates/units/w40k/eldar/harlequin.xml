@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Arlequim: Dançarino da guerra do Deus Risonho: acrobacias, pistola shuriken e o beijo do arlequim. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Pistola Shuriken</AttackName>
+      <Damage>
+        <Pierce>12</Pierce>
+        <Hack>3</Hack>
+      </Damage>
+      <MaxRange>45</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>250</PrepareTime>
+      <RepeatTime>700</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_rifle.xml</ActorName>
+        <Speed>320</Speed>
+        <Spread>1.6</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Beijo do Arlequim</AttackName>
+      <Damage>
+        <Hack>30</Hack>
+        <Pierce>12</Pierce>
+      </Damage>
+      <MaxRange>4</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>600</RepeatTime>
+    </Melee>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>10</BuildTime>
+    <Resources replace=""/>
+  </Cost>
+  <Health>
+    <Max>240</Max>
+  </Health>
+  <Identity>
+    <Civ>w40k_eldar</Civ>
+    <GenericName>Arlequim</GenericName>
+    <SpecificName>Aeldari</SpecificName>
+    <Tooltip>Dançarino da guerra do Deus Risonho: acrobacias, pistola shuriken e o beijo do arlequim.</Tooltip>
+    <Classes datatype="tokens">Eldar FpsLight</Classes>
+    <Icon>fps/emblems/eldar.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Loot replace="">
+    <xp>60</xp>
+  </Loot>
+  <Promotion disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>3</Hack>
+        <Pierce>4</Pierce>
+        <Crush>2</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/w40k/splinter.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>18.6</WalkSpeed>
+    <RunMultiplier>1.9</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/eldar/harlequin.xml</Actor>
+  </VisualActor>
+</Entity>

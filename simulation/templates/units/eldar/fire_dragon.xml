@@ -48,7 +48,7 @@
     <Civ>eldar</Civ>
     <GenericName>Dragão de Fogo</GenericName>
     <SpecificName>Eldar</SpecificName>
-    <Icon>w40k/eldar/r1c2.png</Icon>
+    <Icon>units/eldar/eldar_fire_dragon_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>

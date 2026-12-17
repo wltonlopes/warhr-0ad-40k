@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/flight_fx.py (gen_dow.py): mude lá e rode de novo. -->
+<particles>
+    <texture>art/textures/particles/dust_256a.png</texture>
+    <blend mode="over"/>
+    <start_full/>
+    <constant name="emissionrate" value="70.00"/>
+    <uniform name="lifetime" min="0.90" max="1.50"/>
+    <uniform name="position.x" min="-0.40" max="0.40"/>
+    <uniform name="position.y" min="0.00" max="0.30"/>
+    <uniform name="position.z" min="-0.40" max="0.40"/>
+    <uniform name="angle" min="-3.14" max="3.14"/>
+    <uniform name="velocity.x" min="-6.00" max="6.00"/>
+    <uniform name="velocity.y" min="0.30" max="1.60"/>
+    <uniform name="velocity.z" min="-6.00" max="6.00"/>
+    <uniform name="velocity.angle" min="-1.00" max="1.00"/>
+    <uniform name="size" min="2.34" max="3.42"/>
+    <constant name="size.growthRate" value="1.80"/>
+    <uniform name="color.r" min="0.480" max="0.520"/>
+    <uniform name="color.g" min="0.440" max="0.470"/>
+    <uniform name="color.b" min="0.380" max="0.410"/>
+</particles>

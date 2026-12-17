@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/tau_rifle/relax.xml, malha tau_vespid): não edite à mão. -->
+<variant name="relax">
+  <animations>
+    <animation file="biped/rt/tau_vespid/w40k/tau_idle.dae" name="Idle" id="idle1" speed="30" />
+    <animation file="biped/rt/tau_vespid/w40k/tau_idle.dae" name="Idle" id="idle2" speed="33" />
+    <animation file="biped/rt/tau_vespid/w40k/tau_walk.dae" name="Walk" id="walk1" speed="30" />
+    <animation file="biped/rt/tau_vespid/w40k/tau_walk.dae" name="Walk" id="walk2" speed="32" />
+    <animation file="biped/rt/tau_vespid/w40k/tau_run.dae" name="Run" id="run3" speed="5" />
+    <animation file="biped/rt/tau_vespid/w40k/tau_shoot.dae" name="attack_ranged" id="attack_ranged1" event="0.35" load="0.75" speed="200" />
+    <animation file="biped/rt/tau_vespid/infantry/promotion.dae" name="promotion" speed="80" />
+  </animations>
+</variant>

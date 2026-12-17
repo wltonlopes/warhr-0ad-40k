@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Suin Daellae, a espada do Avatar de Khaine (Eldar): modelo do usuário (Tripo3D, refs/fps/), tools/fps/rig/tripo_props.py.
+     Lâmina para +Z, origem no punho. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/tripo/eldar_avatar_sword.dae</mesh>
+			<textures>
+				<texture file="props/tripo/eldar_avatar_sword.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

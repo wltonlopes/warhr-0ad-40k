@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/harlequin/ready.xml, malha eldar_harlequin_t): não edite à mão. -->
+<variant name="ready">
+  <animations>
+    <animation file="biped/rt/eldar_harlequin_t/w40k/harlequin_idle.dae" name="Idle" id="idle1" speed="90" />
+    <animation file="biped/rt/eldar_harlequin_t/w40k/harlequin_walk.dae" name="Walk" id="walk2" speed="11" />
+    <animation file="biped/rt/eldar_harlequin_t/w40k/harlequin_walk.dae" name="Walk" id="walk3" speed="12" />
+    <animation file="biped/rt/eldar_harlequin_t/w40k/harlequin_run.dae" name="Run" id="run4" speed="9" />
+    <animation file="biped/rt/eldar_harlequin_t/w40k/harlequin_run.dae" name="Run" id="run5" speed="10" />
+    <animation file="biped/rt/eldar_harlequin_t/infantry/knife/attack_melee_knife_a.dae" name="attack_melee" id="attack_melee1" event="0.5" speed="110" />
+    <animation file="biped/rt/eldar_harlequin_t/infantry/knife/attack_melee_knife_b.dae" name="attack_melee" id="attack_melee2" event="0.5" speed="110" />
+    <animation file="biped/rt/eldar_harlequin_t/infantry/knife/attack_melee_knife_c.dae" name="attack_melee" id="attack_melee3" event="0.5" speed="110" />
+    <animation file="biped/rt/eldar_harlequin_t/w40k/harlequin_shoot.dae" name="attack_ranged" id="attack_ranged1" event="0.5" load="0.2" speed="110" />
+    <animation file="biped/rt/eldar_harlequin_t/w40k/harlequin_spin.dae" name="attack_ranged" id="attack_ranged2" event="0.71" load="0.2" speed="100" />
+    <animation file="biped/rt/eldar_harlequin_t/infantry/promotion.dae" name="promotion" speed="80" />
+  </animations>
+</variant>

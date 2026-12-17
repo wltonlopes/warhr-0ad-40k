@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Vespid Stingwing (de units/tau/vespid.xml) -->
+<!-- Gerado por tools/dow/flight_fx.py (gen_dow.py): mude lá e rode de novo. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/tau_vespid/tau_rifle/relax.xml">
+			<mesh>skeletal/tau/tau_vespid.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_tau_neutron_blaster.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/tau/tau_vespid.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/tau_vespid/tau_rifle/ready.xml" name="ready"/>
+		<variant file="biped/rt/tau_vespid/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/tau_vespid/attack_capture.xml"/>
+		<variant file="biped/rt/tau_vespid/build.xml"/>
+		<variant file="biped/rt/tau_vespid/death_infantry.xml"/>
+		<variant file="biped/rt/tau_vespid/jump_infantry.xml"/>
+	</group>
+	<!-- Voo (JetPack.js: seleções "flying"/"ground" e "jet_takeoff"/"jet_landing"/"jet_steady"). -->
+	<group>
+		<variant frequency="1" name="ground"/>
+		<variant frequency="0" name="flying" file="biped/rt/tau_vespid/jet/tau.xml">
+				<props>
+					<prop actor="particle/dow_fx/jet_tau_vespid_wings.xml" attachpoint="root"/>
+					<prop actor="particle/dow_fx/jet_tau_vespid_downwash.xml" attachpoint="root"/>
+				</props>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="jet_steady"/>
+		<variant frequency="0" name="jet_takeoff">
+				<props>
+					<prop actor="particle/dow_fx/jet_tau_vespid_burst_dust.xml" attachpoint="root"/>
+				</props>
+		</variant>
+		<variant frequency="0" name="jet_landing">
+				<props>
+					<prop actor="particle/dow_fx/jet_tau_vespid_burst_dust.xml" attachpoint="root"/>
+				</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

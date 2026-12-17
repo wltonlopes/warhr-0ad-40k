@@ -6,6 +6,18 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/eldar/reator_eldar_01.dae</mesh>
+			<props>
+				<prop actor="particle/dow_fx/eldar_reator_eldar_01_aura.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_reator_eldar_01_field_n0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_reator_eldar_01_field_n1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_reator_eldar_01_field_s0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_reator_eldar_01_field_s1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_reator_eldar_01_field_e0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_reator_eldar_01_field_e1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_reator_eldar_01_field_w0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_reator_eldar_01_field_w1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_reator_eldar_01_field_flash.xml" attachpoint="root"/>
+			</props>
 			<textures>
 				<texture file="structural/eldar/reator_eldar_01.png" name="baseTex"/>
 				<texture file="structural/eldar/reator_eldar_01_norm.png" name="normTex"/>

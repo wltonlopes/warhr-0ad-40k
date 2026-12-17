@@ -260,6 +260,9 @@
 			"Vingadores Implacáveis",
 			"Banshees Uivantes",
 			"Escorpiões Assaltantes",
+			"Trupe de Arlequins",
+			"Aranhas da Disformidade",
+			"Gaviões Planadores",
 			"Dragões de Fogo",
 			"Ceifadores Sombrios"
 		],
@@ -285,8 +288,23 @@
 				"kind": "Esquadrão"
 			},
 			{
+				"name": "Trupe de Arlequins",
+				"icon": "units/eldar/eldar_harlequin_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Aranhas da Disformidade",
+				"icon": "units/eldar/eldar_warp_spider_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Gaviões Planadores",
+				"icon": "units/eldar/eldar_swooping_hawk_t.png",
+				"kind": "Esquadrão"
+			},
+			{
 				"name": "Dragões de Fogo",
-				"icon": "w40k/eldar/r1c2.png",
+				"icon": "units/eldar/eldar_fire_dragon_t.png",
 				"kind": "Esquadrão"
 			},
 			{
@@ -312,6 +330,16 @@
 			{
 				"name": "Autarca",
 				"icon": "w40k/eldar/r2c0.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Vidente",
+				"icon": "units/eldar/eldar_farseer_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Avatar de Khaine",
+				"icon": "units/eldar/eldar_avatar_t.png",
 				"kind": "Herói"
 			}
 		],

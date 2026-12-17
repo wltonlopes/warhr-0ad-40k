@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/farseer/relax.xml, malha eldar_farseer_t): não edite à mão. -->
+<variant name="relax">
+  <animations>
+    <animation file="biped/rt/eldar_farseer_t/w40k/farseer_idle.dae" name="Idle" id="idle1" speed="80" />
+    <animation file="biped/rt/eldar_farseer_t/infantry/spearman/walk_relax.dae" name="Walk" id="walk2" speed="30" />
+    <animation file="biped/rt/eldar_farseer_t/infantry/spearman/run_relax.dae" name="Run" id="run3" speed="8" />
+    <animation file="biped/rt/eldar_farseer_t/w40k/farseer_slash.dae" name="attack_melee" id="attack_melee1" event="0.5" speed="100" />
+    <animation file="biped/rt/eldar_farseer_t/w40k/bonesinger_cast.dae" name="attack_ranged" id="attack_ranged1" event="0.5" load="0.2" speed="100" />
+    <animation file="biped/rt/eldar_farseer_t/infantry/promotion.dae" name="promotion" speed="80" />
+  </animations>
+</variant>

@@ -20,9 +20,5 @@
 		<variant file="biped/rt/eldar_wraithlord_t/death_infantry.xml"/>
 		<variant file="biped/rt/eldar_wraithlord_t/jump_infantry.xml"/>
 	</group>
-	<group>
-		<variant frequency="1" name="fps_stand"/>
-		<variant frequency="0" file="biped/rt/eldar_wraithlord_t/assault_rifle/crouched_1.xml" name="fps_crouch"/>
-	</group>
 	<material>player_trans.xml</material>
 </actor>

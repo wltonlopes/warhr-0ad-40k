@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/gen_biped_anims.py: mude lá e rode de novo.
+     No ar (JetPack.js): pernas pendentes, corpo inclinado e balançando; parado, andando e correndo é a mesma pose. -->
+<variant name="flying">
+  <animations>
+    <animation file="biped/w40k/hover_pistols.dae" name="Idle" id="idle1" speed="30"/>
+    <animation file="biped/w40k/hover_pistols.dae" name="Walk" id="walk2" speed="30"/>
+    <animation file="biped/w40k/hover_pistols.dae" name="Run" id="run3" speed="30"/>
+    <animation file="biped/w40k/hover_pistols_shoot.dae" name="attack_ranged" id="attack_ranged1" event="0.3" load="0.75" speed="200"/>
+  </animations>
+</variant>

@@ -3,7 +3,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/rt/tau_fire_warrior_t/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/tau_fire_warrior_t/tau_rifle/relax.xml">
 			<mesh>skeletal/tau/tau_fire_warrior_t.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/tripo_tau_pulse_rifle.xml" attachpoint="weapon_R"/>
@@ -15,7 +15,7 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rt/tau_fire_warrior_t/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/tau_fire_warrior_t/tau_rifle/ready.xml" name="ready"/>
 		<variant file="biped/rt/tau_fire_warrior_t/assault_rifle/attack_melee_rifleman.xml"/>
 		<variant file="biped/rt/tau_fire_warrior_t/attack_capture.xml"/>
 		<variant file="biped/rt/tau_fire_warrior_t/build.xml"/>

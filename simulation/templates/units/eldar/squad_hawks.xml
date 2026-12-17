@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Gaviões Planadores -->
+<Entity parent="dow_squad|units/eldar/swooping_hawk">
+  <Cost>
+    <Population>7</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>300</requisition>
+      <energy>80</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>skirmisher</Role>
+    <Columns>4</Columns>
+    <Spacing>5.0</Spacing>
+    <MemberTemplates>units/eldar/member_swooping_hawk:5</MemberTemplates>
+    <InitialMembers>2</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/eldar/member_swooping_hawk</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Gaviões Planadores</GenericName>
+    <SpecificName>Eldar</SpecificName>
+    <Tooltip>Guerreiros alados: planam sobre o campo atirando com lasblasters, rápidos e frágeis. Começa com 3, cresce até 6: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/eldar/eldar_swooping_hawk_t.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

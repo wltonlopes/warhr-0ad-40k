@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pistola do Arlequim (Eldar): modelo do usuário (Tripo3D, refs/fps/), tools/fps/rig/tripo_props.py.
+     Cano para -Y, origem na empunhadura; prop_shoot e prop_projectile na boca. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/tripo/eldar_harlequin_pistol.dae</mesh>
+			<textures>
+				<texture file="props/tripo/eldar_harlequin_pistol.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

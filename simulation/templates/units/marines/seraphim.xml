@@ -89,7 +89,19 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <JetPack>
+    <FlightHeight>5</FlightHeight>
+    <ClimbRate>8</ClimbRate>
+    <Fuel>25</Fuel>
+    <Refuel>2.5</Refuel>
+    <MinTakeOff>0.3</MinTakeOff>
+    <SpeedMultiplier>1.4</SpeedMultiplier>
+    <VisionMultiplier>1.2</VisionMultiplier>
+    <ArmourPenalty>2</ArmourPenalty>
+    <BlockMultiplier>0.5</BlockMultiplier>
+    <LandDelay>1500</LandDelay>
+  </JetPack>
   <VisualActor>
-    <Actor>units/w40k/marines/seraphim.xml</Actor>
+    <Actor>units/dow_jet/marines_seraphim.xml</Actor>
   </VisualActor>
 </Entity>

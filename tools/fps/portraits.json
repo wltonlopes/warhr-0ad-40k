@@ -157,9 +157,9 @@
  },
  {
   "id": "eldar_fire_dragon",
-  "mesh": "skeletal/eldar/eldar_aspect_warrior.dae",
-  "texture": "skeletal/eldar/eldar_aspect_warrior.png",
-  "weapon": null
+  "mesh": "skeletal/eldar/eldar_fire_dragon_t.dae",
+  "texture": "skeletal/eldar/eldar_fire_dragon_t.png",
+  "weapon": "props/units/weapons/tripo_eldar_shuriken_catapult.xml"
  },
  {
   "id": "eldar_banshee",

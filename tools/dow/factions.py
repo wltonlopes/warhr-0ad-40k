@@ -65,14 +65,26 @@ DEMO = ("Structure", 2.5)            # armas de demolição
 
 
 def U(name, model, portrait, hp, armor, speed, rng=None, mel=None, kind="infantry", desc="", classes="", regen=0, vision=80, scale=None,
-		charge=None, heal=None):
+		charge=None, heal=None, jet=None):
 	"""Unidade (soldado de esquadrão, veículo, herói ou construtor).
 	kind: infantry, cavalry (montado), walker (andador), vehicle (tanque) ou hover (aeronave baixa).
 	charge: (intervalo em ms, distância mínima): atira correndo até o corpo a
 	corpo, sem parar (simulation/components/ChargeFire.js; rng é essa arma).
-	heal: (alcance, vida, intervalo em ms): cura os aliados orgânicos em volta."""
+	heal: (alcance, vida, intervalo em ms): cura os aliados orgânicos em volta.
+	jet: voo curto (JetPack.js), J(...)."""
 	return dict(name=name, model=model, portrait=portrait, hp=hp, armor=armor, speed=speed, ranged=rng, melee=mel, kind=kind,
-		desc=desc, classes=classes, regen=regen, vision=vision, charge=charge, heal=heal)
+		desc=desc, classes=classes, regen=regen, vision=vision, charge=charge, heal=heal, jet=jet)
+
+
+def J(preset, style, nozzle):
+	"""Voo curto (simulation/components/JetPack.js; tools/dow/flight_fx.py).
+	preset: pack (mochila de salto: desce para o corpo a corpo), pistols
+	(mochila de salto, atira voando), wings (asas), warp (saltos curtos do
+	gerador da Disformidade), suit (propulsores do Traje Crisis).
+	style: animações no ar (gen_biped_anims.py: biped/jet/<style>.xml).
+	nozzle: (altura, distância atrás do centro, meia largura) dos bocais ou
+	das asas, em metros, na malha parada."""
+	return dict(preset=preset, style=style, nozzle=nozzle)
 
 
 def S(name, desc, members, start, cost, reinforce, at="barracks", tier=1, time=25, profile="assault", leader=None, hq_only=False):
@@ -234,7 +246,7 @@ FACTIONS["marines"] = dict(
 		tactical_missile=U("Fuzileiro com Lança-mísseis", "units/w40k/marines/tactical.xml", "ultramarines/r1c1.png", 420, A_MARINE, 9.5,
 			R("Lança-mísseis", 95, 3200, ammo="rocket", snd="cannon", splash=(4, {"Crush": 15}), vs=AT, minr=6, Pierce=45, Crush=30)),
 		assault=U("Fuzileiro de Assalto", "units/w40k/marines/assault.xml", "ultramarines/r0c1.png", 460, A_MARINE, 13.5,
-			None, M("Espada-serra", 900, Hack=46, Pierce=8)),
+			None, M("Espada-serra", 900, Hack=46, Pierce=8), jet=J("pack", "sword", (3.3, 1.1, 0.45))),
 		terminator=U("Exterminador", "units/w40k/marines/terminator.xml", "imperium/terminator.png", 950, A_TERM, 8.5,
 			R("Bolter de assalto", 75, 500, ammo="bolt", snd="bolt", Pierce=30, Crush=10), M("Punho de combate", 1400, Crush=60)),
 		captain=U("Capitão", "units/w40k/marines/captain.xml", "ultramarines/r2c3.png", 2200, A_TERM, 9.5,
@@ -254,7 +266,8 @@ FACTIONS["marines"] = dict(
 			desc="Adepta Sororitas: bolter e fé inabalável."),
 		seraphim=U("Serafim", "units/w40k/marines/seraphim.xml", "units/marines/marines_seraphim_t.png", 260, A_MED, 14.0,
 			R("Pistolas bolt", 40, 700, ammo="bolt", snd="bolt", Pierce=14, Crush=4), M("Coronhada", 900, Hack=12, Crush=6),
-			desc="Irmã com mochila de salto e duas pistolas bolt: atira enquanto avança.", charge=(700, 6)),
+			desc="Irmã com mochila de salto e duas pistolas bolt: atira enquanto avança.", charge=(700, 6),
+			jet=J("pistols", "pistols", (2.5, 0.6, 0.3))),
 		scout=U("Escoteiro", "units/w40k/marines/scout.xml", "units/marines/marines_scout_t.png", 180, A_LIGHT, 12.5,
 			R("Fuzil de precisão", 95, 2400, ammo="rifle", snd="rifle", Pierce=34), M("Faca de combate", 1000, Hack=10),
 			desc="Neófito do Capítulo, ainda sem a armadura energizada: fuzil de precisão e vista longa.", vision=110),
@@ -407,7 +420,8 @@ FACTIONS["eldar"] = dict(
 	ai=["Ulthwé", "Biel-Tan", "Saim-Hann", "Iyanden", "Alaitoc"],
 	units=dict(
 		bonesinger=U("Cantor dos Ossos", "units/w40k/eldar/bonesinger.xml", "units/eldar/eldar_bonesinger_t.png", 260, A_LIGHT, 12.0,
-			R("Pistola shuriken", 40, 900, ammo="rifle", snd="splinter", Pierce=8), desc="Canta as estruturas de osso-espectral através da Teia."),
+			R("Raio do cajado", 40, 1100, ammo="pulse", snd="pulse", Pierce=8, Fire=4), M("Cajado", 1000, Crush=10),
+			desc="Canta as estruturas de osso-espectral através da Teia, de braços erguidos com o cajado."),
 		guardian=U("Guardião", "units/w40k/eldar/guardian.xml", "eldar/r0c0.png", 130, A_LIGHT, 12.5,
 			R("Catapulta shuriken", 65, 800, ammo="rifle", snd="splinter", Pierce=11, Hack=2), M("Lâmina", 900, Hack=8)),
 		guardian_heavy=U("Guardião com Plataforma", "units/w40k/eldar/guardian.xml", "eldar/r0c0.png", 160, A_LIGHT, 11.0,
@@ -418,8 +432,26 @@ FACTIONS["eldar"] = dict(
 			M("Espada de energia", 650, Hack=34, Pierce=10)),
 		scorpion=U("Escorpião Assaltante", "units/w40k/eldar/scorpion.xml", "eldar/r1c1.png", 250, A_MED, 12.0, None,
 			M("Espada-serra escorpião", 800, Hack=40, Pierce=6)),
-		fire_dragon=U("Dragão de Fogo", "units/w40k/eldar/fire_dragon.xml", "eldar/r1c2.png", 210, A_MED, 11.5,
+		fire_dragon=U("Dragão de Fogo", "units/w40k/eldar/fire_dragon.xml", "units/eldar/eldar_fire_dragon_t.png", 210, A_MED, 11.5,
 			R("Arma de fusão", 35, 2500, ammo="pulse_heavy", snd="rail", vs=AT, Pierce=90, Fire=30)),
+		farseer=U("Vidente", "units/w40k/eldar/farseer.xml", "units/eldar/eldar_farseer_t.png", 1400, A_MED, 12.5,
+			R("Raio psíquico", 60, 1800, ammo="pulse", snd="pulse", splash=(4, {"Fire": 12}), Fire=30, Crush=15),
+			M("Espada de energia", 650, Hack=40, Pierce=10),
+			desc="Herói: o Vidente lê os fios do destino; raio psíquico de longe e espada de energia de perto."),
+		avatar=U("Avatar de Khaine", "units/w40k/eldar/avatar.xml", "units/eldar/eldar_avatar_t.png", 6000, A_WALKER, 11.0, None,
+			M("Suin Daellae", 1200, rng=7, splash=(4, {"Fire": 30}), Hack=140, Fire=40),
+			desc="Herói (Nível 3): o deus da guerra Eldar encarnado em ferro em brasa, com a espada Suin Daellae. Só um em campo."),
+		harlequin=U("Arlequim", "units/w40k/eldar/harlequin.xml", "units/eldar/eldar_harlequin_t.png", 230, A_LIGHT, 15.5,
+			R("Pistola shuriken", 45, 700, ammo="rifle", snd="splinter", Pierce=12, Hack=3), M("Beijo do Arlequim", 600, Hack=30, Pierce=12),
+			desc="Dançarino da guerra do Deus Risonho: acrobata rapidíssimo, pistola shuriken numa mão e o beijo do arlequim."),
+		warp_spider=U("Aranha da Disformidade", "units/w40k/eldar/warp_spider.xml", "units/eldar/eldar_warp_spider_t.png", 220, A_MED, 14.0,
+			R("Fiandeiro da morte", 50, 900, ammo="rifle", snd="splinter", Pierce=14, Hack=8), M("Lâmina", 900, Hack=10),
+			desc="Salta pela Disformidade com o gerador nas costas e tece redes monofilamento com o fiandeiro da morte.",
+			jet=J("warp", "rifle", (2.9, 0.9, 0.35))),
+		swooping_hawk=U("Gavião Planador", "units/w40k/eldar/swooping_hawk.xml", "units/eldar/eldar_swooping_hawk_t.png", 200, A_LIGHT, 15.0,
+			R("Lasblaster", 60, 500, ammo="rifle", snd="splinter", Pierce=10), M("Coronhada", 900, Hack=8),
+			desc="Aspecto do Gavião: plana sobre o campo com as asas e atira com o lasblaster; rápido e frágil, enxerga longe.",
+			jet=J("wings", "rifle", (3.4, 0.8, 1.6))),
 		reaper=U("Ceifador Sombrio", "units/w40k/eldar/reaper.xml", "eldar/r1c3.png", 210, A_MED, 10.5,
 			R("Lançador ceifador", 110, 2200, ammo="cannon", snd="cannon", splash=(3, {"Crush": 15}), Pierce=30, Crush=20)),
 		autarch=U("Autarca", "units/w40k/eldar/autarch.xml", "eldar/r2c0.png", 1800, A_MED, 13.0,
@@ -442,6 +474,12 @@ FACTIONS["eldar"] = dict(
 			[("avenger", 6)], 3, (260, 40), (55, 10), tier=1, profile="skirmisher"),
 		squad_banshees=S("Banshees Uivantes", "Espadas de energia e o grito que paralisa.", [("banshee", 6)], 3, (280, 40), (55, 10), tier=1),
 		squad_scorpions=S("Escorpiões Assaltantes", "Caçadores silenciosos de espada-serra.", [("scorpion", 6)], 3, (320, 60), (65, 15), tier=2),
+		squad_harlequins=S("Trupe de Arlequins", "Dançarinos da guerra do Deus Risonho: acrobatas rapidíssimos, pistolas shuriken e o beijo do arlequim.",
+			[("harlequin", 5)], 3, (300, 80), (60, 20), tier=2),
+		squad_spiders=S("Aranhas da Disformidade", "Saltam pela Disformidade e tecem redes monofilamento com o fiandeiro da morte.",
+			[("warp_spider", 5)], 3, (300, 90), (60, 20), tier=2, profile="skirmisher"),
+		squad_hawks=S("Gaviões Planadores", "Guerreiros alados: planam sobre o campo atirando com lasblasters, rápidos e frágeis.",
+			[("swooping_hawk", 6)], 3, (300, 80), (55, 15), tier=2, profile="skirmisher"),
 		squad_dragons=S("Dragões de Fogo", "Armas de fusão: derretem blindados de perto.", [("fire_dragon", 5)], 3, (320, 120), (70, 30), tier=2),
 		squad_reapers=S("Ceifadores Sombrios", "Lançadores de mísseis de longo alcance.", [("reaper", 5)], 3, (340, 140), (75, 35), tier=3,
 			profile="defense"),
@@ -454,7 +492,8 @@ FACTIONS["eldar"] = dict(
 		tooltip="Caça Eldar (Nível 3): o mais rápido dos céus; catapultas shuriken contra infantaria e lanças brilhantes contra blindados.",
 		cost=(220, 320, 5, 45), hp=650, phase="phase_city", at="stable",
 		weapon=(("Catapultas shuriken e lanças brilhantes", 26, 34, 75, 900, "Human Vehicle"), "ROCKET", dict(splash=(3, 8, 12))))),
-	heroes=dict(autarch=dict(cost=(320, 80), at="barracks", tier=1)),
+	heroes=dict(autarch=dict(cost=(320, 80), at="barracks", tier=1), farseer=dict(cost=(360, 160), at="armory", tier=2),
+		avatar=dict(cost=(800, 600), at="arsenal", tier=3)),
 	relic=dict(),
 	builder="bonesinger",
 	powers=dict(barracks=[("tunnel", 150, "special/dow/webway_exit", "Portal da Teia",
@@ -695,13 +734,14 @@ FACTIONS["tau"] = dict(
 		kroot=U("Caçador Kroot", "units/w40k/tau/kroot.xml", "tau/r0c3.png", 180, A_LIGHT, 12.5,
 			R("Fuzil kroot", 60, 1200, ammo="rifle", snd="rifle", Pierce=12), M("Lâminas do fuzil", 850, Hack=18)),
 		vespid=U("Vespid Stingwing", "units/w40k/tau/vespid.xml", "tau/r1c0.png", 160, A_LIGHT, 13.5,
-			R("Blaster de nêutrons", 55, 1000, ammo="pulse", snd="pulse", Pierce=18, Crush=4), M("Garras", 800, Hack=9)),
+			R("Blaster de nêutrons", 55, 1000, ammo="pulse", snd="pulse", Pierce=18, Crush=4), M("Garras", 800, Hack=9),
+			jet=J("wings", "tau", (3.0, 0.8, 1.6))),
 		breacher=U("Rompedor Blindado", "units/w40k/tau/breacher.xml", "tau/r0c1.png", 320, A_MED, 9.0,
 			R("Rifle de pulso pesado", 60, 900, ammo="pulse", snd="pulse", Pierce=22), M("Coronhada", 1000, Hack=12)),
 		commander=U("Shas'el", "units/w40k/tau/commander.xml", "tau/r2c1.png", 1500, A_MED, 10.5,
 			R("Fuzil de pulso", 85, 600, ammo="pulse", snd="pulse", Pierce=24), M("Coronhada", 1000, Hack=14), desc="Herói: oficial veterano da Casta do Fogo."),
 		crisis=U("Traje Crisis XV8", "units/w40k/tau/crisis.xml", "tau/r2c1.png", 1300, A_WALKER, 10.0,
-			R("Canhão de rajada", 75, 250, ammo="pulse", snd="pulse", Pierce=12), kind="walker"),
+			R("Canhão de rajada", 75, 250, ammo="pulse", snd="pulse", Pierce=12), kind="walker", jet=J("suit", "rifle", (4.6, 1.9, 0.7))),
 		battlesuit=U("Traje Broadside", "units/w40k/tau/battlesuit.xml", "tau/r2c2.png", 2400, A_HEAVY, 8.0,
 			R("Canhão de trilho pesado", 120, 4500, ammo="pulse_heavy", snd="rail", vs=AT, minr=8, Pierce=120, Crush=60), kind="walker"),
 		walker_tank=U("Tanque Andador", "units/tau/walker_tank.xml", "tau/walker_tank.png", 3200, A_TANK, 8.5,

@@ -38,7 +38,8 @@ trap 'rm -f "$MOD/maps/scripts/zz_showcase.js" "$MOD/gui/session/zz_showcase_gui
 (cd /tmp && timeout "$WAIT" snap run 0ad -mod=public -mod="$NAME" \
 	-autostart="random/zz_showcase" -autostart-size=256 -autostart-players=2 -autostart-seed=11 -autostart-biome=generic/temperate \
 	-autostart-civ=1:"$CIV" -autostart-civ=2:"$CIV" \
-	-conf=windowed:true -conf=xres:1280 -conf=yres:720 -conf=pauseonfocusloss:false >/dev/null 2>&1) &
+	-conf=windowed:true -conf=xres:1280 -conf=yres:720 -conf=pauseonfocusloss:false \
+	-conf=view.scroll.speed:0 -conf=view.scroll.mouse.detectdistance:0 -conf=view.zoom.default:70 >/dev/null 2>&1) &
 GAME=$!
 i=0
 while kill -0 "$GAME" 2>/dev/null; do

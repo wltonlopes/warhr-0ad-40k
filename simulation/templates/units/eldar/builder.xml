@@ -1,29 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Cantor dos Ossos: Canta as estruturas de osso-espectral através da Teia. -->
+<!-- Cantor dos Ossos: Canta as estruturas de osso-espectral através da Teia, de braços erguidos com o cajado. -->
 <Entity parent="template_unit_support_civilian">
   <Attack replace="">
     <Ranged>
-      <AttackName>Pistola shuriken</AttackName>
+      <AttackName>Raio do cajado</AttackName>
       <Damage>
         <Pierce>8</Pierce>
+        <Fire>4</Fire>
       </Damage>
       <MaxRange>40</MaxRange>
       <MinRange>0</MinRange>
       <PrepareTime>300</PrepareTime>
-      <RepeatTime>900</RepeatTime>
+      <RepeatTime>1100</RepeatTime>
       <Projectile>
-        <ActorName>props/units/weapons/ammo/tracer_rifle.xml</ActorName>
+        <ActorName>props/units/weapons/ammo/pulse_bolt.xml</ActorName>
         <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
         <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
-        <Speed>260</Speed>
-        <Spread>2.4</Spread>
+        <Speed>320</Speed>
+        <Spread>1.4</Spread>
         <Gravity>9.81</Gravity>
         <FriendlyFire>false</FriendlyFire>
         <LaunchPoint y="2.2"/>
       </Projectile>
       <PreferredClasses datatype="tokens">Human</PreferredClasses>
     </Ranged>
+    <Melee>
+      <AttackName>Cajado</AttackName>
+      <Damage>
+        <Crush>10</Crush>
+      </Damage>
+      <MaxRange>4.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+    </Melee>
   </Attack>
   <Cost>
     <Population>1</Population>
@@ -58,7 +68,7 @@
     <Civ>eldar</Civ>
     <GenericName>Cantor dos Ossos</GenericName>
     <SpecificName>Eldar</SpecificName>
-    <Tooltip>Canta as estruturas de osso-espectral através da Teia.</Tooltip>
+    <Tooltip>Canta as estruturas de osso-espectral através da Teia, de braços erguidos com o cajado.</Tooltip>
     <Icon>units/eldar/eldar_bonesinger_t.png</Icon>
     <Classes datatype="tokens">Worker DowBuilder</Classes>
   </Identity>
@@ -82,7 +92,7 @@
       <order_attack_move>voice/w40k/eldar_female/attack.xml</order_attack_move>
       <order_build>voice/w40k/eldar_female/build.xml</order_build>
       <order_repair>voice/w40k/eldar_female/build.xml</order_repair>
-      <attack_ranged>attack/weapon/w40k/splinter.xml</attack_ranged>
+      <attack_ranged>attack/weapon/w40k/pulse.xml</attack_ranged>
       <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
     </SoundGroups>
   </Sound>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/gen_biped_anims.py: mude lá e rode de novo.
+     Fuzil T'au: pronto baixo parado e andando, coronha no ombro e cano na altura do visor no tiro. -->
+<variant name="relax">
+  <animations>
+    <animation file="biped/w40k/tau_idle.dae" name="Idle" id="idle1" speed="30"/>
+    <animation file="biped/w40k/tau_idle.dae" name="Idle" id="idle2" speed="33"/>
+    <animation file="biped/w40k/tau_walk.dae" name="Walk" id="walk1" speed="30"/>
+    <animation file="biped/w40k/tau_walk.dae" name="Walk" id="walk2" speed="32"/>
+    <animation file="biped/w40k/tau_run.dae" name="Run" id="run3" speed="5"/>
+    <animation file="biped/w40k/tau_shoot.dae" name="attack_ranged" id="attack_ranged1" event="0.35" load="0.75" speed="200"/>
+    <animation file="biped/infantry/promotion.dae" name="promotion" speed="80"/>
+  </animations>
+</variant>

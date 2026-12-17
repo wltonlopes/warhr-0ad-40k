@@ -1,0 +1,567 @@
+#!/usr/bin/env python3
+"""Animações bípedes próprias do mod, feitas por código (sem Blender).
+
+Cada animação parte de uma animação do jogo base (pernas, quadril, respiro)
+e muda partes do corpo quadro a quadro: o tronco, a cabeça e os braços giram
+como subárvores do esqueleto (a junta filha vai junto, então as posições
+continuam coerentes), os braços vão por IK de dois ossos até um ponto
+relativo ao ombro e a mão gira até a arma (weapon_R) apontar para onde se
+quer. Eixos: no espaço do modelo a frente do personagem é -Z (Y para cima,
++X do lado dos ossos _L); aqui os pontos e direções são escritos no espaço do
+personagem (x para o lado _L, y para cima, z PARA A FRENTE) e F() converte.
+Arma no weapon_R: a boca do cano fica em -Z do prop e o cima da arma em +Y;
+cajado e lança de pé: +Y = ponta (o +Z do Blender).
+
+Grava art/animation/biped/w40k/<nome>.dae.cached.psa (no corpo do jogo;
+tools/animation/retarget_actors.py ajusta a cada malha) e as variantes
+art/variants/biped/<estilo>/... que os actors usam:
+  bonesinger: cajado (anda e fica como o lanceiro), lançamento com o
+     cajado e construção cantada (braços erguidos, como uma oração e uma
+     ovação, curvando e erguendo de novo);
+  harlequin: pistola numa mão só, tudo ágil e alegre: espera saltitante,
+     caminhada aos pulinhos, corrida com o braço livre aberto, tiro de
+     duelista (de lado, braço esticado, coice) e tiro com pirueta.
+
+Uso (na pasta do mod):  python3 tools/animation/gen_biped_anims.py
+"""
+import math
+import os
+import struct
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import retarget_actors as ra  # noqa: E402  (acerta LD_LIBRARY_PATH e reabre o processo)
+
+MOD = ra.MOD
+N = {n: i for i, n in enumerate(ra.NAMES)}
+CHILDREN = [[c for c, p in enumerate(ra.PARENTS) if p == b] for b in range(len(ra.NAMES))]
+HEADER = "Gerado por tools/animation/gen_biped_anims.py: mude lá e rode de novo."
+
+
+def subtree(b):
+	out, stack = [], [b]
+	while stack:
+		x = stack.pop()
+		out.append(x)
+		stack.extend(CHILDREN[x])
+	return out
+
+
+SUB = [subtree(b) for b in range(len(ra.NAMES))]
+
+
+# ----------------------------------------------------------------- matemática
+def rot_axis(axis, deg):
+	a = np.asarray(axis, float)
+	a = a / np.linalg.norm(a)
+	t = math.radians(deg)
+	x, y, z = a
+	c, s, C = math.cos(t), math.sin(t), 1 - math.cos(t)
+	return np.array([[c + x * x * C, x * y * C - z * s, x * z * C + y * s],
+		[y * x * C + z * s, c + y * y * C, y * z * C - x * s],
+		[z * x * C - y * s, z * y * C + x * s, c + z * z * C]])
+
+
+def rot_between(u, v):
+	u = u / np.linalg.norm(u)
+	v = v / np.linalg.norm(v)
+	c = float(np.clip(u @ v, -1, 1))
+	axis = np.cross(u, v)
+	if np.linalg.norm(axis) < 1e-8:
+		if c > 0:
+			return np.eye(3)
+		axis = np.cross(u, [1, 0, 0] if abs(u[0]) < 0.9 else [0, 1, 0])
+	return rot_axis(axis, math.degrees(math.acos(c)))
+
+
+def frame_of(fwd, up):
+	"""Rotação cujo +Z é fwd e +Y fica o mais perto possível de up."""
+	z = np.asarray(fwd, float)
+	z = z / np.linalg.norm(z)
+	y = np.asarray(up, float) - z * (np.asarray(up, float) @ z)
+	y = y / np.linalg.norm(y)
+	x = np.cross(y, z)
+	return np.column_stack((x, y, z))
+
+
+def F(x, y=None, z=None):
+	"""Espaço do personagem (z para a frente) -> espaço do modelo (frente -Z)."""
+	if y is None:
+		x, y, z = x
+	return np.array((x, y, -z), float)
+
+
+def smooth(a, b, t):
+	t = min(1.0, max(0.0, (t - a) / (b - a)))
+	return t * t * (3 - 2 * t)
+
+
+def lerp(a, b, t):
+	return np.asarray(a, float) * (1 - t) + np.asarray(b, float) * t
+
+
+# ----------------------------------------------------------------- pose
+class Pose:
+	def __init__(self, state):
+		self.P = state[:, :3].astype(np.float64).copy()
+		self.R = np.array([ra.quat_to_mat(q) for q in state[:, 3:]])
+
+	def rotate(self, b, D, pivot=None):
+		"""Gira o osso b e tudo abaixo dele (D no espaço do modelo)."""
+		idx = SUB[b]
+		c = self.P[b] if pivot is None else np.asarray(pivot, float)
+		self.P[idx] = c + (self.P[idx] - c) @ D.T
+		self.R[idx] = D @ self.R[idx]
+
+	def move(self, b, d):
+		self.P[SUB[b]] += d
+
+	def aim(self, b, child, direction):
+		self.rotate(b, rot_between(self.P[child] - self.P[b], np.asarray(direction, float)))
+
+	def arm(self, side, offset, pole):
+		"""IK de dois ossos: a mão do lado (R/L) vai ao ombro + offset, o
+		cotovelo para pole (os dois no espaço do personagem)."""
+		a, f, h = N["arm_" + side], N["forearm_" + side], N["hand_" + side]
+		A = self.P[a]
+		target = A + F(offset)
+		pole = F(pole)
+		l1 = np.linalg.norm(self.P[f] - A)
+		l2 = np.linalg.norm(self.P[h] - self.P[f])
+		d = np.asarray(target, float) - A
+		dist = float(np.clip(np.linalg.norm(d), abs(l1 - l2) + 1e-3, (l1 + l2) * 0.995))
+		dn = d / np.linalg.norm(d)
+		cos_a = (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)
+		ang = math.acos(float(np.clip(cos_a, -1, 1)))
+		p = np.asarray(pole, float)
+		p = p - dn * (p @ dn)
+		if np.linalg.norm(p) < 1e-6:
+			p = np.array([0.0, -1.0, 0.0])
+		p = p / np.linalg.norm(p)
+		elbow = A + l1 * (math.cos(ang) * dn + math.sin(ang) * p)
+		self.aim(a, f, elbow - A)
+		self.aim(f, h, A + dn * dist - self.P[f])
+
+	def weapon(self, muzzle, up, side="R"):
+		"""Gira a mão até a arma do weapon_R (weapon_L) apontar a boca (ou a
+		lâmina deitada) para muzzle e o cima dela (a ponta do cajado de pé)
+		para up; as duas no espaço do personagem."""
+		w = N["weapon_" + side]
+		D = frame_of(-F(muzzle), F(up)) @ self.R[w].T
+		self.rotate(N["hand_" + side], D)
+
+	def twist(self, deg_yaw=0.0, deg_bow=0.0, deg_roll=0.0, head=None):
+		"""Tronco: giro (yaw, + = ombro direito para a frente), curvar (+ = para
+		a frente) e inclinar de lado (+ = para a esquerda), repartidos pela
+		coluna; a cabeça olha de volta para a frente (head: graus extras de
+		curvar a cabeça, + = para baixo)."""
+		for name, part in (("spine", 0.35), ("spine1", 0.35), ("chest", 0.3)):
+			b = N[name]
+			D = rot_axis((0, 1, 0), -deg_yaw * part) @ rot_axis((1, 0, 0), -deg_bow * part) @ rot_axis((0, 0, 1), -deg_roll * part)
+			self.rotate(b, D)
+		nb = N["neck"]
+		D = rot_axis((0, 1, 0), deg_yaw * 0.7)
+		if head:
+			D = rot_axis((1, 0, 0), -head) @ D
+		self.rotate(nb, D)
+
+	def state(self):
+		out = np.zeros((len(self.P), 7))
+		out[:, :3] = self.P
+		out[:, 3:] = [ra.mat_to_quat(r) for r in self.R]
+		return out
+
+
+def base_states(anim):
+	data = ra.sa.psa_of(anim)
+	r = ra.pp.Reader(data, 12)
+	r.string()
+	frame, nb, nf = r.get("fII")
+	return frame, ra.pp.read_psa(data).astype(np.float64)
+
+
+def write_psa(name, frame_len, states):
+	nf, nb = states.shape[:2]
+	label = name.encode("latin-1")
+	body = struct.pack("<I", len(label)) + label + struct.pack("<fII", frame_len, nb, nf) + states.astype("<f4").tobytes()
+	data = b"PSSA" + struct.pack("<II", 1, len(body)) + body
+	path = os.path.join(MOD, "art", "animation", "biped", "w40k", name + ".dae.cached.psa")
+	os.makedirs(os.path.dirname(path), exist_ok=True)
+	open(path, "wb").write(data)
+	return "biped/w40k/%s.dae" % name
+
+
+def make(name, base, frames, fn):
+	"""fn(pose, t): muda a pose do quadro (t de 0 a 1, o último quadro fecha o
+	laço no primeiro). O quadro de base corre em laço na mesma duração
+	(frames 0: os quadros da base, mesma duração dela)."""
+	frame_len, st = base_states(base)
+	frames = frames or len(st)
+	out = []
+	for i in range(frames):
+		t = i / frames
+		p = Pose(st[int(round(t * len(st))) % len(st)])
+		fn(p, t)
+		out.append(p.state())
+	rel = write_psa(name, frame_len, np.array(out))
+	print("  %-44s %3d quadros (base %s)" % (rel, frames, base))
+	return rel
+
+
+# ----------------------------------------------------------------- Cantor dos Ossos
+def chant(p, t):
+	"""Oração e ovação: curvado com os braços à frente (t = 0) e erguido com os
+	braços em V e o cajado ao alto (t = 0,5), as mãos pulsando lá em cima."""
+	e = 0.5 - 0.5 * math.cos(2 * math.pi * t)
+	pump = 0.1 * math.sin(6 * math.pi * t) * e
+	p.twist(deg_bow=lerp(24, -9, e), deg_roll=4 * math.sin(2 * math.pi * t), head=float(lerp(14, -22, e)))
+	r = lerp((-0.22, -0.42, 0.72), (-0.42, 1.0 + pump, 0.22), e)
+	l = lerp((0.22, -0.32, 0.7), (0.5, 0.95 + pump, 0.18), e)
+	p.arm("R", r, (-1, -0.3, -0.4))
+	p.arm("L", l, (1, -0.3, -0.4))
+	p.weapon(lerp((0, -0.75, 0.66), (0, 0.15, 1), e), lerp((0, 0.66, 0.75), (0, 1, -0.15), e))
+
+
+def cast(p, t):
+	"""Lançamento: o cajado sobe atrás da cabeça e desce apontado para o alvo
+	(t = 0,5), a outra mão aberta à frente."""
+	up = smooth(0.0, 0.35, t) * (1 - smooth(0.45, 0.55, t))
+	hit = smooth(0.4, 0.52, t) * (1 - smooth(0.7, 1.0, t))
+	p.twist(deg_yaw=lerp(-20, 25, hit) * max(up, hit), deg_bow=lerp(-6, 14, hit) * max(up, hit))
+	rest = (-0.25, -0.75, 0.3)
+	r = lerp(lerp(rest, (-0.3, 0.75, -0.15), up), (-0.08, 0.15, 1.0), hit)
+	p.arm("R", r, (-1, -0.6, -0.2))
+	l = lerp((0.25, -0.8, 0.2), (0.05, 0.05, 0.95), hit)
+	p.arm("L", l, (1, -0.6, 0))
+	staff_up = (0, 1, 0.1)
+	p.weapon(lerp(lerp((0, 0, 1), (0, -0.3, 1), up), (0, -1, 0.15), hit),
+		lerp(lerp(staff_up, (0, 1, 0.5), up), (0, 0.2, 1), hit))
+
+
+# ----------------------------------------------------------------- Vidente
+def seer_idle(p, t):
+	"""De pé, sereno: a mão livre solta ao lado do corpo (a manga cai) e a
+	espada baixa, de ponta para a frente e para baixo."""
+	s = math.sin(2 * math.pi * t)
+	p.twist(deg_bow=2, head=3 + 3 * s)
+	p.arm("L", (0.12, -1.05, 0.12 + 0.03 * s), (1, 0, -1))
+	p.arm("R", (-0.2, -0.85, 0.35), (-1, 0, -1))
+	p.weapon((0, 0.83, 0.55), (0, -0.55, 0.83))
+
+
+def seer_slash(p, t):
+	"""Golpe de cima para baixo, de pé: a espada sobe por trás do ombro e
+	desce em diagonal à frente (t = 0,5); a outra mão aberta à frente."""
+	up = smooth(0.0, 0.38, t) * (1 - smooth(0.42, 0.52, t))
+	hit = smooth(0.42, 0.52, t) * (1 - smooth(0.65, 1.0, t))
+	p.twist(deg_yaw=lerp(-25, 30, hit) * max(up, hit), deg_bow=lerp(-4, 16, hit) * max(up, hit))
+	rest = (-0.2, -0.85, 0.35)
+	r = lerp(lerp(rest, (-0.35, 0.7, -0.05), up), (0.15, -0.2, 0.85), hit)
+	p.arm("R", r, (-1, -0.3, -0.3))
+	p.arm("L", lerp((0.12, -1.0, 0.15), (0.2, -0.2, 0.7), max(up, hit) * 0.8), (1, -0.5, 0))
+	# weapon(lado chato da lâmina, direção da lâmina)
+	p.weapon(lerp(lerp((0, 0.83, 0.55), (0, 0.2, 1), up), (0, 0.98, 0.2), hit),
+		lerp(lerp((0, -0.55, 0.83), (0, 1, -0.2), up), (0.3, -0.25, 0.92), hit))
+
+
+# ----------------------------------------------------------------- Arlequim
+GUN_UP = ((0, 1, 0.12), (0, 0.1, -1))  # cano para cima, perto do rosto
+
+
+def harlequin_idle(p, t):
+	"""Espera saltitante: quica na ponta dos pés, balança o corpo, pistola
+	erguida junto do rosto e a mão livre dançando ao lado."""
+	s = math.sin(2 * math.pi * t)
+	p.move(N["hip"], (0, 0.05 * abs(math.sin(4 * math.pi * t)), 0))
+	p.twist(deg_yaw=8 * s, deg_roll=6 * s, head=-4 + 6 * math.sin(4 * math.pi * t))
+	p.arm("R", (-0.12, 0.08 + 0.05 * s, 0.38), (-0.6, -1, -0.2))
+	p.weapon(*GUN_UP)
+	p.arm("L", (0.6, -0.35 + 0.25 * math.sin(2 * math.pi * t + 1), 0.2 + 0.15 * s), (0.4, -0.4, -1))
+
+
+def harlequin_walk(p, t):
+	"""Caminhada aos pulinhos: o corpo sobe a cada passo, gira de um lado
+	para o outro e o braço livre abre e balança."""
+	s = math.sin(2 * math.pi * t)
+	p.move(N["hip"], (0, 0.09 * abs(math.sin(2 * math.pi * t)), 0))
+	p.twist(deg_yaw=10 * s, deg_roll=7 * s, head=-3)
+	p.arm("R", (-0.18, 0.02, 0.4 + 0.08 * s), (-0.6, -1, -0.2))
+	p.weapon(*GUN_UP)
+	p.arm("L", (0.62, -0.2 + 0.3 * abs(s), -0.25 * s), (0.3, -0.3, -1))
+
+
+def harlequin_run(p, t):
+	"""Corrida acrobática: inclinado para a frente, pistola apontada à
+	frente e o braço livre aberto para trás, como asa."""
+	s = math.sin(2 * math.pi * t)
+	p.move(N["hip"], (0, 0.07 * abs(math.sin(2 * math.pi * t)), 0))
+	p.twist(deg_yaw=6 * s, deg_bow=12, deg_roll=5 * s, head=-12)
+	p.arm("R", (-0.05, -0.05, 0.95), (-1, -0.8, 0))
+	p.weapon((0, -0.05, 1), (0, 1, 0))
+	p.arm("L", (0.75, 0.15 + 0.1 * s, -0.55), (0, -1, 0.3))
+
+
+def aim_shot(p, t, fire=0.5, turn=1.0):
+	"""Tiro de duelista: de lado (ombro da arma à frente), braço esticado,
+	o outro braço aberto para trás e para o alto; coice no disparo."""
+	aim = smooth(0.05, 0.4, t) * turn
+	kick = smooth(fire, fire + 0.05, t) * (1 - smooth(fire + 0.08, fire + 0.35, t))
+	p.twist(deg_yaw=38 * aim, deg_bow=-4 * kick, head=-3 * aim)
+	ready = (-0.12, 0.08, 0.38)
+	shot = (0.0, 0.02 + 0.14 * kick, 1.12 - 0.2 * kick)
+	p.arm("R", lerp(ready, shot, aim), (-1, -0.8, 0))
+	pitch = math.radians(32 * kick)
+	fwd = lerp(GUN_UP[0], (0, math.sin(pitch), math.cos(pitch)), aim)
+	up = lerp(GUN_UP[1], (0, math.cos(pitch), -math.sin(pitch)), aim)
+	p.weapon(fwd, up)
+	p.arm("L", lerp((0.6, -0.4, 0.15), (0.7, 0.45, -0.45), aim), (0.2, -1, 0.3))
+
+
+def harlequin_shoot(p, t):
+	aim_shot(p, t)
+
+
+def harlequin_spin(p, t):
+	"""Pirueta com pulo (giro inteiro no ar) e o tiro na aterrissagem."""
+	spin = smooth(0.0, 0.42, t)
+	hop = math.sin(math.pi * min(1.0, t / 0.42)) if t < 0.42 else 0.0
+	aim_shot(p, max(0.0, (t - 0.42) / 0.58) * 0.9 + 0.1 if t >= 0.42 else 0.0, fire=0.55)
+	if t < 0.42:
+		# braços recolhidos no giro: pistola junto ao peito
+		p.arm("R", (0.1, -0.15, 0.35), (-1, -1, 0))
+		p.weapon(*GUN_UP)
+		p.arm("L", (-0.05, -0.2, 0.35), (1, -1, 0))
+	hip = N["hip"]
+	p.move(hip, (0, 0.55 * hop, 0))
+	pivot = p.P[hip].copy()
+	pivot[1] = 0
+	p.rotate(hip, rot_axis((0, 1, 0), 360 * spin), pivot)
+
+
+# ----------------------------------------------------------------- T'au
+# Fuzil T'au: o soldado T'au tem a cabeça baixa entre ombreiras grandes, e o
+# tiro do jogo base (mãos na altura do olho humano) deixa a arma acima do
+# elmo. Aqui a coronha fica no ombro e o cano na altura do visor; parado e
+# andando, o fuzil vai em "pronto baixo" (cano para a frente e para baixo).
+def tau_hold(p, aim, kick=0.0, sway=0.0):
+	"""aim 0: pronto baixo; 1: mirando. kick: coice do disparo (0 a 1)."""
+	low, shot = (0.04, -0.6, 0.4), (-0.02, -0.24 + 0.05 * kick, 0.44 - 0.12 * kick)
+	r = lerp(low, shot, aim) + np.array((0, 0.02 * sway, 0))
+	p.arm("R", r, (-1, -1, -0.2))
+	pitch = math.radians(float(lerp(-30, 0, aim)) + 14 * kick + 3 * sway)
+	fwd = np.array((0, math.sin(pitch), math.cos(pitch)))
+	p.weapon(fwd, (0, math.cos(pitch), -math.sin(pitch)))
+	# mão de apoio no guarda-mão, à frente da mão do gatilho ao longo do cano
+	grip = p.P[N["hand_R"]] + F(fwd) * 0.55 + F(0, -0.06, 0)
+	p.arm("L", F(grip - p.P[N["arm_L"]]), (1, -1, 0))
+
+
+def tau_idle(p, t):
+	s = math.sin(2 * math.pi * t)
+	p.twist(deg_bow=3, head=4 + 2 * s)
+	tau_hold(p, 0.0, sway=s)
+
+
+def tau_walk(p, t):
+	p.twist(deg_bow=4, head=3)
+	tau_hold(p, 0.15, sway=math.sin(4 * math.pi * t))
+
+
+def tau_run(p, t):
+	p.twist(deg_bow=12, head=-6)
+	tau_hold(p, 0.3, sway=math.sin(4 * math.pi * t))
+
+
+def tau_shoot(p, t, fire=0.35):
+	aim = smooth(0.0, 0.25, t) * (1 - smooth(0.85, 1.0, t)) if t > 0.5 else smooth(0.0, 0.25, t)
+	kick = smooth(fire, fire + 0.05, t) * (1 - smooth(fire + 0.08, fire + 0.4, t))
+	p.twist(deg_yaw=12 * aim, deg_bow=6 * aim - 4 * kick, head=8 * aim)
+	tau_hold(p, aim, kick)
+
+
+def tau_kneel_shoot(p, t, fire=0.35):
+	kick = smooth(fire, fire + 0.05, t) * (1 - smooth(fire + 0.08, fire + 0.4, t))
+	p.twist(deg_yaw=10, deg_bow=4 - 4 * kick, head=8)
+	tau_hold(p, 1.0, kick)
+
+
+def tau_kneel_idle(p, t):
+	s = math.sin(2 * math.pi * t)
+	p.twist(deg_bow=2, head=5)
+	tau_hold(p, 0.55, sway=s)
+
+
+# ----------------------------------------------------------------- voo
+# Unidades que voam (simulation/components/JetPack.js): no ar, as pernas
+# pendem um pouco para trás, o corpo inclina para a frente e balança devagar
+# (as animações do chão "andariam" no ar). Uma por estilo de arma.
+def dangle(p, t, lean=8):
+	s = math.sin(2 * math.pi * t)
+	p.move(N["hip"], (0, 0.06 * s, 0))
+	for side, sx in (("L", 1), ("R", -1)):
+		k = 0.06 * math.sin(2 * math.pi * t + (0 if sx > 0 else 1.3))
+		p.aim(N["thigh_" + side], N["leg_" + side], F(0.07 * sx, -1, -0.28 + k))
+		p.aim(N["leg_" + side], N["foot_" + side], F(0.03 * sx, -1, -0.75 + k))
+	p.twist(deg_bow=lean)
+
+
+def hover_rifle(p, t):
+	dangle(p, t)
+
+
+def hover_rifle_shoot(p, t):
+	dangle(p, 0.0)
+
+
+def hover_tau(p, t):
+	dangle(p, t)
+	tau_hold(p, 0.35, sway=math.sin(2 * math.pi * t))
+
+
+def hover_tau_shoot(p, t):
+	dangle(p, 0.0, lean=4)
+	tau_shoot(p, t)
+
+
+def hover_sword(p, t):
+	dangle(p, t, lean=14)
+
+
+def pistols_aim(p, kick_r=0.0, kick_l=0.0):
+	for side, sx, kick in (("R", -1, kick_r), ("L", 1, kick_l)):
+		p.arm(side, (0.12 * sx, 0.05 + 0.1 * kick, 0.95 - 0.15 * kick), (sx, -0.8, 0))
+		pitch = math.radians(25 * kick)
+		p.weapon((0, math.sin(pitch), math.cos(pitch)), (0, math.cos(pitch), -math.sin(pitch)), side)
+
+
+def hover_pistols(p, t):
+	dangle(p, t, lean=12)
+	s = math.sin(2 * math.pi * t)
+	for side, sx in (("R", -1), ("L", 1)):
+		p.arm(side, (0.3 * sx, -0.35 + 0.05 * s, 0.45), (sx, -1, -0.2))
+		p.weapon((0, -0.25, 1), (0, 1, 0.25), side)
+
+
+def hover_pistols_shoot(p, t):
+	dangle(p, 0.0, lean=6)
+	kr = smooth(0.25, 0.3, t) * (1 - smooth(0.32, 0.55, t))
+	kl = smooth(0.6, 0.65, t) * (1 - smooth(0.67, 0.9, t))
+	pistols_aim(p, kr, kl)
+
+
+def jet_main(promo):
+	"""Variantes biped/jet/<estilo>.xml (seleção "flying" dos actors de voo,
+	tools/dow/flight_fx.py)."""
+	ar = "biped/assault_rifle/"
+	sw = "biped/infantry/swordsman/"
+	styles = {
+		"rifle": (make("hover_rifle", ar + "ready/idle_1.dae", 60, hover_rifle),
+			make("hover_rifle_shoot", ar + "shooting/stand_1.dae", 30, hover_rifle_shoot), "0.35"),
+		"tau": (make("hover_tau", ar + "relax/idle_a_1.dae", 60, hover_tau),
+			make("hover_tau_shoot", ar + "shooting/stand_1.dae", 30, hover_tau_shoot), "0.35"),
+		"sword": (make("hover_sword", sw + "idle_ready_2h.dae", 60, hover_sword), None, None),
+		"pistols": (make("hover_pistols", sw + "idle_ready_shieldarm_01.dae", 60, hover_pistols),
+			make("hover_pistols_shoot", sw + "idle_ready_shieldarm_01.dae", 30, hover_pistols_shoot), "0.3"),
+	}
+	for style, (idle, shoot, event) in styles.items():
+		rows = [A("Idle", idle, 30, 1), A("Walk", idle, 30, 2), A("Run", idle, 30, 3)]
+		if shoot:
+			rows.append(A("attack_ranged", shoot, 200, 1, event=event, load="0.75"))
+		variant("biped/jet/%s.xml" % style, "flying", rows,
+			"No ar (JetPack.js): pernas pendentes, corpo inclinado e balançando; parado, andando e correndo é a mesma pose.")
+
+
+# ----------------------------------------------------------------- variantes
+def variant(path, name, rows, comment, props=""):
+	text = '<?xml version="1.0" encoding="UTF-8"?>\n<!-- %s\n     %s -->\n<variant name="%s">\n  <animations>\n' % (HEADER, comment, name)
+	for attrs in rows:
+		text += "    <animation %s/>\n" % " ".join('%s="%s"' % kv for kv in attrs)
+	text += "  </animations>\n" + props + "</variant>\n"
+	full = os.path.join(MOD, "art", "variants", path)
+	os.makedirs(os.path.dirname(full), exist_ok=True)
+	open(full, "w", encoding="utf-8").write(text)
+	print("  variante", path)
+
+
+def A(kind, anim, speed, n=None, **extra):
+	row = [("file", anim), ("name", kind)]
+	if n is not None:
+		row.append(("id", "%s%d" % (kind.lower(), n)))
+	row += list(extra.items())
+	row.append(("speed", str(speed)))
+	return row
+
+
+def main():
+	print("animações:")
+	chant_a = make("bonesinger_chant", "biped/infantry/spearman/idle_relax.dae", 120, chant)
+	cast_a = make("bonesinger_cast", "biped/infantry/spearman/idle_relax.dae", 36, cast)
+	idle = make("harlequin_idle", "biped/infantry/swordsman/idle_ready_shieldarm_01.dae", 60, harlequin_idle)
+	walk = make("harlequin_walk", "biped/infantry/swordsman/jog_ready_shieldarm.dae", 29, harlequin_walk)
+	run = make("harlequin_run", "biped/infantry/swordsman/run_ready_shieldarm.dae", 24, harlequin_run)
+	shoot = make("harlequin_shoot", "biped/infantry/swordsman/idle_ready_shieldarm_01.dae", 30, harlequin_shoot)
+	spin = make("harlequin_spin", "biped/infantry/swordsman/idle_ready_shieldarm_01.dae", 44, harlequin_spin)
+
+	print("variantes:")
+	spear = "biped/infantry/spearman/"
+	melee_staff = [A("attack_melee", spear + "attack_melee_01.dae", 100, i + 1, event="0.5") for i in range(1)] + \
+		[A("attack_melee", "biped/infantry/hoplite/attack_melee_%02d.dae" % k, 100, k + 1, event="0.5") for k in (1, 2, 3)]
+	ranged_staff = [A("attack_ranged", cast_a, 100, 1, event="0.5", load="0.2")]
+	promo = [A("promotion", "biped/infantry/promotion.dae", 80)]
+	for stance, rows in (("relax", [A("Idle", spear + "idle_relax.dae", 80, 1), A("Walk", spear + "walk_relax.dae", 30, 2),
+			A("Walk", spear + "walk_relax.dae", 29, 3), A("Run", spear + "run_relax.dae", 8, 4), A("Run", spear + "run_relax.dae", 9, 5)]),
+			("ready", [A("Idle", spear + "idle_ready.dae", 90, 1), A("Walk", spear + "walk_ready.dae", 30, 2),
+			A("Run", spear + "run_ready.dae", 8, 3), A("Run", spear + "run_ready.dae", 9, 4)])):
+		variant("biped/bonesinger/%s.xml" % stance, stance, rows + melee_staff + ranged_staff + promo,
+			"Cantor dos Ossos: cajado de pé como a lança do jogo base, lançamento com o cajado (%s)." % cast_a)
+	variant("biped/bonesinger/build.xml", "Build", [A("Build", chant_a, 100, event="0.5")],
+		"Cantor dos Ossos constrói cantando: oração e ovação de braços erguidos, com o cajado (sem a marreta).",
+		'  <props>\n    <prop attachpoint="shield"/>\n    <prop attachpoint="shield_arm"/>\n  </props>\n')
+
+	# Vidente: de manto longo como o Cantor (de pé, nada de guarda agachada,
+	# que amassa o manto), espada de energia e o mesmo lançamento.
+	knife = ["biped/infantry/knife/attack_melee_knife_%s.dae" % k for k in "abc"]
+	seer_i = make("farseer_idle", "biped/infantry/spearman/idle_relax.dae", 74, seer_idle)
+	slash = make("farseer_slash", "biped/infantry/spearman/idle_relax.dae", 30, seer_slash)
+	melee_seer = [A("attack_melee", slash, 100, 1, event="0.5")]
+	for stance in ("relax", "ready"):
+		rows = [A("Idle", seer_i, 80, 1), A("Walk", spear + "walk_relax.dae", 30, 2), A("Run", spear + "run_relax.dae", 8, 3)]
+		variant("biped/farseer/%s.xml" % stance, stance, rows + melee_seer + ranged_staff + promo,
+			"Vidente: de pé (o manto não amassa), golpe de cima para baixo da espada de energia e o raio psíquico lançado com a espada (%s)." % cast_a)
+
+	melee_h = [A("attack_melee", a, 110, i + 1, event="0.5") for i, a in enumerate(knife)]
+	ranged_h = [A("attack_ranged", shoot, 110, 1, event="0.5", load="0.2"), A("attack_ranged", spin, 100, 2, event="0.71", load="0.2")]
+	for stance in ("relax", "ready"):
+		rows = [A("Idle", idle, 90, 1), A("Walk", walk, 11, 2), A("Walk", walk, 12, 3), A("Run", run, 9, 4), A("Run", run, 10, 5)]
+		variant("biped/harlequin/%s.xml" % stance, stance, rows + melee_h + ranged_h + promo,
+			"Arlequim: pistola numa mão, espera saltitante, caminhada aos pulinhos, corrida acrobática, tiro de duelista e tiro com pirueta.")
+
+	tau_main(promo)
+	jet_main(promo)
+
+
+def tau_main(promo):
+	"""Estilos tau_rifle (de pé) e tau_rifle_kneel (Desbravador, ajoelhado)."""
+	ar = "biped/assault_rifle/"
+	i = make("tau_idle", ar + "relax/idle_a_1.dae", 60, tau_idle)
+	w = make("tau_walk", "biped/infantry/spearman/walk_relax_shield.dae", 0, tau_walk)
+	r = make("tau_run", ar + "ready/run_1.dae", 0, tau_run)
+	sh = make("tau_shoot", ar + "shooting/stand_1.dae", 30, tau_shoot)
+	ki = make("tau_kneel_idle", ar + "crouched/idle_1.dae", 60, tau_kneel_idle)
+	ks = make("tau_kneel_shoot", ar + "shooting/crouched_1.dae", 30, tau_kneel_shoot)
+	tracer = '  <props>\n    <prop actor="props/units/weapons/ammo/tracer_rifle.xml" attachpoint="projectile"/>\n  </props>\n'
+	move = [A("Walk", w, 30, 1), A("Walk", w, 32, 2), A("Run", r, 5, 3)]
+	shoot = [A("attack_ranged", sh, 200, 1, event="0.35", load="0.75")]
+	for stance in ("relax", "ready"):
+		variant("biped/tau_rifle/%s.xml" % stance, stance, [A("Idle", i, 30, 1), A("Idle", i, 33, 2)] + move + shoot + promo,
+			"Fuzil T'au: pronto baixo parado e andando, coronha no ombro e cano na altura do visor no tiro.")
+	variant("biped/tau_rifle_kneel/crouched.xml", "Base", [A("Idle", ki, 30, 1), A("Idle", ki, 33, 2)] + move +
+		[A("attack_ranged", ks, 200, 1, event="0.35", load="0.75")],
+		"Fuzil T'au ajoelhado (Desbravador): tiro de joelho com a coronha no ombro.", tracer)
+
+
+if __name__ == "__main__":
+	main()

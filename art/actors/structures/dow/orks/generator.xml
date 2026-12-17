@@ -6,6 +6,12 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/orks/power_reator.dae</mesh>
+			<props>
+				<prop actor="particle/dow_fx/orks_power_reator_bolt_0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/orks_power_reator_bolt_1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/orks_power_reator_bolt_2.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/orks_power_reator_flash.xml" attachpoint="root"/>
+			</props>
 			<textures>
 				<texture file="structural/orks/power_reator.png" name="baseTex"/>
 				<texture file="structural/orks/power_reator_norm.png" name="normTex"/>

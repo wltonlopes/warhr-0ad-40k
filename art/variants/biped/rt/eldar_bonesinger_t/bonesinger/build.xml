@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/bonesinger/build.xml, malha eldar_bonesinger_t): não edite à mão. -->
+<variant name="Build">
+  <animations>
+    <animation file="biped/rt/eldar_bonesinger_t/w40k/bonesinger_chant.dae" name="Build" event="0.5" speed="100" />
+  </animations>
+  <props>
+    <prop attachpoint="shield" />
+    <prop attachpoint="shield_arm" />
+  </props>
+</variant>

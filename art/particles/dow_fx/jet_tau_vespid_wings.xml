@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/flight_fx.py (gen_dow.py): mude lá e rode de novo. -->
+<particles>
+    <texture>art/textures/particles/tracer_glow.png</texture>
+    <blend mode="add"/>
+    <constant name="emissionrate" value="30.00"/>
+    <uniform name="lifetime" min="0.05" max="0.10"/>
+    <uniform name="position.x" min="-1.60" max="1.60"/>
+    <uniform name="position.y" min="2.50" max="3.70"/>
+    <uniform name="position.z" min="0.55" max="1.05"/>
+    <uniform name="angle" min="-3.14" max="3.14"/>
+    <uniform name="velocity.x" min="0.00" max="0.00"/>
+    <uniform name="velocity.y" min="0.00" max="0.00"/>
+    <uniform name="velocity.z" min="0.00" max="0.00"/>
+    <uniform name="velocity.angle" min="-0.50" max="0.50"/>
+    <uniform name="size" min="1.40" max="2.00"/>
+    <constant name="size.growthRate" value="-2.00"/>
+    <uniform name="color.r" min="0.280" max="0.340"/>
+    <uniform name="color.g" min="0.300" max="0.360"/>
+    <uniform name="color.b" min="0.340" max="0.400"/>
+</particles>

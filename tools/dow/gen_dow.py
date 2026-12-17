@@ -34,6 +34,8 @@ MODS = os.path.dirname(MOD)
 W40K = os.path.join(MODS, "40k_wars")
 sys.path.insert(0, HERE)
 import factions as F  # noqa: E402
+import struct_fx  # noqa: E402
+import flight_fx  # noqa: E402
 import gen_powers  # noqa: E402
 
 MARK = "Gerado por tools/dow/gen_dow.py"
@@ -243,7 +245,12 @@ def unit_template(civ, key, u, f, role="soldier"):
 		out += ("  <Heal>\n    <Range>%s</Range>\n    <Health>%s</Health>\n    <Interval>%d</Interval>\n"
 			'    <UnhealableClasses datatype="tokens">Mechanical</UnhealableClasses>\n'
 			'    <HealableClasses datatype="tokens">Organic</HealableClasses>\n  </Heal>\n') % u["heal"]
-	out += "  <VisualActor>\n    <Actor>%s</Actor>\n  </VisualActor>\n</Entity>\n" % u["model"]
+	model = u["model"]
+	if u.get("jet"):
+		# Voo curto (simulation/components/JetPack.js; tools/dow/flight_fx.py).
+		out += flight_fx.template_xml(u["jet"])
+		model = flight_fx.flight_actor(civ, key, u)
+	out += "  <VisualActor>\n    <Actor>%s</Actor>\n  </VisualActor>\n</Entity>\n" % model
 	return out
 
 
@@ -461,7 +468,9 @@ def struct_actor(civ, f, role):
 	tex = r["texture"] if role in f.get("structures", {}) else faction_texture(civ, f, model, r["texture"])
 	# Sem base (pedestal) embaixo: a malha já sai com o chão na base sólida
 	# do prédio (export_models.solid_ground), encostada no terreno.
-	props = ""
+	# Partículas do prédio (aura e campo de força Eldar, portal, raios do reator Ork).
+	fx = struct_fx.props_for(civ, role, model, r)
+	props = "\t\t\t<props>\n%s\t\t\t</props>\n" % fx if fx else ""
 	write("art/actors/structures/dow/%s/%s.xml" % (civ, role), STRUCT_ACTOR % (HEADER, escape(f["names"][role]), r["mesh"], props, *struct_textures(r, tex)))
 	return "structures/dow/%s/%s.xml" % (civ, role), model
 
@@ -679,7 +688,9 @@ def gen_structures(civ, f, trains):
 	model = kit_model(civ, f, "listening_post")
 	actor = "structures/dow/%s/listening_post.xml" % civ
 	r = REPORT[model]
-	write("art/actors/" + actor, STRUCT_ACTOR % (HEADER, escape(f["names"]["listening_post"]), r["mesh"], "", *struct_textures(r, r["texture"] if "listening_post" in f.get("structures", {}) else faction_texture(civ, f, model, r["texture"]))))
+	fx = struct_fx.props_for(civ, "listening_post", model, r)
+	fx = "\t\t\t<props>\n%s\t\t\t</props>\n" % fx if fx else ""
+	write("art/actors/" + actor, STRUCT_ACTOR % (HEADER, escape(f["names"]["listening_post"]), r["mesh"], fx, *struct_textures(r, r["texture"] if "listening_post" in f.get("structures", {}) else faction_texture(civ, f, model, r["texture"]))))
 	am, sn, _, _ = TURRETS[civ]
 	write("simulation/templates/structures/%s/listening_post.xml" % civ, XML + HEADER + '''<!-- %s: ponto estratégico fortificado. -->
 <Entity parent="template_dow_listening_post">

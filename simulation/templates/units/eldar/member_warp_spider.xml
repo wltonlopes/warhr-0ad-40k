@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reforço de esquadrão: Aranha da Disformidade (comprado com o esquadrão selecionado). -->
+<Entity parent="dow_member|units/eldar/warp_spider">
+  <Cost>
+    <Population>0</Population>
+    <BuildTime>8</BuildTime>
+    <Resources replace="">
+      <requisition>60</requisition>
+      <energy>20</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <GenericName>Aranha da Disformidade</GenericName>
+    <Tooltip>Reforço: mais um soldado para o esquadrão selecionado.</Tooltip>
+    <SelectionGroupName>units/eldar/squad_spiders</SelectionGroupName>
+  </Identity>
+</Entity>

@@ -83,7 +83,19 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <JetPack>
+    <FlightHeight>4.5</FlightHeight>
+    <ClimbRate>5</ClimbRate>
+    <Fuel>60</Fuel>
+    <Refuel>3</Refuel>
+    <MinTakeOff>0.25</MinTakeOff>
+    <SpeedMultiplier>1.3</SpeedMultiplier>
+    <VisionMultiplier>1.3</VisionMultiplier>
+    <ArmourPenalty>2</ArmourPenalty>
+    <BlockMultiplier>0.5</BlockMultiplier>
+    <LandDelay>1500</LandDelay>
+  </JetPack>
   <VisualActor>
-    <Actor>units/w40k/tau/vespid.xml</Actor>
+    <Actor>units/dow_jet/tau_vespid.xml</Actor>
   </VisualActor>
 </Entity>

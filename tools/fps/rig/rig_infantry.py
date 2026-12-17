@@ -397,6 +397,45 @@ INFANTRY["marines_scout_t"] = dict(_TPOSE, civ="marines",
 	src="dl_sm_scout/tripo_convert_cb59a437-4e1b-4db9-b34e-e23b5ca1eae9.obj",
 	tex_file="dl_sm_scout/soldier_human__spacemarine_basecolor.jpg", height=1.05, top=1.0)
 
+# Lote 11 (dez/2026; os .zip em refs/fps/): pastas dl_fire_dragon/ (fire_dragon.zip),
+# dl_harlequin/ (harlequin.zip) e dl_warp_spider/ (warp_spider.zip).
+# Dragão de Fogo: armadura vermelha e crista alta no elmo.
+INFANTRY["eldar_fire_dragon_t"] = dict(_TPOSE, civ="eldar",
+	src="dl_fire_dragon/tripo_convert_ec690657-2e11-4af6-837a-c8804513eee2.obj",
+	tex_file="dl_fire_dragon/fire_dragon_basecolor.jpg", height=1.1, top=0.86)
+# Arlequim: roupa de losangos, faixas soltas na cintura e crista curva; ágil
+# (pistola numa mão, tools/animation/gen_biped_anims.py).
+INFANTRY["eldar_harlequin_t"] = dict(_TPOSE, civ="eldar",
+	src="dl_harlequin/tripo_convert_8ea7fa99-ad31-4d3f-b724-349c3fd47f57.obj",
+	tex_file="dl_harlequin/harlequin_basecolor.jpg", height=1.1, top=0.88, arm_weights=True)
+# Aranha da Disformidade: gerador de salto nas costas (placas acima dos ombros).
+INFANTRY["eldar_warp_spider_t"] = dict(_TPOSE, civ="eldar",
+	src="dl_warp_spider/tripo_convert_e5d9f6f4-df03-480d-be72-3d9dfe6fe8c2.obj",
+	tex_file="dl_warp_spider/warp_spider_basecolor.jpg", height=1.1, top=0.86)
+# Gavião Planador (hawk_warrior_eldar.zip, pasta dl_swooping_hawk/): asas de
+# penas nas costas, presas ao corpo e tão largas quanto os braços abertos (a
+# pose T medida pelas pontas pegaria as asas): mãos e cotovelos medidos no
+# modelo (braços na frente, profundidade 0,1 a 0,4; asas atrás, de 0,5 em
+# diante), e tudo atrás dos ombros vai inteiro com o peito.
+INFANTRY["eldar_swooping_hawk_t"] = dict(_TPOSE, civ="eldar",
+	src="dl_swooping_hawk/tripo_convert_1af257c9-27b7-4089-9453-47e7aea9546d.obj",
+	tex_file="dl_swooping_hawk/hawk_warrior_eldar_basecolor.jpg", height=1.1, top=0.8,
+	pose={"hand_R": (0.11, 0.27, 0.595), "elbow_R": (0.23, 0.27, 0.6),
+		"hand_L": (0.89, 0.27, 0.595), "elbow_L": (0.77, 0.27, 0.6)},
+	rigid=[((0.0, 0.47, 0.42), (1.0, 1.0, 1.0), "chest")])
+
+# Lote 12: pastas dl_avatar_kane/ (avatar_kane.zip) e dl_farseer/ (farseer.zip).
+# Avatar de Khaine: o deus da guerra encarnado, uns 4,7 m (2,6 da Guarda);
+# armadura de ferro em brasa, elmo de chifres. A espada é um prop
+# (tripo_props.py eldar_avatar_sword).
+INFANTRY["eldar_avatar_t"] = dict(_TPOSE, civ="eldar",
+	src="dl_avatar_kane/tripo_convert_56160277-1ce3-4325-b915-b145bd5e838c.obj",
+	tex_file="dl_avatar_kane/avatar_kane_basecolor.jpg", height=2.6, anim_scale=2.6, top=0.88, widen=True)
+# Vidente: manto longo até o chão, mangas largas e elmo cônico alto.
+INFANTRY["eldar_farseer_t"] = dict(_TPOSE, civ="eldar",
+	src="dl_farseer/tripo_convert_095193f1-9527-4692-83c1-9091fa04746c.obj",
+	tex_file="dl_farseer/farseer_basecolor.jpg", height=1.1, top=0.82, split_legs=0, arm_weights=True)
+
 
 def log(*a):
 	print("@@", *a, flush=True)

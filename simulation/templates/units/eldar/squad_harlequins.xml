@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Trupe de Arlequins -->
+<Entity parent="dow_squad|units/eldar/harlequin">
+  <Cost>
+    <Population>6</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>300</requisition>
+      <energy>80</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/eldar/member_harlequin:4</MemberTemplates>
+    <InitialMembers>2</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/eldar/member_harlequin</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Trupe de Arlequins</GenericName>
+    <SpecificName>Eldar</SpecificName>
+    <Tooltip>Dançarinos da guerra do Deus Risonho: acrobatas rapidíssimos, pistolas shuriken e o beijo do arlequim. Começa com 3, cresce até 5: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/eldar/eldar_harlequin_t.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

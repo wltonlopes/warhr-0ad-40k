@@ -12,7 +12,8 @@ Todas usam a mesma textura (art/textures/skins/props/tripo/armas.png).
 Grava art/meshes/props/tripo/<nome>.dae e art/actors/props/units/weapons/tripo_<nome>.xml.
 
 Uso (na pasta do mod):
-  blender -b --python tools/fps/rig/tripo_weapons.py -- <pasta com o OBJ e armas_basecolor.jpg>
+  blender -b --python tools/fps/rig/tripo_weapons.py -- <pasta com o OBJ e armas_basecolor.jpg> [arma ...]
+  (com nomes de armas, refaz só elas)
 """
 import glob
 import json
@@ -47,11 +48,13 @@ WEAPONS = {
 	"orks_shoota": ([18, 12], "gun", 3.2, 0.3, "Shoota (Orks)"),
 	# Tau e Kroot
 	"kroot_rifle": ([16], "gun", 3.6, 0.25, "Fuzil Kroot"),
-	"tau_neutron_blaster": ([17], "gun", 2.6, 0.3, "Blaster de nêutrons (Vespid)"),
-	"tau_rail_rifle": ([19], "gun", 3.6, 0.17, "Fuzil de trilho (Tau)"),
-	"tau_pulse_carbine": ([20], "gun", 2.6, 0.35, "Carabina de pulso (Tau)"),
-	"tau_burst_rifle": ([21], "gun", 2.8, 0.17, "Fuzil de rajada (Tau)"),
-	"tau_pulse_rifle": ([23], "gun", 3.1, 0.3, "Fuzil de pulso (Tau)"),
+	# Tau: soldados menores que os Fuzileiros (Guerreiro do Fogo ~3,7 m); o
+	# perfil alto das armas Tau pede comprimento menor que o do bolter.
+	"tau_neutron_blaster": ([17], "gun", 1.9, 0.3, "Blaster de nêutrons (Vespid)"),
+	"tau_rail_rifle": ([19], "gun", 2.7, 0.22, "Fuzil de trilho (Tau)"),
+	"tau_pulse_carbine": ([20], "gun", 1.9, 0.35, "Carabina de pulso (Tau)"),
+	"tau_burst_rifle": ([21], "gun", 2.2, 0.2, "Fuzil de rajada (Tau)"),
+	"tau_pulse_rifle": ([23], "gun", 2.3, 0.3, "Fuzil de pulso (Tau)"),
 	# Guarda Imperial
 	"imperial_lasgun": ([24, 25], "gun", 3.1, 0.45, "Fuzil laser (Guarda)"),
 	"imperial_lasgun_cadian": ([26], "gun", 3.1, 0.45, "Fuzil laser de Cádia (Guarda)"),
@@ -73,6 +76,12 @@ WEAPONS = {
 	"chaos_chainsword": ([43], "blade", 3.0, 0.08, "Espada-serra do Caos"),
 	"chaos_bolter": ([45], "gun", 3.3, 0.25, "Bolter do Caos"),
 }
+# altura da empunhadura (fração da altura da arma, de baixo; padrão 0,35).
+# As armas Tau têm cabo fundo e corpo alto: com 0,35 o cano fica meio metro
+# acima da mão e a arma cobre a cabeça ao mirar; mais alto, o cano fica na
+# linha do olho.
+ZGRIP = {"tau_pulse_rifle": 0.62, "tau_rail_rifle": 0.6, "tau_pulse_carbine": 0.6,
+	"tau_burst_rifle": 0.6, "tau_neutron_blaster": 0.55}
 # espessura (fração do comprimento) de cada tipo
 DEPTH = {"gun": 0.075, "staff": 0.06, "blade": 0.035}
 # o grupo 8 tem a garra verde (Eldar, no alto, fora de uso) e restos do bolter
@@ -125,7 +134,7 @@ def piece(sheet, verts, name):
 	return o
 
 
-def place(o, kind, length, grip):
+def place(o, kind, length, grip, zgrip=0.35):
 	"""Folha: boca/ponta para +X, cima +Z. Leva ao padrão do prop."""
 	co = [v.co for v in o.data.vertices]
 	x0, x1 = min(c.x for c in co), max(c.x for c in co)
@@ -144,7 +153,7 @@ def place(o, kind, length, grip):
 		# como a espada-serra antiga; espessura em X)
 		rot = Matrix.Rotation(math.radians(-90), 4, "Z") @ Matrix.Rotation(math.radians(-90), 4, "Y")
 	else:
-		origin = Vector((x0 + grip * (x1 - x0), (y0 + y1) / 2, z0 + 0.35 * (z1 - z0)))
+		origin = Vector((x0 + grip * (x1 - x0), (y0 + y1) / 2, z0 + zgrip * (z1 - z0)))
 		rot = Matrix.Rotation(math.radians(-90), 4, "Z")  # +X -> -Y
 	m = rot @ Matrix.Diagonal((s, sd, s, 1.0)) @ Matrix.Translation(-origin)
 	front = [c for c in co if c.x > x1 - 0.03 * (x1 - x0)]
@@ -192,12 +201,15 @@ def texture(src):
 
 
 def main():
-	src = sys.argv[sys.argv.index("--") + 1]
+	args = sys.argv[sys.argv.index("--") + 1:]
+	src, only = args[0], set(args[1:])
 	clusters = {c["id"]: c for c in json.load(open(CLUSTERS))}
 	sheet = load(src)
 	z = [v.co.z for v in sheet.data.vertices]
 	texture(src)
 	for name, (groups, kind, length, grip, label) in WEAPONS.items():
+		if only and name not in only:
+			continue
 		verts = set()
 		for g in groups:
 			if g == "8low":
@@ -205,7 +217,7 @@ def main():
 			else:
 				verts |= set(clusters[g]["verts"])
 		o = piece(sheet, verts, name)
-		muzzle = place(o, kind, length, grip)
+		muzzle = place(o, kind, length, grip, ZGRIP.get(name, 0.35))
 		path = export(o, name, kind, muzzle)
 		bb = [tuple(round(f(v.co[k] for v in o.data.vertices), 2) for f in (min, max)) for k in range(3)]
 		bpy.data.objects.remove(o)

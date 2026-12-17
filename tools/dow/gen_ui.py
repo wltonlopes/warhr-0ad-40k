@@ -102,6 +102,58 @@ def keyart(civ):
 	return Image.open(path).convert("RGBA")
 
 
+# Ilustração de cada bandeira (lado direito da faixa, sem o nome nem a moldura).
+BANNER_ART = {"imperial": (508, 18, 864, 204), "marines": (1366, 18, 1750, 204), "orks": (478, 236, 864, 420),
+	"eldar": (1345, 236, 1750, 420), "dark_eldar": (524, 456, 864, 640), "chaos": (1345, 456, 1750, 640),
+	"necron": (518, 676, 864, 864), "tau": (1345, 676, 1750, 864)}
+
+
+def banner_art(civ):
+	if civ not in BANNER_ART or not os.path.isfile(BANNERS):
+		return None
+	return Image.open(BANNERS).convert("RGB").crop(BANNER_ART[civ])
+
+
+def cover(img, w, h, fx=0.5):
+	"""Redimensiona cobrindo w x h e corta (fx: posição horizontal do corte)."""
+	k = max(w / img.width, h / img.height)
+	img = img.resize((max(w, round(img.width * k)), max(h, round(img.height * k))), Image.LANCZOS)
+	x = int((img.width - w) * fx)
+	y = (img.height - h) // 2
+	return img.crop((x, y, x + w, y + h))
+
+
+def hero_banner(civ, art):
+	"""Arte grande a partir da ilustração da bandeira: a ilustração ampliada no
+	alto, sobre ela mesma desfocada (fundo), e esmaecimento embaixo para a ficha."""
+	w = h = 1024
+	img = cover(art, w, h).filter(ImageFilter.GaussianBlur(28))
+	img = Image.fromarray((np.asarray(img, dtype=float) * 0.45).astype(np.uint8))
+	fh = 620
+	front = cover(art, w, fh, 0.6).filter(ImageFilter.UnsharpMask(2, 60, 2))
+	yy = np.mgrid[0:fh, 0:w][0]
+	mask = np.clip(np.minimum(yy, fh - 1 - yy) / 90.0, 0, 1)
+	img.paste(front, (0, 40), Image.fromarray((mask * 255).astype(np.uint8)))
+	arr = np.asarray(img, dtype=float)
+	yy, xx = np.mgrid[0:h, 0:w]
+	fade = np.clip((yy - h * 0.58) / (h * 0.36), 0, 1) ** 1.3 * 0.94
+	side = np.clip(1 - np.minimum(xx, w - 1 - xx) / (w * 0.1), 0, 1) * 0.7
+	arr *= (1 - np.maximum(fade, side)[..., None])
+	save(to_img(arr), "civs/hero_%s.png" % civ)
+
+
+def card_banner(civ, art):
+	"""Cartão da grade (512 x 256) com a ilustração da bandeira; esmaecido à
+	esquerda e embaixo, onde ficam o emblema e o nome."""
+	w, h = 512, 256
+	arr = np.asarray(cover(art, w, h, 0.55), dtype=float)
+	yy, xx = np.mgrid[0:h, 0:w]
+	dark = np.clip((yy - h * 0.45) / (h * 0.55), 0, 1) ** 1.2 * 0.85
+	dark = np.maximum(dark, np.clip(1 - xx / (w * 0.4), 0, 1) * 0.6)
+	arr *= (1 - dark[..., None])
+	save(to_img(arr), "civs/card_%s.png" % civ)
+
+
 def hero_art(civ, idx):
 	"""Arte grande (1024 x 1024): fumaça e brilho na cor da facção, a formação
 	e um esmaecimento embaixo para o texto."""
@@ -390,8 +442,13 @@ def main():
 	banner_emblems()
 	atlas_chrome()
 	for i, civ in enumerate(F.ORDER):
-		hero_art(civ, i)
-		card_art(civ, i)
+		art = banner_art(civ)
+		if art:
+			hero_banner(civ, art)
+			card_banner(civ, art)
+		else:
+			hero_art(civ, i)
+			card_art(civ, i)
 	random_cards()
 	roster()
 	print("ui ok")

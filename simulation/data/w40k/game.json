@@ -2550,6 +2550,26 @@
 					"name": "Dragão de Fogo",
 					"template": "units/w40k/eldar/fire_dragon"
 				},
+				"farseer": {
+					"name": "Vidente",
+					"template": "units/w40k/eldar/farseer"
+				},
+				"avatar": {
+					"name": "Avatar de Khaine",
+					"template": "units/w40k/eldar/avatar"
+				},
+				"harlequin": {
+					"name": "Arlequim",
+					"template": "units/w40k/eldar/harlequin"
+				},
+				"warp_spider": {
+					"name": "Aranha da Disformidade",
+					"template": "units/w40k/eldar/warp_spider"
+				},
+				"swooping_hawk": {
+					"name": "Gavião Planador",
+					"template": "units/w40k/eldar/swooping_hawk"
+				},
 				"banshee": {
 					"name": "Banshee Uivante",
 					"template": "units/w40k/eldar/banshee"

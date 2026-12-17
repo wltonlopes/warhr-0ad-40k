@@ -178,6 +178,9 @@ R_SPLINTER = ranged("Fuzil de Estilhaços", {"Pierce": 9, "Poison": 3}, 65, 900,
 R_SPISTOL = ranged("Pistola de Estilhaços", {"Pierce": 8}, 40, 1000, TR_RIFLE, 300, 2.0, 2.2)
 R_SNIPER = ranged("Fuzil de Precisão", {"Pierce": 34}, 95, 2400, TR_RIFLE, 400, 0.6, 2.2, prepare=500)
 R_SHURIKEN = ranged("Catapulta Shuriken", {"Pierce": 11, "Hack": 2}, 65, 800, TR_RIFLE, 320, 1.6, 2.2)
+R_SHPISTOL = ranged("Pistola Shuriken", {"Pierce": 12, "Hack": 3}, 45, 700, TR_RIFLE, 320, 1.6, 2.2)
+R_LASBLASTER = ranged("Lasblaster", {"Pierce": 10}, 60, 500, TR_RIFLE, 340, 1.6, 2.2)
+R_SPINNER = ranged("Fiandeiro da Morte", {"Pierce": 14, "Hack": 8}, 50, 900, TR_RIFLE, 320, 2.0, 2.2)
 R_AVENGER = ranged("Catapulta Vingadora", {"Pierce": 13, "Hack": 3}, 70, 750, TR_RIFLE, 320, 1.5, 2.2)
 R_FUSION = ranged("Arma de Fusão", {"Pierce": 90, "Fire": 30}, 35, 2500, PULSE, 400, 0.8, 2.2, IMP_HEAVY, prepare=400)
 R_REAPER = ranged("Lançador Ceifador", {"Pierce": 30, "Crush": 20}, 110, 2200, TR_CANNON, 260, 1.0, 3, IMP_CANNON, {"range": 3, "damage": {"Crush": 15}})
@@ -208,6 +211,7 @@ M_POWER_SWORD = melee("Espada de Energia", {"Hack": 34, "Pierce": 10}, 650, 4.5)
 M_SCORPION = melee("Espada-serra Escorpião", {"Hack": 40, "Pierce": 6}, 800, 4.5)
 M_POWER_CLAW = melee("Garra de Força", {"Hack": 60, "Crush": 50}, 1400, 5.5, {"range": 3, "damage": {"Crush": 20}})
 M_KLAIVE = melee("Klaive", {"Hack": 60, "Pierce": 10}, 1000, 5)
+M_HARLEQUIN = melee("Beijo do Arlequim", {"Hack": 30, "Pierce": 12}, 600, 4)
 M_WYCH = melee("Lâmina Hekatarii", {"Hack": 20, "Pierce": 4}, 600, 4)
 M_FLAYER = melee("Garras Esfoladoras", {"Hack": 22, "Pierce": 4}, 700, 3.5)
 M_SCYTHE = melee("Gadanha de Guerra", {"Hack": 80, "Pierce": 20}, 1300, 5.5, {"range": 3, "damage": {"Hack": 30}})
@@ -557,8 +561,19 @@ RACES = {
                           tex=T40 + "eldar_guardian.png", rng=R_SHURIKEN, mel=M_BAYONET, sound=SND_SPLINTER, xp=20),
             "dire_avenger": U("Vingador Implacável", "units/eldar/dire_avenger.xml", 190, 12.5, A_MEDIUM, "Aspecto do Khaine guerreiro: tiro shuriken disciplinado.",
                               weapon=WPN + "tripo_eldar_shuriken_catapult.xml", rng=R_AVENGER, mel=M_BAYONET, sound=SND_SPLINTER, xp=35),
-            "fire_dragon": U("Dragão de Fogo", "units/eldar/aspect_warrior.xml", 210, 11.5, A_MEDIUM, "Armas de fusão: derrete blindados de perto.",
+            "fire_dragon": U("Dragão de Fogo", "units/tripo/eldar/fire_dragon.xml", 210, 11.5, A_MEDIUM, "Armas de fusão: derrete blindados de perto.",
                              rng=R_FUSION, mel=M_BAYONET, sound=SND_RAIL, xp=50),
+            "farseer": U("Vidente", "units/tripo/eldar/farseer.xml", 900, 12.5, A_LIGHT, "Lê os fios do destino: raio psíquico e espada de energia.",
+                         weapon=WPN + "tripo_eldar_witchblade.xml", rng=R_SMITE, mel=M_POWER_SWORD, sound=SND_RAIL, xp=600, parent="hero"),
+            "avatar": U("Avatar de Khaine", "units/tripo/eldar/avatar.xml", 6000, 11.0, dict(A_MEDIUM, Hack=20, Pierce=20, Fire=30), "O deus da guerra encarnado em ferro em brasa, com Suin Daellae.",
+                        weapon=WPN + "tripo_eldar_avatar_sword.xml", mel=dict(M_POWER_SWORD, damage={"Hack": 140, "Fire": 40}, repeat=1200), xp=4000,
+                        size="large", cls="Boss", parent="hero"),
+            "harlequin": U("Arlequim", "units/tripo/eldar/harlequin.xml", 240, 15.5, A_LIGHT, "Dançarino da guerra do Deus Risonho: acrobacias, pistola shuriken e o beijo do arlequim.",
+                           rng=R_SHPISTOL, mel=M_HARLEQUIN, sound=SND_SPLINTER, xp=60),
+            "warp_spider": U("Aranha da Disformidade", "units/tripo/eldar/warp_spider.xml", 230, 13.5, A_MEDIUM, "Salta pela Disformidade e tece a rede monofilamento do fiandeiro da morte.",
+                             rng=R_SPINNER, mel=M_BAYONET, sound=SND_SPLINTER, xp=55),
+            "swooping_hawk": U("Gavião Planador", "units/tripo/eldar/swooping_hawk.xml", 200, 15.0, A_LIGHT, "Guerreiro alado do Aspecto do Gavião: plana sobre o campo atirando com o lasblaster.",
+                               rng=R_LASBLASTER, mel=M_BAYONET, sound=SND_SPLINTER, xp=55),
             "banshee": U("Banshee Uivante", "units/eldar/banshee.xml", 180, 14.5, A_MEDIUM, "Espadas de energia e o grito que paralisa.",
                          weapon=WPN + "tripo_eldar_witchblade.xml", mel=M_POWER_SWORD, xp=40, parent="swordsman"),
             "scorpion": U("Escorpião Assaltante", "units/eldar/scorpion.xml", 240, 12.0, A_MEDIUM, "Caçador silencioso de espada-serra.",
@@ -568,7 +583,7 @@ RACES = {
             "wraithlord": U("Senhor Espectral", "units/tripo/eldar/wraithlord.xml", 1600, 8.0, A_WALKER, "Constructo de osso-espectral guiado por um espírito.",
                             rng=R_BRIGHTLANCE, mel=M_STOMP, sound=SND_RAIL, extra=WALKER_SOUNDS, xp=400, size="large", kind="walker"),
             "bonesinger": U("Cantor dos Ossos", "units/tripo/eldar/bonesinger.xml", 200, 12.0, A_LIGHT, "Canta as estruturas de osso-espectral através da Teia.",
-                            weapon=WPN + "tripo_eldar_shuriken_catapult.xml", rng=R_SHURIKEN, mel=M_BAYONET, sound=SND_SPLINTER, xp=30),
+                            weapon=WPN + "tripo_eldar_bonesinger_staff.xml", rng=R_SMITE, mel=M_BASH, sound=SND_SPLINTER, xp=30),
             "autarch": U("Autarca", "units/eldar/aspect_warrior.xml", 5200, 13.0, dict(A_MEDIUM, Hack=16, Pierce=18), "Mestre de todos os Aspectos.",
                          tex=T40 + "eldar_autarch.png", rng=dict(R_FUSION, range=50), mel=dict(M_POWER_SWORD, damage={"Hack": 110, "Pierce": 30}, repeat=650),
                          sound=SND_RAIL, xp=3000, cls="Boss", parent="hero"),

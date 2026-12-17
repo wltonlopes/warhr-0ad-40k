@@ -4,29 +4,40 @@
 <Entity parent="template_unit_champion_infantry_archer">
   <Attack replace="">
     <Ranged>
-      <AttackName>Catapulta Shuriken</AttackName>
+      <AttackName>Raio Psíquico</AttackName>
       <Damage>
-        <Pierce>11</Pierce>
-        <Hack>2</Hack>
+        <Fire>30</Fire>
+        <Crush>15</Crush>
       </Damage>
-      <MaxRange>65</MaxRange>
+      <MaxRange>60</MaxRange>
       <MinRange>0</MinRange>
       <PrepareTime>250</PrepareTime>
-      <RepeatTime>800</RepeatTime>
+      <RepeatTime>1800</RepeatTime>
       <Projectile>
-        <ActorName>props/units/weapons/ammo/tracer_rifle.xml</ActorName>
-        <Speed>320</Speed>
-        <Spread>1.6</Spread>
+        <ActorName>props/units/weapons/ammo/pulse_bolt.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.8</ImpactAnimationLifetime>
+        <Speed>300</Speed>
+        <Spread>1.0</Spread>
         <Gravity>9.81</Gravity>
         <FriendlyFire>false</FriendlyFire>
-        <LaunchPoint y="2.2"/>
+        <LaunchPoint y="3.2"/>
       </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>4</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Fire>12</Fire>
+        </Damage>
+      </Splash>
       <PreferredClasses datatype="tokens">Human</PreferredClasses>
     </Ranged>
     <Melee>
-      <AttackName>Baioneta</AttackName>
+      <AttackName>Coronhada</AttackName>
       <Damage>
-        <Hack>8</Hack>
+        <Hack>20</Hack>
+        <Crush>10</Crush>
       </Damage>
       <MaxRange>4.0</MaxRange>
       <PrepareTime>500</PrepareTime>

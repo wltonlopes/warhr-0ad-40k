@@ -6,6 +6,18 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/eldar/aspect_portal.dae</mesh>
+			<props>
+				<prop actor="particle/dow_fx/eldar_aspect_portal_aura.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_aspect_portal_field_n0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_aspect_portal_field_n1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_aspect_portal_field_s0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_aspect_portal_field_s1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_aspect_portal_field_e0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_aspect_portal_field_e1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_aspect_portal_field_w0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_aspect_portal_field_w1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_aspect_portal_field_flash.xml" attachpoint="root"/>
+			</props>
 			<textures>
 				<texture file="structural/eldar/aspect_portal.png" name="baseTex"/>
 				<texture file="structural/eldar/aspect_portal_norm.png" name="normTex"/>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cajado do Cantor dos Ossos (Eldar): modelo do usuário (Tripo3D, refs/fps/), tools/fps/rig/tripo_props.py.
+     De pé: ponta para +Z, origem na empunhadura; prop_shoot e prop_projectile na ponta. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/tripo/eldar_bonesinger_staff.dae</mesh>
+			<textures>
+				<texture file="props/tripo/eldar_bonesinger_staff.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>
