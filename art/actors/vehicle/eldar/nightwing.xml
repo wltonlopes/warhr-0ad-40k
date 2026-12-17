@@ -8,6 +8,9 @@
 			<mesh>vehicle/eldar/nightwing.dae</mesh>
 			<textures>
 				<texture file="vehicle/eldar/nightwing.png" name="baseTex"/>
+				<texture file="vehicle/eldar/nightwing_norm.png" name="normTex"/>
+				<texture file="vehicle/eldar/nightwing_spec.png" name="specTex"/>
+				<texture file="vehicle/eldar/ao/nightwing.png" name="aoTex"/>
 			</textures>
 		</variant>
 	</group>
@@ -26,5 +29,5 @@
 			</props>
 		</variant>
 	</group>
-	<material>player_trans.xml</material>
+	<material>player_trans_ao_parallax_spec.xml</material>
 </actor>

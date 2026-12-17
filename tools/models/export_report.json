@@ -56,6 +56,7 @@
 		"tris_original": 27215
 	},
 	"brightlance_grav": {
+		"ao": "vehicle/eldar/ao/brightlance_grav.png",
 		"max": [
 			3.69,
 			4.5,
@@ -67,6 +68,8 @@
 			-4.5,
 			1.2
 		],
+		"norm": "vehicle/eldar/brightlance_grav_norm.png",
+		"spec": "vehicle/eldar/brightlance_grav_spec.png",
 		"texture": "vehicle/eldar/brightlance_grav.png",
 		"tris": 5111,
 		"tris_original": 5111
@@ -1237,6 +1240,7 @@
 		"tris_original": 12544
 	},
 	"falcon": {
+		"ao": "vehicle/eldar/ao/falcon.png",
 		"max": [
 			5.603,
 			7.0,
@@ -1248,11 +1252,14 @@
 			-7.0,
 			1.2
 		],
+		"norm": "vehicle/eldar/falcon_norm.png",
+		"spec": "vehicle/eldar/falcon_spec.png",
 		"texture": "vehicle/eldar/falcon.png",
 		"tris": 4786,
 		"tris_original": 4786
 	},
 	"fighta_bommer": {
+		"ao": "vehicle/orks/ao/fighta_bommer.png",
 		"max": [
 			7.5,
 			6.649,
@@ -1264,6 +1271,8 @@
 			-6.649,
 			0.0
 		],
+		"norm": "vehicle/orks/fighta_bommer_norm.png",
+		"spec": "vehicle/orks/fighta_bommer_spec.png",
 		"texture": "vehicle/orks/fighta_bommer.png",
 		"tris": 5844,
 		"tris_original": 5844
@@ -2323,6 +2332,7 @@
 		"tris_original": 58111
 	},
 	"land_raider": {
+		"ao": "vehicle/marines/ao/land_raider.png",
 		"max": [
 			6.998,
 			8.0,
@@ -2334,11 +2344,14 @@
 			-8.0,
 			0.0
 		],
+		"norm": "vehicle/marines/land_raider_norm.png",
+		"spec": "vehicle/marines/land_raider_spec.png",
 		"texture": "vehicle/marines/land_raider.png",
 		"tris": 5260,
 		"tris_original": 5260
 	},
 	"land_speeder": {
+		"ao": "vehicle/marines/ao/land_speeder.png",
 		"max": [
 			2.951,
 			4.0,
@@ -2350,6 +2363,8 @@
 			-4.0,
 			0.0
 		],
+		"norm": "vehicle/marines/land_speeder_norm.png",
+		"spec": "vehicle/marines/land_speeder_spec.png",
 		"texture": "vehicle/marines/land_speeder.png",
 		"tris": 4981,
 		"tris_original": 4981
@@ -2467,6 +2482,7 @@
 		"tris_original": 1650
 	},
 	"looted_tank": {
+		"ao": "vehicle/orks/ao/looted_tank.png",
 		"max": [
 			3.799,
 			5.5,
@@ -2478,6 +2494,8 @@
 			-5.5,
 			0.0
 		],
+		"norm": "vehicle/orks/looted_tank_norm.png",
+		"spec": "vehicle/orks/looted_tank_spec.png",
 		"texture": "vehicle/orks/looted_tank.png",
 		"tris": 5452,
 		"tris_original": 5452
@@ -2975,6 +2993,7 @@
 		"tris_original": 173068
 	},
 	"nightwing": {
+		"ao": "vehicle/eldar/ao/nightwing.png",
 		"max": [
 			8.0,
 			7.969,
@@ -2986,6 +3005,8 @@
 			-7.969,
 			0.0
 		],
+		"norm": "vehicle/eldar/nightwing_norm.png",
+		"spec": "vehicle/eldar/nightwing_spec.png",
 		"texture": "vehicle/eldar/nightwing.png",
 		"tris": 7513,
 		"tris_original": 7513
@@ -3562,6 +3583,7 @@
 		"tris_original": 33223
 	},
 	"wartrak": {
+		"ao": "vehicle/orks/ao/wartrak.png",
 		"max": [
 			2.668,
 			4.75,
@@ -3573,6 +3595,8 @@
 			-4.75,
 			-0.1
 		],
+		"norm": "vehicle/orks/wartrak_norm.png",
+		"spec": "vehicle/orks/wartrak_spec.png",
 		"texture": "vehicle/orks/wartrak.png",
 		"tris": 5600,
 		"tris_original": 5600

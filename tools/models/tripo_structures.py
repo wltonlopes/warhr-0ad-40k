@@ -91,7 +91,7 @@ STRUCTURES = {
 
 
 # ------------------------------------------------- mapas do material completo
-# Prédios e o ponto de controle (não os veículos) saem com o material
+# Prédios, o ponto de controle e os veículos saem com o material
 # player_trans_ao_parallax_spec.xml: além da basecolor, um mapa de oclusão
 # (AO, assado no Cycles num segundo UV, que o jogo lê em a_uv1), um normal
 # map (relevo tirado da luminância da basecolor em duas escalas, fina e
@@ -111,8 +111,8 @@ AO_MARGIN = 12
 # peças soltas e vira para fora as normais invertidas.
 MERGE_DIST = 0.002
 
-# Sombreamento suave por ângulo (o "Shade Auto Smooth" do Blender) nos prédios
-# e no ponto de controle: o OBJ do Tripo traz normais suaves em tudo (as quinas
+# Sombreamento suave por ângulo (o "Shade Auto Smooth" do Blender) em todos
+# os modelos: o OBJ do Tripo traz normais suaves em tudo (as quinas
 # ficam arredondadas, borradas); sem elas, faces que se encontram em menos de
 # SMOOTH_ANGLE graus são suavizadas e as quinas mais vivas que isso ficam
 # marcadas (o usuário testou 30 e 50 graus: ambos ficam melhores).
@@ -123,6 +123,10 @@ SMOOTH_ANGLE = 50
 # paredes e placas ficam planas de fato, sem os degradês de sombra da malha
 # irregular, e as quinas marcadas pelo ângulo continuam marcadas.
 WEIGHTED_NORMAL_WEIGHT = 100
+
+
+# Aeronaves: AO sem o chão.
+AIRCRAFT = {"dl_fighta_bomb", "dl_nightwing"}
 
 
 def write_png(path, arr):
@@ -216,7 +220,7 @@ def surface_maps(base_png, norm_png, spec_png):
 	write_png(spec_png, np.repeat(blur(spec, R(0.75))[..., None], 3, axis=2))
 
 
-def bake_ao(o, size, ao_png):
+def bake_ao(o, size, ao_png, ground=True):
 	"""Segundo UV (projeção inteligente) e oclusão ambiente assada nele, com o chão."""
 	mesh = o.data
 	base_uv = mesh.uv_layers[0]
@@ -227,10 +231,13 @@ def bake_ao(o, size, ao_png):
 	bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=0.004, area_weight=0.0, scale_to_bounds=True)
 	bpy.ops.object.mode_set(mode="OBJECT")
 	base_uv.active_render = True
-	# Chão em z = 0 (o terreno): escurece o pé das paredes.
-	bpy.ops.mesh.primitive_plane_add(size=size * 3, location=(0, 0, 0))
-	ground = bpy.context.active_object
-	ground.select_set(False)
+	# Chão em z = 0 (o terreno): escurece o pé das paredes. As aeronaves
+	# passam o jogo no ar: sem chão, a barriga não fica preta.
+	plane = None
+	if ground:
+		bpy.ops.mesh.primitive_plane_add(size=size * 3, location=(0, 0, 0))
+		plane = bpy.context.active_object
+		plane.select_set(False)
 	scene = bpy.context.scene
 	scene.render.engine = "CYCLES"
 	scene.cycles.device = "CPU"
@@ -258,7 +265,8 @@ def bake_ao(o, size, ao_png):
 	write_png(ao_png, np.repeat(ao[..., None], 3, axis=2))
 	for m in o.data.materials:
 		m.node_tree.nodes.remove(m.node_tree.nodes.active)
-	bpy.data.objects.remove(ground)
+	if plane:
+		bpy.data.objects.remove(plane)
 	mesh.uv_layers.active = base_uv
 	o.select_set(True)
 
@@ -327,8 +335,7 @@ def build(name, folder):
 		v.co = (v.co - shift) * k - Vector((0, 0, sink))
 	o.data.update()
 	o.name = out
-	if cat != "vehicle":
-		shade_hard_surface(o)
+	shade_hard_surface(o)
 	# Textura: PNG ao lado das outras do mod; o material aponta para ela.
 	tex_rel = "%s/%s/%s.png" % (cat, civ, out)
 	tex_abs = os.path.join(MOD, "art/textures/skins", tex_rel)
@@ -340,15 +347,12 @@ def build(name, folder):
 	scene.view_settings.view_transform = "Standard"
 	img.save_render(tex_abs, scene=scene)
 	img.filepath = tex_abs  # o .dae aponta para a cópia do mod, não para a pasta de trabalho
-	maps = {}
-	if cat != "vehicle":
-		stem = tex_rel[:-4]
-		maps = {"norm": stem + "_norm.png", "spec": stem + "_spec.png", "ao": "%s/%s/ao/%s.png" % (cat, civ, out)}
-		skins = os.path.join(MOD, "art/textures/skins")
-		surface_maps(tex_abs, os.path.join(skins, maps["norm"]), os.path.join(skins, maps["spec"]))
-		bake_ao(o, size, os.path.join(skins, maps["ao"]))
-	if cat != "vehicle":
-		weighted_normals(o)
+	stem = tex_rel[:-4]
+	maps = {"norm": stem + "_norm.png", "spec": stem + "_spec.png", "ao": "%s/%s/ao/%s.png" % (cat, civ, out)}
+	skins = os.path.join(MOD, "art/textures/skins")
+	surface_maps(tex_abs, os.path.join(skins, maps["norm"]), os.path.join(skins, maps["spec"]))
+	bake_ao(o, size, os.path.join(skins, maps["ao"]), ground=name not in AIRCRAFT)
+	weighted_normals(o)
 	mesh_rel = "%s/%s/%s.dae" % (cat, civ, out)
 	mesh_abs = os.path.join(MOD, "art/meshes", mesh_rel)
 	os.makedirs(os.path.dirname(mesh_abs), exist_ok=True)
