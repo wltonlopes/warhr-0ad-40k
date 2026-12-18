@@ -46,7 +46,7 @@
     <Civ>marines_blood_angels</Civ>
     <GenericName>Posto de Escuta</GenericName>
     <SpecificName>Blood Angels</SpecificName>
-    <Icon>emblems/emblem_marines_blood_angels.png</Icon>
+    <Icon>structures/marines/marines_listerning_post.png</Icon>
   </Identity>
   <VisualActor>
     <Actor>structures/dow/marines_blood_angels/listening_post.xml</Actor>

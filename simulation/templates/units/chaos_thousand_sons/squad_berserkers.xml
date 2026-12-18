@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Berserkers de Khorne -->
+<Entity parent="dow_squad|units/chaos_thousand_sons/berserker">
+  <Cost>
+    <Population>7</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>380</requisition>
+      <energy>100</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/chaos_thousand_sons/member_berserker:5</MemberTemplates>
+    <InitialMembers>2</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/chaos_thousand_sons/member_berserker</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Berserkers de Khorne</GenericName>
+    <SpecificName>Thousand Sons</SpecificName>
+    <Tooltip>Sangue para o Deus do Sangue! Começa com 3, cresce até 6: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>w40k/khorne/r0c1.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

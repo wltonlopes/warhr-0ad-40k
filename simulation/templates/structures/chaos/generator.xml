@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="13.2" depth="15.0"/>
-    <Height>6.0</Height>
+    <Square width="17.0" depth="14.1"/>
+    <Height>8.2</Height>
   </Footprint>
   <Obstruction>
-    <Static width="11.2" depth="13.0"/>
+    <Static width="15.0" depth="12.1"/>
   </Obstruction>
   <Health>
     <Max>900</Max>
@@ -32,7 +32,7 @@
     <GenericName>Gerador Profano</GenericName>
     <SpecificName>Caos</SpecificName>
     <Tooltip>Gera 1 de Energia por segundo. Limite de 4, mais 2 por Quartel-General.</Tooltip>
-    <Icon>structures/chaos/chaos_field.png</Icon>
+    <Icon>structures/chaos/chaos_reator_lvel_01.png</Icon>
     <Classes datatype="tokens">DowSummoned DowGenerator</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -44,7 +44,7 @@
     <Interval>1000</Interval>
   </ResourceTrickle>
   <StatusBars>
-    <HeightOffset>9.0</HeightOffset>
+    <HeightOffset>11.2</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/chaos/generator.xml</Actor>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Forja de Máquinas (stable) -->
+<!-- Fosso Mecânico (stable) -->
 <Entity parent="structures/rome/stable">
   <Cost>
     <BuildTime>48</BuildTime>
@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="17.4" depth="27.0"/>
-    <Height>16.8</Height>
+    <Square width="31.0" depth="24.4"/>
+    <Height>12.4</Height>
   </Footprint>
   <Obstruction>
-    <Static width="15.4" depth="25.0"/>
+    <Static width="29.0" depth="22.4"/>
   </Obstruction>
   <Health>
     <Max>2800</Max>
@@ -28,10 +28,10 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>chaos</Civ>
-    <GenericName>Forja de Máquinas</GenericName>
+    <GenericName>Fosso Mecânico</GenericName>
     <SpecificName>Caos</SpecificName>
-    <Tooltip>Treina veículos e andadores.</Tooltip>
-    <Icon>structures/chaos/chaos_stable.png</Icon>
+    <Tooltip>Fosso Mecânico: forja dos veículos e máquinas demoníacas: Rhino, Helbrute, Predator, Profanador e o Hell Talon.</Tooltip>
+    <Icon>structures/chaos/chaos_mechanical_pit.png</Icon>
     <Classes datatype="tokens">DowSummoned DowStable</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -51,10 +51,10 @@
     <Bonus>10</Bonus>
   </Population>
   <StatusBars>
-    <HeightOffset>19.8</HeightOffset>
+    <HeightOffset>15.4</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/chaos/stable.xml</Actor>
-    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
   </VisualActor>
 </Entity>

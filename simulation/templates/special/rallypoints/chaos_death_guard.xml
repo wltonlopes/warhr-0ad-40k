@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<Entity parent="special/rallypoint">
+  <Identity>
+    <Civ>chaos_death_guard</Civ>
+  </Identity>
+</Entity>

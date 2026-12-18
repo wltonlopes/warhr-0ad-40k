@@ -79,8 +79,19 @@ STRUCTURES = {
 	"soul_shrine": ("eldar", 16.0, 0.3),               # Santuário das Almas (armaria / pesquisa)
 	"support_portal": ("eldar", 30.0, 0.4),            # Portal de Apoio (veículos)
 	"webway_gate": ("eldar", 22.0, 0.3),               # Portal da Teia (estrutura de nível)
-	"support_plataform": ("eldar", 10.0, 0.2),         # Plataforma de Apoio (torre)
+	"support_plataform": ("eldar", 10.0, -3.0),        # Plataforma de Apoio (torre; paira 3 m acima do chão)
 	"listening_shirine": ("eldar", 13.0, 0.2),         # Santuário de Escuta
+	# Caos (Legião Negra; os zips em refs/structures/chaos/).
+	"stronghould": ("chaos", 36.0, 0.4),               # Templo do Caos (QG)
+	"temple_barracks": ("chaos", 28.0, 0.4),           # Templo Profano (caserna)
+	"reator_lvel_01": ("chaos", 16.0, 0.3),            # Gerador Profano
+	"reator_level_02": ("chaos", 18.0, 0.3),           # Gerador Disforme (termogerador)
+	"armory": ("chaos", 26.0, 0.3),                    # Armaria do Caos
+	"mechanical_pit": ("chaos", 30.0, 0.4),            # Forja de Máquinas (veículos)
+	"sacrificial_cicle": ("chaos", 24.0, 0.2),         # Altar da Disformidade (estrutura de nível)
+	"daemon_pit_portal": ("chaos", 24.0, 0.3),         # Fosso Demoníaco (fortaleza: Devorador de Sangue)
+	"listerning_tower": ("chaos", 10.0, 0.2),          # Posto Profano
+	"chaos_bolter_tower": ("chaos", 9.0, 0.2),         # Torre de Bólter Profano
 	# Veículos de malha fixa (os zips em refs/fps/).
 	"dl_falcon_grav": ("eldar", 14.0, -1.2, "vehicle", "falcon"),                  # Falcon (tanque antigravitacional)
 	"dl_brightlance_grav": ("eldar", 9.0, -1.2, "vehicle", "brightlance_grav"),    # Plataforma grav de lança brilhante
@@ -313,7 +324,81 @@ def weighted_normals(o):
 	mod.keep_sharp = True
 
 
-def build(name, folder):
+# Torres com a arma separada da base: a parte acima de GUNS[nome] (fração
+# da altura) vira a arma, uma malha própria com o pivô no anel da torre
+# (centro da planta da arma logo acima do corte), que o jogo gira na
+# direção do alvo (entidade de torreta do TurretHolder; gen_dow.py). A base
+# fica com o modelo "<civ>_<nome>"; a arma, "<civ>_<nome>_gun", com
+# "mount" = pivô na base (x, y, z). Os cortes ficam tampados. Uma parte por
+# processo do Blender: "<nome>" faz a base, "<nome>:gun" a arma.
+GUNS = {
+	"chaos_bolter_tower": 0.53,
+	"heavy_bolter_turret": 0.516,
+	"heavy_botter_tower": 0.45,
+}
+
+
+def size_of(bm):
+	return max(v.co.z for v in bm.verts) - min(v.co.z for v in bm.verts)
+
+
+def split_gun(o, frac, part):
+	"""Corta a malha num plano horizontal e fica com a base ou com a arma."""
+	import bmesh
+	bm = bmesh.new()
+	bm.from_mesh(o.data)
+	cut = frac * max(v.co.z for v in bm.verts)
+	bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-5, plane_co=(0, 0, cut), plane_no=(0, 0, 1))
+	bm.faces.ensure_lookup_table()
+	upper = [f for f in bm.faces if f.calc_center_median().z > cut]
+	# Peças acima do corte que não são da arma (pontas de espigões, antenas
+	# da base): ilhas pequenas, longe do centro e encostadas no corte, ficam
+	# na base (a boca do cano, solta no ar, continua na arma).
+	span = max(max(v.co.x for v in bm.verts) - min(v.co.x for v in bm.verts), max(v.co.y for v in bm.verts) - min(v.co.y for v in bm.verts))
+	todo, islands = set(upper), []
+	while todo:
+		stack, isl = [todo.pop()], []
+		while stack:
+			f = stack.pop()
+			isl.append(f)
+			for e in f.edges:
+				for g in e.link_faces:
+					if g in todo:
+						todo.remove(g)
+						stack.append(g)
+		islands.append(isl)
+	def far_small(isl):
+		c = sum((f.calc_center_median() for f in isl), Vector()) / len(isl)
+		touches = min(v.co.z for f in isl for v in f.verts) < cut + 1e-3
+		return touches and len(isl) < 0.03 * len(upper) and Vector((c.x, c.y)).length > 0.28 * span
+	upper = [f for isl in islands if not far_small(isl) for f in isl]
+	band = 0.06 * size_of(bm)
+	ring = [v.co for f in upper for v in f.verts if v.co.z < cut + band]
+	pivot = Vector(((min(c.x for c in ring) + max(c.x for c in ring)) / 2, (min(c.y for c in ring) + max(c.y for c in ring)) / 2, cut))
+	keep = set(upper) if part == "gun" else set(bm.faces) - set(upper)
+	bmesh.ops.delete(bm, geom=[f for f in bm.faces if f not in keep], context="FACES")
+	bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+	# Tampa: as bordas abertas no plano do corte.
+	edges = [e for e in bm.edges if e.is_boundary and all(abs(v.co.z - cut) < 1e-4 for v in e.verts)]
+	uv = bm.loops.layers.uv.active
+	uvs = [l[uv].uv.copy() for e in edges for v in e.verts for l in v.link_loops]
+	new = bmesh.ops.holes_fill(bm, edges=edges, sides=0)["faces"]
+	if uvs:
+		mid = sum(uvs, Vector((0, 0))) / len(uvs)
+		for f in new:
+			for l in f.loops:
+				l[uv].uv = mid
+	if part == "gun":
+		for v in bm.verts:
+			v.co -= pivot
+	bm.to_mesh(o.data)
+	bm.free()
+	o.data.update()
+	print("  %s: corte em z %.2f, pivô %s, %d tampas" % (part, cut, tuple(round(c, 2) for c in pivot), len(new)), flush=True)
+	return [round(c, 3) for c in pivot]
+
+
+def build(name, folder, part=None):
 	entry = STRUCTURES[name]
 	civ, size, sink = entry[:3]
 	cat = entry[3] if len(entry) > 3 else "structural"
@@ -337,10 +422,17 @@ def build(name, folder):
 	for v in o.data.vertices:
 		v.co = (v.co - shift) * k - Vector((0, 0, sink))
 	o.data.update()
+	mount = None
+	if name in GUNS:
+		part = part or "base"
+		mount = split_gun(o, GUNS[name], part)
+	tex_name = out
+	if part == "gun":
+		out += "_gun"
 	o.name = out
 	shade_hard_surface(o)
 	# Textura: PNG ao lado das outras do mod; o material aponta para ela.
-	tex_rel = "%s/%s/%s.png" % (cat, civ, out)
+	tex_rel = "%s/%s/%s.png" % (cat, civ, tex_name)
 	tex_abs = os.path.join(MOD, "art/textures/skins", tex_rel)
 	os.makedirs(os.path.dirname(tex_abs), exist_ok=True)
 	img = bpy.data.images.load(tex_path, check_existing=True)
@@ -354,7 +446,7 @@ def build(name, folder):
 	maps = {"norm": stem + "_norm.png", "spec": stem + "_spec.png", "ao": "%s/%s/ao/%s.png" % (cat, civ, out)}
 	skins = os.path.join(MOD, "art/textures/skins")
 	surface_maps(tex_abs, os.path.join(skins, maps["norm"]), os.path.join(skins, maps["spec"]))
-	bake_ao(o, size, os.path.join(skins, maps["ao"]), ground=name not in AIRCRAFT)
+	bake_ao(o, size, os.path.join(skins, maps["ao"]), ground=name not in AIRCRAFT and part != "gun")
 	weighted_normals(o)
 	mesh_rel = "%s/%s/%s.dae" % (cat, civ, out)
 	mesh_abs = os.path.join(MOD, "art/meshes", mesh_rel)
@@ -372,7 +464,9 @@ def build(name, folder):
 	hi = [round(max(p[i] for p in pts), 3) for i in range(3)]
 	tris = sum(len(p.vertices) - 2 for p in o.data.polygons)
 	print("  %s: %s x %s x %s, %d tris" % (out, *(round(b - a, 1) for a, b in zip(lo, hi)), tris))
-	return ("%s_%s" % (civ, name) if cat == "structural" else out), {"mesh": mesh_rel, "texture": tex_rel, "min": lo, "max": hi, "tris": tris, "tris_original": tris, **maps}
+	extra = {"mount": mount} if part == "gun" else {}
+	key = ("%s_%s" % (civ, name) if cat == "structural" else out) + ("_gun" if part == "gun" else "")
+	return key, {**extra, "mesh": mesh_rel, "texture": tex_rel, "min": lo, "max": hi, "tris": tris, "tris_original": tris, **maps}
 
 
 def main():
@@ -381,8 +475,9 @@ def main():
 		sys.exit(__doc__)
 	work, only = os.path.abspath(args[0]), args[1:] or list(STRUCTURES)
 	report = json.load(open(REPORT, encoding="utf-8"))
-	for name in only:
-		key, entry = build(name, os.path.join(work, name))
+	for arg in only:
+		name, _, part = arg.partition(":")
+		key, entry = build(name, os.path.join(work, name), part or None)
 		report[key] = entry
 	with open(REPORT, "w", encoding="utf-8") as f:
 		json.dump(report, f, indent="\t", sort_keys=True)

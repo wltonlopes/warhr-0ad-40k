@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Torre de Bólter Profano: a arma, que gira sobre a base. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>structural/chaos/chaos_bolter_tower_gun.dae</mesh>
+			<textures>
+				<texture file="structural/chaos/chaos_bolter_tower.png" name="baseTex"/>
+				<texture file="structural/chaos/chaos_bolter_tower_norm.png" name="normTex"/>
+				<texture file="structural/chaos/chaos_bolter_tower_spec.png" name="specTex"/>
+				<texture file="structural/chaos/ao/chaos_bolter_tower_gun.png" name="aoTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="alive"/>
+		<variant name="death">
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans_ao_parallax_spec.xml</material>
+</actor>

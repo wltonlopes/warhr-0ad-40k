@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Crânio Servidor: Crânio de um servo leal, mantido no ar por suspensores: auspex que enxerga longe, laser de corte e injetores medicae que tratam os Astartes por perto. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Laser de corte</AttackName>
+      <Damage>
+        <Pierce>6</Pierce>
+      </Damage>
+      <MaxRange>50</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>1200</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/las_bolt.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>260</Speed>
+        <Spread>1.8</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>12</BuildTime>
+    <Resources replace="">
+      <requisition>60</requisition>
+      <energy>20</energy>
+    </Resources>
+  </Cost>
+  <TrainingRestrictions>
+    <Category>Drone</Category>
+  </TrainingRestrictions>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>150</Max>
+  </Health>
+  <Identity>
+    <Civ>marines_imperial_fists</Civ>
+    <GenericName>Crânio Servidor</GenericName>
+    <SpecificName>Imperial Fists</SpecificName>
+    <Tooltip>Crânio de um servo leal, mantido no ar por suspensores: auspex que enxerga longe, laser de corte e injetores medicae que tratam os Astartes por perto.</Tooltip>
+    <Icon>units/drones/servo_skull.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Mechanical Drone Healer</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>3</Hack>
+        <Pierce>4</Pierce>
+        <Crush>2</Crush>
+        <Fire>2</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/marine/select.xml</select>
+      <order_walk>voice/w40k/marine/walk.xml</order_walk>
+      <order_garrison>voice/w40k/marine/walk.xml</order_garrison>
+      <order_attack>voice/w40k/marine/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/marine/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/lasgun.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>12.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>130</Range>
+  </Vision>
+  <Heal>
+    <Range>12</Range>
+    <Health>3</Health>
+    <Interval>2000</Interval>
+    <UnhealableClasses datatype="tokens">Mechanical</UnhealableClasses>
+    <HealableClasses datatype="tokens">Organic</HealableClasses>
+  </Heal>
+  <VisualActor>
+    <Actor>units/drones/servo_skull.xml</Actor>
+  </VisualActor>
+</Entity>

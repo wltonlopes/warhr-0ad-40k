@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py (tabelas em tools/dow/mechanics.py). -->
+<!-- Drone de Combate: solto pelo DroneLauncher; não é treinável nem constrói. -->
+<Entity parent="units/tau/builder">
+  <Builder disable=""/>
+  <ResourceGatherer disable=""/>
+  <TrainingRestrictions disable=""/>
+  <Repairable disable=""/>
+  <Cost>
+    <Population>0</Population>
+    <Resources replace="">
+      <requisition>0</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>120</Max>
+    <RegenRate>-1</RegenRate>
+  </Health>
+  <Identity>
+    <GenericName>Drone de Combate</GenericName>
+    <Tooltip>Drone Tau MV1: acompanha o traje de batalha e atira com uma carabina de pulso. A bateria dura uns dois minutos.</Tooltip>
+    <Classes datatype="tokens">-Worker -DowBuilder -ConquestCritical Drone</Classes>
+  </Identity>
+  <Loot>
+    <xp>5</xp>
+  </Loot>
+  <UnitMotion>
+    <WalkSpeed>15.0</WalkSpeed>
+  </UnitMotion>
+  <VisualActor>
+    <Actor>units/drones/tau_gun_drone.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,18 @@
+{
+	"Name": "Necrons",
+	"Reanimation": {
+		"Chance": 0.35,
+		"Delay": 6,
+		"Health": 0.5,
+		"Classes": [
+			"Infantry"
+		],
+		"ExcludeClasses": [
+			"Hero",
+			"Worker",
+			"Drone"
+		],
+		"Effect": "particle/green_orbital_laser_sparks.xml",
+		"Message": "Protocolos de reanimação: os guerreiros necrons se levantam de novo."
+	}
+}

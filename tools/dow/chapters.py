@@ -23,6 +23,15 @@ from PIL import Image
 MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 W40K = os.path.normpath(os.path.join(MOD, "..", "40k_wars"))
 
+# Como o seletor e a tela de carregamento chamam a família e a subfacção
+# (as Legiões do Caos, tools/dow/legions.py, seguem o mesmo esquema).
+FAMILY = "Space Marines"
+LABEL = "CAPÍTULO"
+LEADER_LABEL = "Primarca"
+BASE = "marines"
+BASE_NAME = "Ultramarines"
+BASE_LEADER = "Roboute Guilliman"
+
 # Texturas com a armadura azul dos Ultramarines (as outras ficam como estão:
 # exterminador de osso, capitão dourado, capelão negro, bibliotecário azul
 # de todo capítulo, escoteiros, Irmãs).
@@ -100,6 +109,9 @@ def recolor(img, color):
 	return Image.fromarray((arr * 255).astype(np.uint8), "RGBA")
 
 
+recolor_art = recolor  # arte do seletor: a mesma troca do azul
+
+
 # ------------------------------------------------------------ facções
 # Actors dos Ultramarines com a textura azul (o Tecnomarine e o lança-mísseis usam o tático).
 RECOLOR_MODELS = ["units/w40k/marines/tactical.xml", "units/w40k/marines/flamer.xml", "units/w40k/marines/assault.xml",
@@ -139,7 +151,7 @@ def _salamanders(f):
 	u["ranged"]["dmg"] = _scale(u["ranged"]["dmg"], 1.4)
 	r, d = u["ranged"]["splash"]
 	u["ranged"]["splash"] = (r + 1, _scale(d, 1.4))
-	f["squads"]["squad_tactical"]["members"] = [("tactical", 5), ("tactical_flamer", 2), ("tactical_missile", 1)]
+	f["squads"]["squad_tactical"]["members"] = [("tactical", 5), ("tactical_flamer", 2), ("tactical_missile", 1), ("servo_skull", 1)]
 	for u in f["units"].values():
 		if u["kind"] != "vehicle":
 			u["hp"] = int(u["hp"] * 1.15)
@@ -177,7 +189,7 @@ def _imperial_fists(f):
 
 
 def _black_templars(f):
-	f["squads"]["squad_tactical"]["members"] = [("tactical", 8), ("tactical_flamer", 1), ("tactical_missile", 1)]
+	f["squads"]["squad_tactical"]["members"] = [("tactical", 8), ("tactical_flamer", 1), ("tactical_missile", 1), ("servo_skull", 1)]
 	f["squads"]["squad_assault"]["members"] = [("assault", 8)]
 	_melee(f, 1.2)
 

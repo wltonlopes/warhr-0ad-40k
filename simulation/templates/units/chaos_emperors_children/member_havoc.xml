@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reforço de esquadrão: Noise Marine (comprado com o esquadrão selecionado). -->
+<Entity parent="dow_member|units/chaos_emperors_children/havoc">
+  <Cost>
+    <Population>0</Population>
+    <BuildTime>14</BuildTime>
+    <Resources replace="">
+      <requisition>130</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <GenericName>Noise Marine</GenericName>
+    <Tooltip>Reforço: mais um soldado para o esquadrão selecionado. Arma especial.</Tooltip>
+    <SelectionGroupName>units/chaos_emperors_children/squad_marines</SelectionGroupName>
+  </Identity>
+</Entity>

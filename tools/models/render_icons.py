@@ -30,13 +30,16 @@ if os.path.isfile(RIG_REPORT):
 CREATURES = {"ork_squigoth": "orks", "chaos_defiler": "chaos"}
 for _k, _civ in CREATURES.items():
 	REPORT.setdefault(_k, {"mesh": "skeletal/%s/%s.dae" % (_civ, _k), "texture": "skeletal/%s/%s.png" % (_civ, _k), "whole": True})
-# Demônios alados: as asas tapam o busto; retrato do corpo inteiro.
-for _k in ("chaos_daemon_prince_t", "chaos_bloodthirster_t"):
+# Demônios alados (as asas tapam o busto) e o Exterminador do Caos: retrato do corpo inteiro.
+for _k in ("chaos_daemon_prince_t", "chaos_bloodthirster_t", "chaos_terminator_t"):
 	if _k in REPORT:
 		REPORT[_k] = dict(REPORT[_k], whole=True)
 # Altura do corpo do jogo (guarda): o busto dos maiores sai proporcionalmente mais aberto.
 HUMAN = 4.64
 MOUNTS = {"leman_russ": ["leman_russ_turret"], "chimera": ["chimera_turret"]}
+# Torres com a arma separada (tripo_structures.GUNS): a arma volta para o retrato.
+for _k in [k for k in REPORT if k.endswith("_gun") and "mount" in REPORT[k]]:
+	MOUNTS[_k[:-4]] = [_k]
 SKIP = {"lasgun"}
 
 

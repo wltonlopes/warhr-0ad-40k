@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Bando de Cultistas -->
+<Entity parent="dow_squad|units/chaos_death_guard/cultist">
+  <Cost>
+    <Population>10</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>150</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>skirmisher</Role>
+    <Columns>4</Columns>
+    <Spacing>5.0</Spacing>
+    <MemberTemplates>units/chaos_death_guard/member_cultist:8</MemberTemplates>
+    <InitialMembers>4</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/chaos_death_guard/member_cultist</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Bando de Cultistas</GenericName>
+    <SpecificName>Death Guard</SpecificName>
+    <Tooltip>Fanáticos baratos com fuzis laser roubados. Cresce até dez. Começa com 5, cresce até 9: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/chaos/chaos_warrior_t.png</Icon>
+    <SelectionGroupName/>
+    <Requirements disable=""/>
+  </Identity>
+</Entity>

@@ -4,24 +4,28 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/rt/chaos_cultist_t/assault_rifle/relax_1.xml">
-			<mesh>skeletal/chaos/chaos_cultist_t.dae</mesh>
+		<variant file="biped/rt/chaos_warrior_t/assault_rifle/relax_1.xml">
+			<mesh>skeletal/chaos/chaos_warrior_t.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/tripo_chaos_autogun.xml" attachpoint="weapon_R"/>
 			</props>
 			<textures>
-				<texture file="skeletal/chaos/chaos_cultist_t.png" name="baseTex"/>
+				<texture file="skeletal/chaos/chaos_warrior_t.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rt/chaos_cultist_t/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/rt/chaos_cultist_t/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/rt/chaos_cultist_t/attack_capture.xml"/>
-		<variant file="biped/rt/chaos_cultist_t/build.xml"/>
-		<variant file="biped/rt/chaos_cultist_t/death_infantry.xml"/>
-		<variant file="biped/rt/chaos_cultist_t/jump_infantry.xml"/>
+		<variant file="biped/rt/chaos_warrior_t/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/chaos_warrior_t/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/chaos_warrior_t/attack_capture.xml"/>
+		<variant file="biped/rt/chaos_warrior_t/build.xml"/>
+		<variant file="biped/rt/chaos_warrior_t/death_infantry.xml"/>
+		<variant file="biped/rt/chaos_warrior_t/jump_infantry.xml"/>
+	</group>
+	<group>
+		<variant frequency="1" name="fps_stand"/>
+		<variant frequency="0" file="biped/rt/chaos_warrior_t/assault_rifle/crouched_1.xml" name="fps_crouch"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

@@ -3,10 +3,10 @@
 <!-- Esquadrão: Esquadra Tática -->
 <Entity parent="dow_squad|units/marines_blood_angels/tactical">
   <Cost>
-    <Population>9</Population>
+    <Population>10</Population>
     <BuildTime>25</BuildTime>
     <Resources replace="">
-      <requisition>300</requisition>
+      <requisition>320</requisition>
       <energy>0</energy>
     </Resources>
   </Cost>
@@ -14,17 +14,17 @@
     <Role>assault</Role>
     <Columns>3</Columns>
     <Spacing>3.5</Spacing>
-    <MemberTemplates>units/marines_blood_angels/member_tactical:5 units/marines_blood_angels/member_tactical_flamer:1 units/marines_blood_angels/member_tactical_missile:1</MemberTemplates>
-    <InitialMembers>3</InitialMembers>
+    <MemberTemplates>units/marines_blood_angels/member_tactical:5 units/marines_blood_angels/member_tactical_flamer:1 units/marines_blood_angels/member_tactical_missile:1 units/marines_blood_angels/member_servo_skull:1</MemberTemplates>
+    <InitialMembers>4</InitialMembers>
     <ReinforceAnywhere/>
   </BattalionLeader>
   <Trainer>
-    <Entities datatype="tokens" replace="">units/marines_blood_angels/member_tactical units/marines_blood_angels/member_tactical_flamer units/marines_blood_angels/member_tactical_missile</Entities>
+    <Entities datatype="tokens" replace="">units/marines_blood_angels/member_tactical units/marines_blood_angels/member_tactical_flamer units/marines_blood_angels/member_tactical_missile units/marines_blood_angels/member_servo_skull</Entities>
   </Trainer>
   <Identity>
     <GenericName>Esquadra Tática</GenericName>
     <SpecificName>Blood Angels</SpecificName>
-    <Tooltip>Fuzileiros com bolter. Cresce até oito; lança-chamas e lança-mísseis são as armas especiais. Começa com 4, cresce até 8: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Tooltip>Fuzileiros com bolter. Cresce até oito fuzileiros; lança-chamas e lança-mísseis são as armas especiais. Um crânio servidor pode ser comprado como reforço. Começa com 5, cresce até 9: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
     <Icon>w40k/ultramarines/r0c0.png</Icon>
     <SelectionGroupName/>
     <Requirements disable=""/>

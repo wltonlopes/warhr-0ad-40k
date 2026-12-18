@@ -175,6 +175,36 @@
 			180
 		],
 		[
+			"hive_marine_statue",
+			0.44,
+			0.63,
+			0
+		],
+		[
+			"hive_marine_statue",
+			0.56,
+			0.63,
+			0
+		],
+		[
+			"hive_obelisk",
+			0.44,
+			0.37,
+			180
+		],
+		[
+			"hive_obelisk",
+			0.56,
+			0.37,
+			180
+		],
+		[
+			"hive_shrine",
+			0.5,
+			0.63,
+			0
+		],
+		[
 			"hive_gate",
 			0.285,
 			0.285,
@@ -229,7 +259,12 @@
 			"hive_townhouse",
 			"hive_chapel_ruin",
 			"hive_kiosk",
-			"hive_wall"
+			"hive_wall",
+			"hive_hab_bastion",
+			"hive_cathedral",
+			"hive_tower_block",
+			"hive_planter",
+			"hive_gatepost"
 		],
 		"industrial": [
 			"hive_pump",
@@ -237,20 +272,26 @@
 			"gaia/w40k/imperial_generator",
 			"hive_cogitator",
 			"hive_pump",
-			"hive_boxcar"
+			"hive_boxcar",
+			"hive_manufactorum",
+			"hive_warehouse",
+			"hive_tower_block"
 		],
 		"yard": [
 			"hive_kiosk",
 			"hive_boxcar",
 			"hive_pump",
-			"hive_townhouse"
+			"hive_townhouse",
+			"hive_warehouse",
+			"hive_bastion_deck"
 		],
 		"ruin": [
 			"hive_chapel_ruin",
 			"hive_rubble",
 			"hive_wall",
 			"hive_rubble",
-			"hive_townhouse"
+			"hive_townhouse",
+			"hive_bastion_deck"
 		]
 	},
 	"bands": [
@@ -283,20 +324,28 @@
 			"hive_townhouse",
 			"hive_chapel_ruin",
 			"hive_wall",
-			"hive_townhouse"
+			"hive_townhouse",
+			"hive_hab_bastion",
+			"hive_cathedral",
+			"hive_tower_block",
+			"hive_bastion_deck"
 		],
 		"industrial": [
 			"hive_pump",
 			"gaia/w40k/imperial_reactor",
 			"gaia/w40k/imperial_generator",
 			"hive_townhouse",
-			"hive_wall"
+			"hive_wall",
+			"hive_manufactorum",
+			"hive_warehouse",
+			"hive_tower_block"
 		],
 		"ruin": [
 			"hive_chapel_ruin",
 			"hive_rubble",
 			"hive_wall",
-			"hive_townhouse"
+			"hive_townhouse",
+			"hive_bastion_deck"
 		]
 	},
 	"clutter": {
@@ -305,7 +354,11 @@
 			"hive_barrel",
 			"hive_crate",
 			"hive_sandbags",
-			"hive_cogitator"
+			"hive_cogitator",
+			"hive_lamppost",
+			"hive_planter",
+			"hive_obelisk",
+			"hive_shrine"
 		],
 		"industrial": [
 			"hive_barrel",
@@ -321,7 +374,8 @@
 			"hive_barrel",
 			"hive_barrier",
 			"hive_cogitator",
-			"hive_flatcar"
+			"hive_flatcar",
+			"hive_lamppost"
 		],
 		"ruin": [
 			"hive_rubble",
@@ -347,9 +401,17 @@
 			3.94,
 			4.5
 		],
+		"gaia/w40k/hive/hive_bastion_deck": [
+			30.0,
+			25.75
+		],
 		"gaia/w40k/hive/hive_boxcar": [
 			9.02,
 			6.07
+		],
+		"gaia/w40k/hive/hive_cathedral": [
+			40.0,
+			48.08
 		],
 		"gaia/w40k/hive/hive_chapel_ruin": [
 			30.0,
@@ -371,17 +433,45 @@
 			34.0,
 			11.01
 		],
+		"gaia/w40k/hive/hive_gatepost": [
+			14.0,
+			4.63
+		],
+		"gaia/w40k/hive/hive_hab_bastion": [
+			40.59,
+			38.55
+		],
 		"gaia/w40k/hive/hive_kiosk": [
 			7.5,
 			5.67
+		],
+		"gaia/w40k/hive/hive_lamppost": [
+			6.54,
+			2.08
 		],
 		"gaia/w40k/hive/hive_lantern": [
 			1.25,
 			2.66
 		],
+		"gaia/w40k/hive/hive_manufactorum": [
+			40.0,
+			36.13
+		],
+		"gaia/w40k/hive/hive_marine_statue": [
+			7.62,
+			6.51
+		],
+		"gaia/w40k/hive/hive_obelisk": [
+			8.89,
+			7.28
+		],
 		"gaia/w40k/hive/hive_pipe_bridge": [
 			26.0,
 			6.95
+		],
+		"gaia/w40k/hive/hive_planter": [
+			9.0,
+			3.7
 		],
 		"gaia/w40k/hive/hive_pump": [
 			3.65,
@@ -395,6 +485,10 @@
 			9.0,
 			3.02
 		],
+		"gaia/w40k/hive/hive_shrine": [
+			9.0,
+			7.73
+		],
 		"gaia/w40k/hive/hive_statue": [
 			8.08,
 			7.07
@@ -403,6 +497,10 @@
 			4.71,
 			2.23
 		],
+		"gaia/w40k/hive/hive_tower_block": [
+			29.2,
+			23.64
+		],
 		"gaia/w40k/hive/hive_townhouse": [
 			18.57,
 			10.68
@@ -410,6 +508,10 @@
 		"gaia/w40k/hive/hive_wall": [
 			18.0,
 			4.95
+		],
+		"gaia/w40k/hive/hive_warehouse": [
+			38.0,
+			30.02
 		]
 	},
 	"prefix": "gaia/w40k/hive/",

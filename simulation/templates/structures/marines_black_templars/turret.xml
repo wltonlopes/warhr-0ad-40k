@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="10.0" depth="9.6"/>
-    <Height>5.1</Height>
+    <Square width="10.0" depth="9.2"/>
+    <Height>2.7</Height>
   </Footprint>
   <Obstruction>
-    <Static width="8.0" depth="7.6"/>
+    <Static width="8.0" depth="7.2"/>
   </Obstruction>
   <Health>
     <Max>900</Max>
@@ -30,58 +30,44 @@
     <Civ>marines_black_templars</Civ>
     <GenericName>Torre de Bólter Pesado</GenericName>
     <SpecificName>Black Templars</SpecificName>
-    <Tooltip>Defesa contra infantaria.</Tooltip>
-    <Icon>emblems/emblem_marines_black_templars.png</Icon>
+    <Tooltip>Defesa contra infantaria. Defesa antiaérea: pode abater bombardeiros e projéteis de bombardeio orbital inimigos num raio de 90 m.</Tooltip>
+    <Icon>structures/marines/marines_heavy_bolter_turret.png</Icon>
     <Classes datatype="tokens">DowTurret</Classes>
     <Requirements disable=""/>
   </Identity>
-  <Attack>
-    <Ranged>
-      <AttackName>Arma pesada</AttackName>
-      <Damage>
-        <Pierce>12</Pierce>
-        <Crush>2</Crush>
-      </Damage>
-      <Origin>
-        <X>0</X>
-        <Y>4</Y>
-        <Z>0</Z>
-      </Origin>
-      <MaxRange>70</MaxRange>
-      <MinRange>0</MinRange>
-      <PrepareTime>300</PrepareTime>
-      <RepeatTime>600</RepeatTime>
-      <Projectile>
-        <ActorName>props/units/weapons/ammo/tracer_heavy.xml</ActorName>
-        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
-        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
-        <Speed>260</Speed>
-        <Spread>1.6</Spread>
-        <Gravity>9.81</Gravity>
-        <FriendlyFire>false</FriendlyFire>
-        <LaunchPoint y="4"/>
-      </Projectile>
-      <PreferredClasses datatype="tokens">Human</PreferredClasses>
-    </Ranged>
-  </Attack>
-  <BuildingAI>
-    <DefaultArrowCount>2</DefaultArrowCount>
-    <MaxArrowCount>4</MaxArrowCount>
-    <GarrisonArrowMultiplier>1</GarrisonArrowMultiplier>
-    <GarrisonArrowClasses>Infantry</GarrisonArrowClasses>
-  </BuildingAI>
-  <Sound>
-    <SoundGroups>
-      <attack_ranged>attack/weapon/machine_gun.xml</attack_ranged>
-    </SoundGroups>
-  </Sound>
-  <GarrisonHolder>
-    <Max>2</Max>
-  </GarrisonHolder>
+  <Attack disable=""/>
+  <BuildingAI disable=""/>
+  <GarrisonHolder disable=""/>
+  <TurretHolder>
+    <TurretPoints>
+      <Gun>
+        <!-- X = lado, Y = altura, Z = frente: "mount" do relatório (X = -x, Y = z, Z = -y). -->
+        <X>-0.01</X>
+        <Y>2.50</Y>
+        <Z>-0.18</Z>
+        <Template>structures/marines_black_templars/turret_gun</Template>
+        <Angle>0</Angle>
+        <Ejectable>false</Ejectable>
+      </Gun>
+    </TurretPoints>
+  </TurretHolder>
   <Upgrade disable=""/>
   <StatusBars>
-    <HeightOffset>8.1</HeightOffset>
+    <HeightOffset>5.7</HeightOffset>
   </StatusBars>
+  <AirDefense>
+    <Range>90</Range>
+    <Intercepts datatype="tokens">orbital_saturation strategic_bomber icbm nuke vehicle_airdrop parachute_bomb recon_drone recon_aircraft drone_strike</Intercepts>
+    <InterceptorActor>props/units/weapons/ammo/sam_interceptor.xml</InterceptorActor>
+    <InterceptorSpeed>140</InterceptorSpeed>
+    <LaunchHeight>8</LaunchHeight>
+    <InterceptActor>props/units/explosions/air_burst.xml</InterceptActor>
+    <InterceptActorLifetime>4</InterceptActorLifetime>
+    <Accuracy>0.45</Accuracy>
+    <Reload>3000</Reload>
+    <LaunchSound>attack/siege/ballist_attack.xml</LaunchSound>
+    <InterceptSound>attack/destruction/explode_debris.xml</InterceptSound>
+  </AirDefense>
   <VisualActor>
     <Actor>structures/dow/marines_black_templars/turret.xml</Actor>
     <FoundationActor>structures/fndn_2x2.xml</FoundationActor>

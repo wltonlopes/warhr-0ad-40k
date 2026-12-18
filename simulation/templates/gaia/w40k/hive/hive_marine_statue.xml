@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="7.6" depth="6.5"/>
+    <Height>14.0</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Estátua do Astartes</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="6.9" depth="5.9"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_marine_statue.xml</Actor>
+  </VisualActor>
+</Entity>

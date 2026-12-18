@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Altar da Disformidade (arsenal) -->
+<!-- Círculo Sacrificial (arsenal) -->
 <Entity parent="structures/rome/arsenal">
   <Cost>
     <BuildTime>48</BuildTime>
@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="23.7" depth="25.0"/>
-    <Height>15.7</Height>
+    <Square width="25.0" depth="24.8"/>
+    <Height>6.0</Height>
   </Footprint>
   <Obstruction>
-    <Static width="21.7" depth="23.0"/>
+    <Static width="23.0" depth="22.8"/>
   </Obstruction>
   <Health>
     <Max>2600</Max>
@@ -28,10 +28,10 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>chaos</Civ>
-    <GenericName>Altar da Disformidade</GenericName>
+    <GenericName>Círculo Sacrificial</GenericName>
     <SpecificName>Caos</SpecificName>
-    <Tooltip>Estrutura de nível: exigida pelo Nível 3. Libera o poder especial da facção (Nível 3).</Tooltip>
-    <Icon>structures/chaos/chaos_arsenal.png</Icon>
+    <Tooltip>Círculo Sacrificial (Nível 2): sangue derramado para os Deuses Sombrios. Exigido pelo Nível 3; treina o Príncipe-Demônio e libera a Tempestade Disforme.</Tooltip>
+    <Icon>structures/chaos/chaos_sacrificial_cicle.png</Icon>
     <Classes datatype="tokens">DowTierBuilding DowSummoned DowArsenal</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
@@ -56,7 +56,7 @@
     </sandstorm>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>18.7</HeightOffset>
+    <HeightOffset>9.0</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/chaos/arsenal.xml</Actor>

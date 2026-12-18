@@ -80,6 +80,12 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Camouflage>
+    <MovingFactor>0.5</MovingFactor>
+    <StillFactor>0.25</StillFactor>
+    <StillDelay>1500</StillDelay>
+    <Interval>500</Interval>
+  </Camouflage>
   <VisualActor>
     <Actor>units/w40k/tau/pathfinder.xml</Actor>
   </VisualActor>

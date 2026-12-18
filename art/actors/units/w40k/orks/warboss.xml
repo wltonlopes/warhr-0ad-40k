@@ -1,24 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
-<!-- Chefão de Guerra Ork (de units/orks/ork_mega.xml) -->
+<!-- Chefão de Guerra Ork (de units/tripo/orks/warboss.xml) -->
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/rt/ork_warboss/assault_rifle/relax_1.xml">
-			<mesh>skeletal/orks/ork_warboss.dae</mesh>
+		<variant file="biped/rt/ork_warboss_t/axe_pistol/relax.xml">
+			<mesh>skeletal/orks/ork_warboss_t.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_orks_big_choppa.xml" attachpoint="weapon_R"/>
+				<prop actor="props/units/weapons/tripo_orks_slugga.xml" attachpoint="weapon_L"/>
+			</props>
 			<textures>
-				<texture file="skeletal/orks/ork_warboss.png" name="baseTex"/>
+				<texture file="skeletal/orks/ork_warboss_t.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rt/ork_warboss/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/rt/ork_warboss/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/rt/ork_warboss/attack_capture.xml"/>
-		<variant file="biped/rt/ork_warboss/build.xml"/>
-		<variant file="biped/rt/ork_warboss/death_infantry.xml"/>
-		<variant file="biped/rt/ork_warboss/jump_infantry.xml"/>
+		<variant file="biped/rt/ork_warboss_t/axe_pistol/ready.xml" name="ready"/>
+		<variant file="biped/rt/ork_warboss_t/attack_capture.xml"/>
+		<variant file="biped/rt/ork_warboss_t/build.xml"/>
+		<variant file="biped/rt/ork_warboss_t/death_infantry.xml"/>
+		<variant file="biped/rt/ork_warboss_t/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

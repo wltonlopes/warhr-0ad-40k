@@ -111,9 +111,9 @@ BANNER_ART = {"imperial": (508, 18, 864, 204), "marines": (1366, 18, 1750, 204),
 def banner_art(civ):
 	f = F.FACTIONS[civ]
 	if f.get("parent"):
-		# Capítulo dos Space Marines: a arte dos Ultramarines nas cores dele.
+		# Capítulo ou Legião: a arte da facção-mãe nas cores dela.
 		art = banner_art(f["parent"])
-		return F.CHAPTERS.recolor(art, f["color"]).convert("RGB") if art else None
+		return F.sub_module(civ).recolor_art(art, f["color"]).convert("RGB") if art else None
 	if civ not in BANNER_ART or not os.path.isfile(BANNERS):
 		return None
 	return Image.open(BANNERS).convert("RGB").crop(BANNER_ART[civ])

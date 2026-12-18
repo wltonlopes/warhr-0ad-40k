@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Berserkers de Khorne -->
+<Entity parent="dow_squad|units/chaos_world_eaters/berserker">
+  <Cost>
+    <Population>9</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>305</requisition>
+      <energy>80</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/chaos_world_eaters/member_berserker:7</MemberTemplates>
+    <InitialMembers>2</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/chaos_world_eaters/member_berserker</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Berserkers de Khorne</GenericName>
+    <SpecificName>World Eaters</SpecificName>
+    <Tooltip>Sangue para o Deus do Sangue! Começa com 3, cresce até 8: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>w40k/khorne/r0c1.png</Icon>
+    <SelectionGroupName/>
+    <Requirements disable=""/>
+  </Identity>
+</Entity>

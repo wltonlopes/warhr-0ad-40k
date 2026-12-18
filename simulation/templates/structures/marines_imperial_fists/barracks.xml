@@ -31,7 +31,7 @@
     <GenericName>Capela-Quartel</GenericName>
     <SpecificName>Imperial Fists</SpecificName>
     <Tooltip>Treina os esquadrões de infantaria.</Tooltip>
-    <Icon>emblems/emblem_marines_imperial_fists.png</Icon>
+    <Icon>structures/marines/marines_chapel_barracks.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -44,6 +44,7 @@
       units/marines_imperial_fists/squad_assault
       units/marines_imperial_fists/squad_scouts
       units/marines_imperial_fists/squad_terminator
+      units/marines_imperial_fists/servo_skull_solo
       units/marines_imperial_fists/hero_chaplain
       units/marines_imperial_fists/hero_librarian
     </Entities>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Berserker de Khorne (de units/tripo/chaos/berserker.xml) -->
+<!-- Death Guard: cores da Legião (tools/dow/legions.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/chaos_berzerker_t/axe_pistol/relax.xml">
+			<mesh>skeletal/chaos/chaos_berzerker_t.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/chaos_chainaxe.xml" attachpoint="weapon_R"/>
+				<prop actor="props/units/weapons/tripo_marines_bolt_pistol.xml" attachpoint="weapon_L"/>
+			</props>
+			<textures>
+				<texture file="legions/death_guard/chaos_berzerker_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/chaos_berzerker_t/axe_pistol/ready.xml" name="ready"/>
+		<variant file="biped/rt/chaos_berzerker_t/attack_capture.xml"/>
+		<variant file="biped/rt/chaos_berzerker_t/build.xml"/>
+		<variant file="biped/rt/chaos_berzerker_t/death_infantry.xml"/>
+		<variant file="biped/rt/chaos_berzerker_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

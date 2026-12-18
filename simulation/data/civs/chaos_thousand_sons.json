@@ -1,0 +1,102 @@
+{
+	"Code": "chaos_thousand_sons",
+	"Culture": "w40k",
+	"Name": "Thousand Sons",
+	"Region": "Caos",
+	"Emblem": "session/portraits/emblems/emblem_chaos_thousand_sons.png",
+	"History": "Os Mil Filhos de Magnus, servos de Tzeentch: feiticeiros devastadores à frente de autômatos arcanos, os Rubric Marines, presos na própria armadura.",
+	"Music": [
+		{
+			"File": "w40k/Unholy_Knight.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Darkest_Child.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Gathering_Darkness.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Black_Vortex.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Volatile_Reaction.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "Rubric Marines",
+			"History": "",
+			"Description": "Os Fuzileiros do Caos disparam bolters inferno (dano de fogo), mas andam 10% mais devagar."
+		},
+		{
+			"Name": "Cabala de Feiticeiros",
+			"History": "",
+			"Description": "Feiticeiro no Nível 1 e mais barato; Horrores mais baratos. Tzeentch abençoa primeiro, e mais cedo."
+		}
+	],
+	"WallSets": [],
+	"StartEntities": [
+		{
+			"Template": "structures/chaos_thousand_sons/hq"
+		},
+		{
+			"Template": "units/chaos_thousand_sons/builder"
+		},
+		{
+			"Template": "units/chaos_thousand_sons/squad_cultists"
+		}
+	],
+	"AINames": [
+		"Thousand Sons"
+	],
+	"SkirmishReplacements": {
+		"skirmish/structures/default_civil_centre": "structures/chaos_thousand_sons/hq",
+		"skirmish/units/default_support_female_citizen": "units/chaos_thousand_sons/builder",
+		"skirmish/units/default_support_civilian": "",
+		"skirmish/units/default_infantry_melee_b": "units/chaos_thousand_sons/squad_cultists",
+		"skirmish/units/default_infantry_ranged_b": "",
+		"skirmish/units/default_cavalry": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/structures/default_house_10": "",
+		"skirmish/structures/default_house_5": "",
+		"skirmish/structures/default_corral": "",
+		"skirmish/structures/default_fortress": "",
+		"skirmish/structures/default_market": "",
+		"skirmish/structures/default_temple": "",
+		"skirmish/structures/default_wall_gate": "",
+		"skirmish/structures/default_wall_long": "",
+		"skirmish/structures/default_wall_medium": "",
+		"skirmish/structures/default_wall_short": "",
+		"skirmish/structures/default_wall_tower": "",
+		"skirmish/structures/default_wonder": "",
+		"skirmish/structures/default_farmstead": "",
+		"skirmish/structures/default_storehouse": "",
+		"skirmish/structures/default_dock": "",
+		"skirmish/structures/default_barracks": "structures/chaos_thousand_sons/barracks",
+		"skirmish/structures/default_field": "structures/chaos_thousand_sons/generator",
+		"skirmish/structures/default_forge": "structures/chaos_thousand_sons/armory",
+		"skirmish/structures/default_stable": "structures/chaos_thousand_sons/stable",
+		"skirmish/structures/default_arsenal": "structures/chaos_thousand_sons/arsenal",
+		"skirmish/structures/default_range": "",
+		"skirmish/structures/default_sentry_tower": "structures/chaos_thousand_sons/turret",
+		"skirmish/structures/default_defense_tower": "structures/chaos_thousand_sons/turret",
+		"skirmish/structures/default_outpost": "",
+		"skirmish/units/special_starting_unit": ""
+	},
+	"SelectableInGameSetup": true
+}

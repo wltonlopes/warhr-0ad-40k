@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Altar da Disformidade -->
+<!-- Círculo Sacrificial -->
 <actor version="1">
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
-			<mesh>structural/chaos/chaos_arsenal.dae</mesh>
+			<mesh>structural/chaos/sacrificial_cicle.dae</mesh>
 			<textures>
-				<texture file="structural/chaos/chaos_arsenal.png" name="baseTex"/>
+				<texture file="structural/chaos/sacrificial_cicle.png" name="baseTex"/>
+				<texture file="structural/chaos/sacrificial_cicle_norm.png" name="normTex"/>
+				<texture file="structural/chaos/sacrificial_cicle_spec.png" name="specTex"/>
+				<texture file="structural/chaos/ao/sacrificial_cicle.png" name="aoTex"/>
 			</textures>
 		</variant>
 	</group>
@@ -21,5 +24,5 @@
 			</props>
 		</variant>
 	</group>
-	<material>player_trans.xml</material>
+	<material>player_trans_ao_parallax_spec.xml</material>
 </actor>

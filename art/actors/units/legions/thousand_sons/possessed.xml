@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Possuído (de units/tripo/chaos/possessed.xml) -->
+<!-- Thousand Sons: cores da Legião (tools/dow/legions.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/chaos_possessed_t/brute/relax.xml">
+			<mesh>skeletal/chaos/chaos_possessed_t.dae</mesh>
+			<textures>
+				<texture file="legions/thousand_sons/chaos_possessed_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/chaos_possessed_t/brute/ready.xml" name="ready"/>
+		<variant file="biped/rt/chaos_possessed_t/attack_capture.xml"/>
+		<variant file="biped/rt/chaos_possessed_t/build.xml"/>
+		<variant file="biped/rt/chaos_possessed_t/death_infantry.xml"/>
+		<variant file="biped/rt/chaos_possessed_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

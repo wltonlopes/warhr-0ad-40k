@@ -323,6 +323,14 @@ AttackHelper.prototype.HandleAttackEffects = function(target, data, bonusMultipl
 	if (cmpResistance.HasBlocked && cmpResistance.HasBlocked(data.type) == true)
         return false;
 
+	// warhr: aeronaves com flares (AirEvasion) desviam parte dos tiros.
+	if (data.type == "Ranged")
+	{
+		const cmpEvasion = Engine.QueryInterface(target, IID_AirEvasion);
+		if (cmpEvasion && cmpEvasion.TryDeflect && cmpEvasion.TryDeflect())
+			return false;
+	}
+
 	if (data.Knockback && data.origin && cmpResistance.ApplyKnockback)
 		cmpResistance.ApplyKnockback(
 			data.origin,

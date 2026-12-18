@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="6.5" depth="2.1"/>
+    <Height>9.0</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Poste de lanternas</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction disable=""/>
+  <VisualActor>
+    <Actor>props/hive/hive_lamppost.xml</Actor>
+  </VisualActor>
+</Entity>

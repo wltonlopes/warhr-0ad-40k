@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Armaria do Caos (armory) -->
+<Entity parent="structures/rome/forge">
+  <Cost>
+    <BuildTime>36</BuildTime>
+    <Resources replace="">
+      <requisition>200</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="27.0" depth="20.2"/>
+    <Height>10.3</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="25.0" depth="18.2"/>
+  </Obstruction>
+  <Health>
+    <Max>2000</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>1.6</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>chaos_thousand_sons</Civ>
+    <GenericName>Armaria do Caos</GenericName>
+    <SpecificName>Thousand Sons</SpecificName>
+    <Tooltip>Pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Fogo Infernal da Frota Negra.</Tooltip>
+    <Icon>structures/chaos/chaos_armory.png</Icon>
+    <Classes datatype="tokens">DowArmory DowSummoned DowArmory</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      soldier_attack_ranged_01
+      soldier_attack_ranged_02
+      soldier_attack_ranged_03
+      soldier_attack_melee_01
+      soldier_attack_melee_02
+      soldier_attack_melee_03
+      soldier_resistance_hack_01
+      soldier_resistance_hack_02
+      soldier_resistance_hack_03
+      soldier_resistance_pierce_01
+      soldier_resistance_pierce_02
+      soldier_resistance_pierce_03
+    </Technologies>
+  </Researcher>
+  <Trainer disable=""/>
+  <AirSupportProvider>
+    <special_1>
+      <Cooldown>170</Cooldown>
+      <Template>special/dow/powers/chaos_hellfire</Template>
+      <Mission>orbital_saturation</Mission>
+      <RequiredTechnology>phase_town</RequiredTechnology>
+      <Icon>special/chaos_thousand_sons_hellfire.png</Icon>
+      <Name>Fogo Infernal da Frota Negra</Name>
+      <Tooltip>A Frota Negra em órbita despeja fogo infernal sobre a área: projéteis vermelhos que incendeiam tudo, inclusive os seus.</Tooltip>
+    </special_1>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>13.3</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/chaos_thousand_sons/armory.xml</Actor>
+    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

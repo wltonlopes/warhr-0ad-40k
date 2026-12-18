@@ -6,7 +6,7 @@
     <constant name="emissionrate" value="4.00"/>
     <uniform name="lifetime" min="3.00" max="5.00"/>
     <uniform name="position.x" min="-4.50" max="4.50"/>
-    <uniform name="position.y" min="0.20" max="1.00"/>
+    <uniform name="position.y" min="0.20" max="1.85"/>
     <uniform name="position.z" min="-3.00" max="3.00"/>
     <uniform name="angle" min="-3.14" max="3.14"/>
     <uniform name="velocity.x" min="-0.20" max="0.20"/>

@@ -133,8 +133,8 @@
  },
  {
   "id": "chaos_chaos_terminator",
-  "mesh": "skeletal/marines/cataphractii_terminator.dae",
-  "texture": "skeletal/w40k/chaos_terminator.png",
+  "mesh": "skeletal/chaos/chaos_terminator_t.dae",
+  "texture": "skeletal/chaos/chaos_terminator_t.png",
   "weapon": "props/units/weapons/tripo_chaos_bolter.xml"
  },
  {

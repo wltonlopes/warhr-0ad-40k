@@ -97,6 +97,13 @@
   <VerticalFlight>
     <LandDelay>6</LandDelay>
   </VerticalFlight>
+  <AirEvasion>
+    <Hits>1</Hits>
+    <Flares>3</Flares>
+    <FlareChance>0.5</FlareChance>
+    <Recharge>20000</Recharge>
+    <Cooldown>2500</Cooldown>
+  </AirEvasion>
   <VisualActor>
     <Actor>vehicle/orks/fighta_bommer.xml</Actor>
   </VisualActor>

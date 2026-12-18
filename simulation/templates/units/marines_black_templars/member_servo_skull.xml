@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reforço de esquadrão: Crânio Servidor (comprado com o esquadrão selecionado). -->
+<Entity parent="dow_member|units/marines_black_templars/servo_skull">
+  <Cost>
+    <Population>0</Population>
+    <BuildTime>8</BuildTime>
+    <Resources replace="">
+      <requisition>35</requisition>
+      <energy>5</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <GenericName>Crânio Servidor</GenericName>
+    <Tooltip>Reforço: o crânio servidor passa a acompanhar o esquadrão selecionado (não vem com ele).</Tooltip>
+    <SelectionGroupName>units/marines_black_templars/squad_scouts</SelectionGroupName>
+  </Identity>
+</Entity>

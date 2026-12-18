@@ -31,7 +31,7 @@
     <GenericName>Capela-Quartel</GenericName>
     <SpecificName>Dark Angels</SpecificName>
     <Tooltip>Treina os esquadrões de infantaria.</Tooltip>
-    <Icon>emblems/emblem_marines_dark_angels.png</Icon>
+    <Icon>structures/marines/marines_chapel_barracks.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -44,6 +44,7 @@
       units/marines_dark_angels/squad_assault
       units/marines_dark_angels/squad_scouts
       units/marines_dark_angels/squad_terminator
+      units/marines_dark_angels/servo_skull_solo
       units/marines_dark_angels/hero_chaplain
       units/marines_dark_angels/hero_librarian
     </Entities>

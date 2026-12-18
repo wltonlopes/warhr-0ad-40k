@@ -4,9 +4,10 @@
  * grande; clique escolhe, duplo clique confirma. Abas e busca filtram os
  * cartões. Devolve a civ (ou nada).
  *
- * Capítulos dos Space Marines (tools/dow/chapters.py): na grade só aparece a
- * civ de origem ("marines", os Ultramarines); com ela em foco, a fileira de
- * capítulos acima da ficha escolhe entre os Ultramarines e os outros seis.
+ * Capítulos dos Space Marines (tools/dow/chapters.py) e Legiões do Caos
+ * (tools/dow/legions.py): na grade só aparece a civ de origem ("marines", os
+ * Ultramarines; "chaos", a Legião Negra); com ela em foco, a fileira acima da
+ * ficha escolhe a subfacção.
  */
 var g_Factions = [];
 var g_Selected;
@@ -28,14 +29,14 @@ const g_Filters = [
 const icon = civ => "stretched:dow/atlas/banner_" + civ + ".png";
 const g_ModeTitle = { "build": "Construção", "summon": "Invocação" };
 
-/** Civ de origem (o capítulo aponta para "marines"). */
+/** Civ de origem (o capítulo aponta para "marines", a Legião para "chaos"). */
 function family(civ)
 {
 	const faction = g_Factions.find(f => f.civ == civ);
 	return faction && faction.parent || civ;
 }
 
-/** Capítulos da família da civ (a de origem primeiro), ou nenhum. */
+/** Capítulos ou Legiões da família da civ (a de origem primeiro), ou nenhum. */
 function chapters(civ)
 {
 	const root = family(civ);
@@ -173,7 +174,7 @@ function renderInfo()
 		return;
 	Engine.GetGUIObjectByName("heroArt").sprite = "stretched:" + faction.hero;
 	Engine.GetGUIObjectByName("infoEmblem").sprite = icon(faction.civ);
-	Engine.GetGUIObjectByName("infoName").caption = (faction.parent ? "Space Marines: " + faction.name : faction.name).toUpperCase();
+	Engine.GetGUIObjectByName("infoName").caption = (faction.parent ? faction.family + ": " + faction.name : faction.name).toUpperCase();
 	renderChapters(faction);
 	Engine.GetGUIObjectByName("infoTags").caption = [faction.group, g_ModeTitle[faction.mode],
 		faction.mode == "summon" ? "Estruturas invocadas" : "Estruturas construídas", faction.builder].join("  •  ");
@@ -207,16 +208,16 @@ function renderInfo()
 	Engine.GetGUIObjectByName("chooseButton").caption = "CONFIRMAR";
 }
 
-/** Fileira de capítulos (só na família dos Space Marines). */
+/** Fileira de subfacções (capítulos dos Space Marines, Legiões do Caos). */
 function renderChapters(faction)
 {
 	const list = chapters(faction.civ);
 	Engine.GetGUIObjectByName("chapterPanel").hidden = !list.length;
 	if (!list.length)
 		return;
-	Engine.GetGUIObjectByName("chapterTitle").caption = tags("CAPÍTULO", "sans-bold-stroke-14", "214 168 82") + "\n" +
+	Engine.GetGUIObjectByName("chapterTitle").caption = tags(faction.subLabel, "sans-bold-stroke-14", "214 168 82") + "\n" +
 		tags(faction.chapter.toUpperCase(), "sans-bold-stroke-16", "255 220 140") + "\n" +
-		tags("Primarca: " + faction.primarch, "sans-13", "200 180 140");
+		tags(faction.leaderLabel + ": " + faction.primarch, "sans-13", "200 180 140");
 	for (let i = 0; i < 7; ++i)
 	{
 		const button = Engine.GetGUIObjectByName("chapter[" + i + "]");
@@ -228,7 +229,7 @@ function renderChapters(faction)
 		Engine.GetGUIObjectByName("chapterIcon[" + i + "]").sprite = icon(chapter.civ);
 		Engine.GetGUIObjectByName("chapterFrame[" + i + "]").sprite =
 			chapter.civ == g_Selected ? "DowFrameSelected" : chapter.civ == faction.civ ? "DowFrameHover" : "DowFrame";
-		button.tooltip = tags(chapter.chapter, "sans-bold-14") + "\nPrimarca: " + chapter.primarch + "\n" +
+		button.tooltip = tags(chapter.chapter, "sans-bold-14") + "\n" + chapter.leaderLabel + ": " + chapter.primarch + "\n" +
 			chapter.bonuses.map(b => "• " + b.name + ": " + b.desc).join("\n");
 		button.onPress = () => { g_Hovered = undefined; select(chapter.civ); };
 		button.onMouseLeftDoubleClick = () => g_Close(chapter.civ);

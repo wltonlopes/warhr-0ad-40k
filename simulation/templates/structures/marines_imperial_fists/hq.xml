@@ -31,7 +31,7 @@
     <GenericName>Fortaleza</GenericName>
     <SpecificName>Imperial Fists</SpecificName>
     <Tooltip>Quartel-General: treina o construtor, o esquadrão básico e o herói; pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
-    <Icon>emblems/emblem_marines_imperial_fists.png</Icon>
+    <Icon>structures/marines/marines_stronghold.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowHq</Classes>
     <Requirements disable=""/>
   </Identity>

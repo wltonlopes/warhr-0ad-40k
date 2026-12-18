@@ -20,6 +20,14 @@ AirSupportManager.prototype.LAUNCH_MESSAGES = {
 		markForTranslation("Missile launched. Impact in %(time)s."),
 		markForTranslation("Warning: enemy missile launch detected! Impact in %(time)s.")
 	],
+	"sandstorm": [
+		"Tempestade convocada. Ela se dissipa em %(time)s.",
+		"Aten\u00e7\u00e3o: o inimigo convocou uma tempestade! Ela se dissipa em %(time)s."
+	],
+	"hypersonic": [
+		markForTranslation("Hypersonic missile launched. Impact in %(time)s."),
+		markForTranslation("WARNING: Hypersonic missile incoming! Impact in %(time)s.")
+	],
 	"nuke": [
 		markForTranslation("Nuclear strike inbound. Impact in %(time)s."),
 		markForTranslation("WARNING: Nuclear missile incoming! Impact in %(time)s.")
@@ -35,10 +43,6 @@ AirSupportManager.prototype.LAUNCH_MESSAGES = {
 	"orbital_saturation": [
 		markForTranslation("Orbital saturation strike inbound. First impacts in %(time)s."),
 		markForTranslation("WARNING: Orbital saturation strike detected! First impacts in %(time)s.")
-	],
-	"sandstorm": [
-		"Tempestade convocada. Ela se dissipa em %(time)s.",
-		"Aten\u00e7\u00e3o: o inimigo convocou uma tempestade! Ela se dissipa em %(time)s."
 	]
 };
 
@@ -50,6 +54,10 @@ AirSupportManager.prototype.INTERCEPT_MESSAGES = {
 	"icbm": [
 		markForTranslation("Your missile was shot down by enemy air defense."),
 		markForTranslation("Air defense intercepted an enemy missile.")
+	],
+	"hypersonic": [
+		markForTranslation("Your hypersonic missile was shot down by enemy air defense."),
+		markForTranslation("Air defense intercepted an enemy hypersonic missile.")
 	],
 	"nuke": [
 		markForTranslation("Your nuclear missile was shot down by enemy air defense."),
@@ -103,6 +111,7 @@ AirSupportManager.prototype.AIR_DEFENSE_SEARCH_RANGE = 400;
 AirSupportManager.prototype.VEHICLE_INTERFACES = {
 	"strategic_bomber": "IID_StrategicBomber",
 	"icbm": "IID_IcbmMissile",
+	"hypersonic": "IID_IcbmMissile",
 	"nuke": "IID_IcbmMissile",
 	"mine_missile": "IID_IcbmMissile",
 	"white_phosphorus": "IID_IcbmMissile",
@@ -116,7 +125,7 @@ AirSupportManager.prototype.VEHICLE_INTERFACES = {
 	"drone_strike": "IID_ReconDrone",
 	"drop_pod": "IID_ReinforcementDelivery",
 	"tunnel": "IID_ReinforcementDelivery",
-	// Mars Wars: tempestade convocada (Sandstorm).
+	// Mars Wars: tempestade de areia dos Piratas (centro cívico).
 	"sandstorm": "IID_Sandstorm"
 };
 
@@ -124,6 +133,9 @@ AirSupportManager.prototype.Init = function()
 {
 	this.nextMissionId = 1;
 	this.missions = {};
+	// Destroços em queda: id -> estado (ver SpawnWreck).
+	this.wrecks = {};
+	this.nextWreckId = 1;
 };
 
 /**
@@ -187,7 +199,7 @@ AirSupportManager.prototype.RequestMission = function(provider, owner, type, tar
 			"z": target.z - parameters.origin.z
 		}, this.MAP_EDGE_MARGIN);
 	}
-	else if (type == "icbm" || type == "mine_missile" || type == "white_phosphorus")
+	else if (type == "icbm" || type == "hypersonic" || type == "mine_missile" || type == "white_phosphorus")
 	{
 		const flightTime = cmpVehicle.StartMission(missionId, provider, parameters.origin, target);
 		this.missions[missionId].notifications = this.NotifyLaunch(type, owner, flightTime);
@@ -203,13 +215,13 @@ AirSupportManager.prototype.RequestMission = function(provider, owner, type, tar
 		const flightTime = cmpVehicle.StartMission(missionId, provider, path.entry, target);
 		this.missions[missionId].notifications = this.NotifyLaunch(type, owner, flightTime);
 	}
-	else if (type == "orbital_laser")
-		cmpVehicle.StartMission(missionId, provider, target);
 	else if (type == "sandstorm")
 	{
 		const duration = cmpVehicle.StartMission(missionId, provider, parameters.origin, target);
 		this.missions[missionId].notifications = this.NotifyLaunch(type, owner, duration);
 	}
+	else if (type == "orbital_laser")
+		cmpVehicle.StartMission(missionId, provider, target);
 	else if (type == "orbital_saturation")
 	{
 		const warningTime = cmpVehicle.StartMission(missionId, provider, target);
@@ -272,7 +284,7 @@ AirSupportManager.prototype.FindAirDefense = function(type, attacker, position)
 	for (const ent of candidates)
 	{
 		const cmpAirDefense = Engine.QueryInterface(ent, IID_AirDefense);
-		if (!cmpAirDefense.CanIntercept(type) || !cmpAirDefense.IsHostileTo(attacker))
+		if (!cmpAirDefense.CanIntercept(type) || !cmpAirDefense.IsHostileTo(attacker) || !cmpAirDefense.IsReady())
 			continue;
 		const distance = cmpAirDefense.GetDistanceTo(position);
 		if (distance <= cmpAirDefense.GetRange() && distance < bestDistance)
@@ -284,9 +296,66 @@ AirSupportManager.prototype.FindAirDefense = function(type, attacker, position)
 	return best;
 };
 
+/** Chance de um míssil de caça (patrulha) acertar uma aeronave de apoio aéreo. */
+AirSupportManager.prototype.FIGHTER_ACCURACY = 0.7;
+
+/**
+ * Um míssil (interceptador da defesa aérea ou de caça) chegou à aeronave ou
+ * míssil da missão. A defesa é incerta:
+ *  - "miss": errou (explode perto, sem efeito);
+ *  - "flares": a aeronave soltou flares e o míssil seguiu o flare;
+ *  - "damaged": acertou, mas a aeronave aguenta (AirEvasion/Hits) e segue;
+ *  - "destroyed": abatida (quem chama encerra a missão).
+ * @param {number} accuracy - Chance de o míssil acertar (0-1).
+ * @param {Vector3D} position - Onde está o alvo.
+ */
+AirSupportManager.prototype.ResolveInterception = function(missionId, accuracy, position)
+{
+	const mission = this.missions[missionId];
+	if (!mission)
+		return "destroyed";
+	const cmpEvasion = Engine.QueryInterface(mission.vehicle, IID_AirEvasion);
+	const burst = (offset, actor, lifetime) => this.SpawnEffect({
+		"actor": actor || "props/units/explosions/air_burst.xml",
+		"position": { "x": position.x + offset, "z": position.z - offset },
+		"height": position.y - Engine.QueryInterface(SYSTEM_ENTITY, IID_Terrain).GetGroundLevel(position.x, position.z),
+		"lifetime": lifetime || 4
+	});
+
+	// Flares primeiro: a aeronave solta a salva ao ver o míssil chegando.
+	if (cmpEvasion && cmpEvasion.HasFlares())
+	{
+		const decoyed = cmpEvasion.TryFlares();
+		burst(0, cmpEvasion.FLARE_ACTOR, 3);
+		if (decoyed)
+		{
+			burst(randFloat(8, 14));
+			return "flares";
+		}
+	}
+	if (randFloat(0, 1) >= accuracy)
+	{
+		burst(randFloat(6, 12));
+		return "miss";
+	}
+	if (cmpEvasion && cmpEvasion.TakeHit())
+	{
+		burst(0);
+		burst(0, cmpEvasion.DAMAGE_ACTOR, 6);
+		Engine.QueryInterface(SYSTEM_ENTITY, IID_GuiInterface).AddTimeNotification({
+			"players": [mission.owner],
+			"message": markForTranslation("Your aircraft was hit but is still flying."),
+			"translateMessage": true
+		}, 4000);
+		return "damaged";
+	}
+	return "destroyed";
+};
+
 /**
  * A missão foi abatida pela defesa aérea: cancela a contagem regressiva e
- * avisa o atacante e o dono da torre. O veículo é removido por quem chama.
+ * avisa o atacante e o dono da torre. O veículo é removido por quem chama;
+ * se for uma aeronave, um destroço cai no lugar dele.
  */
 AirSupportManager.prototype.MissionIntercepted = function(missionId, airDefense, position)
 {
@@ -301,6 +370,9 @@ AirSupportManager.prototype.MissionIntercepted = function(missionId, airDefense,
 	const cmpAirDefense = Engine.QueryInterface(airDefense, IID_AirDefense);
 	if (cmpAirDefense)
 		cmpAirDefense.PlayInterceptSound(position);
+
+	if (this.AIRCRAFT_MISSIONS.indexOf(mission.type) != -1)
+		this.SpawnWreck(mission.vehicle);
 
 	const messages = this.INTERCEPT_MESSAGES[mission.type];
 	if (!messages)
@@ -359,6 +431,12 @@ AirSupportManager.prototype.MissionShotDownByFighters = function(missionId, shoo
 	if (!mission)
 		return;
 
+	const cmpTarget = Engine.QueryInterface(mission.vehicle, IID_Position);
+	if (cmpTarget && cmpTarget.IsInWorld() &&
+		this.ResolveInterception(missionId, this.FIGHTER_ACCURACY, cmpTarget.GetPosition()) != "destroyed")
+		return;
+	this.SpawnWreck(mission.vehicle);
+
 	const cmpGuiInterface = Engine.QueryInterface(SYSTEM_ENTITY, IID_GuiInterface);
 	for (const notification of mission.notifications || [])
 		cmpGuiInterface.DeleteTimeNotification(notification);
@@ -389,6 +467,114 @@ AirSupportManager.prototype.MissionShotDownByFighters = function(missionId, shoo
 	}, 6000);
 
 	this.FinishMission(missionId);
+};
+
+// ------------------------------------------------------------- destroços
+/** Queda: aceleração (m/s²), giro (graus/s) e inclinação máxima (graus). */
+AirSupportManager.prototype.WRECK_GRAVITY = 16;
+AirSupportManager.prototype.WRECK_SPIN = 110;
+AirSupportManager.prototype.WRECK_ROLL = 70;
+AirSupportManager.prototype.WRECK_STEP = 100;
+
+/**
+ * Aeronave abatida: um destroço com a mesma aparência cai girando e soltando
+ * fumaça e fogo, seguindo um pouco para a frente, e explode ao bater no chão.
+ * É só visual (o dano da missão acabou).
+ */
+AirSupportManager.prototype.SpawnWreck = function(vehicle)
+{
+	const cmpPosition = Engine.QueryInterface(vehicle, IID_Position);
+	const cmpTemplateManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager);
+	const template = cmpTemplateManager.GetTemplate(cmpTemplateManager.GetCurrentTemplateName(vehicle) || "");
+	const actor = template && template.VisualActor && template.VisualActor.Actor;
+	if (!cmpPosition || !cmpPosition.IsInWorld() || !actor)
+		return;
+
+	const wreck = Engine.AddEntity("actor|" + actor);
+	const cmpWreck = wreck != INVALID_ENTITY && Engine.QueryInterface(wreck, IID_Position);
+	if (!cmpWreck)
+		return;
+	const pos = cmpPosition.GetPosition2D();
+	const yaw = cmpPosition.GetRotation().y;
+	const height = Math.max(8, cmpPosition.GetHeightOffset());
+	cmpWreck.JumpTo(pos.x, pos.y);
+	cmpWreck.SetHeightOffset(height);
+	cmpWreck.SetYRotation(yaw);
+
+	const trail = Engine.AddEntity("actor|particle/destruction_smoke_med.xml");
+	const fire = Engine.AddEntity("actor|particle/flame_med.xml");
+	for (const ent of [trail, fire])
+	{
+		const cmp = ent != INVALID_ENTITY && Engine.QueryInterface(ent, IID_Position);
+		if (cmp)
+		{
+			cmp.JumpTo(pos.x, pos.y);
+			cmp.SetHeightOffset(height);
+		}
+	}
+	this.SpawnEffect({ "actor": "props/units/explosions/air_burst.xml", "position": { "x": pos.x, "z": pos.y }, "height": height, "lifetime": 4 });
+
+	const id = this.nextWreckId++;
+	this.wrecks[id] = {
+		"entity": wreck, "trail": trail, "fire": fire,
+		"x": pos.x, "z": pos.y, "height": height, "fall": 0,
+		"yaw": yaw, "forward": 22, "roll": 0, "pitch": 0,
+		"spin": randBool() ? 1 : -1
+	};
+	if (!this.wreckTimer)
+		this.wreckTimer = Engine.QueryInterface(SYSTEM_ENTITY, IID_Timer).SetInterval(
+			SYSTEM_ENTITY, IID_AirSupportManager, "UpdateWrecks", this.WRECK_STEP, this.WRECK_STEP, null);
+};
+
+AirSupportManager.prototype.UpdateWrecks = function()
+{
+	const dt = this.WRECK_STEP / 1000;
+	for (const id in this.wrecks)
+	{
+		const w = this.wrecks[id];
+		w.fall += this.WRECK_GRAVITY * dt;
+		w.height -= w.fall * dt;
+		w.forward *= 0.97;
+		w.x += Math.sin(w.yaw) * w.forward * dt;
+		w.z += Math.cos(w.yaw) * w.forward * dt;
+		w.yaw += w.spin * this.WRECK_SPIN * Math.PI / 180 * dt;
+		w.roll = Math.min(this.WRECK_ROLL, w.roll + 45 * dt);
+		w.pitch = Math.min(35, w.pitch + 20 * dt);
+
+		const ground = w.height <= 0.5;
+		for (const ent of [w.entity, w.trail, w.fire])
+		{
+			const cmp = ent != INVALID_ENTITY && Engine.QueryInterface(ent, IID_Position);
+			if (!cmp)
+				continue;
+			cmp.MoveTo(w.x, w.z);
+			cmp.SetHeightOffset(Math.max(0, w.height));
+			if (ent == w.entity)
+			{
+				cmp.SetYRotation(w.yaw);
+				cmp.SetXZRotation(w.pitch * Math.PI / 180, w.spin * w.roll * Math.PI / 180);
+			}
+		}
+		if (!ground)
+			continue;
+
+		// Impacto: explosão, som e fogo que ainda queima um pouco no chão.
+		this.SpawnEffect({ "actor": "props/units/explosions/large_explosion.xml", "position": { "x": w.x, "z": w.z }, "lifetime": 4 });
+		this.SpawnEffect({ "actor": "particle/flame_med.xml", "position": { "x": w.x, "z": w.z }, "lifetime": 10 });
+		this.SpawnEffect({ "actor": "particle/destruction_smoke_med.xml", "position": { "x": w.x, "z": w.z }, "lifetime": 12 });
+		const cmpSound = Engine.QueryInterface(SYSTEM_ENTITY, IID_SoundManager);
+		if (cmpSound)
+			cmpSound.PlaySoundGroupAtPosition("attack/destruction/explode_debris.xml", new Vector3D(w.x, 0, w.z));
+		for (const ent of [w.entity, w.trail, w.fire])
+			if (ent != INVALID_ENTITY)
+				Engine.DestroyEntity(ent);
+		delete this.wrecks[id];
+	}
+	if (!Object.keys(this.wrecks).length && this.wreckTimer)
+	{
+		Engine.QueryInterface(SYSTEM_ENTITY, IID_Timer).CancelTimer(this.wreckTimer);
+		delete this.wreckTimer;
+	}
 };
 
 AirSupportManager.prototype.FinishMission = function(missionId)
@@ -437,6 +623,9 @@ AirSupportManager.prototype.BombImpact = function(data, lateness)
 			this.SpawnEffect(effectData);
 	}
 
+	if (data.destroyGaia)
+		this.DestroyGaia(data.position, data.radius);
+
 	AttackHelper.CauseDamageOverArea({
 		"type": "Ranged",
 		"attackData": data.attackData,
@@ -448,6 +637,37 @@ AirSupportManager.prototype.BombImpact = function(data, lateness)
 		"friendlyFire": data.friendlyFire
 	});
 };
+
+/**
+ * Arrasa a vegetação e as pedras no raio da explosão: entidades de Gaia sem
+ * vida (árvores, arbustos, frutíferas, pedras e minas de metal, ruínas) e os
+ * enfeites de mapa só de actor (capim, arbustos, rochas). Animais e prédios
+ * de Gaia têm Health e ficam por conta do dano.
+ */
+AirSupportManager.prototype.DestroyGaia = function(position, radius)
+{
+	const cmpTemplateManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager);
+	const entities = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager).ExecuteQueryAroundPos(
+		new Vector2D(position.x, position.z), 0, radius, [0, INVALID_PLAYER], IID_Position, true);
+	for (const ent of entities)
+	{
+		if (Engine.QueryInterface(ent, IID_Health))
+			continue;
+		const cmpOwnership = Engine.QueryInterface(ent, IID_Ownership);
+		if (cmpOwnership && cmpOwnership.GetOwner() == 0)
+		{
+			if (Engine.QueryInterface(ent, IID_ResourceSupply))
+				Engine.DestroyEntity(ent);
+			continue;
+		}
+		// Enfeites sem dono: só flora e geologia, nunca os efeitos de
+		// explosão (também "actor|...") que estão no mesmo lugar.
+		if (this.GAIA_DECORATION.test(cmpTemplateManager.GetCurrentTemplateName(ent) || ""))
+			Engine.DestroyEntity(ent);
+	}
+};
+
+AirSupportManager.prototype.GAIA_DECORATION = /^actor\|(flora|geology|props\/flora)\//;
 
 /**
  * Cria um actor de efeito no chão e o remove depois de `lifetime` segundos.

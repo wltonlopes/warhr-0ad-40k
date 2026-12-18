@@ -1030,6 +1030,21 @@ function(template)
 	return ofType < slot.count && total < this.GetMemberCapacity();
 };
 
+/** Soldado que voltou à vida (Reanimação Necron) retoma a vaga no esquadrão. */
+BattalionLeader.prototype.AdoptMember =
+function(ent, template)
+{
+	this.CleanupMembers();
+	if (!this.HasRoomFor(template))
+		return false;
+	const cmpMember = Engine.QueryInterface(ent, IID_BattalionMember);
+	if (!cmpMember)
+		return false;
+	cmpMember.SetLeader(this.entity);
+	this.members.push(ent);
+	return true;
+};
+
 /** Soldados treinados pelo próprio esquadrão entram nele na hora. */
 BattalionLeader.prototype.OnTrainingFinished =
 function(msg)

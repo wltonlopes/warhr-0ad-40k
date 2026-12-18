@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Rhino do Caos: Transporte blindado: leva um esquadrão inteiro para a linha de frente. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Bolter combinado</AttackName>
+      <Damage>
+        <Pierce>22</Pierce>
+        <Crush>6</Crush>
+      </Damage>
+      <MaxRange>75</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>500</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>260</Speed>
+        <Spread>1.6</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>3</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>200</requisition>
+      <energy>60</energy>
+    </Resources>
+  </Cost>
+  <GarrisonHolder>
+    <Max>8</Max>
+    <EjectHealth>0</EjectHealth>
+    <EjectClassesOnDestroy datatype="tokens">Infantry Support</EjectClassesOnDestroy>
+    <List datatype="tokens">Infantry Support</List>
+    <BuffHeal>0</BuffHeal>
+    <LoadingRange>10</LoadingRange>
+  </GarrisonHolder>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>1800</Max>
+  </Health>
+  <Identity>
+    <Civ>chaos_world_eaters</Civ>
+    <GenericName>Rhino do Caos</GenericName>
+    <SpecificName>World Eaters</SpecificName>
+    <Tooltip>Transporte blindado: leva um esquadrão inteiro para a linha de frente.</Tooltip>
+    <Icon>units/chaos/chaos_rhino.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Tank</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>30</Hack>
+        <Pierce>30</Pierce>
+        <Crush>14</Crush>
+        <Fire>14</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/chaos/select.xml</select>
+      <order_walk>voice/w40k/chaos/walk.xml</order_walk>
+      <order_garrison>voice/w40k/chaos/walk.xml</order_garrison>
+      <order_attack>voice/w40k/chaos/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/chaos/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/machine_gun.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>12.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <Trample>
+    <Radius>5.0</Radius>
+    <FrontOnly>true</FrontOnly>
+    <MinSpeedRatio>0.75</MinSpeedRatio>
+    <Interval>300</Interval>
+    <Cooldown>1500</Cooldown>
+    <Damage>
+      <Hack>15</Hack>
+      <Crush>35</Crush>
+    </Damage>
+    <Classes datatype="tokens">Infantry</Classes>
+    <RestrictedClasses datatype="tokens">Structure Vehicle Aircraft</RestrictedClasses>
+    <Knockback>5</Knockback>
+  </Trample>
+  <VisualActor>
+    <Actor>vehicle/legions/world_eaters/chaos_rhino.xml</Actor>
+  </VisualActor>
+</Entity>

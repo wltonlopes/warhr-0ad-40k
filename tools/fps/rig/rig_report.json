@@ -63,6 +63,22 @@
 		"tris": 4872,
 		"tris_original": 4902
 	},
+	"chaos_heretic_t": {
+		"max": [
+			2.171,
+			0.506,
+			3.85
+		],
+		"mesh": "skeletal/chaos/chaos_heretic_t.dae",
+		"min": [
+			-2.171,
+			-0.54,
+			0.0
+		],
+		"texture": "skeletal/chaos/chaos_heretic_t.png",
+		"tris": 5056,
+		"tris_original": 5056
+	},
 	"chaos_horror_t": {
 		"max": [
 			3.544,
@@ -111,6 +127,22 @@
 		"tris": 4888,
 		"tris_original": 4888
 	},
+	"chaos_militia_t": {
+		"max": [
+			2.314,
+			0.571,
+			3.85
+		],
+		"mesh": "skeletal/chaos/chaos_militia_t.dae",
+		"min": [
+			-2.314,
+			-0.616,
+			0.0
+		],
+		"texture": "skeletal/chaos/chaos_militia_t.png",
+		"tris": 4845,
+		"tris_original": 4845
+	},
 	"chaos_obliterator_t": {
 		"max": [
 			4.562,
@@ -158,6 +190,38 @@
 		"texture": "skeletal/chaos/chaos_sorcerer_t.png",
 		"tris": 4841,
 		"tris_original": 4841
+	},
+	"chaos_terminator_t": {
+		"max": [
+			4.63,
+			1.875,
+			6.686
+		],
+		"mesh": "skeletal/chaos/chaos_terminator_t.dae",
+		"min": [
+			-4.63,
+			-2.781,
+			0.0
+		],
+		"texture": "skeletal/chaos/chaos_terminator_t.png",
+		"tris": 4945,
+		"tris_original": 5002
+	},
+	"chaos_warrior_t": {
+		"max": [
+			2.314,
+			0.616,
+			3.85
+		],
+		"mesh": "skeletal/chaos/chaos_warrior_t.dae",
+		"min": [
+			-2.314,
+			-0.607,
+			0.0
+		],
+		"texture": "skeletal/chaos/chaos_warrior_t.png",
+		"tris": 4878,
+		"tris_original": 4894
 	},
 	"eldar_aspect_warrior": {
 		"max": [
@@ -766,6 +830,22 @@
 		"texture": "skeletal/orks/ork_warboss.png",
 		"tris": 8952,
 		"tris_original": 86744
+	},
+	"ork_warboss_t": {
+		"max": [
+			4.286,
+			1.728,
+			7.162
+		],
+		"mesh": "skeletal/orks/ork_warboss_t.dae",
+		"min": [
+			-4.286,
+			-1.845,
+			0.0
+		],
+		"texture": "skeletal/orks/ork_warboss_t.png",
+		"tris": 5064,
+		"tris_original": 5080
 	},
 	"tau_crisis_t": {
 		"max": [

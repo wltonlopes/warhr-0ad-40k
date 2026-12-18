@@ -1,0 +1,36 @@
+{
+	"Name": "Orks",
+	"Momentum": {
+		"ValuePerPoint": 25,
+		"Decay": 4,
+		"DecayDelay": 12,
+		"Max": 100,
+		"LevelSize": 20,
+		"Affects": [
+			"Soldier",
+			"Vehicle",
+			"Hero"
+		],
+		"PerLevel": {
+			"Armour": 0,
+			"Damage": 0.06,
+			"Speed": 0.04
+		},
+		"RiseMessage": "WAAAGH! nível %(level)s: os Orks batem mais forte e correm mais rápido!",
+		"FallMessage": "O WAAAGH! esfria para o nível %(level)s. Bora pra briga!"
+	},
+	"Loot": {
+		"Range": 60,
+		"Share": 0.35,
+		"Classes": [
+			"Vehicle",
+			"Structure",
+			"Mechanical"
+		],
+		"FallbackPerPop": 40,
+		"FallbackResources": [
+			"requisition"
+		],
+		"Message": "Saqueado! %(amount)s de recursos arrancados dos destroços."
+	}
+}

@@ -50,7 +50,7 @@
     <Civ>chaos</Civ>
     <GenericName>Cultista</GenericName>
     <SpecificName>Caos</SpecificName>
-    <Icon>w40k/chaos/r0c0.png</Icon>
+    <Icon>units/chaos/chaos_warrior_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>

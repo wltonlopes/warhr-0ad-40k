@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reforço de esquadrão: Cultista (comprado com o esquadrão selecionado). -->
+<Entity parent="dow_member|units/chaos_death_guard/cultist">
+  <Cost>
+    <Population>0</Population>
+    <BuildTime>8</BuildTime>
+    <Resources replace="">
+      <requisition>16</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <GenericName>Cultista</GenericName>
+    <Tooltip>Reforço: mais um soldado para o esquadrão selecionado.</Tooltip>
+    <SelectionGroupName>units/chaos_death_guard/squad_cultists</SelectionGroupName>
+  </Identity>
+</Entity>

@@ -1053,7 +1053,8 @@ Attack.prototype.PerformAttack = function(type, target)
 	if (cmpDroneLauncher)
 	{
 		cmpDroneLauncher.Launch(target);
-		return;
+		if (!cmpDroneLauncher.IsSupplement || !cmpDroneLauncher.IsSupplement())
+			return;
 	}
 
     let isSplash = this.GetTypeTemplate(type).Splash != undefined; //HC-Code

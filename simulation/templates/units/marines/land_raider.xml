@@ -95,6 +95,20 @@
   <Vision>
     <Range>100</Range>
   </Vision>
+  <Trample>
+    <Radius>5.0</Radius>
+    <FrontOnly>true</FrontOnly>
+    <MinSpeedRatio>0.75</MinSpeedRatio>
+    <Interval>300</Interval>
+    <Cooldown>1500</Cooldown>
+    <Damage>
+      <Hack>15</Hack>
+      <Crush>35</Crush>
+    </Damage>
+    <Classes datatype="tokens">Infantry</Classes>
+    <RestrictedClasses datatype="tokens">Structure Vehicle Aircraft</RestrictedClasses>
+    <Knockback>5</Knockback>
+  </Trample>
   <VisualActor>
     <Actor>vehicle/marines/land_raider.xml</Actor>
   </VisualActor>

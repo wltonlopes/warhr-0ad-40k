@@ -31,7 +31,7 @@
     <GenericName>Capela-Quartel</GenericName>
     <SpecificName>Blood Angels</SpecificName>
     <Tooltip>Treina os esquadrões de infantaria.</Tooltip>
-    <Icon>emblems/emblem_marines_blood_angels.png</Icon>
+    <Icon>structures/marines/marines_chapel_barracks.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -44,6 +44,7 @@
       units/marines_blood_angels/squad_assault
       units/marines_blood_angels/squad_scouts
       units/marines_blood_angels/squad_terminator
+      units/marines_blood_angels/servo_skull_solo
       units/marines_blood_angels/hero_chaplain
       units/marines_blood_angels/hero_librarian
     </Entities>

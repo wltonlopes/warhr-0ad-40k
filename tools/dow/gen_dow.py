@@ -21,6 +21,7 @@ Uso (na pasta do mod), depois de tools/dow/sync_art.py:
 import glob
 import io
 import json
+import re
 import os
 import sys
 import zipfile
@@ -37,6 +38,7 @@ import factions as F  # noqa: E402
 import struct_fx  # noqa: E402
 import flight_fx  # noqa: E402
 import gen_powers  # noqa: E402
+import mechanics  # noqa: E402
 
 MARK = "Gerado por tools/dow/gen_dow.py"
 HEADER = "<!-- %s: mude as tabelas em tools/dow/factions.py e rode de novo. -->\n" % MARK
@@ -186,6 +188,11 @@ def add_voice(path, name):
 	write("simulation/templates/" + path + ".xml", text)
 
 
+def is_drone(u):
+	"""Crânio servidor e drone de combate (factions.DRONE): voam com a infantaria."""
+	return "Drone" in (u.get("classes") or "").split()
+
+
 def unit_template(civ, key, u, f, role="soldier"):
 	"""role: soldier (base dos esquadrões), hero, vehicle, builder."""
 	kind = u["kind"]
@@ -198,9 +205,9 @@ def unit_template(civ, key, u, f, role="soldier"):
 	else:
 		parent = "template_unit_champion_infantry_archer" if u["ranged"] and not u.get("charge") else "template_unit_champion_infantry_swordsman"
 	attack = (ranged_xml(u["ranged"]) if u["ranged"] else "") + (melee_xml(u["melee"]) if u["melee"] else "")
-	if role in ("soldier", "hero") and kind in ("infantry", "cavalry"):
+	if role in ("soldier", "hero") and kind in ("infantry", "cavalry") and not is_drone(u):
 		attack += CAPTURE
-	classes = []
+	classes = u["classes"].split() if u.get("classes") else []
 	if kind in ("walker", "vehicle", "hover"):
 		classes = ["-Human", "-Organic", "Vehicle", "Mechanical", "Walker" if kind == "walker" else "Tank"]
 	if civ in ("necron",):
@@ -286,7 +293,9 @@ def gen_units(civ, f):
 			spacing = max(float(spacing), 7.0)  # cavalos precisam de mais espaço
 		maxsize = sum(n for _, n in s["members"])
 		members = " ".join("%smember_%s:%d" % (base, m, n - (1 if m == leader else 0)) for m, n in s["members"] if n - (1 if m == leader else 0) > 0)
-		special = {m for m, _ in s["members"][1:]}
+		# Armas especiais (reforço pelo dobro): os outros tipos, menos o do líder e
+		# os drones que acompanham a esquadra (crânio servidor, drone de combate).
+		special = {m for m, _ in s["members"] if m != leader and not is_drone(units[m])}
 		req, en = s["cost"]
 		tip = "%s Começa com %d, cresce até %d: selecione o esquadrão e compre reforços (em qualquer lugar)." % (s["desc"], s["start"], maxsize)
 		write("simulation/templates/%s%s.xml" % (base, name), XML + HEADER + '''<!-- Esquadrão: %s -->
@@ -320,12 +329,13 @@ def gen_units(civ, f):
 <Entity parent="dow_member|%s%s">
 %s  <Identity>
     <GenericName>%s</GenericName>
-    <Tooltip>Reforço: mais um soldado para o esquadrão selecionado.%s</Tooltip>
+    <Tooltip>%s</Tooltip>
     <SelectionGroupName>%s%s</SelectionGroupName>
   </Identity>
 </Entity>
 ''' % (escape(units[m]["name"]), base, m, cost_xml(rq * mult, re_ * mult, 0, 8 if mult == 1 else 14), escape(units[m]["name"]),
-				" Arma especial." if m in special else "", base, name))
+				"Reforço: o %s passa a acompanhar o esquadrão selecionado (não vem com ele)." % escape(units[m]["name"].lower()) if is_drone(units[m]) and s["members"][0][0] != m
+				else "Reforço: mais um soldado para o esquadrão selecionado." + (" Arma especial." if m in special else ""), base, name))
 		# hq e barracks como antes; outro prédio (cavalaria no Comando
 		# Mecanizado) treina o esquadrão ele mesmo
 		trains.setdefault(s["at"] if s["at"] not in ("hq",) else "hq", []).append(base + name)
@@ -340,6 +350,10 @@ def gen_units(civ, f):
 		ident = tier_req(v["tier"])
 		if name in f["relic"]:
 			extra += "  <TrainingRestrictions>\n    <Category>Relic</Category>\n  </TrainingRestrictions>\n"
+		elif is_drone(u):
+			# Crânio servidor / drone de combate avulso: no máximo DRONE_LIMIT
+			# (os que acompanham as esquadras não contam).
+			extra += "  <TrainingRestrictions>\n    <Category>Drone</Category>\n  </TrainingRestrictions>\n"
 		if v.get("garrison"):
 			# Transporte (Rhino): leva a infantaria (gen_civs.garrison).
 			extra += G["garrison"](v["garrison"])
@@ -485,8 +499,9 @@ def box(model):
 
 def struct_icon(civ, f, model):
 	if model in f.get("structures", {}).values():
-		# Retrato de tools/models/render_icons.py.
-		rel = "structures/%s/%s.png" % (civ, model)
+		# Retrato de tools/models/render_icons.py. Os capítulos dos Space
+		# Marines (chapters.py) usam os retratos padrão da facção de origem.
+		rel = "structures/%s/%s.png" % (f.get("parent", civ), model)
 		if os.path.isfile(os.path.join(MOD, "art/textures/ui/session/portraits", rel)):
 			return rel
 		return "emblems/emblem_%s.png" % civ
@@ -515,6 +530,84 @@ def tower_attack(name, rng, repeat, ammo, snd, arrows, vs=None, minr=0, splash=N
 	text = text.replace("      <MaxRange>", "      <Origin>\n        <X>0</X>\n        <Y>4</Y>\n        <Z>0</Z>\n      </Origin>\n      <MaxRange>", 1)
 	return ('  <Attack>\n%s  </Attack>\n  <BuildingAI>\n    <DefaultArrowCount>%d</DefaultArrowCount>\n    <MaxArrowCount>%d</MaxArrowCount>\n    <GarrisonArrowMultiplier>1</GarrisonArrowMultiplier>\n    <GarrisonArrowClasses>Infantry</GarrisonArrowClasses>\n  </BuildingAI>\n'
 		"  <Sound>\n    <SoundGroups>\n      <attack_ranged>%s</attack_ranged>\n    </SoundGroups>\n  </Sound>\n") % (text, arrows[0], arrows[1], F.SND[snd])
+
+
+GUN_ACTOR = XML + "%s<!-- %s: a arma, que gira sobre a base. -->\n<actor version=\"1\">\n\t<castshadow/>\n\t<group>\n\t\t<variant frequency=\"1\" name=\"Base\">\n\t\t\t<mesh>%s</mesh>\n\t\t\t<textures>\n%s\t\t\t</textures>\n\t\t</variant>\n\t</group>\n\t<group>\n\t\t<variant frequency=\"1\" name=\"alive\"/>\n\t\t<variant name=\"death\">\n\t\t\t<props>\n\t\t\t\t<prop actor=\"particle/destruction_smoke_small.xml\" attachpoint=\"root\"/>\n\t\t\t</props>\n\t\t</variant>\n\t</group>\n\t<material>%s</material>\n</actor>\n"
+
+
+def turret_gun(civ, f, model):
+	"""Torre com a arma separada da base (tools/models/tripo_structures.py
+	GUNS): a base não atira; a arma é uma entidade de torreta (TurretHolder,
+	padrão das torres dos veículos) que gira na direção do alvo e volta para a
+	frente sem alvo (TurretRest). Não pode ser alvo (sem Resistance): quem
+	ataca, ataca a base, e ela morre junto."""
+	g = REPORT[model + "_gun"]
+	m = g["mount"]
+	am, sn, _, _ = TURRETS[F.base(civ)]
+	# Mesmo dano por segundo das duas flechas da torre antiga, num tiro só
+	# (as flechas extras dos Imperial Fists viram cadência).
+	repeat = int(round(300 / f.get("turret_arrows", 1.0)))
+	r = F.R("Bólter pesado", 70, repeat, ammo=am, snd=sn, pref="Human", Pierce=12, Crush=2)
+	text = re.sub(r'<LaunchPoint y="[0-9.]+"/>', '<LaunchPoint y="%.1f"/>' % (0.45 * (g["max"][2] - g["min"][2])), ranged_xml(r))
+	text = text.replace('<PreferredClasses datatype="tokens">', '<PreferredClasses datatype="tokens" replace="">')
+	actor = "structures/dow/%s/turret_gun.xml" % civ
+	write("art/actors/" + actor, GUN_ACTOR % (HEADER, escape(f["names"]["turret"]), g["mesh"], *struct_textures(g, g["texture"])))
+	write("simulation/templates/structures/%s/turret_gun.xml" % civ, XML + HEADER + """<!-- Arma da %s (gira sobre a base; a base é structures/%s/turret). -->
+<Entity parent="template_unit_vehicle_turret">
+  <Attack>
+%s  </Attack>
+  <Cost>
+    <Population>0</Population>
+    <Resources replace="">
+      <requisition>0</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>900</Max>
+  </Health>
+  <Identity>
+    <Civ>%s</Civ>
+    <GenericName>%s</GenericName>
+    <SpecificName>%s</SpecificName>
+    <Classes datatype="tokens" replace="">DowTurretGun</Classes>
+    <VisibleClasses datatype="tokens" replace=""/>
+  </Identity>
+  <Position>
+    <TurnRate>4.0</TurnRate>
+  </Position>
+  <Resistance disable=""/>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>%s</attack_ranged>
+    </SoundGroups>
+  </Sound>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>%s</Actor>
+  </VisualActor>
+</Entity>
+""" % (escape(f["names"]["turret"]), civ, text, civ, escape(f["names"]["turret"]), escape(f["names"]["turret"]), F.SND[sn], actor))
+	return """  <Attack disable=""/>
+  <BuildingAI disable=""/>
+  <GarrisonHolder disable=""/>
+  <TurretHolder>
+    <TurretPoints>
+      <Gun>
+        <!-- X = lado, Y = altura, Z = frente: "mount" do relatório (X = -x, Y = z, Z = -y). -->
+        <X>%.2f</X>
+        <Y>%.2f</Y>
+        <Z>%.2f</Z>
+        <Template>structures/%s/turret_gun</Template>
+        <Angle>0</Angle>
+        <Ejectable>false</Ejectable>
+      </Gun>
+    </TurretPoints>
+  </TurretHolder>
+  <Upgrade disable=""/>
+""" % (-m[0] + 0.0, m[2], -m[1] + 0.0, civ)
 
 
 TURRETS = {
@@ -649,6 +742,8 @@ def gen_structures(civ, f, trains):
 			classes += ["DowTierBuilding"]
 			am, sn, _, _ = TURRETS[F.base(civ)]
 			extra += tower_attack("Big shootas", 65, 700, am, sn, arrows(f, 2, 4), Pierce=10, Crush=2) + '  <GarrisonHolder>\n    <Max>3</Max>\n  </GarrisonHolder>\n  <Upgrade disable=""/>\n'
+		elif role == "turret" and model + "_gun" in REPORT:
+			extra += turret_gun(civ, f, model)
 		elif role == "turret":
 			am, sn, _, _ = TURRETS[F.base(civ)]
 			extra += tower_attack("Arma pesada", 70, 600, am, sn, arrows(f, 2, 4), Pierce=12, Crush=2) + '  <GarrisonHolder>\n    <Max>2</Max>\n  </GarrisonHolder>\n  <Upgrade disable=""/>\n'
@@ -784,6 +879,10 @@ def civ_json(civ, f):
 	write("simulation/data/civs/%s.json" % civ, json.dumps(data, indent="\t", ensure_ascii=False) + "\n")
 
 
+# Crânios servidores / drones de combate avulsos por jogador (categoria Drone).
+DRONE_LIMIT = 6
+
+
 def player(civ, f):
 	write("simulation/templates/special/players/%s.xml" % civ, XML + HEADER + '''<!-- %s: sem casas; Requisição dos pontos estratégicos e do QG, Energia dos geradores. -->
 <Entity parent="template_player">
@@ -793,6 +892,7 @@ def player(civ, f):
       <Field>4</Field>
       <Reactor>2</Reactor>
       <Relic>1</Relic>
+      <Drone>%d</Drone>
     </Limits>
     <LimitChangers>
       <Field>
@@ -819,7 +919,7 @@ def player(civ, f):
     <Icon>emblems/emblem_%s.png</Icon>
   </Identity>
 </Entity>
-''' % (escape(f["name"]), civ, escape(f["name"]), escape(f["history"]), civ))
+''' % (escape(f["name"]), DRONE_LIMIT, civ, escape(f["name"]), escape(f["history"]), civ))
 	write("simulation/templates/special/rallypoints/%s.xml" % civ, XML + HEADER +
 		'<Entity parent="special/rallypoint">\n  <Identity>\n    <Civ>%s</Civ>\n  </Identity>\n</Entity>\n' % civ)
 
@@ -880,8 +980,8 @@ def battle_catalog():
 		f = F.FACTIONS[civ]
 		rows = [{"Template": "units/%s/%s" % (civ, n), "Category": "infantry", "Cost": 60 + s["cost"][0] // 3, "Max": 8}
 			for n, s in f["squads"].items()]
-		rows += [{"Template": "units/%s/%s" % (civ, n), "Category": "armor", "Cost": 120 + v["cost"][0] // 3, "Max": 4}
-			for n, v in f["vehicles"].items()]
+		rows += [{"Template": "units/%s/%s" % (civ, n), "Category": "infantry" if f["units"][v["unit"]]["kind"] == "infantry" else "armor",
+			"Cost": 120 + v["cost"][0] // 3, "Max": 4} for n, v in f["vehicles"].items()]
 		civs[civ] = rows
 	data["Civs"] = civs
 	write("simulation/data/battle_mode/army_catalog.json", json.dumps(data, indent="\t", ensure_ascii=False) + "\n")
@@ -897,11 +997,13 @@ def grid_data():
 			"builder": f["units"][f["builder"]]["name"], "mode": f["mode"],
 			"squads": [s["name"] for s in f["squads"].values()]})
 		if f.get("chapter"):
-			# Capítulos dos Space Marines (tools/dow/chapters.py): só a civ de origem
-			# aparece na grade; a ficha dela mostra a fileira de capítulos.
-			c = F.CHAPTERS.CHAPTERS.get(f["chapter"])
-			out[-1].update(parent=f.get("parent"), chapter=c["name"] if c else "Ultramarines",
-				primarch=f.get("primarch", "Roboute Guilliman"))
+			# Capítulos dos Space Marines (tools/dow/chapters.py) e Legiões do Caos
+			# (tools/dow/legions.py): só a civ de origem aparece na grade; a
+			# ficha dela mostra a fileira de subfacções.
+			sub = F.sub_module(civ)
+			c = sub.CHAPTERS.get(f["chapter"])
+			out[-1].update(parent=f.get("parent"), chapter=c["name"] if c else sub.BASE_NAME,
+				primarch=f.get("primarch", sub.BASE_LEADER), family=sub.FAMILY, subLabel=sub.LABEL, leaderLabel=sub.LEADER_LABEL)
 	write("gui/dow_civs/factions.json", json.dumps(out, indent="\t", ensure_ascii=False) + "\n")
 
 
@@ -933,6 +1035,8 @@ def main():
 	hide_base_civs()
 	# Capítulos dos Space Marines: texturas, actors e emblemas (tools/dow/chapters.py).
 	F.CHAPTERS.assets(write)
+	# Legiões do Caos: o mesmo (tools/dow/legions.py).
+	F.LEGIONS.assets(write)
 	for civ in F.ORDER:
 		f = F.FACTIONS[civ]
 		emblem(civ, f)
@@ -949,6 +1053,8 @@ def main():
 		G["minimap_circle"](civ, tint)
 		G["waypoint_flag"](civ, tint)
 		print(civ, "ok")
+	# Mecânicas do Mars Wars / Modern Wars (tools/dow/mechanics.py).
+	mechanics.apply(write)
 	battle_catalog()
 	grid_data()
 	print("arquivos gravados:", len(written))
@@ -956,6 +1062,9 @@ def main():
 	# acabaram de ser escritos com as variantes originais).
 	import subprocess
 	subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "animation", "retarget_actors.py")], check=True)
+	# grid_data() grava gui/dow_civs/factions.json sem a arte do seletor (card,
+	# hero, roster); sem o gen_ui depois, o seletor mostra "ui/undefined".
+	subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen_ui.py")], check=True)
 
 
 if __name__ == "__main__":

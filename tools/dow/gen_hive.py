@@ -116,7 +116,28 @@ PIECES = {
 	"hive_statue": ("Estátua do Santo", "box", {}),
 	"hive_kiosk": ("Guarita", "box", {}),
 	"hive_pump": ("Estação de bombas", "box", {"props": ["particle/smoke_small_light.xml"]}),
+	# hive_city estructures.zip e hivecity_street decorações.zip (2026-12-17)
+	"hive_hab_bastion": ("Bastião habitacional", "box", {}),
+	"hive_manufactorum": ("Manufatório", "box", {"props": ["particle/smoke_small_light.xml"]}),
+	"hive_tower_block": ("Bloco-torre", "box", {}),
+	"hive_warehouse": ("Armazém da colmeia", "box", {}),
+	"hive_bastion_deck": ("Plataforma fortificada", "box", {}),
+	"hive_cathedral": ("Catedral da colmeia", "box", {}),
+	"hive_planter": ("Canteiro gótico", "box", {}),
+	"hive_shrine": ("Santuário", "box", {}),
+	"hive_gatepost": ("Portão de pilares", ("pillars", 6.0), {}),
+	"hive_lamppost": ("Poste de lanternas", "none", {}),
+	"hive_obelisk": ("Obelisco imperial", "box", {}),
+	"hive_marine_statue": ("Estátua do Astartes", "box", {}),
 }
+
+
+def textures(e):
+	"""Cor, e com o acabamento das estruturas Tripo (tools/models/tripo_kits.py) também relevo, especular e AO."""
+	tex = [(e["texture"], "baseTex")]
+	if "ao" in e:
+		tex += [(e["norm"], "normTex"), (e["spec"], "specTex"), (e["ao"], "aoTex")]
+	return "".join('\t\t\t\t<texture file="%s" name="%s"/>\n' % t for t in tex)
 
 
 def box(name):
@@ -140,13 +161,12 @@ def pieces():
 		<variant frequency="1" name="Base">
 			<mesh>%s</mesh>%s
 			<textures>
-				<texture file="%s" name="baseTex"/>
-			</textures>
+%s			</textures>
 		</variant>
 	</group>
-	<material>default.xml</material>
+	<material>%s</material>
 </actor>
-""" % (MARK, title, e["kit"], e["mesh"], props, e["texture"]))
+""" % (MARK, title, e["kit"], e["mesh"], props, textures(e), "no_trans_ao_parallax_spec.xml" if "ao" in e else "default.xml"))
 		if block == "none":
 			obstruction = '  <Obstruction disable=""/>\n'
 		elif block == "box":
@@ -212,6 +232,8 @@ PLAN = {
 	# marcos fixos: [peça, x, y, giro em graus (0 = frente para o norte)]
 	"landmarks": [
 		["hive_statue", 0.5, 0.37, 180],
+		["hive_marine_statue", 0.44, 0.63, 0], ["hive_marine_statue", 0.56, 0.63, 0],
+		["hive_obelisk", 0.44, 0.37, 180], ["hive_obelisk", 0.56, 0.37, 180], ["hive_shrine", 0.5, 0.63, 0],
 		["hive_gate", 0.285, 0.285, 0], ["hive_gate", 0.715, 0.285, 0],
 		["hive_gate", 0.285, 0.715, 0], ["hive_gate", 0.715, 0.715, 0],
 		["hive_pipe_bridge", 0.075, 0.36, 0], ["hive_pipe_bridge", 0.925, 0.36, 0],
@@ -219,24 +241,29 @@ PLAN = {
 	],
 	# fachadas ao longo das ruas: [rua ou zona, estilo]
 	"facades": {
-		"gothic": ["hive_townhouse", "hive_townhouse", "hive_chapel_ruin", "hive_kiosk", "hive_wall"],
-		"industrial": ["hive_pump", "gaia/w40k/imperial_reactor", "gaia/w40k/imperial_generator", "hive_cogitator", "hive_pump", "hive_boxcar"],
-		"yard": ["hive_kiosk", "hive_boxcar", "hive_pump", "hive_townhouse"],
-		"ruin": ["hive_chapel_ruin", "hive_rubble", "hive_wall", "hive_rubble", "hive_townhouse"],
+		"gothic": ["hive_townhouse", "hive_townhouse", "hive_chapel_ruin", "hive_kiosk", "hive_wall", "hive_hab_bastion", "hive_cathedral",
+			"hive_tower_block", "hive_planter", "hive_gatepost"],
+		"industrial": ["hive_pump", "gaia/w40k/imperial_reactor", "gaia/w40k/imperial_generator", "hive_cogitator", "hive_pump", "hive_boxcar",
+			"hive_manufactorum", "hive_warehouse", "hive_tower_block"],
+		"yard": ["hive_kiosk", "hive_boxcar", "hive_pump", "hive_townhouse", "hive_warehouse", "hive_bastion_deck"],
+		"ruin": ["hive_chapel_ruin", "hive_rubble", "hive_wall", "hive_rubble", "hive_townhouse", "hive_bastion_deck"],
 	},
 	# faixas da cidade e o estilo das fachadas de cada uma: [y0, y1, estilo]
 	"bands": [[0.0, 0.13, "gothic"], [0.27, 0.46, "gothic"], [0.58, 0.73, "industrial"], [0.87, 1.0, "industrial"]],
 	# miolo dos quarteirões: grade de prédios (célula em tiles, chance de pátio vazio)
 	"interior": {
 		"cell": 10, "courtyard": 0.4,
-		"gothic": ["hive_townhouse", "hive_townhouse", "hive_chapel_ruin", "hive_wall", "hive_townhouse"],
-		"industrial": ["hive_pump", "gaia/w40k/imperial_reactor", "gaia/w40k/imperial_generator", "hive_townhouse", "hive_wall"],
-		"ruin": ["hive_chapel_ruin", "hive_rubble", "hive_wall", "hive_townhouse"],
+		"gothic": ["hive_townhouse", "hive_townhouse", "hive_chapel_ruin", "hive_wall", "hive_townhouse", "hive_hab_bastion", "hive_cathedral",
+			"hive_tower_block", "hive_bastion_deck"],
+		"industrial": ["hive_pump", "gaia/w40k/imperial_reactor", "gaia/w40k/imperial_generator", "hive_townhouse", "hive_wall",
+			"hive_manufactorum", "hive_warehouse", "hive_tower_block"],
+		"ruin": ["hive_chapel_ruin", "hive_rubble", "hive_wall", "hive_townhouse", "hive_bastion_deck"],
 	},
 	"clutter": {
-		"gothic": ["hive_rubble", "hive_barrel", "hive_crate", "hive_sandbags", "hive_cogitator"],
+		"gothic": ["hive_rubble", "hive_barrel", "hive_crate", "hive_sandbags", "hive_cogitator", "hive_lamppost", "hive_planter",
+			"hive_obelisk", "hive_shrine"],
 		"industrial": ["hive_barrel", "hive_barrel", "hive_crate", "hive_cogitator", "hive_pump", "hive_barrier"],
-		"yard": ["hive_crate", "hive_crate", "hive_barrel", "hive_barrier", "hive_cogitator", "hive_flatcar"],
+		"yard": ["hive_crate", "hive_crate", "hive_barrel", "hive_barrier", "hive_cogitator", "hive_flatcar", "hive_lamppost"],
 		"ruin": ["hive_rubble", "hive_rubble", "hive_sandbags", "hive_barrel"],
 	},
 }

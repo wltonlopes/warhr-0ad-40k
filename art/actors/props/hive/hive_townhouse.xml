@@ -8,8 +8,11 @@
 			<mesh>props/hive/hive_townhouse.dae</mesh>
 			<textures>
 				<texture file="props/hive/gothic_ruins.png" name="baseTex"/>
+				<texture file="props/hive/gothic_ruins_norm.png" name="normTex"/>
+				<texture file="props/hive/gothic_ruins_spec.png" name="specTex"/>
+				<texture file="props/hive/ao/hive_townhouse.png" name="aoTex"/>
 			</textures>
 		</variant>
 	</group>
-	<material>default.xml</material>
+	<material>no_trans_ao_parallax_spec.xml</material>
 </actor>

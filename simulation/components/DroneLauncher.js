@@ -29,7 +29,10 @@ DroneLauncher.prototype.Schema =
 		"<element name='MaxActive' a:help='Most drones launched by this unit that can be alive at the same time.'><data type='positiveInteger'/></element>" +
 	"</optional>" +
 	"<element name='LaunchInterval' a:help='Milliseconds between two drones of the same swarm.'><data type='nonNegativeInteger'/></element>" +
-	"<element name='Prone' a:help='Tilt the whole body forward to lie on the ground, for actors without a prone animation.'><data type='boolean'/></element>";
+	"<element name='Prone' a:help='Tilt the whole body forward to lie on the ground, for actors without a prone animation.'><data type='boolean'/></element>" +
+	"<optional>" +
+		"<element name='Supplement' a:help='warhr: launch drones and still fire the normal ranged attack.'><data type='boolean'/></element>" +
+	"</optional>";
 
 /** Inclinação do corpo deitado (radianos) e altura para não afundar no chão. */
 DroneLauncher.prototype.PRONE_ANGLE = -1.45;
@@ -56,6 +59,12 @@ DroneLauncher.prototype.ApplyPose = function()
 	const prone = this.template.Prone == "true";
 	cmpPosition.SetXZRotation(prone ? this.PRONE_ANGLE : 0, 0);
 	cmpPosition.SetHeightOffset(prone ? this.PRONE_HEIGHT : 0);
+};
+
+/** warhr: os drones vêm além do tiro normal (Crisis, Comandante Tau). */
+DroneLauncher.prototype.IsSupplement = function()
+{
+	return this.template.Supplement == "true";
 };
 
 DroneLauncher.prototype.GetCount = function()

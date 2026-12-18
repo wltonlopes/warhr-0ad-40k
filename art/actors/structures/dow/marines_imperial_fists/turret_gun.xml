@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Torre de Bólter Pesado: a arma, que gira sobre a base. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>structural/marines/heavy_bolter_turret_gun.dae</mesh>
+			<textures>
+				<texture file="structural/marines/heavy_bolter_turret.png" name="baseTex"/>
+				<texture file="structural/marines/heavy_bolter_turret_norm.png" name="normTex"/>
+				<texture file="structural/marines/heavy_bolter_turret_spec.png" name="specTex"/>
+				<texture file="structural/marines/ao/heavy_bolter_turret_gun.png" name="aoTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="alive"/>
+		<variant name="death">
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans_ao_parallax_spec.xml</material>
+</actor>

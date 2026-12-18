@@ -3,10 +3,10 @@
 <!-- Esquadrão: Esquadra de Escoteiros -->
 <Entity parent="dow_squad|units/marines_imperial_fists/scout">
   <Cost>
-    <Population>6</Population>
+    <Population>7</Population>
     <BuildTime>25</BuildTime>
     <Resources replace="">
-      <requisition>180</requisition>
+      <requisition>200</requisition>
       <energy>20</energy>
     </Resources>
   </Cost>
@@ -14,17 +14,17 @@
     <Role>skirmisher</Role>
     <Columns>4</Columns>
     <Spacing>5.0</Spacing>
-    <MemberTemplates>units/marines_imperial_fists/member_scout:4</MemberTemplates>
-    <InitialMembers>2</InitialMembers>
+    <MemberTemplates>units/marines_imperial_fists/member_scout:4 units/marines_imperial_fists/member_servo_skull:1</MemberTemplates>
+    <InitialMembers>3</InitialMembers>
     <ReinforceAnywhere/>
   </BattalionLeader>
   <Trainer>
-    <Entities datatype="tokens" replace="">units/marines_imperial_fists/member_scout</Entities>
+    <Entities datatype="tokens" replace="">units/marines_imperial_fists/member_scout units/marines_imperial_fists/member_servo_skull</Entities>
   </Trainer>
   <Identity>
     <GenericName>Esquadra de Escoteiros</GenericName>
     <SpecificName>Imperial Fists</SpecificName>
-    <Tooltip>Neófitos com fuzis de precisão: veem longe e abatem a infantaria antes que ela chegue. Cresce até cinco. Começa com 3, cresce até 5: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Tooltip>Neófitos com fuzis de precisão: veem longe e abatem a infantaria antes que ela chegue. Cresce até cinco escoteiros; um crânio servidor pode ser comprado como reforço. Começa com 4, cresce até 6: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
     <Icon>units/marines/marines_scout_t.png</Icon>
     <SelectionGroupName/>
     <Requirements disable=""/>

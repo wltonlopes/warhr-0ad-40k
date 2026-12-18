@@ -31,7 +31,7 @@
     <GenericName>Culto da Máquina</GenericName>
     <SpecificName>Space Wolves</SpecificName>
     <Tooltip>Treina veículos e andadores.</Tooltip>
-    <Icon>emblems/emblem_marines_space_wolves.png</Icon>
+    <Icon>structures/marines/marines_machine_cult.png</Icon>
     <Classes datatype="tokens">DowStable</Classes>
     <Requirements disable=""/>
   </Identity>

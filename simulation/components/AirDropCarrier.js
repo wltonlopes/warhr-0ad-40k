@@ -133,6 +133,15 @@ AirDropCarrier.prototype.CheckAirDefense = function(position)
  */
 AirDropCarrier.prototype.ShotDown = function()
 {
+	const cmpAirDefense = Engine.QueryInterface(this.interception.airDefense, IID_AirDefense);
+	// O interceptador pode errar, ser despistado por flares ou a aeronave
+	// pode aguentar o acerto (AirSupportManager.ResolveInterception).
+	if (Engine.QueryInterface(SYSTEM_ENTITY, IID_AirSupportManager).ResolveInterception(this.missionId,
+		cmpAirDefense ? cmpAirDefense.GetAccuracy() : 0.55, this.GetWorldPosition(this.travelled)) != "destroyed")
+	{
+		this.interception = null;
+		return;
+	}
 	Engine.QueryInterface(SYSTEM_ENTITY, IID_AirSupportManager).MissionIntercepted(
 		this.missionId, this.interception.airDefense, this.GetWorldPosition(this.travelled));
 	this.FinishMission();

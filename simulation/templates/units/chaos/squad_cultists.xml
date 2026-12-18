@@ -25,7 +25,7 @@
     <GenericName>Bando de Cultistas</GenericName>
     <SpecificName>Caos</SpecificName>
     <Tooltip>Fanáticos baratos com fuzis laser roubados. Cresce até dez. Começa com 5, cresce até 9: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
-    <Icon>w40k/chaos/r0c0.png</Icon>
+    <Icon>units/chaos/chaos_warrior_t.png</Icon>
     <SelectionGroupName/>
     <Requirements disable=""/>
   </Identity>

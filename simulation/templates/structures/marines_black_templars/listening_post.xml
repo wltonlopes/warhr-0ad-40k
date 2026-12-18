@@ -46,7 +46,7 @@
     <Civ>marines_black_templars</Civ>
     <GenericName>Posto de Escuta</GenericName>
     <SpecificName>Black Templars</SpecificName>
-    <Icon>emblems/emblem_marines_black_templars.png</Icon>
+    <Icon>structures/marines/marines_listerning_post.png</Icon>
   </Identity>
   <VisualActor>
     <Actor>structures/dow/marines_black_templars/listening_post.xml</Actor>

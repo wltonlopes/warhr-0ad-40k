@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Obliterador (de units/tripo/chaos/obliterator.xml) -->
+<!-- Thousand Sons: cores da Legião (tools/dow/legions.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/chaos_obliterator_t/assault_rifle/relax_1.xml">
+			<mesh>skeletal/chaos/chaos_obliterator_t.dae</mesh>
+			<textures>
+				<texture file="legions/thousand_sons/chaos_obliterator_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/chaos_obliterator_t/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/chaos_obliterator_t/attack_capture.xml"/>
+		<variant file="biped/rt/chaos_obliterator_t/build.xml"/>
+		<variant file="biped/rt/chaos_obliterator_t/death_infantry.xml"/>
+		<variant file="biped/rt/chaos_obliterator_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

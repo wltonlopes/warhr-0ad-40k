@@ -44,6 +44,7 @@
       units/marines/squad_assault
       units/marines/squad_scouts
       units/marines/squad_terminator
+      units/marines/servo_skull_solo
       units/marines/hero_chaplain
       units/marines/hero_librarian
     </Entities>

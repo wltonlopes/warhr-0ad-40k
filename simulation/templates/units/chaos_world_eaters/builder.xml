@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Herege: Escravo que abre as fendas por onde as estruturas chegam. -->
+<Entity parent="template_unit_support_civilian">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Pistola laser</AttackName>
+      <Damage>
+        <Pierce>6</Pierce>
+      </Damage>
+      <MaxRange>40</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/las_bolt.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>260</Speed>
+        <Spread>1.8</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>15</BuildTime>
+    <Resources replace="">
+      <requisition>60</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Builder>
+    <Rate>1.0</Rate>
+    <Entities datatype="tokens" replace="">
+      structures/chaos_world_eaters/hq
+      structures/chaos_world_eaters/barracks
+      structures/chaos_world_eaters/generator
+      structures/chaos_world_eaters/thermo
+      structures/chaos_world_eaters/armory
+      structures/chaos_world_eaters/stable
+      structures/chaos_world_eaters/arsenal
+      structures/chaos_world_eaters/turret
+      structures/chaos_world_eaters/fortress
+    </Entities>
+  </Builder>
+  <TrainingRestrictions>
+    <Category>Worker</Category>
+  </TrainingRestrictions>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>160</Max>
+  </Health>
+  <Identity>
+    <Civ>chaos_world_eaters</Civ>
+    <GenericName>Herege</GenericName>
+    <SpecificName>World Eaters</SpecificName>
+    <Tooltip>Escravo que abre as fendas por onde as estruturas chegam.</Tooltip>
+    <Icon>units/chaos/chaos_heretic_t.png</Icon>
+    <Classes datatype="tokens">Worker DowBuilder</Classes>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>2</Hack>
+        <Pierce>3</Pierce>
+        <Crush>1</Crush>
+        <Fire>1</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/cultist/select.xml</select>
+      <order_walk>voice/w40k/cultist/walk.xml</order_walk>
+      <order_garrison>voice/w40k/cultist/walk.xml</order_garrison>
+      <order_attack>voice/w40k/cultist/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/cultist/attack.xml</order_attack_move>
+      <order_build>voice/w40k/cultist/build.xml</order_build>
+      <order_repair>voice/w40k/cultist/build.xml</order_repair>
+      <attack_ranged>attack/weapon/w40k/lasgun.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>9.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <ResourceGatherer disable=""/>
+  <VisualActor>
+    <Actor>units/w40k/chaos/heretic.xml</Actor>
+  </VisualActor>
+</Entity>

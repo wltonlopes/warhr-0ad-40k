@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Forja de Máquinas -->
+<!-- Fosso Mecânico -->
 <actor version="1">
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
-			<mesh>structural/chaos/chaos_stable.dae</mesh>
+			<mesh>structural/chaos/mechanical_pit.dae</mesh>
 			<textures>
-				<texture file="structural/chaos/chaos_stable.png" name="baseTex"/>
+				<texture file="structural/chaos/mechanical_pit.png" name="baseTex"/>
+				<texture file="structural/chaos/mechanical_pit_norm.png" name="normTex"/>
+				<texture file="structural/chaos/mechanical_pit_spec.png" name="specTex"/>
+				<texture file="structural/chaos/ao/mechanical_pit.png" name="aoTex"/>
 			</textures>
 		</variant>
 	</group>
@@ -21,5 +24,5 @@
 			</props>
 		</variant>
 	</group>
-	<material>player_trans.xml</material>
+	<material>player_trans_ao_parallax_spec.xml</material>
 </actor>

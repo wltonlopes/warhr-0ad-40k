@@ -46,7 +46,7 @@
     <Civ>marines_salamanders</Civ>
     <GenericName>Posto de Escuta</GenericName>
     <SpecificName>Salamanders</SpecificName>
-    <Icon>emblems/emblem_marines_salamanders.png</Icon>
+    <Icon>structures/marines/marines_listerning_post.png</Icon>
   </Identity>
   <VisualActor>
     <Actor>structures/dow/marines_salamanders/listening_post.xml</Actor>

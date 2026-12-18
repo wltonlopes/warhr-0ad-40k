@@ -19,7 +19,7 @@ const SHOWCASE = {
 		"units": ["builder", "member_swooping_hawk", "member_warp_spider", "member_swooping_hawk", "member_harlequin", "member_fire_dragon", "falcon", "brightlance_grav", "aircraft_nightwing"],
 	},
 	"orks": {
-		"units": ["member_boy", "member_shoota", "member_nob", "member_meganob", "killa_kan", "wartrak", "looted_wagon", "aircraft_fighta_bommer"],
+		"units": ["hero_warboss", "member_boy", "member_shoota", "member_meganob", "killa_kan", "wartrak", "looted_wagon", "aircraft_fighta_bommer"],
 	},
 	"chaos": {
 		"units": ["member_havoc", "member_possessed", "member_horror", "member_obliterator", "hero_lord", "hero_sorcerer", "hero_daemon_prince", "bloodthirster", "defiler", "chaos_predator", "chaos_rhino", "aircraft_hell_talon"],

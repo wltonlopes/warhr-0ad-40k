@@ -56,7 +56,8 @@ Trigger.prototype.AITestCensus = function(data)
 			" | tecnologias: " + (techs.join(", ") || "-") +
 			" | suportes: " + (Object.keys(used).map(type => type + " x" + used[type]).join(", ") || "-") +
 			" | ondas " + (cmpManager && cmpManager.players[player] && cmpManager.players[player].waves || 0) +
-			" | " + this.AITestIncome(player));
+			" | " + this.AITestIncome(player) +
+			" | mecânicas: " + uneval(Engine.QueryInterface(SYSTEM_ENTITY, IID_FactionMechanics)?.GetStats?.(player) || {}));
 	}
 	if (minutes >= data.until)
 		warn("[aitest] fim");

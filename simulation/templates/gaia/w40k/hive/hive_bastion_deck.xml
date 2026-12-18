@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="30.0" depth="25.8"/>
+    <Height>14.9</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Plataforma fortificada</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="27.0" depth="23.2"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_bastion_deck.xml</Actor>
+  </VisualActor>
+</Entity>

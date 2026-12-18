@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Havoc (de units/tripo/chaos/havoc.xml) -->
+<!-- Word Bearers: cores da Legião (tools/dow/legions.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/chaos_marine_t/assault_rifle/relax_1.xml">
+			<mesh>skeletal/chaos/chaos_marine_t.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_chaos_missile_launcher.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="legions/word_bearers/chaos_marine_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/chaos_marine_t/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/chaos_marine_t/attack_melee_chainsword_chaos.xml"/>
+		<variant file="biped/rt/chaos_marine_t/attack_capture.xml"/>
+		<variant file="biped/rt/chaos_marine_t/build.xml"/>
+		<variant file="biped/rt/chaos_marine_t/death_infantry.xml"/>
+		<variant file="biped/rt/chaos_marine_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

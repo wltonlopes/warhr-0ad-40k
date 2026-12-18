@@ -38,7 +38,7 @@ function playerCiv(data)
 	return undefined;
 }
 
-/** Capítulo dos Space Marines (tools/dow/chapters.py): nome e emblema dele, arte e frases dos Ultramarines. */
+/** Capítulo dos Space Marines ou Legião do Caos (tools/dow/chapters.py, legions.py): nome e emblema dele, arte e frases da facção-mãe. */
 function chapterOf(civ)
 {
 	const factions = Engine.ReadJSONFile("gui/dow_civs/factions.json") || [];
@@ -54,7 +54,7 @@ function showArt(civ)
 		if (g_Loading.hasArt)
 		{
 			Engine.GetGUIObjectByName("artEmblem").sprite = "stretched:dow/atlas/banner_" + civ + ".png";
-			Engine.GetGUIObjectByName("artFaction").caption = "Space Marines: " + chapter.chapter;
+			Engine.GetGUIObjectByName("artFaction").caption = chapter.family + ": " + chapter.chapter;
 		}
 		return;
 	}

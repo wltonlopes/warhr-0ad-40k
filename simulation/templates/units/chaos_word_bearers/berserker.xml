@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Berserker de Khorne: Corre atirando com a pistola bolt e chega no machado-serra. -->
+<Entity parent="template_unit_champion_infantry_swordsman">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Pistola bolt</AttackName>
+      <Damage>
+        <Pierce>14</Pierce>
+        <Crush>4</Crush>
+      </Damage>
+      <MaxRange>35</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>260</Speed>
+        <Spread>1.6</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Machado-serra</AttackName>
+      <Damage>
+        <Hack>55</Hack>
+        <Pierce>8</Pierce>
+      </Damage>
+      <MaxRange>4.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>900</RepeatTime>
+    </Melee>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>480</Max>
+  </Health>
+  <Identity>
+    <Civ>chaos_word_bearers</Civ>
+    <GenericName>Berserker de Khorne</GenericName>
+    <SpecificName>Word Bearers</SpecificName>
+    <Tooltip>Corre atirando com a pistola bolt e chega no machado-serra.</Tooltip>
+    <Icon>w40k/khorne/r0c1.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>12</Hack>
+        <Pierce>14</Pierce>
+        <Crush>8</Crush>
+        <Fire>8</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/berserker/select.xml</select>
+      <order_walk>voice/w40k/berserker/walk.xml</order_walk>
+      <order_garrison>voice/w40k/berserker/walk.xml</order_garrison>
+      <order_attack>voice/w40k/berserker/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/berserker/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/machine_gun.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>13.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <ChargeFire>
+    <RepeatTime>1000</RepeatTime>
+    <MinRange>8</MinRange>
+  </ChargeFire>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/legions/word_bearers/berserker.xml</Actor>
+  </VisualActor>
+</Entity>

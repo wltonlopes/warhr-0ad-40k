@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<!-- Poste de lanternas: modelo Tripo3D do usuário (kit hive_street, tools/models/tripo_kits.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/hive/hive_lamppost.dae</mesh>
+			<textures>
+				<texture file="props/hive/hive_street.png" name="baseTex"/>
+				<texture file="props/hive/hive_street_norm.png" name="normTex"/>
+				<texture file="props/hive/hive_street_spec.png" name="specTex"/>
+				<texture file="props/hive/ao/hive_lamppost.png" name="aoTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>no_trans_ao_parallax_spec.xml</material>
+</actor>

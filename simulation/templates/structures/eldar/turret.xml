@@ -30,7 +30,7 @@
     <Civ>eldar</Civ>
     <GenericName>Plataforma de Apoio</GenericName>
     <SpecificName>Eldar</SpecificName>
-    <Tooltip>Plataforma de Apoio: plataforma antigravitacional com arma pesada contra infantaria.</Tooltip>
+    <Tooltip>Plataforma de Apoio: plataforma antigravitacional com arma pesada contra infantaria. Defesa antiaérea: pode abater bombardeiros e projéteis de bombardeio orbital inimigos num raio de 90 m.</Tooltip>
     <Icon>structures/eldar/eldar_support_plataform.png</Icon>
     <Classes datatype="tokens">DowSummoned DowTurret</Classes>
     <Requirements disable=""/>
@@ -82,6 +82,19 @@
   <StatusBars>
     <HeightOffset>6.2</HeightOffset>
   </StatusBars>
+  <AirDefense>
+    <Range>90</Range>
+    <Intercepts datatype="tokens">orbital_saturation strategic_bomber icbm nuke vehicle_airdrop parachute_bomb recon_drone recon_aircraft drone_strike</Intercepts>
+    <InterceptorActor>props/units/weapons/ammo/sam_interceptor.xml</InterceptorActor>
+    <InterceptorSpeed>140</InterceptorSpeed>
+    <LaunchHeight>8</LaunchHeight>
+    <InterceptActor>props/units/explosions/air_burst.xml</InterceptActor>
+    <InterceptActorLifetime>4</InterceptActorLifetime>
+    <Accuracy>0.45</Accuracy>
+    <Reload>3000</Reload>
+    <LaunchSound>attack/siege/ballist_attack.xml</LaunchSound>
+    <InterceptSound>attack/destruction/explode_debris.xml</InterceptSound>
+  </AirDefense>
   <VisualActor>
     <Actor>structures/dow/eldar/turret.xml</Actor>
     <FoundationActor>structures/fndn_2x2.xml</FoundationActor>

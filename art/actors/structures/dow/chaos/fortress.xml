@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Monumento da Ruína -->
+<!-- Fosso dos Demônios -->
 <actor version="1">
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
-			<mesh>structural/chaos/chaos_monument.dae</mesh>
+			<mesh>structural/chaos/daemon_pit_portal.dae</mesh>
 			<textures>
-				<texture file="structural/chaos/chaos_monument.png" name="baseTex"/>
+				<texture file="structural/chaos/daemon_pit_portal.png" name="baseTex"/>
+				<texture file="structural/chaos/daemon_pit_portal_norm.png" name="normTex"/>
+				<texture file="structural/chaos/daemon_pit_portal_spec.png" name="specTex"/>
+				<texture file="structural/chaos/ao/daemon_pit_portal.png" name="aoTex"/>
 			</textures>
 		</variant>
 	</group>
@@ -21,5 +24,5 @@
 			</props>
 		</variant>
 	</group>
-	<material>player_trans.xml</material>
+	<material>player_trans_ao_parallax_spec.xml</material>
 </actor>

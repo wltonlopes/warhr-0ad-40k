@@ -16,7 +16,9 @@ e o *_basecolor.jpg do zip):
 Os zips originais ficam em refs/props/hive/.
 
 Uso (na pasta do mod):
-  blender -b --python tools/models/tripo_kits.py -- <pasta de trabalho> [kit ...]
+  blender -b --python tools/models/tripo_kits.py -- <pasta de trabalho> [kit ...] [--piece=<peça> ...]
+  O Blender cai ao assar o AO de várias peças no mesmo processo: rode uma peça
+  por vez (--piece=), como no laço de tools/models/hive_finish.sh.
 """
 import glob
 import json
@@ -28,8 +30,15 @@ import bmesh
 from mathutils import Vector
 
 MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+# Acabamento das estruturas Tripo (o mesmo dos prédios das facções): limpeza,
+# smooth por ângulo, AO assado num segundo UV, Weighted Normal e os mapas de
+# relevo e especular do kit (tools/models/tripo_structures.py).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tripo_structures as TS  # noqa: E402
 REPORT = os.path.join(MOD, "tools", "models", "export_report.json")
 CAT = "props/hive"
+# Kits que não são do cenário da Hive City: pasta própria em art/meshes e skins.
+KIT_CAT = {"servitor_drone": "props/units/drones"}
 
 # kit (subpasta): peças de baixo para cima, (nome, ("h"|"l", metros)).
 # Escala: guarda imperial ~4,6 m no jogo, porta ~6 m, tanque ~10 m.
@@ -61,10 +70,39 @@ KITS = {
 		("hive_kiosk", ("l", 7.5)),          # guarita gótica
 		("hive_pump", ("h", 3.4)),           # estação de bombas com válvulas (45% do tamanho original, a pedido)
 	],
+	# hive_city estructures.zip (2026-12-17)
+	"hive_structures": [
+		("hive_hab_bastion", ("h", 38.0)),   # bastião administrativo (centro da colmeia), com portão e estandarte
+		("hive_manufactorum", ("l", 40.0)),  # manufatório com escadaria
+		("hive_tower_block", ("h", 26.0)),   # bloco-torre industrial
+		("hive_warehouse", ("l", 38.0)),     # armazém comprido
+		("hive_bastion_deck", ("l", 30.0)),  # plataforma fortificada com pináculos
+		("hive_cathedral", ("h", 40.0)),     # catedral gótica com vitrais acesos
+	],
+	# hivecity_street decorações.zip (2026-12-17)
+	"hive_street": [
+		("hive_planter", ("l", 9.0)),        # canteiro gótico com plantas secas
+		("hive_shrine", ("l", 9.0)),         # santuário com fonte
+		("hive_gatepost", ("l", 14.0)),      # portão de dois pilares com barra
+		("hive_lamppost", ("h", 9.0)),       # poste de duas lanternas
+		("hive_obelisk", ("h", 10.0)),        # obelisco com a águia
+		("hive_marine_statue", ("h", 14.0)),  # estátua do Astartes com escudo
+	],
+	# servitor_and_drone_weapon.zip: unidades que flutuam (terceiro campo:
+	# altura do voo, em metros; o chão do modelo continua em z = 0).
+	"servitor_drone": [
+		("servo_skull", ("h", 2.2), 3.2),     # crânio servidor (Space Marines), cabos pendurados
+		("tau_gun_drone", ("l", 2.6), 3.0),   # drone de combate Tau com as carabinas de pulso
+	],
 }
 
 
-def islands(obj):
+# Cortes forçados (altura no OBJ, 0 a 1): peças finas que atravessam o vão entre
+# duas peças (corrimão, cano) iriam juntá-las; cada pedaço vai para o lado do seu centro.
+CUTS = {"hive_structures": [0.374]}
+
+
+def islands(obj, cuts=()):
 	"""Faixas de altura [(zmin, zmax, [faces])] dos pedaços soltos, juntando as que se sobrepõem."""
 	bm = bmesh.new()
 	bm.from_mesh(obj.data)
@@ -88,17 +126,24 @@ def islands(obj):
 	bm.free()
 	parts.sort(key=lambda p: p[0])
 	bands = []
-	for lo, hi, faces in parts:
-		if bands and lo <= bands[-1][1] + 1e-4:
-			bands[-1][1] = max(bands[-1][1], hi)
-			bands[-1][2] += faces
-		else:
-			bands.append([lo, hi, list(faces)])
+	side = lambda lo, hi: sum(1 for c in cuts if (lo + hi) / 2 > c)
+	for key in sorted({side(lo, hi) for lo, hi, _ in parts}):
+		group = []
+		for lo, hi, faces in parts:
+			if side(lo, hi) != key:
+				continue
+			if group and lo <= group[-1][1] + 1e-4:
+				group[-1][1] = max(group[-1][1], hi)
+				group[-1][2] += faces
+			else:
+				group.append([lo, hi, list(faces)])
+		bands += group
+	bands.sort(key=lambda b: b[0])
 	return bands
 
 
 def save_texture(src, kit):
-	rel = "%s/%s.png" % (CAT, kit)
+	rel = "%s/%s.png" % (KIT_CAT.get(kit, CAT), kit)
 	out = os.path.join(MOD, "art/textures/skins", rel)
 	os.makedirs(os.path.dirname(out), exist_ok=True)
 	img = bpy.data.images.load(src, check_existing=True)
@@ -111,7 +156,7 @@ def save_texture(src, kit):
 	return rel, out
 
 
-def build(kit, folder):
+def build(kit, folder, only=()):
 	spec = KITS[kit]
 	obj_path = glob.glob(os.path.join(folder, "*.obj"))[0]
 	tex_path = glob.glob(os.path.join(folder, "*basecolor*"))[0]
@@ -124,13 +169,23 @@ def build(kit, folder):
 	bpy.context.view_layer.objects.active = src
 	src.select_set(True)
 	bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-	bands = islands(src)
+	bands = islands(src, CUTS.get(kit, ()))
 	if len(bands) != len(spec):
 		sys.exit("%s: achei %d peças na altura, a tabela tem %d: %s" % (
 			kit, len(bands), len(spec), [(round(a, 3), round(b, 3)) for a, b, _ in bands]))
 	tex_rel, tex_abs = save_texture(tex_path, kit)
+	skins = os.path.join(MOD, "art/textures/skins")
+	stem = tex_rel[:-4]
+	kit_maps = {"norm": stem + "_norm.png", "spec": stem + "_spec.png"}
+	if not os.path.isfile(os.path.join(skins, kit_maps["spec"])) or not only:
+		TS.surface_maps(tex_abs, os.path.join(skins, kit_maps["norm"]), os.path.join(skins, kit_maps["spec"]))
 	out = {}
-	for (name, (mode, size)), (_, _, faces) in zip(spec, bands):
+	cat = KIT_CAT.get(kit, CAT)
+	for entry, (_, _, faces) in zip(spec, bands):
+		name, (mode, size) = entry[:2]
+		lift = entry[2] if len(entry) > 2 else 0.0
+		if only and name not in only:
+			continue
 		# cópia só com as faces da peça
 		piece = src.copy()
 		piece.data = src.data.copy()
@@ -150,12 +205,19 @@ def build(kit, folder):
 		k = size / (hi.z - lo.z) if mode == "h" else size / max(hi.x - lo.x, hi.y - lo.y)
 		shift = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
 		for v in piece.data.vertices:
-			v.co = (v.co - shift) * k
+			v.co = (v.co - shift) * k + Vector((0, 0, lift))
 		piece.data.update()
 		for o in bpy.context.scene.objects:
 			o.select_set(o == piece)
 		bpy.context.view_layer.objects.active = piece
-		mesh_rel = "%s/%s.dae" % (CAT, name)
+		# Acabamento: limpeza e smooth, AO (tamanho pelo porte da peça), Weighted Normal.
+		TS.shade_hard_surface(piece)
+		dims = [b - a for a, b in zip(lo * k, hi * k)]
+		TS.AO_SIZE = 2048 if max(dims) >= 20 else 1024 if max(dims) >= 6 else 512
+		maps = dict(kit_maps, ao="%s/ao/%s.png" % (cat, name))
+		TS.bake_ao(piece, max(dims), os.path.join(skins, maps["ao"]), ground=not lift)
+		TS.weighted_normals(piece)
+		mesh_rel = "%s/%s.dae" % (cat, name)
 		mesh_abs = os.path.join(MOD, "art/meshes", mesh_rel)
 		os.makedirs(os.path.dirname(mesh_abs), exist_ok=True)
 		bpy.ops.wm.collada_export(filepath=mesh_abs, selected=True, apply_modifiers=True, triangulate=True,
@@ -165,12 +227,14 @@ def build(kit, folder):
 		open(mesh_abs, "w", encoding="utf-8", errors="surrogateescape").write(text)
 		if text.count("<triangles") != 1:
 			sys.exit("%s: o jogo só aceita um bloco <triangles>" % mesh_abs)
+		if 'set="1"' not in text:
+			sys.exit("%s: o segundo UV (AO) não foi exportado" % mesh_abs)
 		pts = [v.co for v in piece.data.vertices]
 		lo = [round(min(p[i] for p in pts), 3) for i in range(3)]
 		hi = [round(max(p[i] for p in pts), 3) for i in range(3)]
 		tris = sum(len(p.vertices) - 2 for p in piece.data.polygons)
 		print("  %s: %s x %s x %s, %d tris" % (name, *(round(b - a, 1) for a, b in zip(lo, hi)), tris), flush=True)
-		out[name] = {"mesh": mesh_rel, "texture": tex_rel, "min": lo, "max": hi, "tris": tris, "tris_original": tris, "kit": kit}
+		out[name] = {"mesh": mesh_rel, "texture": tex_rel, "min": lo, "max": hi, "tris": tris, "tris_original": tris, "kit": kit, **maps}
 		bpy.data.objects.remove(piece, do_unlink=True)
 	return out
 
@@ -179,11 +243,17 @@ def main():
 	args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 	if not args:
 		sys.exit(__doc__)
-	work, only = os.path.abspath(args[0]), args[1:] or list(KITS)
-	report = json.load(open(REPORT, encoding="utf-8"))
+	pieces = [a.split("=", 1)[1] for a in args[1:] if a.startswith("--piece=")]
+	work, only = os.path.abspath(args[0]), [a for a in args[1:] if not a.startswith("--")] or list(KITS)
 	for kit in only:
 		print("==", kit, flush=True)
-		report.update(build(kit, os.path.join(work, kit)))
+		got = build(kit, os.path.join(work, kit), pieces)
+		# relê na hora de gravar: várias execuções (uma peça por Blender) somam no relatório
+		report = json.load(open(REPORT, encoding="utf-8"))
+		report.update(got)
+		with open(REPORT, "w", encoding="utf-8") as f:
+			json.dump(report, f, indent="\t", sort_keys=True)
+	report = json.load(open(REPORT, encoding="utf-8"))
 	with open(REPORT, "w", encoding="utf-8") as f:
 		json.dump(report, f, indent="\t", sort_keys=True)
 	print("relatório:", REPORT)

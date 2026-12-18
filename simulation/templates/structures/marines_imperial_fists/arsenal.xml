@@ -31,7 +31,7 @@
     <GenericName>Relé Orbital</GenericName>
     <SpecificName>Imperial Fists</SpecificName>
     <Tooltip>Estrutura de nível: exigida pelo Nível 3. Libera o poder especial da facção (Nível 3).</Tooltip>
-    <Icon>emblems/emblem_marines_imperial_fists.png</Icon>
+    <Icon>structures/marines/marines_orbtal_relay.png</Icon>
     <Classes datatype="tokens">DowTierBuilding DowArsenal</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>

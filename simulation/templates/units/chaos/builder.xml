@@ -44,7 +44,6 @@
       structures/chaos/stable
       structures/chaos/arsenal
       structures/chaos/turret
-      structures/chaos/at_turret
       structures/chaos/fortress
     </Entities>
   </Builder>
@@ -61,7 +60,7 @@
     <GenericName>Herege</GenericName>
     <SpecificName>Caos</SpecificName>
     <Tooltip>Escravo que abre as fendas por onde as estruturas chegam.</Tooltip>
-    <Icon>w40k/chaos/r0c0.png</Icon>
+    <Icon>units/chaos/chaos_heretic_t.png</Icon>
     <Classes datatype="tokens">Worker DowBuilder</Classes>
   </Identity>
   <Resistance>
@@ -97,6 +96,6 @@
   </Vision>
   <ResourceGatherer disable=""/>
   <VisualActor>
-    <Actor>units/w40k/chaos/cultist.xml</Actor>
+    <Actor>units/w40k/chaos/heretic.xml</Actor>
   </VisualActor>
 </Entity>

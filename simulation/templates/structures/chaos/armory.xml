@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="22.6" depth="23.0"/>
-    <Height>13.4</Height>
+    <Square width="27.0" depth="20.2"/>
+    <Height>10.3</Height>
   </Footprint>
   <Obstruction>
-    <Static width="20.6" depth="21.0"/>
+    <Static width="25.0" depth="18.2"/>
   </Obstruction>
   <Health>
     <Max>2000</Max>
@@ -31,7 +31,7 @@
     <GenericName>Armaria do Caos</GenericName>
     <SpecificName>Caos</SpecificName>
     <Tooltip>Pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Fogo Infernal da Frota Negra.</Tooltip>
-    <Icon>structures/chaos/chaos_forge.png</Icon>
+    <Icon>structures/chaos/chaos_armory.png</Icon>
     <Classes datatype="tokens">DowArmory DowSummoned DowArmory</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -64,10 +64,10 @@
     </special_1>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>16.4</HeightOffset>
+    <HeightOffset>13.3</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/chaos/armory.xml</Actor>
-    <FoundationActor>structures/fndn_4x4.xml</FoundationActor>
+    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
   </VisualActor>
 </Entity>

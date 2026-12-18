@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Círculo Sacrificial (arsenal) -->
+<Entity parent="structures/rome/arsenal">
+  <Cost>
+    <BuildTime>48</BuildTime>
+    <Resources replace="">
+      <requisition>300</requisition>
+      <energy>150</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="25.0" depth="24.8"/>
+    <Height>6.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="23.0" depth="22.8"/>
+  </Obstruction>
+  <Health>
+    <Max>2600</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>1.6</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>chaos_word_bearers</Civ>
+    <GenericName>Círculo Sacrificial</GenericName>
+    <SpecificName>Word Bearers</SpecificName>
+    <Tooltip>Círculo Sacrificial (Nível 2): sangue derramado para os Deuses Sombrios. Exigido pelo Nível 3; treina o Príncipe-Demônio e libera a Tempestade Disforme.</Tooltip>
+    <Icon>structures/chaos/chaos_sacrificial_cicle.png</Icon>
+    <Classes datatype="tokens">DowTierBuilding DowSummoned DowArsenal</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/chaos_word_bearers/hero_daemon_prince
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <AirSupportProvider>
+    <sandstorm>
+      <Cooldown>230</Cooldown>
+      <Template>special/dow/powers/chaos_warp_storm</Template>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Icon>special/chaos_word_bearers_warp_storm.png</Icon>
+      <Name>Tempestade Disforme</Name>
+      <Tooltip>A Disformidade transborda no ponto escolhido: uma tempestade púrpura vai à deriva, e os raios profanos só atingem os inimigos.</Tooltip>
+    </sandstorm>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>9.0</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/chaos_word_bearers/arsenal.xml</Actor>
+    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

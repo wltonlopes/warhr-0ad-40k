@@ -31,7 +31,7 @@
     <GenericName>Armaria</GenericName>
     <SpecificName>Dark Angels</SpecificName>
     <Tooltip>Pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Baterias de Lança.</Tooltip>
-    <Icon>emblems/emblem_marines_dark_angels.png</Icon>
+    <Icon>structures/marines/marines_armoury.png</Icon>
     <Classes datatype="tokens">DowArmory DowArmory</Classes>
     <Requirements disable=""/>
   </Identity>

@@ -2313,6 +2313,14 @@
 					"name": "Exterminador do Caos",
 					"template": "units/w40k/chaos/chaos_terminator"
 				},
+				"heretic": {
+					"name": "Herege",
+					"template": "units/w40k/chaos/heretic"
+				},
+				"militia": {
+					"name": "Miliciano Caótico",
+					"template": "units/w40k/chaos/militia"
+				},
 				"havoc": {
 					"name": "Havoc",
 					"template": "units/w40k/chaos/havoc"

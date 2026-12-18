@@ -32,7 +32,7 @@
     <GenericName>Reator de Plasma</GenericName>
     <SpecificName>Black Templars</SpecificName>
     <Tooltip>Gera 1 de Energia por segundo. Limite de 4, mais 2 por Quartel-General.</Tooltip>
-    <Icon>emblems/emblem_marines_black_templars.png</Icon>
+    <Icon>structures/marines/marines_reator_level1.png</Icon>
     <Classes datatype="tokens">DowGenerator</Classes>
     <Requirements disable=""/>
   </Identity>

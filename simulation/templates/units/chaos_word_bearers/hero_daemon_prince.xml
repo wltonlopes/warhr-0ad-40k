@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Príncipe-Demônio: Herói: o campeão ascendido, de asas e espada demoníaca. -->
+<Entity parent="template_unit_hero_infantry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Espada demoníaca</AttackName>
+      <Damage>
+        <Hack>90</Hack>
+        <Crush>50</Crush>
+      </Damage>
+      <MaxRange>6</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1300</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>4</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Crush>25</Crush>
+        </Damage>
+      </Splash>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Population>3</Population>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>700</requisition>
+      <energy>500</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>4500</Max>
+  </Health>
+  <Identity>
+    <Civ>chaos_word_bearers</Civ>
+    <GenericName>Príncipe-Demônio</GenericName>
+    <SpecificName>Word Bearers</SpecificName>
+    <Tooltip>Herói: o campeão ascendido, de asas e espada demoníaca.</Tooltip>
+    <Icon>units/chaos/chaos_daemon_prince_t.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>22</Hack>
+        <Pierce>24</Pierce>
+        <Crush>10</Crush>
+        <Fire>10</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/daemon/select.xml</select>
+      <order_walk>voice/w40k/daemon/walk.xml</order_walk>
+      <order_garrison>voice/w40k/daemon/walk.xml</order_garrison>
+      <order_attack>voice/w40k/daemon/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/daemon/attack.xml</order_attack_move>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>10.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/chaos/daemon_prince.xml</Actor>
+  </VisualActor>
+</Entity>

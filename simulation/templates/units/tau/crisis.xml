@@ -91,6 +91,14 @@
     <BlockMultiplier>0.7</BlockMultiplier>
     <LandDelay>1500</LandDelay>
   </JetPack>
+  <DroneLauncher>
+    <DroneTemplate>units/tau/gun_drone</DroneTemplate>
+    <Count>1</Count>
+    <MaxActive>2</MaxActive>
+    <LaunchInterval>600</LaunchInterval>
+    <Prone>false</Prone>
+    <Supplement>true</Supplement>
+  </DroneLauncher>
   <VisualActor>
     <Actor>units/dow_jet/tau_crisis.xml</Actor>
   </VisualActor>

@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="23.3" depth="29.0"/>
-    <Height>21.5</Height>
+    <Square width="29.0" depth="22.5"/>
+    <Height>15.2</Height>
   </Footprint>
   <Obstruction>
-    <Static width="21.3" depth="27.0"/>
+    <Static width="27.0" depth="20.5"/>
   </Obstruction>
   <Health>
     <Max>2500</Max>
@@ -31,7 +31,7 @@
     <GenericName>Templo Profano</GenericName>
     <SpecificName>Caos</SpecificName>
     <Tooltip>Treina os esquadrões de infantaria.</Tooltip>
-    <Icon>structures/chaos/chaos_barracks.png</Icon>
+    <Icon>structures/chaos/chaos_temple_barracks.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowSummoned DowBarracks</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -41,6 +41,8 @@
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/chaos/squad_cultists
+      units/chaos/squad_militia
+      units/chaos/squad_terminators
       units/chaos/squad_marines
       units/chaos/squad_berserkers
       units/chaos/squad_possessed
@@ -63,7 +65,7 @@
     </tunnel>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>24.5</HeightOffset>
+    <HeightOffset>18.2</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/chaos/barracks.xml</Actor>

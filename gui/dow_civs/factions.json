@@ -99,6 +99,9 @@
 		"parent": null,
 		"chapter": "Ultramarines",
 		"primarch": "Roboute Guilliman",
+		"family": "Space Marines",
+		"subLabel": "CAPÍTULO",
+		"leaderLabel": "Primarca",
 		"roster": [
 			{
 				"name": "Esquadra Tática",
@@ -131,6 +134,11 @@
 				"kind": "Esquadrão"
 			},
 			{
+				"name": "Crânio Servidor",
+				"icon": "units/drones/servo_skull.png",
+				"kind": "Veículo"
+			},
+			{
 				"name": "Land Speeder",
 				"icon": "units/marines/land_speeder.png",
 				"kind": "Veículo"
@@ -138,11 +146,6 @@
 			{
 				"name": "Dreadnought",
 				"icon": "units/marines/marines_dreadnought_t.png",
-				"kind": "Veículo"
-			},
-			{
-				"name": "Predator",
-				"icon": "w40k/ultramarines/r3c3.png",
 				"kind": "Veículo"
 			},
 			{
@@ -194,6 +197,9 @@
 		"parent": "marines",
 		"chapter": "Salamanders",
 		"primarch": "Vulkan",
+		"family": "Space Marines",
+		"subLabel": "CAPÍTULO",
+		"leaderLabel": "Primarca",
 		"roster": [
 			{
 				"name": "Esquadra Tática",
@@ -226,6 +232,11 @@
 				"kind": "Esquadrão"
 			},
 			{
+				"name": "Crânio Servidor",
+				"icon": "units/drones/servo_skull.png",
+				"kind": "Veículo"
+			},
+			{
 				"name": "Land Speeder",
 				"icon": "units/marines/land_speeder.png",
 				"kind": "Veículo"
@@ -233,11 +244,6 @@
 			{
 				"name": "Dreadnought",
 				"icon": "units/marines/marines_dreadnought_t.png",
-				"kind": "Veículo"
-			},
-			{
-				"name": "Predator",
-				"icon": "w40k/ultramarines/r3c3.png",
 				"kind": "Veículo"
 			},
 			{
@@ -289,6 +295,9 @@
 		"parent": "marines",
 		"chapter": "Blood Angels",
 		"primarch": "Sanguinius",
+		"family": "Space Marines",
+		"subLabel": "CAPÍTULO",
+		"leaderLabel": "Primarca",
 		"roster": [
 			{
 				"name": "Esquadra Tática",
@@ -321,6 +330,11 @@
 				"kind": "Esquadrão"
 			},
 			{
+				"name": "Crânio Servidor",
+				"icon": "units/drones/servo_skull.png",
+				"kind": "Veículo"
+			},
+			{
 				"name": "Land Speeder",
 				"icon": "units/marines/land_speeder.png",
 				"kind": "Veículo"
@@ -328,11 +342,6 @@
 			{
 				"name": "Dreadnought",
 				"icon": "units/marines/marines_dreadnought_t.png",
-				"kind": "Veículo"
-			},
-			{
-				"name": "Predator",
-				"icon": "w40k/ultramarines/r3c3.png",
 				"kind": "Veículo"
 			},
 			{
@@ -384,6 +393,9 @@
 		"parent": "marines",
 		"chapter": "Dark Angels",
 		"primarch": "Lion El'Jonson",
+		"family": "Space Marines",
+		"subLabel": "CAPÍTULO",
+		"leaderLabel": "Primarca",
 		"roster": [
 			{
 				"name": "Esquadra Tática",
@@ -416,6 +428,11 @@
 				"kind": "Esquadrão"
 			},
 			{
+				"name": "Crânio Servidor",
+				"icon": "units/drones/servo_skull.png",
+				"kind": "Veículo"
+			},
+			{
 				"name": "Land Speeder",
 				"icon": "units/marines/land_speeder.png",
 				"kind": "Veículo"
@@ -423,11 +440,6 @@
 			{
 				"name": "Dreadnought",
 				"icon": "units/marines/marines_dreadnought_t.png",
-				"kind": "Veículo"
-			},
-			{
-				"name": "Predator",
-				"icon": "w40k/ultramarines/r3c3.png",
 				"kind": "Veículo"
 			},
 			{
@@ -479,6 +491,9 @@
 		"parent": "marines",
 		"chapter": "Space Wolves",
 		"primarch": "Leman Russ",
+		"family": "Space Marines",
+		"subLabel": "CAPÍTULO",
+		"leaderLabel": "Primarca",
 		"roster": [
 			{
 				"name": "Esquadra Tática",
@@ -511,6 +526,11 @@
 				"kind": "Esquadrão"
 			},
 			{
+				"name": "Crânio Servidor",
+				"icon": "units/drones/servo_skull.png",
+				"kind": "Veículo"
+			},
+			{
 				"name": "Land Speeder",
 				"icon": "units/marines/land_speeder.png",
 				"kind": "Veículo"
@@ -518,11 +538,6 @@
 			{
 				"name": "Dreadnought",
 				"icon": "units/marines/marines_dreadnought_t.png",
-				"kind": "Veículo"
-			},
-			{
-				"name": "Predator",
-				"icon": "w40k/ultramarines/r3c3.png",
 				"kind": "Veículo"
 			},
 			{
@@ -574,6 +589,9 @@
 		"parent": "marines",
 		"chapter": "Imperial Fists",
 		"primarch": "Rogal Dorn",
+		"family": "Space Marines",
+		"subLabel": "CAPÍTULO",
+		"leaderLabel": "Primarca",
 		"roster": [
 			{
 				"name": "Esquadra Tática",
@@ -606,6 +624,11 @@
 				"kind": "Esquadrão"
 			},
 			{
+				"name": "Crânio Servidor",
+				"icon": "units/drones/servo_skull.png",
+				"kind": "Veículo"
+			},
+			{
 				"name": "Land Speeder",
 				"icon": "units/marines/land_speeder.png",
 				"kind": "Veículo"
@@ -613,11 +636,6 @@
 			{
 				"name": "Dreadnought",
 				"icon": "units/marines/marines_dreadnought_t.png",
-				"kind": "Veículo"
-			},
-			{
-				"name": "Predator",
-				"icon": "w40k/ultramarines/r3c3.png",
 				"kind": "Veículo"
 			},
 			{
@@ -669,6 +687,9 @@
 		"parent": "marines",
 		"chapter": "Black Templars",
 		"primarch": "Rogal Dorn",
+		"family": "Space Marines",
+		"subLabel": "CAPÍTULO",
+		"leaderLabel": "Primarca",
 		"roster": [
 			{
 				"name": "Esquadra Tática",
@@ -701,6 +722,11 @@
 				"kind": "Esquadrão"
 			},
 			{
+				"name": "Crânio Servidor",
+				"icon": "units/drones/servo_skull.png",
+				"kind": "Veículo"
+			},
+			{
 				"name": "Land Speeder",
 				"icon": "units/marines/land_speeder.png",
 				"kind": "Veículo"
@@ -708,11 +734,6 @@
 			{
 				"name": "Dreadnought",
 				"icon": "units/marines/marines_dreadnought_t.png",
-				"kind": "Veículo"
-			},
-			{
-				"name": "Predator",
-				"icon": "w40k/ultramarines/r3c3.png",
 				"kind": "Veículo"
 			},
 			{
@@ -797,7 +818,7 @@
 			},
 			{
 				"name": "Chefão de Guerra",
-				"icon": "w40k/orks_inf/r1c1.png",
+				"icon": "units/orks/ork_warboss_t.png",
 				"kind": "Herói"
 			},
 			{
@@ -994,16 +1015,34 @@
 		"mode": "summon",
 		"squads": [
 			"Bando de Cultistas",
+			"Milícia Caótica",
+			"Exterminadores do Caos",
 			"Fuzileiros do Caos",
 			"Berserkers de Khorne",
 			"Possuídos",
 			"Horrores Rosados",
 			"Obliteradores"
 		],
+		"parent": null,
+		"chapter": "Black Legion",
+		"primarch": "Abaddon, o Destruidor",
+		"family": "Caos",
+		"subLabel": "LEGIÃO",
+		"leaderLabel": "Líder",
 		"roster": [
 			{
 				"name": "Bando de Cultistas",
-				"icon": "w40k/chaos/r0c0.png",
+				"icon": "units/chaos/chaos_warrior_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Milícia Caótica",
+				"icon": "units/chaos/chaos_militia_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Exterminadores do Caos",
+				"icon": "units/chaos/chaos_terminator_t.png",
 				"kind": "Esquadrão"
 			},
 			{
@@ -1065,6 +1104,526 @@
 		"color": "255 45 45",
 		"hero": "dow/civs/hero_chaos.png",
 		"card": "dow/civs/card_chaos.png"
+	},
+	{
+		"civ": "chaos_death_guard",
+		"name": "Death Guard",
+		"group": "Caos",
+		"emblem": "dow/emblems/chaos_death_guard.png",
+		"history": "A Guarda da Morte, filhos de Mortarion e servos de Nurgle: guerra de atrito, corpos inchados de pestilência que não caem e armas biológicas.",
+		"bonuses": [
+			{
+				"name": "Resistência de Nurgle",
+				"desc": "Fuzileiros, Possuídos e Obliteradores com 25% mais vida e regeneração, mas 10% mais lentos."
+			},
+			{
+				"name": "Bolters de Praga",
+				"desc": "Os bolters disparam projéteis empestados (dano de veneno). Nurgle abençoa primeiro, e mais cedo."
+			}
+		],
+		"builder": "Herege",
+		"mode": "summon",
+		"squads": [
+			"Bando de Cultistas",
+			"Milícia Caótica",
+			"Fuzileiros do Caos",
+			"Berserkers de Khorne",
+			"Possuídos",
+			"Horrores Rosados",
+			"Obliteradores"
+		],
+		"parent": "chaos",
+		"chapter": "Death Guard",
+		"primarch": "Mortarion / Typhus",
+		"family": "Caos",
+		"subLabel": "LEGIÃO",
+		"leaderLabel": "Líder",
+		"roster": [
+			{
+				"name": "Bando de Cultistas",
+				"icon": "units/chaos/chaos_warrior_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Milícia Caótica",
+				"icon": "units/chaos/chaos_militia_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Fuzileiros do Caos",
+				"icon": "w40k/chaos/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Berserkers de Khorne",
+				"icon": "w40k/khorne/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Possuídos",
+				"icon": "units/chaos/chaos_possessed_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Horrores Rosados",
+				"icon": "units/chaos/chaos_horror_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Obliteradores",
+				"icon": "units/chaos/chaos_obliterator_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Rhino do Caos",
+				"icon": "units/chaos/chaos_rhino.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Brutamontes Infernal",
+				"icon": "w40k/chaos/r3c0.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Predator do Caos",
+				"icon": "units/chaos/chaos_predator.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Senhor do Caos",
+				"icon": "units/chaos/chaos_lord_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Feiticeiro do Caos",
+				"icon": "units/chaos/chaos_sorcerer_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Príncipe-Demônio",
+				"icon": "units/chaos/chaos_daemon_prince_t.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "240 255 166",
+		"hero": "dow/civs/hero_chaos_death_guard.png",
+		"card": "dow/civs/card_chaos_death_guard.png"
+	},
+	{
+		"civ": "chaos_world_eaters",
+		"name": "World Eaters",
+		"group": "Caos",
+		"emblem": "dow/emblems/chaos_world_eaters.png",
+		"history": "Os Devoradores de Mundos de Angron, consagrados a Khorne: Berserkers com os Pregos do Açougueiro no crânio, fúria imparável no corpo a corpo.",
+		"bonuses": [
+			{
+				"name": "Pregos do Açougueiro",
+				"desc": "Berserkers no Nível 1, mais baratos e em esquadras de até oito."
+			},
+			{
+				"name": "Sangue para o Deus do Sangue",
+				"desc": "Corpo a corpo com 25% mais dano. Khorne abençoa primeiro, e mais cedo."
+			}
+		],
+		"builder": "Herege",
+		"mode": "summon",
+		"squads": [
+			"Bando de Cultistas",
+			"Milícia Caótica",
+			"Fuzileiros do Caos",
+			"Berserkers de Khorne",
+			"Possuídos",
+			"Horrores Rosados",
+			"Obliteradores"
+		],
+		"parent": "chaos",
+		"chapter": "World Eaters",
+		"primarch": "Angron / Khârn",
+		"family": "Caos",
+		"subLabel": "LEGIÃO",
+		"leaderLabel": "Líder",
+		"roster": [
+			{
+				"name": "Bando de Cultistas",
+				"icon": "units/chaos/chaos_warrior_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Milícia Caótica",
+				"icon": "units/chaos/chaos_militia_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Fuzileiros do Caos",
+				"icon": "w40k/chaos/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Berserkers de Khorne",
+				"icon": "w40k/khorne/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Possuídos",
+				"icon": "units/chaos/chaos_possessed_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Horrores Rosados",
+				"icon": "units/chaos/chaos_horror_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Obliteradores",
+				"icon": "units/chaos/chaos_obliterator_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Rhino do Caos",
+				"icon": "units/chaos/chaos_rhino.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Brutamontes Infernal",
+				"icon": "w40k/chaos/r3c0.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Predator do Caos",
+				"icon": "units/chaos/chaos_predator.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Senhor do Caos",
+				"icon": "units/chaos/chaos_lord_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Feiticeiro do Caos",
+				"icon": "units/chaos/chaos_sorcerer_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Príncipe-Demônio",
+				"icon": "units/chaos/chaos_daemon_prince_t.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "255 66 66",
+		"hero": "dow/civs/hero_chaos_world_eaters.png",
+		"card": "dow/civs/card_chaos_world_eaters.png"
+	},
+	{
+		"civ": "chaos_thousand_sons",
+		"name": "Thousand Sons",
+		"group": "Caos",
+		"emblem": "dow/emblems/chaos_thousand_sons.png",
+		"history": "Os Mil Filhos de Magnus, servos de Tzeentch: feiticeiros devastadores à frente de autômatos arcanos, os Rubric Marines, presos na própria armadura.",
+		"bonuses": [
+			{
+				"name": "Rubric Marines",
+				"desc": "Os Fuzileiros do Caos disparam bolters inferno (dano de fogo), mas andam 10% mais devagar."
+			},
+			{
+				"name": "Cabala de Feiticeiros",
+				"desc": "Feiticeiro no Nível 1 e mais barato; Horrores mais baratos. Tzeentch abençoa primeiro, e mais cedo."
+			}
+		],
+		"builder": "Herege",
+		"mode": "summon",
+		"squads": [
+			"Bando de Cultistas",
+			"Milícia Caótica",
+			"Rubric Marines",
+			"Berserkers de Khorne",
+			"Possuídos",
+			"Horrores Rosados",
+			"Obliteradores"
+		],
+		"parent": "chaos",
+		"chapter": "Thousand Sons",
+		"primarch": "Magnus, o Vermelho / Ahriman",
+		"family": "Caos",
+		"subLabel": "LEGIÃO",
+		"leaderLabel": "Líder",
+		"roster": [
+			{
+				"name": "Bando de Cultistas",
+				"icon": "units/chaos/chaos_warrior_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Milícia Caótica",
+				"icon": "units/chaos/chaos_militia_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Rubric Marines",
+				"icon": "w40k/chaos/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Berserkers de Khorne",
+				"icon": "w40k/khorne/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Possuídos",
+				"icon": "units/chaos/chaos_possessed_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Horrores Rosados",
+				"icon": "units/chaos/chaos_horror_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Obliteradores",
+				"icon": "units/chaos/chaos_obliterator_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Rhino do Caos",
+				"icon": "units/chaos/chaos_rhino.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Brutamontes Infernal",
+				"icon": "w40k/chaos/r3c0.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Predator do Caos",
+				"icon": "units/chaos/chaos_predator.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Senhor do Caos",
+				"icon": "units/chaos/chaos_lord_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Feiticeiro do Caos",
+				"icon": "units/chaos/chaos_sorcerer_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Príncipe-Demônio",
+				"icon": "units/chaos/chaos_daemon_prince_t.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "66 133 255",
+		"hero": "dow/civs/hero_chaos_thousand_sons.png",
+		"card": "dow/civs/card_chaos_thousand_sons.png"
+	},
+	{
+		"civ": "chaos_emperors_children",
+		"name": "Emperor's Children",
+		"group": "Caos",
+		"emblem": "dow/emblems/chaos_emperors_children.png",
+		"history": "Os Filhos do Imperador de Fulgrim, escravos de Slaanesh: velocidade, armas sônicas e a busca obsessiva por sensações extremas.",
+		"bonuses": [
+			{
+				"name": "Excesso",
+				"desc": "Infantaria 15% mais rápida."
+			},
+			{
+				"name": "Armas Sônicas",
+				"desc": "Os Havocs trocam o lança-mísseis pelo Blastmaster: ondas sônicas em área. Slaanesh abençoa primeiro, e mais cedo."
+			}
+		],
+		"builder": "Herege",
+		"mode": "summon",
+		"squads": [
+			"Bando de Cultistas",
+			"Milícia Caótica",
+			"Fuzileiros do Caos",
+			"Berserkers de Khorne",
+			"Possuídos",
+			"Horrores Rosados",
+			"Obliteradores"
+		],
+		"parent": "chaos",
+		"chapter": "Emperor's Children",
+		"primarch": "Fulgrim / Lúcio, o Eterno",
+		"family": "Caos",
+		"subLabel": "LEGIÃO",
+		"leaderLabel": "Líder",
+		"roster": [
+			{
+				"name": "Bando de Cultistas",
+				"icon": "units/chaos/chaos_warrior_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Milícia Caótica",
+				"icon": "units/chaos/chaos_militia_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Fuzileiros do Caos",
+				"icon": "w40k/chaos/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Berserkers de Khorne",
+				"icon": "w40k/khorne/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Possuídos",
+				"icon": "units/chaos/chaos_possessed_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Horrores Rosados",
+				"icon": "units/chaos/chaos_horror_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Obliteradores",
+				"icon": "units/chaos/chaos_obliterator_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Rhino do Caos",
+				"icon": "units/chaos/chaos_rhino.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Brutamontes Infernal",
+				"icon": "w40k/chaos/r3c0.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Predator do Caos",
+				"icon": "units/chaos/chaos_predator.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Senhor do Caos",
+				"icon": "units/chaos/chaos_lord_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Feiticeiro do Caos",
+				"icon": "units/chaos/chaos_sorcerer_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Príncipe-Demônio",
+				"icon": "units/chaos/chaos_daemon_prince_t.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "255 93 238",
+		"hero": "dow/civs/hero_chaos_emperors_children.png",
+		"card": "dow/civs/card_chaos_emperors_children.png"
+	},
+	{
+		"civ": "chaos_word_bearers",
+		"name": "Word Bearers",
+		"group": "Caos",
+		"emblem": "dow/emblems/chaos_word_bearers.png",
+		"history": "Os Portadores da Palavra de Lorgar, fanáticos do Caos Indiviso: invocam demônios, oferecem os corpos à possessão e espalham a corrupção dos cultos.",
+		"bonuses": [
+			{
+				"name": "Possessão",
+				"desc": "Possuídos no Nível 1 e mais baratos; Devorador de Sangue mais barato."
+			},
+			{
+				"name": "A Palavra de Lorgar",
+				"desc": "Cultistas mais baratos, em bandos de até doze; o Favor dos Deuses cresce 50% mais rápido."
+			}
+		],
+		"builder": "Herege",
+		"mode": "summon",
+		"squads": [
+			"Bando de Cultistas",
+			"Milícia Caótica",
+			"Fuzileiros do Caos",
+			"Berserkers de Khorne",
+			"Possuídos",
+			"Horrores Rosados",
+			"Obliteradores"
+		],
+		"parent": "chaos",
+		"chapter": "Word Bearers",
+		"primarch": "Lorgar / Erebus / Kor Phaeron",
+		"family": "Caos",
+		"subLabel": "LEGIÃO",
+		"leaderLabel": "Líder",
+		"roster": [
+			{
+				"name": "Bando de Cultistas",
+				"icon": "units/chaos/chaos_warrior_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Milícia Caótica",
+				"icon": "units/chaos/chaos_militia_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Fuzileiros do Caos",
+				"icon": "w40k/chaos/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Berserkers de Khorne",
+				"icon": "w40k/khorne/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Possuídos",
+				"icon": "units/chaos/chaos_possessed_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Horrores Rosados",
+				"icon": "units/chaos/chaos_horror_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Obliteradores",
+				"icon": "units/chaos/chaos_obliterator_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Rhino do Caos",
+				"icon": "units/chaos/chaos_rhino.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Brutamontes Infernal",
+				"icon": "w40k/chaos/r3c0.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Predator do Caos",
+				"icon": "units/chaos/chaos_predator.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Senhor do Caos",
+				"icon": "units/chaos/chaos_lord_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Feiticeiro do Caos",
+				"icon": "units/chaos/chaos_sorcerer_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Príncipe-Demônio",
+				"icon": "units/chaos/chaos_daemon_prince_t.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "255 73 85",
+		"hero": "dow/civs/hero_chaos_word_bearers.png",
+		"card": "dow/civs/card_chaos_word_bearers.png"
 	},
 	{
 		"civ": "necron",
@@ -1177,6 +1736,11 @@
 				"kind": "Esquadrão"
 			},
 			{
+				"name": "Drone de Combate",
+				"icon": "units/drones/tau_gun_drone.png",
+				"kind": "Veículo"
+			},
+			{
 				"name": "Traje Crisis XV8",
 				"icon": "w40k/tau/r2c1.png",
 				"kind": "Veículo"
@@ -1184,11 +1748,6 @@
 			{
 				"name": "Traje Broadside",
 				"icon": "w40k/tau/r2c2.png",
-				"kind": "Veículo"
-			},
-			{
-				"name": "Tanque Andador",
-				"icon": "w40k/tau/walker_tank.png",
 				"kind": "Veículo"
 			},
 			{

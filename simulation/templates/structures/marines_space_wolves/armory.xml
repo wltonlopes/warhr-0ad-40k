@@ -31,7 +31,7 @@
     <GenericName>Armaria</GenericName>
     <SpecificName>Space Wolves</SpecificName>
     <Tooltip>Pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Baterias de Lança.</Tooltip>
-    <Icon>emblems/emblem_marines_space_wolves.png</Icon>
+    <Icon>structures/marines/marines_armoury.png</Icon>
     <Classes datatype="tokens">DowArmory DowArmory</Classes>
     <Requirements disable=""/>
   </Identity>

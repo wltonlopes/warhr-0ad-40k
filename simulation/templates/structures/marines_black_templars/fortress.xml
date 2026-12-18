@@ -31,7 +31,7 @@
     <GenericName>Artefato Sagrado</GenericName>
     <SpecificName>Black Templars</SpecificName>
     <Tooltip>Santuário da Eclesiarquia (Nível 2): treina as Irmãs de Batalha e as Serafins e as chama em cápsulas (poder especial).</Tooltip>
-    <Icon>emblems/emblem_marines_black_templars.png</Icon>
+    <Icon>structures/marines/marines_sacret_arctefact.png</Icon>
     <Classes datatype="tokens">DowFortress</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>

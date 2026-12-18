@@ -230,6 +230,23 @@ INFANTRY["imperial_techpriest"] = dict(_TPOSE, civ="imperial",
 INFANTRY["chaos_cultist_t"] = dict(_TPOSE, civ="chaos",
 	src="dl_chaos_cultista/tripo_convert_f1c97018-553d-4db5-933e-793af64ff2eb.obj",
 	tex_file="dl_chaos_cultista/chaos_cultista_basecolor.jpg", height=1.0, top=1.0)
+# Lote dos humanos do Caos (2026-12-17, pose T, sem arma: as armas são props).
+# Guerreiro do Caos (chaos_human_warrior.zip): o novo Cultista, máscara e ombreira com espinhos.
+INFANTRY["chaos_warrior_t"] = dict(_TPOSE, civ="chaos",
+	src="dl_chaos_warrior/tripo_convert_45849817-1123-416d-974c-00e7e4ebefd0.obj",
+	tex_file="dl_chaos_warrior/chaos_human_warrior_basecolor.jpg", height=1.0, top=1.0)
+# Herege trabalhador (heretic_labor.zip): capuz e correntes; o construtor do Caos.
+INFANTRY["chaos_heretic_t"] = dict(_TPOSE, civ="chaos",
+	src="dl_heretic_labor/tripo_convert_481322e1-742c-44cd-b057-390030477afb.obj",
+	tex_file="dl_heretic_labor/heretic_labor_basecolor.jpg", height=1.0, top=1.0)
+# Miliciano caótico (rebel_milicia.zip): uniforme vermelho de rebelde, joelheiras.
+INFANTRY["chaos_militia_t"] = dict(_TPOSE, civ="chaos",
+	src="dl_chaos_militia/tripo_convert_e8627fc7-67f6-4527-90a2-4b04e2aa45c3.obj",
+	tex_file="dl_chaos_militia/rebel_milicia_basecolor.jpg", height=1.0, top=1.0)
+# Exterminador do Caos da Legião Negra (chaos_terminator(somente BlackLegion).zip).
+INFANTRY["chaos_terminator_t"] = dict(_TPOSE, civ="chaos",
+	src="dl_chaos_terminator/tripo_convert_39dcfee5-b2be-4298-8c0a-ef4bef784fdb.obj",
+	tex_file="dl_chaos_terminator/chaos_terminator_basecolor.jpg", height=1.65, anim_scale=1.65, top=0.95, widen=True, arm_weights=True)
 # Fuzileiro do Caos (Legião Negra, chao_spacemarine_blacklegion.zip; o
 # anterior era dl_chaos_spacemarine): os chifres passam do elmo.
 INFANTRY["chaos_marine_t"] = dict(_TPOSE, civ="chaos",
@@ -488,6 +505,12 @@ INFANTRY["chaos_bloodthirster_t"] = dict(_TPOSE, civ="chaos",
 	rigid=[((0.0, 0.38, 0.38), (0.36, 1.0, 1.0), "chest"), ((0.64, 0.38, 0.38), (1.0, 1.0, 1.0), "chest"),
 		((0.0, 0.0, 0.7), (0.38, 1.0, 1.0), "chest"), ((0.62, 0.0, 0.7), (1.0, 1.0, 1.0), "chest")])
 
+
+# Chefão de Guerra Ork (war_boss.zip, 2026-12-17): substitui o warboss antigo
+# (ork_mega); maior que o Meganob, troféus nas costas (top abaixo deles).
+INFANTRY["ork_warboss_t"] = dict(_TPOSE, civ="orks",
+	src="dl_war_boss/tripo_convert_56a5c668-fae3-4e29-849a-01def531d2db.obj",
+	tex_file="dl_war_boss/war_boss_basecolor.jpg", height=1.6, anim_scale=1.6, top=0.86, widen=True, arm_weights=True)
 
 def log(*a):
 	print("@@", *a, flush=True)

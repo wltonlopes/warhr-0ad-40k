@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Monumento da Ruína (fortress) -->
+<!-- Fosso dos Demônios (fortress) -->
 <Entity parent="structures/rome/fortress">
   <Cost>
     <BuildTime>96</BuildTime>
@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="17.0" depth="12.1"/>
-    <Height>12.8</Height>
+    <Square width="25.0" depth="15.5"/>
+    <Height>11.5</Height>
   </Footprint>
   <Obstruction>
-    <Static width="15.0" depth="10.1"/>
+    <Static width="23.0" depth="13.5"/>
   </Obstruction>
   <Health>
     <Max>6000</Max>
@@ -28,10 +28,10 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>chaos</Civ>
-    <GenericName>Monumento da Ruína</GenericName>
+    <GenericName>Fosso dos Demônios</GenericName>
     <SpecificName>Caos</SpecificName>
-    <Tooltip>Estrutura suprema (Nível 3): treina a unidade suprema da facção.</Tooltip>
-    <Icon>structures/chaos/chaos_monument.png</Icon>
+    <Tooltip>Fosso dos Demônios (Nível 3): um portal para a Disformidade. Invoca o Devorador de Sangue.</Tooltip>
+    <Icon>structures/chaos/chaos_daemon_pit_portal.png</Icon>
     <Classes datatype="tokens">DowSummoned DowFortress</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_city</Techs>
@@ -89,10 +89,10 @@
     <Bonus>30</Bonus>
   </Population>
   <StatusBars>
-    <HeightOffset>15.8</HeightOffset>
+    <HeightOffset>14.5</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/chaos/fortress.xml</Actor>
-    <FoundationActor>structures/fndn_3x3.xml</FoundationActor>
+    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
   </VisualActor>
 </Entity>

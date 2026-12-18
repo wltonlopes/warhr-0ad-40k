@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<!-- Manufatório: modelo Tripo3D do usuário (kit hive_structures, tools/models/tripo_kits.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/hive/hive_manufactorum.dae</mesh>
+			<props>
+				<prop actor="particle/smoke_small_light.xml" attachpoint="root"/>
+			</props>
+			<textures>
+				<texture file="props/hive/hive_structures.png" name="baseTex"/>
+				<texture file="props/hive/hive_structures_norm.png" name="normTex"/>
+				<texture file="props/hive/hive_structures_spec.png" name="specTex"/>
+				<texture file="props/hive/ao/hive_manufactorum.png" name="aoTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>no_trans_ao_parallax_spec.xml</material>
+</actor>

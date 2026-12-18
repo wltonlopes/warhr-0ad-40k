@@ -32,7 +32,7 @@
     <GenericName>Reator Avançado</GenericName>
     <SpecificName>Black Templars</SpecificName>
     <Tooltip>Gerador avançado: 3 de Energia por segundo. Limite de 2.</Tooltip>
-    <Icon>emblems/emblem_marines_black_templars.png</Icon>
+    <Icon>structures/marines/marines_reator_level2.png</Icon>
     <Classes datatype="tokens">DowThermo</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>

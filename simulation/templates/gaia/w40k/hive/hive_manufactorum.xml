@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="40.0" depth="36.1"/>
+    <Height>20.3</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Manufatório</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="36.0" depth="32.5"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_manufactorum.xml</Actor>
+  </VisualActor>
+</Entity>

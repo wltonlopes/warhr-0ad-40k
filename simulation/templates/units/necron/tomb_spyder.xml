@@ -98,6 +98,14 @@
   <Vision>
     <Range>100</Range>
   </Vision>
+  <DroneLauncher>
+    <DroneTemplate>units/necron/canoptek_scarab</DroneTemplate>
+    <Count>3</Count>
+    <MaxActive>6</MaxActive>
+    <LaunchInterval>600</LaunchInterval>
+    <Prone>false</Prone>
+    <Supplement>true</Supplement>
+  </DroneLauncher>
   <VisualActor>
     <Actor>units/w40k/necron/tomb_spyder.xml</Actor>
   </VisualActor>

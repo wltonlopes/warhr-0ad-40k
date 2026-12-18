@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Templo Profano (barracks) -->
+<Entity parent="structures/rome/barracks">
+  <Cost>
+    <BuildTime>36</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="29.0" depth="22.5"/>
+    <Height>15.2</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="27.0" depth="20.5"/>
+  </Obstruction>
+  <Health>
+    <Max>2500</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>1.6</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>chaos_emperors_children</Civ>
+    <GenericName>Templo Profano</GenericName>
+    <SpecificName>Emperor's Children</SpecificName>
+    <Tooltip>Treina os esquadrões de infantaria.</Tooltip>
+    <Icon>structures/chaos/chaos_temple_barracks.png</Icon>
+    <Classes datatype="tokens">BattalionResupplyPoint DowSummoned DowBarracks</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/chaos_emperors_children/squad_cultists
+      units/chaos_emperors_children/squad_militia
+      units/chaos_emperors_children/squad_marines
+      units/chaos_emperors_children/squad_berserkers
+      units/chaos_emperors_children/squad_possessed
+      units/chaos_emperors_children/squad_horrors
+      units/chaos_emperors_children/squad_obliterators
+      units/chaos_emperors_children/hero_sorcerer
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <AirSupportProvider>
+    <tunnel>
+      <Cooldown>160</Cooldown>
+      <Template>special/dow/warp_rift</Template>
+      <Battalion datatype="tokens">units/chaos_emperors_children/squad_cultists units/chaos_emperors_children/squad_marines</Battalion>
+      <MinDistanceFromEnemyStructures>40</MinDistanceFromEnemyStructures>
+      <Name>Fenda Disforme</Name>
+      <Tooltip>Uma fenda se abre no ponto escolhido e dela sai um bando.</Tooltip>
+    </tunnel>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>18.2</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/chaos_emperors_children/barracks.xml</Actor>
+    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
+  </VisualActor>
+</Entity>

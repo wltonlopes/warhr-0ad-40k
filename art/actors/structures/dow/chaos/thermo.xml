@@ -5,9 +5,12 @@
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
-			<mesh>structural/chaos/chaos_reactor.dae</mesh>
+			<mesh>structural/chaos/reator_level_02.dae</mesh>
 			<textures>
-				<texture file="structural/chaos/chaos_reactor.png" name="baseTex"/>
+				<texture file="structural/chaos/reator_level_02.png" name="baseTex"/>
+				<texture file="structural/chaos/reator_level_02_norm.png" name="normTex"/>
+				<texture file="structural/chaos/reator_level_02_spec.png" name="specTex"/>
+				<texture file="structural/chaos/ao/reator_level_02.png" name="aoTex"/>
 			</textures>
 		</variant>
 	</group>
@@ -21,5 +24,5 @@
 			</props>
 		</variant>
 	</group>
-	<material>player_trans.xml</material>
+	<material>player_trans_ao_parallax_spec.xml</material>
 </actor>

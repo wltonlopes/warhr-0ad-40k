@@ -125,10 +125,37 @@ OrbitalSaturation.prototype.FireShell = function()
 	// Sem gravidade o projétil desce em linha reta; o ProjectileManager
 	// recebe a velocidade horizontal e tira a vertical do tempo de voo.
 	const horizontalSpeed = Math.max(1, launchPoint.horizDistanceTo(targetPoint)) / fallTime;
+
+	// warhr: defesa aérea inimiga (AirDefense) perto do impacto dispara um
+	// interceptador; se acertar (Accuracy), o projétil explode no ar e não
+	// causa dano. Cada torre só atira de novo depois de recarregar.
+	const owner = Engine.QueryInterface(this.entity, IID_Ownership).GetOwner();
+	const cmpManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_AirSupportManager);
+	const airDefense = cmpManager.FindAirDefense("orbital_saturation", owner, impact);
+	let flight = fallTime;
+	let intercepted = false;
+	if (airDefense != INVALID_ENTITY)
+	{
+		const cmpAirDefense = Engine.QueryInterface(airDefense, IID_AirDefense);
+		const at = u => new Vector3D(
+			launchPoint.x + (targetPoint.x - launchPoint.x) * u,
+			launchPoint.y + (targetPoint.y - launchPoint.y) * u,
+			launchPoint.z + (targetPoint.z - launchPoint.z) * u);
+		const time = cmpAirDefense.Engage(t => at(Math.min(1, t / fallTime)), fallTime * 0.75);
+		if (randFloat(0, 1) < cmpAirDefense.GetAccuracy())
+		{
+			intercepted = true;
+			flight = time;
+			cmpAirDefense.PlayInterceptSound(at(Math.min(1, time / fallTime)));
+		}
+	}
+
 	const projectileId = Engine.QueryInterface(SYSTEM_ENTITY, IID_ProjectileManager).LaunchProjectileAtPoint(
 		launchPoint, targetPoint, horizontalSpeed, 0,
-		shell.ActorName, shell.ImpactActorName || "", +(shell.ImpactAnimationLifetime || 0));
-	Engine.QueryInterface(SYSTEM_ENTITY, IID_DelayedDamage).ScheduleRemoval(projectileId, fallTime);
+		shell.ActorName, intercepted ? "" : shell.ImpactActorName || "", intercepted ? 0 : +(shell.ImpactAnimationLifetime || 0));
+	Engine.QueryInterface(SYSTEM_ENTITY, IID_DelayedDamage).ScheduleRemoval(projectileId, flight);
+	if (intercepted)
+		return;
 
 	const damage = {};
 	for (const type in shell.Damage)

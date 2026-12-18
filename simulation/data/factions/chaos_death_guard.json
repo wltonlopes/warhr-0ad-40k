@@ -1,0 +1,126 @@
+{
+	"Name": "Death Guard",
+	"Favor": {
+		"ValuePerPoint": 30,
+		"Threshold": 35,
+		"Growth": 1.0,
+		"Blessings": [
+			{
+				"God": "nurgle",
+				"Message": "Nurgle abençoa seus filhos: +15% de vida e regeneração.",
+				"Groups": [
+					{
+						"affects": [
+							"Soldier",
+							"Hero",
+							"Vehicle"
+						],
+						"modifications": [
+							{
+								"value": "Health/Max",
+								"multiply": 1.15
+							},
+							{
+								"value": "Health/RegenRate",
+								"add": 0.5
+							}
+						]
+					}
+				]
+			},
+			{
+				"God": "khorne",
+				"Message": "Khorne está satisfeito! Sangue para o Deus do Sangue: +20% de dano corpo a corpo.",
+				"Groups": [
+					{
+						"affects": [
+							"Soldier",
+							"Hero",
+							"Vehicle"
+						],
+						"modifications": [
+							{
+								"value": "Attack/Melee/Damage/Hack",
+								"multiply": 1.2
+							},
+							{
+								"value": "Attack/Melee/Damage/Pierce",
+								"multiply": 1.2
+							},
+							{
+								"value": "Attack/Melee/Damage/Crush",
+								"multiply": 1.2
+							},
+							{
+								"value": "Attack/Melee/Damage/Fire",
+								"multiply": 1.2
+							}
+						]
+					}
+				]
+			},
+			{
+				"God": "tzeentch",
+				"Message": "Tzeentch tece o destino: +15% de dano à distância e +10% de visão.",
+				"Groups": [
+					{
+						"affects": [
+							"Soldier",
+							"Hero",
+							"Vehicle"
+						],
+						"modifications": [
+							{
+								"value": "Attack/Ranged/Damage/Hack",
+								"multiply": 1.15
+							},
+							{
+								"value": "Attack/Ranged/Damage/Pierce",
+								"multiply": 1.15
+							},
+							{
+								"value": "Attack/Ranged/Damage/Crush",
+								"multiply": 1.15
+							},
+							{
+								"value": "Attack/Ranged/Damage/Fire",
+								"multiply": 1.15
+							},
+							{
+								"value": "Vision/Range",
+								"multiply": 1.1
+							}
+						]
+					}
+				]
+			},
+			{
+				"God": "slaanesh",
+				"Message": "Slaanesh sorri: +12% de velocidade e ataques 10% mais rápidos.",
+				"Groups": [
+					{
+						"affects": [
+							"Soldier",
+							"Hero",
+							"Vehicle"
+						],
+						"modifications": [
+							{
+								"value": "UnitMotion/WalkSpeed",
+								"multiply": 1.12
+							},
+							{
+								"value": "Attack/Melee/RepeatTime",
+								"multiply": 0.9
+							},
+							{
+								"value": "Attack/Ranged/RepeatTime",
+								"multiply": 0.9
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

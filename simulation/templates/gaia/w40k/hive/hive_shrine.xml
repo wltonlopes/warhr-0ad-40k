@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="9.0" depth="7.7"/>
+    <Height>6.3</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Santuário</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="8.1" depth="7.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_shrine.xml</Actor>
+  </VisualActor>
+</Entity>

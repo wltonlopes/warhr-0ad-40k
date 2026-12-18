@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Miliciano Caótico (modelo Tripo do usuário em pose T, rebel_milicia.zip; rig_infantry.py chaos_militia_t). Fuzil laser roubado da Guarda. Animações ajustadas à malha: tools/animation/retarget_actors.py. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/chaos_militia_t/assault_rifle/relax_1.xml">
+			<mesh>skeletal/chaos/chaos_militia_t.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_imperial_lasgun.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/chaos/chaos_militia_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/chaos_militia_t/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/chaos_militia_t/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/chaos_militia_t/attack_capture.xml"/>
+		<variant file="biped/rt/chaos_militia_t/build.xml"/>
+		<variant file="biped/rt/chaos_militia_t/death_infantry.xml"/>
+		<variant file="biped/rt/chaos_militia_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

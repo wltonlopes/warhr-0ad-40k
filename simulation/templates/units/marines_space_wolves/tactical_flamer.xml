@@ -81,6 +81,15 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <FuelTankExplosion>
+    <Damage>
+      <Fire>30</Fire>
+    </Damage>
+    <Radius>5</Radius>
+    <FriendlyFire>false</FriendlyFire>
+    <ImpactActorName>props/units/weapons/flame_jet/tank_burst.xml</ImpactActorName>
+    <ImpactSound>attack/weapon/fuel_tank_burst.xml</ImpactSound>
+  </FuelTankExplosion>
   <VisualActor>
     <Actor>units/chapters/space_wolves/flamer.xml</Actor>
   </VisualActor>

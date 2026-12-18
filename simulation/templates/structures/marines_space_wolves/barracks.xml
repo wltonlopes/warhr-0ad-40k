@@ -31,7 +31,7 @@
     <GenericName>Capela-Quartel</GenericName>
     <SpecificName>Space Wolves</SpecificName>
     <Tooltip>Treina os esquadrões de infantaria.</Tooltip>
-    <Icon>emblems/emblem_marines_space_wolves.png</Icon>
+    <Icon>structures/marines/marines_chapel_barracks.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -44,6 +44,7 @@
       units/marines_space_wolves/squad_assault
       units/marines_space_wolves/squad_scouts
       units/marines_space_wolves/squad_terminator
+      units/marines_space_wolves/servo_skull_solo
       units/marines_space_wolves/hero_chaplain
       units/marines_space_wolves/hero_librarian
     </Entities>

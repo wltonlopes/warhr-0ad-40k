@@ -8,8 +8,11 @@
 			<mesh>props/hive/hive_pipe_bridge.dae</mesh>
 			<textures>
 				<texture file="props/hive/hivecity_props.png" name="baseTex"/>
+				<texture file="props/hive/hivecity_props_norm.png" name="normTex"/>
+				<texture file="props/hive/hivecity_props_spec.png" name="specTex"/>
+				<texture file="props/hive/ao/hive_pipe_bridge.png" name="aoTex"/>
 			</textures>
 		</variant>
 	</group>
-	<material>default.xml</material>
+	<material>no_trans_ao_parallax_spec.xml</material>
 </actor>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drone de combate Tau: modelo Tripo3D do usuário (servitor_and_drone_weapon.zip, kit servitor_drone de tools/models/tripo_kits.py). Malha estática já no alto (flutua); morre em fumaça. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/units/drones/tau_gun_drone.dae</mesh>
+			<textures>
+				<texture file="props/units/drones/servitor_drone.png" name="baseTex"/>
+				<texture file="props/units/drones/servitor_drone_norm.png" name="normTex"/>
+				<texture file="props/units/drones/servitor_drone_spec.png" name="specTex"/>
+				<texture file="props/units/drones/ao/tau_gun_drone.png" name="aoTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant name="Death">
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans_ao_parallax_spec.xml</material>
+</actor>

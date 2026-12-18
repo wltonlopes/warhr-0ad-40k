@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reforço de esquadrão: Obliterador (comprado com o esquadrão selecionado). -->
+<Entity parent="dow_member|units/chaos_death_guard/obliterator">
+  <Cost>
+    <Population>0</Population>
+    <BuildTime>8</BuildTime>
+    <Resources replace="">
+      <requisition>220</requisition>
+      <energy>90</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <GenericName>Obliterador</GenericName>
+    <Tooltip>Reforço: mais um soldado para o esquadrão selecionado.</Tooltip>
+    <SelectionGroupName>units/chaos_death_guard/squad_obliterators</SelectionGroupName>
+  </Identity>
+</Entity>

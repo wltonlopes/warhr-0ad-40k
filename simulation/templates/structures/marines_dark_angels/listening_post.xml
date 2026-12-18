@@ -46,7 +46,7 @@
     <Civ>marines_dark_angels</Civ>
     <GenericName>Posto de Escuta</GenericName>
     <SpecificName>Dark Angels</SpecificName>
-    <Icon>emblems/emblem_marines_dark_angels.png</Icon>
+    <Icon>structures/marines/marines_listerning_post.png</Icon>
   </Identity>
   <VisualActor>
     <Actor>structures/dow/marines_dark_angels/listening_post.xml</Actor>

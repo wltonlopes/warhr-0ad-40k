@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="40.6" depth="38.5"/>
+    <Height>38.0</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Bastião habitacional</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="36.5" depth="34.7"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_hab_bastion.xml</Actor>
+  </VisualActor>
+</Entity>

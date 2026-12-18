@@ -46,7 +46,7 @@
     <Civ>marines_imperial_fists</Civ>
     <GenericName>Posto de Escuta</GenericName>
     <SpecificName>Imperial Fists</SpecificName>
-    <Icon>emblems/emblem_marines_imperial_fists.png</Icon>
+    <Icon>structures/marines/marines_listerning_post.png</Icon>
   </Identity>
   <VisualActor>
     <Actor>structures/dow/marines_imperial_fists/listening_post.xml</Actor>

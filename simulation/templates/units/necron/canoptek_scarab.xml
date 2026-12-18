@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py (tabelas em tools/dow/mechanics.py). -->
+<!-- Escaravelho Canóptico: solto pelo DroneLauncher; não é treinável nem constrói. -->
+<Entity parent="units/necron/builder">
+  <Builder disable=""/>
+  <ResourceGatherer disable=""/>
+  <TrainingRestrictions disable=""/>
+  <Repairable disable=""/>
+  <Cost>
+    <Population>0</Population>
+    <Resources replace="">
+      <requisition>0</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>90</Max>
+    <RegenRate>-1.2</RegenRate>
+  </Health>
+  <Identity>
+    <GenericName>Escaravelho Canóptico</GenericName>
+    <Tooltip>Enxame solto pela Aranha da Tumba: mastiga infantaria e veículos. Se desfaz em pouco mais de um minuto.</Tooltip>
+    <Classes datatype="tokens">-Worker -DowBuilder -ConquestCritical Drone</Classes>
+  </Identity>
+  <Loot>
+    <xp>5</xp>
+  </Loot>
+  <UnitMotion>
+    <WalkSpeed>14.0</WalkSpeed>
+  </UnitMotion>
+</Entity>

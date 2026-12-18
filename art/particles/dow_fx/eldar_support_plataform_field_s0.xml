@@ -4,10 +4,10 @@
     <texture>art/textures/particles/fairy_glow_blue.png</texture>
     <blend mode="add"/>
     <start_full/>
-    <constant name="emissionrate" value="1.29"/>
+    <constant name="emissionrate" value="1.85"/>
     <uniform name="lifetime" min="2.50" max="3.50"/>
     <uniform name="position.x" min="-5.30" max="5.30"/>
-    <uniform name="position.y" min="0.00" max="1.35"/>
+    <uniform name="position.y" min="0.00" max="1.94"/>
     <uniform name="position.z" min="-3.72" max="-3.62"/>
     <uniform name="angle" min="-3.14" max="3.14"/>
     <uniform name="velocity.x" min="-0.05" max="0.05"/>

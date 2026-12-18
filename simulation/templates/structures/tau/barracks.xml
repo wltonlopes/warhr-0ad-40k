@@ -43,6 +43,7 @@
       units/tau/squad_fire
       units/tau/squad_kroot
       units/tau/squad_breachers
+      units/tau/combat_drone_solo
       units/tau/hero_commander
     </Entities>
   </Trainer>

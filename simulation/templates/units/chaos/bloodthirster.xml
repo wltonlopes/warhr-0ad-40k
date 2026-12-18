@@ -84,6 +84,19 @@
   <Vision>
     <Range>100</Range>
   </Vision>
+  <Trample>
+    <Radius>2.5</Radius>
+    <MinSpeedRatio>0</MinSpeedRatio>
+    <Interval>500</Interval>
+    <Cooldown>2000</Cooldown>
+    <Damage>
+      <Hack>20</Hack>
+      <Crush>45</Crush>
+    </Damage>
+    <Classes datatype="tokens">Infantry</Classes>
+    <RestrictedClasses datatype="tokens">Structure Vehicle Aircraft Hero</RestrictedClasses>
+    <Knockback>4</Knockback>
+  </Trample>
   <VisualActor>
     <Actor>units/w40k/chaos/daemon.xml</Actor>
   </VisualActor>

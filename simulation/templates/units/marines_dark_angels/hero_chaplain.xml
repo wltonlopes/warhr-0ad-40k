@@ -99,6 +99,11 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <ExperienceTrainer>
+    <Range>35</Range>
+    <Amount>2</Amount>
+    <Interval>2000</Interval>
+  </ExperienceTrainer>
   <VisualActor>
     <Actor>units/w40k/marines/chaplain.xml</Actor>
   </VisualActor>

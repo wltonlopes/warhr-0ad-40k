@@ -91,6 +91,14 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <DroneLauncher>
+    <DroneTemplate>units/tau/gun_drone</DroneTemplate>
+    <Count>2</Count>
+    <MaxActive>2</MaxActive>
+    <LaunchInterval>600</LaunchInterval>
+    <Prone>false</Prone>
+    <Supplement>true</Supplement>
+  </DroneLauncher>
   <VisualActor>
     <Actor>units/w40k/tau/commander.xml</Actor>
   </VisualActor>

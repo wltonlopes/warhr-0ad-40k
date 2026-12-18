@@ -83,6 +83,12 @@
   <Vision>
     <Range>110</Range>
   </Vision>
+  <Camouflage>
+    <MovingFactor>0.5</MovingFactor>
+    <StillFactor>0.25</StillFactor>
+    <StillDelay>1500</StillDelay>
+    <Interval>500</Interval>
+  </Camouflage>
   <VisualActor>
     <Actor>units/w40k/marines/scout.xml</Actor>
   </VisualActor>

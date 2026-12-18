@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Fuzileiros do Caos -->
+<Entity parent="dow_squad|units/chaos_word_bearers/chaos_marine">
+  <Cost>
+    <Population>9</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>320</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/chaos_word_bearers/member_chaos_marine:5 units/chaos_word_bearers/member_havoc:2</MemberTemplates>
+    <InitialMembers>3</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/chaos_word_bearers/member_chaos_marine units/chaos_word_bearers/member_havoc</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Fuzileiros do Caos</GenericName>
+    <SpecificName>Word Bearers</SpecificName>
+    <Tooltip>Traidores de dez mil anos; o Havoc leva o lança-mísseis. Começa com 4, cresce até 8: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>w40k/chaos/r0c1.png</Icon>
+    <SelectionGroupName/>
+    <Requirements disable=""/>
+  </Identity>
+</Entity>

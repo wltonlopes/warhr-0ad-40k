@@ -71,7 +71,7 @@
 			{
 				"Template": "units/marines/squad_tactical",
 				"Category": "infantry",
-				"Cost": 160,
+				"Cost": 166,
 				"Max": 8
 			},
 			{
@@ -83,7 +83,7 @@
 			{
 				"Template": "units/marines/squad_scouts",
 				"Category": "infantry",
-				"Cost": 120,
+				"Cost": 126,
 				"Max": 8
 			},
 			{
@@ -103,6 +103,12 @@
 				"Category": "infantry",
 				"Cost": 146,
 				"Max": 8
+			},
+			{
+				"Template": "units/marines/servo_skull_solo",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 4
 			},
 			{
 				"Template": "units/marines/land_speeder",
@@ -133,7 +139,7 @@
 			{
 				"Template": "units/marines_salamanders/squad_tactical",
 				"Category": "infantry",
-				"Cost": 160,
+				"Cost": 166,
 				"Max": 8
 			},
 			{
@@ -145,7 +151,7 @@
 			{
 				"Template": "units/marines_salamanders/squad_scouts",
 				"Category": "infantry",
-				"Cost": 120,
+				"Cost": 126,
 				"Max": 8
 			},
 			{
@@ -165,6 +171,12 @@
 				"Category": "infantry",
 				"Cost": 146,
 				"Max": 8
+			},
+			{
+				"Template": "units/marines_salamanders/servo_skull_solo",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 4
 			},
 			{
 				"Template": "units/marines_salamanders/land_speeder",
@@ -195,7 +207,7 @@
 			{
 				"Template": "units/marines_blood_angels/squad_tactical",
 				"Category": "infantry",
-				"Cost": 160,
+				"Cost": 166,
 				"Max": 8
 			},
 			{
@@ -207,7 +219,7 @@
 			{
 				"Template": "units/marines_blood_angels/squad_scouts",
 				"Category": "infantry",
-				"Cost": 120,
+				"Cost": 126,
 				"Max": 8
 			},
 			{
@@ -227,6 +239,12 @@
 				"Category": "infantry",
 				"Cost": 146,
 				"Max": 8
+			},
+			{
+				"Template": "units/marines_blood_angels/servo_skull_solo",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 4
 			},
 			{
 				"Template": "units/marines_blood_angels/land_speeder",
@@ -257,7 +275,7 @@
 			{
 				"Template": "units/marines_dark_angels/squad_tactical",
 				"Category": "infantry",
-				"Cost": 160,
+				"Cost": 166,
 				"Max": 8
 			},
 			{
@@ -269,7 +287,7 @@
 			{
 				"Template": "units/marines_dark_angels/squad_scouts",
 				"Category": "infantry",
-				"Cost": 120,
+				"Cost": 126,
 				"Max": 8
 			},
 			{
@@ -289,6 +307,12 @@
 				"Category": "infantry",
 				"Cost": 146,
 				"Max": 8
+			},
+			{
+				"Template": "units/marines_dark_angels/servo_skull_solo",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 4
 			},
 			{
 				"Template": "units/marines_dark_angels/land_speeder",
@@ -319,7 +343,7 @@
 			{
 				"Template": "units/marines_space_wolves/squad_tactical",
 				"Category": "infantry",
-				"Cost": 160,
+				"Cost": 166,
 				"Max": 8
 			},
 			{
@@ -331,7 +355,7 @@
 			{
 				"Template": "units/marines_space_wolves/squad_scouts",
 				"Category": "infantry",
-				"Cost": 120,
+				"Cost": 126,
 				"Max": 8
 			},
 			{
@@ -351,6 +375,12 @@
 				"Category": "infantry",
 				"Cost": 146,
 				"Max": 8
+			},
+			{
+				"Template": "units/marines_space_wolves/servo_skull_solo",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 4
 			},
 			{
 				"Template": "units/marines_space_wolves/land_speeder",
@@ -381,7 +411,7 @@
 			{
 				"Template": "units/marines_imperial_fists/squad_tactical",
 				"Category": "infantry",
-				"Cost": 160,
+				"Cost": 166,
 				"Max": 8
 			},
 			{
@@ -393,7 +423,7 @@
 			{
 				"Template": "units/marines_imperial_fists/squad_scouts",
 				"Category": "infantry",
-				"Cost": 120,
+				"Cost": 126,
 				"Max": 8
 			},
 			{
@@ -413,6 +443,12 @@
 				"Category": "infantry",
 				"Cost": 146,
 				"Max": 8
+			},
+			{
+				"Template": "units/marines_imperial_fists/servo_skull_solo",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 4
 			},
 			{
 				"Template": "units/marines_imperial_fists/land_speeder",
@@ -443,7 +479,7 @@
 			{
 				"Template": "units/marines_black_templars/squad_tactical",
 				"Category": "infantry",
-				"Cost": 160,
+				"Cost": 166,
 				"Max": 8
 			},
 			{
@@ -455,7 +491,7 @@
 			{
 				"Template": "units/marines_black_templars/squad_scouts",
 				"Category": "infantry",
-				"Cost": 120,
+				"Cost": 126,
 				"Max": 8
 			},
 			{
@@ -475,6 +511,12 @@
 				"Category": "infantry",
 				"Cost": 146,
 				"Max": 8
+			},
+			{
+				"Template": "units/marines_black_templars/servo_skull_solo",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 4
 			},
 			{
 				"Template": "units/marines_black_templars/land_speeder",
@@ -659,6 +701,18 @@
 				"Max": 8
 			},
 			{
+				"Template": "units/chaos/squad_militia",
+				"Category": "infantry",
+				"Cost": 126,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos/squad_terminators",
+				"Category": "infantry",
+				"Cost": 253,
+				"Max": 8
+			},
+			{
 				"Template": "units/chaos/squad_marines",
 				"Category": "infantry",
 				"Cost": 166,
@@ -713,6 +767,346 @@
 				"Max": 4
 			}
 		],
+		"chaos_death_guard": [
+			{
+				"Template": "units/chaos_death_guard/squad_cultists",
+				"Category": "infantry",
+				"Cost": 110,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_death_guard/squad_militia",
+				"Category": "infantry",
+				"Cost": 126,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_death_guard/squad_marines",
+				"Category": "infantry",
+				"Cost": 166,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_death_guard/squad_berserkers",
+				"Category": "infantry",
+				"Cost": 186,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_death_guard/squad_possessed",
+				"Category": "infantry",
+				"Cost": 200,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_death_guard/squad_horrors",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_death_guard/squad_obliterators",
+				"Category": "infantry",
+				"Cost": 266,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_death_guard/chaos_rhino",
+				"Category": "armor",
+				"Cost": 186,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos_death_guard/helbrute",
+				"Category": "armor",
+				"Cost": 226,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos_death_guard/chaos_predator",
+				"Category": "armor",
+				"Cost": 246,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos_death_guard/defiler",
+				"Category": "armor",
+				"Cost": 266,
+				"Max": 4
+			}
+		],
+		"chaos_world_eaters": [
+			{
+				"Template": "units/chaos_world_eaters/squad_cultists",
+				"Category": "infantry",
+				"Cost": 110,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_world_eaters/squad_militia",
+				"Category": "infantry",
+				"Cost": 126,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_world_eaters/squad_marines",
+				"Category": "infantry",
+				"Cost": 166,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_world_eaters/squad_berserkers",
+				"Category": "infantry",
+				"Cost": 161,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_world_eaters/squad_possessed",
+				"Category": "infantry",
+				"Cost": 200,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_world_eaters/squad_horrors",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_world_eaters/squad_obliterators",
+				"Category": "infantry",
+				"Cost": 266,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_world_eaters/chaos_rhino",
+				"Category": "armor",
+				"Cost": 186,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos_world_eaters/helbrute",
+				"Category": "armor",
+				"Cost": 226,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos_world_eaters/chaos_predator",
+				"Category": "armor",
+				"Cost": 246,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos_world_eaters/defiler",
+				"Category": "armor",
+				"Cost": 266,
+				"Max": 4
+			}
+		],
+		"chaos_thousand_sons": [
+			{
+				"Template": "units/chaos_thousand_sons/squad_cultists",
+				"Category": "infantry",
+				"Cost": 110,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_thousand_sons/squad_militia",
+				"Category": "infantry",
+				"Cost": 126,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_thousand_sons/squad_marines",
+				"Category": "infantry",
+				"Cost": 166,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_thousand_sons/squad_berserkers",
+				"Category": "infantry",
+				"Cost": 186,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_thousand_sons/squad_possessed",
+				"Category": "infantry",
+				"Cost": 200,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_thousand_sons/squad_horrors",
+				"Category": "infantry",
+				"Cost": 120,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_thousand_sons/squad_obliterators",
+				"Category": "infantry",
+				"Cost": 266,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_thousand_sons/chaos_rhino",
+				"Category": "armor",
+				"Cost": 186,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos_thousand_sons/helbrute",
+				"Category": "armor",
+				"Cost": 226,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos_thousand_sons/chaos_predator",
+				"Category": "armor",
+				"Cost": 246,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos_thousand_sons/defiler",
+				"Category": "armor",
+				"Cost": 266,
+				"Max": 4
+			}
+		],
+		"chaos_emperors_children": [
+			{
+				"Template": "units/chaos_emperors_children/squad_cultists",
+				"Category": "infantry",
+				"Cost": 110,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_emperors_children/squad_militia",
+				"Category": "infantry",
+				"Cost": 126,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_emperors_children/squad_marines",
+				"Category": "infantry",
+				"Cost": 166,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_emperors_children/squad_berserkers",
+				"Category": "infantry",
+				"Cost": 186,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_emperors_children/squad_possessed",
+				"Category": "infantry",
+				"Cost": 200,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_emperors_children/squad_horrors",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_emperors_children/squad_obliterators",
+				"Category": "infantry",
+				"Cost": 266,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_emperors_children/chaos_rhino",
+				"Category": "armor",
+				"Cost": 186,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos_emperors_children/helbrute",
+				"Category": "armor",
+				"Cost": 226,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos_emperors_children/chaos_predator",
+				"Category": "armor",
+				"Cost": 246,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos_emperors_children/defiler",
+				"Category": "armor",
+				"Cost": 266,
+				"Max": 4
+			}
+		],
+		"chaos_word_bearers": [
+			{
+				"Template": "units/chaos_word_bearers/squad_cultists",
+				"Category": "infantry",
+				"Cost": 100,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_word_bearers/squad_militia",
+				"Category": "infantry",
+				"Cost": 126,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_word_bearers/squad_marines",
+				"Category": "infantry",
+				"Cost": 166,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_word_bearers/squad_berserkers",
+				"Category": "infantry",
+				"Cost": 186,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_word_bearers/squad_possessed",
+				"Category": "infantry",
+				"Cost": 171,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_word_bearers/squad_horrors",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_word_bearers/squad_obliterators",
+				"Category": "infantry",
+				"Cost": 266,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_word_bearers/chaos_rhino",
+				"Category": "armor",
+				"Cost": 186,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos_word_bearers/helbrute",
+				"Category": "armor",
+				"Cost": 226,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos_word_bearers/chaos_predator",
+				"Category": "armor",
+				"Cost": 246,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos_word_bearers/defiler",
+				"Category": "armor",
+				"Cost": 266,
+				"Max": 4
+			}
+		],
 		"necron": [
 			{
 				"Template": "units/necron/squad_warriors",
@@ -755,7 +1149,7 @@
 			{
 				"Template": "units/tau/squad_fire",
 				"Category": "infantry",
-				"Cost": 133,
+				"Cost": 146,
 				"Max": 8
 			},
 			{
@@ -775,6 +1169,12 @@
 				"Category": "infantry",
 				"Cost": 166,
 				"Max": 8
+			},
+			{
+				"Template": "units/tau/combat_drone_solo",
+				"Category": "infantry",
+				"Cost": 143,
+				"Max": 4
 			},
 			{
 				"Template": "units/tau/crisis",

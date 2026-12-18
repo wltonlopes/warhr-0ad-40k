@@ -61,6 +61,9 @@ def M(name, rep, rng=4.5, splash=None, vs=None, **dmg):
 
 
 AT = ("Vehicle Structure", 3.0)      # armas antitanque
+# Crânio servidor e drone de combate: máquinas voadoras que andam com a infantaria
+# (gen_dow: sem captura; reforço de preço normal, não é arma especial).
+DRONE = "-Human -Organic Mechanical Drone"
 DEMO = ("Structure", 2.5)            # armas de demolição
 
 
@@ -279,17 +282,22 @@ FACTIONS["marines"] = dict(
 		land_raider=U("Land Raider", "vehicle/marines/land_raider.xml", "units/marines/land_raider.png", 4200, (34, 34, 16), 8.0,
 			R("Canhões laser gêmeos", 95, 2200, ammo="cannon", snd="cannon", splash=(3, {"Crush": 20}), vs=AT, Pierce=60, Crush=50),
 			kind="vehicle", desc="O tanque mais pesado do Capítulo: canhões laser gêmeos e uma blindagem quase impenetrável."),
+		# Crânio servidor (modelo Tripo do usuário, servitor_and_drone_weapon.zip):
+		# acompanha as esquadras táticas e de escoteiros, ou é treinado sozinho.
+		servo_skull=U("Crânio Servidor", "units/drones/servo_skull.xml", "units/drones/servo_skull.png", 150, A_LIGHT, 12.0,
+			R("Laser de corte", 50, 1200, ammo="las", snd="lasgun", Pierce=6), None, classes=DRONE, vision=130, heal=(12, 3, 2000),
+			desc="Crânio de um servo leal, mantido no ar por suspensores: auspex que enxerga longe, laser de corte e injetores medicae que tratam os Astartes por perto."),
 		predator=U("Predator", "units/w40k/marines/predator.xml", "ultramarines/r3c3.png", 2600, A_TANK, 9.0,
 			R("Autocanhão e canhões laser", 90, 2500, ammo="cannon", snd="cannon", splash=(4, {"Crush": 20}), vs=AT, Pierce=40, Crush=50),
 			kind="vehicle"),
 	),
 	squads=dict(
-		squad_tactical=S("Esquadra Tática", "Fuzileiros com bolter. Cresce até oito; lança-chamas e lança-mísseis são as armas especiais.",
-			[("tactical", 6), ("tactical_flamer", 1), ("tactical_missile", 1)], 4, (300, 0), (60, 0), at="hq"),
+		squad_tactical=S("Esquadra Tática", "Fuzileiros com bolter. Cresce até oito fuzileiros; lança-chamas e lança-mísseis são as armas especiais. Um crânio servidor pode ser comprado como reforço.",
+			[("tactical", 6), ("tactical_flamer", 1), ("tactical_missile", 1), ("servo_skull", 1)], 5, (320, 0), (60, 0), at="hq", leader="tactical"),
 		squad_assault=S("Esquadra de Assalto", "Retrorreatores e espadas-serra: chega rápido ao corpo a corpo.",
 			[("assault", 6)], 4, (380, 60), (75, 10), tier=1, profile="assault"),
-		squad_scouts=S("Esquadra de Escoteiros", "Neófitos com fuzis de precisão: veem longe e abatem a infantaria antes que ela chegue. Cresce até cinco.",
-			[("scout", 5)], 3, (180, 20), (35, 5), tier=1, profile="skirmisher"),
+		squad_scouts=S("Esquadra de Escoteiros", "Neófitos com fuzis de precisão: veem longe e abatem a infantaria antes que ela chegue. Cresce até cinco escoteiros; um crânio servidor pode ser comprado como reforço.",
+			[("scout", 5), ("servo_skull", 1)], 4, (200, 20), (35, 5), tier=1, profile="skirmisher", leader="scout"),
 		squad_terminator=S("Exterminadores", "A Primeira Companhia em armadura tática dreadnought: quase indestrutíveis.",
 			[("terminator", 5)], 3, (600, 300), (180, 80), tier=3, profile="defense", time=40),
 		# Apoio da Eclesiarquia: Adepta Sororitas, treinadas no Artefato Sagrado.
@@ -298,7 +306,8 @@ FACTIONS["marines"] = dict(
 		squad_seraphim=S("Serafins", "Irmãs com mochilas de salto e duas pistolas bolt: rápidas, atiram enquanto avançam. Cresce até seis.",
 			[("seraphim", 6)], 3, (260, 80), (45, 12), at="fortress", tier=2, profile="assault"),
 	),
-	vehicles=dict(land_speeder=V("land_speeder", (180, 80), tier=1, pop=3, time=25), dreadnought=V("dreadnought", (320, 220), tier=2, pop=5),
+	vehicles=dict(servo_skull_solo=V("servo_skull", (60, 20), at="barracks", tier=1, pop=1, time=12),
+		land_speeder=V("land_speeder", (180, 80), tier=1, pop=3, time=25), dreadnought=V("dreadnought", (320, 220), tier=2, pop=5),
 		predator=V("predator", (380, 300), tier=2, pop=6), land_raider=V("land_raider", (520, 400), tier=3, pop=8, time=55)),
 	heroes=dict(captain=dict(cost=(300, 60), at="hq", tier=1), chaplain=dict(cost=(260, 60), at="barracks", tier=2),
 		librarian=dict(cost=(280, 100), at="barracks", tier=2)),
@@ -349,7 +358,7 @@ FACTIONS["orks"] = dict(
 			M("Big choppa", 1000, Hack=40, Crush=10)),
 		meganob=U("Meganob", "units/w40k/orks/nob.xml", "units/orks/ork_meganob_t.png", 1100, A_TERM, 9.0,
 			R("Kombi-shoota", 55, 600, ammo="rifle", snd="rifle", Pierce=12), M("Garra de força", 1400, rng=5.5, vs=AT, Hack=60, Crush=50)),
-		warboss=U("Chefão de Guerra", "units/w40k/orks/warboss.xml", "orks_inf/r1c1.png", 3200, A_TERM, 10.0,
+		warboss=U("Chefão de Guerra", "units/w40k/orks/warboss.xml", "units/orks/ork_warboss_t.png", 3200, A_TERM, 10.0,
 			R("Kustom shoota", 60, 500, ammo="heavy", snd="bolt", Pierce=16), M("Garra de força", 1200, rng=5.5, splash=(3, {"Crush": 20}),
 			vs=AT, Hack=80, Crush=60), desc="Herói: o maior e mais forte da WAAAGH!"),
 		mad_doc=U("Doutor Maluco", "units/w40k/orks/mad_doc.xml", "units/orks/ork_mad_doc_t.png", 1400, (10, 10, 6), 11.0, None,
@@ -583,10 +592,19 @@ FACTIONS["chaos"] = dict(
 		("Hordas e Traidores", "Cultistas baratos ao lado de fuzileiros do Caos e demônios.")],
 	ai=["Legião Negra", "World Eaters", "Death Guard", "Thousand Sons", "Emperor's Children", "Night Lords"],
 	units=dict(
-		heretic=U("Herege", "units/w40k/chaos/cultist.xml", "chaos/r0c0.png", 160, A_GUARD, 9.5,
+		# Humanos do Caos (modelos Tripo do usuário, lote 2026-12-17): Herege
+		# trabalhador (o construtor), Cultista (chaos_human_warrior) e Miliciano.
+		heretic=U("Herege", "units/w40k/chaos/heretic.xml", "units/chaos/chaos_heretic_t.png", 160, A_GUARD, 9.5,
 			R("Pistola laser", 40, 1000, Pierce=6), desc="Escravo que abre as fendas por onde as estruturas chegam."),
-		cultist=U("Cultista", "units/w40k/chaos/cultist.xml", "chaos/r0c0.png", 100, A_GUARD, 10.0,
+		cultist=U("Cultista", "units/w40k/chaos/cultist.xml", "units/chaos/chaos_warrior_t.png", 100, A_GUARD, 10.0,
 			R("Fuzil laser", 60, 1300, Pierce=8), M("Faca", 900, Hack=8)),
+		militia=U("Miliciano Caótico", "units/w40k/chaos/militia.xml", "units/chaos/chaos_militia_t.png", 130, A_GUARD, 10.0,
+			R("Fuzil laser", 75, 1200, Pierce=10), M("Baioneta", 1000, Hack=9),
+			desc="Rebelde de um mundo caído: o fuzil laser e o uniforme da antiga Força de Defesa Planetária."),
+		# Exterminador do Caos (modelo Tripo do usuário): só a Legião Negra (tools/dow/legions.py tira das outras).
+		chaos_terminator=U("Exterminador do Caos", "units/w40k/chaos/chaos_terminator.xml", "units/chaos/chaos_terminator_t.png", 1000, A_TERM, 8.5,
+			R("Bolter combinado", 75, 500, ammo="bolt", snd="bolt", Pierce=30, Crush=10), M("Punho de combate", 1400, Crush=65, Hack=10),
+			desc="Veterano da Longa Guerra em armadura tática dreadnought: a elite de Abaddon."),
 		chaos_marine=U("Fuzileiro do Caos", "units/w40k/chaos/chaos_marine.xml", "chaos/r0c1.png", 420, A_MARINE, 10.5,
 			R("Bolter", 70, 800, ammo="bolt", snd="bolt", Pierce=20, Crush=5), M("Coronhada", 1000, Hack=18, Crush=8)),
 		havoc=U("Havoc", "units/w40k/chaos/havoc.xml", "chaos/r0c2.png", 430, A_MARINE, 9.5,
@@ -633,6 +651,10 @@ FACTIONS["chaos"] = dict(
 	squads=dict(
 		squad_cultists=S("Bando de Cultistas", "Fanáticos baratos com fuzis laser roubados. Cresce até dez.",
 			[("cultist", 9)], 5, (150, 0), (16, 0), at="hq", profile="skirmisher"),
+		squad_militia=S("Milícia Caótica", "Rebeldes de um mundo caído com fuzis laser: mais disciplinados que os cultistas. Cresce até dez.",
+			[("militia", 10)], 5, (200, 0), (20, 0), tier=1, profile="skirmisher"),
+		squad_terminators=S("Exterminadores do Caos", "A elite da Legião Negra em armadura tática dreadnought: bolters combinados e punhos de combate.",
+			[("chaos_terminator", 5)], 3, (580, 260), (175, 75), tier=3, profile="defense", time=40),
 		squad_marines=S("Fuzileiros do Caos", "Traidores de dez mil anos; o Havoc leva o lança-mísseis.",
 			[("chaos_marine", 6), ("havoc", 2)], 4, (320, 0), (65, 0), tier=1),
 		squad_berserkers=S("Berserkers de Khorne", "Sangue para o Deus do Sangue!", [("berserker", 6)], 3, (380, 100), (90, 20), tier=2),
@@ -663,10 +685,21 @@ FACTIONS["chaos"] = dict(
 		barracks=[("tunnel", 160, "special/dow/warp_rift", "Fenda Disforme",
 		"Uma fenda se abre no ponto escolhido e dela sai um bando.", ["squad_cultists", "squad_marines"])]),
 	names=dict(hq="Templo do Caos", barracks="Templo Profano", generator="Gerador Profano", thermo="Gerador Disforme",
-		armory="Armaria do Caos", stable="Forja de Máquinas", arsenal="Altar da Disformidade", turret="Torre de Bólter Profano",
-		at_turret="Torre de Mísseis Profanos", fortress="Monumento da Ruína", aerodrome="Portal da Disformidade", listening_post="Posto Profano",
-		mine="Minas Profanas"),
-	models=dict(fortress="monument", aerodrome="warp_gate", turret="sentry_tower"),
+		armory="Armaria do Caos", stable="Fosso Mecânico", arsenal="Círculo Sacrificial", turret="Torre de Bólter Profano",
+		fortress="Fosso dos Demônios", listening_post="Torre de Escuta Profana", mine="Minas Profanas"),
+	# Só os prédios do Caos do usuário (Tripo3D, tools/models/tripo_structures.py):
+	# sem a torre antitanque. O Círculo Sacrificial é a estrutura de nível
+	# (Nível 2, libera o 3); o Fosso dos Demônios (Nível 3) invoca o Devorador
+	# de Sangue. A torre tem a arma separada da base (gira para o alvo).
+	roles=["hq", "barracks", "generator", "thermo", "armory", "stable", "arsenal", "turret", "fortress"],
+	structures=dict(hq="chaos_stronghould", barracks="chaos_temple_barracks", generator="chaos_reator_lvel_01",
+		thermo="chaos_reator_level_02", armory="chaos_armory", stable="chaos_mechanical_pit", arsenal="chaos_sacrificial_cicle",
+		turret="chaos_chaos_bolter_tower", fortress="chaos_daemon_pit_portal", listening_post="chaos_listerning_tower"),
+	tooltips=dict(
+		stable="Fosso Mecânico: forja dos veículos e máquinas demoníacas: Rhino, Helbrute, Predator, Profanador e o Hell Talon.",
+		arsenal="Círculo Sacrificial (Nível 2): sangue derramado para os Deuses Sombrios. Exigido pelo Nível 3; treina o Príncipe-Demônio e libera a Tempestade Disforme.",
+		fortress="Fosso dos Demônios (Nível 3): um portal para a Disformidade. Invoca o Devorador de Sangue.",
+		turret="Torre de Bólter Profano: o bólter pesado gira sobre a base e segue os inimigos. Segura a infantaria."),
 	tint=None,
 )
 
@@ -760,6 +793,11 @@ FACTIONS["tau"] = dict(
 	units=dict(
 		drone=U("Drone Construtor", "units/w40k/tau/drone.xml", "tau/r1c3.png", 200, A_LIGHT, 13.0,
 			R("Carabina de pulso", 50, 900, ammo="pulse", snd="pulse", Pierce=8), desc="Ergue e repara as estruturas da Casta da Terra."),
+		# Drone de combate (modelo Tripo do usuário, servitor_and_drone_weapon.zip):
+		# acompanha a Equipe de Fogo, ou é treinado sozinho.
+		combat_drone=U("Drone de Combate", "units/drones/tau_gun_drone.xml", "units/drones/tau_gun_drone.png", 160, A_LIGHT, 15.0,
+			R("Carabinas de pulso gêmeas", 60, 900, ammo="pulse", snd="pulse", Pierce=11), None, classes=DRONE, vision=100,
+			desc="Drone MV1 com duas carabinas de pulso: voa ao lado dos Guerreiros do Fogo e cobre o avanço."),
 		fire_warrior=U("Guerreiro do Fogo", "units/w40k/tau/fire_warrior.xml", "tau/r0c0.png", 140, A_LIGHT, 10.0,
 			R("Fuzil de pulso", 85, 1100, ammo="pulse", snd="pulse", Pierce=16), M("Coronhada", 1000, Hack=6)),
 		pathfinder=U("Desbravador", "units/w40k/tau/pathfinder.xml", "tau/r0c2.png", 130, A_LIGHT, 10.5,
@@ -785,14 +823,15 @@ FACTIONS["tau"] = dict(
 			desc="O comandante supremo em traje pesado: a unidade suprema dos Tau."),
 	),
 	squads=dict(
-		squad_fire=S("Equipe de Fogo", "Guerreiros do Fogo com fuzis de pulso. Cresce até oito; o desbravador leva o fuzil de trilho.",
-			[("fire_warrior", 7), ("pathfinder", 1)], 4, (220, 0), (35, 0), at="hq", profile="skirmisher"),
+		squad_fire=S("Equipe de Fogo", "Guerreiros do Fogo com fuzis de pulso, cobertos por dois drones de combate. Cresce até oito guerreiros; o desbravador leva o fuzil de trilho.",
+			[("combat_drone", 2), ("fire_warrior", 7), ("pathfinder", 1)], 6, (260, 0), (35, 0), at="hq", profile="skirmisher",
+			leader="fire_warrior"),
 		squad_kroot=S("Bando Kroot", "Mercenários rápidos: fuzis kroot e lâminas para o corpo a corpo.", [("kroot", 10)], 5, (200, 0), (22, 0), tier=1),
 		squad_vespid=S("Vespid Stingwing", "Auxiliares alados com blasters de nêutrons.", [("vespid", 6)], 3, (260, 60), (55, 12), at="hq", hq_only=True, tier=2),
 		squad_breachers=S("Rompedores Blindados", "Infantaria pesada de abordagem.", [("breacher", 6)], 3, (320, 120), (70, 25), tier=2,
 			profile="defense"),
 	),
-	vehicles=dict(crisis=V("crisis", (300, 180), tier=2, pop=5), battlesuit=V("battlesuit", (440, 320), tier=3, pop=7),
+	vehicles=dict(combat_drone_solo=V("combat_drone", (70, 25), at="barracks", tier=1, pop=1, time=12), crisis=V("crisis", (300, 180), tier=2, pop=5), battlesuit=V("battlesuit", (440, 320), tier=3, pop=7),
 		walker_tank=V("walker_tank", (480, 340), tier=3, pop=8, time=55)),
 	heroes=dict(commander=dict(cost=(300, 60), at="barracks", tier=1)),
 	relic=dict(shaso=V("shaso", (900, 650), at="fortress", tier=3, pop=12, time=90)),
@@ -831,7 +870,7 @@ FACTIONS["tau"] = dict(
 VOICES = {
 	"imperial": dict(_="guard_{phenotype}", krieg="krieg", krieg_flamer="krieg", krieg_rider="krieg", ogryn="ogryn", kasrkin="kasrkin",
 		commissar="commissar", sentinel="guard_crew", knight="knight", heavy_knight="knight", vehicles="guard_crew"),
-	"marines": dict(_="marine", terminator="marine_elite", captain="marine_elite", dreadnought="dreadnought", predator="marine_crew",
+	"marines": dict(_="marine", servo_skull="drone", terminator="marine_elite", captain="marine_elite", dreadnought="dreadnought", predator="marine_crew",
 		chaplain="chaplain", librarian="librarian", sister="sister", seraphim="sister"),
 	"orks": dict(_="ork", grot="grot", nob="ork_boss", meganob="ork_boss", warboss="ork_boss",
 		looted_wagon="ork_machine",
@@ -840,10 +879,10 @@ VOICES = {
 		reaper="eldar_male", wraithlord="wraith"),
 	"dark_eldar": dict(_="dark_eldar_{phenotype}", slave="slave", wych="wych", incubus="dark_eldar_male", archon="dark_eldar_male",
 		raider="dark_eldar_male"),
-	"chaos": dict(_="chaos", heretic="cultist", cultist="cultist", berserker="berserker", helbrute="daemon", defiler="daemon",
+	"chaos": dict(_="chaos", heretic="cultist", cultist="cultist", militia="cultist", berserker="berserker", helbrute="daemon", defiler="daemon",
 		daemon_prince="daemon", bloodthirster="daemon", possessed="daemon", horror="daemon"),
 	"necron": dict(_="necron", scarab="scarab", lord="necron_lord", monolith="necron_lord", flayed="flayed", void_dragon="ctan"),
-	"tau": dict(_="tau_{phenotype}", drone="drone", kroot="kroot", vespid="vespid", commander="tau_suit", crisis="tau_suit",
+	"tau": dict(_="tau_{phenotype}", drone="drone", combat_drone="drone", kroot="kroot", vespid="vespid", commander="tau_suit", crisis="tau_suit",
 		battlesuit="tau_suit", walker_tank="tau_suit", shaso="tau_suit"),
 }
 
@@ -856,11 +895,21 @@ import sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 import chapters as CHAPTERS  # noqa: E402
 CHAPTERS.derive(FACTIONS, VOICES, ORDER)
+# Legiões do Caos (tools/dow/legions.py): civs chaos_<legião> logo depois da
+# Legião Negra (a civ "chaos").
+import legions as LEGIONS  # noqa: E402
+LEGIONS.derive(FACTIONS, VOICES, ORDER)
+SUBFACTIONS = {CHAPTERS.BASE: CHAPTERS, LEGIONS.BASE: LEGIONS}
 
 
 def base(civ):
-	"""Civ de origem (os capítulos usam as tabelas dos Ultramarines)."""
+	"""Civ de origem (capítulos e Legiões usam as tabelas da facção-mãe)."""
 	return FACTIONS[civ].get("parent", civ)
+
+
+def sub_module(civ):
+	"""Módulo das subfacções da família da civ (chapters ou legions), ou None."""
+	return SUBFACTIONS.get(base(civ))
 
 # Funções das estruturas (papel -> modelo padrão do kit e regras).
 ROLES = ["hq", "barracks", "generator", "thermo", "armory", "stable", "arsenal", "turret", "at_turret", "fortress"]

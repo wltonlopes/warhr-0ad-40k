@@ -513,8 +513,14 @@ RACES = {
             "berserker": U("Berserker de Khorne", "units/tripo/chaos/berserker.xml", 480, 13.5, A_MARINE, "Sangue para o Deus do Sangue!",
                            rng=R_BPISTOL, mel=dict(M_CHAIN, damage={"Hack": 55, "Pierce": 8}), sound=SND_BOLT, xp=100, parent="swordsman",
                            charge=(1000, 8)),
-            "chaos_terminator": U("Exterminador do Caos", "units/marines/cataphractii_terminator.xml", 950, 9.0, A_TERM, "Veterano da Longa Guerra.",
-                                  tex=T40 + "chaos_terminator.png", weapon=WPN + "tripo_chaos_bolter.xml", rng=R_STORM, mel=M_FIST, sound=SND_BOLT, xp=300),
+            # Exterminador da Legião Negra: modelo do usuário (chaos_terminator(somente BlackLegion).zip).
+            "chaos_terminator": U("Exterminador do Caos", "units/tripo/chaos/terminator.xml", 950, 9.0, A_TERM, "Veterano da Longa Guerra.",
+                                  rng=R_STORM, mel=M_FIST, sound=SND_BOLT, xp=300),
+            # Humanos do Caos (lote 2026-12-17): Herege trabalhador e Miliciano Caótico.
+            "heretic": U("Herege", "units/tripo/chaos/heretic.xml", 80, 9.5, A_GUARD, "Escravo trabalhador dos cultos, com uma pistola laser.",
+                         rng=R_LASGUN, mel=M_BAYONET, sound=SND_LAS, xp=10),
+            "militia": U("Miliciano Caótico", "units/tripo/chaos/militia.xml", 110, 9.5, A_GUARD, "Rebelde de um mundo caído, com o fuzil laser da Guarda.",
+                         rng=R_LASGUN, mel=M_BAYONET, sound=SND_LAS, xp=15),
             # Novos modelos Tripo do usuário (lote do Caos): rig_infantry.py chaos_*_t.
             "havoc": U("Havoc", "units/tripo/chaos/havoc.xml", 430, 10.0, A_MARINE, "Fuzileiro do Caos com o lança-mísseis.",
                        rng=R_KANNON, mel=M_BASH, sound=SND_CANNON, xp=110),
@@ -655,7 +661,7 @@ RACES = {
                            rng=R_BIG_SHOOTA, mel=M_STOMP, sound=SND_BOLT, extra=WALKER_SOUNDS, xp=200, size="large", kind="walker"),
             "looted_wagon": U("Vagão Saqueado", "vehicle/orks/looted_wagon.xml", 2200, 8.5, A_TANK, "Tanque roubado e 'melhorado'.",
                               rng=R_KANNON, sound=SND_CANNON, extra=TANK_SOUNDS, xp=600, size="large", kind="vehicle", turret="vehicle/orks/looted_wagon_turret.xml"),
-            "warboss": U("Chefão de Guerra Ork", "units/orks/ork_mega.xml", 7000, 9.5, dict(A_TERM, Hack=24, Pierce=26), "O maior e mais forte da WAAAGH!, em mega-armadura dos Evil Sunz.",
+            "warboss": U("Chefão de Guerra Ork", "units/tripo/orks/warboss.xml", 7000, 9.5, dict(A_TERM, Hack=24, Pierce=26), "O maior e mais forte da WAAAGH!, em mega-armadura dos Evil Sunz.",
                          rng=R_BIG_SHOOTA, mel=dict(M_POWER_CLAW, damage={"Hack": 80, "Crush": 70}, repeat=1300),
                          sound=SND_BOLT, extra=ZOMBIE_SOUNDS, xp=3000, cls="Boss", parent="hero"),
         },

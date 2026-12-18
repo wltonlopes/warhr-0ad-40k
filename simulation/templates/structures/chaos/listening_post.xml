@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Posto Profano: ponto estratégico fortificado. -->
+<!-- Torre de Escuta Profana: ponto estratégico fortificado. -->
 <Entity parent="template_dow_listening_post">
   <Attack>
     <Ranged>
@@ -44,9 +44,9 @@
   </Sound>
   <Identity>
     <Civ>chaos</Civ>
-    <GenericName>Posto Profano</GenericName>
+    <GenericName>Torre de Escuta Profana</GenericName>
     <SpecificName>Caos</SpecificName>
-    <Icon>structures/chaos/chaos_comms_centre.png</Icon>
+    <Icon>structures/chaos/chaos_listerning_tower.png</Icon>
   </Identity>
   <VisualActor>
     <Actor>structures/dow/chaos/listening_post.xml</Actor>
