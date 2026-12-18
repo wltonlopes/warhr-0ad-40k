@@ -35,6 +35,8 @@ PROJ = {
 	"cannon": (AMMO + "tracer_cannon.xml", AMMO + "cannon_impact.xml", 220, 1.2),
 	"flame": (AMMO + "tracer_cannon.xml", AMMO + "bullet_impact.xml", 60, 3.0),
 	"rocket": (AMMO + "sam_interceptor.xml", AMMO + "cannon_impact.xml", 120, 1.0),
+	# Bola de fogo roxa e dourada da Warp Beast (do Bio-Dragão do mars_wars).
+	"dragon": (AMMO + "dragon_fireball.xml", "props/units/explosions/dragon_fire_impact.xml", 30, 1.0),
 }
 SND = {
 	"lasgun": "attack/weapon/w40k/lasgun.xml",
@@ -567,6 +569,11 @@ FACTIONS["dark_eldar"] = dict(
 			R("Carabina de estilhaços", 60, 600, ammo="rifle", snd="splinter", Pierce=10, Poison=3), M("Garras", 900, Hack=8),
 			desc="Caçador alado de Commorragh: plana sobre o campo com as asas e atira estilhaços envenenados; rápido e frágil, enxerga longe.",
 			jet=J("wings", "rifle", (3.4, 0.8, 1.6))),
+		# Warp Beast: o Bio-Dragão do mars_wars (modelo Tripo do usuário).
+		warp_beast=U("Warp Beast", "units/dark_eldar/warp_beast.xml", "units/dark_eldar/dark_eldar_warp_beast.png", 2400, (14, 12, 8), 9.0,
+			R("Fogo da Disformidade", 45, 4000, ammo="dragon", snd="flame", splash=(6, {"Fire": 20}), Fire=40, Crush=20),
+			M("Garras e presas", 2000, rng=7, Hack=45, Crush=25), kind="walker",
+			desc="Fera da Disformidade criada nos laboratórios dos Hemónculos: cospe fogo roxo e dourado de longe e despedaça quem chega perto."),
 		raider=U("Barca de Ataque", "units/w40k/dark_eldar/chaos_carriage.xml", "drukhari/r3c2.png", 1700, A_WALKER, 13.0,
 			R("Lança escura", 90, 2500, ammo="pulse_heavy", snd="rail", vs=AT, Pierce=60, Fire=10), kind="vehicle"),
 	),
@@ -578,7 +585,7 @@ FACTIONS["dark_eldar"] = dict(
 			[("scourge", 6)], 3, (300, 80), (55, 15), tier=2, profile="skirmisher"),
 		squad_incubi=S("Templo dos Íncubos", "Mercenários de klaive: partem armaduras.", [("incubus", 5)], 3, (380, 140), (95, 35), tier=2),
 	),
-	vehicles=dict(raider=V("raider", (300, 200), tier=2, pop=5)),
+	vehicles=dict(raider=V("raider", (300, 200), tier=2, pop=5), warp_beast=V("warp_beast", (400, 250), at="armory", tier=2, pop=6, time=50)),
 	heroes=dict(archon=dict(cost=(320, 80), at="hq", tier=1), haemonculus=dict(cost=(260, 90), at="armory", tier=2)),
 	relic=dict(),
 	builder="slave",
@@ -891,7 +898,7 @@ VOICES = {
 		reaper="eldar_male", wraithlord="wraith"),
 	"dark_eldar": dict(_="dark_eldar_{phenotype}", slave="slave", wych="wych", incubus="dark_eldar_male", archon="dark_eldar_male", haemonculus="dark_eldar_male",
 		scourge="dark_eldar_{phenotype}",
-		raider="dark_eldar_male"),
+		raider="dark_eldar_male", warp_beast="daemon"),
 	"chaos": dict(_="chaos", heretic="cultist", cultist="cultist", militia="cultist", berserker="berserker", helbrute="daemon", defiler="daemon",
 		daemon_prince="daemon", bloodthirster="daemon", possessed="daemon", horror="daemon"),
 	"necron": dict(_="necron", scarab="scarab", lord="necron_lord", monolith="necron_lord", flayed="flayed", void_dragon="ctan"),

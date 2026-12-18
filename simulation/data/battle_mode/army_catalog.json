@@ -697,6 +697,12 @@
 				"Category": "armor",
 				"Cost": 220,
 				"Max": 4
+			},
+			{
+				"Template": "units/dark_eldar/warp_beast",
+				"Category": "armor",
+				"Cost": 253,
+				"Max": 4
 			}
 		],
 		"chaos": [

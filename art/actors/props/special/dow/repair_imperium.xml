@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/ritual_fx.py (gen_dow.py): mude lá e rode de novo. -->
+<!-- Reparo de veículo (imperium): vórtice girando, pulsando e soltando faíscas para cima. -->
+<actor version="1">
+  <group>
+    <variant name="Base">
+      <particles file="dow_fx/repair_imperium_cone.xml"/>
+      <props>
+        <prop actor="particle/dow_fx/repair_imperium_swirl.xml" attachpoint="root"/>
+        <prop actor="particle/dow_fx/repair_imperium_sparks0.xml" attachpoint="root"/>
+        <prop actor="particle/dow_fx/repair_imperium_sparks1.xml" attachpoint="root"/>
+        <prop actor="particle/dow_fx/repair_imperium_glow.xml" attachpoint="root"/>
+      </props>
+    </variant>
+  </group>
+  <material>basic_trans.xml</material>
+</actor>

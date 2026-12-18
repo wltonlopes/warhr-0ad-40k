@@ -992,6 +992,11 @@
 				"kind": "Veículo"
 			},
 			{
+				"name": "Warp Beast",
+				"icon": "units/dark_eldar/dark_eldar_warp_beast.png",
+				"kind": "Veículo"
+			},
+			{
 				"name": "Arconte",
 				"icon": "units/dark_eldar/dark_eldar_archon_t.png",
 				"kind": "Herói"

@@ -6,6 +6,13 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/marines/orbtal_relay.dae</mesh>
+			<props>
+				<prop actor="particle/dow_fx/ritual_imperium_marines_orbtal_relay_cone.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/ritual_imperium_marines_orbtal_relay_swirl.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/ritual_imperium_marines_orbtal_relay_sparks0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/ritual_imperium_marines_orbtal_relay_sparks1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/ritual_imperium_marines_orbtal_relay_glow.xml" attachpoint="root"/>
+			</props>
 			<textures>
 				<texture file="structural/marines/orbtal_relay.png" name="baseTex"/>
 				<texture file="structural/marines/orbtal_relay_norm.png" name="normTex"/>

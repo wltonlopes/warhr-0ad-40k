@@ -6,6 +6,13 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/imperial/mars_partner_command.dae</mesh>
+			<props>
+				<prop actor="particle/dow_fx/ritual_imperium_imperial_mars_partner_command_cone.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/ritual_imperium_imperial_mars_partner_command_swirl.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/ritual_imperium_imperial_mars_partner_command_sparks0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/ritual_imperium_imperial_mars_partner_command_sparks1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/ritual_imperium_imperial_mars_partner_command_glow.xml" attachpoint="root"/>
+			</props>
 			<textures>
 				<texture file="structural/imperial/mars_partner_command.png" name="baseTex"/>
 				<texture file="structural/imperial/mars_partner_command_norm.png" name="normTex"/>

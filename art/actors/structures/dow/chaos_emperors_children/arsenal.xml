@@ -6,6 +6,13 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/chaos/sacrificial_cicle.dae</mesh>
+			<props>
+				<prop actor="particle/dow_fx/ritual_chaos_chaos_sacrificial_cicle_cone.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/ritual_chaos_chaos_sacrificial_cicle_swirl.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/ritual_chaos_chaos_sacrificial_cicle_sparks0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/ritual_chaos_chaos_sacrificial_cicle_sparks1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/ritual_chaos_chaos_sacrificial_cicle_glow.xml" attachpoint="root"/>
+			</props>
 			<textures>
 				<texture file="structural/chaos/sacrificial_cicle.png" name="baseTex"/>
 				<texture file="structural/chaos/sacrificial_cicle_norm.png" name="normTex"/>

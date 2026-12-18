@@ -53,6 +53,7 @@
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">
+      units/dark_eldar/warp_beast
       units/dark_eldar/hero_haemonculus
     </Entities>
   </Trainer>

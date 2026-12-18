@@ -79,6 +79,9 @@
   <Vision>
     <Range>100</Range>
   </Vision>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
   <JetPack>
     <FlightHeight>4</FlightHeight>
     <ClimbRate>4</ClimbRate>

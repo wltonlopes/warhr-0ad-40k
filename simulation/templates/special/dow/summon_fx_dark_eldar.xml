@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/ritual_fx.py (gen_dow.py): mude lá e rode de novo. -->
+<!-- Invocação/construção de estrutura (dark_eldar): criado e removido por ZZ_DowSummon.js. -->
+<Entity parent="special/actor">
+  <VisualActor>
+    <Actor>props/special/dow/summon_dark_eldar.xml</Actor>
+  </VisualActor>
+</Entity>

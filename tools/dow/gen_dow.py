@@ -36,6 +36,7 @@ W40K = os.path.join(MODS, "40k_wars")
 sys.path.insert(0, HERE)
 import factions as F  # noqa: E402
 import struct_fx  # noqa: E402
+import ritual_fx  # noqa: E402
 import flight_fx  # noqa: E402
 import gen_powers  # noqa: E402
 import mechanics  # noqa: E402
@@ -111,7 +112,7 @@ def ranged_xml(r):
 	out += ("      <Projectile>\n        <ActorName>%s</ActorName>\n        <ImpactActorName>%s</ImpactActorName>\n"
 		"        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>\n        <Speed>%s</Speed>\n        <Spread>%s</Spread>\n"
 		"        <Gravity>%s</Gravity>\n        <FriendlyFire>false</FriendlyFire>\n        <LaunchPoint y=\"2.2\"/>\n      </Projectile>\n") % (
-		proj, impact, speed, spread, 4 if r["ammo"] == "flame" else 9.81)
+		proj, impact, speed, spread, 4 if r["ammo"] in ("flame", "dragon") else 9.81)
 	if r["splash"]:
 		rad, d = r["splash"]
 		out += ("      <Splash>\n        <Shape>Circular</Shape>\n        <Range>%s</Range>\n        <FriendlyFire>false</FriendlyFire>\n"
@@ -193,6 +194,30 @@ def is_drone(u):
 	return "Drone" in (u.get("classes") or "").split()
 
 
+# Rastro no solo (simulation/components/TrackMarks.js, do modern_wars/mars_wars):
+# os veículos de lagarta deixam duas faixas que esmaecem e somem em ~10 s.
+# Os antigravitacionais (Land Speeder, Falcon, Barca, Necrons), os andadores
+# e as aeronaves não deixam marca. Chave da unidade -> tipo do rastro.
+TRACKED = {"land_raider": "tracked", "predator": "tracked", "chaos_rhino": "tracked", "chaos_predator": "tracked",
+	"wartrak": "tracked", "looted_wagon": "tracked"}
+
+
+def track_marks(key, u):
+	kind = TRACKED.get(key)
+	if not kind or u["kind"] != "vehicle":
+		return ""
+	# Faixas sob as lagartas: perto das laterais do casco (largura do modelo
+	# no relatório; o Predator antigo do 30000k_fps não está nele).
+	r = REPORT.get(os.path.basename(u["model"])[:-4])
+	offset = (r["max"][0] - r["min"][0]) * 0.36 if r else 2.4
+	return ("  <TrackMarks>\n    <Template>special/tracks/track_%s</Template>\n    <Offset>%.2f</Offset>\n"
+		"    <Spacing>2.6</Spacing>\n    <Lifetime>10</Lifetime>\n  </TrackMarks>\n") % (kind, offset)
+
+
+# Andadores que são criaturas (não se consertam).
+CREATURES = {"squigoth", "void_dragon", "daemon_prince", "bloodthirster", "avatar", "warp_beast", "horror", "possessed"}
+
+
 def unit_template(civ, key, u, f, role="soldier"):
 	"""role: soldier (base dos esquadrões), hero, vehicle, builder."""
 	kind = u["kind"]
@@ -252,6 +277,11 @@ def unit_template(civ, key, u, f, role="soldier"):
 		out += ("  <Heal>\n    <Range>%s</Range>\n    <Health>%s</Health>\n    <Interval>%d</Interval>\n"
 			'    <UnhealableClasses datatype="tokens">Mechanical</UnhealableClasses>\n'
 			'    <HealableClasses datatype="tokens">Organic</HealableClasses>\n  </Heal>\n') % u["heal"]
+	if kind in ("walker", "vehicle", "hover") and key not in CREATURES:
+		# Veículos podem ser consertados pelos construtores (o Imperium ganha o
+		# ritual holográfico de reparo: ZZ_DowSummon.js, ritual_fx.py).
+		out += "  <Repairable>\n    <RepairTimeRatio>4.0</RepairTimeRatio>\n  </Repairable>\n"
+	out += track_marks(key, u)
 	model = u["model"]
 	if u.get("jet"):
 		# Voo curto (simulation/components/JetPack.js; tools/dow/flight_fx.py).
@@ -486,7 +516,7 @@ def struct_actor(civ, f, role):
 	# Sem base (pedestal) embaixo: a malha já sai com o chão na base sólida
 	# do prédio (export_models.solid_ground), encostada no terreno.
 	# Partículas do prédio (aura e campo de força Eldar, portal, raios do reator Ork).
-	fx = struct_fx.props_for(civ, role, model, r)
+	fx = struct_fx.props_for(civ, role, model, r) + ritual_fx.props_for(civ, role, model, r)
 	props = "\t\t\t<props>\n%s\t\t\t</props>\n" % fx if fx else ""
 	write("art/actors/structures/dow/%s/%s.xml" % (civ, role), STRUCT_ACTOR % (HEADER, escape(f["names"][role]), r["mesh"], props, *struct_textures(r, tex)))
 	return "structures/dow/%s/%s.xml" % (civ, role), model
@@ -1037,6 +1067,7 @@ def main():
 	F.CHAPTERS.assets(write)
 	# Legiões do Caos: o mesmo (tools/dow/legions.py).
 	F.LEGIONS.assets(write)
+	ritual_fx.summon_fx(write)
 	for civ in F.ORDER:
 		f = F.FACTIONS[civ]
 		emblem(civ, f)

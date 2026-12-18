@@ -95,6 +95,9 @@
   <Vision>
     <Range>100</Range>
   </Vision>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
   <VisualActor>
     <Actor>units/tau/walker_tank.xml</Actor>
   </VisualActor>

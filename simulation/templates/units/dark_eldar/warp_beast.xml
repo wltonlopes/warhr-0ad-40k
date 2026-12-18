@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Warp Beast: Fera da Disformidade criada nos laboratórios dos Hemónculos: cospe fogo roxo e dourado de longe e despedaça quem chega perto. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Fogo da Disformidade</AttackName>
+      <Damage>
+        <Fire>40</Fire>
+        <Crush>20</Crush>
+      </Damage>
+      <MaxRange>45</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>4000</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/dragon_fireball.xml</ActorName>
+        <ImpactActorName>props/units/explosions/dragon_fire_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>30</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>4</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>6</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Fire>20</Fire>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Garras e presas</AttackName>
+      <Damage>
+        <Hack>45</Hack>
+        <Crush>25</Crush>
+      </Damage>
+      <MaxRange>7</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>2000</RepeatTime>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Population>6</Population>
+    <BuildTime>50</BuildTime>
+    <Resources replace="">
+      <requisition>400</requisition>
+      <energy>250</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>2400</Max>
+  </Health>
+  <Identity>
+    <Civ>dark_eldar</Civ>
+    <GenericName>Warp Beast</GenericName>
+    <SpecificName>Eldar Sombrios</SpecificName>
+    <Tooltip>Fera da Disformidade criada nos laboratórios dos Hemónculos: cospe fogo roxo e dourado de longe e despedaça quem chega perto.</Tooltip>
+    <Icon>units/dark_eldar/dark_eldar_warp_beast.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>14</Hack>
+        <Pierce>12</Pierce>
+        <Crush>8</Crush>
+        <Fire>8</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/daemon/select.xml</select>
+      <order_walk>voice/w40k/daemon/walk.xml</order_walk>
+      <order_garrison>voice/w40k/daemon/walk.xml</order_garrison>
+      <order_attack>voice/w40k/daemon/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/daemon/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/flamethrower.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>9.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/dark_eldar/warp_beast.xml</Actor>
+  </VisualActor>
+</Entity>

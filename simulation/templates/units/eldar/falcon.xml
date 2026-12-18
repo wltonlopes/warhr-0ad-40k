@@ -96,6 +96,9 @@
   <Vision>
     <Range>100</Range>
   </Vision>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
   <VisualActor>
     <Actor>vehicle/eldar/falcon.xml</Actor>
   </VisualActor>

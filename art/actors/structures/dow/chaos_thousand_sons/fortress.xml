@@ -6,6 +6,13 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/chaos/daemon_pit_portal.dae</mesh>
+			<props>
+				<prop actor="particle/dow_fx/ritual_chaos_chaos_daemon_pit_portal_cone.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/ritual_chaos_chaos_daemon_pit_portal_swirl.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/ritual_chaos_chaos_daemon_pit_portal_sparks0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/ritual_chaos_chaos_daemon_pit_portal_sparks1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/ritual_chaos_chaos_daemon_pit_portal_glow.xml" attachpoint="root"/>
+			</props>
 			<textures>
 				<texture file="structural/chaos/daemon_pit_portal.png" name="baseTex"/>
 				<texture file="structural/chaos/daemon_pit_portal_norm.png" name="normTex"/>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/ritual_fx.py (gen_dow.py): mude lá e rode de novo. -->
+<particles>
+    <texture>art/textures/particles/fairy_glow_white.png</texture>
+    <blend mode="add"/>
+    <constant name="emissionrate" value="18.60"/>
+    <uniform name="lifetime" min="2.00" max="3.40"/>
+    <uniform name="position.x" min="-4.32" max="4.32"/>
+    <uniform name="position.y" min="0.20" max="4.80"/>
+    <uniform name="position.z" min="-4.32" max="4.32"/>
+    <uniform name="angle" min="-3.14" max="3.14"/>
+    <uniform name="velocity.x" min="-1.20" max="1.20"/>
+    <uniform name="velocity.y" min="2.50" max="5.50"/>
+    <uniform name="velocity.z" min="-1.20" max="1.20"/>
+    <uniform name="velocity.angle" min="-3.00" max="3.00"/>
+    <uniform name="size" min="0.35" max="0.80"/>
+    <force y="1.20"/>
+    <uniform name="color.r" min="0.450" max="0.650"/>
+    <uniform name="color.g" min="0.150" max="0.300"/>
+    <uniform name="color.b" min="0.750" max="1.000"/>
+</particles>

@@ -95,6 +95,15 @@
   <Vision>
     <Range>100</Range>
   </Vision>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
+  <TrackMarks>
+    <Template>special/tracks/track_tracked</Template>
+    <Offset>2.74</Offset>
+    <Spacing>2.6</Spacing>
+    <Lifetime>10</Lifetime>
+  </TrackMarks>
   <Trample>
     <Radius>5.0</Radius>
     <FrontOnly>true</FrontOnly>

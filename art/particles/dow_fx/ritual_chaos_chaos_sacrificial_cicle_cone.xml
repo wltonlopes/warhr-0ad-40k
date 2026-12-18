@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/ritual_fx.py (gen_dow.py): mude lá e rode de novo. -->
+<particles>
+    <texture>art/textures/particles/dow_fx/chaos_cone.png</texture>
+    <blend mode="add"/>
+    <constant name="emissionrate" value="2.42"/>
+    <uniform name="lifetime" min="1.30" max="2.00"/>
+    <uniform name="position.x" min="-0.30" max="0.30"/>
+    <uniform name="position.y" min="6.19" max="6.74"/>
+    <uniform name="position.z" min="-0.30" max="0.30"/>
+    <constant name="angle" value="0.0"/>
+    <uniform name="velocity.x" min="0.00" max="0.00"/>
+    <uniform name="velocity.y" min="0.20" max="0.60"/>
+    <uniform name="velocity.z" min="0.00" max="0.00"/>
+    <uniform name="velocity.angle" min="-0.00" max="0.00"/>
+    <uniform name="size" min="12.65" max="13.75"/>
+    <constant name="size.growthRate" value="0.55"/>
+    <uniform name="color.r" min="0.710" max="0.940"/>
+    <copy name="color.g" from="color.r"/>
+    <copy name="color.b" from="color.r"/>
+</particles>
