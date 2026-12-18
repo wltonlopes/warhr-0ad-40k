@@ -42,6 +42,7 @@
     <Entities datatype="tokens" replace="">
       units/dark_eldar/squad_kabalites
       units/dark_eldar/squad_wyches
+      units/dark_eldar/squad_scourges
       units/dark_eldar/squad_incubi
     </Entities>
   </Trainer>

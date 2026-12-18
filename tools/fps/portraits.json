@@ -97,15 +97,15 @@
  },
  {
   "id": "dark_eldar_kabalite",
-  "mesh": "skeletal/dark_eldar/dark_eldar_warrior.dae",
-  "texture": "skeletal/dark_eldar/dark_eldar_warrior.png",
+  "mesh": "skeletal/dark_eldar/dark_eldar_warrior_t.dae",
+  "texture": "skeletal/dark_eldar/dark_eldar_warrior_t.png",
   "weapon": "props/units/weapons/dark_eldar_splinter_rifle.xml"
  },
  {
   "id": "dark_eldar_wych",
-  "mesh": "skeletal/dark_eldar/dark_eldar_wych.dae",
-  "texture": "skeletal/dark_eldar/dark_eldar_wych.png",
-  "weapon": "props/units/weapons/dark_eldar_klaive.xml"
+  "mesh": "skeletal/dark_eldar/dark_eldar_wych_t.dae",
+  "texture": "skeletal/dark_eldar/dark_eldar_wych_t.png",
+  "weapon": "props/units/weapons/tripo_eldar_dagger.xml"
  },
  {
   "id": "dark_eldar_incubus",
@@ -115,9 +115,9 @@
  },
  {
   "id": "dark_eldar_archon",
-  "mesh": "skeletal/dark_eldar/dark_eldar_yvraine.dae",
-  "texture": "skeletal/dark_eldar/dark_eldar_yvraine.png",
-  "weapon": "props/units/weapons/dark_eldar_klaive.xml"
+  "mesh": "skeletal/dark_eldar/dark_eldar_archon_t.dae",
+  "texture": "skeletal/dark_eldar/dark_eldar_archon_t.png",
+  "weapon": "props/units/weapons/tripo_eldar_power_sword.xml"
  },
  {
   "id": "chaos_chaos_marine",

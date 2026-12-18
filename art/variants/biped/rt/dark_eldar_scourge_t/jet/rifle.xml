@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/jet/rifle.xml, malha dark_eldar_scourge_t): não edite à mão. -->
+<variant name="flying">
+  <animations>
+    <animation file="biped/rt/dark_eldar_scourge_t/w40k/hover_rifle.dae" name="Idle" id="idle1" speed="30" />
+    <animation file="biped/rt/dark_eldar_scourge_t/w40k/hover_rifle.dae" name="Walk" id="walk2" speed="30" />
+    <animation file="biped/rt/dark_eldar_scourge_t/w40k/hover_rifle.dae" name="Run" id="run3" speed="30" />
+    <animation file="biped/rt/dark_eldar_scourge_t/w40k/hover_rifle_shoot.dae" name="attack_ranged" id="attack_ranged1" event="0.35" load="0.75" speed="200" />
+  </animations>
+</variant>

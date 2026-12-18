@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Hemónculo: Mestre-torturador do Coven: refaz a carne dos aliados. -->
+<Entity parent="template_unit_champion_infantry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Lâmina Hekatarii</AttackName>
+      <Damage>
+        <Hack>20</Hack>
+        <Pierce>4</Pierce>
+      </Damage>
+      <MaxRange>4</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>600</RepeatTime>
+    </Melee>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>10</BuildTime>
+    <Resources replace=""/>
+  </Cost>
+  <Health>
+    <Max>900</Max>
+  </Health>
+  <Identity>
+    <Civ>w40k_dark_eldar</Civ>
+    <GenericName>Hemónculo</GenericName>
+    <SpecificName>Drukhari</SpecificName>
+    <Tooltip>Mestre-torturador do Coven: refaz a carne dos aliados.</Tooltip>
+    <Classes datatype="tokens">DarkEldar</Classes>
+    <Icon>fps/emblems/dark_eldar.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Loot replace="">
+    <xp>400</xp>
+  </Loot>
+  <Promotion disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>6</Hack>
+        <Pierce>8</Pierce>
+        <Crush>4</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>10.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/w40k/dark_eldar/haemonculus.xml</Actor>
+  </VisualActor>
+</Entity>

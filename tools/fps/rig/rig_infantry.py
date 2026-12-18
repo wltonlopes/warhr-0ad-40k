@@ -299,6 +299,39 @@ INFANTRY["tau_crisis_t"] = {
 	"tris": 9000, "atlas": 1024,
 }
 
+# Lote Dark Eldar (dez/2026; zips em refs/fps/, pastas dl_de_<nome>/).
+# Arconte (archon.zip): armadura com espinhos e capa longa até os pés.
+INFANTRY["dark_eldar_archon_t"] = dict(_TPOSE, civ="dark_eldar",
+	src="dl_de_archon/tripo_convert_1b79aa82-3487-43fe-9916-bea8d06399d8.obj",
+	tex_file="dl_de_archon/archon_basecolor.jpg", height=1.1, top=0.86, split_legs=0, arm_weights=True)
+# Guerreiro Kabalita (drukari_warrior.zip): armadura verde, elmo pontudo alto.
+INFANTRY["dark_eldar_warrior_t"] = dict(_TPOSE, civ="dark_eldar",
+	src="dl_de_drukari_warrior/tripo_convert_417a5c77-e528-4d1d-ab68-2c6e35e556e7.obj",
+	tex_file="dl_de_drukari_warrior/drukari_warrior_basecolor.jpg", height=1.1, top=0.84)
+# Hemónculo (haemonculos.zip): manto até o chão e braços mecânicos de aranha
+# saindo das costas acima dos ombros (vão inteiros com o peito).
+INFANTRY["dark_eldar_haemonculus_t"] = dict(_TPOSE, civ="dark_eldar",
+	src="dl_de_haemonculos/tripo_convert_966e6166-228e-4598-bb54-dc1db8f02a90.obj",
+	tex_file="dl_de_haemonculos/haemonculos_basecolor.jpg", height=1.1, top=0.8, split_legs=0, arm_weights=True,
+	rigid=[((0.0, 0.0, 0.83), (0.42, 1.0, 1.0), "chest"), ((0.58, 0.0, 0.83), (1.0, 1.0, 1.0), "chest")])
+# Flagelador (scourge.zip): asas de penas nas costas tão largas quanto os
+# braços abertos: mãos e cotovelos medidos (braços na frente, y < 0,3; asas
+# de 0,45 para trás, inteiras com o peito), como o Gavião Planador.
+INFANTRY["dark_eldar_scourge_t"] = dict(_TPOSE, civ="dark_eldar",
+	src="dl_de_scourge/tripo_convert_56eb9ace-1671-456a-a3d1-649cb52e8237.obj",
+	tex_file="dl_de_scourge/scourge_basecolor.jpg", height=1.1, top=0.76,
+	pose={"hand_R": (0.07, 0.14, 0.565), "elbow_R": (0.2, 0.17, 0.57),
+		"hand_L": (0.93, 0.14, 0.565), "elbow_L": (0.8, 0.17, 0.57)},
+	rigid=[((0.0, 0.45, 0.5), (1.0, 1.0, 1.0), "chest")])
+# Escravo (slave_force_warrior.zip): humano de calça e colete, correntes; o construtor.
+INFANTRY["dark_eldar_slave_t"] = dict(_TPOSE, civ="dark_eldar",
+	src="dl_de_slave_force_warrior/tripo_convert_50173aa5-5c3d-47da-8bae-e32c13422955.obj",
+	tex_file="dl_de_slave_force_warrior/slave_force_warrior_basecolor.jpg", height=1.0, top=1.0)
+# Bruxa (wych.zip): gladiadora, cabelo alto.
+INFANTRY["dark_eldar_wych_t"] = dict(_TPOSE, civ="dark_eldar",
+	src="dl_de_wych/tripo_convert_6b67b1df-c990-4e5a-9c4c-286dc06e8979.obj",
+	tex_file="dl_de_wych/wych_basecolor.jpg", height=1.05, top=0.88)
+
 # Destruidor Skorpekh: tronco de guerreiro sobre pernas de aranha; lâminas nos
 # braços (o braço do esqueleto não estica até a ponta da lâmina). Esqueleto do
 # Exterminador (1,4). As pernas de aranha vão inteiras com o quadril (uma das

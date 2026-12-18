@@ -223,6 +223,102 @@
 		"tris": 4878,
 		"tris_original": 4894
 	},
+	"dark_eldar_archon_t": {
+		"max": [
+			2.626,
+			1.593,
+			4.924
+		],
+		"mesh": "skeletal/dark_eldar/dark_eldar_archon_t.dae",
+		"min": [
+			-2.626,
+			-0.781,
+			0.0
+		],
+		"texture": "skeletal/dark_eldar/dark_eldar_archon_t.png",
+		"tris": 4323,
+		"tris_original": 4323
+	},
+	"dark_eldar_haemonculus_t": {
+		"max": [
+			2.274,
+			1.481,
+			5.293
+		],
+		"mesh": "skeletal/dark_eldar/dark_eldar_haemonculus_t.dae",
+		"min": [
+			-2.274,
+			-1.077,
+			0.0
+		],
+		"texture": "skeletal/dark_eldar/dark_eldar_haemonculus_t.png",
+		"tris": 5073,
+		"tris_original": 5073
+	},
+	"dark_eldar_scourge_t": {
+		"max": [
+			2.47,
+			2.001,
+			5.572
+		],
+		"mesh": "skeletal/dark_eldar/dark_eldar_scourge_t.dae",
+		"min": [
+			-2.47,
+			-0.823,
+			0.0
+		],
+		"texture": "skeletal/dark_eldar/dark_eldar_scourge_t.png",
+		"tris": 4884,
+		"tris_original": 4885
+	},
+	"dark_eldar_slave_t": {
+		"max": [
+			2.21,
+			0.523,
+			3.85
+		],
+		"mesh": "skeletal/dark_eldar/dark_eldar_slave_t.dae",
+		"min": [
+			-2.21,
+			-0.783,
+			0.0
+		],
+		"texture": "skeletal/dark_eldar/dark_eldar_slave_t.png",
+		"tris": 4847,
+		"tris_original": 4847
+	},
+	"dark_eldar_warrior_t": {
+		"max": [
+			2.442,
+			0.765,
+			5.041
+		],
+		"mesh": "skeletal/dark_eldar/dark_eldar_warrior_t.dae",
+		"min": [
+			-2.442,
+			-0.548,
+			0.0
+		],
+		"texture": "skeletal/dark_eldar/dark_eldar_warrior_t.png",
+		"tris": 5725,
+		"tris_original": 5733
+	},
+	"dark_eldar_wych_t": {
+		"max": [
+			2.108,
+			0.782,
+			4.593
+		],
+		"mesh": "skeletal/dark_eldar/dark_eldar_wych_t.dae",
+		"min": [
+			-2.108,
+			-0.539,
+			0.0
+		],
+		"texture": "skeletal/dark_eldar/dark_eldar_wych_t.png",
+		"tris": 5000,
+		"tris_original": 5000
+	},
 	"eldar_aspect_warrior": {
 		"max": [
 			1.344,

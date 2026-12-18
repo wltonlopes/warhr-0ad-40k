@@ -66,7 +66,7 @@
     <GenericName>Arconte</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
     <Tooltip>Herói: senhor de uma Cabala.</Tooltip>
-    <Icon>w40k/drukhari/r0c3.png</Icon>
+    <Icon>units/dark_eldar/dark_eldar_archon_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>

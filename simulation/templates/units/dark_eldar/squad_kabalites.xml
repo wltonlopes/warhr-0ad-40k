@@ -25,7 +25,7 @@
     <GenericName>Guerreiros da Cabala</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
     <Tooltip>Fuzis de estilhaços envenenados; a lança escura é a arma especial. Começa com 4, cresce até 8: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
-    <Icon>w40k/drukhari/r0c0.png</Icon>
+    <Icon>units/dark_eldar/dark_eldar_warrior_t.png</Icon>
     <SelectionGroupName/>
     <Requirements disable=""/>
   </Identity>

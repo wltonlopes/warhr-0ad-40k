@@ -30,7 +30,7 @@
     <Civ>dark_eldar</Civ>
     <GenericName>Bruxa</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
-    <Icon>w40k/drukhari/r0c2.png</Icon>
+    <Icon>units/dark_eldar/dark_eldar_wych_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>

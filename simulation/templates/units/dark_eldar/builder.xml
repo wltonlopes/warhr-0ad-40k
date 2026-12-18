@@ -61,7 +61,7 @@
     <GenericName>Escravo Construtor</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
     <Tooltip>Abre os portais por onde chegam as estruturas.</Tooltip>
-    <Icon>w40k/drukhari/r2c3.png</Icon>
+    <Icon>units/dark_eldar/dark_eldar_slave_t.png</Icon>
     <Classes datatype="tokens">Worker DowBuilder</Classes>
   </Identity>
   <Resistance>
@@ -97,6 +97,6 @@
   </Vision>
   <ResourceGatherer disable=""/>
   <VisualActor>
-    <Actor>units/w40k/dark_eldar/kabalite.xml</Actor>
+    <Actor>units/w40k/dark_eldar/slave.xml</Actor>
   </VisualActor>
 </Entity>

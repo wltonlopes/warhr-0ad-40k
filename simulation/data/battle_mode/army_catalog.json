@@ -681,6 +681,12 @@
 				"Max": 8
 			},
 			{
+				"Template": "units/dark_eldar/squad_scourges",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			},
+			{
 				"Template": "units/dark_eldar/squad_incubi",
 				"Category": "infantry",
 				"Cost": 186,

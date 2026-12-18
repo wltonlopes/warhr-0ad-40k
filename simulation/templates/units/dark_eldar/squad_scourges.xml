@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Flageladores -->
+<Entity parent="dow_squad|units/dark_eldar/scourge">
+  <Cost>
+    <Population>7</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>300</requisition>
+      <energy>80</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>skirmisher</Role>
+    <Columns>4</Columns>
+    <Spacing>5.0</Spacing>
+    <MemberTemplates>units/dark_eldar/member_scourge:5</MemberTemplates>
+    <InitialMembers>2</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/dark_eldar/member_scourge</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Flageladores</GenericName>
+    <SpecificName>Eldar Sombrios</SpecificName>
+    <Tooltip>Caçadores alados: pairam sobre o campo e atiram de cima. Cresce até seis. Começa com 3, cresce até 6: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/dark_eldar/dark_eldar_scourge_t.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

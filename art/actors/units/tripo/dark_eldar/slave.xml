@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Escravo (modelo Tripo do usuário em pose T, slave_force_warrior.zip; rig_infantry.py dark_eldar_slave_t): o construtor dos Drukhari, com uma pistola. Animações ajustadas à malha: tools/animation/retarget_actors.py. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/dark_eldar_slave_t/assault_rifle/relax_1.xml">
+			<mesh>skeletal/dark_eldar/dark_eldar_slave_t.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_eldar_shuriken_pistol.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/dark_eldar/dark_eldar_slave_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/dark_eldar_slave_t/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/dark_eldar_slave_t/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/dark_eldar_slave_t/attack_capture.xml"/>
+		<variant file="biped/rt/dark_eldar_slave_t/build.xml"/>
+		<variant file="biped/rt/dark_eldar_slave_t/death_infantry.xml"/>
+		<variant file="biped/rt/dark_eldar_slave_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

@@ -962,17 +962,23 @@
 		"squads": [
 			"Guerreiros da Cabala",
 			"Culto das Bruxas",
+			"Flageladores",
 			"Templo dos Íncubos"
 		],
 		"roster": [
 			{
 				"name": "Guerreiros da Cabala",
-				"icon": "w40k/drukhari/r0c0.png",
+				"icon": "units/dark_eldar/dark_eldar_warrior_t.png",
 				"kind": "Esquadrão"
 			},
 			{
 				"name": "Culto das Bruxas",
-				"icon": "w40k/drukhari/r0c2.png",
+				"icon": "units/dark_eldar/dark_eldar_wych_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Flageladores",
+				"icon": "units/dark_eldar/dark_eldar_scourge_t.png",
 				"kind": "Esquadrão"
 			},
 			{
@@ -987,7 +993,12 @@
 			},
 			{
 				"name": "Arconte",
-				"icon": "w40k/drukhari/r0c3.png",
+				"icon": "units/dark_eldar/dark_eldar_archon_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Hemónculo",
+				"icon": "units/dark_eldar/dark_eldar_haemonculus_t.png",
 				"kind": "Herói"
 			}
 		],

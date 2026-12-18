@@ -2090,6 +2090,18 @@
 					"name": "Arconte",
 					"template": "units/w40k/dark_eldar/archon"
 				},
+				"slave": {
+					"name": "Escravo",
+					"template": "units/w40k/dark_eldar/slave"
+				},
+				"haemonculus": {
+					"name": "Hemónculo",
+					"template": "units/w40k/dark_eldar/haemonculus"
+				},
+				"scourge": {
+					"name": "Flagelador",
+					"template": "units/w40k/dark_eldar/scourge"
+				},
 				"chaos_carriage": {
 					"name": "Carruagem de Guerra",
 					"template": "units/w40k/dark_eldar/chaos_carriage"

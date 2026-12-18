@@ -1,37 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
-<!-- Avatar: Bruxa (de units/dark_eldar/dark_eldar_wych.xml) -->
+<!-- Avatar: Bruxa (de units/tripo/dark_eldar/wych.xml) -->
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/rt/dark_eldar_wych/blade_1h/relax.xml">
-			<mesh>skeletal/dark_eldar/dark_eldar_wych.dae</mesh>
+		<variant file="biped/rt/dark_eldar_wych_t/blade_1h/relax.xml">
+			<mesh>skeletal/dark_eldar/dark_eldar_wych_t.dae</mesh>
 			<props>
-				<prop actor="props/units/weapons/dark_eldar_klaive.xml" attachpoint="weapon_R"/>
+				<prop actor="props/units/weapons/tripo_eldar_dagger.xml" attachpoint="weapon_R"/>
 			</props>
 			<textures>
-				<texture file="skeletal/dark_eldar/dark_eldar_wych.png" name="baseTex"/>
+				<texture file="skeletal/dark_eldar/dark_eldar_wych_t.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rt/dark_eldar_wych/blade_1h/ready.xml" name="ready"/>
-		<variant file="biped/rt/dark_eldar_wych/attack_capture.xml"/>
-		<variant file="biped/rt/dark_eldar_wych/build.xml"/>
-		<variant file="biped/rt/dark_eldar_wych/death_infantry.xml"/>
-		<variant file="biped/rt/dark_eldar_wych/jump_infantry.xml"/>
+		<variant file="biped/rt/dark_eldar_wych_t/blade_1h/ready.xml" name="ready"/>
+		<variant file="biped/rt/dark_eldar_wych_t/attack_capture.xml"/>
+		<variant file="biped/rt/dark_eldar_wych_t/build.xml"/>
+		<variant file="biped/rt/dark_eldar_wych_t/death_infantry.xml"/>
+		<variant file="biped/rt/dark_eldar_wych_t/jump_infantry.xml"/>
 	</group>
 	<group>
 		<variant frequency="1" name="fps_visible"/>
 		<variant frequency="0" name="fps_hidden">
-			<mesh>skeletal/fps_hidden/dark_eldar_dark_eldar_wych_hidden.dae</mesh>
+			<mesh>skeletal/fps_hidden/dark_eldar_dark_eldar_wych_t_hidden.dae</mesh>
 			<props>
-				<prop actor="" attachpoint="ammo"/>
-				<prop actor="" attachpoint="shield"/>
-				<prop actor="" attachpoint="shield_arm"/>
 				<prop actor="" attachpoint="weapon_R"/>
-				<prop actor="" attachpoint="weapon_bow"/>
 			</props>
 		</variant>
 	</group>

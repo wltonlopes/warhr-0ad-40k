@@ -52,7 +52,7 @@
     <GenericName>Guerreiro Kabalita</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
     <Phenotype datatype="tokens">male female</Phenotype>
-    <Icon>w40k/drukhari/r0c0.png</Icon>
+    <Icon>units/dark_eldar/dark_eldar_warrior_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>

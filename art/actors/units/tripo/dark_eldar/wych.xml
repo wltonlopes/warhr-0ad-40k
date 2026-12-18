@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bruxa (modelo Tripo do usuário em pose T, wych.zip; rig_infantry.py dark_eldar_wych_t): gladiadora das arenas, lâmina numa mão (estilo ágil blade_1h). Animações ajustadas à malha: tools/animation/retarget_actors.py. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/dark_eldar_wych_t/blade_1h/relax.xml">
+			<mesh>skeletal/dark_eldar/dark_eldar_wych_t.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_eldar_dagger.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/dark_eldar/dark_eldar_wych_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/dark_eldar_wych_t/blade_1h/ready.xml" name="ready"/>
+		<variant file="biped/rt/dark_eldar_wych_t/attack_capture.xml"/>
+		<variant file="biped/rt/dark_eldar_wych_t/build.xml"/>
+		<variant file="biped/rt/dark_eldar_wych_t/death_infantry.xml"/>
+		<variant file="biped/rt/dark_eldar_wych_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

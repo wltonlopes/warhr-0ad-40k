@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hemónculo (modelo Tripo do usuário em pose T, haemonculos.zip; rig_infantry.py dark_eldar_haemonculus_t): manto até o chão (animações eretas do estilo farseer), bisturi e os braços mecânicos nas costas. Animações ajustadas à malha: tools/animation/retarget_actors.py. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/dark_eldar_haemonculus_t/farseer/relax.xml">
+			<mesh>skeletal/dark_eldar/dark_eldar_haemonculus_t.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_eldar_dagger.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/dark_eldar/dark_eldar_haemonculus_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/dark_eldar_haemonculus_t/farseer/ready.xml" name="ready"/>
+		<variant file="biped/rt/dark_eldar_haemonculus_t/attack_capture.xml"/>
+		<variant file="biped/rt/dark_eldar_haemonculus_t/build.xml"/>
+		<variant file="biped/rt/dark_eldar_haemonculus_t/death_infantry.xml"/>
+		<variant file="biped/rt/dark_eldar_haemonculus_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>
