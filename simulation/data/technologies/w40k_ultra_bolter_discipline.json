@@ -1,0 +1,48 @@
+{
+	"genericName": "Bolter Discipline",
+	"description": "Controlled fire, as Guilliman taught.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/marines/03.png",
+	"researchTime": 40,
+	"tooltip": "Infantry +10% ranged damage, +20% accuracy.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Projectile/Spread",
+			"multiply": 0.8,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

@@ -56,6 +56,9 @@
     <Civ>imperial</Civ>
     <GenericName>Torre de Veículo</GenericName>
     <Icon>structures/sentry_tower.png</Icon>
+    <!-- VehicleTurret: as tecnologias de veículo (tools/dow/techs.py) também
+         melhoram a arma, que é a torre e não o casco. -->
+    <Classes datatype="tokens">VehicleTurret</Classes>
   </Identity>
   <Position>
     <TurnRate>3.0</TurnRate>

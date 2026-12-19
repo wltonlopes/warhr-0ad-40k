@@ -1,0 +1,28 @@
+{
+	"genericName": "Thermal-Resistant Armour",
+	"description": "Armour tempered in the volcanoes of Nocturne.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/marines/01.png",
+	"researchTime": 40,
+	"tooltip": "Infantry +3 fire armour, +1 hack armour.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Fire",
+			"add": 3,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Resistance/Entity/Damage/Hack",
+			"add": 1,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

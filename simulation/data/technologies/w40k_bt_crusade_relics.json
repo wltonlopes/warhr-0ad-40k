@@ -1,0 +1,28 @@
+{
+	"genericName": "Crusade Relics",
+	"description": "Holy relics carried into battle stir the zeal of the Crusade.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/marines/12.png",
+	"researchTime": 40,
+	"tooltip": "Infantry +25% capture rate, +10% health.",
+	"modifications": [
+		{
+			"value": "Attack/Capture/Capture",
+			"multiply": 1.25,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Health/Max",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

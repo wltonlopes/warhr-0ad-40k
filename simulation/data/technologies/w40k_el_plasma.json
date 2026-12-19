@@ -1,0 +1,43 @@
+{
+	"genericName": "Aeldari Plasma Weapons",
+	"description": "Stable plasma, as only the Aeldari can forge.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/eldar/28.png",
+	"researchTime": 55,
+	"tooltip": "Infantry +15% ranged damage.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_city"
+	},
+	"requirementsTooltip": "Requires Tier 3."
+}

@@ -1,0 +1,28 @@
+{
+	"genericName": "Advanced Drone Systems",
+	"description": "Shield, repair and supply drones.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/tau/10.png",
+	"researchTime": 40,
+	"tooltip": "Drones +25% health. Healers +25% healing.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.25,
+			"affects": "Drone"
+		},
+		{
+			"value": "Heal/Health",
+			"multiply": 1.25,
+			"affects": "Healer"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

@@ -1,0 +1,38 @@
+{
+	"genericName": "Tactical Cogitator",
+	"description": "The Codex Astartes, distilled into battlefield calculations.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/marines/02.png",
+	"researchTime": 40,
+	"tooltip": "Infantry and Vehicles +8% range. Infantry +25% capture rate.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.08,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.08,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.08,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Capture/Capture",
+			"multiply": 1.25,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

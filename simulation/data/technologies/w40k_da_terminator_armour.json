@@ -1,0 +1,28 @@
+{
+	"genericName": "Terminator Armour",
+	"description": "Tactical Dreadnought Armour from the Rock's vaults.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/marines/06.png",
+	"researchTime": 55,
+	"tooltip": "Infantry +15% health, +1 pierce armour.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 1,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_city"
+	},
+	"requirementsTooltip": "Requires Tier 3."
+}

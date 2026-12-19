@@ -1,0 +1,23 @@
+{
+	"genericName": "Scrap Plating",
+	"description": "More scrap welded on means more protection. Probably.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/orks/04.png",
+	"researchTime": 40,
+	"tooltip": "Vehicles +2 pierce armour.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 2,
+			"affects": "Vehicle"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

@@ -1,0 +1,48 @@
+{
+	"genericName": "Frost Blades",
+	"description": "Fenrisian blades for warriors who fight like beasts.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/marines/08.png",
+	"researchTime": 40,
+	"tooltip": "Infantry +25% melee damage, +10% melee attack speed.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.25,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.25,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.25,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Fire",
+			"multiply": 1.25,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Poison",
+			"multiply": 1.25,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/RepeatTime",
+			"multiply": 0.9,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

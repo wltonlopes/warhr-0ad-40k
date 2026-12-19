@@ -36,7 +36,9 @@
     <Requirements disable=""/>
   </Identity>
   <Researcher>
-    <Technologies datatype="tokens" replace=""/>
+    <Technologies datatype="tokens" replace="">
+      w40k_csm_daemon_engines
+    </Technologies>
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">

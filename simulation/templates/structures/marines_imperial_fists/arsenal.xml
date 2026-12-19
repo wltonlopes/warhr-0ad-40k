@@ -37,6 +37,11 @@
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>
   </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      w40k_if_siege_defence
+    </Technologies>
+  </Researcher>
   <Trainer disable=""/>
   <Population>
     <Bonus>20</Bonus>

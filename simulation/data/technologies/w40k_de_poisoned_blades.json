@@ -1,0 +1,39 @@
+{
+	"genericName": "Poisoned Blades",
+	"description": "Blades coated in the Haemonculi's poisons.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/dark_eldar/02.png",
+	"researchTime": 30,
+	"tooltip": "Infantry +20% melee damage.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Fire",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Poison",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

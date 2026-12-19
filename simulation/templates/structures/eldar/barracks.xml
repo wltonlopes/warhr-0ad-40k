@@ -36,7 +36,13 @@
     <Requirements disable=""/>
   </Identity>
   <Researcher>
-    <Technologies datatype="tokens" replace=""/>
+    <Technologies datatype="tokens" replace="">
+      w40k_el_spirit_link
+      w40k_el_soul_recovery
+      w40k_el_consciousness_preservation
+      w40k_el_spirit_recycling
+      w40k_el_ancestral_matrix
+    </Technologies>
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">

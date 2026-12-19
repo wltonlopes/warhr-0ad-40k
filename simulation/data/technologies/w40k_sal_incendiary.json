@@ -1,0 +1,48 @@
+{
+	"genericName": "Incendiary Weapons",
+	"description": "Promethium forged on Nocturne burns through cover and flesh.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/marines/00.png",
+	"researchTime": 40,
+	"tooltip": "Infantry +15% ranged damage, +30% fire ranged damage.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.3,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

@@ -1,0 +1,48 @@
+{
+	"genericName": "Defensive Doctrine (Fortification)",
+	"description": "Hold the line at any cost.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/imperial/36.png",
+	"researchTime": 55,
+	"tooltip": "Structures +20% ranged damage, +15% health.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.2,
+			"affects": "Structure"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.2,
+			"affects": "Structure"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.2,
+			"affects": "Structure"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.2,
+			"affects": "Structure"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.2,
+			"affects": "Structure"
+		},
+		{
+			"value": "Health/Max",
+			"multiply": 1.15,
+			"affects": "Structure"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_city"
+	},
+	"requirementsTooltip": "Requires Tier 3."
+}

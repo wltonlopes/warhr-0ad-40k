@@ -1,0 +1,48 @@
+{
+	"genericName": "Sonic Weapons",
+	"description": "Screaming blasts of sound that shatter armour and minds.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/chaos/06.png",
+	"researchTime": 40,
+	"tooltip": "Infantry +15% ranged damage, +5% range.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.05,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

@@ -36,7 +36,15 @@
     <Requirements disable=""/>
   </Identity>
   <Researcher>
-    <Technologies datatype="tokens" replace=""/>
+    <Technologies datatype="tokens" replace="">
+      w40k_ig_chimera
+      w40k_ig_leman_russ
+      w40k_ig_vehicle_armour
+      w40k_ig_engines
+      w40k_ig_targeting
+      w40k_ig_vehicle_maintenance
+      w40k_ig_armoured_doctrine
+    </Technologies>
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">

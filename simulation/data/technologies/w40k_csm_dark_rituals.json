@@ -1,0 +1,28 @@
+{
+	"genericName": "Dark Rituals",
+	"description": "Blood sacrifices bind the favour of the Gods to the champions.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/chaos/16.png",
+	"researchTime": 40,
+	"tooltip": "Heroes +20% health, +2 health regeneration HP/s.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.2,
+			"affects": "Hero"
+		},
+		{
+			"value": "Health/RegenRate",
+			"add": 2.0,
+			"affects": "Hero"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

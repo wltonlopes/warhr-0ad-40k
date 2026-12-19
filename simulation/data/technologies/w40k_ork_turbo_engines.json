@@ -1,0 +1,23 @@
+{
+	"genericName": "Turbo-Charged Engines",
+	"description": "Red wunz go fasta. Turbo ones go even fasta.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/orks/05.png",
+	"researchTime": 40,
+	"tooltip": "Vehicles +20% movement speed.",
+	"modifications": [
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.2,
+			"affects": "Vehicle"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

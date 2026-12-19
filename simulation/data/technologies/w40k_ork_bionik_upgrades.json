@@ -1,0 +1,28 @@
+{
+	"genericName": "Bionik Upgrades",
+	"description": "Power klaws and iron jaws for da bosses.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/orks/10.png",
+	"researchTime": 55,
+	"tooltip": "Heroes +25% health, +1 hack armour.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.25,
+			"affects": "Hero"
+		},
+		{
+			"value": "Resistance/Entity/Damage/Hack",
+			"add": 1,
+			"affects": "Hero"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_city"
+	},
+	"requirementsTooltip": "Requires Tier 3."
+}

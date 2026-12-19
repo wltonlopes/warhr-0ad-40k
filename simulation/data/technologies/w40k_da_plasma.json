@@ -1,0 +1,93 @@
+{
+	"genericName": "Plasma Weapons",
+	"description": "Ancient plasma weapons, as deadly to the foe as they are unstable.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/marines/07.png",
+	"researchTime": 55,
+	"tooltip": "Infantry and Vehicles +20% ranged damage.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.2,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.2,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.2,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.2,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.2,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.2,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.2,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.2,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.2,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.2,
+			"affects": "VehicleTurret"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_city"
+	},
+	"requirementsTooltip": "Requires Tier 3."
+}

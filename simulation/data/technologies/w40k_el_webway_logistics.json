@@ -1,0 +1,23 @@
+{
+	"genericName": "Webway Logistics",
+	"description": "Supplies flow through the Webway.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/eldar/18.png",
+	"researchTime": 40,
+	"tooltip": "Strategic points +20% Requisition income.",
+	"modifications": [
+		{
+			"value": "ResourceTrickle/Rates/requisition",
+			"multiply": 1.2,
+			"affects": "StrategicPoint"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

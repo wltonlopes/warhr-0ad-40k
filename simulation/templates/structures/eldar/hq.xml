@@ -47,6 +47,10 @@
       phase_town_{civ}
       phase_city_{civ}
       unlock_shared_los
+      w40k_el_wraithbone_architecture
+      w40k_el_advanced_infrastructure
+      w40k_el_wraithbone_fortifications
+      w40k_el_self_repairing
     </Technologies>
   </Researcher>
   <Trainer>

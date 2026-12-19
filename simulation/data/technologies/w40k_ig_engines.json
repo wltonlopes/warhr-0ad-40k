@@ -1,0 +1,23 @@
+{
+	"genericName": "Reinforced Engines",
+	"description": "Overhauled engines for speed on the battlefield.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/imperial/12.png",
+	"researchTime": 40,
+	"tooltip": "Vehicles +15% movement speed.",
+	"modifications": [
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.15,
+			"affects": "Vehicle"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

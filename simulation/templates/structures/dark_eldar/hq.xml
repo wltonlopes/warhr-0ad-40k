@@ -47,6 +47,11 @@
       phase_town_{civ}
       phase_city_{civ}
       unlock_shared_los
+      w40k_de_webway_portals
+      w40k_de_webway_raids
+      w40k_de_soul_storage
+      w40k_de_soul_siphon
+      w40k_de_cloning
     </Technologies>
   </Researcher>
   <Trainer>

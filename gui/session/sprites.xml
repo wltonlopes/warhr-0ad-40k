@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- warhr: cópia de gui/session/sprites.xml do 0 A.D. 0.29 com os painéis, a barra superior,
+     as barras de estado, os fundos dos botões e as dicas no estilo grimdark do atlas
+     (refs/ui/layout_gameplay.png). Texturas: tools/dow/gen_session_ui.py. -->
+<sprites>
+
+	<sprite name="groupsIcon">
+		<image
+			texture="session/icons/groups.png"
+			size="0 0 100% 100%"
+		/>
+	</sprite>
+
+	<!-- ================================  ================================ -->
+	<!-- Menu -->
+	<!-- ================================  ================================ -->
+
+	<sprite name="horizontalThinBorder">
+		<image
+			texture="global/border/line_horiz.png"
+			texture_size="0 0 64 4"
+		/>
+	</sprite>
+
+	<!-- ================================  ================================ -->
+	<!-- Panel Backgrounds -->
+	<!-- ================================  ================================ -->
+
+	<!-- Generic Panel -->
+	<sprite name="genericPanel">
+		<!-- warhr: diálogos da partida no mesmo metal -->
+		<image texture="dow/session/metal.png" texture_size="0 0 256 256" size="0 0 100% 100%"/>
+		<image backcolor="0 0 0 70" size="0 0 100% 100%"/>
+		<image texture="dow/session/frame.png" real_texture_placement="0 0 20 20" size="0 0 20 20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="108 0 128 20" size="100%-20 0 100%-0 20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="0 108 20 128" size="0 100%-20 20 100%-0"/>
+		<image texture="dow/session/frame.png" real_texture_placement="108 108 128 128" size="100%-20 100%-20 100%-0 100%-0"/>
+		<image texture="dow/session/frame.png" real_texture_placement="20 0 108 20" size="20 0 100%-20 20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="20 108 108 128" size="20 100%-20 100%-20 100%-0"/>
+		<image texture="dow/session/frame.png" real_texture_placement="0 20 20 108" size="0 20 20 100%-20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="108 20 128 108" size="100%-20 20 100%-0 100%-20"/>
+	</sprite>
+
+	<!-- Top Panel -->
+	<sprite name="topPanel">
+		<!-- warhr: metal escuro com friso de ouro e, no centro, a águia com o estandarte vermelho por trás do emblema da facção -->
+		<image texture="dow/session/metal.png" texture_size="0 0 256 256" size="0 0 100% 100%"/>
+		<image texture="dow/session/topbar_shade.png" size="0 0 100% 100%"/>
+		<image texture="dow/session/trim.png" texture_size="0 0 64 16" size="0 100%-6 100% 100%+10"/>
+		<image texture="dow/session/crest.png" size="50%-140 -2 50%+140 138"/>
+	</sprite>
+
+	<sprite name="CivIconOver">
+		<image
+			texture="session/portraits/emblems/states/hover.png"
+			size="0 0 100% 100%"
+		/>
+	</sprite>
+
+	<!-- Map Panel -->
+	<sprite name="mapPanel">
+		<!-- warhr: placa de metal com moldura (minimapa quadrado) -->
+		<image texture="dow/session/metal.png" texture_size="0 0 256 256" size="0 0 100% 100%"/>
+		<image backcolor="0 0 0 70" size="0 0 100% 100%"/>
+		<image texture="dow/session/frame.png" real_texture_placement="0 0 20 20" size="0 0 20 20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="108 0 128 20" size="100%-20 0 100%-0 20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="0 108 20 128" size="0 100%-20 20 100%-0"/>
+		<image texture="dow/session/frame.png" real_texture_placement="108 108 128 128" size="100%-20 100%-20 100%-0 100%-0"/>
+		<image texture="dow/session/frame.png" real_texture_placement="20 0 108 20" size="20 0 100%-20 20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="20 108 108 128" size="20 100%-20 100%-20 100%-0"/>
+		<image texture="dow/session/frame.png" real_texture_placement="0 20 20 108" size="0 20 20 100%-20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="108 20 128 108" size="100%-20 20 100%-0 100%-20"/>
+	</sprite>
+
+	<!-- Bottom Left Panel -->
+	<sprite name="supplementalDetailsPanel">
+		<!-- warhr: placa de metal com moldura de bronze -->
+		<image texture="dow/session/metal.png" texture_size="0 0 256 256" size="0 0 100% 100%"/>
+		<image backcolor="0 0 0 70" size="0 0 100% 100%"/>
+		<image texture="dow/session/frame.png" real_texture_placement="0 0 20 20" size="0 0 20 20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="108 0 128 20" size="100%-20 0 100%-0 20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="0 108 20 128" size="0 100%-20 20 100%-0"/>
+		<image texture="dow/session/frame.png" real_texture_placement="108 108 128 128" size="100%-20 100%-20 100%-0 100%-0"/>
+		<image texture="dow/session/frame.png" real_texture_placement="20 0 108 20" size="20 0 100%-20 20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="20 108 108 128" size="20 100%-20 100%-20 100%-0"/>
+		<image texture="dow/session/frame.png" real_texture_placement="0 20 20 108" size="0 20 20 100%-20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="108 20 128 108" size="100%-20 20 100%-0 100%-20"/>
+	</sprite>
+
+	<!-- Bottom Middle Panel -->
+	<sprite name="selectionDetailsPanel">
+		<!-- warhr: placa de metal com moldura de bronze e caveira no alto -->
+		<image texture="dow/session/metal.png" texture_size="0 0 256 256" size="0 0 100% 100%"/>
+		<image backcolor="0 0 0 70" size="0 0 100% 100%"/>
+		<image texture="dow/session/frame.png" real_texture_placement="0 0 20 20" size="0 0 20 20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="108 0 128 20" size="100%-20 0 100%-0 20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="0 108 20 128" size="0 100%-20 20 100%-0"/>
+		<image texture="dow/session/frame.png" real_texture_placement="108 108 128 128" size="100%-20 100%-20 100%-0 100%-0"/>
+		<image texture="dow/session/frame.png" real_texture_placement="20 0 108 20" size="20 0 100%-20 20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="20 108 108 128" size="20 100%-20 100%-20 100%-0"/>
+		<image texture="dow/session/frame.png" real_texture_placement="0 20 20 108" size="0 20 20 100%-20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="108 20 128 108" size="100%-20 20 100%-0 100%-20"/>
+		<image texture="dow/session/skull.png" size="50%-20 -22 50%+20 18"/>
+	</sprite>
+
+	<!-- Bottom Right Panel -->
+	<sprite name="unitCommandsPanel">
+		<!-- warhr: placa de metal com moldura de bronze e caveira no alto -->
+		<image texture="dow/session/metal.png" texture_size="0 0 256 256" size="0 0 100% 100%"/>
+		<image backcolor="0 0 0 70" size="0 0 100% 100%"/>
+		<image texture="dow/session/frame.png" real_texture_placement="0 0 20 20" size="0 0 20 20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="108 0 128 20" size="100%-20 0 100%-0 20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="0 108 20 128" size="0 100%-20 20 100%-0"/>
+		<image texture="dow/session/frame.png" real_texture_placement="108 108 128 128" size="100%-20 100%-20 100%-0 100%-0"/>
+		<image texture="dow/session/frame.png" real_texture_placement="20 0 108 20" size="20 0 100%-20 20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="20 108 108 128" size="20 100%-20 100%-20 100%-0"/>
+		<image texture="dow/session/frame.png" real_texture_placement="0 20 20 108" size="0 20 20 100%-20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="108 20 128 108" size="100%-20 20 100%-0 100%-20"/>
+		<image texture="dow/session/skull.png" size="50%-20 -22 50%+20 18"/>
+	</sprite>
+
+	<!-- ================================  ================================ -->
+	<!-- Shading -->
+	<!-- ================================  ================================ -->
+
+	<sprite name="panelShader">
+		<image texture="session/panel_shader.png"
+			size="0 0 100% 100%"
+		/>
+	</sprite>
+
+	<sprite name="edgedPanelShader">
+		<image texture="session/panel_shader_top_edge.png"
+			real_texture_placement="0 0 256 1"
+			size="0 0 100% 1"
+		/>
+
+		<image texture="session/panel_shader.png"
+			size="0 0 100% 100%-5"
+		/>
+		<image texture="session/panel_shader_bottom_edge.png"
+			real_texture_placement="0 0 256 5"
+			size="0 100%-5 100% 100%"
+		/>
+	</sprite>
+
+	<sprite name="bottomEdgedPanelShader">
+		<image texture="session/panel_shader_top_edge.png"
+			real_texture_placement="0 0 256 1"
+			size="0 0 100% 1"
+		/>
+
+		<image texture="session/panel_shader.png"
+			size="0 0 100% 100%"
+		/>
+	</sprite>
+
+	<sprite name="topEdgedPanelShader">
+		<image texture="session/panel_shader.png"
+			size="0 0 100% 100%-5"
+		/>
+
+		<image texture="session/panel_shader_bottom_edge.png"
+			real_texture_placement="0 0 256 5"
+			size="0 100%-5 100% 100%"
+		/>
+	</sprite>
+
+	<sprite name="queuePanelShader">
+		<image texture="session/panel_shader.png"
+			size="4 4 100%-4 100%-4"
+		/>
+
+		<!-- sides -->
+		<image
+			texture="global/border/line_horiz.png"
+			texture_size="0 0 64 4"
+			size="4 0 100%-4 4"
+		/>
+		<image
+			texture="global/border/line_vert.png"
+			texture_size="0 0 4 64"
+			size="100%-4 4 100% 100%-4"
+		/>
+		<image
+			texture="global/border/line_horiz.png"
+			texture_size="0 0 64 4"
+			size="4 100%-4 100%-4 100%"
+		/>
+		<image
+			texture="global/border/line_vert.png"
+			texture_size="0 0 4 64"
+			size="0 4 4 100%-4"
+		/>
+
+		<!-- corners -->
+		<image
+			texture="global/border/line_corner_top_right.png"
+			texture_size="0 0 4 4"
+			size="100%-4 0 100% 4"
+		/>
+		<image
+			texture="global/border/line_corner_bottom_right.png"
+			texture_size="0 0 4 4"
+			size="100%-4 100%-4 100% 100%"
+		/>
+		<image
+			texture="global/border/line_corner_bottom_left.png"
+			texture_size="0 0 4 4"
+			size="0 100%-4 4 100%"
+		/>
+		<image
+			texture="global/border/line_corner_top_left.png"
+			texture_size="0 0 4 4"
+			size="0 0 4 4"
+		/>
+	</sprite>
+
+	<sprite name="glassSquareMap">
+		<image backcolor="255 255 255 56" size="0 0 100% 1"/>
+		<image backcolor="255 255 255 56" size="100%-1 1 100% 100%"/>
+		<image backcolor="255 255 255 56" size="0 100%-1 100% 100%"/>
+		<image backcolor="255 255 255 56" size="0 1 1 100%-1"/>
+
+		<image backcolor="255 255 255 44" size="1 1 100%-1 2"/>
+		<image backcolor="255 255 255 44" size="100%-2 2 100%-1 100%-1"/>
+		<image backcolor="255 255 255 44" size="1 100%-2 100%-1 100%-1"/>
+		<image backcolor="255 255 255 44" size="1 2 2 100%-2"/>
+
+		<image backcolor="255 255 255 32" size="2 2 100%-2 3"/>
+		<image backcolor="255 255 255 32" size="100%-3 3 100%-2 100%-2"/>
+		<image backcolor="255 255 255 32" size="2 100%-3 100%-2 100%-2"/>
+		<image backcolor="255 255 255 32" size="2 3 3 100%-3"/>
+	</sprite>
+
+	<sprite name="iconBorder">
+		<image backcolor="176 138 74" size="0 0 100% 1"/>
+		<image backcolor="176 138 74" size="100%-1 1 100% 100%"/>
+		<image backcolor="176 138 74" size="0 100%-1 100% 100%"/>
+		<image backcolor="176 138 74" size="0 1 1 100%-1"/>
+	</sprite>
+
+	<sprite name="statsBarShaderHorizontal">
+		<image texture="session/bar_lighting_horizontal.png"
+			real_texture_placement="0 0 150 7"
+			size="0 0 100% 100%"
+		/>
+	</sprite>
+
+	<sprite name="statsBarShaderVertical">
+		<image texture="session/bar_lighting_vertical.png"
+			real_texture_placement="0 0 7 150"
+			size="0 0 100% 100%"
+		/>
+	</sprite>
+
+	<!-- ================================  ================================ -->
+	<!-- Colored Stats Bars -->
+	<!-- ================================  ================================ -->
+
+	<sprite name="playerColorBackground">
+		<image backcolor="255 255 255 128"/>
+	</sprite>
+
+	<sprite name="barBorder">
+		<image backcolor="0 0 0 200" size="0 0 100% 100%"/>
+		<image backcolor="176 138 74 160" size="0 0 100% 1"/>
+	</sprite>
+
+	<sprite name="queueProgressSlider">
+		<image backcolor="0 255 0 128"/>
+	</sprite>
+
+	<sprite name="healthBackground">
+		<image texture="dow/session/bar_red.png" size="0 0 100% 100%"/>
+	</sprite>
+
+	<sprite name="healthForeground">
+		<image texture="dow/session/bar_green.png" size="0 0 100% 100%"/>
+	</sprite>
+
+	<sprite name="resourceBackground">
+		<image texture="dow/session/bar_dark.png" size="0 0 100% 100%"/>
+	</sprite>
+
+	<sprite name="resourceForeground">
+		<image texture="dow/session/bar_blue.png" size="0 0 100% 100%"/>
+	</sprite>
+
+	<sprite name="experienceBackground">
+		<image texture="dow/session/bar_dark.png" size="0 0 100% 100%"/>
+	</sprite>
+
+	<sprite name="experienceForeground">
+		<image texture="dow/session/bar_gold.png" size="0 0 100% 100%"/>
+	</sprite>
+
+	<!-- ================================  ================================ -->
+	<!-- Chat -->
+	<!-- ================================  ================================ -->
+	<sprite name="chatInput">
+		<image backcolor="255 255 255 192" size="0 0 100% 1"/>
+		<image backcolor="255 255 255 192" size="100%-1 1 100% 100%-1"/>
+		<image backcolor="255 255 255 192" size="0 100%-1 100% 100%"/>
+		<image backcolor="255 255 255 192" size="0 1 1 100%-1"/>
+
+		<image backcolor="255 255 255 128" size="0 1 100% 2"/>
+		<image backcolor="255 255 255 128" size="100%-2 2 100%-1 100%-2"/>
+		<image backcolor="255 255 255 128" size="0 100%-2 100% 100%-1"/>
+		<image backcolor="255 255 255 128" size="1 2 2 100%-2"/>
+
+		<image backcolor="255 255 255 64" size="0 2 100% 3"/>
+		<image backcolor="255 255 255 64" size="100%-3 3 100%-2 100%-3"/>
+		<image backcolor="255 255 255 64" size="0 100%-3 100% 100%-2"/>
+		<image backcolor="255 255 255 64" size="2 3 3 100%-3"/>
+
+		<image backcolor="0 0 0 144" size="3 3 100%-3 100%-3"/>
+	</sprite>
+
+	<sprite name="chatInputHighlight">
+		<image backcolor="255 165 0 192" size="-2 1 100% 100%+1"/>
+	</sprite>
+
+	<!-- ================================  ================================ -->
+	<!-- Tooltips -->
+	<!-- ================================  ================================ -->
+	<sprite name="BackgroundSessionTooltip">
+		<!-- warhr: metal escuro com filete de ouro -->
+		<image backcolor="10 9 8 235" size="0 0 100% 100%"/>
+		<image texture="dow/session/frame_thin.png" real_texture_placement="0 0 8 8" size="0 0 8 8"/>
+		<image texture="dow/session/frame_thin.png" real_texture_placement="56 0 64 8" size="100%-8 0 100%-0 8"/>
+		<image texture="dow/session/frame_thin.png" real_texture_placement="0 56 8 64" size="0 100%-8 8 100%-0"/>
+		<image texture="dow/session/frame_thin.png" real_texture_placement="56 56 64 64" size="100%-8 100%-8 100%-0 100%-0"/>
+		<image texture="dow/session/frame_thin.png" real_texture_placement="8 0 56 8" size="8 0 100%-8 8"/>
+		<image texture="dow/session/frame_thin.png" real_texture_placement="8 56 56 64" size="8 100%-8 100%-8 100%-0"/>
+		<image texture="dow/session/frame_thin.png" real_texture_placement="0 8 8 56" size="0 8 8 100%-8"/>
+		<image texture="dow/session/frame_thin.png" real_texture_placement="56 8 64 56" size="100%-8 8 100%-0 100%-8"/>
+	</sprite>
+
+	<sprite name="BackgroundInformationTooltip">
+		<!-- warhr: metal escuro com filete de ouro -->
+		<image backcolor="10 9 8 205" size="0 0 100% 100%"/>
+		<image texture="dow/session/frame_thin.png" real_texture_placement="0 0 8 8" size="0 0 8 8"/>
+		<image texture="dow/session/frame_thin.png" real_texture_placement="56 0 64 8" size="100%-8 0 100%-0 8"/>
+		<image texture="dow/session/frame_thin.png" real_texture_placement="0 56 8 64" size="0 100%-8 8 100%-0"/>
+		<image texture="dow/session/frame_thin.png" real_texture_placement="56 56 64 64" size="100%-8 100%-8 100%-0 100%-0"/>
+		<image texture="dow/session/frame_thin.png" real_texture_placement="8 0 56 8" size="8 0 100%-8 8"/>
+		<image texture="dow/session/frame_thin.png" real_texture_placement="8 56 56 64" size="8 100%-8 100%-8 100%-0"/>
+		<image texture="dow/session/frame_thin.png" real_texture_placement="0 8 8 56" size="0 8 8 100%-8"/>
+		<image texture="dow/session/frame_thin.png" real_texture_placement="56 8 64 56" size="100%-8 8 100%-0 100%-8"/>
+	</sprite>
+
+	<sprite name="BackgroundErrorTooltip">
+		<image
+			backcolor="0 0 0 192"
+			size="0 0 100% 100%"
+		/>
+		<image backcolor="red" size="0 0 100% 1"/>
+		<image backcolor="red" size="0 100%-1 100% 100%"/>
+		<image backcolor="red" size="0 0 1 100%"/>
+		<image backcolor="red" size="100%-1 0 100% 100%"/>
+	</sprite>
+
+	<!-- ================================  ================================ -->
+	<!-- Tutorial -->
+	<!-- ================================  ================================ -->
+	<sprite name="GuiExplanationPanel">
+		<image texture="session/hud_panels.png"/>
+
+		<!-- top edge -->
+		<image backcolor="41 32 11" size="0 0 100% 4"/>
+		<image backcolor="164 133 57" size="2 2 100%-2 3"/>
+		<image backcolor="221 180 87" size="1 1 100%-1 2"/>
+
+		<!-- bottom edge -->
+		<image backcolor="41 32 11" size="0 100%-4 100% 100%"/>
+		<image backcolor="164 133 57" size="2 100%-3 100%-2 100%-2"/>
+		<image backcolor="221 180 87" size="1 100%-2 100%-1 100%-1"/>
+
+		<!-- left edge -->
+		<image backcolor="41 32 11" size="0 4 4 100%-4"/>
+		<image backcolor="164 133 57" size="2 3 3 100%-3"/>
+		<image backcolor="221 180 87" size="1 2 2 100%-2"/>
+
+		<!-- right edge -->
+		<image backcolor="41 32 11" size="100%-4 4 100% 100%-4"/>
+		<image backcolor="164 133 57" size="100%-3 3 100%-2 100%-3"/>
+		<image backcolor="221 180 87" size="100%-2 2 100%-1 100%-2"/>
+	</sprite>
+
+	<sprite name="GoldenArrowDown">
+		<image texture="session/golden-arrow_down.png"/>
+	</sprite>
+
+	<sprite name="GoldenArrowUp">
+		<image texture="session/golden-arrow_down.png" texture_size="0 100% 100% 0"/>
+	</sprite>
+
+	<sprite name="GoldenArrowLeft">
+		<image texture="session/golden-arrow_left.png"/>
+	</sprite>
+
+	<sprite name="GoldernArrowRight">
+		<image texture="session/golden-arrow_left.png" texture_size="100% 0 0 100%"/>
+	</sprite>
+
+	<!-- ================================  ================================ -->
+	<!-- Misc -->
+	<!-- ================================  ================================ -->
+	<sprite name="bandbox">
+		<image backcolor="black" size="0 0 100% 1"/>
+		<image backcolor="black" size="100%-1 0 100% 100%"/>
+		<image backcolor="black" size="0 100%-1 100% 100%"/>
+		<image backcolor="black" size="0 0 1 100%"/>
+		<image backcolor="white" size="1 1 100%-1 2"/>
+		<image backcolor="white" size="100%-2 1 100%-1 100%-1"/>
+		<image backcolor="white" size="1 100%-2 100%-1 100%-1"/>
+		<image backcolor="white" size="1 1 2 100%-1"/>
+	</sprite>
+
+	<sprite name="sessionOverlayBackground">
+		<image backcolor="0 0 0 185"/>
+	</sprite>
+
+	<sprite name="ResearchPanelSeparator">
+		<image backcolor="57 55 30"/>
+		<image backcolor="89 77 23" size="0 1 100% 2"/>
+	</sprite>
+
+	<!-- ================================  ================================ -->
+	<!-- Unit portrait -->
+	<!-- ================================  ================================ -->
+	<sprite name="snIconPortrait">
+		<image texture="dow/session/slot.png" size="0 0 100% 100%"/>
+	</sprite>
+
+	<sprite name="snIconPortraitOver">
+		<effect add_color="42 30 20 0"/>
+		<image texture="dow/session/slot.png" size="0 0 100% 100%"/>
+	</sprite>
+
+	<sprite name="snIconPortraitDisabled">
+		<effect grayscale=""/>
+		<image texture="dow/session/slot.png" size="0 0 100% 100%"/>
+	</sprite>
+
+
+	<sprite name="dowMapPanelRound">
+		<!-- warhr: placa de metal atrás do minimapa redondo (gui/session/minimap/zz_w40k_minimap.js) -->
+		<image texture="dow/session/metal.png" texture_size="0 0 256 256" size="0 0 100% 100%"/>
+		<image backcolor="0 0 0 70" size="0 0 100% 100%"/>
+		<image texture="dow/session/frame.png" real_texture_placement="0 0 20 20" size="0 0 20 20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="108 0 128 20" size="100%-20 0 100%-0 20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="0 108 20 128" size="0 100%-20 20 100%-0"/>
+		<image texture="dow/session/frame.png" real_texture_placement="108 108 128 128" size="100%-20 100%-20 100%-0 100%-0"/>
+		<image texture="dow/session/frame.png" real_texture_placement="20 0 108 20" size="20 0 100%-20 20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="20 108 108 128" size="20 100%-20 100%-20 100%-0"/>
+		<image texture="dow/session/frame.png" real_texture_placement="0 20 20 108" size="0 20 20 100%-20"/>
+		<image texture="dow/session/frame.png" real_texture_placement="108 20 128 108" size="100%-20 20 100%-0 100%-20"/>
+		<image texture="dow/session/skull.png" size="50%-20 -22 50%+20 18"/>
+	</sprite>
+</sprites>

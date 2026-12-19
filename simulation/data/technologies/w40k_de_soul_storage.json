@@ -1,0 +1,28 @@
+{
+	"genericName": "Soul Storage",
+	"description": "Captured souls fuel the generators of the Dark City.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/dark_eldar/13.png",
+	"researchTime": 40,
+	"tooltip": "Generators and Advanced generators +20% Energy income.",
+	"modifications": [
+		{
+			"value": "ResourceTrickle/Rates/energy",
+			"multiply": 1.2,
+			"affects": "DowGenerator"
+		},
+		{
+			"value": "ResourceTrickle/Rates/energy",
+			"multiply": 1.2,
+			"affects": "DowThermo"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

@@ -1,0 +1,19 @@
+{
+	"genericName": "Webway Portals",
+	"description": "Commorragh's hidden gates open on every world.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/dark_eldar/00.png",
+	"researchTime": 30,
+	"tooltip": "Infantry +8% movement speed.",
+	"modifications": [
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.08,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

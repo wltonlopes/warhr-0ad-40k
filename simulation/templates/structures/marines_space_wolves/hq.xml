@@ -47,6 +47,10 @@
       phase_town_{civ}
       phase_city_{civ}
       unlock_shared_los
+      w40k_sm_auspex
+      w40k_sm_medicae
+      w40k_sm_orbital_signals
+      w40k_sw_tracking
     </Technologies>
   </Researcher>
   <Trainer>

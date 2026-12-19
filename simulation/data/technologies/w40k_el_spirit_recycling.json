@@ -1,0 +1,28 @@
+{
+	"genericName": "Spirit Recycling",
+	"description": "No soul of the craftworld is ever wasted.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/eldar/13.png",
+	"researchTime": 40,
+	"tooltip": "Infantry -10% cost.",
+	"modifications": [
+		{
+			"value": "Cost/Resources/requisition",
+			"multiply": 0.9,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Cost/Resources/energy",
+			"multiply": 0.9,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

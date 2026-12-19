@@ -1,0 +1,24 @@
+{
+	"genericName": "T'au Battle Armour",
+	"description": "Light composite armour of the Fire caste.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/tau/04.png",
+	"researchTime": 30,
+	"tooltip": "Infantry +1 pierce armour, +1 hack armour.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Resistance/Entity/Damage/Hack",
+			"add": 1,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

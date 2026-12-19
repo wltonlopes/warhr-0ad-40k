@@ -4,10 +4,10 @@
   <animations>
     <animation file="biped/rt/chaos_berzerker_t/infantry/swordsman/idle_ready_shieldarm_01.dae" name="Idle" id="idle1" speed="100" />
     <animation file="biped/rt/chaos_berzerker_t/infantry/swordsman/idle_ready_shieldarm_02.dae" name="Idle" id="idle2" speed="100" />
-    <animation file="biped/rt/chaos_berzerker_t/infantry/swordsman/jog_ready_shieldarm.dae" name="Walk" id="walk3" speed="15" />
-    <animation file="biped/rt/chaos_berzerker_t/infantry/swordsman/jog_ready_shieldarm.dae" name="Walk" id="walk4" speed="17" />
-    <animation file="biped/rt/chaos_berzerker_t/infantry/swordsman/run_ready_shieldarm.dae" name="Run" id="run5" speed="12" />
-    <animation file="biped/rt/chaos_berzerker_t/infantry/swordsman/run_ready_shieldarm.dae" name="Run" id="run6" speed="14" />
+    <animation file="biped/rt/chaos_berzerker_t/infantry/swordsman/jog_ready_shieldarm.dae" name="Walk" id="walk3" speed="6.4" />
+    <animation file="biped/rt/chaos_berzerker_t/infantry/swordsman/jog_ready_shieldarm.dae" name="Walk" id="walk4" speed="7" />
+    <animation file="biped/rt/chaos_berzerker_t/infantry/swordsman/run_ready_shieldarm.dae" name="Run" id="run5" speed="5.2" />
+    <animation file="biped/rt/chaos_berzerker_t/infantry/swordsman/run_ready_shieldarm.dae" name="Run" id="run6" speed="5.9" />
     <animation event="0.5" file="biped/rt/chaos_berzerker_t/infantry/axe/attack_melee_shield_01.dae" name="attack_melee" id="attack1" speed="100" />
     <animation event="0.5" file="biped/rt/chaos_berzerker_t/infantry/axe/attack_melee_shieldarm_01.dae" name="attack_melee" id="attack2" speed="100" />
     <animation event="0.5" file="biped/rt/chaos_berzerker_t/infantry/swordsman/attack_melee_shieldarm_01.dae" name="attack_melee" id="attack3" speed="100" />

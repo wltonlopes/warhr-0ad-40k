@@ -4,8 +4,8 @@
   <animations>
     <animation file="biped/rt/imperial_commissar/infantry/swordsman/idle_relax_2h.dae" name="Idle" id="idle1" speed="100" />
     <animation file="biped/rt/imperial_commissar/infantry/swordsman/idle_relax_2h.dae" name="Idle" id="idle2" speed="90" />
-    <animation file="biped/rt/imperial_commissar/infantry/spearman/walk_relax.dae" name="Walk" id="walk3" speed="30" />
-    <animation file="biped/rt/imperial_commissar/infantry/spearman/walk_relax.dae" name="Walk" id="walk4" speed="29" />
+    <animation file="biped/rt/imperial_commissar/infantry/spearman/walk_relax.dae" name="Walk" id="walk3" speed="29.9" />
+    <animation file="biped/rt/imperial_commissar/infantry/spearman/walk_relax.dae" name="Walk" id="walk4" speed="28.9" />
     <animation file="biped/rt/imperial_commissar/infantry/swordsman/run_relax_2h.dae" name="Run" id="run5" speed="8" />
     <animation file="biped/rt/imperial_commissar/infantry/swordsman/run_relax_2h.dae" name="Run" id="run6" speed="9" />
     <animation event="0.5" file="biped/rt/imperial_commissar/infantry/swordsman/attack_melee_2h_01.dae" name="attack_melee" id="attack1" speed="100" />

@@ -1,0 +1,33 @@
+{
+	"genericName": "High-Explosive Shells",
+	"description": "Shells packed with high explosive.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/imperial/17.png",
+	"researchTime": 55,
+	"tooltip": "Vehicles and Structures +30% crush ranged damage.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.3,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.3,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.3,
+			"affects": "Structure"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_city"
+	},
+	"requirementsTooltip": "Requires Tier 3."
+}

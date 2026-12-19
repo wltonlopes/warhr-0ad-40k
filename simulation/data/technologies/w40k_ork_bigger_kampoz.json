@@ -1,0 +1,30 @@
+{
+	"genericName": "Bigger Kampoz",
+	"description": "Bigger kamps wiv bigger walls.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/orks/13.png",
+	"researchTime": 55,
+	"tooltip": "Structures +25% health.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.25,
+			"affects": "Structure"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "w40k_ork_kustom_force_field"
+			}
+		]
+	},
+	"requirementsTooltip": "Requires Tier 3. Requires Kustom Force Field."
+}

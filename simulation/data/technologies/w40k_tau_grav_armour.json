@@ -1,0 +1,33 @@
+{
+	"genericName": "Grav Armour",
+	"description": "Reinforced hulls for the grav-tanks.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/tau/15.png",
+	"researchTime": 40,
+	"tooltip": "Vehicles +2 pierce armour, +1 crush armour, +10% health.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 2,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Resistance/Entity/Damage/Crush",
+			"add": 1,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Health/Max",
+			"multiply": 1.1,
+			"affects": "Vehicle"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

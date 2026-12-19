@@ -1,0 +1,23 @@
+{
+	"genericName": "Carrying Capacity (Support)",
+	"description": "More ammunition carried into battle.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/imperial/30.png",
+	"researchTime": 40,
+	"tooltip": "Infantry +8% ranged attack speed.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/RepeatTime",
+			"multiply": 0.92,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

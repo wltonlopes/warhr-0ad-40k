@@ -47,6 +47,12 @@
       phase_town_{civ}
       phase_city_{civ}
       unlock_shared_los
+      w40k_ig_vox
+      w40k_ig_command_post
+      w40k_ig_tactical_planning
+      w40k_ig_supply_chain
+      w40k_ig_military_production
+      w40k_ig_defensive_doctrine
     </Technologies>
   </Researcher>
   <Trainer>

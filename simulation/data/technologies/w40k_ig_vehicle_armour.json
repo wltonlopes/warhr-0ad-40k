@@ -1,0 +1,28 @@
+{
+	"genericName": "Improved Armour (Vehicles)",
+	"description": "Extra plating welded on by the Enginseers.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/imperial/11.png",
+	"researchTime": 40,
+	"tooltip": "Vehicles +2 pierce armour, +1 crush armour.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 2,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Resistance/Entity/Damage/Crush",
+			"add": 1,
+			"affects": "Vehicle"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

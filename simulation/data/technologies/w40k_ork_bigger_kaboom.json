@@ -1,0 +1,55 @@
+{
+	"genericName": "Bigger Kaboom!",
+	"description": "If it don't blow up, use more boom.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/orks/08.png",
+	"researchTime": 55,
+	"tooltip": "Infantry +25% crush ranged damage, +5% ranged damage.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.25,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.05,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.05,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.05,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.05,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.05,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "w40k_ork_bombs"
+			}
+		]
+	},
+	"requirementsTooltip": "Requires Tier 3. Requires Bombs and Explosives."
+}

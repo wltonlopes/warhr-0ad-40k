@@ -1,0 +1,19 @@
+{
+	"genericName": "Precognition",
+	"description": "The farseers glimpse the threads of the future.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/eldar/01.png",
+	"researchTime": 30,
+	"tooltip": "Infantry +20% vision range.",
+	"modifications": [
+		{
+			"value": "Vision/Range",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

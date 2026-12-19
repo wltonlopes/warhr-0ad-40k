@@ -1,0 +1,100 @@
+{
+	"genericName": "Pain Amplification",
+	"description": "Agony focused into raw power.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/dark_eldar/07.png",
+	"researchTime": 55,
+	"tooltip": "Vehicles +15% ranged damage, +15% melee damage.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.15,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.15,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.15,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.15,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.15,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.15,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.15,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.15,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.15,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.15,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.15,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.15,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.15,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Melee/Damage/Fire",
+			"multiply": 1.15,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Melee/Damage/Poison",
+			"multiply": 1.15,
+			"affects": "Vehicle"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "w40k_de_pain_engines"
+			}
+		]
+	},
+	"requirementsTooltip": "Requires Tier 3. Requires Pain Engines."
+}

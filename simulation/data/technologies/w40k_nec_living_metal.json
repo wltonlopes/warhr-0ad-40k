@@ -1,0 +1,43 @@
+{
+	"genericName": "Living Metal Armour",
+	"description": "Necrodermis that repairs every wound.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/necron/02.png",
+	"researchTime": 40,
+	"tooltip": "Infantry and Vehicles +1 hack armour, +1 pierce armour. Vehicles +1 health regeneration HP/s.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Hack",
+			"add": 1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Resistance/Entity/Damage/Hack",
+			"add": 1,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 1,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Health/RegenRate",
+			"add": 1.0,
+			"affects": "Vehicle"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

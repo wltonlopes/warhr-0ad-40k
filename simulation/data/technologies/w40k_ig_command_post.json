@@ -1,0 +1,28 @@
+{
+	"genericName": "Command Post (C2)",
+	"description": "A fortified command centre to coordinate the regiment.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/imperial/07.png",
+	"researchTime": 40,
+	"tooltip": "Headquarters +25% health, +10 population.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.25,
+			"affects": "DowHq"
+		},
+		{
+			"value": "Population/Bonus",
+			"add": 10,
+			"affects": "DowHq"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

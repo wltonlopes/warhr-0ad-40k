@@ -36,7 +36,13 @@
     <Requirements disable=""/>
   </Identity>
   <Researcher>
-    <Technologies datatype="tokens" replace=""/>
+    <Technologies datatype="tokens" replace="">
+      w40k_de_disguise
+      w40k_de_infiltration
+      w40k_de_soul_harvest
+      w40k_de_vitality
+      w40k_de_bio_enhancements
+    </Technologies>
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">

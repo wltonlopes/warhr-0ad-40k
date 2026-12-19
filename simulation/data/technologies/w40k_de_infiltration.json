@@ -1,0 +1,23 @@
+{
+	"genericName": "Infiltration and Sabotage",
+	"description": "Mandrakes and Incubi slip through the lines.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/dark_eldar/11.png",
+	"researchTime": 40,
+	"tooltip": "Infantry -15% training/build time.",
+	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.85,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

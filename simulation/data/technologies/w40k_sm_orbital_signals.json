@@ -1,0 +1,23 @@
+{
+	"genericName": "Orbital Signals",
+	"description": "The strike cruiser in orbit relays supplies to every held position.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/marines/18.png",
+	"researchTime": 40,
+	"tooltip": "Strategic points +20% Requisition income.",
+	"modifications": [
+		{
+			"value": "ResourceTrickle/Rates/requisition",
+			"multiply": 1.2,
+			"affects": "StrategicPoint"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

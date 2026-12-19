@@ -47,6 +47,10 @@
       phase_town_{civ}
       phase_city_{civ}
       unlock_shared_los
+      w40k_tau_drone_network
+      w40k_tau_advanced_drones
+      w40k_tau_cadre_coordination
+      w40k_tau_greater_good
     </Technologies>
   </Researcher>
   <Trainer>

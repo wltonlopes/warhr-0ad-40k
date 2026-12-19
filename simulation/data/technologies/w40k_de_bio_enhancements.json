@@ -1,0 +1,28 @@
+{
+	"genericName": "Biological Enhancements",
+	"description": "Grafted muscle and combat drugs.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/dark_eldar/16.png",
+	"researchTime": 55,
+	"tooltip": "Infantry +10% melee attack speed, +5% movement speed.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/RepeatTime",
+			"multiply": 0.9,
+			"affects": "Infantry"
+		},
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.05,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_city"
+	},
+	"requirementsTooltip": "Requires Tier 3."
+}

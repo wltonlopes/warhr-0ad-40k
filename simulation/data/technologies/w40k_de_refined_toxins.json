@@ -1,0 +1,85 @@
+{
+	"genericName": "Refined Toxins",
+	"description": "Toxins brewed to prolong the agony.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/dark_eldar/03.png",
+	"researchTime": 40,
+	"tooltip": "Infantry +10% melee damage, +10% ranged damage, +50% poison melee damage, +50% poison ranged damage.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Fire",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Poison",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Poison",
+			"multiply": 1.5,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.5,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"tech": "w40k_de_poisoned_blades"
+			}
+		]
+	},
+	"requirementsTooltip": "Requires Tier 2. Requires Poisoned Blades."
+}

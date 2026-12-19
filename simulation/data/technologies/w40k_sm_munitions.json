@@ -1,0 +1,33 @@
+{
+	"genericName": "Munitorum Supplies",
+	"description": "Full magazines and spare power cells for every squad and vehicle.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/marines/19.png",
+	"researchTime": 40,
+	"tooltip": "Infantry and Vehicles +10% ranged attack speed.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/RepeatTime",
+			"multiply": 0.9,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/RepeatTime",
+			"multiply": 0.9,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/RepeatTime",
+			"multiply": 0.9,
+			"affects": "VehicleTurret"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

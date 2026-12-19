@@ -3,8 +3,8 @@
 <variant name="flying">
   <animations>
     <animation file="biped/rt/tau_crisis_t/w40k/hover_rifle.dae" name="Idle" id="idle1" speed="30" />
-    <animation file="biped/rt/tau_crisis_t/w40k/hover_rifle.dae" name="Walk" id="walk2" speed="52" />
-    <animation file="biped/rt/tau_crisis_t/w40k/hover_rifle.dae" name="Run" id="run3" speed="52" />
+    <animation file="biped/rt/tau_crisis_t/w40k/hover_rifle.dae" name="Walk" id="walk2" speed="17.1" />
+    <animation file="biped/rt/tau_crisis_t/w40k/hover_rifle.dae" name="Run" id="run3" speed="17.1" />
     <animation file="biped/rt/tau_crisis_t/w40k/hover_rifle_shoot.dae" name="attack_ranged" id="attack_ranged1" event="0.35" load="0.75" speed="200" />
   </animations>
 </variant>

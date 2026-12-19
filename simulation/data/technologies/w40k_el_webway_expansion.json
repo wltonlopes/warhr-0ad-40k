@@ -1,0 +1,23 @@
+{
+	"genericName": "Webway Expansion",
+	"description": "New gates extend the craftworld's reach.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/eldar/16.png",
+	"researchTime": 40,
+	"tooltip": "Structures +15% territory radius.",
+	"modifications": [
+		{
+			"value": "TerritoryInfluence/Radius",
+			"multiply": 1.15,
+			"affects": "Structure"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

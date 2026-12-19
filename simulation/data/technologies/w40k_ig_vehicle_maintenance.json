@@ -1,0 +1,23 @@
+{
+	"genericName": "Vehicle Maintenance",
+	"description": "Tech-priests keep the machine spirits appeased.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/imperial/31.png",
+	"researchTime": 40,
+	"tooltip": "Vehicles +2 health regeneration HP/s.",
+	"modifications": [
+		{
+			"value": "Health/RegenRate",
+			"add": 2.0,
+			"affects": "Vehicle"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

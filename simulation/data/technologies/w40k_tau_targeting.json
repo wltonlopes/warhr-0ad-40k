@@ -1,0 +1,28 @@
+{
+	"genericName": "Targeting Systems",
+	"description": "Drone-linked sights for pinpoint accuracy.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/tau/03.png",
+	"researchTime": 40,
+	"tooltip": "Infantry +25% accuracy, +5% range.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Projectile/Spread",
+			"multiply": 0.75,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.05,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

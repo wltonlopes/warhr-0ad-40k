@@ -1,0 +1,30 @@
+{
+	"genericName": "Unstable Tellyporta",
+	"description": "Mostly safe. Mostly.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/orks/15.png",
+	"researchTime": 55,
+	"tooltip": "Infantry -20% training/build time.",
+	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.8,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "w40k_ork_tellyporta"
+			}
+		]
+	},
+	"requirementsTooltip": "Requires Tier 3. Requires Tellyporta."
+}

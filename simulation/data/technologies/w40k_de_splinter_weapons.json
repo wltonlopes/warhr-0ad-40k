@@ -1,0 +1,39 @@
+{
+	"genericName": "Splinter Weapons",
+	"description": "Splinter rifles firing crystal shards of poison.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/dark_eldar/04.png",
+	"researchTime": 30,
+	"tooltip": "Infantry +10% ranged damage.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,19 @@
+{
+	"genericName": "Webway Access",
+	"description": "Hidden gates into the labyrinth dimension.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/eldar/15.png",
+	"researchTime": 30,
+	"tooltip": "Infantry +8% movement speed.",
+	"modifications": [
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.08,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

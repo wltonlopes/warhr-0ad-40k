@@ -1,0 +1,33 @@
+{
+	"genericName": "Rocket Artillery",
+	"description": "Multiple rocket launchers saturate the target area.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/imperial/15.png",
+	"researchTime": 40,
+	"tooltip": "Vehicles +10% ranged attack speed. Structures +10% ranged attack speed.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/RepeatTime",
+			"multiply": 0.9,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/RepeatTime",
+			"multiply": 0.9,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/RepeatTime",
+			"multiply": 0.9,
+			"affects": "Structure"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

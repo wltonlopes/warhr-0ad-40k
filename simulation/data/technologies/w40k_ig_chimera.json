@@ -1,0 +1,23 @@
+{
+	"genericName": "Armoured Transport (Chimera)",
+	"description": "Production lines for the Chimera and its kin.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/imperial/09.png",
+	"researchTime": 40,
+	"tooltip": "Vehicles -20% training/build time.",
+	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.8,
+			"affects": "Vehicle"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

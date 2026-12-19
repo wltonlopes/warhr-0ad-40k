@@ -1,0 +1,23 @@
+{
+	"genericName": "Reinforced Fortifications",
+	"description": "Fixed positions rebuilt with ferrocrete.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/imperial/21.png",
+	"researchTime": 55,
+	"tooltip": "Structures +20% health.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.2,
+			"affects": "Structure"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_city"
+	},
+	"requirementsTooltip": "Requires Tier 3."
+}

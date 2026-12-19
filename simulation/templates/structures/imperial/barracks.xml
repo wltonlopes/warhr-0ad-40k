@@ -36,7 +36,12 @@
     <Requirements disable=""/>
   </Identity>
   <Researcher>
-    <Technologies datatype="tokens" replace=""/>
+    <Technologies datatype="tokens" replace="">
+      w40k_ig_mass_recruitment
+      w40k_ig_military_transport
+      w40k_ig_reserves
+      w40k_ig_infantry_doctrine
+    </Technologies>
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">

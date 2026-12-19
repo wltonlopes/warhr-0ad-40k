@@ -36,7 +36,12 @@
     <Requirements disable=""/>
   </Identity>
   <Researcher>
-    <Technologies datatype="tokens" replace=""/>
+    <Technologies datatype="tokens" replace="">
+      w40k_ork_kustom_vehicles
+      w40k_ork_scrap_plating
+      w40k_ork_turbo_engines
+      w40k_ork_mega_bombs
+    </Technologies>
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">

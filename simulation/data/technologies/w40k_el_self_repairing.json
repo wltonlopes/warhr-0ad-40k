@@ -1,0 +1,23 @@
+{
+	"genericName": "Self-Repairing Structures",
+	"description": "Wraithbone slowly heals its own wounds.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/eldar/09.png",
+	"researchTime": 55,
+	"tooltip": "Structures +2 health regeneration HP/s.",
+	"modifications": [
+		{
+			"value": "Health/RegenRate",
+			"add": 2.0,
+			"affects": "Structure"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_city"
+	},
+	"requirementsTooltip": "Requires Tier 3."
+}

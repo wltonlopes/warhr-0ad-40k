@@ -5,10 +5,10 @@
     <animation file="biped/rt/chaos_daemon/citizen/idle_relax_m_a.dae" name="Idle" id="idle1" speed="80" />
     <animation file="biped/rt/chaos_daemon/citizen/idle_relax_m_d.dae" name="Idle" id="idle2" speed="80" />
     <animation file="biped/rt/chaos_daemon/citizen/idle_relax_m_e.dae" name="Idle" id="idle3" speed="80" />
-    <animation file="biped/rt/chaos_daemon/citizen/walk_relax_m_aggresive.dae" name="Walk" id="walk4" speed="42" />
-    <animation file="biped/rt/chaos_daemon/citizen/walk_relax_m_aggresive.dae" name="Walk" id="walk5" speed="43" />
-    <animation file="biped/rt/chaos_daemon/citizen/run.dae" name="Run" id="run6" speed="7" />
-    <animation file="biped/rt/chaos_daemon/citizen/run.dae" name="Run" id="run7" speed="8" />
+    <animation file="biped/rt/chaos_daemon/citizen/walk_relax_m_aggresive.dae" name="Walk" id="walk4" speed="21.4" />
+    <animation file="biped/rt/chaos_daemon/citizen/walk_relax_m_aggresive.dae" name="Walk" id="walk5" speed="22.1" />
+    <animation file="biped/rt/chaos_daemon/citizen/run.dae" name="Run" id="run6" speed="3.6" />
+    <animation file="biped/rt/chaos_daemon/citizen/run.dae" name="Run" id="run7" speed="4.3" />
     <animation event="0.5" file="biped/rt/chaos_daemon/infantry/knife/attack_melee_knife_a.dae" name="attack_melee" id="attack1" speed="100" />
     <animation event="0.5" file="biped/rt/chaos_daemon/infantry/knife/attack_melee_knife_b.dae" name="attack_melee" id="attack2" speed="100" />
     <animation event="0.5" file="biped/rt/chaos_daemon/infantry/knife/attack_melee_knife_c.dae" name="attack_melee" id="attack3" speed="100" />

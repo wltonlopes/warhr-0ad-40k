@@ -1,0 +1,23 @@
+{
+	"genericName": "Heavy Pulse Weapons",
+	"description": "Pulse weapons tuned for breaching hard targets.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/tau/02.png",
+	"researchTime": 40,
+	"tooltip": "Infantry +30% crush ranged damage.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.3,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

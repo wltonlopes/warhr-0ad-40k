@@ -1,0 +1,30 @@
+{
+	"genericName": "Levitation Engines",
+	"description": "Refined engines for even faster grav-tanks.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/eldar/21.png",
+	"researchTime": 40,
+	"tooltip": "Vehicles +10% movement speed.",
+	"modifications": [
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.1,
+			"affects": "Vehicle"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"tech": "w40k_el_antigrav"
+			}
+		]
+	},
+	"requirementsTooltip": "Requires Tier 2. Requires Anti-Grav Propulsion."
+}

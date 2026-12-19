@@ -1,0 +1,23 @@
+{
+	"genericName": "Advanced Manoeuvrability",
+	"description": "Grav-tanks dance away from enemy fire.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/eldar/22.png",
+	"researchTime": 40,
+	"tooltip": "Vehicles +1 pierce armour.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 1,
+			"affects": "Vehicle"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

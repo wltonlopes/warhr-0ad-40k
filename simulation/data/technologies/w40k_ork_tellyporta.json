@@ -1,0 +1,23 @@
+{
+	"genericName": "Tellyporta",
+	"description": "Zap da boyz where da fightin' is.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/orks/14.png",
+	"researchTime": 40,
+	"tooltip": "Infantry +10% movement speed.",
+	"modifications": [
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

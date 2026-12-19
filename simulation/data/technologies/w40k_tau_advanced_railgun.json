@@ -1,0 +1,85 @@
+{
+	"genericName": "Advanced Railgun",
+	"description": "Longer rails, higher velocity.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/tau/13.png",
+	"researchTime": 55,
+	"tooltip": "Vehicles +10% range, +10% ranged damage.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.1,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.1,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.1,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.1,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.1,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.1,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.1,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.1,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.1,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.1,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.1,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.1,
+			"affects": "VehicleTurret"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "w40k_tau_railgun"
+			}
+		]
+	},
+	"requirementsTooltip": "Requires Tier 3. Requires Railgun."
+}

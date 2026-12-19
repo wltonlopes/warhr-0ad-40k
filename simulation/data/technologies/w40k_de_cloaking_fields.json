@@ -1,0 +1,23 @@
+{
+	"genericName": "Cloaking Fields",
+	"description": "Flickerfields hide the skimmers.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/dark_eldar/10.png",
+	"researchTime": 55,
+	"tooltip": "Vehicles +2 pierce armour.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 2,
+			"affects": "Vehicle"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_city"
+	},
+	"requirementsTooltip": "Requires Tier 3."
+}

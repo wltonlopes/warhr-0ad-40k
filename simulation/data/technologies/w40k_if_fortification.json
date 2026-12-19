@@ -1,0 +1,29 @@
+{
+	"genericName": "Fortification Engineering",
+	"description": "Dorn's sons raise walls faster than any foe can breach them.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/marines/10.png",
+	"researchTime": 30,
+	"tooltip": "Structures +25% health, +20% self-construction rate. Builders +20% build rate.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.25,
+			"affects": "Structure"
+		},
+		{
+			"value": "Builder/Rate",
+			"multiply": 1.2,
+			"affects": "DowBuilder"
+		},
+		{
+			"value": "AutoBuildable/Rate",
+			"multiply": 1.2,
+			"affects": "Structure"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

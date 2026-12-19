@@ -1,0 +1,55 @@
+{
+	"genericName": "Heavy Battlesuits",
+	"description": "XV88 and XV104 firepower.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/tau/08.png",
+	"researchTime": 55,
+	"tooltip": "Walkers +2 pierce armour, +10% ranged damage.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 2,
+			"affects": "Walker"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.1,
+			"affects": "Walker"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.1,
+			"affects": "Walker"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.1,
+			"affects": "Walker"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.1,
+			"affects": "Walker"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.1,
+			"affects": "Walker"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "w40k_tau_battlesuit_systems"
+			}
+		]
+	},
+	"requirementsTooltip": "Requires Tier 3. Requires Battlesuit Systems."
+}

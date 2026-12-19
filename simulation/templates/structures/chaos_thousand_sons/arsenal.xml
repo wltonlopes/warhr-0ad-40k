@@ -37,6 +37,9 @@
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>
   </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/chaos_thousand_sons/hero_daemon_prince

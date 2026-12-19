@@ -3,7 +3,7 @@
 <variant name="flying">
   <animations>
     <animation file="biped/rt/marines_marine_t/w40k/hover_sword.dae" name="Idle" id="idle1" speed="30" />
-    <animation file="biped/rt/marines_marine_t/w40k/hover_sword.dae" name="Walk" id="walk2" speed="45" />
-    <animation file="biped/rt/marines_marine_t/w40k/hover_sword.dae" name="Run" id="run3" speed="45" />
+    <animation file="biped/rt/marines_marine_t/w40k/hover_sword.dae" name="Walk" id="walk2" speed="19.9" />
+    <animation file="biped/rt/marines_marine_t/w40k/hover_sword.dae" name="Run" id="run3" speed="19.9" />
   </animations>
 </variant>

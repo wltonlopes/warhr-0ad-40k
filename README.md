@@ -139,6 +139,8 @@ python3 tools/dow/sync_art.py    # arte/sons/partículas citados, de 30000k_fps,
 python3 tools/dow/gen_dow.py     # templates, actors, civs, emblemas, seletor, níveis
 script -q -c "blender -b --python tools/dow/render_keyart.py" /dev/null   # arte das facções (tools/dow/keyart/)
 python3 tools/dow/gen_ui.py      # arte da interface e elenco do seletor (depois de gen_dow.py)
+python3 tools/dow/gen_session_ui.py   # interface da partida grimdark (atlas refs/ui/layout_gameplay.png)
+python3 tools/dow/techs.py            # tecnologias das facções (ícones dos atlas refs/techs/<facção>.png, recortados por tech_icons.py)
 python3 tools/dow/gen_maps.py    # mundos: mapas, biomas, ruínas de gaia, prévias
 sh tools/dow/maptest.sh          # gera cada mundo numa partida sem interface e mostra os erros
 sh tools/dow/uishot.sh civs|maps|setup <pasta>   # fotos da interface (abre uma janela)

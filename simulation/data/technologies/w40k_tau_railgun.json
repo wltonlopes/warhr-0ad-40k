@@ -1,0 +1,28 @@
+{
+	"genericName": "Railgun",
+	"description": "Hypervelocity slugs that pierce any armour.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/tau/12.png",
+	"researchTime": 40,
+	"tooltip": "Vehicles +25% pierce ranged damage.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.25,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.25,
+			"affects": "VehicleTurret"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

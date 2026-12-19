@@ -1,0 +1,28 @@
+{
+	"genericName": "Wraithbone Fortifications",
+	"description": "Walls that bend but never break.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/eldar/08.png",
+	"researchTime": 40,
+	"tooltip": "Structures +20% health, +1 pierce armour.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.2,
+			"affects": "Structure"
+		},
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 1,
+			"affects": "Structure"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

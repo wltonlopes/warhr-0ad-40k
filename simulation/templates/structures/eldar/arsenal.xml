@@ -37,6 +37,20 @@
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>
   </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      w40k_el_psychic_discipline
+      w40k_el_precognition
+      w40k_el_psychic_storm
+      w40k_el_psychic_barrier
+      w40k_el_mind_mastery
+      w40k_el_webway_access
+      w40k_el_webway_expansion
+      w40k_el_transport_nodes
+      w40k_el_webway_logistics
+      w40k_el_portal_control
+    </Technologies>
+  </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/eldar/hero_avatar

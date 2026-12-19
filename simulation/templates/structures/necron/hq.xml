@@ -47,6 +47,9 @@
       phase_town_{civ}
       phase_city_{civ}
       unlock_shared_los
+      w40k_nec_teleport_beacons
+      w40k_nec_scarab_swarms
+      w40k_nec_tomb_cores
     </Technologies>
   </Researcher>
   <Trainer>

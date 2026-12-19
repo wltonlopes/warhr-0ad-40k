@@ -1,0 +1,23 @@
+{
+	"genericName": "Mutation Enhancements",
+	"description": "The gifts of Chaos: claws, hide and unnatural vigour.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/chaos/17.png",
+	"researchTime": 55,
+	"tooltip": "Infantry +15% health.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_city"
+	},
+	"requirementsTooltip": "Requires Tier 3."
+}

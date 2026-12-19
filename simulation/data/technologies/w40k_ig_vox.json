@@ -1,0 +1,29 @@
+{
+	"genericName": "Vox Systems",
+	"description": "Vox-casters link every squad to command.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/imperial/06.png",
+	"researchTime": 30,
+	"tooltip": "Infantry and Vehicles +10% vision range. Infantry +15% capture rate.",
+	"modifications": [
+		{
+			"value": "Vision/Range",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Vision/Range",
+			"multiply": 1.1,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Capture/Capture",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

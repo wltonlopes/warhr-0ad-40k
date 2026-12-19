@@ -1,0 +1,23 @@
+{
+	"genericName": "Jump Pack Assault",
+	"description": "The sons of Sanguinius descend on wings of fire.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/marines/04.png",
+	"researchTime": 40,
+	"tooltip": "Infantry +15% movement speed.",
+	"modifications": [
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

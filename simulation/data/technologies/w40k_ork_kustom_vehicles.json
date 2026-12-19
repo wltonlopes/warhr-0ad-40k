@@ -1,0 +1,23 @@
+{
+	"genericName": "Kustom Vehicles",
+	"description": "Mekboyz bolt on spikes, rams and red paint.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/orks/03.png",
+	"researchTime": 40,
+	"tooltip": "Vehicles +15% health.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.15,
+			"affects": "Vehicle"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

@@ -46,7 +46,8 @@ sys.path.insert(0, HERE)
 import check_dae  # noqa: E402
 
 PUBLIC = zipfile.ZipFile(sorted(glob.glob("/snap/0ad/*/binaries/data/mods/public/public.zip"))[-1])
-MARS = os.path.normpath(os.path.join(MOD, "..", "mars_wars"))
+# Mod irmão com as animações de fuzil de origem (MARS_WARS muda o caminho).
+MARS = os.environ.get("MARS_WARS") or os.path.normpath(os.path.join(MOD, "..", "mars_wars"))
 # Animações de deslocamento: a velocidade acompanha o tamanho da passada.
 MOVING = ("walk", "run")
 
@@ -137,7 +138,9 @@ def convert_variant(group, k, rel, done, written):
 			written.add(target)
 		a.set("file", target)
 		if a.get("name", "").lower() in MOVING and a.get("speed"):
-			a.set("speed", "%g" % round(float(a.get("speed")) * k, 2))
+			# O motor anda duração/(speed/100) por ciclo: passada k vezes maior
+			# pede o ciclo k vezes mais lento (dividir; multiplicar dava passinhos).
+			a.set("speed", "%g" % round(float(a.get("speed")) / k, 2))
 	out = os.path.join(MOD, "art", "variants", scaled_name(group, rel))
 	os.makedirs(os.path.dirname(out), exist_ok=True)
 	text = ET.tostring(root, encoding="unicode")

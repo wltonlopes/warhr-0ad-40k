@@ -1,0 +1,89 @@
+{
+	"genericName": "Gauss Weapons",
+	"description": "Flaying beams that strip matter atom by atom.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/necron/00.png",
+	"researchTime": 30,
+	"tooltip": "Infantry and Vehicles +20% ranged damage.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.2,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.2,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.2,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.2,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.2,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.2,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.2,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.2,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.2,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.2,
+			"affects": "VehicleTurret"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

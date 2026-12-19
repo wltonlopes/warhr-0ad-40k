@@ -47,6 +47,12 @@
       phase_town_{civ}
       phase_city_{civ}
       unlock_shared_los
+      w40k_ork_kustom_force_field
+      w40k_ork_bigger_kampoz
+      w40k_ork_tellyporta
+      w40k_ork_unstable_tellyporta
+      w40k_ork_scrap_recycling
+      w40k_ork_engineering
     </Technologies>
   </Researcher>
   <Trainer>

@@ -1,0 +1,24 @@
+{
+	"genericName": "Drone Network",
+	"description": "Recon drones share everything they see.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/tau/09.png",
+	"researchTime": 30,
+	"tooltip": "Drones +30% vision range. Infantry +10% vision range.",
+	"modifications": [
+		{
+			"value": "Vision/Range",
+			"multiply": 1.3,
+			"affects": "Drone"
+		},
+		{
+			"value": "Vision/Range",
+			"multiply": 1.1,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,39 @@
+{
+	"genericName": "Improvised Weapons",
+	"description": "Anyfing can be a choppa if you hit hard enough.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/orks/02.png",
+	"researchTime": 30,
+	"tooltip": "Infantry +15% melee damage.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Fire",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Poison",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

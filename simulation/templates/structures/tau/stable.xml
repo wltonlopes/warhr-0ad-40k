@@ -36,7 +36,12 @@
     <Requirements disable=""/>
   </Identity>
   <Researcher>
-    <Technologies datatype="tokens" replace=""/>
+    <Technologies datatype="tokens" replace="">
+      w40k_tau_railgun
+      w40k_tau_advanced_railgun
+      w40k_tau_grav_vehicles
+      w40k_tau_grav_armour
+    </Technologies>
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">

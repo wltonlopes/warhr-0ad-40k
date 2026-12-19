@@ -1,0 +1,48 @@
+{
+	"genericName": "Assault Equipment",
+	"description": "Chainswords and grenades for the charge.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/marines/13.png",
+	"researchTime": 40,
+	"tooltip": "Infantry +20% melee damage, +5% movement speed.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Fire",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Melee/Damage/Poison",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.05,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

@@ -1,0 +1,30 @@
+{
+	"genericName": "Splinter Ammunition",
+	"description": "Faster-loading shard magazines.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/dark_eldar/05.png",
+	"researchTime": 40,
+	"tooltip": "Infantry +10% ranged attack speed.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/RepeatTime",
+			"multiply": 0.9,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"tech": "w40k_de_splinter_weapons"
+			}
+		]
+	},
+	"requirementsTooltip": "Requires Tier 2. Requires Splinter Weapons."
+}

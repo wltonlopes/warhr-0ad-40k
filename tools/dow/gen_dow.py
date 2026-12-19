@@ -36,6 +36,7 @@ W40K = os.path.join(MODS, "40k_wars")
 sys.path.insert(0, HERE)
 import factions as F  # noqa: E402
 import struct_fx  # noqa: E402
+import techs  # noqa: E402
 import ritual_fx  # noqa: E402
 import laser_fx  # noqa: E402
 import flight_fx  # noqa: E402
@@ -716,23 +717,6 @@ COSTS = dict(hq=(1200, 400, 150), barracks=(250, 0, 45), generator=(80, 0, 30), 
 HP = dict(hq=5000, barracks=2500, generator=900, thermo=1600, armory=2000, stable=2800, arsenal=2600, turret=900, at_turret=1000, fortress=6000, banner=1800, auxiliary=2200)
 TIER = dict(stable=1, arsenal=2, thermo=2, at_turret=2, fortress=3)
 POP = dict(hq=40, barracks=20, stable=10, arsenal=20, fortress=30, banner=10, auxiliary=10)
-FORGE = '''  <Researcher>
-    <Technologies datatype="tokens" replace="">
-      soldier_attack_ranged_01
-      soldier_attack_ranged_02
-      soldier_attack_ranged_03
-      soldier_attack_melee_01
-      soldier_attack_melee_02
-      soldier_attack_melee_03
-      soldier_resistance_hack_01
-      soldier_resistance_hack_02
-      soldier_resistance_hack_03
-      soldier_resistance_pierce_01
-      soldier_resistance_pierce_02
-      soldier_resistance_pierce_03
-    </Technologies>
-  </Researcher>
-'''
 
 
 # Prédios com poderes especiais e o nível que os libera.
@@ -816,21 +800,16 @@ def gen_structures(civ, f, trains):
 		if role == "hq":
 			classes += ["BattalionResupplyPoint", "DowHQ"]
 			extra += ('  <ResourceTrickle>\n    <Rates>\n      <requisition>2.0</requisition>\n    </Rates>\n    <Interval>1000</Interval>\n  </ResourceTrickle>\n'
-				'  <ResourceDropsite disable=""/>\n  <Researcher>\n    <Technologies datatype="tokens" replace="">\n      phase_town_{civ}\n      phase_city_{civ}\n'
-				'      unlock_shared_los\n    </Technologies>\n  </Researcher>\n')
+				'  <ResourceDropsite disable=""/>\n')
 		elif role in ("barracks", "auxiliary"):
 			# auxiliary: o segundo quartel (Tau: Centro de Moldagem Kroot).
 			classes += ["BattalionResupplyPoint"]
-			extra += '  <Researcher>\n    <Technologies datatype="tokens" replace=""/>\n  </Researcher>\n'
 		elif role in ("generator", "thermo"):
 			extra += ('  <ResourceSupply disable=""/>\n'
 				'  <ResourceTrickle>\n    <Rates>\n      <energy>%s</energy>\n    </Rates>\n    <Interval>1000</Interval>\n  </ResourceTrickle>\n') % (
 				"%.1f" % f.get("energy", 1.0) if role == "generator" else "3.0")
 		elif role == "armory":
 			classes += ["DowArmory"]
-			extra += FORGE
-		elif role == "stable":
-			extra += '  <Researcher>\n    <Technologies datatype="tokens" replace=""/>\n  </Researcher>\n'
 		elif role == "arsenal":
 			classes += ["DowTierBuilding"]
 		elif role == "banner":
@@ -849,6 +828,11 @@ def gen_structures(civ, f, trains):
 			am, sn, _, _ = TURRETS[F.base(civ)]
 			extra += tower_attack("Defesas da fortaleza", 80, 900, am, sn, arrows(f, 4, 12), Pierce=16, Crush=4)
 			extra += "  <GarrisonHolder>\n    <Max>10</Max>\n  </GarrisonHolder>\n"
+		# Tecnologias do prédio (tools/dow/techs.py, dos atlas de refs/techs/):
+		# os que não pesquisam nada levam a lista vazia, senão herdariam as do
+		# jogo base (cerco no arsenal, forte na fortaleza).
+		if role not in ("generator", "thermo", "turret", "at_turret"):
+			extra += techs.researcher_xml(civ, role) or techs.EMPTY
 		if role in trains:
 			extra += '  <Trainer>\n    <Entities datatype="tokens" replace="">\n%s    </Entities>\n  </Trainer>\n' % "".join("      %s\n" % t for t in trains[role])
 		elif role not in ("turret", "at_turret", "generator", "thermo", "banner"):

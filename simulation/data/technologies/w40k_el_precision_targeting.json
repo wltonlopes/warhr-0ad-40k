@@ -1,0 +1,48 @@
+{
+	"genericName": "Precision Targeting Systems",
+	"description": "Every shot finds its mark.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/eldar/29.png",
+	"researchTime": 40,
+	"tooltip": "Infantry and Vehicles +25% accuracy, +5% range.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Projectile/Spread",
+			"multiply": 0.75,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Projectile/Spread",
+			"multiply": 0.75,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Projectile/Spread",
+			"multiply": 0.75,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.05,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.05,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.05,
+			"affects": "VehicleTurret"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

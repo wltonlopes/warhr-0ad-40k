@@ -4,9 +4,9 @@
   <animations>
     <animation file="biped/rt/marine_mk7/infantry/swordsman/idle_ready_2h.dae" name="Idle" id="idle1" speed="100" />
     <animation file="biped/rt/marine_mk7/infantry/swordsman/idle_ready_2h.dae" name="Idle" id="idle2" speed="90" />
-    <animation file="biped/rt/marine_mk7/infantry/swordsman/walk_ready_2h.dae" name="Walk" id="walk3" speed="37" />
-    <animation file="biped/rt/marine_mk7/infantry/swordsman/run_ready_2h.dae" name="Run" id="run4" speed="10" />
-    <animation file="biped/rt/marine_mk7/infantry/swordsman/run_ready_2h.dae" name="Run" id="run5" speed="11" />
+    <animation file="biped/rt/marine_mk7/infantry/swordsman/walk_ready_2h.dae" name="Walk" id="walk3" speed="24" />
+    <animation file="biped/rt/marine_mk7/infantry/swordsman/run_ready_2h.dae" name="Run" id="run4" speed="6.4" />
+    <animation file="biped/rt/marine_mk7/infantry/swordsman/run_ready_2h.dae" name="Run" id="run5" speed="7.2" />
     <animation event="0.5" file="biped/rt/marine_mk7/infantry/swordsman/attack_melee_2h_01.dae" name="attack_melee" id="attack1" speed="100" />
     <animation event="0.5" file="biped/rt/marine_mk7/infantry/swordsman/attack_melee_2h_02.dae" name="attack_melee" id="attack2" speed="100" />
     <animation event="0.5" file="biped/rt/marine_mk7/infantry/swordsman/attack_melee_2h_03.dae" name="attack_melee" id="attack3" speed="100" />

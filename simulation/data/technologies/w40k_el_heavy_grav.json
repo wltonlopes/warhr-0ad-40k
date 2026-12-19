@@ -1,0 +1,23 @@
+{
+	"genericName": "Heavy Anti-Grav Platforms",
+	"description": "Heavier hulls for the grav-tanks.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/eldar/24.png",
+	"researchTime": 55,
+	"tooltip": "Tanks +20% health.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.2,
+			"affects": "Tank"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_city"
+	},
+	"requirementsTooltip": "Requires Tier 3."
+}

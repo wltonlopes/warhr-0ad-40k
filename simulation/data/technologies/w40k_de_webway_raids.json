@@ -1,0 +1,23 @@
+{
+	"genericName": "Webway Raids",
+	"description": "Strike, take slaves, vanish.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/dark_eldar/01.png",
+	"researchTime": 40,
+	"tooltip": "Infantry +25% capture rate.",
+	"modifications": [
+		{
+			"value": "Attack/Capture/Capture",
+			"multiply": 1.25,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

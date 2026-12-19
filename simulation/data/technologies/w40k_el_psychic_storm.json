@@ -1,0 +1,43 @@
+{
+	"genericName": "Psychic Storm",
+	"description": "Lightning of the mind tears through the foe.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/eldar/02.png",
+	"researchTime": 40,
+	"tooltip": "Heroes +25% ranged damage.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.25,
+			"affects": "Hero"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.25,
+			"affects": "Hero"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.25,
+			"affects": "Hero"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.25,
+			"affects": "Hero"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.25,
+			"affects": "Hero"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

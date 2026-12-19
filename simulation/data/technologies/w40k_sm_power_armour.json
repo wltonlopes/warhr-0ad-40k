@@ -1,0 +1,24 @@
+{
+	"genericName": "Power Armour",
+	"description": "Ceramite plates and fibre bundles turn las and blade alike.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/marines/14.png",
+	"researchTime": 30,
+	"tooltip": "Infantry +1 hack armour, +1 pierce armour.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Hack",
+			"add": 1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 1,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

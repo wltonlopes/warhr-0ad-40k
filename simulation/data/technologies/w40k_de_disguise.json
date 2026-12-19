@@ -1,0 +1,23 @@
+{
+	"genericName": "Disguise Technology",
+	"description": "Shadowfields make the raiders hard to hit.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/dark_eldar/09.png",
+	"researchTime": 40,
+	"tooltip": "Infantry +1 pierce armour.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 1,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

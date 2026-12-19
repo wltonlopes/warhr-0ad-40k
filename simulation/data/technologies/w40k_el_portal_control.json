@@ -1,0 +1,23 @@
+{
+	"genericName": "Portal Control",
+	"description": "Control the gates, control the battlefield.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/eldar/19.png",
+	"researchTime": 55,
+	"tooltip": "Infantry +30% capture rate.",
+	"modifications": [
+		{
+			"value": "Attack/Capture/Capture",
+			"multiply": 1.3,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_city"
+	},
+	"requirementsTooltip": "Requires Tier 3."
+}

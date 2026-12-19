@@ -1,0 +1,28 @@
+{
+	"genericName": "Commissariat (Morale)",
+	"description": "Commissars ensure no one breaks. Ever.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/imperial/28.png",
+	"researchTime": 40,
+	"tooltip": "Heroes +20% health. Infantry +15% capture rate.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.2,
+			"affects": "Hero"
+		},
+		{
+			"value": "Attack/Capture/Capture",
+			"multiply": 1.15,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

@@ -37,18 +37,13 @@
   </Identity>
   <Researcher>
     <Technologies datatype="tokens" replace="">
-      soldier_attack_ranged_01
-      soldier_attack_ranged_02
-      soldier_attack_ranged_03
-      soldier_attack_melee_01
-      soldier_attack_melee_02
-      soldier_attack_melee_03
-      soldier_resistance_hack_01
-      soldier_resistance_hack_02
-      soldier_resistance_hack_03
-      soldier_resistance_pierce_01
-      soldier_resistance_pierce_02
-      soldier_resistance_pierce_03
+      w40k_tau_pulse_rifles
+      w40k_tau_advanced_pulse
+      w40k_tau_heavy_pulse
+      w40k_tau_targeting
+      w40k_tau_battle_armour
+      w40k_tau_advanced_mobility
+      w40k_tau_markerlights
     </Technologies>
   </Researcher>
   <Trainer disable=""/>

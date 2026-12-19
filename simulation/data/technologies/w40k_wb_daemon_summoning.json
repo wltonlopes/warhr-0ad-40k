@@ -1,0 +1,28 @@
+{
+	"genericName": "Daemon Summoning",
+	"description": "Dark pacts that pull warriors from the Warp.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/chaos/03.png",
+	"researchTime": 40,
+	"tooltip": "Infantry -15% training/build time. Structures +20% self-construction rate.",
+	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.85,
+			"affects": "Infantry"
+		},
+		{
+			"value": "AutoBuildable/Rate",
+			"multiply": 1.2,
+			"affects": "Structure"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

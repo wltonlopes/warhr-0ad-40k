@@ -1,0 +1,108 @@
+{
+	"genericName": "Markerlights",
+	"description": "Marked targets are struck harder by every unit.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/tau/11.png",
+	"researchTime": 40,
+	"tooltip": "Infantry and Vehicles +8% range, +5% ranged damage.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.08,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.08,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.08,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.05,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.05,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.05,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.05,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.05,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.05,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.05,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.05,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.05,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.05,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.05,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.05,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.05,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.05,
+			"affects": "VehicleTurret"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.05,
+			"affects": "VehicleTurret"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

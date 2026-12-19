@@ -1,0 +1,23 @@
+{
+	"genericName": "Soul Recovery",
+	"description": "Spirit stones mend body and soul.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/eldar/11.png",
+	"researchTime": 40,
+	"tooltip": "Infantry +1 health regeneration HP/s.",
+	"modifications": [
+		{
+			"value": "Health/RegenRate",
+			"add": 1.0,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

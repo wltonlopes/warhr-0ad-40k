@@ -1,0 +1,48 @@
+{
+	"genericName": "Warp Sorcery",
+	"description": "The sorcerers of Prospero unleash the raw Warp.",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/chaos/10.png",
+	"researchTime": 40,
+	"tooltip": "Heroes +25% ranged damage, +10% range.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.25,
+			"affects": "Hero"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.25,
+			"affects": "Hero"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.25,
+			"affects": "Hero"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.25,
+			"affects": "Hero"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.25,
+			"affects": "Hero"
+		},
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.1,
+			"affects": "Hero"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_town"
+	},
+	"requirementsTooltip": "Requires Tier 2."
+}

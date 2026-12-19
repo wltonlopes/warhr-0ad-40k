@@ -1,0 +1,30 @@
+{
+	"genericName": "More Dakka!",
+	"description": "More barrels, more boolits, more dakka!",
+	"cost": {
+		"requisition": 250,
+		"energy": 125
+	},
+	"icon": "w40k/orks/01.png",
+	"researchTime": 40,
+	"tooltip": "Infantry +15% ranged attack speed.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/RepeatTime",
+			"multiply": 0.85,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"tech": "w40k_ork_dakka"
+			}
+		]
+	},
+	"requirementsTooltip": "Requires Tier 2. Requires Brutal Dakka."
+}

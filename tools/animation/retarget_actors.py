@@ -202,45 +202,129 @@ def turn_between(a, b):
 	return np.eye(3) + k + k @ k / (1 + c)
 
 
+def arm_ik(out, rots, local, f, upper_b, fore_b, hand_b, target):
+	"""IK de dois ossos: leva a mão ao alvo com o cotovelo do lado em que
+	estava. A mão (e o que ela segura) mantém a rotação no mundo."""
+	a, b = np.linalg.norm(local[fore_b]), np.linalg.norm(local[hand_b])
+	S, E0 = out[f, upper_b, :3], out[f, fore_b, :3]
+	to = target - S
+	dist = min(max(np.linalg.norm(to), abs(a - b) + 1e-3), a + b - 1e-3)
+	u = to / np.linalg.norm(to)
+	pole = (E0 - S) - np.dot(E0 - S, u) * u
+	if np.linalg.norm(pole) < 1e-6:
+		return
+	pole /= np.linalg.norm(pole)
+	cos_a = (a * a + dist * dist - b * b) / (2 * a * dist)
+	E = S + u * a * cos_a + pole * a * np.sqrt(max(0.0, 1 - cos_a * cos_a))
+	H = S + u * dist
+	upper = turn_between(E0 - S, E - S)
+	rots[f, upper_b] = upper @ rots[f, upper_b]
+	fore_old = rots[f, fore_b] @ local[hand_b]
+	fore = turn_between(upper @ fore_old, H - E) @ upper
+	sub = [upper_b] + descendants(upper_b)
+	for c in sub:
+		if c != upper_b and (c == fore_b or PARENTS[c] == fore_b and c != hand_b):
+			rots[f, c] = fore @ rots[f, c]
+	for c in sub:
+		if c != upper_b:
+			out[f, c, :3] = out[f, PARENTS[c], :3] + rots[f, PARENTS[c]] @ local[c]
+		out[f, c, 3:] = mat_to_quat(rots[f, c])
+
+
+def grip_weight(states, f):
+	"""1 onde a animação segura a arma com as duas mãos (0 longe disso)."""
+	d = np.linalg.norm(states[f, HAND_L, :3] - states[f, HAND_R, :3])
+	return min(1.0, max(0.0, (GRIP_FADE - d) / (GRIP_FADE - GRIP)))
+
+
 def grip_left(out, rots, states, local):
 	"""Corpo largo: os ombros mais afastados (e o tronco desvirado) tiram a
 	mão esquerda da arma. Onde a animação segura a arma com as duas mãos, a
 	esquerda volta ao mesmo ponto em relação à direita (a arma pende da
 	direita e mantém a direção da animação), com o braço resolvido por IK de
 	dois ossos (o cotovelo fica do lado em que estava)."""
-	a, b = np.linalg.norm(local[FOREARM_L]), np.linalg.norm(local[HAND_L])
 	arm_l = NAMES.index("arm_L")
-	sub = [arm_l] + descendants(arm_l)
 	for f in range(len(out)):
-		d = states[f, HAND_L, :3] - states[f, HAND_R, :3]
-		w = min(1.0, max(0.0, (GRIP_FADE - np.linalg.norm(d)) / (GRIP_FADE - GRIP)))
+		w = grip_weight(states, f)
 		if w <= 0:
 			continue
-		S, E0, H0 = out[f, arm_l, :3], out[f, FOREARM_L, :3], out[f, HAND_L, :3]
-		T = H0 + w * (out[f, HAND_R, :3] + d - H0)
-		to = T - S
-		dist = min(max(np.linalg.norm(to), abs(a - b) + 1e-3), a + b - 1e-3)
-		u = to / np.linalg.norm(to)
-		pole = (E0 - S) - np.dot(E0 - S, u) * u
-		if np.linalg.norm(pole) < 1e-6:
+		d = states[f, HAND_L, :3] - states[f, HAND_R, :3]
+		H0 = out[f, HAND_L, :3]
+		arm_ik(out, rots, local, f, arm_l, FOREARM_L, HAND_L, H0 + w * (out[f, HAND_R, :3] + d - H0))
+
+
+CHEST = NAMES.index("chest")
+# Armadura pesada sobre esqueleto de largura normal (sem widen): o corpo é
+# largo mas os ombros não; a folga do peitoral, a mão esquerda na arma e o
+# corpo rígido valem para elas também (o tronco não é desvirado).
+HEAVY_ARMOR = ("cataphractii_terminator",)
+CHEST_BONES = ("spine", "spine1", "chest")
+
+
+def chest_front(m):
+	"""Quanto o peitoral avança à frente da junta do peito (pose de ligação;
+	percentil 98, sem pontas soltas) e a direção da frente (lado da ponta do
+	pé)."""
+	dom = m["bones"][np.arange(len(m["bones"])), np.argmax(m["weights"], 1)]
+	foot = NAMES.index("foot_L")
+	toe = m["pos"][dom == foot].mean(0) - m["bind"][foot][:3, 3]
+	fwd = np.array((0.0, 0.0, 1.0 if toe[2] >= 0 else -1.0))
+	sel = np.isin(dom, [NAMES.index(n) for n in CHEST_BONES])
+	if not sel.any():
+		return None
+	return float(np.percentile((m["pos"][sel] - m["bind"][CHEST][:3, 3]) @ fwd, 98)), fwd
+
+
+SOURCE_CHEST = None
+
+
+def push_weapon(out, rots, states, local, bind, chest):
+	"""Corpo largo: a arma das duas mãos fica à mesma distância da SUPERFÍCIE
+	do peito que na animação (não do centro). Num peitoral de Astartes, mais
+	grosso, ela ficava colada e a mão esquerda entrava na armadura para
+	alcançá-la: a mão direita (e a arma) avança, por IK, o quanto o peito
+	desta malha é mais fundo que o do corpo do jogo."""
+	global SOURCE_CHEST
+	if SOURCE_CHEST is None:
+		SOURCE_CHEST = chest_front(pp.read_pmd(sa.check_dae.to_bytes("pmd", open(REFERENCE, "rb").read())[1]))
+	src_depth, src_fwd = SOURCE_CHEST
+	tgt_depth, tgt_fwd = chest
+	ref = SOURCE_BIND or source_bind()
+	for f in range(len(out)):
+		w = grip_weight(states, f)
+		if w <= 0:
 			continue
-		pole /= np.linalg.norm(pole)
-		cos_a = (a * a + dist * dist - b * b) / (2 * a * dist)
-		E = S + u * a * cos_a + pole * a * np.sqrt(max(0.0, 1 - cos_a * cos_a))
-		H = S + u * dist
-		upper = turn_between(E0 - S, E - S)
-		rots[f, arm_l] = upper @ rots[f, arm_l]
-		fore_old = rots[f, FOREARM_L] @ local[HAND_L]
-		fore = turn_between(upper @ fore_old, H - E) @ upper
-		for c in sub:
-			if c == arm_l:
-				continue
-			if NAMES[c] == "forearm_L" or PARENTS[c] == FOREARM_L and c != HAND_L:
-				rots[f, c] = fore @ rots[f, c]
-		for c in sub:
-			if c != arm_l:
-				out[f, c, :3] = out[f, PARENTS[c], :3] + rots[f, PARENTS[c]] @ local[c]
-			out[f, c, 3:] = mat_to_quat(rots[f, c])
+		# Frente do peito neste quadro, na animação e na malha.
+		fs = quat_to_mat(states[f, CHEST, 3:]) @ ref[CHEST][1].T @ src_fwd
+		ft = rots[f, CHEST] @ bind[CHEST][1].T @ tgt_fwd
+		gap = np.dot(states[f, HAND_R, :3] - states[f, CHEST, :3], fs) - src_depth
+		now = np.dot(out[f, HAND_R, :3] - out[f, CHEST, :3], ft) - tgt_depth
+		push = w * (gap + CHEST_MARGIN - now)
+		if push > 0:
+			arm_ik(out, rots, local, f, ARM_R, NAMES.index("forearm_R"), HAND_R, out[f, HAND_R, :3] + push * ft)
+
+
+# Folga a mais entre a arma e o peitoral (unidades do corpo do jogo, 3,85 de
+# altura): as placas e as ombreiras não são lisas como o peito do corpo do jogo.
+CHEST_MARGIN = 1.0
+
+# Armadura pesada parada: o balanço da coluna, do peito, do pescoço, da cabeça
+# e do braço da arma nas animações Idle cai a esta fração (o quadril e as
+# pernas ficam como estão, para os pés não escorregarem).
+IDLE_SWAY = 0.5
+IDLE_DAMP = ("spine", "spine1", "chest", "neck", "head", "shoulder_R", "arm_R", "forearm_R", "hand_R", "shoulder_L")
+
+
+def damp_idle(states):
+	"""Aproxima a rotação de cada osso de IDLE_DAMP da média dele (corpo rígido)."""
+	for name in IDLE_DAMP:
+		b = NAMES.index(name)
+		q = states[:, b, 3:].copy()
+		q[np.einsum("ij,j->i", q, q[0]) < 0] *= -1
+		mean = q.mean(0)
+		mean /= np.linalg.norm(mean)
+		mix = mean + IDLE_SWAY * (q - mean)
+		states[:, b, 3:] = mix / np.linalg.norm(mix, axis=1, keepdims=True)
 
 
 # Braço esquerdo apontado para a frente (pistola: Berserker atirando enquanto
@@ -259,7 +343,7 @@ def aim_matrix():
 	return down @ yaw_matrix(-90.0)
 
 
-def retarget_psa(data, bind, root, untwist=False, aim_left=False):
+def retarget_psa(data, bind, root, untwist=False, aim_left=False, chest=None, idle=False):
 	"""Refaz as posições dos ossos de cada quadro (mesmo formato PSSA). Com
 	untwist (corpo largo), o tronco de lado (fuzil no ombro: 55 graus) volta
 	para perto da frente: de lado, um corpo largo parece estreito e o braço
@@ -271,6 +355,8 @@ def retarget_psa(data, bind, root, untwist=False, aim_left=False):
 	if nb != len(NAMES):
 		sys.exit("animação com %d ossos (o bípede tem %d)" % (nb, len(NAMES)))
 	states = np.frombuffer(data, "<f4", nb * nf * 7, off).reshape(nf, nb, 7).astype(np.float64)
+	if chest is not None and idle:
+		damp_idle(states)
 	out = states.copy()
 	rots = np.array([[quat_to_mat(states[f, b, 3:]) for b in range(nb)] for f in range(nf)])
 	if untwist:
@@ -313,7 +399,9 @@ def retarget_psa(data, bind, root, untwist=False, aim_left=False):
 				out[f, b, 1] += root[1]
 			else:
 				out[f, b, :3] = out[f, p, :3] + rots[f, p] @ local[b]
-	if untwist and not aim_left:
+	if (untwist or chest is not None) and not aim_left:
+		if chest is not None:
+			push_weapon(out, rots, states, local, bind, chest)
 		grip_left(out, rots, states, local)
 	result = bytearray(data)
 	result[off:off + nb * nf * 28] = out.astype("<f4").tobytes()
@@ -343,10 +431,11 @@ def target_name(mesh, rel):
 WALK_SWAP = {"biped/infantry/spearman/walk_relax_shield.dae": "biped/assault_rifle/relax/walk_1.dae"}
 
 
-def stride_rate(anim):
+def stride_rate(anim=None, data=None):
 	"""Quanto o pé de apoio corre para trás por segundo (a animação anda no
 	lugar): a velocidade em que ela não escorrega no chão."""
-	data = sa.psa_of(anim)
+	if data is None:
+		data = sa.psa_of(anim)
 	r = pp.Reader(data, 12)
 	r.string()
 	off = r.o + 12
@@ -356,7 +445,21 @@ def stride_rate(anim):
 	return sweep / (nf * frame)
 
 
-def convert_variant(mesh, bind, ratio, rel, done, written, bulk=False):
+TARGET_RATES = {}
+
+
+def moving_speed(speed, source, target):
+	"""speed de Walk/Run para a animação refeita. No motor a unidade anda
+	duração/(speed/100) por ciclo da animação: o ciclo precisa cobrir a passada,
+	senão o pé escorrega (passada longa demais) ou a perna gira em passinhos
+	(curta demais). Mantém a proporção passada/ciclo do variante original
+	(calibrado à mão): malha maior, passada maior, ciclo mais lento."""
+	if target not in TARGET_RATES:
+		TARGET_RATES[target] = stride_rate(data=open(os.path.join(MOD, "art", "animation", target + ".cached.psa"), "rb").read())
+	return "%g" % max(0.1, round(float(speed) * stride_rate(source) / TARGET_RATES[target], 1))
+
+
+def convert_variant(mesh, bind, ratio, rel, done, written, bulk=False, chest=None):
 	if rel in done:
 		return
 	done.add(rel)
@@ -365,26 +468,26 @@ def convert_variant(mesh, bind, ratio, rel, done, written, bulk=False):
 	parent = root.get("file")
 	if parent and sa.has_animations(parent):
 		parent = original_of(parent)
-		convert_variant(mesh, bind, ratio, parent, done, written, bulk)
+		convert_variant(mesh, bind, ratio, parent, done, written, bulk, chest)
 		root.set("file", target_name(mesh, parent))
 	for a in root.iter("animation"):
 		anim = a.get("file")
+		original = anim[:-len(AIM_SUFFIX)] if anim.endswith(AIM_SUFFIX) else anim
 		if bulk and anim in WALK_SWAP:
-			old = anim
 			anim = WALK_SWAP[anim]
-			if a.get("speed"):
-				a.set("speed", str(max(1, int(round(float(a.get("speed")) * stride_rate(anim) / stride_rate(old))))))
 		aim = anim.endswith(AIM_SUFFIX)
 		source = anim[:-len(AIM_SUFFIX)] if aim else anim
 		target = target_name(mesh, source[:-4] + "_aimL.dae" if aim else source)
+		# Pela origem (não pelo nome no variant): o mesmo arquivo serve a vários.
+		idle = "idle" in os.path.basename(source)
 		if target not in written:
 			out = os.path.join(MOD, "art", "animation", target + ".cached.psa")
 			os.makedirs(os.path.dirname(out), exist_ok=True)
-			open(out, "wb").write(retarget_psa(sa.psa_of(source), bind, ratio, bulk, aim))
+			open(out, "wb").write(retarget_psa(sa.psa_of(source), bind, ratio, bulk, aim, chest, idle))
 			written.add(target)
 		a.set("file", target)
 		if a.get("name", "").lower() in sa.MOVING and a.get("speed"):
-			a.set("speed", str(max(1, int(round(float(a.get("speed")) * ratio[0])))))
+			a.set("speed", moving_speed(a.get("speed"), original, target))
 	out = os.path.join(MOD, "art", "variants", target_name(mesh, rel))
 	os.makedirs(os.path.dirname(out), exist_ok=True)
 	header = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- %s (%s, malha %s): não edite à mão. -->\n" % (HEADER, rel, mesh)
@@ -403,7 +506,7 @@ def actors():
 
 def main():
 	only = set(sys.argv[1:])
-	binds, done_variants, written = {}, {}, {}
+	binds, done_variants, written, chests = {}, {}, {}, {}
 	changed = 0
 	for path, text, mesh_rel in actors():
 		if only and os.path.basename(path)[:-4] not in only:
@@ -416,6 +519,10 @@ def main():
 		mesh = os.path.splitext(os.path.basename(mesh_rel))[0]
 		ratio = root_map(bind)
 		bulk = bulky(bind)
+		heavy = bulk or mesh in HEAVY_ARMOR
+		if heavy and mesh_rel not in chests:
+			chests[mesh_rel] = chest_front(pp.pmd_of(os.path.join(MOD, "art", "meshes", mesh_rel)))
+		chest = chests.get(mesh_rel) if heavy else None
 		done = done_variants.setdefault(mesh, set())
 		w = written.setdefault(mesh, set())
 
@@ -426,7 +533,7 @@ def main():
 			original = original_of(rel)
 			if not sa.has_animations(original):
 				return m.group(0)
-			convert_variant(mesh, bind, ratio, original, done, w, bulk)
+			convert_variant(mesh, bind, ratio, original, done, w, bulk, chest)
 			return m.group(1) + target_name(mesh, original) + m.group(3)
 		new = re.sub(r'(<variant[^>]*file=")([^"]+)(")', swap, text)
 		if new != text:

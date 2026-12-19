@@ -1,0 +1,24 @@
+{
+	"genericName": "Ork Engineering",
+	"description": "Mekboyz build it quick, if not pretty.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/orks/17.png",
+	"researchTime": 30,
+	"tooltip": "Builders +25% build rate. Structures +25% self-construction rate.",
+	"modifications": [
+		{
+			"value": "Builder/Rate",
+			"multiply": 1.25,
+			"affects": "DowBuilder"
+		},
+		{
+			"value": "AutoBuildable/Rate",
+			"multiply": 1.25,
+			"affects": "Structure"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

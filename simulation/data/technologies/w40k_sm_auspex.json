@@ -1,0 +1,24 @@
+{
+	"genericName": "Auspex Scanners",
+	"description": "Handheld scanners reveal the foe long before he reveals himself.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/marines/16.png",
+	"researchTime": 30,
+	"tooltip": "Infantry and Vehicles +20% vision range.",
+	"modifications": [
+		{
+			"value": "Vision/Range",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Vision/Range",
+			"multiply": 1.2,
+			"affects": "Vehicle"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,19 @@
+{
+	"genericName": "Spirit Link",
+	"description": "The warrior's spirit stone guards against the Thirsting God.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/eldar/10.png",
+	"researchTime": 30,
+	"tooltip": "Infantry +8% health.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.08,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

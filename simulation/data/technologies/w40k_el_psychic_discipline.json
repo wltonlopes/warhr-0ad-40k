@@ -1,0 +1,19 @@
+{
+	"genericName": "Psychic Discipline",
+	"description": "Rune-guided meditation hones the seers' minds.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/eldar/00.png",
+	"researchTime": 30,
+	"tooltip": "Heroes +15% health.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.15,
+			"affects": "Hero"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -37,18 +37,11 @@
   </Identity>
   <Researcher>
     <Technologies datatype="tokens" replace="">
-      soldier_attack_ranged_01
-      soldier_attack_ranged_02
-      soldier_attack_ranged_03
-      soldier_attack_melee_01
-      soldier_attack_melee_02
-      soldier_attack_melee_03
-      soldier_resistance_hack_01
-      soldier_resistance_hack_02
-      soldier_resistance_hack_03
-      soldier_resistance_pierce_01
-      soldier_resistance_pierce_02
-      soldier_resistance_pierce_03
+      w40k_csm_corrupted_armour
+      w40k_csm_chaos_bolters
+      w40k_csm_mutation
+      w40k_dg_plague_armour
+      w40k_dg_toxic_weapons
     </Technologies>
   </Researcher>
   <Trainer disable=""/>

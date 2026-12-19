@@ -1,0 +1,19 @@
+{
+	"genericName": "Recon Equipment",
+	"description": "Magnoculars and scouting gear for every squad.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/imperial/05.png",
+	"researchTime": 30,
+	"tooltip": "Infantry +25% vision range.",
+	"modifications": [
+		{
+			"value": "Vision/Range",
+			"multiply": 1.25,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

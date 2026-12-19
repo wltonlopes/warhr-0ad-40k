@@ -1,0 +1,48 @@
+{
+	"genericName": "Artillery Doctrine (Fire Support)",
+	"description": "Massed guns, as the Tactica Imperium demands.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/imperial/35.png",
+	"researchTime": 55,
+	"tooltip": "Structures +15% ranged damage, +10% range.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.15,
+			"affects": "Structure"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.15,
+			"affects": "Structure"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.15,
+			"affects": "Structure"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Fire",
+			"multiply": 1.15,
+			"affects": "Structure"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Poison",
+			"multiply": 1.15,
+			"affects": "Structure"
+		},
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.1,
+			"affects": "Structure"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_city"
+	},
+	"requirementsTooltip": "Requires Tier 3."
+}

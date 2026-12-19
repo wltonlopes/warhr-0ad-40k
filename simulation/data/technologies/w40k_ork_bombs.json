@@ -1,0 +1,19 @@
+{
+	"genericName": "Bombs and Explosives",
+	"description": "Stikkbombz for everyone!",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/orks/06.png",
+	"researchTime": 30,
+	"tooltip": "Infantry +20% crush ranged damage.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,24 @@
+{
+	"genericName": "Wraithbone Architecture",
+	"description": "Bonesingers sing structures into being.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/eldar/05.png",
+	"researchTime": 30,
+	"tooltip": "Structures +25% self-construction rate. Builders +20% build rate.",
+	"modifications": [
+		{
+			"value": "AutoBuildable/Rate",
+			"multiply": 1.25,
+			"affects": "Structure"
+		},
+		{
+			"value": "Builder/Rate",
+			"multiply": 1.2,
+			"affects": "DowBuilder"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

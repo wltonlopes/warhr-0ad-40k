@@ -1,0 +1,24 @@
+{
+	"genericName": "Corrupted Power Armour",
+	"description": "Armour fused with the Warp, ten thousand years old.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/chaos/12.png",
+	"researchTime": 30,
+	"tooltip": "Infantry +1 hack armour, +1 pierce armour.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Hack",
+			"add": 1,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 1,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

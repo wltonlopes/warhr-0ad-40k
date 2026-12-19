@@ -1,0 +1,24 @@
+{
+	"genericName": "Grenades (Krak/Frag)",
+	"description": "Frag against infantry, krak against armour.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/imperial/03.png",
+	"researchTime": 30,
+	"tooltip": "Infantry +20% crush ranged damage, +20% hack ranged damage.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.2,
+			"affects": "Infantry"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

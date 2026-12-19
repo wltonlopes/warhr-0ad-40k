@@ -1,0 +1,19 @@
+{
+	"genericName": "Trenches and Defence Lines",
+	"description": "Dig in. The Emperor protects those who dig.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/imperial/18.png",
+	"researchTime": 30,
+	"tooltip": "Structures +2 pierce armour.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 2,
+			"affects": "Structure"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

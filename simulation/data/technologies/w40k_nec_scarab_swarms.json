@@ -1,0 +1,29 @@
+{
+	"genericName": "Scarab Swarms",
+	"description": "Canoptek scarabs raise the tomb structures.",
+	"cost": {
+		"requisition": 150,
+		"energy": 50
+	},
+	"icon": "w40k/necron/04.png",
+	"researchTime": 30,
+	"tooltip": "Builders and Drones +25% build rate. Structures +25% self-construction rate.",
+	"modifications": [
+		{
+			"value": "Builder/Rate",
+			"multiply": 1.25,
+			"affects": "DowBuilder"
+		},
+		{
+			"value": "Builder/Rate",
+			"multiply": 1.25,
+			"affects": "Drone"
+		},
+		{
+			"value": "AutoBuildable/Rate",
+			"multiply": 1.25,
+			"affects": "Structure"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -37,6 +37,13 @@
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>
   </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      w40k_tau_battlesuit_systems
+      w40k_tau_battlesuit_upgrades
+      w40k_tau_heavy_battlesuits
+    </Technologies>
+  </Researcher>
   <Trainer disable=""/>
   <Population>
     <Bonus>20</Bonus>

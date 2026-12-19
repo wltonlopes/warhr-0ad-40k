@@ -1,0 +1,33 @@
+{
+	"genericName": "Tactical Planning",
+	"description": "Officers plan firing lanes and fields of fire.",
+	"cost": {
+		"requisition": 400,
+		"energy": 250
+	},
+	"icon": "w40k/imperial/08.png",
+	"researchTime": 55,
+	"tooltip": "Infantry and Vehicles +6% range.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.06,
+			"affects": "Infantry"
+		},
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.06,
+			"affects": "Vehicle"
+		},
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.06,
+			"affects": "VehicleTurret"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml",
+	"requirements": {
+		"tech": "phase_city"
+	},
+	"requirementsTooltip": "Requires Tier 3."
+}

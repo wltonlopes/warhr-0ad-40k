@@ -47,6 +47,9 @@
       phase_town_{civ}
       phase_city_{civ}
       unlock_shared_los
+      w40k_csm_warp_reactors
+      w40k_csm_dark_rituals
+      w40k_wb_scriptures
     </Technologies>
   </Researcher>
   <Trainer>

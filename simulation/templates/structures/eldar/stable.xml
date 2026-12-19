@@ -36,7 +36,13 @@
     <Requirements disable=""/>
   </Identity>
   <Researcher>
-    <Technologies datatype="tokens" replace=""/>
+    <Technologies datatype="tokens" replace="">
+      w40k_el_antigrav
+      w40k_el_levitation_engines
+      w40k_el_manoeuvrability
+      w40k_el_high_velocity
+      w40k_el_heavy_grav
+    </Technologies>
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">

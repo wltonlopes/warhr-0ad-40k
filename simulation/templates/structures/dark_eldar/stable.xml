@@ -36,7 +36,12 @@
     <Requirements disable=""/>
   </Identity>
   <Researcher>
-    <Technologies datatype="tokens" replace=""/>
+    <Technologies datatype="tokens" replace="">
+      w40k_de_pain_engines
+      w40k_de_pain_amplification
+      w40k_de_torture_engines
+      w40k_de_cloaking_fields
+    </Technologies>
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">
