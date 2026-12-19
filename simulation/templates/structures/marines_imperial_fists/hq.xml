@@ -3,7 +3,7 @@
 <!-- Fortaleza (hq) -->
 <Entity parent="structures/rome/civil_centre">
   <Cost>
-    <BuildTime>150</BuildTime>
+    <BuildTime>120</BuildTime>
     <Resources replace="">
       <requisition>1200</requisition>
       <energy>400</energy>
@@ -20,7 +20,7 @@
     <Max>7000</Max>
   </Health>
   <AutoBuildable>
-    <Rate>0.3</Rate>
+    <Rate>1.6</Rate>
   </AutoBuildable>
   <BuildRestrictions>
     <Territory>own neutral</Territory>
@@ -32,7 +32,7 @@
     <SpecificName>Imperial Fists</SpecificName>
     <Tooltip>Quartel-General: treina o construtor, o esquadrão básico e o herói; pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
     <Icon>structures/marines/marines_stronghold.png</Icon>
-    <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowHq</Classes>
+    <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowSummoned DowHq</Classes>
     <Requirements disable=""/>
   </Identity>
   <ResourceTrickle>
@@ -64,6 +64,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/marines_imperial_fists/hq.xml</Actor>
-    <FoundationActor>structures/fndn_7x7.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_7x7.xml</FoundationActor>
   </VisualActor>
 </Entity>

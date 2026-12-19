@@ -3,7 +3,7 @@
 <!-- Relé Orbital (arsenal) -->
 <Entity parent="structures/rome/arsenal">
   <Cost>
-    <BuildTime>60</BuildTime>
+    <BuildTime>48</BuildTime>
     <Resources replace="">
       <requisition>300</requisition>
       <energy>150</energy>
@@ -20,7 +20,7 @@
     <Max>2600</Max>
   </Health>
   <AutoBuildable>
-    <Rate>0.3</Rate>
+    <Rate>1.6</Rate>
   </AutoBuildable>
   <BuildRestrictions>
     <Territory>own neutral</Territory>
@@ -32,7 +32,7 @@
     <SpecificName>Space Marines</SpecificName>
     <Tooltip>Estrutura de nível: exigida pelo Nível 3. Libera o poder especial da facção (Nível 3).</Tooltip>
     <Icon>structures/marines/marines_orbtal_relay.png</Icon>
-    <Classes datatype="tokens">DowTierBuilding DowArsenal</Classes>
+    <Classes datatype="tokens">DowTierBuilding DowSummoned DowArsenal</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>
@@ -55,6 +55,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/marines/arsenal.xml</Actor>
-    <FoundationActor>structures/fndn_4x4.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_4x4.xml</FoundationActor>
   </VisualActor>
 </Entity>

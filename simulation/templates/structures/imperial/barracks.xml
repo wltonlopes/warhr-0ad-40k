@@ -64,6 +64,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/imperial/barracks.xml</Actor>
-    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
   </VisualActor>
 </Entity>

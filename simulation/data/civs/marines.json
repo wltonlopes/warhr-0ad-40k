@@ -45,6 +45,11 @@
 			"Name": "Assalto Orbital",
 			"History": "",
 			"Description": "Cápsulas de desembarque com esquadras táticas e o Bombardeio Orbital."
+		},
+		{
+			"Name": "Desembarque de Estruturas",
+			"History": "",
+			"Description": "As estruturas descem do espaço em cápsulas e se montam sozinhas, supervisionadas pelos Tecnomarines."
 		}
 	],
 	"WallSets": [],

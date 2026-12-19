@@ -20,11 +20,11 @@
         </Specialist>
       </Bonuses>
       <Projectile>
-        <ActorName>props/units/weapons/ammo/gauss_bolt.xml</ActorName>
-        <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
+        <ActorName>props/units/weapons/ammo/gauss_bolt_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/gauss_impact.xml</ImpactActorName>
         <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
-        <Speed>280</Speed>
-        <Spread>1.4</Spread>
+        <Speed>320</Speed>
+        <Spread>1.0</Spread>
         <Gravity>9.81</Gravity>
         <FriendlyFire>false</FriendlyFire>
         <LaunchPoint y="2.2"/>

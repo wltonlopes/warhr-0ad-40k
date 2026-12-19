@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/laser_fx.py (gen_dow.py): mude lá e rode de novo. -->
+<!-- Brilho em volta do feixe (las_bolt_heavy): fica para trás enquanto o disparo avança. -->
+<particles>
+    <texture>art/textures/particles/tracer_glow.png</texture>
+    <blend mode="add"/>
+    <constant name="emissionrate" value="160"/>
+    <uniform name="lifetime" min="0.05" max="0.10"/>
+    <uniform name="size" min="1.60" max="2.20"/>
+    <constant name="size.growthRate" value="-9.0"/>
+    <constant name="color.r" value="1.00"/>
+    <constant name="color.g" value="0.16"/>
+    <constant name="color.b" value="0.08"/>
+</particles>

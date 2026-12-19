@@ -539,6 +539,12 @@ def main():
 		variant("biped/harlequin/%s.xml" % stance, stance, rows + melee_h + ranged_h + promo,
 			"Arlequim: pistola numa mão, espera saltitante, caminhada aos pulinhos, corrida acrobática, tiro de duelista e tiro com pirueta.")
 
+	# Tecnomarine (Space Marines): supervisiona a montagem das estruturas que
+	# descem em cápsulas com a animação de promoção do jogo base (arma erguida,
+	# em loop), no lugar da marreta; o bolter continua na mão.
+	variant("biped/techmarine/build.xml", "Build", [A("Build", "biped/infantry/promotion.dae", 80, event="0.5")],
+		"Tecnomarine constrói com a animação de promoção (arma erguida), sem a marreta.")
+
 	tau_main(promo)
 	jet_main(promo)
 

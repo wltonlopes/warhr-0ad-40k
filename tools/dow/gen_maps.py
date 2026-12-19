@@ -45,7 +45,6 @@ DECOR = {
 	"wreck_tank": ("vehicle/imperial/leman_russ.xml", "leman_russ", "Carcaça de Leman Russ", (90, 85, 75)),
 	"wreck_chimera": ("vehicle/imperial/chimera.xml", "chimera", "Carcaça de Chimera", (90, 85, 75)),
 	"wreck_valkyrie": ("vehicle/imperial/valkyrie.xml", "valkyrie", "Valkyrie abatida", (90, 85, 75)),
-	"wreck_carriage": ("vehicle/chaos/chaos_carriage.xml", "chaos_carriage", "Carruagem profana destruída", (110, 60, 60)),
 	"cathedral": ("structures/imperial/cathedral.xml", "imperial_cathedral", "Catedral em ruínas", (120, 110, 95)),
 	"cathedral_colossal": ("structures/imperial/cathedral_colossal.xml", "imperial_cathedral_colossal", "Basílica colossal", (120, 110, 95)),
 	"imperial_reactor": ("structures/imperial/reactor.xml", "imperial_reactor", "Reator abandonado", (100, 100, 90)),
@@ -241,7 +240,7 @@ MAPS = [
 		theme=dict(relief=[10, 6], mountains=[1, 14, 24], craters=[60, 160], lakes=[2, 3.0, "dirt_burned"],
 			forests=dict(trees=["gaia/tree/cedar_atlas_4_dead", "gaia/tree/elm_dead"], count=[2, 8], size=10, gap=16),
 			decor=[dict(t=W + "chaos_monument", count=[3, 9], avoidPlayer=26), dict(t=W + "chaos_warp_gate", count=[1, 3], avoidPlayer=34, gap=24),
-				dict(t=W + "wreck_carriage", count=[2, 6]), dict(t=W + "wreck_tank", count=[2, 6]),
+				dict(t=W + "wreck_tank", count=[4, 10]),
 				dict(t="actor|particle/flame_firepit_1.xml", count=[8, 24], where="crater"), dict(t=SMOKE, count=[6, 18], where="crater"),
 				dict(t="actor|geology/stone_desert_badlands_furrowed.xml", count=[20, 80], group=[1, 3])])),
 	# Planta fixa (tools/dow/gen_hive.py, maps/random/w40k/hive_city.js), não usa world.js.

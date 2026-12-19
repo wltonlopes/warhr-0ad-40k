@@ -3,7 +3,7 @@
 <!-- Artefato Sagrado (fortress) -->
 <Entity parent="structures/rome/fortress">
   <Cost>
-    <BuildTime>80</BuildTime>
+    <BuildTime>64</BuildTime>
     <Resources replace="">
       <requisition>350</requisition>
       <energy>200</energy>
@@ -20,7 +20,7 @@
     <Max>6000</Max>
   </Health>
   <AutoBuildable>
-    <Rate>0.3</Rate>
+    <Rate>1.6</Rate>
   </AutoBuildable>
   <BuildRestrictions>
     <Territory>own neutral</Territory>
@@ -32,7 +32,7 @@
     <SpecificName>Blood Angels</SpecificName>
     <Tooltip>Santuário da Eclesiarquia (Nível 2): treina as Irmãs de Batalha e as Serafins e as chama em cápsulas (poder especial).</Tooltip>
     <Icon>structures/marines/marines_sacret_arctefact.png</Icon>
-    <Classes datatype="tokens">DowFortress</Classes>
+    <Classes datatype="tokens">DowSummoned DowFortress</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>
@@ -92,7 +92,7 @@
   <AirSupportProvider>
     <drop_pod>
       <Cooldown>150</Cooldown>
-      <Template>special/imperial/drop_pod</Template>
+      <Template>special/marines/drop_pod</Template>
       <Battalion datatype="tokens">units/marines_blood_angels/squad_sisters units/marines_blood_angels/squad_seraphim</Battalion>
       <RequiredTechnology>phase_town</RequiredTechnology>
       <Name>Reforços da Eclesiarquia</Name>
@@ -104,6 +104,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/marines_blood_angels/fortress.xml</Actor>
-    <FoundationActor>structures/fndn_4x4.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_4x4.xml</FoundationActor>
   </VisualActor>
 </Entity>

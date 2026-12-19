@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Tecnomarine: Ergue e repara as estruturas do Capítulo. -->
+<!-- Tecnomarine: Chama do espaço as estruturas do Capítulo em cápsulas de desembarque, supervisiona a montagem (acelera a obra) e as repara. -->
 <Entity parent="template_unit_support_civilian">
   <Attack replace="">
     <Ranged>
@@ -59,7 +59,7 @@
     <Civ>marines_space_wolves</Civ>
     <GenericName>Tecnomarine</GenericName>
     <SpecificName>Space Wolves</SpecificName>
-    <Tooltip>Ergue e repara as estruturas do Capítulo.</Tooltip>
+    <Tooltip>Chama do espaço as estruturas do Capítulo em cápsulas de desembarque, supervisiona a montagem (acelera a obra) e as repara.</Tooltip>
     <Icon>w40k/imperium/intercessor.png</Icon>
     <Classes datatype="tokens">Worker DowBuilder</Classes>
   </Identity>
@@ -96,6 +96,6 @@
   </Vision>
   <ResourceGatherer disable=""/>
   <VisualActor>
-    <Actor>units/chapters/space_wolves/tactical.xml</Actor>
+    <Actor>units/chapters/space_wolves/techmarine.xml</Actor>
   </VisualActor>
 </Entity>

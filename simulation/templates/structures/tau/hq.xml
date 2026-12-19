@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="41.0" depth="33.2"/>
-    <Height>25.7</Height>
+    <Square width="37.0" depth="25.3"/>
+    <Height>19.4</Height>
   </Footprint>
   <Obstruction>
-    <Static width="39.0" depth="31.2"/>
+    <Static width="35.0" depth="23.3"/>
   </Obstruction>
   <Health>
     <Max>5000</Max>
@@ -31,7 +31,7 @@
     <GenericName>Quartel-General do Quadro</GenericName>
     <SpecificName>Império Tau</SpecificName>
     <Tooltip>Quartel-General do Quadro: treina o Drone Construtor, a Equipe de Fogo e os Vespid (Nível 2); pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
-    <Icon>structures/tau/tau_civil_centre.png</Icon>
+    <Icon>structures/tau/tau_cadre_hq.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowHq</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -60,10 +60,10 @@
     <Bonus>40</Bonus>
   </Population>
   <StatusBars>
-    <HeightOffset>28.7</HeightOffset>
+    <HeightOffset>22.4</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/tau/hq.xml</Actor>
-    <FoundationActor>structures/fndn_8x8.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_7x7.xml</FoundationActor>
   </VisualActor>
 </Entity>

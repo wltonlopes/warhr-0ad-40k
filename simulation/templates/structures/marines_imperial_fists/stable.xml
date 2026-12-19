@@ -3,7 +3,7 @@
 <!-- Culto da Máquina (stable) -->
 <Entity parent="structures/rome/stable">
   <Cost>
-    <BuildTime>60</BuildTime>
+    <BuildTime>48</BuildTime>
     <Resources replace="">
       <requisition>250</requisition>
       <energy>100</energy>
@@ -20,7 +20,7 @@
     <Max>3919</Max>
   </Health>
   <AutoBuildable>
-    <Rate>0.3</Rate>
+    <Rate>1.6</Rate>
   </AutoBuildable>
   <BuildRestrictions>
     <Territory>own neutral</Territory>
@@ -32,7 +32,7 @@
     <SpecificName>Imperial Fists</SpecificName>
     <Tooltip>Treina veículos e andadores.</Tooltip>
     <Icon>structures/marines/marines_machine_cult.png</Icon>
-    <Classes datatype="tokens">DowStable</Classes>
+    <Classes datatype="tokens">DowSummoned DowStable</Classes>
     <Requirements disable=""/>
   </Identity>
   <Researcher>
@@ -54,6 +54,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/marines_imperial_fists/stable.xml</Actor>
-    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
   </VisualActor>
 </Entity>

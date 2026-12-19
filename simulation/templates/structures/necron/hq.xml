@@ -64,6 +64,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/necron/hq.xml</Actor>
-    <FoundationActor>structures/fndn_8x8.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_8x8.xml</FoundationActor>
   </VisualActor>
 </Entity>

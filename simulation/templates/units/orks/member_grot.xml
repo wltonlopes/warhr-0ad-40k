@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reforço do esquadrão de construtores: Gretchin Construtor. -->
+<Entity parent="dow_member|units/orks/grot">
+  <Cost>
+    <Population>0</Population>
+    <BuildTime>6</BuildTime>
+    <Resources replace="">
+      <requisition>20</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <GenericName>Gretchin Construtor</GenericName>
+    <Tooltip>Reforço: mais um construtor para o esquadrão selecionado.</Tooltip>
+    <SelectionGroupName>units/orks/builder</SelectionGroupName>
+  </Identity>
+</Entity>

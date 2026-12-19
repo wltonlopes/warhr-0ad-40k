@@ -55,6 +55,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/chaos_thousand_sons/stable.xml</Actor>
-    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
   </VisualActor>
 </Entity>

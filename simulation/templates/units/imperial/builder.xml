@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Tecnossacerdote: Sacerdote do Deus-Máquina: ergue e repara as obras da Guarda. -->
+<!-- Tecnossacerdote: Sacerdote do Deus-Máquina: ergue as obras da Guarda a partir dos contêineres STC que descem do espaço, e repara os veículos. -->
 <Entity parent="template_unit_support_civilian">
   <Attack replace="">
     <Ranged>
@@ -14,10 +14,10 @@
       <RepeatTime>1000</RepeatTime>
       <Projectile>
         <ActorName>props/units/weapons/ammo/las_bolt.xml</ActorName>
-        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ImpactActorName>props/units/weapons/ammo/las_impact.xml</ImpactActorName>
         <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
-        <Speed>260</Speed>
-        <Spread>1.8</Spread>
+        <Speed>300</Speed>
+        <Spread>1.6</Spread>
         <Gravity>9.81</Gravity>
         <FriendlyFire>false</FriendlyFire>
         <LaunchPoint y="2.2"/>
@@ -58,7 +58,7 @@
     <GenericName>Tecnossacerdote</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
     <Phenotype datatype="tokens">male female</Phenotype>
-    <Tooltip>Sacerdote do Deus-Máquina: ergue e repara as obras da Guarda.</Tooltip>
+    <Tooltip>Sacerdote do Deus-Máquina: ergue as obras da Guarda a partir dos contêineres STC que descem do espaço, e repara os veículos.</Tooltip>
     <Icon>w40k/astra_inf/enginseer.png</Icon>
     <Classes datatype="tokens">Worker DowBuilder</Classes>
   </Identity>

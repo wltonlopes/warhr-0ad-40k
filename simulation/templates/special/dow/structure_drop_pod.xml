@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cápsula de construção (modelo Tripo do usuário) que traz uma estrutura dos Space Marines (e capítulos) do espaço:
+     criada por simulation/components/ZZ_DowSummon.js quando a planta começa,
+     cai sobre ela (missão avulsa do ReinforcementDelivery, sem batalhão),
+     pousa com o impacto (só fere inimigos) e fica ali até a estrutura ficar
+     pronta ou a planta ser destruída. Não é gerado: edite aqui. -->
+<Entity parent="special/imperial/drop_pod">
+  <Identity>
+    <Civ>marines</Civ>
+    <GenericName>Cápsula de Estrutura</GenericName>
+  </Identity>
+  <ReinforcementDelivery>
+    <DeployTime>0.5</DeployTime>
+    <LingerTime>3600</LingerTime>
+    <ExitDistance>0</ExitDistance>
+    <Descent>
+      <StartHeight>260</StartHeight>
+      <FallSpeed>110</FallSpeed>
+      <BrakeHeight>50</BrakeHeight>
+      <BrakeSpeed>8</BrakeSpeed>
+    </Descent>
+    <Impact>
+      <Damage replace="">
+        <Crush>25</Crush>
+      </Damage>
+      <Radius>7</Radius>
+      <FriendlyFire>false</FriendlyFire>
+    </Impact>
+  </ReinforcementDelivery>
+  <VisualActor>
+    <Actor>props/special/marines_builder_pod.xml</Actor>
+  </VisualActor>
+</Entity>

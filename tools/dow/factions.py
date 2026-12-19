@@ -24,11 +24,13 @@ em MODELS e rode tools/dow/sync_art.py e tools/dow/gen_dow.py.
 # ------------------------------------------------------------------ armas
 AMMO = "props/units/weapons/ammo/"
 PROJ = {
-	"las": (AMMO + "las_bolt.xml", AMMO + "bullet_impact.xml", 260, 1.8),
-	"las_heavy": (AMMO + "las_bolt.xml", AMMO + "heavy_impact.xml", 300, 1.2),
-	"pulse": (AMMO + "pulse_bolt.xml", AMMO + "bullet_impact.xml", 320, 1.4),
-	"pulse_heavy": (AMMO + "pulse_bolt.xml", AMMO + "heavy_impact.xml", 360, 1.0),
-	"gauss": (AMMO + "gauss_bolt.xml", AMMO + "heavy_impact.xml", 280, 1.4),
+	# Feixes de laser (tools/dow/laser_fx.py): vermelho, azul (pulso Tau) e verde (gauss).
+	"las": (AMMO + "las_bolt.xml", AMMO + "las_impact.xml", 300, 1.6),
+	"las_heavy": (AMMO + "las_bolt_heavy.xml", AMMO + "las_impact.xml", 340, 1.0),
+	"pulse": (AMMO + "pulse_bolt.xml", AMMO + "pulse_impact.xml", 320, 1.4),
+	"pulse_heavy": (AMMO + "pulse_bolt_heavy.xml", AMMO + "pulse_impact.xml", 360, 1.0),
+	"gauss": (AMMO + "gauss_bolt.xml", AMMO + "gauss_impact.xml", 300, 1.4),
+	"gauss_heavy": (AMMO + "gauss_bolt_heavy.xml", AMMO + "gauss_impact.xml", 320, 1.0),
 	"bolt": (AMMO + "tracer_heavy.xml", AMMO + "bullet_impact.xml", 260, 1.6),
 	"rifle": (AMMO + "tracer_rifle.xml", AMMO + "bullet_impact.xml", 260, 2.4),
 	"heavy": (AMMO + "tracer_heavy.xml", AMMO + "heavy_impact.xml", 280, 2.2),
@@ -125,7 +127,6 @@ TRIPO = {
 	"units/w40k/chaos/daemon.xml", "units/w40k/chaos/daemon_prince.xml", "units/w40k/chaos/defiler.xml",
 	"units/w40k/chaos/havoc.xml", "units/w40k/chaos/possessed.xml", "units/w40k/chaos/horror.xml", "units/w40k/chaos/obliterator.xml",
 	"units/w40k/chaos/lord.xml", "units/w40k/chaos/sorcerer.xml", "units/w40k/eldar/swooping_hawk.xml", "units/w40k/eldar/warp_spider.xml",
-	"units/w40k/dark_eldar/chaos_carriage.xml",
 	"units/w40k/dark_eldar/slave.xml", "units/w40k/dark_eldar/kabalite.xml", "units/w40k/dark_eldar/wych.xml",
 	"units/w40k/dark_eldar/archon.xml", "units/w40k/dark_eldar/haemonculus.xml", "units/w40k/dark_eldar/scourge.xml",
 	# Lote 6: comissário, tecnossacerdote, cultista, fuzileiro do Caos, guerreiro,
@@ -148,11 +149,12 @@ FACTIONS["imperial"] = dict(
 	name="Guarda Imperial", group="Imperium", emblem="imperial.png", kit="imperial", mode="build",
 	history="O Astra Militarum: bilhões de soldados, regimentos de mundos inteiros e blindados aos milhares. Cádia e Krieg mandam os seus melhores para a linha.",
 	bonuses=[("Pelotões Numerosos", "Esquadrões baratos que crescem até dez guardas."),
-		("A Frota Imperial", "Cápsulas de desembarque e o Bombardeio Orbital.")],
+		("A Frota Imperial", "Cápsulas de desembarque e o Bombardeio Orbital."),
+		("Padrões STC", "Cada obra recebe do espaço um contêiner STC com o núcleo de dados; os Tecnossacerdotes a erguem a partir dele.")],
 	ai=["Regimento de Cádia", "Death Korps de Krieg", "Catachan", "Valhalla", "Mordian", "Tallarn"],
 	units=dict(
 		engineer=U("Tecnossacerdote", "units/w40k/imperial/techpriest.xml", "astra_inf/enginseer.png", 240, A_MED, 9.0,
-			R("Pistola", 40, 1000, Pierce=6), desc="Sacerdote do Deus-Máquina: ergue e repara as obras da Guarda."),
+			R("Pistola", 40, 1000, Pierce=6), desc="Sacerdote do Deus-Máquina: ergue as obras da Guarda a partir dos contêineres STC que descem do espaço, e repara os veículos."),
 		cadian=U("Guarda de Cádia", "units/w40k/imperial/cadian.xml", "astra_inf/r0c0.png", 120, A_GUARD, 9.5,
 			R("Fuzil laser", 65, 1300, Pierce=9), M("Baioneta", 1000, Hack=8)),
 		cadian_gl=U("Guarda com Lança-granadas", "units/w40k/imperial/cadian.xml", "astra_inf/r0c2.png", 120, A_GUARD, 9.5,
@@ -240,14 +242,15 @@ FACTIONS["imperial"] = dict(
 
 # ======================================================================= #
 FACTIONS["marines"] = dict(
-	name="Space Marines", group="Imperium", emblem="ultramarines.png", kit="imperial", mode="build",
+	name="Space Marines", group="Imperium", emblem="ultramarines.png", kit="imperial", mode="orbital",
 	history="Os Anjos da Morte do Imperador: super-soldados em armadura energizada, poucos e devastadores. Chegam do céu em cápsulas e não conhecem o medo.",
 	bonuses=[("E Eles Não Conhecerão o Medo", "Esquadrões pequenos e muito resistentes; a moral quase não quebra."),
-		("Assalto Orbital", "Cápsulas de desembarque com esquadras táticas e o Bombardeio Orbital.")],
+		("Assalto Orbital", "Cápsulas de desembarque com esquadras táticas e o Bombardeio Orbital."),
+		("Desembarque de Estruturas", "As estruturas descem do espaço em cápsulas e se montam sozinhas, supervisionadas pelos Tecnomarines.")],
 	ai=["Ultramarines", "Blood Angels", "Salamanders", "Dark Angels", "Space Wolves", "Imperial Fists"],
 	units=dict(
-		techmarine=U("Tecnomarine", "units/w40k/marines/tactical.xml", "imperium/intercessor.png", 520, A_MARINE, 10.0,
-			R("Pistola bolter", 45, 900, ammo="bolt", snd="bolt", Pierce=18), desc="Ergue e repara as estruturas do Capítulo."),
+		techmarine=U("Tecnomarine", "units/tripo/marines/techmarine.xml", "imperium/intercessor.png", 520, A_MARINE, 10.0,
+			R("Pistola bolter", 45, 900, ammo="bolt", snd="bolt", Pierce=18), desc="Chama do espaço as estruturas do Capítulo em cápsulas de desembarque, supervisiona a montagem (acelera a obra) e as repara."),
 		tactical=U("Fuzileiro Tático", "units/w40k/marines/tactical.xml", "ultramarines/r0c0.png", 420, A_MARINE, 10.5,
 			R("Bolter", 70, 800, ammo="bolt", snd="bolt", Pierce=20, Crush=5), M("Coronhada", 1000, Hack=18, Crush=8)),
 		tactical_flamer=U("Fuzileiro com Lança-chamas", "units/w40k/marines/flamer.xml", "ultramarines/r1c0.png", 440, A_MARINE, 10.0,
@@ -284,7 +287,7 @@ FACTIONS["marines"] = dict(
 			R("Bolter pesado e multimelta", 70, 600, ammo="heavy", snd="bolt", Pierce=14, Crush=4), kind="vehicle",
 			desc="Veículo antigravitacional de ataque rápido: bolter pesado contra infantaria."),
 		land_raider=U("Land Raider", "vehicle/marines/land_raider.xml", "units/marines/land_raider.png", 4200, (34, 34, 16), 8.0,
-			R("Canhões laser gêmeos", 95, 2200, ammo="cannon", snd="cannon", splash=(3, {"Crush": 20}), vs=AT, Pierce=60, Crush=50),
+			R("Canhões laser gêmeos", 95, 2200, ammo="las_heavy", snd="rail", splash=(3, {"Crush": 20}), vs=AT, Pierce=60, Crush=50),
 			kind="vehicle", desc="O tanque mais pesado do Capítulo: canhões laser gêmeos e uma blindagem quase impenetrável."),
 		# Crânio servidor (modelo Tripo do usuário, servitor_and_drone_weapon.zip):
 		# acompanha as esquadras táticas e de escoteiros, ou é treinado sozinho.
@@ -317,14 +320,14 @@ FACTIONS["marines"] = dict(
 		librarian=dict(cost=(280, 100), at="barracks", tier=2)),
 	relic=dict(),
 	builder="techmarine",
-	powers=dict(barracks=[("drop_pod", 150, "special/imperial/drop_pod", "Cápsula de Desembarque",
+	powers=dict(barracks=[("drop_pod", 150, "special/marines/drop_pod", "Cápsula de Desembarque",
 		"Uma cápsula cai no ponto escolhido e libera uma esquadra tática.", ["squad_tactical", "squad_assault"])],
 		armory=[("special_1", 160, "special/dow/powers/marines_lance_battery", "Baterias de Lança",
 		"A barca de batalha do Capítulo dispara as baterias de lança: poucos impactos azuis, quase verticais e devastadores sobre a área.",
 		None, "orbital_saturation", "lance_battery")],
 		arsenal=[("orbital_laser", 240, "special/orbital_laser", "Bombardeio Orbital",
 		"A barca de batalha do Capítulo dispara contra o ponto escolhido.", None)],
-		fortress=[("drop_pod", 150, "special/imperial/drop_pod", "Reforços da Eclesiarquia",
+		fortress=[("drop_pod", 150, "special/marines/drop_pod", "Reforços da Eclesiarquia",
 		"Uma cápsula da Eclesiarquia cai no ponto escolhido com Irmãs de Batalha ou Serafins.", ["squad_sisters", "squad_seraphim"])]),
 	names=dict(hq="Fortaleza", barracks="Capela-Quartel", generator="Reator de Plasma", thermo="Reator Avançado",
 		armory="Armaria", stable="Culto da Máquina", arsenal="Relé Orbital", turret="Torre de Bólter Pesado",
@@ -403,6 +406,9 @@ FACTIONS["orks"] = dict(
 		weapon=(("Big shootas e rokkits", 22, 30, 70, 1100, "Human Vehicle"), "ROCKET", dict(splash=(4, 6, 14))))),
 	relic=dict(),
 	builder="grot",
+	# Os Gretchins vêm em esquadrões de três (pedido do usuário): somados,
+	# constroem e atiram como o Gretchin avulso de antes (gen_dow).
+	builder_squad=3, builder_hp=0.5, builder_squad_name="Gretchins Construtores",
 	powers=dict(banner=[("special_1", 200, "special/dow/powers/orks_fighta_bommer", "Ataque dos Bommerz",
 		"Um Fighta-Bommer vem da direção do estandarte e despeja um tapete de bombas sobre o alvo.", None, "strategic_bomber", "bommerz", 12, 70)],
 		armory=[("special_1", 170, "special/dow/powers/orks_scrap_meteor", "Chuva de Sucata",
@@ -462,7 +468,7 @@ FACTIONS["eldar"] = dict(
 			desc="Salta pela Disformidade com o gerador nas costas e tece redes monofilamento com o fiandeiro da morte.",
 			jet=J("warp", "rifle", (2.9, 0.9, 0.35))),
 		swooping_hawk=U("Gavião Planador", "units/w40k/eldar/swooping_hawk.xml", "units/eldar/eldar_swooping_hawk_t.png", 200, A_LIGHT, 15.0,
-			R("Lasblaster", 60, 500, ammo="rifle", snd="splinter", Pierce=10), M("Coronhada", 900, Hack=8),
+			R("Lasblaster", 60, 500, ammo="las", snd="splinter", Pierce=10), M("Coronhada", 900, Hack=8),
 			desc="Aspecto do Gavião: plana sobre o campo com as asas e atira com o lasblaster; rápido e frágil, enxerga longe.",
 			jet=J("wings", "rifle", (3.4, 0.8, 1.6))),
 		reaper=U("Ceifador Sombrio", "units/w40k/eldar/reaper.xml", "eldar/r1c3.png", 210, A_MED, 10.5,
@@ -574,8 +580,6 @@ FACTIONS["dark_eldar"] = dict(
 			R("Fogo da Disformidade", 45, 4000, ammo="dragon", snd="flame", splash=(6, {"Fire": 20}), Fire=40, Crush=20),
 			M("Garras e presas", 2000, rng=7, Hack=45, Crush=25), kind="walker",
 			desc="Fera da Disformidade criada nos laboratórios dos Hemónculos: cospe fogo roxo e dourado de longe e despedaça quem chega perto."),
-		raider=U("Barca de Ataque", "units/w40k/dark_eldar/chaos_carriage.xml", "drukhari/r3c2.png", 1700, A_WALKER, 13.0,
-			R("Lança escura", 90, 2500, ammo="pulse_heavy", snd="rail", vs=AT, Pierce=60, Fire=10), kind="vehicle"),
 	),
 	squads=dict(
 		squad_kabalites=S("Guerreiros da Cabala", "Fuzis de estilhaços envenenados; a lança escura é a arma especial.",
@@ -585,7 +589,8 @@ FACTIONS["dark_eldar"] = dict(
 			[("scourge", 6)], 3, (300, 80), (55, 15), tier=2, profile="skirmisher"),
 		squad_incubi=S("Templo dos Íncubos", "Mercenários de klaive: partem armaduras.", [("incubus", 5)], 3, (380, 140), (95, 35), tier=2),
 	),
-	vehicles=dict(raider=V("raider", (300, 200), tier=2, pop=5), warp_beast=V("warp_beast", (400, 250), at="armory", tier=2, pop=6, time=50)),
+	# Sem a Barca de Ataque (a carruagem saiu do mod): a Forja Sombria treina a Warp Beast.
+	vehicles=dict(warp_beast=V("warp_beast", (400, 250), tier=2, pop=6, time=50)),
 	heroes=dict(archon=dict(cost=(320, 80), at="hq", tier=1), haemonculus=dict(cost=(260, 90), at="armory", tier=2)),
 	relic=dict(),
 	builder="slave",
@@ -596,10 +601,29 @@ FACTIONS["dark_eldar"] = dict(
 		None, None, "darkness")],
 		barracks=[("tunnel", 150, "special/dow/webway_exit", "Portal da Cidade Sombria",
 		"Um portal se abre no ponto escolhido e dele salta um esquadrão.", ["squad_kabalites", "squad_wyches"])]),
-	names=dict(hq="Fortaleza da Cabala", barracks="Salão dos Guerreiros", generator="Gerador de Almas", thermo="Prisma de Almas",
-		armory="Laboratório do Hemónculo", stable="Doca de Barcas", arsenal="Torre do Arconte", turret="Torre de Estilhaços",
-		at_turret="Torre de Lança Escura", fortress="Fortaleza de Commorragh", aerodrome="Doca Aérea", listening_post="Posto de Vigília",
+	names=dict(hq="Fortaleza da Cabala", barracks="Salão de Sangue", generator="Gerador de Plasma", thermo="Gerador Termoplasma",
+		armory="Laboratório do Hemónculo", stable="Forja Sombria", arsenal="Arena do Culto das Bruxas", turret="Torre do Ódio",
+		at_turret="Gaiola de Almas", fortress="Fortaleza de Commorragh", aerodrome="Doca Aérea", listening_post="Câmara dos Escravos",
 		mine="Minas de Espinhos"),
+	# Prédios Tripo do usuário (darkeldar_01/02.zip; tools/models/tripo_kits.py,
+	# textura reassada por peça): sem a fortaleza. A Arena é a estrutura de
+	# nível; a Gaiola de Almas, a torre antitanque; a Câmara dos Escravos, o
+	# posto de escuta dos pontos estratégicos.
+	roles=["hq", "barracks", "generator", "thermo", "armory", "stable", "arsenal", "turret", "at_turret"],
+	structures=dict(hq="dark_eldar_kabal_fortress", barracks="dark_eldar_hall_of_blood", generator="dark_eldar_plasma_generator",
+		thermo="dark_eldar_thermo_plasma", armory="dark_eldar_haemonculus_lab", stable="dark_eldar_dark_foundry",
+		arsenal="dark_eldar_wych_arena", turret="dark_eldar_tower_of_loathing", at_turret="dark_eldar_soul_cage",
+		listening_post="dark_eldar_slave_chamber"),
+	tooltips=dict(
+		hq="Fortaleza da Cabala: o trono do Arconte. Treina o Escravo Construtor, os Guerreiros da Cabala e o Arconte; pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.",
+		barracks="Salão de Sangue: treina os cultos e templos: Bruxas, Flageladores e Íncubos.",
+		generator="Gerador de Plasma: a esfera violeta queima almas roubadas. 1 de Energia por segundo. Limite de 4, mais 2 por Quartel-General.",
+		thermo="Gerador Termoplasma (Nível 2): fornalhas de plasma; 3 de Energia por segundo. Limite de 2.",
+		armory="Laboratório do Hemónculo: tanques de carne e de venenos; treina o Hemónculo e pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2.",
+		stable="Forja Sombria: os guindastes de Commorragh montam as feras e máquinas de guerra; treina a Warp Beast.",
+		arsenal="Arena do Culto das Bruxas (Nível 2): o sangue das arenas alimenta a Cabala. Exigida pelo Nível 3; libera a Chuva de Estilhaços.",
+		turret="Torre do Ódio: o olho violeta dispara estilhaços na infantaria que chega perto.",
+		at_turret="Gaiola de Almas (Nível 2): o cristal solta raios de almas que perfuram blindados."),
 	tint=None,
 )
 
@@ -745,17 +769,17 @@ FACTIONS["necron"] = dict(
 			M("Lâminas hiperfásicas", 1100, rng=5.0, splash=(2.5, {"Hack": 20}), Hack=55, Pierce=12), regen=1.0,
 			desc="Destruidor sobre pernas de aranha: lâminas hiperfásicas no lugar das mãos."),
 		destroyer=U("Destruidor Pesado", "units/necron/destroyer.xml", "necrons/r3c0.png", 900, (12, 16, 8), 11.0,
-			R("Canhão gauss pesado", 85, 2600, ammo="gauss", snd="gauss", vs=AT, Pierce=55, Hack=10), kind="hover", regen=1.5,
+			R("Canhão gauss pesado", 85, 2600, ammo="gauss_heavy", snd="gauss", vs=AT, Pierce=55, Hack=10), kind="hover", regen=1.5,
 			desc="Destruidor sobre a base flutuante: o canhão gauss pesado atravessa blindagem."),
 		void_dragon=U("Dragão do Vácuo", "units/necron/void_dragon.xml", "necrons/void_dragon.png", 5000, (20, 26, 12), 9.0,
-			R("Lança do Vácuo", 90, 1500, ammo="gauss", snd="gauss", splash=(4, {"Fire": 20}), vs=AT, Pierce=45, Fire=25),
+			R("Lança do Vácuo", 90, 1500, ammo="gauss_heavy", snd="gauss", splash=(4, {"Fire": 20}), vs=AT, Pierce=45, Fire=25),
 			M("Garras e lança", 1500, rng=7, splash=(4, {"Hack": 40}), Hack=90, Pierce=20), kind="hover", regen=5.0,
 			desc="Fragmento do C'tan das máquinas, preso em necrodermes: ninguém resiste à Lança do Vácuo."),
 		tomb_spyder=U("Aranha Canóptica", "units/w40k/necron/tomb_spyder.xml", "necrons/r2c2.png", 1700, A_WALKER, 9.0,
 			R("Projetor de partículas", 70, 900, ammo="gauss", snd="gauss", splash=(3, {"Fire": 8}), Pierce=20, Fire=12),
 			M("Pisotear", 1800, rng=6, Crush=70), kind="vehicle", regen=2.0),
 		monolith=U("Monólito", "units/w40k/necron/monolith.xml", "necrons/r3c3.png", 4500, A_TANK, 5.0,
-			R("Raio mortal", 100, 3000, ammo="gauss", snd="gauss", splash=(6, {"Fire": 35}), vs=AT, Pierce=40, Fire=40), kind="vehicle", regen=4.0,
+			R("Raio mortal", 100, 3000, ammo="gauss_heavy", snd="gauss", splash=(6, {"Fire": 35}), vs=AT, Pierce=40, Fire=40), kind="vehicle", regen=4.0,
 			desc="Fortaleza voadora com o raio mortal."),
 	),
 	squads=dict(
@@ -845,7 +869,8 @@ FACTIONS["tau"] = dict(
 		squad_fire=S("Equipe de Fogo", "Guerreiros do Fogo com fuzis de pulso, cobertos por dois drones de combate. Cresce até oito guerreiros; o desbravador leva o fuzil de trilho.",
 			[("combat_drone", 2), ("fire_warrior", 7), ("pathfinder", 1)], 6, (260, 0), (35, 0), at="hq", profile="skirmisher",
 			leader="fire_warrior"),
-		squad_kroot=S("Bando Kroot", "Mercenários rápidos: fuzis kroot e lâminas para o corpo a corpo.", [("kroot", 10)], 5, (200, 0), (22, 0), tier=1),
+		squad_kroot=S("Bando Kroot", "Mercenários rápidos: fuzis kroot e lâminas para o corpo a corpo.", [("kroot", 10)], 5, (200, 0), (22, 0), tier=1,
+			at="auxiliary"),
 		squad_vespid=S("Vespid Stingwing", "Auxiliares alados com blasters de nêutrons.", [("vespid", 6)], 3, (260, 60), (55, 12), at="hq", hq_only=True, tier=2),
 		squad_breachers=S("Rompedores Blindados", "Infantaria pesada de abordagem.", [("breacher", 6)], 3, (320, 120), (70, 25), tier=2,
 			profile="defense"),
@@ -865,21 +890,28 @@ FACTIONS["tau"] = dict(
 	# Papéis como na wiki de Dawn of War (Tau): o Quadro faz construtores e
 	# Vespid, a Caserna a Casta do Fogo e os Kroot, o Farol os trajes.
 	names=dict(hq="Quartel-General do Quadro", barracks="Caserna Tau", generator="Gerador de Plasma", thermo="Gerador Termoplasma",
-		armory="Caminho da Iluminação", stable="Farol de Veículos", arsenal="Posto de Comando Mont'ka", turret="Torre de Pulso",
+		armory="Caminho da Iluminação", stable="Farol de Veículos", arsenal="Posto de Comando Mont'ka", turret="Posto de Comando Kauyon",
 		at_turret="Torre de Trilho", fortress="Centro de Coalizão", aerodrome="Plataforma Aérea", listening_post="Posto de Escuta",
-		mine="Minas de Fótons"),
+		auxiliary="Centro de Moldagem Kroot", mine="Minas de Fótons"),
+	# Prédios Tripo do usuário (tau01/02/03.zip; tools/models/tripo_kits.py,
+	# textura reassada por peça): sem a torre de trilho. O Posto Kauyon é a
+	# defesa (doutrina da emboscada paciente); o Centro de Moldagem Kroot, o
+	# segundo quartel (papel auxiliary), treina os Kroot.
+	roles=["hq", "barracks", "auxiliary", "generator", "thermo", "armory", "stable", "arsenal", "turret", "fortress"],
+	structures=dict(hq="tau_cadre_hq", barracks="tau_fire_barracks", auxiliary="tau_kroot_center", generator="tau_plasma_generator",
+		thermo="tau_thermo_plasma", armory="tau_path_enlightenment", stable="tau_vehicle_beacon", arsenal="tau_montka_post",
+		turret="tau_kauyon_post", fortress="tau_coalition_center", listening_post="tau_listening_post"),
 	tooltips=dict(
 		hq="Quartel-General do Quadro: treina o Drone Construtor, a Equipe de Fogo e os Vespid (Nível 2); pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.",
-		barracks="Caserna Tau: treina a Equipe de Fogo com o Desbravador, o Bando Kroot, os Rompedores e o Shas'el. Chama o Desembarque da Manta.",
+		barracks="Caserna Tau: treina a Equipe de Fogo com o Desbravador, os Rompedores e o Shas'el. Chama o Desembarque da Manta.",
+		auxiliary="Centro de Moldagem Kroot: os Moldadores escolhem a carne que os Kroot devoram; treina o Bando Kroot.",
 		generator="Gerador de Plasma: 1 de Energia por segundo. Limite de 4, mais 2 por Quadro.",
 		thermo="Gerador Termoplasma: 3 de Energia por segundo. Limite de 2.",
 		armory="Caminho da Iluminação: pesquisa as melhorias da Casta da Terra. Exigido pelo Nível 2.",
 		stable="Farol de Veículos: a Manta desce os trajes de batalha: Crisis XV8 (Nível 2), Broadside e o Tanque Andador (Nível 3).",
 		arsenal="Posto de Comando Mont'ka: doutrina do golpe mortal. Exigido pelo Nível 3; libera o Golpe Mont'ka.",
-		turret="Torre de Pulso: defesa contra infantaria.",
-		at_turret="Torre de Trilho: defesa contra veículos.",
+		turret="Posto de Comando Kauyon: doutrina da emboscada paciente; armas de pulso seguram a infantaria que chega perto.",
 		fortress="Centro de Coalizão (Nível 3): reúne as castas e treina o Shas'O."),
-	models=dict(thermo="field", fortress="arsenal"),
 	tint=None,
 )
 
@@ -898,7 +930,7 @@ VOICES = {
 		reaper="eldar_male", wraithlord="wraith"),
 	"dark_eldar": dict(_="dark_eldar_{phenotype}", slave="slave", wych="wych", incubus="dark_eldar_male", archon="dark_eldar_male", haemonculus="dark_eldar_male",
 		scourge="dark_eldar_{phenotype}",
-		raider="dark_eldar_male", warp_beast="daemon"),
+		warp_beast="daemon"),
 	"chaos": dict(_="chaos", heretic="cultist", cultist="cultist", militia="cultist", berserker="berserker", helbrute="daemon", defiler="daemon",
 		daemon_prince="daemon", bloodthirster="daemon", possessed="daemon", horror="daemon"),
 	"necron": dict(_="necron", scarab="scarab", lord="necron_lord", monolith="necron_lord", flayed="flayed", void_dragon="ctan"),
@@ -935,7 +967,7 @@ def sub_module(civ):
 ROLES = ["hq", "barracks", "generator", "thermo", "armory", "stable", "arsenal", "turret", "at_turret", "fortress"]
 ROLE_MODEL = dict(hq="civil_centre", barracks="barracks", generator="field", thermo="reactor", armory="forge", stable="stable",
 	arsenal="arsenal", turret="sentry_tower", at_turret="at_position", fortress="fortress", aerodrome="range",
-	listening_post="comms_centre", outpost="outpost")
+	listening_post="comms_centre", outpost="outpost", auxiliary="barracks")
 
 EXTRA_FILES = [
 	"audio/attack/weapon/w40k/",

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Torre de Estilhaços (turret) -->
+<!-- Torre do Ódio (turret) -->
 <Entity parent="structures/rome/sentry_tower">
   <Cost>
     <BuildTime>24</BuildTime>
@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="8.7" depth="9.0"/>
-    <Height>10.5</Height>
+    <Square width="13.6" depth="14.5"/>
+    <Height>19.0</Height>
   </Footprint>
   <Obstruction>
-    <Static width="6.7" depth="7.0"/>
+    <Static width="11.6" depth="12.5"/>
   </Obstruction>
   <Health>
     <Max>900</Max>
@@ -28,10 +28,10 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>dark_eldar</Civ>
-    <GenericName>Torre de Estilhaços</GenericName>
+    <GenericName>Torre do Ódio</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
-    <Tooltip>Defesa contra infantaria. Defesa antiaérea: pode abater bombardeiros e projéteis de bombardeio orbital inimigos num raio de 90 m.</Tooltip>
-    <Icon>structures/dark_eldar/dark_eldar_sentry_tower.png</Icon>
+    <Tooltip>Torre do Ódio: o olho violeta dispara estilhaços na infantaria que chega perto. Defesa antiaérea: pode abater bombardeiros e projéteis de bombardeio orbital inimigos num raio de 90 m.</Tooltip>
+    <Icon>structures/dark_eldar/dark_eldar_tower_of_loathing.png</Icon>
     <Classes datatype="tokens">DowSummoned DowTurret</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -80,7 +80,7 @@
   </GarrisonHolder>
   <Upgrade disable=""/>
   <StatusBars>
-    <HeightOffset>13.5</HeightOffset>
+    <HeightOffset>22.0</HeightOffset>
   </StatusBars>
   <AirDefense>
     <Range>90</Range>
@@ -97,6 +97,6 @@
   </AirDefense>
   <VisualActor>
     <Actor>structures/dow/dark_eldar/turret.xml</Actor>
-    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_3x3.xml</FoundationActor>
   </VisualActor>
 </Entity>

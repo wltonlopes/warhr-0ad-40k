@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Gerador de Almas (generator) -->
+<!-- Gerador de Plasma (generator) -->
 <Entity parent="structures/rome/field">
   <Cost>
     <BuildTime>24</BuildTime>
@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="14.9" depth="15.0"/>
-    <Height>16.5</Height>
+    <Square width="18.0" depth="15.2"/>
+    <Height>7.9</Height>
   </Footprint>
   <Obstruction>
-    <Static width="12.9" depth="13.0"/>
+    <Static width="16.0" depth="13.2"/>
   </Obstruction>
   <Health>
     <Max>900</Max>
@@ -29,10 +29,10 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>dark_eldar</Civ>
-    <GenericName>Gerador de Almas</GenericName>
+    <GenericName>Gerador de Plasma</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
-    <Tooltip>Gera 1 de Energia por segundo. Limite de 4, mais 2 por Quartel-General.</Tooltip>
-    <Icon>structures/dark_eldar/dark_eldar_field.png</Icon>
+    <Tooltip>Gerador de Plasma: a esfera violeta queima almas roubadas. 1 de Energia por segundo. Limite de 4, mais 2 por Quartel-General.</Tooltip>
+    <Icon>structures/dark_eldar/dark_eldar_plasma_generator.png</Icon>
     <Classes datatype="tokens">DowSummoned DowGenerator</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -44,10 +44,10 @@
     <Interval>1000</Interval>
   </ResourceTrickle>
   <StatusBars>
-    <HeightOffset>19.5</HeightOffset>
+    <HeightOffset>10.9</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/dark_eldar/generator.xml</Actor>
-    <FoundationActor>structures/fndn_3x3.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_3x3.xml</FoundationActor>
   </VisualActor>
 </Entity>

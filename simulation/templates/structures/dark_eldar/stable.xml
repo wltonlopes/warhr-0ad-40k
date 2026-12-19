@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Doca de Barcas (stable) -->
+<!-- Forja Sombria (stable) -->
 <Entity parent="structures/rome/stable">
   <Cost>
     <BuildTime>48</BuildTime>
@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="23.6" depth="27.0"/>
-    <Height>21.9</Height>
+    <Square width="31.0" depth="17.2"/>
+    <Height>12.5</Height>
   </Footprint>
   <Obstruction>
-    <Static width="21.6" depth="25.0"/>
+    <Static width="29.0" depth="15.2"/>
   </Obstruction>
   <Health>
     <Max>2800</Max>
@@ -28,10 +28,10 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>dark_eldar</Civ>
-    <GenericName>Doca de Barcas</GenericName>
+    <GenericName>Forja Sombria</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
-    <Tooltip>Treina veículos e andadores.</Tooltip>
-    <Icon>structures/dark_eldar/dark_eldar_stable.png</Icon>
+    <Tooltip>Forja Sombria: os guindastes de Commorragh montam as feras e máquinas de guerra; treina a Warp Beast.</Tooltip>
+    <Icon>structures/dark_eldar/dark_eldar_dark_foundry.png</Icon>
     <Classes datatype="tokens">DowSummoned DowStable</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -40,17 +40,17 @@
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">
-      units/dark_eldar/raider
+      units/dark_eldar/warp_beast
     </Entities>
   </Trainer>
   <Population>
     <Bonus>10</Bonus>
   </Population>
   <StatusBars>
-    <HeightOffset>24.9</HeightOffset>
+    <HeightOffset>15.5</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/dark_eldar/stable.xml</Actor>
-    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
   </VisualActor>
 </Entity>

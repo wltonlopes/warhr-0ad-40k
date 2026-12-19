@@ -693,12 +693,6 @@
 				"Max": 8
 			},
 			{
-				"Template": "units/dark_eldar/raider",
-				"Category": "armor",
-				"Cost": 220,
-				"Max": 4
-			},
-			{
 				"Template": "units/dark_eldar/warp_beast",
 				"Category": "armor",
 				"Cost": 253,

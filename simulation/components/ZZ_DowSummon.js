@@ -5,6 +5,14 @@
  * no Caos e nos Dark Eldar, special/dow/warp_in_fx nos outros). A obra em
  * si é a do AutoBuildable do jogo base (a planta se constrói sozinha).
  *
+ * Space Marines (e capítulos, classe DowSummoned com Civ do Imperium): a
+ * estrutura desce do espaço numa cápsula de construção
+ * (special/dow/structure_drop_pod) que cai sobre a planta e fica pousada até a
+ * obra terminar; os Tecnomarines supervisionam (se trabalharem na planta, a
+ * obra anda mais rápido). Guarda Imperial (obra feita pelos construtores): o
+ * contêiner STC com o núcleo de dados (special/dow/structure_stc_container)
+ * cai do mesmo jeito sobre a planta.
+ *
  * Imperium (Guarda Imperial e Space Marines com os capítulos): o ritual
  * holográfico de engrenagens (special/dow/summon_fx_imperium) aparece na
  * planta enquanto há construtores trabalhando nela, e um menor
@@ -37,6 +45,39 @@ var DowFx = {
 		if (cmp.dowSummonFx)
 			Engine.DestroyEntity(cmp.dowSummonFx);
 		delete cmp.dowSummonFx;
+	},
+
+	/** Cápsula caindo sobre a planta (missão avulsa, sem batalhão). */
+	"DropPod": function(ent, template)
+	{
+		const cmpPosition = Engine.QueryInterface(ent, IID_Position);
+		const owner = Engine.QueryInterface(ent, IID_Ownership)?.GetOwner();
+		if (!cmpPosition || !cmpPosition.IsInWorld() || !(owner > 0))
+			return INVALID_ENTITY;
+		const pod = Engine.AddEntity(template);
+		const cmpDelivery = Engine.QueryInterface(pod, IID_ReinforcementDelivery);
+		if (!cmpDelivery)
+		{
+			Engine.DestroyEntity(pod);
+			return INVALID_ENTITY;
+		}
+		Engine.QueryInterface(pod, IID_Ownership).SetOwner(owner);
+		const pos = cmpPosition.GetPosition2D();
+		Engine.QueryInterface(pod, IID_Position).SetYRotation(cmpPosition.GetRotation().y);
+		cmpDelivery.StartMission(1, INVALID_ENTITY, { "x": pos.x, "z": pos.y }, "", { "standalone": true });
+		return pod;
+	},
+
+	"RemovePod": function(cmp)
+	{
+		if (!cmp.dowPod)
+			return;
+		// Sem a missão, o OnDestroy da cápsula não tenta se remover de novo.
+		const cmpDelivery = Engine.QueryInterface(cmp.dowPod, IID_ReinforcementDelivery);
+		if (cmpDelivery)
+			cmpDelivery.missionId = 0;
+		Engine.DestroyEntity(cmp.dowPod);
+		delete cmp.dowPod;
 	}
 };
 
@@ -50,17 +91,31 @@ var DowFx = {
 		const classes = data?.Identity?.Classes?._string || "";
 		if (classes.split(/\s+/).indexOf("DowSummoned") == -1)
 		{
-			// Imperium: o ritual segue os construtores (HandleBuildersChanged).
+			// Imperium: o contêiner STC cai na planta e o ritual segue os
+			// construtores (HandleBuildersChanged).
 			if (family == "imperium")
 			{
+				const container = DowFx.DropPod(this.entity, "special/dow/structure_stc_container");
+				if (container != INVALID_ENTITY)
+					this.dowPod = container;
 				this.dowFxFamily = family;
 				this.UpdateDowFx();
 			}
 			return;
 		}
+		// Space Marines: a cápsula com a estrutura e o ritual holográfico.
+		if (family == "imperium")
+		{
+			const pod = DowFx.DropPod(this.entity, "special/dow/structure_drop_pod");
+			if (pod != INVALID_ENTITY)
+				this.dowPod = pod;
+			this.dowFxFamily = family;
+			this.UpdateDowFx();
+			return;
+		}
 		// Caos (e Legiões) e Dark Eldar: o vórtice próprio da facção
 		// (tools/dow/ritual_fx.py); os outros, o brilho orbital genérico.
-		const fx = DowFx.Spawn(family && family != "imperium" ? "special/dow/summon_fx_" + family : "special/dow/warp_in_fx", this.entity);
+		const fx = DowFx.Spawn(family ? "special/dow/summon_fx_" + family : "special/dow/warp_in_fx", this.entity);
 		if (fx != INVALID_ENTITY)
 			this.dowSummonFx = fx;
 	};
@@ -93,6 +148,7 @@ var DowFx = {
 		{
 			delete this.dowFxFamily;
 			DowFx.Destroy(this);
+			DowFx.RemovePod(this);
 		}
 		ownershipChanged.call(this, msg);
 	};

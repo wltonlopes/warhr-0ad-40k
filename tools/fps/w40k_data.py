@@ -481,11 +481,9 @@ RACES = {
                              mel=M_WYCH, xp=400),
             "scourge": U("Flagelador", "units/tripo/dark_eldar/scourge.xml", 160, 15.0, A_LIGHT, "Caçador alado de Commorragh: plana sobre o campo atirando estilhaços.",
                          rng=R_SPLINTER, mel=M_BAYONET, sound=SND_SPLINTER, xp=55),
-            "chaos_carriage": U("Carruagem de Guerra", "vehicle/chaos/chaos_carriage.xml", 1800, 12.0, A_WALKER, "Barca de ataque dos piratas.",
-                                rng=dict(R_SPLINTER, repeat=300, launch=4), sound=SND_SPLINTER, xp=400, size="large", kind="vehicle"),
         },
         roles={"line": ["kabalite"], "melee": ["wych"], "heavy": ["kabalite"], "elite": ["incubus"], "monster": ["incubus"],
-               "walker": ["chaos_carriage"], "heavy_walker": ["chaos_carriage"], "vehicle": ["chaos_carriage"], "boss": ["archon"]},
+               "walker": ["incubus"], "heavy_walker": ["incubus"], "vehicle": ["incubus"], "boss": ["archon"]},
         classes={
             "kabalite": dict(unit="kabalite", name="Guerreiro Kabalita", desc="Fuzil de estilhaços de cadência alta e pistola.",
                              weapons=["splinter_rifle", "splinter_pistol"], melee="blade", grenades=3, ability="fury", abilityName="Dor e Êxtase",

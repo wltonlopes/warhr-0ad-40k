@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Torre de Pulso -->
+<!-- Posto de Comando Kauyon -->
 <actor version="1">
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
-			<mesh>structural/tau/tau_sentry_tower.dae</mesh>
+			<mesh>structural/tau/tau_kauyon_post.dae</mesh>
 			<textures>
-				<texture file="structural/tau/tau_sentry_tower.png" name="baseTex"/>
+				<texture file="structural/tau/tau_kauyon_post.png" name="baseTex"/>
+				<texture file="structural/tau/tau_kauyon_post_norm.png" name="normTex"/>
+				<texture file="structural/tau/tau_kauyon_post_spec.png" name="specTex"/>
+				<texture file="structural/tau/ao/tau_kauyon_post.png" name="aoTex"/>
 			</textures>
 		</variant>
 	</group>
@@ -21,5 +24,5 @@
 			</props>
 		</variant>
 	</group>
-	<material>player_trans.xml</material>
+	<material>player_trans_ao_parallax_spec.xml</material>
 </actor>

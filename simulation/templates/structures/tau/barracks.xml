@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="29.0" depth="24.5"/>
-    <Height>15.2</Height>
+    <Square width="31.0" depth="18.9"/>
+    <Height>12.3</Height>
   </Footprint>
   <Obstruction>
-    <Static width="27.0" depth="22.5"/>
+    <Static width="29.0" depth="16.9"/>
   </Obstruction>
   <Health>
     <Max>2500</Max>
@@ -30,8 +30,8 @@
     <Civ>tau</Civ>
     <GenericName>Caserna Tau</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Caserna Tau: treina a Equipe de Fogo com o Desbravador, o Bando Kroot, os Rompedores e o Shas'el. Chama o Desembarque da Manta.</Tooltip>
-    <Icon>structures/tau/tau_barracks.png</Icon>
+    <Tooltip>Caserna Tau: treina a Equipe de Fogo com o Desbravador, os Rompedores e o Shas'el. Chama o Desembarque da Manta.</Tooltip>
+    <Icon>structures/tau/tau_fire_barracks.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -41,7 +41,6 @@
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/tau/squad_fire
-      units/tau/squad_kroot
       units/tau/squad_breachers
       units/tau/combat_drone_solo
       units/tau/hero_commander
@@ -60,10 +59,10 @@
     </drop_pod>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>18.2</HeightOffset>
+    <HeightOffset>15.3</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/tau/barracks.xml</Actor>
-    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
   </VisualActor>
 </Entity>

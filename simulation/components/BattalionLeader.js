@@ -430,9 +430,11 @@ function(cmpUnitAI)
 	if (!cmpUnitAI || !cmpUnitAI.order)
 		return false;
 
+	// Repair: construtores de um esquadrão (Gretchins) trabalhando na obra.
 	return cmpUnitAI.order.type == "Attack" ||
 		cmpUnitAI.order.type == "WalkAndFight" ||
-		cmpUnitAI.order.type == "Patrol";
+		cmpUnitAI.order.type == "Patrol" ||
+		cmpUnitAI.order.type == "Repair";
 };
 
 BattalionLeader.prototype.GetAliveMembers =
@@ -1142,9 +1144,28 @@ function()
         // obrigaria o UnitMotion a recalcular o caminho a cada 0,5 s.
         if (this.IsAlreadyWalkingTo(cmpUnitAI, target))
         {
+            // Destino inalcançável (dentro de um prédio que acabou de ficar
+            // pronto, por exemplo): parado há vários ciclos, desiste e só
+            // volta a tentar quando o lugar na formação mudar.
+            if (this.IsStuckMember(ent, memberPos))
+            {
+                cmpUnitAI.Stop(false);
+                this.givenUp[ent] = { "x": target.x, "y": target.y };
+            }
             ++index;
             continue;
         }
+
+        let gaveUp = this.givenUp && this.givenUp[ent];
+        if (gaveUp && Math.hypot(gaveUp.x - target.x, gaveUp.y - target.y) < 2)
+        {
+            ++index;
+            continue;
+        }
+        if (this.givenUp)
+            delete this.givenUp[ent];
+        if (this.lastMemberPos)
+            delete this.lastMemberPos[ent];
 
         cmpUnitAI.Walk(
             target.x,
@@ -1154,6 +1175,23 @@ function()
 
         ++index;
     }
+};
+
+/** Membro que não sai do lugar há STUCK_CYCLES chamadas seguidas. */
+BattalionLeader.prototype.STUCK_CYCLES = 6;
+BattalionLeader.prototype.IsStuckMember =
+function(ent, pos)
+{
+	if (!this.lastMemberPos)
+		this.lastMemberPos = {};
+	if (!this.givenUp)
+		this.givenUp = {};
+	let last = this.lastMemberPos[ent];
+	if (last && Math.hypot(last.x - pos.x, last.y - pos.y) < 0.05)
+		++last.count;
+	else
+		this.lastMemberPos[ent] = last = { "x": pos.x, "y": pos.y, "count": 0 };
+	return last.count >= this.STUCK_CYCLES;
 };
 
 // Tolerância (m) para considerar que a ordem Walk atual já leva ao destino.

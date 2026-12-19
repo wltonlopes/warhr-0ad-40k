@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="40.7" depth="33.7"/>
-    <Height>38.7</Height>
+    <Square width="37.0" depth="26.8"/>
+    <Height>15.4</Height>
   </Footprint>
   <Obstruction>
-    <Static width="38.7" depth="31.7"/>
+    <Static width="35.0" depth="24.8"/>
   </Obstruction>
   <Health>
     <Max>5000</Max>
@@ -30,8 +30,8 @@
     <Civ>dark_eldar</Civ>
     <GenericName>Fortaleza da Cabala</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
-    <Tooltip>Quartel-General: treina o construtor, o esquadrão básico e o herói; pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
-    <Icon>structures/dark_eldar/dark_eldar_civil_centre.png</Icon>
+    <Tooltip>Fortaleza da Cabala: o trono do Arconte. Treina o Escravo Construtor, os Guerreiros da Cabala e o Arconte; pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
+    <Icon>structures/dark_eldar/dark_eldar_kabal_fortress.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowSummoned DowHq</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -60,10 +60,10 @@
     <Bonus>40</Bonus>
   </Population>
   <StatusBars>
-    <HeightOffset>41.7</HeightOffset>
+    <HeightOffset>18.4</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/dark_eldar/hq.xml</Actor>
-    <FoundationActor>structures/fndn_8x8.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_7x7.xml</FoundationActor>
   </VisualActor>
 </Entity>

@@ -27,7 +27,7 @@ const g_Filters = [
 ];
 /** Emblema da bandeira da facção (tools/dow/gen_ui.py, banner_emblems). */
 const icon = civ => "stretched:dow/atlas/banner_" + civ + ".png";
-const g_ModeTitle = { "build": "Construção", "summon": "Invocação" };
+const g_ModeTitle = { "build": "Construção", "summon": "Invocação", "orbital": "Desembarque orbital" };
 
 /** Civ de origem (o capítulo aponta para "marines", a Legião para "chaos"). */
 function family(civ)
@@ -177,7 +177,7 @@ function renderInfo()
 	Engine.GetGUIObjectByName("infoName").caption = (faction.parent ? faction.family + ": " + faction.name : faction.name).toUpperCase();
 	renderChapters(faction);
 	Engine.GetGUIObjectByName("infoTags").caption = [faction.group, g_ModeTitle[faction.mode],
-		faction.mode == "summon" ? "Estruturas invocadas" : "Estruturas construídas", faction.builder].join("  •  ");
+		{ "summon": "Estruturas invocadas", "orbital": "Estruturas em cápsulas" }[faction.mode] || "Estruturas construídas", faction.builder].join("  •  ");
 	Engine.GetGUIObjectByName("infoHistory").caption = faction.history;
 	for (let i = 0; i < 2; ++i)
 	{

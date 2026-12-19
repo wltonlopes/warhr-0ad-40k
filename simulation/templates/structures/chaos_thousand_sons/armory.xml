@@ -68,6 +68,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/chaos_thousand_sons/armory.xml</Actor>
-    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_5x5.xml</FoundationActor>
   </VisualActor>
 </Entity>

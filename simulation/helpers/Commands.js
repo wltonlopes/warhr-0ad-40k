@@ -245,6 +245,18 @@ var g_Commands = {
 		if (g_DebugCommands && !IsOwnedByAllyOfPlayer(player, cmd.target))
 			warn("Invalid command: repair target is not owned by ally of player "+player+": "+uneval(cmd));
 
+		// Esquadrões de construtores (Gretchins dos Orks): todos trabalham na
+		// obra, cada um com a sua ordem (sem passar pela formação do líder).
+		if (data.entities.some(ent => GetBattalionLeaderEntity(ent) != INVALID_ENTITY))
+		{
+			GetBattalionOrderEntities(data.entities).forEach(ent =>
+			{
+				if (!Engine.QueryInterface(ent, IID_Builder))
+					return;
+				Engine.QueryInterface(ent, IID_UnitAI)?.Repair(cmd.target, cmd.autocontinue, cmd.queued, cmd.pushFront);
+			});
+			return;
+		}
 		GetFormationUnitAIs(data.entities, player, cmd, data.formation).forEach(cmpUnitAI =>
 		{
 			cmpUnitAI.Repair(cmd.target, cmd.autocontinue, cmd.queued, cmd.pushFront);
@@ -1685,7 +1697,8 @@ function HasBattalionActiveCombatOrder(ents)
 		if (!cmpUnitAI || !cmpUnitAI.order)
 			continue;
 
-		if (["Attack", "WalkAndFight", "Patrol"].includes(cmpUnitAI.order.type))
+		// Repair: o esquadrão de construtores na obra (cada um com a sua ordem).
+		if (["Attack", "WalkAndFight", "Patrol", "Repair"].includes(cmpUnitAI.order.type))
 			return true;
 	}
 

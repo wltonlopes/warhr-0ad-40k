@@ -3,7 +3,7 @@
 <!-- Torre de Bólter Pesado (turret) -->
 <Entity parent="structures/rome/sentry_tower">
   <Cost>
-    <BuildTime>30</BuildTime>
+    <BuildTime>24</BuildTime>
     <Resources replace="">
       <requisition>100</requisition>
       <energy>30</energy>
@@ -20,7 +20,7 @@
     <Max>900</Max>
   </Health>
   <AutoBuildable>
-    <Rate>0.3</Rate>
+    <Rate>1.6</Rate>
   </AutoBuildable>
   <BuildRestrictions>
     <Territory>own neutral</Territory>
@@ -32,7 +32,7 @@
     <SpecificName>Blood Angels</SpecificName>
     <Tooltip>Defesa contra infantaria. Defesa antiaérea: pode abater bombardeiros e projéteis de bombardeio orbital inimigos num raio de 90 m.</Tooltip>
     <Icon>structures/marines/marines_heavy_bolter_turret.png</Icon>
-    <Classes datatype="tokens">DowTurret</Classes>
+    <Classes datatype="tokens">DowSummoned DowTurret</Classes>
     <Requirements disable=""/>
   </Identity>
   <Attack disable=""/>
@@ -70,6 +70,6 @@
   </AirDefense>
   <VisualActor>
     <Actor>structures/dow/marines_blood_angels/turret.xml</Actor>
-    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_2x2.xml</FoundationActor>
   </VisualActor>
 </Entity>

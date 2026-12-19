@@ -2101,10 +2101,6 @@
 				"scourge": {
 					"name": "Flagelador",
 					"template": "units/w40k/dark_eldar/scourge"
-				},
-				"chaos_carriage": {
-					"name": "Carruagem de Guerra",
-					"template": "units/w40k/dark_eldar/chaos_carriage"
 				}
 			},
 			"roles": {
@@ -2124,13 +2120,13 @@
 					"units/w40k/dark_eldar/incubus"
 				],
 				"walker": [
-					"units/w40k/dark_eldar/chaos_carriage"
+					"units/w40k/dark_eldar/incubus"
 				],
 				"heavy_walker": [
-					"units/w40k/dark_eldar/chaos_carriage"
+					"units/w40k/dark_eldar/incubus"
 				],
 				"vehicle": [
-					"units/w40k/dark_eldar/chaos_carriage"
+					"units/w40k/dark_eldar/incubus"
 				],
 				"boss": [
 					"units/w40k/dark_eldar/archon"
@@ -2287,9 +2283,9 @@
 				"heavy": "Guerreiro Kabalita",
 				"elite": "Íncubo",
 				"monster": "Íncubo",
-				"walker": "Carruagem de Guerra",
-				"heavy_walker": "Carruagem de Guerra",
-				"vehicle": "Carruagem de Guerra",
+				"walker": "Íncubo",
+				"heavy_walker": "Íncubo",
+				"vehicle": "Íncubo",
 				"boss": "Arconte"
 			},
 			"cry": "Que corra o sangue!",

@@ -3,7 +3,7 @@
 <!-- Reator de Plasma (generator) -->
 <Entity parent="structures/rome/field">
   <Cost>
-    <BuildTime>30</BuildTime>
+    <BuildTime>24</BuildTime>
     <Resources replace="">
       <requisition>80</requisition>
       <energy>0</energy>
@@ -20,7 +20,7 @@
     <Max>900</Max>
   </Health>
   <AutoBuildable>
-    <Rate>0.3</Rate>
+    <Rate>1.6</Rate>
   </AutoBuildable>
   <BuildRestrictions>
     <Territory>own neutral</Territory>
@@ -33,7 +33,7 @@
     <SpecificName>Salamanders</SpecificName>
     <Tooltip>Gera 1 de Energia por segundo. Limite de 4, mais 2 por Quartel-General.</Tooltip>
     <Icon>structures/marines/marines_reator_level1.png</Icon>
-    <Classes datatype="tokens">DowGenerator</Classes>
+    <Classes datatype="tokens">DowSummoned DowGenerator</Classes>
     <Requirements disable=""/>
   </Identity>
   <ResourceSupply disable=""/>
@@ -48,6 +48,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/marines_salamanders/generator.xml</Actor>
-    <FoundationActor>structures/fndn_3x3.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_3x3.xml</FoundationActor>
   </VisualActor>
 </Entity>

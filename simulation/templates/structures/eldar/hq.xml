@@ -63,6 +63,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/eldar/hq.xml</Actor>
-    <FoundationActor>structures/fndn_7x7.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_7x7.xml</FoundationActor>
   </VisualActor>
 </Entity>

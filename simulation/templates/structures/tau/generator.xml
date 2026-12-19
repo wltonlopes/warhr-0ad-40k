@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="15.0" depth="12.8"/>
-    <Height>15.9</Height>
+    <Square width="16.0" depth="10.7"/>
+    <Height>9.1</Height>
   </Footprint>
   <Obstruction>
-    <Static width="13.0" depth="10.8"/>
+    <Static width="14.0" depth="8.7"/>
   </Obstruction>
   <Health>
     <Max>900</Max>
@@ -32,7 +32,7 @@
     <GenericName>Gerador de Plasma</GenericName>
     <SpecificName>Império Tau</SpecificName>
     <Tooltip>Gerador de Plasma: 1 de Energia por segundo. Limite de 4, mais 2 por Quadro.</Tooltip>
-    <Icon>structures/tau/tau_field.png</Icon>
+    <Icon>structures/tau/tau_plasma_generator.png</Icon>
     <Classes datatype="tokens">DowGenerator</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -44,10 +44,10 @@
     <Interval>1000</Interval>
   </ResourceTrickle>
   <StatusBars>
-    <HeightOffset>18.9</HeightOffset>
+    <HeightOffset>12.1</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/tau/generator.xml</Actor>
-    <FoundationActor>structures/fndn_3x3.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_3x3.xml</FoundationActor>
   </VisualActor>
 </Entity>

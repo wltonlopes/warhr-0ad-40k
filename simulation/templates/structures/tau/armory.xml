@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="15.0" depth="14.4"/>
-    <Height>22.9</Height>
+    <Square width="16.0" depth="11.6"/>
+    <Height>10.1</Height>
   </Footprint>
   <Obstruction>
-    <Static width="13.0" depth="12.4"/>
+    <Static width="14.0" depth="9.6"/>
   </Obstruction>
   <Health>
     <Max>2000</Max>
@@ -31,7 +31,7 @@
     <GenericName>Caminho da Iluminação</GenericName>
     <SpecificName>Império Tau</SpecificName>
     <Tooltip>Caminho da Iluminação: pesquisa as melhorias da Casta da Terra. Exigido pelo Nível 2. Poder especial (Nível 2): Mísseis Buscadores.</Tooltip>
-    <Icon>structures/tau/tau_forge.png</Icon>
+    <Icon>structures/tau/tau_path_enlightenment.png</Icon>
     <Classes datatype="tokens">DowArmory DowArmory</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -64,10 +64,10 @@
     </special_1>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>25.9</HeightOffset>
+    <HeightOffset>13.1</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/tau/armory.xml</Actor>
-    <FoundationActor>structures/fndn_3x3.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_3x3.xml</FoundationActor>
   </VisualActor>
 </Entity>

@@ -38,13 +38,4 @@ _CHAOS = {
 
 MODELS_CHAOS = {"chaos_" + role: _chaos_kit("chaos_" + role, n, size, tris) for role, (n, size, tris) in _CHAOS.items()}
 
-# Carruagem assombrada (modelo Tripo): veículo do Caos. No arquivo os cavalos
-# ficam em -X: gira para a frente ficar em -Y. Desliza, como os outros
-# veículos sem esqueleto.
-MODELS_CHAOS["chaos_carriage"] = {
-	"civ": "chaos", "src": "tripo_convert_5aadccb2_1eed_41d4_8a05_18c5c6553196/tripo_convert_5aadccb2-1eed-41d4-8a05-18c5c6553196.obj",
-	"matrix": rot_z(90),
-	"scale": ("all", 6.0, K_GROUND),
-	"tris": {"chaos_carriage": 5000},
-	"atlas": 1024, "kind": "ground",
-}
+# (A carruagem assombrada saiu do mod.)

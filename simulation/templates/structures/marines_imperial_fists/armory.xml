@@ -3,7 +3,7 @@
 <!-- Armaria (armory) -->
 <Entity parent="structures/rome/forge">
   <Cost>
-    <BuildTime>45</BuildTime>
+    <BuildTime>36</BuildTime>
     <Resources replace="">
       <requisition>200</requisition>
       <energy>0</energy>
@@ -20,7 +20,7 @@
     <Max>2800</Max>
   </Health>
   <AutoBuildable>
-    <Rate>0.3</Rate>
+    <Rate>1.6</Rate>
   </AutoBuildable>
   <BuildRestrictions>
     <Territory>own neutral</Territory>
@@ -32,7 +32,7 @@
     <SpecificName>Imperial Fists</SpecificName>
     <Tooltip>Pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Baterias de Lança.</Tooltip>
     <Icon>structures/marines/marines_armoury.png</Icon>
-    <Classes datatype="tokens">DowArmory DowArmory</Classes>
+    <Classes datatype="tokens">DowArmory DowSummoned DowArmory</Classes>
     <Requirements disable=""/>
   </Identity>
   <Researcher>
@@ -68,6 +68,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/marines_imperial_fists/armory.xml</Actor>
-    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_5x5.xml</FoundationActor>
   </VisualActor>
 </Entity>

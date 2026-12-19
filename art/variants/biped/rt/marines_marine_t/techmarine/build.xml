@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/techmarine/build.xml, malha marines_marine_t): não edite à mão. -->
+<variant name="Build">
+  <animations>
+    <animation file="biped/rt/marines_marine_t/infantry/promotion.dae" name="Build" event="0.5" speed="80" />
+  </animations>
+</variant>

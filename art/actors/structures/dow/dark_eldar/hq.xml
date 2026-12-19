@@ -5,9 +5,12 @@
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
-			<mesh>structural/dark_eldar/dark_eldar_civil_centre.dae</mesh>
+			<mesh>structural/dark_eldar/dark_eldar_kabal_fortress.dae</mesh>
 			<textures>
-				<texture file="structural/dark_eldar/dark_eldar_civil_centre.png" name="baseTex"/>
+				<texture file="structural/dark_eldar/dark_eldar_kabal_fortress.png" name="baseTex"/>
+				<texture file="structural/dark_eldar/dark_eldar_kabal_fortress_norm.png" name="normTex"/>
+				<texture file="structural/dark_eldar/dark_eldar_kabal_fortress_spec.png" name="specTex"/>
+				<texture file="structural/dark_eldar/ao/dark_eldar_kabal_fortress.png" name="aoTex"/>
 			</textures>
 		</variant>
 	</group>
@@ -21,5 +24,5 @@
 			</props>
 		</variant>
 	</group>
-	<material>player_trans.xml</material>
+	<material>player_trans_ao_parallax_spec.xml</material>
 </actor>

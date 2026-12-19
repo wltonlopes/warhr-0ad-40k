@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/gen_biped_anims.py: mude lá e rode de novo.
+     Tecnomarine constrói com a animação de promoção (arma erguida), sem a marreta. -->
+<variant name="Build">
+  <animations>
+    <animation file="biped/infantry/promotion.dae" name="Build" event="0.5" speed="80"/>
+  </animations>
+</variant>

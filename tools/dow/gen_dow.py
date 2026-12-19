@@ -37,6 +37,7 @@ sys.path.insert(0, HERE)
 import factions as F  # noqa: E402
 import struct_fx  # noqa: E402
 import ritual_fx  # noqa: E402
+import laser_fx  # noqa: E402
 import flight_fx  # noqa: E402
 import gen_powers  # noqa: E402
 import mechanics  # noqa: E402
@@ -402,13 +403,65 @@ def gen_units(civ, f):
 		trains.setdefault(h.get("at", "hq"), []).append(base + "hero_" + name)
 	# Construtor.
 	b = units[f["builder"]]
-	text = unit_template(civ, f["builder"], b, f, "builder")
 	builds = "".join("      structures/%s/%s\n" % (civ, r) for r in roles_of(f))
-	text = text.replace("  <Auras disable=\"\"/>\n", cost_xml(60, 0, 1, 15) +
-		'  <Builder>\n    <Rate>1.0</Rate>\n    <Entities datatype="tokens" replace="">\n%s    </Entities>\n  </Builder>\n' % builds +
-		"  <TrainingRestrictions>\n    <Category>Worker</Category>\n  </TrainingRestrictions>\n  <Auras disable=\"\"/>\n", 1)
-	text = text.replace("  </Identity>\n", '    <Classes datatype="tokens">Worker DowBuilder</Classes>\n  </Identity>\n', 1)
-	write("simulation/templates/%sbuilder.xml" % base, text)
+	n = f.get("builder_squad", 1)
+	if n > 1:
+		# Esquadrão de construtores (Orks: três Gretchins). Cada um constrói e
+		# atira menos, e os n juntos rendem o mesmo que o construtor avulso:
+		# o jogo soma n construtores como n^BuildTimeModifier (0,7), então a
+		# taxa de cada um é 1 / n^0,7; o dano, 1/n.
+		b = dict(b, hp=int(round(b["hp"] * f.get("builder_hp", 1.0))))
+		for w in ("ranged", "melee"):
+			if b.get(w):
+				b[w] = dict(b[w], dmg={k: round(v / n, 2) for k, v in b[w]["dmg"].items()})
+		rate = round(1.0 / n ** 0.7, 3)
+		text = unit_template(civ, f["builder"], b, f, "builder")
+		text = text.replace("  <Auras disable=\"\"/>\n",
+			'  <Builder>\n    <Rate>%s</Rate>\n    <Entities datatype="tokens" replace="">\n%s    </Entities>\n  </Builder>\n' % (rate, builds) +
+			"  <Auras disable=\"\"/>\n", 1)
+		text = text.replace("  </Identity>\n", '    <Classes datatype="tokens">Worker DowBuilder</Classes>\n  </Identity>\n', 1)
+		write("simulation/templates/%s%s.xml" % (base, f["builder"]), text)
+		write("simulation/templates/%smember_%s.xml" % (base, f["builder"]), XML + HEADER + '''<!-- Reforço do esquadrão de construtores: %s. -->
+<Entity parent="dow_member|%s%s">
+%s  <Identity>
+    <GenericName>%s</GenericName>
+    <Tooltip>Reforço: mais um construtor para o esquadrão selecionado.</Tooltip>
+    <SelectionGroupName>%sbuilder</SelectionGroupName>
+  </Identity>
+</Entity>
+''' % (escape(b["name"]), base, f["builder"], cost_xml(20, 0, 0, 6), escape(b["name"]), base))
+		tip = "%s Esquadrão de %d: constroem juntos no ritmo de um construtor; reforços comprados com o esquadrão selecionado." % (b["desc"], n)
+		write("simulation/templates/%sbuilder.xml" % base, XML + HEADER + '''<!-- Esquadrão de construtores: %d x %s. -->
+<Entity parent="dow_squad|%s%s">
+%s  <BattalionLeader>
+    <Role>skirmisher</Role>
+    <Columns>3</Columns>
+    <Spacing>2.5</Spacing>
+    <MemberTemplates>%s</MemberTemplates>
+    <InitialMembers>%d</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">%smember_%s</Entities>
+  </Trainer>
+  <TrainingRestrictions>
+    <Category>Worker</Category>
+  </TrainingRestrictions>
+  <Identity>
+    <GenericName>%s</GenericName>
+    <Tooltip>%s</Tooltip>
+    <SelectionGroupName/>
+  </Identity>
+</Entity>
+''' % (n, escape(b["name"]), base, f["builder"], cost_xml(60, 0, 1, 15), "%smember_%s:%d" % (base, f["builder"], n - 1), n - 1,
+			base, f["builder"], escape(f.get("builder_squad_name", b["name"])), escape(tip)))
+	else:
+		text = unit_template(civ, f["builder"], b, f, "builder")
+		text = text.replace("  <Auras disable=\"\"/>\n", cost_xml(60, 0, 1, 15) +
+			'  <Builder>\n    <Rate>1.0</Rate>\n    <Entities datatype="tokens" replace="">\n%s    </Entities>\n  </Builder>\n' % builds +
+			"  <TrainingRestrictions>\n    <Category>Worker</Category>\n  </TrainingRestrictions>\n  <Auras disable=\"\"/>\n", 1)
+		text = text.replace("  </Identity>\n", '    <Classes datatype="tokens">Worker DowBuilder</Classes>\n  </Identity>\n', 1)
+		write("simulation/templates/%sbuilder.xml" % base, text)
 	trains["hq"].insert(0, base + "builder")
 	# Veículos com torre e aeronave da Guarda (gen_civs.py).
 	if f.get("turret_vehicles"):
@@ -432,6 +485,13 @@ def gen_units(civ, f):
 def roles_of(f):
 	"""Prédios da facção: todos os de F.ROLES, ou só os de f["roles"]."""
 	return f.get("roles", F.ROLES)
+
+
+def clean_foundation(w, d):
+	"""Planta sem andaimes, tijolos e carrinhos (pedido do usuário): só a
+	marca de terra no chão, do tamanho do fndn_NxN que o gen_civs escolheria;
+	o prédio sobe do chão como antes (prévia "construction|" do Foundation)."""
+	return G["foundation"](w, d).replace("structures/fndn_", "props/structures/decals/dirt_")
 
 
 def kit_model(civ, f, role):
@@ -649,13 +709,13 @@ TURRETS = {
 PARENTS = dict(hq="structures/rome/civil_centre", barracks="structures/rome/barracks", generator="structures/rome/field",
 	thermo="structures/rome/field", armory="structures/rome/forge", stable="structures/rome/stable", arsenal="structures/rome/arsenal",
 	turret="structures/rome/sentry_tower", at_turret="structures/rome/tower_artillery", fortress="structures/rome/fortress",
-	banner="structures/rome/sentry_tower")
+	banner="structures/rome/sentry_tower", auxiliary="structures/rome/barracks")
 COSTS = dict(hq=(1200, 400, 150), barracks=(250, 0, 45), generator=(80, 0, 30), thermo=(200, 100, 60), armory=(200, 0, 45),
 	stable=(250, 100, 60), arsenal=(300, 150, 60), turret=(100, 30, 30), at_turret=(150, 80, 40), fortress=(500, 400, 120),
-	banner=(220, 60, 40))
-HP = dict(hq=5000, barracks=2500, generator=900, thermo=1600, armory=2000, stable=2800, arsenal=2600, turret=900, at_turret=1000, fortress=6000, banner=1800)
+	banner=(220, 60, 40), auxiliary=(220, 0, 45))
+HP = dict(hq=5000, barracks=2500, generator=900, thermo=1600, armory=2000, stable=2800, arsenal=2600, turret=900, at_turret=1000, fortress=6000, banner=1800, auxiliary=2200)
 TIER = dict(stable=1, arsenal=2, thermo=2, at_turret=2, fortress=3)
-POP = dict(hq=40, barracks=20, stable=10, arsenal=20, fortress=30, banner=10)
+POP = dict(hq=40, barracks=20, stable=10, arsenal=20, fortress=30, banner=10, auxiliary=10)
 FORGE = '''  <Researcher>
     <Technologies datatype="tokens" replace="">
       soldier_attack_ranged_01
@@ -723,7 +783,10 @@ def powers_note(f, role):
 
 def gen_structures(civ, f, trains):
 	mode = f["mode"]
-	auto = f.get("autobuild", 1.6 if mode == "summon" else 0.3)
+	# orbital (Space Marines): as estruturas descem em cápsulas de desembarque
+	# (ZZ_DowSummon.js) e se montam sozinhas, como as invocadas.
+	summoned = mode in ("summon", "orbital")
+	auto = f.get("autobuild", 1.6 if summoned else 0.3)
 	lost = [r for r, units in trains.items() if units and r not in roles_of(f)]
 	if lost:
 		sys.exit("%s: unidades treinadas em prédios que a facção não tem: %s" % (civ, lost))
@@ -731,7 +794,7 @@ def gen_structures(civ, f, trains):
 		actor, model = struct_actor(civ, f, role)
 		w, d, h = box(model)
 		req, en, time = f.get("costs", {}).get(role, COSTS[role])
-		if mode == "summon":
+		if summoned:
 			time = int(time * 0.8)
 		name = f["names"][role]
 		classes, visible, extra = [], [], ""
@@ -746,6 +809,7 @@ def gen_structures(civ, f, trains):
 			"turret": "Defesa contra infantaria.",
 			"at_turret": "Defesa contra veículos.",
 			"fortress": "Estrutura suprema (Nível 3): treina a unidade suprema da facção.",
+			"auxiliary": "Quartel dos auxiliares: treina os esquadrões aliados da facção.",
 			"banner": "Estandarte: atira na infantaria que chega perto e dá +10 de população. É a estrutura de nível (exigida pelo Nível 3) e libera o poder especial da facção (Nível 3).",
 		}[role]
 		tooltip = f.get("tooltips", {}).get(role, tooltip)
@@ -754,7 +818,8 @@ def gen_structures(civ, f, trains):
 			extra += ('  <ResourceTrickle>\n    <Rates>\n      <requisition>2.0</requisition>\n    </Rates>\n    <Interval>1000</Interval>\n  </ResourceTrickle>\n'
 				'  <ResourceDropsite disable=""/>\n  <Researcher>\n    <Technologies datatype="tokens" replace="">\n      phase_town_{civ}\n      phase_city_{civ}\n'
 				'      unlock_shared_los\n    </Technologies>\n  </Researcher>\n')
-		elif role == "barracks":
+		elif role in ("barracks", "auxiliary"):
+			# auxiliary: o segundo quartel (Tau: Centro de Moldagem Kroot).
 			classes += ["BattalionResupplyPoint"]
 			extra += '  <Researcher>\n    <Technologies datatype="tokens" replace=""/>\n  </Researcher>\n'
 		elif role in ("generator", "thermo"):
@@ -805,7 +870,7 @@ def gen_structures(civ, f, trains):
 		category = {"generator": "Field", "thermo": "Reactor"}.get(role)
 		out += "  <BuildRestrictions>\n    <Territory>own neutral</Territory>\n%s  </BuildRestrictions>\n" % (
 			"    <Category>%s</Category>\n" % category if category else "")
-		if mode == "summon":
+		if summoned:
 			classes.append("DowSummoned")
 		out += "  <TerritoryDecay disable=\"\"/>\n"
 		out += "  <Identity>\n    <Civ>%s</Civ>\n    <GenericName>%s</GenericName>\n    <SpecificName>%s</SpecificName>\n" % (civ, escape(name), escape(f["name"]))
@@ -816,7 +881,7 @@ def gen_structures(civ, f, trains):
 		out += extra
 		out += "  <StatusBars>\n    <HeightOffset>%.1f</HeightOffset>\n  </StatusBars>\n" % (h + 3.0)
 		out += "  <VisualActor>\n    <Actor>%s</Actor>\n    <FoundationActor>%s</FoundationActor>\n  </VisualActor>\n</Entity>\n" % (
-			actor, G["foundation"](w, d))
+			actor, clean_foundation(w, d))
 		write("simulation/templates/structures/%s/%s.xml" % (civ, role), out)
 	# Posto de escuta: o ponto estratégico promovido (Upgrade do ponto).
 	model = kit_model(civ, f, "listening_post")
@@ -1068,6 +1133,7 @@ def main():
 	# Legiões do Caos: o mesmo (tools/dow/legions.py).
 	F.LEGIONS.assets(write)
 	ritual_fx.summon_fx(write)
+	laser_fx.assets(write)
 	for civ in F.ORDER:
 		f = F.FACTIONS[civ]
 		emblem(civ, f)

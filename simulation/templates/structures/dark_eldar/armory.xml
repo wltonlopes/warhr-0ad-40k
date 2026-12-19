@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="23.0" depth="15.5"/>
-    <Height>13.0</Height>
+    <Square width="16.9" depth="18.0"/>
+    <Height>14.8</Height>
   </Footprint>
   <Obstruction>
-    <Static width="21.0" depth="13.5"/>
+    <Static width="14.9" depth="16.0"/>
   </Obstruction>
   <Health>
     <Max>2000</Max>
@@ -30,8 +30,8 @@
     <Civ>dark_eldar</Civ>
     <GenericName>Laboratório do Hemónculo</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
-    <Tooltip>Pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Véu da Escuridão.</Tooltip>
-    <Icon>structures/dark_eldar/dark_eldar_forge.png</Icon>
+    <Tooltip>Laboratório do Hemónculo: tanques de carne e de venenos; treina o Hemónculo e pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Véu da Escuridão.</Tooltip>
+    <Icon>structures/dark_eldar/dark_eldar_haemonculus_lab.png</Icon>
     <Classes datatype="tokens">DowArmory DowSummoned DowArmory</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -53,7 +53,6 @@
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">
-      units/dark_eldar/warp_beast
       units/dark_eldar/hero_haemonculus
     </Entities>
   </Trainer>
@@ -68,10 +67,10 @@
     </sandstorm>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>16.0</HeightOffset>
+    <HeightOffset>17.8</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/dark_eldar/armory.xml</Actor>
-    <FoundationActor>structures/fndn_4x4.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_3x3.xml</FoundationActor>
   </VisualActor>
 </Entity>

@@ -45,6 +45,11 @@
 			"Name": "A Frota Imperial",
 			"History": "",
 			"Description": "Cápsulas de desembarque e o Bombardeio Orbital."
+		},
+		{
+			"Name": "Padrões STC",
+			"History": "",
+			"Description": "Cada obra recebe do espaço um contêiner STC com o núcleo de dados; os Tecnossacerdotes a erguem a partir dele."
 		}
 	],
 	"WallSets": [],

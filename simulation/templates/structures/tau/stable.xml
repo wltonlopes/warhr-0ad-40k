@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="27.0" depth="27.0"/>
-    <Height>2.4</Height>
+    <Square width="29.0" depth="20.8"/>
+    <Height>9.4</Height>
   </Footprint>
   <Obstruction>
-    <Static width="25.0" depth="25.0"/>
+    <Static width="27.0" depth="18.8"/>
   </Obstruction>
   <Health>
     <Max>2800</Max>
@@ -31,7 +31,7 @@
     <GenericName>Farol de Veículos</GenericName>
     <SpecificName>Império Tau</SpecificName>
     <Tooltip>Farol de Veículos: a Manta desce os trajes de batalha: Crisis XV8 (Nível 2), Broadside e o Tanque Andador (Nível 3).</Tooltip>
-    <Icon>structures/tau/tau_stable.png</Icon>
+    <Icon>structures/tau/tau_vehicle_beacon.png</Icon>
     <Classes datatype="tokens">DowStable</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -49,10 +49,10 @@
     <Bonus>10</Bonus>
   </Population>
   <StatusBars>
-    <HeightOffset>5.4</HeightOffset>
+    <HeightOffset>12.4</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/tau/stable.xml</Actor>
-    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
   </VisualActor>
 </Entity>

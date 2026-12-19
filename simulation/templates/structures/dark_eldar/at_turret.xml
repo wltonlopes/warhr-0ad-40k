@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Torre de Lança Escura (at_turret) -->
+<!-- Gaiola de Almas (at_turret) -->
 <Entity parent="structures/rome/tower_artillery">
   <Cost>
     <BuildTime>32</BuildTime>
@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="4.2" depth="11.0"/>
-    <Height>9.2</Height>
+    <Square width="11.0" depth="9.1"/>
+    <Height>10.4</Height>
   </Footprint>
   <Obstruction>
-    <Static width="2.2" depth="9.0"/>
+    <Static width="9.0" depth="7.1"/>
   </Obstruction>
   <Health>
     <Max>1000</Max>
@@ -28,10 +28,10 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>dark_eldar</Civ>
-    <GenericName>Torre de Lança Escura</GenericName>
+    <GenericName>Gaiola de Almas</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
-    <Tooltip>Defesa contra veículos.</Tooltip>
-    <Icon>structures/dark_eldar/dark_eldar_at_position.png</Icon>
+    <Tooltip>Gaiola de Almas (Nível 2): o cristal solta raios de almas que perfuram blindados.</Tooltip>
+    <Icon>structures/dark_eldar/dark_eldar_soul_cage.png</Icon>
     <Classes datatype="tokens">DowSummoned DowAtTurret</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
@@ -60,8 +60,8 @@
         </Specialist>
       </Bonuses>
       <Projectile>
-        <ActorName>props/units/weapons/ammo/pulse_bolt.xml</ActorName>
-        <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
+        <ActorName>props/units/weapons/ammo/pulse_bolt_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/pulse_impact.xml</ImpactActorName>
         <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
         <Speed>360</Speed>
         <Spread>1.0</Spread>
@@ -87,10 +87,10 @@
     <Max>2</Max>
   </GarrisonHolder>
   <StatusBars>
-    <HeightOffset>12.2</HeightOffset>
+    <HeightOffset>13.4</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/dark_eldar/at_turret.xml</Actor>
-    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_2x2.xml</FoundationActor>
   </VisualActor>
 </Entity>

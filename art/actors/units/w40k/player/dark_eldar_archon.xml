@@ -28,8 +28,12 @@
 		<variant frequency="0" name="fps_hidden">
 			<mesh>skeletal/fps_hidden/dark_eldar_dark_eldar_archon_t_hidden.dae</mesh>
 			<props>
+				<prop actor="" attachpoint="ammo"/>
+				<prop actor="" attachpoint="shield"/>
+				<prop actor="" attachpoint="shield_arm"/>
 				<prop actor="" attachpoint="weapon_L"/>
 				<prop actor="" attachpoint="weapon_R"/>
+				<prop actor="" attachpoint="weapon_bow"/>
 			</props>
 		</variant>
 	</group>

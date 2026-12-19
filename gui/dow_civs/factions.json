@@ -13,6 +13,10 @@
 			{
 				"name": "A Frota Imperial",
 				"desc": "Cápsulas de desembarque e o Bombardeio Orbital."
+			},
+			{
+				"name": "Padrões STC",
+				"desc": "Cada obra recebe do espaço um contêiner STC com o núcleo de dados; os Tecnossacerdotes a erguem a partir dele."
 			}
 		],
 		"builder": "Tecnossacerdote",
@@ -84,10 +88,14 @@
 			{
 				"name": "Assalto Orbital",
 				"desc": "Cápsulas de desembarque com esquadras táticas e o Bombardeio Orbital."
+			},
+			{
+				"name": "Desembarque de Estruturas",
+				"desc": "As estruturas descem do espaço em cápsulas e se montam sozinhas, supervisionadas pelos Tecnomarines."
 			}
 		],
 		"builder": "Tecnomarine",
-		"mode": "build",
+		"mode": "orbital",
 		"squads": [
 			"Esquadra Tática",
 			"Esquadra de Assalto",
@@ -185,7 +193,7 @@
 			}
 		],
 		"builder": "Tecnomarine",
-		"mode": "build",
+		"mode": "orbital",
 		"squads": [
 			"Esquadra Tática",
 			"Esquadra de Assalto",
@@ -283,7 +291,7 @@
 			}
 		],
 		"builder": "Tecnomarine",
-		"mode": "build",
+		"mode": "orbital",
 		"squads": [
 			"Esquadra Tática",
 			"Esquadra de Assalto",
@@ -381,7 +389,7 @@
 			}
 		],
 		"builder": "Tecnomarine",
-		"mode": "build",
+		"mode": "orbital",
 		"squads": [
 			"Esquadra Tática",
 			"Esquadra de Assalto",
@@ -479,7 +487,7 @@
 			}
 		],
 		"builder": "Tecnomarine",
-		"mode": "build",
+		"mode": "orbital",
 		"squads": [
 			"Esquadra Tática",
 			"Esquadra de Assalto",
@@ -577,7 +585,7 @@
 			}
 		],
 		"builder": "Tecnomarine",
-		"mode": "build",
+		"mode": "orbital",
 		"squads": [
 			"Esquadra Tática",
 			"Esquadra de Assalto",
@@ -675,7 +683,7 @@
 			}
 		],
 		"builder": "Tecnomarine",
-		"mode": "build",
+		"mode": "orbital",
 		"squads": [
 			"Esquadra Tática",
 			"Esquadra de Assalto",
@@ -985,11 +993,6 @@
 				"name": "Templo dos Íncubos",
 				"icon": "w40k/drukhari/r1c0.png",
 				"kind": "Esquadrão"
-			},
-			{
-				"name": "Barca de Ataque",
-				"icon": "w40k/drukhari/r3c2.png",
-				"kind": "Veículo"
 			},
 			{
 				"name": "Warp Beast",

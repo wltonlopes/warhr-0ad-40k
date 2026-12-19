@@ -20,7 +20,7 @@
       <RepeatTime>900</RepeatTime>
       <Projectile>
         <ActorName>props/units/weapons/ammo/pulse_bolt.xml</ActorName>
-        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ImpactActorName>props/units/weapons/ammo/pulse_impact.xml</ImpactActorName>
         <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
         <Speed>320</Speed>
         <Spread>1.4</Spread>
@@ -46,7 +46,7 @@
     <Civ>tau</Civ>
     <GenericName>Posto de Escuta</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Icon>structures/tau/tau_comms_centre.png</Icon>
+    <Icon>structures/tau/tau_listening_post.png</Icon>
   </Identity>
   <VisualActor>
     <Actor>structures/dow/tau/listening_post.xml</Actor>

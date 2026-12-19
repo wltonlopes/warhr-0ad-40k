@@ -177,34 +177,6 @@
 		"tris": 2316,
 		"tris_original": 2054
 	},
-	"chaos_carriage": {
-		"max": [
-			3.099,
-			8.382,
-			8.102
-		],
-		"mesh": "vehicle/chaos/chaos_carriage.dae",
-		"min": [
-			-3.096,
-			-8.282,
-			-0.023
-		],
-		"props": {
-			"w_01": [
-				2.634,
-				5.029,
-				0.0
-			],
-			"w_02": [
-				-2.631,
-				5.029,
-				0.0
-			]
-		},
-		"texture": "vehicle/chaos/chaos_carriage.png",
-		"tris": 4999,
-		"tris_original": 184303
-	},
 	"chaos_chaos_bolter_tower": {
 		"ao": "structural/chaos/ao/chaos_bolter_tower.png",
 		"max": [
@@ -832,6 +804,26 @@
 		"tris": 2438,
 		"tris_original": 1219
 	},
+	"dark_eldar_dark_foundry": {
+		"ao": "structural/dark_eldar/ao/dark_eldar_dark_foundry.png",
+		"kit": "dark_eldar_02",
+		"max": [
+			15.0,
+			8.123,
+			12.051
+		],
+		"mesh": "structural/dark_eldar/dark_eldar_dark_foundry.dae",
+		"min": [
+			-15.0,
+			-8.123,
+			-0.4
+		],
+		"norm": "structural/dark_eldar/dark_eldar_dark_foundry_norm.png",
+		"spec": "structural/dark_eldar/dark_eldar_dark_foundry_spec.png",
+		"texture": "structural/dark_eldar/dark_eldar_dark_foundry.png",
+		"tris": 5624,
+		"tris_original": 5624
+	},
 	"dark_eldar_defense_tower": {
 		"max": [
 			6.0,
@@ -900,6 +892,46 @@
 		"tris": 7956,
 		"tris_original": 5246
 	},
+	"dark_eldar_haemonculus_lab": {
+		"ao": "structural/dark_eldar/ao/dark_eldar_haemonculus_lab.png",
+		"kit": "dark_eldar_02",
+		"max": [
+			7.96,
+			8.5,
+			14.541
+		],
+		"mesh": "structural/dark_eldar/dark_eldar_haemonculus_lab.dae",
+		"min": [
+			-7.96,
+			-8.5,
+			-0.3
+		],
+		"norm": "structural/dark_eldar/dark_eldar_haemonculus_lab_norm.png",
+		"spec": "structural/dark_eldar/dark_eldar_haemonculus_lab_spec.png",
+		"texture": "structural/dark_eldar/dark_eldar_haemonculus_lab.png",
+		"tris": 3168,
+		"tris_original": 3168
+	},
+	"dark_eldar_hall_of_blood": {
+		"ao": "structural/dark_eldar/ao/dark_eldar_hall_of_blood.png",
+		"kit": "dark_eldar_02",
+		"max": [
+			15.0,
+			9.85,
+			11.317
+		],
+		"mesh": "structural/dark_eldar/dark_eldar_hall_of_blood.dae",
+		"min": [
+			-15.0,
+			-9.85,
+			-0.4
+		],
+		"norm": "structural/dark_eldar/dark_eldar_hall_of_blood_norm.png",
+		"spec": "structural/dark_eldar/dark_eldar_hall_of_blood_spec.png",
+		"texture": "structural/dark_eldar/dark_eldar_hall_of_blood.png",
+		"tris": 3521,
+		"tris_original": 3521
+	},
 	"dark_eldar_incubus": {
 		"max": [
 			1.688,
@@ -915,6 +947,26 @@
 		"texture": "skeletal/dark_eldar/dark_eldar_incubus.png",
 		"tris": 4995,
 		"tris_original": 126006
+	},
+	"dark_eldar_kabal_fortress": {
+		"ao": "structural/dark_eldar/ao/dark_eldar_kabal_fortress.png",
+		"kit": "dark_eldar_01",
+		"max": [
+			18.0,
+			12.879,
+			14.964
+		],
+		"mesh": "structural/dark_eldar/dark_eldar_kabal_fortress.dae",
+		"min": [
+			-18.0,
+			-12.879,
+			-0.4
+		],
+		"norm": "structural/dark_eldar/dark_eldar_kabal_fortress_norm.png",
+		"spec": "structural/dark_eldar/dark_eldar_kabal_fortress_spec.png",
+		"texture": "structural/dark_eldar/dark_eldar_kabal_fortress.png",
+		"tris": 4844,
+		"tris_original": 4844
 	},
 	"dark_eldar_outpost": {
 		"max": [
@@ -932,6 +984,26 @@
 		"texture": "structural/dark_eldar/dark_eldar_outpost.png",
 		"tris": 362,
 		"tris_original": 306
+	},
+	"dark_eldar_plasma_generator": {
+		"ao": "structural/dark_eldar/ao/dark_eldar_plasma_generator.png",
+		"kit": "dark_eldar_01",
+		"max": [
+			8.5,
+			7.1,
+			7.6
+		],
+		"mesh": "structural/dark_eldar/dark_eldar_plasma_generator.dae",
+		"min": [
+			-8.5,
+			-7.1,
+			-0.3
+		],
+		"norm": "structural/dark_eldar/dark_eldar_plasma_generator_norm.png",
+		"spec": "structural/dark_eldar/dark_eldar_plasma_generator_spec.png",
+		"texture": "structural/dark_eldar/dark_eldar_plasma_generator.png",
+		"tris": 3765,
+		"tris_original": 3765
 	},
 	"dark_eldar_range": {
 		"max": [
@@ -984,6 +1056,46 @@
 		"tris": 4584,
 		"tris_original": 2320
 	},
+	"dark_eldar_slave_chamber": {
+		"ao": "structural/dark_eldar/ao/dark_eldar_slave_chamber.png",
+		"kit": "dark_eldar_01",
+		"max": [
+			14.0,
+			11.016,
+			11.634
+		],
+		"mesh": "structural/dark_eldar/dark_eldar_slave_chamber.dae",
+		"min": [
+			-14.0,
+			-11.016,
+			-0.3
+		],
+		"norm": "structural/dark_eldar/dark_eldar_slave_chamber_norm.png",
+		"spec": "structural/dark_eldar/dark_eldar_slave_chamber_spec.png",
+		"texture": "structural/dark_eldar/dark_eldar_slave_chamber.png",
+		"tris": 2392,
+		"tris_original": 2392
+	},
+	"dark_eldar_soul_cage": {
+		"ao": "structural/dark_eldar/ao/dark_eldar_soul_cage.png",
+		"kit": "dark_eldar_02",
+		"max": [
+			5.0,
+			4.043,
+			10.235
+		],
+		"mesh": "structural/dark_eldar/dark_eldar_soul_cage.dae",
+		"min": [
+			-5.0,
+			-4.043,
+			-0.2
+		],
+		"norm": "structural/dark_eldar/dark_eldar_soul_cage_norm.png",
+		"spec": "structural/dark_eldar/dark_eldar_soul_cage_spec.png",
+		"texture": "structural/dark_eldar/dark_eldar_soul_cage.png",
+		"tris": 1750,
+		"tris_original": 1750
+	},
 	"dark_eldar_stable": {
 		"max": [
 			11.295,
@@ -1018,6 +1130,46 @@
 		"tris": 8000,
 		"tris_original": 4272
 	},
+	"dark_eldar_thermo_plasma": {
+		"ao": "structural/dark_eldar/ao/dark_eldar_thermo_plasma.png",
+		"kit": "dark_eldar_01",
+		"max": [
+			9.5,
+			6.603,
+			7.368
+		],
+		"mesh": "structural/dark_eldar/dark_eldar_thermo_plasma.dae",
+		"min": [
+			-9.5,
+			-6.603,
+			-0.3
+		],
+		"norm": "structural/dark_eldar/dark_eldar_thermo_plasma_norm.png",
+		"spec": "structural/dark_eldar/dark_eldar_thermo_plasma_spec.png",
+		"texture": "structural/dark_eldar/dark_eldar_thermo_plasma.png",
+		"tris": 4824,
+		"tris_original": 4824
+	},
+	"dark_eldar_tower_of_loathing": {
+		"ao": "structural/dark_eldar/ao/dark_eldar_tower_of_loathing.png",
+		"kit": "dark_eldar_01",
+		"max": [
+			6.278,
+			6.774,
+			18.8
+		],
+		"mesh": "structural/dark_eldar/dark_eldar_tower_of_loathing.dae",
+		"min": [
+			-6.278,
+			-6.774,
+			-0.2
+		],
+		"norm": "structural/dark_eldar/dark_eldar_tower_of_loathing_norm.png",
+		"spec": "structural/dark_eldar/dark_eldar_tower_of_loathing_spec.png",
+		"texture": "structural/dark_eldar/dark_eldar_tower_of_loathing.png",
+		"tris": 2659,
+		"tris_original": 2659
+	},
 	"dark_eldar_warrior": {
 		"max": [
 			1.674,
@@ -1049,6 +1201,26 @@
 		"texture": "skeletal/dark_eldar/dark_eldar_wych.png",
 		"tris": 4999,
 		"tris_original": 168158
+	},
+	"dark_eldar_wych_arena": {
+		"ao": "structural/dark_eldar/ao/dark_eldar_wych_arena.png",
+		"kit": "dark_eldar_02",
+		"max": [
+			15.0,
+			10.188,
+			10.6
+		],
+		"mesh": "structural/dark_eldar/dark_eldar_wych_arena.dae",
+		"min": [
+			-15.0,
+			-10.188,
+			-0.4
+		],
+		"norm": "structural/dark_eldar/dark_eldar_wych_arena_norm.png",
+		"spec": "structural/dark_eldar/dark_eldar_wych_arena_spec.png",
+		"texture": "structural/dark_eldar/dark_eldar_wych_arena.png",
+		"tris": 3793,
+		"tris_original": 3793
 	},
 	"dark_eldar_yvraine": {
 		"max": [
@@ -1098,6 +1270,46 @@
 		"texture": "props/imperial/drop_pod.png",
 		"tris": 3662,
 		"tris_original": 3662
+	},
+	"drop_pod_builder": {
+		"ao": "props/special/pods/ao/drop_pod_builder.png",
+		"kit": "imperium_pods",
+		"max": [
+			5.5,
+			2.848,
+			6.436
+		],
+		"mesh": "props/special/pods/drop_pod_builder.dae",
+		"min": [
+			-5.5,
+			-2.848,
+			0.0
+		],
+		"norm": "props/special/pods/drop_pod_builder_norm.png",
+		"spec": "props/special/pods/drop_pod_builder_spec.png",
+		"texture": "props/special/pods/drop_pod_builder.png",
+		"tris": 4343,
+		"tris_original": 4343
+	},
+	"drop_pod_troops": {
+		"ao": "props/special/pods/ao/drop_pod_troops.png",
+		"kit": "imperium_pods",
+		"max": [
+			4.005,
+			3.557,
+			10.0
+		],
+		"mesh": "props/special/pods/drop_pod_troops.dae",
+		"min": [
+			-4.005,
+			-3.557,
+			0.0
+		],
+		"norm": "props/special/pods/drop_pod_troops_norm.png",
+		"spec": "props/special/pods/drop_pod_troops_spec.png",
+		"texture": "props/special/pods/drop_pod_troops.png",
+		"tris": 2930,
+		"tris_original": 2930
 	},
 	"eldar_aspect_portal": {
 		"ao": "structural/eldar/ao/aspect_portal.png",
@@ -3896,6 +4108,26 @@
 		"tris": 998,
 		"tris_original": 13233
 	},
+	"stc_container": {
+		"ao": "props/special/pods/ao/stc_container.png",
+		"kit": "imperium_pods",
+		"max": [
+			5.0,
+			2.164,
+			4.073
+		],
+		"mesh": "props/special/pods/stc_container.dae",
+		"min": [
+			-5.0,
+			-2.164,
+			0.0
+		],
+		"norm": "props/special/pods/stc_container_norm.png",
+		"spec": "props/special/pods/stc_container_spec.png",
+		"texture": "props/special/pods/stc_container.png",
+		"tris": 2847,
+		"tris_original": 2847
+	},
 	"tau_arsenal": {
 		"max": [
 			8.0,
@@ -3947,6 +4179,26 @@
 		"tris": 4000,
 		"tris_original": 4452
 	},
+	"tau_cadre_hq": {
+		"ao": "structural/tau/ao/tau_cadre_hq.png",
+		"kit": "tau_01",
+		"max": [
+			18.0,
+			12.136,
+			18.985
+		],
+		"mesh": "structural/tau/tau_cadre_hq.dae",
+		"min": [
+			-18.0,
+			-12.136,
+			-0.4
+		],
+		"norm": "structural/tau/tau_cadre_hq_norm.png",
+		"spec": "structural/tau/tau_cadre_hq_spec.png",
+		"texture": "structural/tau/tau_cadre_hq.png",
+		"tris": 5112,
+		"tris_original": 5112
+	},
 	"tau_civil_centre": {
 		"max": [
 			20.0,
@@ -3963,6 +4215,26 @@
 		"texture": "structural/tau/tau_civil_centre.png",
 		"tris": 3162,
 		"tris_original": 3162
+	},
+	"tau_coalition_center": {
+		"ao": "structural/tau/ao/tau_coalition_center.png",
+		"kit": "tau_02",
+		"max": [
+			16.0,
+			9.859,
+			11.56
+		],
+		"mesh": "structural/tau/tau_coalition_center.dae",
+		"min": [
+			-16.0,
+			-9.859,
+			-0.4
+		],
+		"norm": "structural/tau/tau_coalition_center_norm.png",
+		"spec": "structural/tau/tau_coalition_center_spec.png",
+		"texture": "structural/tau/tau_coalition_center.png",
+		"tris": 8801,
+		"tris_original": 8801
 	},
 	"tau_comms_centre": {
 		"max": [
@@ -4014,6 +4286,26 @@
 		"texture": "structural/tau/tau_field.png",
 		"tris": 1910,
 		"tris_original": 1910
+	},
+	"tau_fire_barracks": {
+		"ao": "structural/tau/ao/tau_fire_barracks.png",
+		"kit": "tau_03",
+		"max": [
+			15.0,
+			8.936,
+			11.855
+		],
+		"mesh": "structural/tau/tau_fire_barracks.dae",
+		"min": [
+			-15.0,
+			-8.936,
+			-0.4
+		],
+		"norm": "structural/tau/tau_fire_barracks_norm.png",
+		"spec": "structural/tau/tau_fire_barracks_spec.png",
+		"texture": "structural/tau/tau_fire_barracks.png",
+		"tris": 736,
+		"tris_original": 736
 	},
 	"tau_fire_warrior": {
 		"max": [
@@ -4068,6 +4360,86 @@
 		"tris": 910,
 		"tris_original": 910
 	},
+	"tau_kauyon_post": {
+		"ao": "structural/tau/ao/tau_kauyon_post.png",
+		"kit": "tau_02",
+		"max": [
+			10.0,
+			6.124,
+			8.227
+		],
+		"mesh": "structural/tau/tau_kauyon_post.dae",
+		"min": [
+			-10.0,
+			-6.124,
+			-0.3
+		],
+		"norm": "structural/tau/tau_kauyon_post_norm.png",
+		"spec": "structural/tau/tau_kauyon_post_spec.png",
+		"texture": "structural/tau/tau_kauyon_post.png",
+		"tris": 3843,
+		"tris_original": 3843
+	},
+	"tau_kroot_center": {
+		"ao": "structural/tau/ao/tau_kroot_center.png",
+		"kit": "tau_03",
+		"max": [
+			13.0,
+			9.1,
+			10.471
+		],
+		"mesh": "structural/tau/tau_kroot_center.dae",
+		"min": [
+			-13.0,
+			-9.1,
+			-0.3
+		],
+		"norm": "structural/tau/tau_kroot_center_norm.png",
+		"spec": "structural/tau/tau_kroot_center_spec.png",
+		"texture": "structural/tau/tau_kroot_center.png",
+		"tris": 2647,
+		"tris_original": 2647
+	},
+	"tau_listening_post": {
+		"ao": "structural/tau/ao/tau_listening_post.png",
+		"kit": "tau_01",
+		"max": [
+			6.0,
+			5.085,
+			10.58
+		],
+		"mesh": "structural/tau/tau_listening_post.dae",
+		"min": [
+			-6.0,
+			-5.085,
+			-0.2
+		],
+		"norm": "structural/tau/tau_listening_post_norm.png",
+		"spec": "structural/tau/tau_listening_post_spec.png",
+		"texture": "structural/tau/tau_listening_post.png",
+		"tris": 3535,
+		"tris_original": 3535
+	},
+	"tau_montka_post": {
+		"ao": "structural/tau/ao/tau_montka_post.png",
+		"kit": "tau_02",
+		"max": [
+			13.0,
+			11.986,
+			16.159
+		],
+		"mesh": "structural/tau/tau_montka_post.dae",
+		"min": [
+			-13.0,
+			-11.986,
+			-0.3
+		],
+		"norm": "structural/tau/tau_montka_post_norm.png",
+		"spec": "structural/tau/tau_montka_post_spec.png",
+		"texture": "structural/tau/tau_montka_post.png",
+		"tris": 4839,
+		"tris_original": 4839
+	},
 	"tau_outpost": {
 		"max": [
 			1.883,
@@ -4084,6 +4456,46 @@
 		"texture": "structural/tau/tau_outpost.png",
 		"tris": 1440,
 		"tris_original": 1440
+	},
+	"tau_path_enlightenment": {
+		"ao": "structural/tau/ao/tau_path_enlightenment.png",
+		"kit": "tau_03",
+		"max": [
+			7.5,
+			5.283,
+			9.794
+		],
+		"mesh": "structural/tau/tau_path_enlightenment.dae",
+		"min": [
+			-7.5,
+			-5.283,
+			-0.3
+		],
+		"norm": "structural/tau/tau_path_enlightenment_norm.png",
+		"spec": "structural/tau/tau_path_enlightenment_spec.png",
+		"texture": "structural/tau/tau_path_enlightenment.png",
+		"tris": 520,
+		"tris_original": 520
+	},
+	"tau_plasma_generator": {
+		"ao": "structural/tau/ao/tau_plasma_generator.png",
+		"kit": "tau_01",
+		"max": [
+			7.5,
+			4.87,
+			8.758
+		],
+		"mesh": "structural/tau/tau_plasma_generator.dae",
+		"min": [
+			-7.5,
+			-4.87,
+			-0.3
+		],
+		"norm": "structural/tau/tau_plasma_generator_norm.png",
+		"spec": "structural/tau/tau_plasma_generator_spec.png",
+		"texture": "structural/tau/tau_plasma_generator.png",
+		"tris": 4427,
+		"tris_original": 4427
 	},
 	"tau_range": {
 		"max": [
@@ -4168,6 +4580,46 @@
 		"texture": "structural/tau/tau_storehouse.png",
 		"tris": 2943,
 		"tris_original": 2943
+	},
+	"tau_thermo_plasma": {
+		"ao": "structural/tau/ao/tau_thermo_plasma.png",
+		"kit": "tau_01",
+		"max": [
+			9.0,
+			6.502,
+			7.968
+		],
+		"mesh": "structural/tau/tau_thermo_plasma.dae",
+		"min": [
+			-9.0,
+			-6.502,
+			-0.3
+		],
+		"norm": "structural/tau/tau_thermo_plasma_norm.png",
+		"spec": "structural/tau/tau_thermo_plasma_spec.png",
+		"texture": "structural/tau/tau_thermo_plasma.png",
+		"tris": 4585,
+		"tris_original": 4585
+	},
+	"tau_vehicle_beacon": {
+		"ao": "structural/tau/ao/tau_vehicle_beacon.png",
+		"kit": "tau_03",
+		"max": [
+			14.0,
+			9.906,
+			9.177
+		],
+		"mesh": "structural/tau/tau_vehicle_beacon.dae",
+		"min": [
+			-14.0,
+			-9.906,
+			-0.2
+		],
+		"norm": "structural/tau/tau_vehicle_beacon_norm.png",
+		"spec": "structural/tau/tau_vehicle_beacon_spec.png",
+		"texture": "structural/tau/tau_vehicle_beacon.png",
+		"tris": 672,
+		"tris_original": 672
 	},
 	"tomb_spyder": {
 		"max": [

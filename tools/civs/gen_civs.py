@@ -494,7 +494,6 @@ ART_KITS = (("eldar", "Eldar", ELDAR_ROLES), ("dark_eldar", "Eldar Sombrios", EL
 # Veículos sem esqueleto (deslizam): actor em vehicle/<civ>/<nome>.
 ART_VEHICLES = {
 	"imperial_field_gun": ("imperial", "Canhão de campanha sobre rodas (refs/turret.zip)."),
-	"chaos_carriage": ("chaos", "Carruagem assombrada (refs/tripo_convert_5aadccb2-*.zip)."),
 }
 
 

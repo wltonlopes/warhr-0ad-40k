@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="17.0" depth="14.1"/>
-    <Height>24.8</Height>
+    <Square width="27.0" depth="25.0"/>
+    <Height>16.5</Height>
   </Footprint>
   <Obstruction>
-    <Static width="15.0" depth="12.1"/>
+    <Static width="25.0" depth="23.0"/>
   </Obstruction>
   <Health>
     <Max>2600</Max>
@@ -31,7 +31,7 @@
     <GenericName>Posto de Comando Mont'ka</GenericName>
     <SpecificName>Império Tau</SpecificName>
     <Tooltip>Posto de Comando Mont'ka: doutrina do golpe mortal. Exigido pelo Nível 3; libera o Golpe Mont'ka.</Tooltip>
-    <Icon>structures/tau/tau_arsenal.png</Icon>
+    <Icon>structures/tau/tau_montka_post.png</Icon>
     <Classes datatype="tokens">DowTierBuilding DowArsenal</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
@@ -51,10 +51,10 @@
     </orbital_laser>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>27.8</HeightOffset>
+    <HeightOffset>19.5</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/tau/arsenal.xml</Actor>
-    <FoundationActor>structures/fndn_3x3.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_5x5.xml</FoundationActor>
   </VisualActor>
 </Entity>

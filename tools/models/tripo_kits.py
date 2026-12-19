@@ -22,6 +22,7 @@ Uso (na pasta do mod):
 """
 import glob
 import json
+import math
 import os
 import sys
 
@@ -38,7 +39,9 @@ import tripo_structures as TS  # noqa: E402
 REPORT = os.path.join(MOD, "tools", "models", "export_report.json")
 CAT = "props/hive"
 # Kits que não são do cenário da Hive City: pasta própria em art/meshes e skins.
-KIT_CAT = {"servitor_drone": "props/units/drones"}
+KIT_CAT = {"servitor_drone": "props/units/drones", "dark_eldar_01": "structural/dark_eldar",
+	"dark_eldar_02": "structural/dark_eldar", "imperium_pods": "props/special/pods",
+	"tau_01": "structural/tau", "tau_02": "structural/tau", "tau_03": "structural/tau"}
 
 # kit (subpasta): peças de baixo para cima, (nome, ("h"|"l", metros)).
 # Escala: guarda imperial ~4,6 m no jogo, porta ~6 m, tanque ~10 m.
@@ -94,15 +97,242 @@ KITS = {
 		("servo_skull", ("h", 2.2), 3.2),     # crânio servidor (Space Marines), cabos pendurados
 		("tau_gun_drone", ("l", 2.6), 3.0),   # drone de combate Tau com as carabinas de pulso
 	],
+	# Prédios dos Dark Eldar (darkeldar_01.zip e darkeldar_02.zip, 2026-12-18):
+	# a peça vira a estrutura "<nome>" do relatório (factions.py, structures=).
+	# Terceiro campo negativo = afunda a base no chão, como os prédios das outras facções.
+	"dark_eldar_01": [
+		("dark_eldar_slave_chamber", ("l", 28.0), -0.3),     # Câmara dos Escravos (posto de escuta; dobrada a pedido)
+		("dark_eldar_thermo_plasma", ("l", 19.0), -0.3),     # Gerador Termoplasma (termogerador)
+		("dark_eldar_plasma_generator", ("l", 17.0), -0.3),  # Gerador de Plasma
+		("dark_eldar_tower_of_loathing", ("h", 19.0), -0.2), # Torre do Ódio (torre)
+		("dark_eldar_kabal_fortress", ("l", 36.0), -0.4),    # Fortaleza da Cabala (QG)
+	],
+	"dark_eldar_02": [
+		("dark_eldar_soul_cage", ("l", 10.0), -0.2),         # Gaiola de Almas (torre antitanque)
+		("dark_eldar_wych_arena", ("l", 30.0), -0.4),        # Arena do Culto das Bruxas (estrutura de nível)
+		("dark_eldar_dark_foundry", ("l", 30.0), -0.4),      # Forja Sombria (veículos e feras)
+		("dark_eldar_haemonculus_lab", ("l", 17.0), -0.3),   # Laboratório do Hemónculo (armaria)
+		("dark_eldar_hall_of_blood", ("l", 30.0), -0.4),     # Salão de Sangue (caserna)
+	],
+	# Prédios do Império Tau (tau01/02/03.zip, 2026-12-18), de baixo para cima.
+	"tau_01": [
+		("tau_thermo_plasma", ("l", 18.0), -0.3),       # Gerador Termoplasma
+		("tau_plasma_generator", ("l", 15.0), -0.3),    # Gerador de Plasma
+		("tau_listening_post", ("l", 12.0), -0.2),      # Posto de Escuta
+		("tau_cadre_hq", ("l", 36.0), -0.4),            # Quartel-General do Quadro
+	],
+	"tau_02": [
+		("tau_coalition_center", ("l", 32.0), -0.4),    # Centro de Coalizão (fortaleza)
+		("tau_montka_post", ("l", 26.0), -0.3),         # Posto de Comando Mont'ka (estrutura de nível)
+		("tau_kauyon_post", ("l", 20.0), -0.3),         # Posto de Comando Kauyon (defesa)
+	],
+	"tau_03": [
+		("tau_vehicle_beacon", ("l", 28.0), -0.2),      # Farol de Veículos
+		("tau_kroot_center", ("l", 26.0), -0.3),        # Centro de Moldagem Kroot
+		("tau_path_enlightenment", ("l", 15.0), -0.3),  # Caminho da Iluminação (armaria)
+		("tau_fire_barracks", ("l", 30.0), -0.4),       # Caserna Tau (tau_barracks é o prédio antigo do modo FPS)
+	],
+	# Cápsulas do Imperium (prancha "contêiner STC e pods", 2026-12-18).
+	"imperium_pods": [
+		("drop_pod_builder", ("l", 11.0)),    # cápsula de construção dos Space Marines (casco baixo, braços recolhidos)
+		("drop_pod_troops", ("h", 10.0)),     # cápsula de tropas dos Ultramarines (aletas e rampas fechadas)
+		("stc_container", ("l", 10.0)),       # contêiner STC da Guarda (núcleo de dados das construções)
+	],
 }
 
 
 # Cortes forçados (altura no OBJ, 0 a 1): peças finas que atravessam o vão entre
 # duas peças (corrimão, cano) iriam juntá-las; cada pedaço vai para o lado do seu centro.
-CUTS = {"hive_structures": [0.374]}
+CUTS = {"hive_structures": [0.374], "dark_eldar_02": [0.2, 0.826]}
+# Cortes por face (altura no OBJ): faces compridas que o Tripo deixou ligando
+# duas peças pelo vão (tau_02: a peça do meio descia até o chão do kit). As
+# faces que cruzam o corte são apagadas e o pedaço se divide em dois.
+FACE_CUTS = {"tau_02": [0.3]}
 
 
-def islands(obj, cuts=()):
+# Kits com textura própria por peça: o Tripo empacota o UV do kit inteiro numa
+# textura só (no darkeldar_02 as ilhas ocupam 9% dela, em tiras finas: o prédio
+# fica borrado). Cada peça ganha um UV novo (projeção inteligente) e uma textura
+# assada nele: a cor original, com o detalhe que falta somado por cima (bordas
+# gastas claras pelo nó Bevel, sujeira e manchas de ruído, juntas de placas).
+REBAKE = {"dark_eldar_01", "dark_eldar_02", "imperium_pods", "tau_01", "tau_02", "tau_03"}
+# Intensidade do detalhe por kit: (bordas, sujeira, juntas, contraste, brilho).
+REBAKE_LOOK = {
+	"dark_eldar_01": (0.55, 0.22, 0.30, 1.12, 1.10),
+	"dark_eldar_02": (0.55, 0.22, 0.30, 1.12, 1.15),
+	"imperium_pods": (0.45, 0.18, 0.0, 1.08, 1.05),
+	"tau_01": (0.40, 0.15, 0.10, 1.06, 1.0),
+	"tau_02": (0.40, 0.15, 0.10, 1.06, 1.0),
+	"tau_03": (0.40, 0.15, 0.10, 1.06, 1.0),
+}
+
+
+def detail_material(src_img, look):
+	"""Material de emissão: cor do Tripo (UV antigo) com o detalhe procedural."""
+	edge_k, dirt_k, seam_k, contrast, bright = look
+	mat = bpy.data.materials.new("rebake")
+	mat.use_nodes = True
+	nt = mat.node_tree
+	nt.nodes.clear()
+	N = nt.nodes.new
+	L = nt.links.new
+	uv = N("ShaderNodeUVMap")
+	uv.uv_map = "UVMap"
+	tex = N("ShaderNodeTexImage")
+	tex.image = src_img
+	tex.interpolation = "Cubic"
+	L(uv.outputs[0], tex.inputs[0])
+	# contraste em torno do cinza médio e brilho
+	bc = N("ShaderNodeBrightContrast")
+	bc.inputs["Bright"].default_value = 0.0
+	bc.inputs["Contrast"].default_value = contrast - 1.0
+	L(tex.outputs[0], bc.inputs[0])
+	col = bc.outputs[0]
+	coord = N("ShaderNodeTexCoord")
+	# Bordas: diferença entre a normal arredondada (Bevel) e a da face.
+	bev = N("ShaderNodeBevel")
+	bev.samples = 16
+	bev.inputs["Radius"].default_value = 0.09
+	geo = N("ShaderNodeNewGeometry")
+	dot = N("ShaderNodeVectorMath")
+	dot.operation = "DOT_PRODUCT"
+	L(bev.outputs[0], dot.inputs[0])
+	L(geo.outputs["Normal"], dot.inputs[1])
+	edge = N("ShaderNodeMapRange")
+	edge.inputs["From Min"].default_value = 0.995
+	edge.inputs["From Max"].default_value = 0.90
+	L(dot.outputs["Value"], edge.inputs["Value"])
+	# riscos: a borda gasta aparece aos pedaços
+	wear = N("ShaderNodeTexNoise")
+	wear.inputs["Scale"].default_value = 2.5
+	wear.inputs["Detail"].default_value = 10.0
+	L(coord.outputs["Object"], wear.inputs["Vector"])
+	wear_r = N("ShaderNodeMapRange")
+	wear_r.inputs["From Min"].default_value = 0.35
+	wear_r.inputs["From Max"].default_value = 0.6
+	L(wear.outputs["Fac"], wear_r.inputs["Value"])
+	ew = N("ShaderNodeMath")
+	ew.operation = "MULTIPLY"
+	L(edge.outputs[0], ew.inputs[0])
+	L(wear_r.outputs[0], ew.inputs[1])
+	ewk = N("ShaderNodeMath")
+	ewk.operation = "MULTIPLY"
+	ewk.inputs[1].default_value = edge_k
+	ewk.use_clamp = True
+	L(ew.outputs[0], ewk.inputs[0])
+	light = N("ShaderNodeMix")
+	light.data_type = "RGBA"
+	light.blend_type = "SCREEN"
+	light.inputs["B"].default_value = (0.55, 0.53, 0.55, 1)
+	L(ewk.outputs[0], light.inputs["Factor"])
+	L(col, light.inputs["A"])
+	col = light.outputs["Result"]
+	# Sujeira: manchas largas e pontos finos (multiplica).
+	dirt = N("ShaderNodeTexNoise")
+	dirt.inputs["Scale"].default_value = 0.35
+	dirt.inputs["Detail"].default_value = 6.0
+	dirt.inputs["Roughness"].default_value = 0.6
+	L(coord.outputs["Object"], dirt.inputs["Vector"])
+	speck = N("ShaderNodeTexNoise")
+	speck.inputs["Scale"].default_value = 9.0
+	speck.inputs["Detail"].default_value = 4.0
+	L(coord.outputs["Object"], speck.inputs["Vector"])
+	dm = N("ShaderNodeMath")
+	dm.operation = "MULTIPLY_ADD"
+	dm.inputs[1].default_value = 0.65
+	dm.inputs[2].default_value = 0.0
+	L(dirt.outputs["Fac"], dm.inputs[0])
+	dm2 = N("ShaderNodeMath")
+	dm2.operation = "MULTIPLY_ADD"
+	dm2.inputs[1].default_value = 0.35
+	L(speck.outputs["Fac"], dm2.inputs[0])
+	L(dm.outputs[0], dm2.inputs[2])
+	dirt_f = N("ShaderNodeMapRange")
+	dirt_f.inputs["From Min"].default_value = 0.3
+	dirt_f.inputs["From Max"].default_value = 0.7
+	dirt_f.inputs["To Min"].default_value = 1.0 - dirt_k
+	dirt_f.inputs["To Max"].default_value = 1.0 + dirt_k * 0.4
+	L(dm2.outputs[0], dirt_f.inputs["Value"])
+	mul = N("ShaderNodeVectorMath")
+	mul.operation = "SCALE"
+	L(col, mul.inputs[0])
+	L(dirt_f.outputs[0], mul.inputs["Scale"])
+	col = mul.outputs[0]
+	# Juntas de placas: borda das células de Voronoi (placas de ~3 m).
+	if seam_k > 0:
+		vor = N("ShaderNodeTexVoronoi")
+		vor.feature = "DISTANCE_TO_EDGE"
+		vor.inputs["Scale"].default_value = 0.33
+		L(coord.outputs["Object"], vor.inputs["Vector"])
+		seam = N("ShaderNodeMapRange")
+		seam.inputs["From Min"].default_value = 0.0
+		seam.inputs["From Max"].default_value = 0.025
+		seam.inputs["To Min"].default_value = 1.0 - seam_k
+		seam.inputs["To Max"].default_value = 1.0
+		L(vor.outputs["Distance"], seam.inputs["Value"])
+		mul2 = N("ShaderNodeVectorMath")
+		mul2.operation = "SCALE"
+		L(col, mul2.inputs[0])
+		L(seam.outputs[0], mul2.inputs["Scale"])
+		col = mul2.outputs[0]
+	gain = N("ShaderNodeVectorMath")
+	gain.operation = "SCALE"
+	gain.inputs["Scale"].default_value = bright
+	L(col, gain.inputs[0])
+	emit = N("ShaderNodeEmission")
+	L(gain.outputs[0], emit.inputs[0])
+	out = N("ShaderNodeOutputMaterial")
+	L(emit.outputs[0], out.inputs[0])
+	return mat
+
+
+def rebake(piece, src_img, kit, tex_abs, size):
+	"""UV novo e textura própria da peça (cor + detalhe), gravada em tex_abs."""
+	mesh = piece.data
+	old_uv = mesh.uv_layers[0]
+	old_uv.name = "UVMap"
+	new_uv = mesh.uv_layers.new(name="tex")
+	mesh.uv_layers.active = new_uv
+	bpy.ops.object.mode_set(mode="EDIT")
+	bpy.ops.mesh.select_all(action="SELECT")
+	bpy.ops.uv.smart_project(angle_limit=math.radians(55), island_margin=0.003, area_weight=0.0, scale_to_bounds=True)
+	bpy.ops.object.mode_set(mode="OBJECT")
+	mat = detail_material(src_img, REBAKE_LOOK[kit])
+	old_mats = list(mesh.materials)
+	mesh.materials.clear()
+	mesh.materials.append(mat)
+	img = bpy.data.images.new(piece.name + "_tex", size, size, alpha=False)
+	node = mat.node_tree.nodes.new("ShaderNodeTexImage")
+	node.image = img
+	mat.node_tree.nodes.active = node
+	scene = bpy.context.scene
+	scene.render.engine = "CYCLES"
+	scene.cycles.device = "CPU"
+	scene.cycles.samples = 16
+	bpy.ops.object.bake(type="EMIT", uv_layer="tex", margin=16, use_clear=True)
+	scene.render.image_settings.file_format = "PNG"
+	scene.render.image_settings.color_mode = "RGB"
+	scene.view_settings.view_transform = "Standard"
+	os.makedirs(os.path.dirname(tex_abs), exist_ok=True)
+	img.save_render(tex_abs, scene=scene)
+	# Fica só o UV novo, e o material de volta ao normal, com a textura nova.
+	mesh.uv_layers.remove(mesh.uv_layers["UVMap"])
+	mesh.uv_layers["tex"].name = "UVMap"
+	mesh.uv_layers.active = mesh.uv_layers[0]
+	mesh.uv_layers[0].active_render = True
+	mesh.materials.clear()
+	m = old_mats[0] if old_mats else bpy.data.materials.new("m")
+	m.use_nodes = True
+	saved = bpy.data.images.load(tex_abs, check_existing=False)
+	for n in m.node_tree.nodes:
+		if n.type == "TEX_IMAGE":
+			n.image = saved
+	mesh.materials.append(m)
+	bpy.data.materials.remove(mat)
+	return saved
+
+
+def islands(obj, cuts=(), face_cuts=()):
 	"""Faixas de altura [(zmin, zmax, [faces])] dos pedaços soltos, juntando as que se sobrepõem."""
 	bm = bmesh.new()
 	bm.from_mesh(obj.data)
@@ -121,8 +351,17 @@ def islands(obj, cuts=()):
 					if h.index not in seen:
 						seen.add(h.index)
 						stack.append(h)
-		zs = [v.co.z for i in faces for v in bm.faces[i].verts]
-		parts.append([min(zs), max(zs), faces])
+		pieces = [faces]
+		for c in face_cuts:
+			nxt = []
+			for fs in pieces:
+				lo_f = [i for i in fs if max(v.co.z for v in bm.faces[i].verts) < c]
+				hi_f = [i for i in fs if min(v.co.z for v in bm.faces[i].verts) > c]
+				nxt += [x for x in (lo_f, hi_f) if x]  # as que cruzam o corte somem
+			pieces = nxt
+		for fs in pieces:
+			zs = [v.co.z for i in fs for v in bm.faces[i].verts]
+			parts.append([min(zs), max(zs), fs])
 	bm.free()
 	parts.sort(key=lambda p: p[0])
 	bands = []
@@ -169,16 +408,19 @@ def build(kit, folder, only=()):
 	bpy.context.view_layer.objects.active = src
 	src.select_set(True)
 	bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-	bands = islands(src, CUTS.get(kit, ()))
+	bands = islands(src, CUTS.get(kit, ()), FACE_CUTS.get(kit, ()))
 	if len(bands) != len(spec):
 		sys.exit("%s: achei %d peças na altura, a tabela tem %d: %s" % (
 			kit, len(bands), len(spec), [(round(a, 3), round(b, 3)) for a, b, _ in bands]))
-	tex_rel, tex_abs = save_texture(tex_path, kit)
 	skins = os.path.join(MOD, "art/textures/skins")
-	stem = tex_rel[:-4]
-	kit_maps = {"norm": stem + "_norm.png", "spec": stem + "_spec.png"}
-	if not os.path.isfile(os.path.join(skins, kit_maps["spec"])) or not only:
-		TS.surface_maps(tex_abs, os.path.join(skins, kit_maps["norm"]), os.path.join(skins, kit_maps["spec"]))
+	if kit in REBAKE:
+		src_img = bpy.data.images.load(tex_path, check_existing=True)
+	else:
+		tex_rel, tex_abs = save_texture(tex_path, kit)
+		stem = tex_rel[:-4]
+		kit_maps = {"norm": stem + "_norm.png", "spec": stem + "_spec.png"}
+		if not os.path.isfile(os.path.join(skins, kit_maps["spec"])) or not only:
+			TS.surface_maps(tex_abs, os.path.join(skins, kit_maps["norm"]), os.path.join(skins, kit_maps["spec"]))
 	out = {}
 	cat = KIT_CAT.get(kit, CAT)
 	for entry, (_, _, faces) in zip(spec, bands):
@@ -214,8 +456,17 @@ def build(kit, folder, only=()):
 		TS.shade_hard_surface(piece)
 		dims = [b - a for a, b in zip(lo * k, hi * k)]
 		TS.AO_SIZE = 2048 if max(dims) >= 20 else 1024 if max(dims) >= 6 else 512
+		if kit in REBAKE:
+			tex_rel = "%s/%s.png" % (cat, name)
+			tex_abs = os.path.join(skins, tex_rel)
+			size = 2048 if max(dims) >= 14 else 1024
+			rebake(piece, src_img, kit, tex_abs, size)
+			stem = tex_rel[:-4]
+			kit_maps = {"norm": stem + "_norm.png", "spec": stem + "_spec.png"}
+			TS.MAPS_SIZE = size
+			TS.surface_maps(tex_abs, os.path.join(skins, kit_maps["norm"]), os.path.join(skins, kit_maps["spec"]))
 		maps = dict(kit_maps, ao="%s/ao/%s.png" % (cat, name))
-		TS.bake_ao(piece, max(dims), os.path.join(skins, maps["ao"]), ground=not lift)
+		TS.bake_ao(piece, max(dims), os.path.join(skins, maps["ao"]), ground=lift <= 0)
 		TS.weighted_normals(piece)
 		mesh_rel = "%s/%s.dae" % (cat, name)
 		mesh_abs = os.path.join(MOD, "art/meshes", mesh_rel)

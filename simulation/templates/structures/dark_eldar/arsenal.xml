@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Torre do Arconte (arsenal) -->
+<!-- Arena do Culto das Bruxas (arsenal) -->
 <Entity parent="structures/rome/arsenal">
   <Cost>
     <BuildTime>48</BuildTime>
@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="25.0" depth="25.0"/>
-    <Height>18.2</Height>
+    <Square width="31.0" depth="21.4"/>
+    <Height>11.0</Height>
   </Footprint>
   <Obstruction>
-    <Static width="23.0" depth="23.0"/>
+    <Static width="29.0" depth="19.4"/>
   </Obstruction>
   <Health>
     <Max>2600</Max>
@@ -28,10 +28,10 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>dark_eldar</Civ>
-    <GenericName>Torre do Arconte</GenericName>
+    <GenericName>Arena do Culto das Bruxas</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
-    <Tooltip>Estrutura de nível: exigida pelo Nível 3. Libera o poder especial da facção (Nível 3).</Tooltip>
-    <Icon>structures/dark_eldar/dark_eldar_arsenal.png</Icon>
+    <Tooltip>Arena do Culto das Bruxas (Nível 2): o sangue das arenas alimenta a Cabala. Exigida pelo Nível 3; libera a Chuva de Estilhaços.</Tooltip>
+    <Icon>structures/dark_eldar/dark_eldar_wych_arena.png</Icon>
     <Classes datatype="tokens">DowTierBuilding DowSummoned DowArsenal</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
@@ -52,10 +52,10 @@
     </orbital_saturation>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>21.2</HeightOffset>
+    <HeightOffset>14.0</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/dark_eldar/arsenal.xml</Actor>
-    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
   </VisualActor>
 </Entity>

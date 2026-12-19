@@ -64,6 +64,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/chaos_world_eaters/hq.xml</Actor>
-    <FoundationActor>structures/fndn_7x7.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_7x7.xml</FoundationActor>
   </VisualActor>
 </Entity>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Salão dos Guerreiros (barracks) -->
+<!-- Salão de Sangue (barracks) -->
 <Entity parent="structures/rome/barracks">
   <Cost>
     <BuildTime>36</BuildTime>
@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="29.0" depth="27.8"/>
-    <Height>18.8</Height>
+    <Square width="31.0" depth="20.7"/>
+    <Height>11.7</Height>
   </Footprint>
   <Obstruction>
-    <Static width="27.0" depth="25.8"/>
+    <Static width="29.0" depth="18.7"/>
   </Obstruction>
   <Health>
     <Max>2500</Max>
@@ -28,10 +28,10 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>dark_eldar</Civ>
-    <GenericName>Salão dos Guerreiros</GenericName>
+    <GenericName>Salão de Sangue</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
-    <Tooltip>Treina os esquadrões de infantaria.</Tooltip>
-    <Icon>structures/dark_eldar/dark_eldar_barracks.png</Icon>
+    <Tooltip>Salão de Sangue: treina os cultos e templos: Bruxas, Flageladores e Íncubos.</Tooltip>
+    <Icon>structures/dark_eldar/dark_eldar_hall_of_blood.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowSummoned DowBarracks</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -60,10 +60,10 @@
     </tunnel>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>21.8</HeightOffset>
+    <HeightOffset>14.7</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/dark_eldar/barracks.xml</Actor>
-    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
   </VisualActor>
 </Entity>

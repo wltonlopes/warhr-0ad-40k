@@ -113,8 +113,9 @@ recolor_art = recolor  # arte do seletor: a mesma troca do azul
 
 
 # ------------------------------------------------------------ facções
-# Actors dos Ultramarines com a textura azul (o Tecnomarine e o lança-mísseis usam o tático).
-RECOLOR_MODELS = ["units/w40k/marines/tactical.xml", "units/w40k/marines/flamer.xml", "units/w40k/marines/assault.xml",
+# Actors dos Ultramarines com a textura azul (o lança-mísseis usa o tático;
+# o Tecnomarine tem actor próprio, com a construção pela animação de promoção).
+RECOLOR_MODELS = ["units/w40k/marines/tactical.xml", "units/tripo/marines/techmarine.xml", "units/w40k/marines/flamer.xml", "units/w40k/marines/assault.xml",
 	"units/w40k/marines/dreadnought.xml", "vehicle/marines/land_speeder.xml", "vehicle/marines/land_raider.xml"]
 
 

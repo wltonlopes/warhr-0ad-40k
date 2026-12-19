@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Gerado por tools/dow/laser_fx.py (gen_dow.py): mude lá e rode de novo. -->
 <actor version="1">
   <group>
     <variant name="Base">

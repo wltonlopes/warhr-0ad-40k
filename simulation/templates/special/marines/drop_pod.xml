@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cápsula de tropas dos Space Marines e capítulos (poder drop_pod do
+     Quartel e do Artefato Sagrado): o modelo Tripo dos Ultramarines.
+     Não é gerado: edite aqui. -->
+<Entity parent="special/imperial/drop_pod">
+  <Identity>
+    <Civ>marines</Civ>
+    <GenericName>Cápsula de Desembarque</GenericName>
+  </Identity>
+  <VisualActor>
+    <Actor>props/special/marines_drop_pod.xml</Actor>
+  </VisualActor>
+</Entity>

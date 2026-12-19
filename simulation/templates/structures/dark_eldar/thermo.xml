@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Prisma de Almas (thermo) -->
+<!-- Gerador Termoplasma (thermo) -->
 <Entity parent="structures/rome/field">
   <Cost>
     <BuildTime>48</BuildTime>
@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="19.0" depth="19.0"/>
-    <Height>19.3</Height>
+    <Square width="20.0" depth="14.2"/>
+    <Height>7.7</Height>
   </Footprint>
   <Obstruction>
-    <Static width="17.0" depth="17.0"/>
+    <Static width="18.0" depth="12.2"/>
   </Obstruction>
   <Health>
     <Max>1600</Max>
@@ -29,10 +29,10 @@
   <TerritoryDecay disable=""/>
   <Identity>
     <Civ>dark_eldar</Civ>
-    <GenericName>Prisma de Almas</GenericName>
+    <GenericName>Gerador Termoplasma</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
-    <Tooltip>Gerador avançado: 3 de Energia por segundo. Limite de 2.</Tooltip>
-    <Icon>structures/dark_eldar/dark_eldar_reactor.png</Icon>
+    <Tooltip>Gerador Termoplasma (Nível 2): fornalhas de plasma; 3 de Energia por segundo. Limite de 2.</Tooltip>
+    <Icon>structures/dark_eldar/dark_eldar_thermo_plasma.png</Icon>
     <Classes datatype="tokens">DowSummoned DowThermo</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
@@ -46,10 +46,10 @@
     <Interval>1000</Interval>
   </ResourceTrickle>
   <StatusBars>
-    <HeightOffset>22.3</HeightOffset>
+    <HeightOffset>10.7</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/dark_eldar/thermo.xml</Actor>
-    <FoundationActor>structures/fndn_4x4.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_4x4.xml</FoundationActor>
   </VisualActor>
 </Entity>

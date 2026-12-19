@@ -50,6 +50,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/eldar/thermo.xml</Actor>
-    <FoundationActor>structures/fndn_4x4.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_4x4.xml</FoundationActor>
   </VisualActor>
 </Entity>

@@ -3,7 +3,7 @@
 <!-- Reator Avançado (thermo) -->
 <Entity parent="structures/rome/field">
   <Cost>
-    <BuildTime>60</BuildTime>
+    <BuildTime>48</BuildTime>
     <Resources replace="">
       <requisition>200</requisition>
       <energy>100</energy>
@@ -20,7 +20,7 @@
     <Max>1600</Max>
   </Health>
   <AutoBuildable>
-    <Rate>0.3</Rate>
+    <Rate>1.6</Rate>
   </AutoBuildable>
   <BuildRestrictions>
     <Territory>own neutral</Territory>
@@ -33,7 +33,7 @@
     <SpecificName>Blood Angels</SpecificName>
     <Tooltip>Gerador avançado: 3 de Energia por segundo. Limite de 2.</Tooltip>
     <Icon>structures/marines/marines_reator_level2.png</Icon>
-    <Classes datatype="tokens">DowThermo</Classes>
+    <Classes datatype="tokens">DowSummoned DowThermo</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>
@@ -50,6 +50,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/marines_blood_angels/thermo.xml</Actor>
-    <FoundationActor>structures/fndn_4x4.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_4x4.xml</FoundationActor>
   </VisualActor>
 </Entity>

@@ -5,9 +5,12 @@
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
-			<mesh>structural/tau/tau_arsenal.dae</mesh>
+			<mesh>structural/tau/tau_coalition_center.dae</mesh>
 			<textures>
-				<texture file="structural/tau/tau_arsenal.png" name="baseTex"/>
+				<texture file="structural/tau/tau_coalition_center.png" name="baseTex"/>
+				<texture file="structural/tau/tau_coalition_center_norm.png" name="normTex"/>
+				<texture file="structural/tau/tau_coalition_center_spec.png" name="specTex"/>
+				<texture file="structural/tau/ao/tau_coalition_center.png" name="aoTex"/>
 			</textures>
 		</variant>
 	</group>
@@ -21,5 +24,5 @@
 			</props>
 		</variant>
 	</group>
-	<material>player_trans.xml</material>
+	<material>player_trans_ao_parallax_spec.xml</material>
 </actor>

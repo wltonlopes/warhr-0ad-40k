@@ -45,7 +45,6 @@
       structures/dark_eldar/arsenal
       structures/dark_eldar/turret
       structures/dark_eldar/at_turret
-      structures/dark_eldar/fortress
     </Entities>
   </Builder>
   <TrainingRestrictions>

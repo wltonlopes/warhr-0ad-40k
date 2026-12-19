@@ -70,6 +70,6 @@
   </AirDefense>
   <VisualActor>
     <Actor>structures/dow/chaos_word_bearers/turret.xml</Actor>
-    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_2x2.xml</FoundationActor>
   </VisualActor>
 </Entity>

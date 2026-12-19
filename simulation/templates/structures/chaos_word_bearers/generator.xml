@@ -48,6 +48,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/chaos_word_bearers/generator.xml</Actor>
-    <FoundationActor>structures/fndn_3x3.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_3x3.xml</FoundationActor>
   </VisualActor>
 </Entity>

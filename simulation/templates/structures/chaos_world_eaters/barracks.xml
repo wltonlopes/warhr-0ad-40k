@@ -68,6 +68,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/chaos_world_eaters/barracks.xml</Actor>
-    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
   </VisualActor>
 </Entity>

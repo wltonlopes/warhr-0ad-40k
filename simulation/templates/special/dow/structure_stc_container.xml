@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contêiner STC da Guarda Imperial: criado por
+     simulation/components/ZZ_DowSummon.js quando uma planta da Guarda começa.
+     Desce do espaço com o núcleo de dados da construção (padrão STC), pousa
+     na planta (o impacto só fere inimigos) e fica ali enquanto os
+     construtores trabalham, até a estrutura ficar pronta ou a planta ser
+     destruída. Não é gerado: edite aqui. -->
+<Entity parent="special/dow/structure_drop_pod">
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Contêiner STC</GenericName>
+  </Identity>
+  <ReinforcementDelivery>
+    <Impact>
+      <Damage replace="">
+        <Crush>15</Crush>
+      </Damage>
+      <Radius>5</Radius>
+    </Impact>
+  </ReinforcementDelivery>
+  <VisualActor>
+    <Actor>props/special/imperial_stc_container.xml</Actor>
+  </VisualActor>
+</Entity>

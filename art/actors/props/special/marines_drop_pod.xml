@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cápsula de tropas dos Space Marines (Ultramarines): alta, com aletas e as rampas fechadas.
+     Modelo Tripo do usuário (kit imperium_pods, tools/models/tripo_kits.py).
+     Não é gerado: edite aqui. O ReinforcementDelivery troca a variante do
+     grupo de fases: reentry (entrada na atmosfera), braking (retrofoguetes),
+     landed (pousada). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/special/pods/drop_pod_troops.dae</mesh>
+			<textures>
+				<texture file="props/special/pods/drop_pod_troops.png" name="baseTex"/>
+				<texture file="props/special/pods/drop_pod_troops_norm.png" name="normTex"/>
+				<texture file="props/special/pods/drop_pod_troops_spec.png" name="specTex"/>
+				<texture file="props/special/pods/ao/drop_pod_troops.png" name="aoTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="reentry">
+			<props>
+				<prop actor="particle/drop_pod_reentry_plasma.xml" attachpoint="root"/>
+				<prop actor="particle/drop_pod_reentry_trail.xml" attachpoint="root"/>
+				<prop actor="particle/drop_pod_reentry_smoke.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant frequency="0" name="braking">
+			<props>
+				<prop actor="particle/drop_pod_retro_flame.xml" attachpoint="root"/>
+				<prop actor="particle/drop_pod_retro_core.xml" attachpoint="root"/>
+				<prop actor="particle/drop_pod_retro_dust.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant frequency="0" name="landed">
+			<props>
+				<prop actor="particle/drop_pod_landed_heat.xml" attachpoint="root"/>
+				<prop actor="particle/drop_pod_landed_smoke.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>no_trans_ao_parallax_spec.xml</material>
+</actor>

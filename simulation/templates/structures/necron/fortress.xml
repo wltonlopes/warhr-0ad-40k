@@ -55,9 +55,9 @@
       <RepeatTime>900</RepeatTime>
       <Projectile>
         <ActorName>props/units/weapons/ammo/gauss_bolt.xml</ActorName>
-        <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
+        <ImpactActorName>props/units/weapons/ammo/gauss_impact.xml</ImpactActorName>
         <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
-        <Speed>280</Speed>
+        <Speed>300</Speed>
         <Spread>1.4</Spread>
         <Gravity>9.81</Gravity>
         <FriendlyFire>false</FriendlyFire>
@@ -94,6 +94,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/necron/fortress.xml</Actor>
-    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_5x5.xml</FoundationActor>
   </VisualActor>
 </Entity>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Posto de Vigília: ponto estratégico fortificado. -->
+<!-- Câmara dos Escravos: ponto estratégico fortificado. -->
 <Entity parent="template_dow_listening_post">
   <Attack>
     <Ranged>
@@ -44,9 +44,9 @@
   </Sound>
   <Identity>
     <Civ>dark_eldar</Civ>
-    <GenericName>Posto de Vigília</GenericName>
+    <GenericName>Câmara dos Escravos</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
-    <Icon>structures/dark_eldar/dark_eldar_comms_centre.png</Icon>
+    <Icon>structures/dark_eldar/dark_eldar_slave_chamber.png</Icon>
   </Identity>
   <VisualActor>
     <Actor>structures/dow/dark_eldar/listening_post.xml</Actor>

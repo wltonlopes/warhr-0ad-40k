@@ -3,7 +3,7 @@
 <!-- Capela-Quartel (barracks) -->
 <Entity parent="structures/rome/barracks">
   <Cost>
-    <BuildTime>45</BuildTime>
+    <BuildTime>36</BuildTime>
     <Resources replace="">
       <requisition>250</requisition>
       <energy>0</energy>
@@ -20,7 +20,7 @@
     <Max>2500</Max>
   </Health>
   <AutoBuildable>
-    <Rate>0.3</Rate>
+    <Rate>1.6</Rate>
   </AutoBuildable>
   <BuildRestrictions>
     <Territory>own neutral</Territory>
@@ -32,7 +32,7 @@
     <SpecificName>Black Templars</SpecificName>
     <Tooltip>Treina os esquadrões de infantaria.</Tooltip>
     <Icon>structures/marines/marines_chapel_barracks.png</Icon>
-    <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
+    <Classes datatype="tokens">BattalionResupplyPoint DowSummoned DowBarracks</Classes>
     <Requirements disable=""/>
   </Identity>
   <Researcher>
@@ -55,7 +55,7 @@
   <AirSupportProvider>
     <drop_pod>
       <Cooldown>150</Cooldown>
-      <Template>special/imperial/drop_pod</Template>
+      <Template>special/marines/drop_pod</Template>
       <Battalion datatype="tokens">units/marines_black_templars/squad_tactical units/marines_black_templars/squad_assault</Battalion>
       <Name>Cápsula de Desembarque</Name>
       <Tooltip>Uma cápsula cai no ponto escolhido e libera uma esquadra tática.</Tooltip>
@@ -66,6 +66,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/marines_black_templars/barracks.xml</Actor>
-    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
   </VisualActor>
 </Entity>
