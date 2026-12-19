@@ -15,10 +15,24 @@
 		return typeof map == "string" && map.startsWith("maps/skirmishes/") ? "skirmish" : "random";
 	}
 
+	// Só há escaramuça se existir ao menos um mapa feito à mão do 40k; sem
+	// nenhum, o tipo "skirmish" (padrão do jogo base) deixaria o filtro de
+	// mapas sem opções e o MapFilter do jogo base quebraria (values.Name).
+	let hasSkirmishMaps;
+	function skirmishAvailable()
+	{
+		if (hasSkirmishMaps === undefined)
+			hasSkirmishMaps = listFiles("maps/skirmishes/", ".xml", false).some(name => {
+				const data = Engine.LoadMapSettings("maps/skirmishes/" + name);
+				return (data?.settings?.Keywords || []).includes("w40k");
+			});
+		return hasSkirmishMaps;
+	}
+
 	const setType = MapSetting.prototype.setType;
 	MapSetting.prototype.setType = function(mapType)
 	{
-		setType.call(this, mapType == "skirmish" ? "skirmish" : "random");
+		setType.call(this, mapType == "skirmish" && skirmishAvailable() ? "skirmish" : "random");
 	};
 
 	const selectMap = MapSetting.prototype.selectMap;

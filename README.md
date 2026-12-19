@@ -27,6 +27,10 @@ Precisa do 0 A.D. 0.29 ("Release 29").
 Os pacotes de origem dos modelos (`refs/`) não vão no repositório: o jogo não
 precisa deles, só as ferramentas de reexportação em `tools/`.
 
+As animações geradas pelas ferramentas (`art/animation/**/*.dae.cached.psa`)
+vão no repositório de propósito: o jogo as lê direto, e sem elas as unidades
+ficam sem animação e a partida não carrega.
+
 ## Modo FPS
 
 Modo de jogo em primeira (e terceira) pessoa, que era o mod `30000k_fps` e
