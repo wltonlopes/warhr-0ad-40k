@@ -99,6 +99,15 @@
     <Prone>false</Prone>
     <Supplement>true</Supplement>
   </DroneLauncher>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Abilities>
+    <List datatype="tokens">coordinated_fire markerlight</List>
+  </Abilities>
   <VisualActor>
     <Actor>units/w40k/tau/commander.xml</Actor>
   </VisualActor>

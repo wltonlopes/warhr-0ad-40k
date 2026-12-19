@@ -31,4 +31,7 @@
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>
   </Identity>
+  <BattalionTactics>
+    <Upgrades datatype="tokens">cs_champion cs_bolters cs_chain_axes cs_icon</Upgrades>
+  </BattalionTactics>
 </Entity>

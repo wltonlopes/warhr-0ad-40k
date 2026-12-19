@@ -66,6 +66,9 @@
   <StatusBars>
     <HeightOffset>21.7</HeightOffset>
   </StatusBars>
+  <Detector>
+    <Range>60</Range>
+  </Detector>
   <VisualActor>
     <Actor>structures/dow/marines_space_wolves/hq.xml</Actor>
     <FoundationActor>props/structures/decals/dirt_7x7.xml</FoundationActor>

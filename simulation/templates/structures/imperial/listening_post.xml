@@ -48,6 +48,9 @@
     <SpecificName>Guarda Imperial</SpecificName>
     <Icon>structures/imperial/imperial_listerning_outpost.png</Icon>
   </Identity>
+  <Detector>
+    <Range>50</Range>
+  </Detector>
   <VisualActor>
     <Actor>structures/dow/imperial/listening_post.xml</Actor>
   </VisualActor>

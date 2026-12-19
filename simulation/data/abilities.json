@@ -1,0 +1,944 @@
+{
+	"summary_execution": {
+		"name": "Summary Execution",
+		"description": "The commissar shoots a coward in front of the ranks: nearby squads regain 60 morale and fire faster and straighter for 15 s.",
+		"icon": "technologies/w40k/imperial/28.png",
+		"kind": "aura",
+		"cooldown": 60,
+		"duration": 15,
+		"radius": 30,
+		"targets": "allies",
+		"aiMinEnemies": 1,
+		"modifiers": {
+			"Attack/Ranged/RepeatTime": [
+				{
+					"multiply": 0.8
+				}
+			],
+			"Attack/Ranged/Projectile/Spread": [
+				{
+					"multiply": 0.8
+				}
+			]
+		},
+		"morale": 60
+	},
+	"for_the_emperor": {
+		"name": "For the Emperor!",
+		"description": "Nearby Guardsmen hold the line: +2 armour against all damage for 20 s.",
+		"icon": "technologies/w40k/imperial/27.png",
+		"kind": "aura",
+		"cooldown": 90,
+		"duration": 20,
+		"radius": 30,
+		"targets": "allies",
+		"aiMinEnemies": 1,
+		"modifiers": {
+			"Resistance/Entity/Damage/Hack": [
+				{
+					"add": 2
+				}
+			],
+			"Resistance/Entity/Damage/Pierce": [
+				{
+					"add": 2
+				}
+			],
+			"Resistance/Entity/Damage/Crush": [
+				{
+					"add": 2
+				}
+			],
+			"Resistance/Entity/Damage/Fire": [
+				{
+					"add": 2
+				}
+			]
+		},
+		"morale": 30
+	},
+	"rites_of_battle": {
+		"name": "Rites of Battle",
+		"description": "The captain directs the battle: allies nearby deal 20% more damage for 20 s.",
+		"icon": "technologies/w40k/marines/15.png",
+		"kind": "aura",
+		"cooldown": 75,
+		"duration": 20,
+		"radius": 30,
+		"targets": "allies",
+		"aiMinEnemies": 1,
+		"modifiers": {
+			"Attack/Ranged/Damage/Hack": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Pierce": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Crush": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Fire": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Melee/Damage/Hack": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Melee/Damage/Pierce": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Melee/Damage/Crush": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Melee/Damage/Fire": [
+				{
+					"multiply": 1.2
+				}
+			]
+		}
+	},
+	"iron_halo": {
+		"name": "Iron Halo",
+		"description": "The captain's iron halo flares: +5 armour against all damage for 12 s.",
+		"icon": "technologies/w40k/marines/14.png",
+		"kind": "aura",
+		"cooldown": 60,
+		"duration": 12,
+		"targets": "self",
+		"aiMinEnemies": 3,
+		"modifiers": {
+			"Resistance/Entity/Damage/Hack": [
+				{
+					"add": 5
+				}
+			],
+			"Resistance/Entity/Damage/Pierce": [
+				{
+					"add": 5
+				}
+			],
+			"Resistance/Entity/Damage/Crush": [
+				{
+					"add": 5
+				}
+			],
+			"Resistance/Entity/Damage/Fire": [
+				{
+					"add": 5
+				}
+			]
+		}
+	},
+	"litany_of_hate": {
+		"name": "Litany of Hate",
+		"description": "Battle hymns of the chaplain: allies nearby hit 30% harder and faster in melee for 20 s, and regain 40 morale.",
+		"icon": "technologies/w40k/marines/17.png",
+		"kind": "aura",
+		"cooldown": 70,
+		"duration": 20,
+		"radius": 30,
+		"targets": "allies",
+		"aiMinEnemies": 1,
+		"modifiers": {
+			"Attack/Melee/Damage/Hack": [
+				{
+					"multiply": 1.3
+				}
+			],
+			"Attack/Melee/Damage/Pierce": [
+				{
+					"multiply": 1.3
+				}
+			],
+			"Attack/Melee/Damage/Crush": [
+				{
+					"multiply": 1.3
+				}
+			],
+			"Attack/Melee/Damage/Fire": [
+				{
+					"multiply": 1.3
+				}
+			],
+			"Attack/Melee/RepeatTime": [
+				{
+					"multiply": 0.85
+				}
+			]
+		},
+		"morale": 40
+	},
+	"crozius_smite": {
+		"name": "Crozius Smite",
+		"description": "The crozius strikes the ground: heavy damage around the chaplain, throwing enemies back.",
+		"icon": "technologies/w40k/marines/16.png",
+		"kind": "blast",
+		"cooldown": 30,
+		"radius": 7,
+		"targets": "allies",
+		"effect": "props/units/explosions/air_burst.xml",
+		"aiMinEnemies": 3,
+		"damage": {
+			"Crush": 120
+		},
+		"knockback": 6
+	},
+	"smite": {
+		"name": "Smite",
+		"description": "A bolt of psychic lightning on the chosen point: fire damage and knockback in a 6 m radius.",
+		"icon": "technologies/w40k/marines/18.png",
+		"kind": "blast",
+		"cooldown": 35,
+		"radius": 6,
+		"range": 50,
+		"targets": "allies",
+		"effect": "particle/warp_lightning_flash_ground.xml",
+		"aiMinEnemies": 2,
+		"damage": {
+			"Fire": 150
+		},
+		"knockback": 5
+	},
+	"psychic_shield": {
+		"name": "Psychic Shield",
+		"description": "The librarian projects a psychic dome: allies nearby gain +4 armour for 15 s.",
+		"icon": "technologies/w40k/marines/19.png",
+		"kind": "aura",
+		"cooldown": 80,
+		"duration": 15,
+		"radius": 20,
+		"targets": "allies",
+		"effect": "particle/blue_orbital_laser_sparks.xml",
+		"aiMinEnemies": 4,
+		"modifiers": {
+			"Resistance/Entity/Damage/Hack": [
+				{
+					"add": 4
+				}
+			],
+			"Resistance/Entity/Damage/Pierce": [
+				{
+					"add": 4
+				}
+			],
+			"Resistance/Entity/Damage/Crush": [
+				{
+					"add": 4
+				}
+			],
+			"Resistance/Entity/Damage/Fire": [
+				{
+					"add": 4
+				}
+			]
+		}
+	},
+	"waaagh": {
+		"name": "WAAAGH!",
+		"description": "The warboss bellows: boyz nearby hit 30% harder in melee, run 20% faster and regain 50 morale for 20 s.",
+		"icon": "technologies/w40k/orks/13.png",
+		"kind": "aura",
+		"cooldown": 90,
+		"duration": 20,
+		"radius": 35,
+		"targets": "allies",
+		"aiMinEnemies": 1,
+		"modifiers": {
+			"Attack/Melee/Damage/Hack": [
+				{
+					"multiply": 1.3
+				}
+			],
+			"Attack/Melee/Damage/Pierce": [
+				{
+					"multiply": 1.3
+				}
+			],
+			"Attack/Melee/Damage/Crush": [
+				{
+					"multiply": 1.3
+				}
+			],
+			"Attack/Melee/Damage/Fire": [
+				{
+					"multiply": 1.3
+				}
+			],
+			"UnitMotion/WalkSpeed": [
+				{
+					"multiply": 1.2
+				}
+			]
+		},
+		"morale": 50
+	},
+	"ere_we_go": {
+		"name": "'Ere We Go!",
+		"description": "The warboss smashes into the enemy: crushing damage around him, throwing enemies away.",
+		"icon": "technologies/w40k/orks/08.png",
+		"kind": "blast",
+		"cooldown": 25,
+		"radius": 6,
+		"targets": "allies",
+		"effect": "props/units/explosions/air_burst.xml",
+		"aiMinEnemies": 3,
+		"damage": {
+			"Crush": 100
+		},
+		"knockback": 7
+	},
+	"dok_patch_up": {
+		"name": "Patch 'Em Up",
+		"description": "The painboy stitches the boyz back together: allies nearby recover 150 hit points.",
+		"icon": "technologies/w40k/orks/09.png",
+		"kind": "aura",
+		"cooldown": 45,
+		"radius": 20,
+		"targets": "allies",
+		"aiMinEnemies": 2,
+		"heal": 150
+	},
+	"fightin_juice": {
+		"name": "Fightin' Juice",
+		"description": "Squig-brewed stimulants: allies nearby attack 20% faster in melee and regenerate 3 HP/s for 20 s.",
+		"icon": "technologies/w40k/orks/11.png",
+		"kind": "aura",
+		"cooldown": 70,
+		"duration": 20,
+		"radius": 25,
+		"targets": "allies",
+		"aiMinEnemies": 1,
+		"modifiers": {
+			"Attack/Melee/RepeatTime": [
+				{
+					"multiply": 0.8
+				}
+			],
+			"Health/RegenRate": [
+				{
+					"add": 3
+				}
+			]
+		}
+	},
+	"path_of_command": {
+		"name": "Path of Command",
+		"description": "The autarch coordinates the aspects: allies nearby shoot 25% straighter and 15% faster for 20 s.",
+		"icon": "technologies/w40k/eldar/29.png",
+		"kind": "aura",
+		"cooldown": 75,
+		"duration": 20,
+		"radius": 30,
+		"targets": "allies",
+		"aiMinEnemies": 1,
+		"modifiers": {
+			"Attack/Ranged/Projectile/Spread": [
+				{
+					"multiply": 0.75
+				}
+			],
+			"Attack/Ranged/RepeatTime": [
+				{
+					"multiply": 0.85
+				}
+			]
+		}
+	},
+	"banshee_mask": {
+		"name": "Banshee Mask",
+		"description": "A psychic shriek: enemies nearby attack 30% slower, walk 20% slower and lose 30 morale for 10 s.",
+		"icon": "technologies/w40k/eldar/00.png",
+		"kind": "aura",
+		"cooldown": 60,
+		"duration": 10,
+		"radius": 20,
+		"targets": "enemies",
+		"aiMinEnemies": 3,
+		"modifiers": {
+			"Attack/Ranged/RepeatTime": [
+				{
+					"multiply": 1.3
+				}
+			],
+			"Attack/Melee/RepeatTime": [
+				{
+					"multiply": 1.3
+				}
+			],
+			"UnitMotion/WalkSpeed": [
+				{
+					"multiply": 0.8
+				}
+			]
+		},
+		"morale": 30
+	},
+	"guide": {
+		"name": "Guide",
+		"description": "The farseer reads the skeins of fate: allies nearby shoot 40% straighter for 20 s.",
+		"icon": "technologies/w40k/eldar/01.png",
+		"kind": "aura",
+		"cooldown": 60,
+		"duration": 20,
+		"radius": 30,
+		"targets": "allies",
+		"aiMinEnemies": 1,
+		"modifiers": {
+			"Attack/Ranged/Projectile/Spread": [
+				{
+					"multiply": 0.6
+				}
+			]
+		}
+	},
+	"eldritch_storm": {
+		"name": "Eldritch Storm",
+		"description": "A psychic storm on the chosen point: damage and enemies thrown in a 10 m radius.",
+		"icon": "technologies/w40k/eldar/02.png",
+		"kind": "blast",
+		"cooldown": 50,
+		"radius": 10,
+		"range": 60,
+		"targets": "allies",
+		"effect": "particle/warp_lightning_flash_ground.xml",
+		"aiMinEnemies": 3,
+		"damage": {
+			"Fire": 90
+		},
+		"knockback": 8
+	},
+	"khaine_awakened": {
+		"name": "Khaine Awakened",
+		"description": "The Avatar's presence fills the Eldar with fury: allies nearby deal 25% more melee damage and regain 100 morale for 20 s.",
+		"icon": "technologies/w40k/eldar/04.png",
+		"kind": "aura",
+		"cooldown": 90,
+		"duration": 20,
+		"radius": 35,
+		"targets": "allies",
+		"aiMinEnemies": 1,
+		"modifiers": {
+			"Attack/Melee/Damage/Hack": [
+				{
+					"multiply": 1.25
+				}
+			],
+			"Attack/Melee/Damage/Pierce": [
+				{
+					"multiply": 1.25
+				}
+			],
+			"Attack/Melee/Damage/Crush": [
+				{
+					"multiply": 1.25
+				}
+			],
+			"Attack/Melee/Damage/Fire": [
+				{
+					"multiply": 1.25
+				}
+			]
+		},
+		"morale": 100
+	},
+	"wailing_doom": {
+		"name": "The Wailing Doom",
+		"description": "The Avatar hurls its spear at the chosen point: huge fire damage in a 5 m radius.",
+		"icon": "technologies/w40k/eldar/28.png",
+		"kind": "blast",
+		"cooldown": 30,
+		"radius": 5,
+		"range": 40,
+		"targets": "allies",
+		"effect": "props/units/explosions/air_burst.xml",
+		"aiMinEnemies": 1,
+		"damage": {
+			"Fire": 200
+		},
+		"knockback": 4
+	},
+	"warp_jump": {
+		"name": "Warp Jump",
+		"description": "The squad teleports through the Warp to the chosen point, up to 45 m away.",
+		"icon": "technologies/w40k/eldar/15.png",
+		"kind": "teleport",
+		"cooldown": 20,
+		"range": 45,
+		"targets": "allies",
+		"effect": "particle/blue_orbital_laser_sparks.xml",
+		"aiMinEnemies": 1
+	},
+	"shadow_field": {
+		"name": "Shadow Field",
+		"description": "The archon's shadow field: +6 armour against all damage for 12 s.",
+		"icon": "technologies/w40k/dark_eldar/10.png",
+		"kind": "aura",
+		"cooldown": 60,
+		"duration": 12,
+		"targets": "self",
+		"aiMinEnemies": 3,
+		"modifiers": {
+			"Resistance/Entity/Damage/Hack": [
+				{
+					"add": 6
+				}
+			],
+			"Resistance/Entity/Damage/Pierce": [
+				{
+					"add": 6
+				}
+			],
+			"Resistance/Entity/Damage/Crush": [
+				{
+					"add": 6
+				}
+			],
+			"Resistance/Entity/Damage/Fire": [
+				{
+					"add": 6
+				}
+			]
+		}
+	},
+	"power_from_pain": {
+		"name": "Power from Pain",
+		"description": "Feeding on suffering: allies nearby deal 25% more melee damage and walk 15% faster for 20 s.",
+		"icon": "technologies/w40k/dark_eldar/07.png",
+		"kind": "aura",
+		"cooldown": 75,
+		"duration": 20,
+		"radius": 30,
+		"targets": "allies",
+		"aiMinEnemies": 1,
+		"modifiers": {
+			"Attack/Melee/Damage/Hack": [
+				{
+					"multiply": 1.25
+				}
+			],
+			"Attack/Melee/Damage/Pierce": [
+				{
+					"multiply": 1.25
+				}
+			],
+			"Attack/Melee/Damage/Crush": [
+				{
+					"multiply": 1.25
+				}
+			],
+			"Attack/Melee/Damage/Fire": [
+				{
+					"multiply": 1.25
+				}
+			],
+			"UnitMotion/WalkSpeed": [
+				{
+					"multiply": 1.15
+				}
+			]
+		}
+	},
+	"pain_tokens": {
+		"name": "Pain Tokens",
+		"description": "The haemonculus' arts: allies nearby regenerate 4 HP/s and gain +1 armour for 20 s.",
+		"icon": "technologies/w40k/dark_eldar/15.png",
+		"kind": "aura",
+		"cooldown": 60,
+		"duration": 20,
+		"radius": 25,
+		"targets": "allies",
+		"aiMinEnemies": 2,
+		"modifiers": {
+			"Health/RegenRate": [
+				{
+					"add": 4
+				}
+			],
+			"Resistance/Entity/Damage/Hack": [
+				{
+					"add": 1
+				}
+			],
+			"Resistance/Entity/Damage/Pierce": [
+				{
+					"add": 1
+				}
+			],
+			"Resistance/Entity/Damage/Crush": [
+				{
+					"add": 1
+				}
+			],
+			"Resistance/Entity/Damage/Fire": [
+				{
+					"add": 1
+				}
+			]
+		}
+	},
+	"fear": {
+		"name": "Fear",
+		"description": "Nightmare visions: enemies nearby lose 40 morale and attack 25% slower for 12 s.",
+		"icon": "technologies/w40k/dark_eldar/08.png",
+		"kind": "aura",
+		"cooldown": 60,
+		"duration": 12,
+		"radius": 25,
+		"targets": "enemies",
+		"aiMinEnemies": 3,
+		"modifiers": {
+			"Attack/Ranged/RepeatTime": [
+				{
+					"multiply": 1.25
+				}
+			],
+			"Attack/Melee/RepeatTime": [
+				{
+					"multiply": 1.25
+				}
+			]
+		},
+		"morale": 40
+	},
+	"mark_of_chaos": {
+		"name": "Mark of Chaos",
+		"description": "The lord invokes the Dark Gods: allies nearby deal 20% more damage and regain 40 morale for 20 s.",
+		"icon": "technologies/w40k/chaos/16.png",
+		"kind": "aura",
+		"cooldown": 75,
+		"duration": 20,
+		"radius": 30,
+		"targets": "allies",
+		"aiMinEnemies": 1,
+		"modifiers": {
+			"Attack/Ranged/Damage/Hack": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Pierce": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Crush": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Fire": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Melee/Damage/Hack": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Melee/Damage/Pierce": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Melee/Damage/Crush": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Melee/Damage/Fire": [
+				{
+					"multiply": 1.2
+				}
+			]
+		},
+		"morale": 40
+	},
+	"daemon_weapon": {
+		"name": "Daemon Weapon",
+		"description": "The bound daemon awakens: the lord deals 50% more melee damage and regenerates 10 HP/s for 10 s.",
+		"icon": "technologies/w40k/chaos/15.png",
+		"kind": "aura",
+		"cooldown": 50,
+		"duration": 10,
+		"targets": "self",
+		"aiMinEnemies": 2,
+		"modifiers": {
+			"Attack/Melee/Damage/Hack": [
+				{
+					"multiply": 1.5
+				}
+			],
+			"Attack/Melee/Damage/Pierce": [
+				{
+					"multiply": 1.5
+				}
+			],
+			"Attack/Melee/Damage/Crush": [
+				{
+					"multiply": 1.5
+				}
+			],
+			"Attack/Melee/Damage/Fire": [
+				{
+					"multiply": 1.5
+				}
+			],
+			"Health/RegenRate": [
+				{
+					"add": 10
+				}
+			]
+		}
+	},
+	"warp_bolt": {
+		"name": "Warp Bolt",
+		"description": "A bolt of raw Warp energy on the chosen point: fire damage and knockback in a 6 m radius.",
+		"icon": "technologies/w40k/chaos/14.png",
+		"kind": "blast",
+		"cooldown": 35,
+		"radius": 6,
+		"range": 55,
+		"targets": "allies",
+		"effect": "particle/warp_lightning_flash_ground.xml",
+		"aiMinEnemies": 2,
+		"damage": {
+			"Fire": 140
+		},
+		"knockback": 5
+	},
+	"warptime": {
+		"name": "Warptime",
+		"description": "The sorcerer bends time: allies nearby walk 30% faster and shoot 15% faster for 15 s.",
+		"icon": "technologies/w40k/chaos/17.png",
+		"kind": "aura",
+		"cooldown": 70,
+		"duration": 15,
+		"radius": 25,
+		"targets": "allies",
+		"aiMinEnemies": 1,
+		"modifiers": {
+			"UnitMotion/WalkSpeed": [
+				{
+					"multiply": 1.3
+				}
+			],
+			"Attack/Ranged/RepeatTime": [
+				{
+					"multiply": 0.85
+				}
+			]
+		}
+	},
+	"unholy_might": {
+		"name": "Unholy Might",
+		"description": "The daemon prince swells with power: 40% more melee damage and +3 armour for 15 s.",
+		"icon": "technologies/w40k/chaos/12.png",
+		"kind": "aura",
+		"cooldown": 60,
+		"duration": 15,
+		"targets": "self",
+		"aiMinEnemies": 2,
+		"modifiers": {
+			"Attack/Melee/Damage/Hack": [
+				{
+					"multiply": 1.4
+				}
+			],
+			"Attack/Melee/Damage/Pierce": [
+				{
+					"multiply": 1.4
+				}
+			],
+			"Attack/Melee/Damage/Crush": [
+				{
+					"multiply": 1.4
+				}
+			],
+			"Attack/Melee/Damage/Fire": [
+				{
+					"multiply": 1.4
+				}
+			],
+			"Resistance/Entity/Damage/Hack": [
+				{
+					"add": 3
+				}
+			],
+			"Resistance/Entity/Damage/Pierce": [
+				{
+					"add": 3
+				}
+			],
+			"Resistance/Entity/Damage/Crush": [
+				{
+					"add": 3
+				}
+			],
+			"Resistance/Entity/Damage/Fire": [
+				{
+					"add": 3
+				}
+			]
+		}
+	},
+	"terrifying_roar": {
+		"name": "Terrifying Roar",
+		"description": "Enemies nearby lose 50 morale and walk 25% slower for 10 s.",
+		"icon": "technologies/w40k/chaos/13.png",
+		"kind": "aura",
+		"cooldown": 60,
+		"duration": 10,
+		"radius": 25,
+		"targets": "enemies",
+		"aiMinEnemies": 3,
+		"modifiers": {
+			"UnitMotion/WalkSpeed": [
+				{
+					"multiply": 0.75
+				}
+			]
+		},
+		"morale": 50
+	},
+	"resurrection_orb": {
+		"name": "Resurrection Orb",
+		"description": "Living metal knits itself: allies nearby recover 100 hit points, then regenerate 6 HP/s with +2 armour for 20 s.",
+		"icon": "technologies/w40k/necron/01.png",
+		"kind": "aura",
+		"cooldown": 80,
+		"duration": 20,
+		"radius": 25,
+		"targets": "allies",
+		"effect": "particle/green_orbital_laser_sparks.xml",
+		"aiMinEnemies": 2,
+		"modifiers": {
+			"Health/RegenRate": [
+				{
+					"add": 6
+				}
+			],
+			"Resistance/Entity/Damage/Hack": [
+				{
+					"add": 2
+				}
+			],
+			"Resistance/Entity/Damage/Pierce": [
+				{
+					"add": 2
+				}
+			],
+			"Resistance/Entity/Damage/Crush": [
+				{
+					"add": 2
+				}
+			],
+			"Resistance/Entity/Damage/Fire": [
+				{
+					"add": 2
+				}
+			]
+		},
+		"heal": 100,
+		"healMechanical": true
+	},
+	"nightmare_shroud": {
+		"name": "Nightmare Shroud",
+		"description": "Enemies nearby lose 40 morale and attack 25% slower for 12 s.",
+		"icon": "technologies/w40k/necron/05.png",
+		"kind": "aura",
+		"cooldown": 60,
+		"duration": 12,
+		"radius": 25,
+		"targets": "enemies",
+		"aiMinEnemies": 3,
+		"modifiers": {
+			"Attack/Ranged/RepeatTime": [
+				{
+					"multiply": 1.25
+				}
+			],
+			"Attack/Melee/RepeatTime": [
+				{
+					"multiply": 1.25
+				}
+			]
+		},
+		"morale": 40
+	},
+	"coordinated_fire": {
+		"name": "Coordinated Fire",
+		"description": "The commander links the cadre's targeting: allies nearby shoot 40% straighter, 15% faster and 10% farther for 20 s.",
+		"icon": "technologies/w40k/tau/16.png",
+		"kind": "aura",
+		"cooldown": 70,
+		"duration": 20,
+		"radius": 35,
+		"targets": "allies",
+		"aiMinEnemies": 1,
+		"modifiers": {
+			"Attack/Ranged/Projectile/Spread": [
+				{
+					"multiply": 0.6
+				}
+			],
+			"Attack/Ranged/RepeatTime": [
+				{
+					"multiply": 0.85
+				}
+			],
+			"Attack/Ranged/MaxRange": [
+				{
+					"multiply": 1.1
+				}
+			]
+		}
+	},
+	"markerlight": {
+		"name": "Markerlight Designation",
+		"description": "Marks the chosen point: enemies there lose 3 armour against all damage for 15 s.",
+		"icon": "technologies/w40k/tau/11.png",
+		"kind": "aura",
+		"cooldown": 50,
+		"duration": 15,
+		"radius": 15,
+		"range": 70,
+		"targets": "enemies",
+		"aiMinEnemies": 3,
+		"modifiers": {
+			"Resistance/Entity/Damage/Hack": [
+				{
+					"add": -3
+				}
+			],
+			"Resistance/Entity/Damage/Pierce": [
+				{
+					"add": -3
+				}
+			],
+			"Resistance/Entity/Damage/Crush": [
+				{
+					"add": -3
+				}
+			],
+			"Resistance/Entity/Damage/Fire": [
+				{
+					"add": -3
+				}
+			]
+		}
+	}
+}

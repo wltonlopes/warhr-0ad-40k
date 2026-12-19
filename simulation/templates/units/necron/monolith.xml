@@ -102,6 +102,7 @@
   <Repairable>
     <RepairTimeRatio>4.0</RepairTimeRatio>
   </Repairable>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/w40k/necron/monolith.xml</Actor>
   </VisualActor>

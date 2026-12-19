@@ -331,9 +331,17 @@ AttackHelper.prototype.HandleAttackEffects = function(target, data, bonusMultipl
 			return false;
 	}
 
-	if (data.Knockback && data.origin && cmpResistance.ApplyKnockback)
+	// warhr: sem origem (golpe corpo a corpo, tiro direto), empurra a partir do atacante.
+	let knockbackOrigin = data.origin;
+	if (data.Knockback && !knockbackOrigin)
+	{
+		const cmpAttackerPos = Engine.QueryInterface(data.attacker, IID_Position);
+		if (cmpAttackerPos && cmpAttackerPos.IsInWorld())
+			knockbackOrigin = cmpAttackerPos.GetPosition2D();
+	}
+	if (data.Knockback && knockbackOrigin && cmpResistance.ApplyKnockback)
 		cmpResistance.ApplyKnockback(
-			data.origin,
+			knockbackOrigin,
 			data.Knockback.distance,
 			data.Knockback.chance);
     // HC-End
@@ -417,6 +425,8 @@ AttackHelper.prototype.HandleAttackEffects = function(target, data, bonusMultipl
 	const cmpPromotion = Engine.QueryInterface(data.attacker, IID_Promotion);
 	if (cmpPromotion && targetState.xp)
 		cmpPromotion.IncreaseXp(targetState.xp);
+	else if (targetState.xp)
+		GrantVeterancyXp(data.attacker, targetState.xp);
 
 	return true;
 };
@@ -451,6 +461,27 @@ AttackHelper.prototype.GetAttackBonus = function(source, target, type, template)
 
 	return attackBonus;
 };
+
+/**
+ * warhr: XP de combate para quem não tem Promotion (soldados de esquadrão,
+ * veículos, heróis): vai para o líder do batalhão (BattalionTactics.AddCombatXp)
+ * ou para a Veterancy da própria unidade.
+ */
+function GrantVeterancyXp(attacker, xp)
+{
+	const cmpMember = Engine.QueryInterface(attacker, IID_BattalionMember);
+	const leader = cmpMember ? cmpMember.GetLeader() : attacker;
+	const cmpTactics = leader && leader != INVALID_ENTITY && Engine.QueryInterface(leader, IID_BattalionTactics);
+	if (cmpTactics && cmpTactics.AddCombatXp)
+	{
+		cmpTactics.AddCombatXp(xp);
+		return;
+	}
+	const cmpVeterancy = Engine.QueryInterface(attacker, IID_Veterancy);
+	if (cmpVeterancy)
+		cmpVeterancy.AddXp(xp);
+}
+Engine.RegisterGlobal("GrantVeterancyXp", GrantVeterancyXp);
 
 Engine.RegisterGlobal("AttackHelper", new AttackHelper());
 Engine.RegisterGlobal("g_AttackEffects", new AttackEffects());

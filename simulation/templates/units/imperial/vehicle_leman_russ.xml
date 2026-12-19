@@ -82,6 +82,9 @@
     <RestrictedClasses datatype="tokens">Structure Vehicle Aircraft</RestrictedClasses>
     <Knockback>5</Knockback>
   </Trample>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
   <VisualActor>
     <Actor>vehicle/imperial/leman_russ.xml</Actor>
   </VisualActor>

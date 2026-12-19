@@ -36,6 +36,10 @@
         <Damage>
           <Crush>15</Crush>
         </Damage>
+        <Knockback>
+          <Distance>4.7</Distance>
+          <Chance>45</Chance>
+        </Knockback>
       </Splash>
       <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
     </Ranged>
@@ -88,6 +92,7 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/chapters/salamanders/tactical.xml</Actor>
   </VisualActor>

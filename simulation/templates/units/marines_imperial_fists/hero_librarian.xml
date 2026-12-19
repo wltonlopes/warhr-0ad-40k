@@ -103,6 +103,13 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Veterancy/>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Abilities>
+    <List datatype="tokens">smite psychic_shield</List>
+  </Abilities>
   <VisualActor>
     <Actor>units/w40k/marines/librarian.xml</Actor>
   </VisualActor>

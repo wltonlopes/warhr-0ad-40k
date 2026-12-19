@@ -84,6 +84,7 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/chapters/blood_angels/tactical.xml</Actor>
   </VisualActor>

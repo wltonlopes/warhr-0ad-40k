@@ -42,6 +42,10 @@
       <MaxRange>7</MaxRange>
       <PrepareTime>500</PrepareTime>
       <RepeatTime>2000</RepeatTime>
+      <Knockback>
+        <Distance>3.5</Distance>
+        <Chance>35</Chance>
+      </Knockback>
     </Melee>
   </Attack>
   <Cost>
@@ -99,6 +103,7 @@
   <Vision>
     <Range>100</Range>
   </Vision>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/dark_eldar/warp_beast.xml</Actor>
   </VisualActor>

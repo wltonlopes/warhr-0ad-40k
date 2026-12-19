@@ -101,9 +101,16 @@
   </Vision>
   <ExperienceTrainer>
     <Range>35</Range>
-    <Amount>2</Amount>
+    <Amount>5</Amount>
     <Interval>2000</Interval>
   </ExperienceTrainer>
+  <Veterancy/>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Abilities>
+    <List datatype="tokens">path_of_command banshee_mask</List>
+  </Abilities>
   <VisualActor>
     <Actor>units/w40k/eldar/autarch.xml</Actor>
   </VisualActor>

@@ -55,6 +55,9 @@
       <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
     </SoundGroups>
   </Sound>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
   <VisualActor>
     <Actor>vehicle/imperial/leman_russ_turret.xml</Actor>
   </VisualActor>

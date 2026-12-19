@@ -39,6 +39,10 @@
           <Multiplier>3.0</Multiplier>
         </Specialist>
       </Bonuses>
+      <Knockback>
+        <Distance>3.5</Distance>
+        <Chance>35</Chance>
+      </Knockback>
     </Melee>
     <Capture>
       <AttackName>Capturar</AttackName>
@@ -89,6 +93,7 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/w40k/orks/nob.xml</Actor>
   </VisualActor>

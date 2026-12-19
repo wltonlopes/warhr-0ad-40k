@@ -16,6 +16,7 @@ Chamado por gen_dow.main() depois que todos os templates foram escritos:
 import json
 import os
 
+import abilities as AB
 import factions as F
 
 MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -87,6 +88,25 @@ CAMO = """  <Camouflage>
   </Camouflage>
 """
 
+# Infiltração: invisível para quem não tem detector por perto; exposta por
+# 3 s depois de atacar (simulation/components/Camouflage.js).
+INFILTRATE = """  <Camouflage>
+    <MovingFactor>0.5</MovingFactor>
+    <StillFactor>0.25</StillFactor>
+    <Infiltration/>
+    <RevealTime>3000</RevealTime>
+    <Interval>500</Interval>
+  </Camouflage>
+"""
+
+
+def detector(rng):
+	return "  <Detector>\n    <Range>%s</Range>\n  </Detector>\n" % rng
+
+
+def veterancy(bonus):
+	return "  <Veterancy>\n    <Bonus>%s</Bonus>\n  </Veterancy>\n" % bonus if bonus != 1 else "  <Veterancy/>\n"
+
 
 def drones(template, count, active):
 	return """  <DroneLauncher>
@@ -116,39 +136,42 @@ UNIT = {
 		"vehicle_chimera": [trample(False)], "vehicle_leman_russ": [trample(False)],
 		"aircraft_valkyrie": [FLARES],
 		"krieg_flamer": [FUEL_TANK],
-		"hero_commissar": [trainer(2)],
+		"hero_commissar": [trainer(5)],
+		"sentinel": [detector(50)], "krieg_rider": [detector(40)],
 	},
 	"marines": {
 		"land_raider": [trample(False)],
 		"tactical_flamer": [FUEL_TANK],
-		"scout": [CAMO],
-		"hero_chaplain": [trainer(2)],
+		"scout": [INFILTRATE], "servo_skull": [detector(45)],
+		"hero_chaplain": [trainer(5)],
 	},
 	"orks": {
 		"squigoth": [trample(True)], "wartrak": [trample(False)], "looted_wagon": [trample(False)],
 		"aircraft_fighta_bommer": [FLARES],
 		"burna": [FUEL_TANK],
-		"hero_warboss": [trainer(2)],
+		"hero_warboss": [trainer(5)],
 	},
 	"eldar": {
 		"wraithlord": [trample(True)],
 		"aircraft_nightwing": [FLARES],
-		"scorpion": [CAMO], "harlequin": [CAMO],
-		"hero_autarch": [trainer(2)],
+		"scorpion": [INFILTRATE], "harlequin": [INFILTRATE], "swooping_hawk": [detector(40)],
+		"hero_autarch": [trainer(5)],
 	},
 	"dark_eldar": {
-		"incubus": [CAMO],
+		"incubus": [INFILTRATE], "scourge": [detector(40)],
 	},
 	"chaos": {
 		"defiler": [trample(True)], "bloodthirster": [trample(True)], "chaos_rhino": [trample(False)],
 		"aircraft_hell_talon": [FLARES],
-		"horror": [FUEL_TANK],
+		"horror": [FUEL_TANK], "possessed": [detector(40)],
 	},
 	"necron": {
-		"tomb_spyder": [drones("units/necron/canoptek_scarab", 3, 6)],
+		"tomb_spyder": [drones("units/necron/canoptek_scarab", 3, 6), detector(40)],
+		"flayed": [INFILTRATE],
 	},
 	"tau": {
-		"pathfinder": [CAMO], "kroot": [CAMO],
+		"pathfinder": [CAMO, detector(50)], "kroot": [INFILTRATE],
+		"combat_drone": [detector(40)], "attack_drone": [detector(40)],
 		"crisis": [drones("units/tau/gun_drone", 1, 2)],
 		"hero_commander": [drones("units/tau/gun_drone", 2, 2)],
 		# Devilfish: os dois drones de ataque do casco; Harbinger: o porta-drones.
@@ -173,6 +196,10 @@ AIR_DEFENSE = """  <AirDefense>
 """
 
 # Prédio com defesa aérea, por família (os Orks não têm torre: o estandarte).
+# Detectores nos prédios: QG, torre (estandarte dos Orks) e posto de escuta.
+STRUCT_DETECTOR = {"hq": 60, "turret": 45, "banner": 40, "listening_post": 50}
+HERO_DETECTOR = 40
+
 STRUCT = {fam: "turret" for fam in ("imperial", "marines", "eldar", "dark_eldar", "chaos", "necron", "tau")}
 STRUCT["orks"] = "banner"
 
@@ -318,6 +345,7 @@ def apply(write):
 			count += 1
 		elif role:
 			print("mechanics: falta", rel)
+	count += apply_extras(write)
 	for rel, spec in DRONES.items():
 		write("simulation/templates/%s.xml" % rel, drone_template(*spec))
 	files = 0
@@ -327,6 +355,52 @@ def apply(write):
 			write("simulation/data/factions/%s.json" % civ, json.dumps(data, ensure_ascii=False, indent="\t") + "\n")
 			files += 1
 	print("mecânicas:", count, "templates,", len(DRONES), "drones,", files, "facções")
+
+
+def apply_extras(write):
+	"""Detectores, veterania, poderes de herói e melhorias de esquadrão."""
+	AB.write_data(write)
+	count = 0
+	for civ in F.ORDER:
+		fam = F.base(civ)
+		units = os.path.join(MOD, "simulation/templates/units", civ)
+		if not os.path.isdir(units):
+			continue
+		bonus = AB.VETERAN.get(fam, (1, 1))[1]
+		for fname in sorted(os.listdir(units)):
+			if not fname.endswith(".xml"):
+				continue
+			name = fname[:-4]
+			blocks = []
+			if name.startswith("squad_"):
+				blocks.append(AB.squad_block(fam, name))
+			elif not name.startswith("member_"):
+				blocks.append(veterancy(bonus))
+			if name.startswith("hero_"):
+				blocks.append(detector(HERO_DETECTOR))
+			ids = AB.UNIT_ABILITIES.get(fam, {}).get(name)
+			if ids:
+				blocks.append(AB.abilities_block(ids))
+			blocks = [b for b in blocks if b]
+			if not blocks:
+				continue
+			rel = "simulation/templates/units/%s/%s" % (civ, fname)
+			path = os.path.join(MOD, rel)
+			text = open(path, encoding="utf-8").read()
+			new = inject(text, blocks)
+			if new != text:
+				write(rel, new)
+				count += 1
+		for role, rng in STRUCT_DETECTOR.items():
+			rel = "simulation/templates/structures/%s/%s.xml" % (civ, role)
+			path = os.path.join(MOD, rel)
+			if os.path.exists(path):
+				text = open(path, encoding="utf-8").read()
+				new = inject(text, [detector(rng)])
+				if new != text:
+					write(rel, new)
+					count += 1
+	return count
 
 
 def faction_data(civ):

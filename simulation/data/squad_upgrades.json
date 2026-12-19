@@ -1,0 +1,986 @@
+{
+	"ig_sergeant": {
+		"slot": "leader",
+		"name": "Veteran Sergeant",
+		"description": "A hardened sergeant leads the squad: morale losses -25%, the squad aims 10% better and the sergeant has +100 HP.",
+		"icon": "technologies/w40k/imperial/33.png",
+		"cost": {
+			"requisition": 60,
+			"energy": 0
+		},
+		"modifiers": {
+			"Attack/Ranged/Projectile/Spread": [
+				{
+					"multiply": 0.9
+				}
+			]
+		},
+		"leaderModifiers": {
+			"Health/Max": [
+				{
+					"add": 100
+				}
+			]
+		},
+		"moraleResist": 0.25
+	},
+	"ig_junior_commissar": {
+		"slot": "leader",
+		"name": "Junior Commissar",
+		"description": "A commissar walks with the squad: morale losses -45% and morale recovers 50% faster.",
+		"icon": "technologies/w40k/imperial/28.png",
+		"cost": {
+			"requisition": 90,
+			"energy": 20
+		},
+		"moraleResist": 0.45,
+		"moraleRecovery": 0.5
+	},
+	"ig_hotshot": {
+		"slot": "weapon",
+		"name": "Hot-shot Lasguns",
+		"description": "Overcharged las-packs: ranged damage +20%.",
+		"icon": "technologies/w40k/imperial/01.png",
+		"cost": {
+			"requisition": 80,
+			"energy": 40
+		},
+		"modifiers": {
+			"Attack/Ranged/Damage/Hack": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Pierce": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Crush": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Fire": [
+				{
+					"multiply": 1.2
+				}
+			]
+		}
+	},
+	"ig_sniper_scopes": {
+		"slot": "weapon",
+		"name": "Targeting Scopes",
+		"description": "Long-las optics: range +12% and aim +15%.",
+		"icon": "technologies/w40k/imperial/13.png",
+		"cost": {
+			"requisition": 70,
+			"energy": 30
+		},
+		"modifiers": {
+			"Attack/Ranged/MaxRange": [
+				{
+					"multiply": 1.12
+				}
+			],
+			"Attack/Ranged/Projectile/Spread": [
+				{
+					"multiply": 0.85
+				}
+			]
+		}
+	},
+	"ig_carapace": {
+		"slot": "equipment",
+		"name": "Carapace Armour",
+		"description": "Heavier plates: +2 pierce armour and +1 hack armour.",
+		"icon": "technologies/w40k/imperial/04.png",
+		"cost": {
+			"requisition": 80,
+			"energy": 20
+		},
+		"modifiers": {
+			"Resistance/Entity/Damage/Pierce": [
+				{
+					"add": 2
+				}
+			],
+			"Resistance/Entity/Damage/Hack": [
+				{
+					"add": 1
+				}
+			]
+		}
+	},
+	"ig_medipack": {
+		"slot": "equipment",
+		"name": "Medi-pack",
+		"description": "A field medic's kit: soldiers regenerate 1.5 HP/s.",
+		"icon": "technologies/w40k/imperial/30.png",
+		"cost": {
+			"requisition": 60,
+			"energy": 20
+		},
+		"modifiers": {
+			"Health/RegenRate": [
+				{
+					"add": 1.5
+				}
+			]
+		}
+	},
+	"sm_veteran_sergeant": {
+		"slot": "leader",
+		"name": "Veteran Sergeant",
+		"description": "A battle-brother of a hundred wars: morale losses -30%, +200 HP and +15% melee damage on the sergeant.",
+		"icon": "technologies/w40k/marines/14.png",
+		"cost": {
+			"requisition": 80,
+			"energy": 20
+		},
+		"leaderModifiers": {
+			"Health/Max": [
+				{
+					"add": 200
+				}
+			],
+			"Attack/Melee/Damage/Hack": [
+				{
+					"multiply": 1.15
+				}
+			],
+			"Attack/Melee/Damage/Pierce": [
+				{
+					"multiply": 1.15
+				}
+			],
+			"Attack/Melee/Damage/Crush": [
+				{
+					"multiply": 1.15
+				}
+			],
+			"Attack/Melee/Damage/Fire": [
+				{
+					"multiply": 1.15
+				}
+			]
+		},
+		"moraleResist": 0.3
+	},
+	"sm_kraken": {
+		"slot": "weapon",
+		"name": "Kraken Rounds",
+		"description": "Special-issue bolts: ranged damage +20%.",
+		"icon": "technologies/w40k/marines/15.png",
+		"cost": {
+			"requisition": 100,
+			"energy": 50
+		},
+		"modifiers": {
+			"Attack/Ranged/Damage/Hack": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Pierce": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Crush": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Fire": [
+				{
+					"multiply": 1.2
+				}
+			]
+		}
+	},
+	"sm_chainswords": {
+		"slot": "weapon",
+		"name": "Chainswords",
+		"description": "Close-combat weapons: melee damage +25% and attacks 10% faster.",
+		"icon": "technologies/w40k/marines/19.png",
+		"cost": {
+			"requisition": 80,
+			"energy": 30
+		},
+		"modifiers": {
+			"Attack/Melee/Damage/Hack": [
+				{
+					"multiply": 1.25
+				}
+			],
+			"Attack/Melee/Damage/Pierce": [
+				{
+					"multiply": 1.25
+				}
+			],
+			"Attack/Melee/Damage/Crush": [
+				{
+					"multiply": 1.25
+				}
+			],
+			"Attack/Melee/Damage/Fire": [
+				{
+					"multiply": 1.25
+				}
+			],
+			"Attack/Melee/RepeatTime": [
+				{
+					"multiply": 0.9
+				}
+			]
+		}
+	},
+	"sm_auspex": {
+		"slot": "equipment",
+		"name": "Auspex",
+		"description": "Scanners: vision +20% and aim +15%.",
+		"icon": "technologies/w40k/marines/16.png",
+		"cost": {
+			"requisition": 70,
+			"energy": 30
+		},
+		"modifiers": {
+			"Vision/Range": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Projectile/Spread": [
+				{
+					"multiply": 0.85
+				}
+			]
+		}
+	},
+	"sm_purity_seals": {
+		"slot": "equipment",
+		"name": "Purity Seals",
+		"description": "Blessed litanies: morale losses -25% and +1 HP/s.",
+		"icon": "technologies/w40k/marines/17.png",
+		"cost": {
+			"requisition": 70,
+			"energy": 30
+		},
+		"modifiers": {
+			"Health/RegenRate": [
+				{
+					"add": 1
+				}
+			]
+		},
+		"moraleResist": 0.25
+	},
+	"ork_nob": {
+		"slot": "leader",
+		"name": "Nob",
+		"description": "A big Ork keeps the mob in line: morale losses -30%, +250 HP and +30% melee damage on the Nob.",
+		"icon": "technologies/w40k/orks/11.png",
+		"cost": {
+			"requisition": 70,
+			"energy": 0
+		},
+		"leaderModifiers": {
+			"Health/Max": [
+				{
+					"add": 250
+				}
+			],
+			"Attack/Melee/Damage/Hack": [
+				{
+					"multiply": 1.3
+				}
+			],
+			"Attack/Melee/Damage/Pierce": [
+				{
+					"multiply": 1.3
+				}
+			],
+			"Attack/Melee/Damage/Crush": [
+				{
+					"multiply": 1.3
+				}
+			],
+			"Attack/Melee/Damage/Fire": [
+				{
+					"multiply": 1.3
+				}
+			]
+		},
+		"moraleResist": 0.3
+	},
+	"ork_big_shootas": {
+		"slot": "weapon",
+		"name": "More Dakka",
+		"description": "Bigger shootas: ranged attacks 15% faster.",
+		"icon": "technologies/w40k/orks/01.png",
+		"cost": {
+			"requisition": 70,
+			"energy": 20
+		},
+		"modifiers": {
+			"Attack/Ranged/RepeatTime": [
+				{
+					"multiply": 0.85
+				}
+			]
+		}
+	},
+	"ork_choppas": {
+		"slot": "weapon",
+		"name": "Big Choppas",
+		"description": "Melee damage +25%.",
+		"icon": "technologies/w40k/orks/02.png",
+		"cost": {
+			"requisition": 70,
+			"energy": 20
+		},
+		"modifiers": {
+			"Attack/Melee/Damage/Hack": [
+				{
+					"multiply": 1.25
+				}
+			],
+			"Attack/Melee/Damage/Pierce": [
+				{
+					"multiply": 1.25
+				}
+			],
+			"Attack/Melee/Damage/Crush": [
+				{
+					"multiply": 1.25
+				}
+			],
+			"Attack/Melee/Damage/Fire": [
+				{
+					"multiply": 1.25
+				}
+			]
+		}
+	},
+	"ork_eavy_armour": {
+		"slot": "equipment",
+		"name": "'Eavy Armour",
+		"description": "Scrap plates: +2 pierce and hack armour, 5% slower.",
+		"icon": "technologies/w40k/orks/04.png",
+		"cost": {
+			"requisition": 80,
+			"energy": 20
+		},
+		"modifiers": {
+			"Resistance/Entity/Damage/Hack": [
+				{
+					"add": 2
+				}
+			],
+			"Resistance/Entity/Damage/Pierce": [
+				{
+					"add": 2
+				}
+			],
+			"UnitMotion/WalkSpeed": [
+				{
+					"multiply": 0.95
+				}
+			]
+		}
+	},
+	"ork_glyphs": {
+		"slot": "equipment",
+		"name": "Glyph Banner",
+		"description": "Morale losses -35% and morale recovers 50% faster.",
+		"icon": "technologies/w40k/orks/17.png",
+		"cost": {
+			"requisition": 60,
+			"energy": 20
+		},
+		"moraleResist": 0.35,
+		"moraleRecovery": 0.5
+	},
+	"el_exarch": {
+		"slot": "leader",
+		"name": "Exarch",
+		"description": "An Exarch of the shrine leads the squad: aim +15%, morale losses -25% and +200 HP on the Exarch.",
+		"icon": "technologies/w40k/eldar/04.png",
+		"cost": {
+			"requisition": 80,
+			"energy": 30
+		},
+		"modifiers": {
+			"Attack/Ranged/Projectile/Spread": [
+				{
+					"multiply": 0.85
+				}
+			]
+		},
+		"leaderModifiers": {
+			"Health/Max": [
+				{
+					"add": 200
+				}
+			]
+		},
+		"moraleResist": 0.25
+	},
+	"el_shuriken_mastery": {
+		"slot": "weapon",
+		"name": "Aspect Weapons",
+		"description": "Masterwork weapons: ranged and melee damage +15%.",
+		"icon": "technologies/w40k/eldar/25.png",
+		"cost": {
+			"requisition": 100,
+			"energy": 50
+		},
+		"modifiers": {
+			"Attack/Ranged/Damage/Hack": [
+				{
+					"multiply": 1.15
+				}
+			],
+			"Attack/Ranged/Damage/Pierce": [
+				{
+					"multiply": 1.15
+				}
+			],
+			"Attack/Ranged/Damage/Crush": [
+				{
+					"multiply": 1.15
+				}
+			],
+			"Attack/Ranged/Damage/Fire": [
+				{
+					"multiply": 1.15
+				}
+			],
+			"Attack/Melee/Damage/Hack": [
+				{
+					"multiply": 1.15
+				}
+			],
+			"Attack/Melee/Damage/Pierce": [
+				{
+					"multiply": 1.15
+				}
+			],
+			"Attack/Melee/Damage/Crush": [
+				{
+					"multiply": 1.15
+				}
+			],
+			"Attack/Melee/Damage/Fire": [
+				{
+					"multiply": 1.15
+				}
+			]
+		}
+	},
+	"el_runes": {
+		"slot": "equipment",
+		"name": "Runes of Warding",
+		"description": "+1 armour against all damage and +1 HP/s.",
+		"icon": "technologies/w40k/eldar/07.png",
+		"cost": {
+			"requisition": 80,
+			"energy": 30
+		},
+		"modifiers": {
+			"Resistance/Entity/Damage/Hack": [
+				{
+					"add": 1
+				}
+			],
+			"Resistance/Entity/Damage/Pierce": [
+				{
+					"add": 1
+				}
+			],
+			"Resistance/Entity/Damage/Crush": [
+				{
+					"add": 1
+				}
+			],
+			"Resistance/Entity/Damage/Fire": [
+				{
+					"add": 1
+				}
+			],
+			"Health/RegenRate": [
+				{
+					"add": 1
+				}
+			]
+		}
+	},
+	"el_holo_fields": {
+		"slot": "equipment",
+		"name": "Anti-grav Harness",
+		"description": "Walk 10% faster.",
+		"icon": "technologies/w40k/eldar/21.png",
+		"cost": {
+			"requisition": 60,
+			"energy": 20
+		},
+		"modifiers": {
+			"UnitMotion/WalkSpeed": [
+				{
+					"multiply": 1.1
+				}
+			]
+		}
+	},
+	"de_sybarite": {
+		"slot": "leader",
+		"name": "Sybarite",
+		"description": "A cruel sergeant: morale losses -25%, +150 HP and +20% melee damage on the Sybarite.",
+		"icon": "technologies/w40k/dark_eldar/16.png",
+		"cost": {
+			"requisition": 70,
+			"energy": 20
+		},
+		"leaderModifiers": {
+			"Health/Max": [
+				{
+					"add": 150
+				}
+			],
+			"Attack/Melee/Damage/Hack": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Melee/Damage/Pierce": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Melee/Damage/Crush": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Melee/Damage/Fire": [
+				{
+					"multiply": 1.2
+				}
+			]
+		},
+		"moraleResist": 0.25
+	},
+	"de_toxins": {
+		"slot": "weapon",
+		"name": "Refined Toxins",
+		"description": "Ranged and melee damage +15%.",
+		"icon": "technologies/w40k/dark_eldar/03.png",
+		"cost": {
+			"requisition": 90,
+			"energy": 40
+		},
+		"modifiers": {
+			"Attack/Ranged/Damage/Hack": [
+				{
+					"multiply": 1.15
+				}
+			],
+			"Attack/Ranged/Damage/Pierce": [
+				{
+					"multiply": 1.15
+				}
+			],
+			"Attack/Ranged/Damage/Crush": [
+				{
+					"multiply": 1.15
+				}
+			],
+			"Attack/Ranged/Damage/Fire": [
+				{
+					"multiply": 1.15
+				}
+			],
+			"Attack/Melee/Damage/Hack": [
+				{
+					"multiply": 1.15
+				}
+			],
+			"Attack/Melee/Damage/Pierce": [
+				{
+					"multiply": 1.15
+				}
+			],
+			"Attack/Melee/Damage/Crush": [
+				{
+					"multiply": 1.15
+				}
+			],
+			"Attack/Melee/Damage/Fire": [
+				{
+					"multiply": 1.15
+				}
+			]
+		}
+	},
+	"de_combat_drugs": {
+		"slot": "equipment",
+		"name": "Combat Drugs",
+		"description": "Walk 10% faster and attack 10% faster in melee.",
+		"icon": "technologies/w40k/dark_eldar/15.png",
+		"cost": {
+			"requisition": 70,
+			"energy": 30
+		},
+		"modifiers": {
+			"UnitMotion/WalkSpeed": [
+				{
+					"multiply": 1.1
+				}
+			],
+			"Attack/Melee/RepeatTime": [
+				{
+					"multiply": 0.9
+				}
+			]
+		}
+	},
+	"de_ghostplate": {
+		"slot": "equipment",
+		"name": "Ghostplate Armour",
+		"description": "+2 pierce and hack armour.",
+		"icon": "technologies/w40k/dark_eldar/10.png",
+		"cost": {
+			"requisition": 80,
+			"energy": 30
+		},
+		"modifiers": {
+			"Resistance/Entity/Damage/Hack": [
+				{
+					"add": 2
+				}
+			],
+			"Resistance/Entity/Damage/Pierce": [
+				{
+					"add": 2
+				}
+			]
+		}
+	},
+	"cs_champion": {
+		"slot": "leader",
+		"name": "Aspiring Champion",
+		"description": "A champion seeking the gods' favour: morale losses -30%, +200 HP and +20% melee damage on the champion.",
+		"icon": "technologies/w40k/chaos/12.png",
+		"cost": {
+			"requisition": 80,
+			"energy": 20
+		},
+		"leaderModifiers": {
+			"Health/Max": [
+				{
+					"add": 200
+				}
+			],
+			"Attack/Melee/Damage/Hack": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Melee/Damage/Pierce": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Melee/Damage/Crush": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Melee/Damage/Fire": [
+				{
+					"multiply": 1.2
+				}
+			]
+		},
+		"moraleResist": 0.3
+	},
+	"cs_bolters": {
+		"slot": "weapon",
+		"name": "Hellfire Rounds",
+		"description": "Ranged damage +20%.",
+		"icon": "technologies/w40k/chaos/13.png",
+		"cost": {
+			"requisition": 100,
+			"energy": 50
+		},
+		"modifiers": {
+			"Attack/Ranged/Damage/Hack": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Pierce": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Crush": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Fire": [
+				{
+					"multiply": 1.2
+				}
+			]
+		}
+	},
+	"cs_chain_axes": {
+		"slot": "weapon",
+		"name": "Chain Axes",
+		"description": "Melee damage +25%.",
+		"icon": "technologies/w40k/chaos/15.png",
+		"cost": {
+			"requisition": 80,
+			"energy": 30
+		},
+		"modifiers": {
+			"Attack/Melee/Damage/Hack": [
+				{
+					"multiply": 1.25
+				}
+			],
+			"Attack/Melee/Damage/Pierce": [
+				{
+					"multiply": 1.25
+				}
+			],
+			"Attack/Melee/Damage/Crush": [
+				{
+					"multiply": 1.25
+				}
+			],
+			"Attack/Melee/Damage/Fire": [
+				{
+					"multiply": 1.25
+				}
+			]
+		}
+	},
+	"cs_icon": {
+		"slot": "equipment",
+		"name": "Icon of Chaos",
+		"description": "Morale losses -40% and morale recovers 50% faster.",
+		"icon": "technologies/w40k/chaos/16.png",
+		"cost": {
+			"requisition": 70,
+			"energy": 30
+		},
+		"moraleResist": 0.4,
+		"moraleRecovery": 0.5
+	},
+	"nec_royal_warden": {
+		"slot": "leader",
+		"name": "Royal Warden",
+		"description": "A warden directs the phalanx: aim +15%, morale losses -25% and +200 HP on the warden.",
+		"icon": "technologies/w40k/necron/02.png",
+		"cost": {
+			"requisition": 80,
+			"energy": 30
+		},
+		"modifiers": {
+			"Attack/Ranged/Projectile/Spread": [
+				{
+					"multiply": 0.85
+				}
+			]
+		},
+		"leaderModifiers": {
+			"Health/Max": [
+				{
+					"add": 200
+				}
+			]
+		},
+		"moraleResist": 0.25
+	},
+	"nec_tesla": {
+		"slot": "weapon",
+		"name": "Tesla Discharge",
+		"description": "Ranged damage +20%.",
+		"icon": "technologies/w40k/necron/00.png",
+		"cost": {
+			"requisition": 100,
+			"energy": 50
+		},
+		"modifiers": {
+			"Attack/Ranged/Damage/Hack": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Pierce": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Crush": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Fire": [
+				{
+					"multiply": 1.2
+				}
+			]
+		}
+	},
+	"nec_phase_shield": {
+		"slot": "equipment",
+		"name": "Phase Shielding",
+		"description": "+2 armour against all damage.",
+		"icon": "technologies/w40k/necron/03.png",
+		"cost": {
+			"requisition": 90,
+			"energy": 40
+		},
+		"modifiers": {
+			"Resistance/Entity/Damage/Hack": [
+				{
+					"add": 2
+				}
+			],
+			"Resistance/Entity/Damage/Pierce": [
+				{
+					"add": 2
+				}
+			],
+			"Resistance/Entity/Damage/Crush": [
+				{
+					"add": 2
+				}
+			],
+			"Resistance/Entity/Damage/Fire": [
+				{
+					"add": 2
+				}
+			]
+		}
+	},
+	"tau_shasui": {
+		"slot": "leader",
+		"name": "Shas'ui Team Leader",
+		"description": "A veteran team leader: aim +15%, morale losses -30% and +100 HP on the leader.",
+		"icon": "technologies/w40k/tau/16.png",
+		"cost": {
+			"requisition": 60,
+			"energy": 20
+		},
+		"modifiers": {
+			"Attack/Ranged/Projectile/Spread": [
+				{
+					"multiply": 0.85
+				}
+			]
+		},
+		"leaderModifiers": {
+			"Health/Max": [
+				{
+					"add": 100
+				}
+			]
+		},
+		"moraleResist": 0.3
+	},
+	"tau_markerlight": {
+		"slot": "weapon",
+		"name": "Markerlight",
+		"description": "The leader paints targets: the squad aims 25% better.",
+		"icon": "technologies/w40k/tau/11.png",
+		"cost": {
+			"requisition": 70,
+			"energy": 30
+		},
+		"modifiers": {
+			"Attack/Ranged/Projectile/Spread": [
+				{
+					"multiply": 0.75
+				}
+			]
+		}
+	},
+	"tau_pulse_upgrade": {
+		"slot": "weapon",
+		"name": "Pulse Accelerators",
+		"description": "Ranged damage +20%.",
+		"icon": "technologies/w40k/tau/01.png",
+		"cost": {
+			"requisition": 90,
+			"energy": 40
+		},
+		"modifiers": {
+			"Attack/Ranged/Damage/Hack": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Pierce": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Crush": [
+				{
+					"multiply": 1.2
+				}
+			],
+			"Attack/Ranged/Damage/Fire": [
+				{
+					"multiply": 1.2
+				}
+			]
+		}
+	},
+	"tau_shield_drone": {
+		"slot": "equipment",
+		"name": "Shield Generator",
+		"description": "+2 armour against pierce and fire damage.",
+		"icon": "technologies/w40k/tau/10.png",
+		"cost": {
+			"requisition": 80,
+			"energy": 30
+		},
+		"modifiers": {
+			"Resistance/Entity/Damage/Pierce": [
+				{
+					"add": 2
+				}
+			],
+			"Resistance/Entity/Damage/Fire": [
+				{
+					"add": 2
+				}
+			]
+		}
+	},
+	"tau_target_lock": {
+		"slot": "equipment",
+		"name": "Target Lock",
+		"description": "Range +10%.",
+		"icon": "technologies/w40k/tau/03.png",
+		"cost": {
+			"requisition": 70,
+			"energy": 30
+		},
+		"modifiers": {
+			"Attack/Ranged/MaxRange": [
+				{
+					"multiply": 1.1
+				}
+			]
+		}
+	}
+}

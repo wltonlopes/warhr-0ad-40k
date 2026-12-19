@@ -16,6 +16,20 @@
 				"maxAmmo": cmpAmmo.GetMaxAmmo()
 			};
 
+		// Poderes especiais, veterania e infiltração/detecção.
+		const cmpAbilities = Engine.QueryInterface(ent, IID_Abilities);
+		if (cmpAbilities)
+			ret.abilities = cmpAbilities.GetStatus();
+		const cmpVeterancy = Engine.QueryInterface(ent, IID_Veterancy);
+		if (cmpVeterancy && !Engine.QueryInterface(ent, IID_BattalionLeader) && !Engine.QueryInterface(ent, IID_BattalionMember))
+			ret.veterancy = cmpVeterancy.GetStatus();
+		const cmpCamouflage = Engine.QueryInterface(ent, IID_Camouflage);
+		if (cmpCamouflage)
+			ret.stealth = { "infiltrator": cmpCamouflage.IsInfiltrator(), "hidden": cmpCamouflage.IsConcealed() };
+		const cmpDetector = Engine.QueryInterface(ent, IID_Detector);
+		if (cmpDetector)
+			ret.detector = cmpDetector.GetRange();
+
 		const cmpLeader = Engine.QueryInterface(ent, IID_BattalionLeader);
 		if (cmpLeader)
 		{

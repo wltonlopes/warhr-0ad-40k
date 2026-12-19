@@ -36,6 +36,10 @@
         <Damage>
           <Crush>10</Crush>
         </Damage>
+        <Knockback>
+          <Distance>3.9</Distance>
+          <Chance>45</Chance>
+        </Knockback>
       </Splash>
       <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
     </Ranged>
@@ -54,6 +58,10 @@
         <Damage>
           <Crush>40</Crush>
         </Damage>
+        <Knockback>
+          <Distance>5.5</Distance>
+          <Chance>70</Chance>
+        </Knockback>
       </Splash>
     </Melee>
   </Attack>
@@ -131,6 +139,9 @@
     <RestrictedClasses datatype="tokens">Structure Vehicle Aircraft Hero</RestrictedClasses>
     <Knockback>4</Knockback>
   </Trample>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
   <VisualActor>
     <Actor>units/w40k/imperial/knight.xml</Actor>
   </VisualActor>

@@ -104,6 +104,7 @@
     <Recharge>20000</Recharge>
     <Cooldown>2500</Cooldown>
   </AirEvasion>
+  <Veterancy/>
   <VisualActor>
     <Actor>vehicle/chaos_thousand_sons/hell_talon.xml</Actor>
   </VisualActor>

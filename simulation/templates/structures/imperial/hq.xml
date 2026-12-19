@@ -66,6 +66,9 @@
   <StatusBars>
     <HeightOffset>18.3</HeightOffset>
   </StatusBars>
+  <Detector>
+    <Range>60</Range>
+  </Detector>
   <VisualActor>
     <Actor>structures/dow/imperial/hq.xml</Actor>
     <FoundationActor>props/structures/decals/dirt_7x7.xml</FoundationActor>

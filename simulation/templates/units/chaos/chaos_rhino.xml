@@ -110,6 +110,7 @@
     <RestrictedClasses datatype="tokens">Structure Vehicle Aircraft</RestrictedClasses>
     <Knockback>5</Knockback>
   </Trample>
+  <Veterancy/>
   <VisualActor>
     <Actor>vehicle/chaos/chaos_rhino.xml</Actor>
   </VisualActor>

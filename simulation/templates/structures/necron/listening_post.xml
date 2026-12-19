@@ -48,6 +48,9 @@
     <SpecificName>Necrons</SpecificName>
     <Icon>structures/necron/necron_comms_centre.png</Icon>
   </Identity>
+  <Detector>
+    <Range>50</Range>
+  </Detector>
   <VisualActor>
     <Actor>structures/dow/necron/listening_post.xml</Actor>
   </VisualActor>

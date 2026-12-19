@@ -84,6 +84,7 @@
     <Range>80</Range>
   </Vision>
   <ResourceGatherer disable=""/>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/necron/scarab.xml</Actor>
   </VisualActor>

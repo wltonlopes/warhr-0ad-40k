@@ -94,9 +94,18 @@
   </Vision>
   <ExperienceTrainer>
     <Range>35</Range>
-    <Amount>2</Amount>
+    <Amount>5</Amount>
     <Interval>2000</Interval>
   </ExperienceTrainer>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Abilities>
+    <List datatype="tokens">summary_execution for_the_emperor</List>
+  </Abilities>
   <VisualActor>
     <Actor>units/w40k/imperial/commissar.xml</Actor>
   </VisualActor>

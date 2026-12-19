@@ -48,6 +48,9 @@
     <SpecificName>World Eaters</SpecificName>
     <Icon>structures/chaos/chaos_listerning_tower.png</Icon>
   </Identity>
+  <Detector>
+    <Range>50</Range>
+  </Detector>
   <VisualActor>
     <Actor>structures/dow/chaos_world_eaters/listening_post.xml</Actor>
   </VisualActor>

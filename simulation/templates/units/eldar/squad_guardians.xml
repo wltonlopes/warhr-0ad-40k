@@ -29,4 +29,7 @@
     <SelectionGroupName/>
     <Requirements disable=""/>
   </Identity>
+  <BattalionTactics>
+    <Upgrades datatype="tokens">el_exarch el_shuriken_mastery el_runes el_holo_fields</Upgrades>
+  </BattalionTactics>
 </Entity>

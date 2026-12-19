@@ -89,6 +89,7 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/legions/death_guard/berserker.xml</Actor>
   </VisualActor>

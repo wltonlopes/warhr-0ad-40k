@@ -48,6 +48,9 @@
     <SpecificName>Eldar Sombrios</SpecificName>
     <Icon>structures/dark_eldar/dark_eldar_slave_chamber.png</Icon>
   </Identity>
+  <Detector>
+    <Range>50</Range>
+  </Detector>
   <VisualActor>
     <Actor>structures/dow/dark_eldar/listening_post.xml</Actor>
   </VisualActor>

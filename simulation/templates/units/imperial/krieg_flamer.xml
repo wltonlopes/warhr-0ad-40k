@@ -90,6 +90,9 @@
     <ImpactActorName>props/units/weapons/flame_jet/tank_burst.xml</ImpactActorName>
     <ImpactSound>attack/weapon/fuel_tank_burst.xml</ImpactSound>
   </FuelTankExplosion>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
   <VisualActor>
     <Actor>units/w40k/imperial/grenadier.xml</Actor>
   </VisualActor>

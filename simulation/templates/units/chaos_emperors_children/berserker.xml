@@ -89,6 +89,7 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/legions/emperors_children/berserker.xml</Actor>
   </VisualActor>

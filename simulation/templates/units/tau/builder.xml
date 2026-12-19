@@ -96,6 +96,9 @@
     <Range>80</Range>
   </Vision>
   <ResourceGatherer disable=""/>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
   <VisualActor>
     <Actor>units/w40k/tau/drone.xml</Actor>
   </VisualActor>

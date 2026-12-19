@@ -89,6 +89,7 @@
   <Repairable>
     <RepairTimeRatio>4.0</RepairTimeRatio>
   </Repairable>
+  <Veterancy/>
   <VisualActor>
     <Actor>vehicle/eldar/brightlance_grav.xml</Actor>
   </VisualActor>

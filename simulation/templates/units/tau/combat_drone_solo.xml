@@ -80,6 +80,9 @@
   <Vision>
     <Range>100</Range>
   </Vision>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
   <VisualActor>
     <Actor>units/drones/tau_gun_drone.xml</Actor>
   </VisualActor>

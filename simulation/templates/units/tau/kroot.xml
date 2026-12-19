@@ -85,9 +85,13 @@
   <Camouflage>
     <MovingFactor>0.5</MovingFactor>
     <StillFactor>0.25</StillFactor>
-    <StillDelay>1500</StillDelay>
+    <Infiltration/>
+    <RevealTime>3000</RevealTime>
     <Interval>500</Interval>
   </Camouflage>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
   <VisualActor>
     <Actor>units/w40k/tau/kroot.xml</Actor>
   </VisualActor>

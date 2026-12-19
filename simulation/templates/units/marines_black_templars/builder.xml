@@ -95,6 +95,7 @@
     <Range>80</Range>
   </Vision>
   <ResourceGatherer disable=""/>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/chapters/black_templars/techmarine.xml</Actor>
   </VisualActor>

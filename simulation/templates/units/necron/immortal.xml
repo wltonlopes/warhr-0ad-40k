@@ -91,6 +91,7 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/w40k/necron/immortal.xml</Actor>
   </VisualActor>

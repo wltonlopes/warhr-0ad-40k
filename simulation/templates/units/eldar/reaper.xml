@@ -30,6 +30,10 @@
         <Damage>
           <Crush>15</Crush>
         </Damage>
+        <Knockback>
+          <Distance>3.9</Distance>
+          <Chance>45</Chance>
+        </Knockback>
       </Splash>
       <PreferredClasses datatype="tokens">Human</PreferredClasses>
     </Ranged>
@@ -82,6 +86,7 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/w40k/eldar/reaper.xml</Actor>
   </VisualActor>

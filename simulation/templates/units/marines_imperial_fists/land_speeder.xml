@@ -82,6 +82,7 @@
   <Repairable>
     <RepairTimeRatio>4.0</RepairTimeRatio>
   </Repairable>
+  <Veterancy/>
   <VisualActor>
     <Actor>vehicle/chapters/imperial_fists/land_speeder.xml</Actor>
   </VisualActor>

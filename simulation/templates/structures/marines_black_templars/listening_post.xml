@@ -48,6 +48,9 @@
     <SpecificName>Black Templars</SpecificName>
     <Icon>structures/marines/marines_listerning_post.png</Icon>
   </Identity>
+  <Detector>
+    <Range>50</Range>
+  </Detector>
   <VisualActor>
     <Actor>structures/dow/marines_black_templars/listening_post.xml</Actor>
   </VisualActor>

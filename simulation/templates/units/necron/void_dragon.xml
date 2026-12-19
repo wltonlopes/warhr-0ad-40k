@@ -117,6 +117,7 @@
   <Vision>
     <Range>100</Range>
   </Vision>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/necron/void_dragon.xml</Actor>
   </VisualActor>

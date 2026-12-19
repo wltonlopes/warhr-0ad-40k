@@ -34,6 +34,10 @@
       <MaxRange>4.5</MaxRange>
       <PrepareTime>500</PrepareTime>
       <RepeatTime>1000</RepeatTime>
+      <Knockback>
+        <Distance>3.5</Distance>
+        <Chance>35</Chance>
+      </Knockback>
     </Melee>
     <Capture>
       <AttackName>Capturar</AttackName>
@@ -101,9 +105,16 @@
   </Vision>
   <ExperienceTrainer>
     <Range>35</Range>
-    <Amount>2</Amount>
+    <Amount>5</Amount>
     <Interval>2000</Interval>
   </ExperienceTrainer>
+  <Veterancy/>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Abilities>
+    <List datatype="tokens">litany_of_hate crozius_smite</List>
+  </Abilities>
   <VisualActor>
     <Actor>units/w40k/marines/chaplain.xml</Actor>
   </VisualActor>

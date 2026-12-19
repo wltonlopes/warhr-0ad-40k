@@ -62,6 +62,10 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/legions/world_eaters/possessed.xml</Actor>
   </VisualActor>

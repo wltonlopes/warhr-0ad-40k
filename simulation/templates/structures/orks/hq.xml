@@ -68,6 +68,9 @@
   <StatusBars>
     <HeightOffset>21.6</HeightOffset>
   </StatusBars>
+  <Detector>
+    <Range>60</Range>
+  </Detector>
   <VisualActor>
     <Actor>structures/dow/orks/hq.xml</Actor>
     <FoundationActor>props/structures/decals/dirt_7x7.xml</FoundationActor>

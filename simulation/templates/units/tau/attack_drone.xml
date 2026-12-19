@@ -68,6 +68,12 @@
   <Vision>
     <Range>110</Range>
   </Vision>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
   <VisualActor>
     <Actor>vehicle/tau/attack_drone.xml</Actor>
   </VisualActor>

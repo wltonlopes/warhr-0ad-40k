@@ -99,6 +99,9 @@
     <Prone>false</Prone>
     <Supplement>true</Supplement>
   </DroneLauncher>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
   <VisualActor>
     <Actor>vehicle/tau/devilfish.xml</Actor>
   </VisualActor>

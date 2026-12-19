@@ -91,6 +91,7 @@
   <Repairable>
     <RepairTimeRatio>4.0</RepairTimeRatio>
   </Repairable>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/necron/destroyer.xml</Actor>
   </VisualActor>

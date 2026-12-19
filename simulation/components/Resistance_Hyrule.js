@@ -97,6 +97,9 @@ Resistance.prototype.HasBlocked = function (type)
     }
 }
 
+/** Unidades com esta vida máxima ou mais não são arremessadas. */
+Resistance.prototype.KNOCKBACK_MAX_HP = 1200;
+
 Resistance.prototype.ApplyKnockback = function(origin, distance, chance)
 {
     let cmpIdentity = Engine.QueryInterface(this.entity, IID_Identity);
@@ -105,7 +108,12 @@ Resistance.prototype.ApplyKnockback = function(origin, distance, chance)
 
     // Vehicles still receive the splash damage through AttackHelper, but their
     // mass makes them immune to the positional impulse.
-    if (cmpIdentity.HasClass("Vehicle"))
+    if (cmpIdentity.HasClass("Vehicle") || cmpIdentity.HasClass("Aircraft"))
+        return;
+
+    // warhr: heróis, andadores e criaturas monstruosas (muita vida) não voam.
+    let cmpHealth = Engine.QueryInterface(this.entity, IID_Health);
+    if (cmpHealth && cmpHealth.GetMaxHitpoints() >= this.KNOCKBACK_MAX_HP)
         return;
 
     if (randFloat(0, 100) > chance)

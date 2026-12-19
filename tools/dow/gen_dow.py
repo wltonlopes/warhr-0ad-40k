@@ -105,6 +105,24 @@ def bonus_xml(vs, ind):
 		% (ind, ind, ind, classes, ind, mult, ind, ind))
 
 
+def knockback_xml(distance, chance, ind):
+	return "%s<Knockback>\n%s  <Distance>%s</Distance>\n%s  <Chance>%d</Chance>\n%s</Knockback>\n" % (ind, ind, distance, ind, chance, ind)
+
+
+def splash_xml(splash):
+	"""Área de dano. Explosões com dano Crush arremessam a infantaria
+	(Resistance.ApplyKnockback: veículos e unidades enormes não voam)."""
+	if not splash:
+		return ""
+	rad, d = splash
+	out = ("      <Splash>\n        <Shape>Circular</Shape>\n        <Range>%s</Range>\n        <FriendlyFire>false</FriendlyFire>\n"
+		"        <Damage>\n%s        </Damage>\n") % (rad, dmg_xml(d, "          "))
+	crush = d.get("Crush", 0)
+	if crush >= 10:
+		out += knockback_xml(round(min(7.0, 1.5 + rad * 0.8), 1), 70 if crush >= 30 else 45, "        ")
+	return out + "      </Splash>\n"
+
+
 def ranged_xml(r):
 	proj, impact, speed, spread = F.PROJ[r["ammo"]]
 	out = "    <Ranged>\n      <AttackName>%s</AttackName>\n      <Damage>\n%s      </Damage>\n" % (escape(r["name"]), dmg_xml(r["dmg"], "        "))
@@ -115,10 +133,7 @@ def ranged_xml(r):
 		"        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>\n        <Speed>%s</Speed>\n        <Spread>%s</Spread>\n"
 		"        <Gravity>%s</Gravity>\n        <FriendlyFire>false</FriendlyFire>\n        <LaunchPoint y=\"2.2\"/>\n      </Projectile>\n") % (
 		proj, impact, speed, spread, 4 if r["ammo"] in ("flame", "dragon") else 9.81)
-	if r["splash"]:
-		rad, d = r["splash"]
-		out += ("      <Splash>\n        <Shape>Circular</Shape>\n        <Range>%s</Range>\n        <FriendlyFire>false</FriendlyFire>\n"
-			"        <Damage>\n%s        </Damage>\n      </Splash>\n") % (rad, dmg_xml(d, "          "))
+	out += splash_xml(r["splash"])
 	out += '      <PreferredClasses datatype="tokens">%s</PreferredClasses>\n' % (
 		"Vehicle Structure" if r["vs"] and "Vehicle" in r["vs"][0] else r["pref"])
 	return out + "    </Ranged>\n"
@@ -128,10 +143,10 @@ def melee_xml(m):
 	out = "    <Melee>\n      <AttackName>%s</AttackName>\n      <Damage>\n%s      </Damage>\n" % (escape(m["name"]), dmg_xml(m["dmg"], "        "))
 	out += "      <MaxRange>%s</MaxRange>\n      <PrepareTime>500</PrepareTime>\n      <RepeatTime>%d</RepeatTime>\n" % (m["range"], m["repeat"])
 	out += bonus_xml(m["vs"], "      ")
-	if m["splash"]:
-		rad, d = m["splash"]
-		out += ("      <Splash>\n        <Shape>Circular</Shape>\n        <Range>%s</Range>\n        <FriendlyFire>false</FriendlyFire>\n"
-			"        <Damage>\n%s        </Damage>\n      </Splash>\n") % (rad, dmg_xml(d, "          "))
+	out += splash_xml(m["splash"])
+	# Golpe esmagador sem área (punho de combate, coronhada de Ogryn): derruba o alvo.
+	if not m["splash"] and m["dmg"].get("Crush", 0) >= 25:
+		out += knockback_xml(3.5, 35, "      ")
 	return out + "    </Melee>\n"
 
 

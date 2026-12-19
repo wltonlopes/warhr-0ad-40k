@@ -46,6 +46,10 @@
         <Damage>
           <Crush>30</Crush>
         </Damage>
+        <Knockback>
+          <Distance>4.7</Distance>
+          <Chance>70</Chance>
+        </Knockback>
       </Splash>
     </Melee>
   </Attack>
@@ -117,6 +121,7 @@
     <RestrictedClasses datatype="tokens">Structure Vehicle Aircraft Hero</RestrictedClasses>
     <Knockback>4</Knockback>
   </Trample>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/orks/squigoth.xml</Actor>
   </VisualActor>

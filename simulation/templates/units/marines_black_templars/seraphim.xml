@@ -101,6 +101,7 @@
     <BlockMultiplier>0.5</BlockMultiplier>
     <LandDelay>1500</LandDelay>
   </JetPack>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/dow_jet/marines_black_templars_seraphim.xml</Actor>
   </VisualActor>

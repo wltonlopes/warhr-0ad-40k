@@ -110,6 +110,7 @@
     <RestrictedClasses datatype="tokens">Structure Vehicle Aircraft</RestrictedClasses>
     <Knockback>5</Knockback>
   </Trample>
+  <Veterancy/>
   <VisualActor>
     <Actor>vehicle/legions/emperors_children/chaos_rhino.xml</Actor>
   </VisualActor>

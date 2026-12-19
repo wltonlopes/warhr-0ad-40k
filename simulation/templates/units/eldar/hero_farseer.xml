@@ -104,6 +104,13 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Veterancy/>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Abilities>
+    <List datatype="tokens">guide eldritch_storm</List>
+  </Abilities>
   <VisualActor>
     <Actor>units/w40k/eldar/farseer.xml</Actor>
   </VisualActor>

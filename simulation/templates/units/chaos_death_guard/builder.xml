@@ -95,6 +95,7 @@
     <Range>80</Range>
   </Vision>
   <ResourceGatherer disable=""/>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/w40k/chaos/heretic.xml</Actor>
   </VisualActor>

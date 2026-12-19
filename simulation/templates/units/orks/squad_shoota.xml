@@ -29,4 +29,7 @@
     <SelectionGroupName/>
     <Requirements disable=""/>
   </Identity>
+  <BattalionTactics>
+    <Upgrades datatype="tokens">ork_nob ork_big_shootas ork_choppas ork_eavy_armour ork_glyphs</Upgrades>
+  </BattalionTactics>
 </Entity>

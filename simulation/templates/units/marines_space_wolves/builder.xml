@@ -95,6 +95,7 @@
     <Range>80</Range>
   </Vision>
   <ResourceGatherer disable=""/>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/chapters/space_wolves/techmarine.xml</Actor>
   </VisualActor>

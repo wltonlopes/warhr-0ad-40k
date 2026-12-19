@@ -31,4 +31,9 @@
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>
   </Identity>
+  <BattalionTactics>
+    <XpRate>1.5</XpRate>
+    <VeteranBonus>1.5</VeteranBonus>
+    <Upgrades datatype="tokens">ig_sergeant ig_junior_commissar ig_hotshot ig_sniper_scopes ig_carapace ig_medipack</Upgrades>
+  </BattalionTactics>
 </Entity>

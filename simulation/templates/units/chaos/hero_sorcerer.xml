@@ -103,6 +103,13 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Veterancy/>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Abilities>
+    <List datatype="tokens">warp_bolt warptime</List>
+  </Abilities>
   <VisualActor>
     <Actor>units/w40k/chaos/sorcerer.xml</Actor>
   </VisualActor>

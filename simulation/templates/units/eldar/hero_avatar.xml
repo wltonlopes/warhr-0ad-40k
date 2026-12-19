@@ -80,6 +80,13 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Veterancy/>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Abilities>
+    <List datatype="tokens">khaine_awakened wailing_doom</List>
+  </Abilities>
   <VisualActor>
     <Actor>units/w40k/eldar/avatar.xml</Actor>
   </VisualActor>

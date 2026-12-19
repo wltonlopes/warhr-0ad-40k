@@ -41,6 +41,10 @@
       <MaxRange>6</MaxRange>
       <PrepareTime>500</PrepareTime>
       <RepeatTime>1800</RepeatTime>
+      <Knockback>
+        <Distance>3.5</Distance>
+        <Chance>35</Chance>
+      </Knockback>
     </Melee>
   </Attack>
   <Cost>
@@ -109,6 +113,10 @@
     <Prone>false</Prone>
     <Supplement>true</Supplement>
   </DroneLauncher>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/w40k/necron/tomb_spyder.xml</Actor>
   </VisualActor>

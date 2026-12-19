@@ -78,6 +78,13 @@
     <UnhealableClasses datatype="tokens">Mechanical</UnhealableClasses>
     <HealableClasses datatype="tokens">Organic</HealableClasses>
   </Heal>
+  <Veterancy/>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Abilities>
+    <List datatype="tokens">dok_patch_up fightin_juice</List>
+  </Abilities>
   <VisualActor>
     <Actor>units/w40k/orks/mad_doc.xml</Actor>
   </VisualActor>

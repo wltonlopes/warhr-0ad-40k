@@ -29,4 +29,7 @@
     <SelectionGroupName/>
     <Requirements disable=""/>
   </Identity>
+  <BattalionTactics>
+    <Upgrades datatype="tokens">sm_veteran_sergeant sm_kraken sm_chainswords sm_auspex sm_purity_seals</Upgrades>
+  </BattalionTactics>
 </Entity>

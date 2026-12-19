@@ -96,6 +96,10 @@
     <BlockMultiplier>0.5</BlockMultiplier>
     <LandDelay>1500</LandDelay>
   </JetPack>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/dow_jet/eldar_swooping_hawk.xml</Actor>
   </VisualActor>

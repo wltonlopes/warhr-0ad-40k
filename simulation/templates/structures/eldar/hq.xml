@@ -65,6 +65,9 @@
   <StatusBars>
     <HeightOffset>19.8</HeightOffset>
   </StatusBars>
+  <Detector>
+    <Range>60</Range>
+  </Detector>
   <VisualActor>
     <Actor>structures/dow/eldar/hq.xml</Actor>
     <FoundationActor>props/structures/decals/dirt_7x7.xml</FoundationActor>

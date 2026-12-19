@@ -51,4 +51,29 @@
 	{
 		forEachBattalionTactics(data.entities, cmpTactics => cmpTactics.SetAutoReinforce(!!cmd.enabled));
 	};
+
+	// Melhoria do esquadrão (BattalionTactics.BuyUpgrade): paga uma vez por esquadrão.
+	g_Commands["squad-upgrade"] = function(player, cmd, data)
+	{
+		forEachBattalionTactics(data.entities, cmpTactics => cmpTactics.BuyUpgrade(cmd.upgrade, player));
+	};
+
+	// Poder especial (Abilities.js): heróis ou o líder do esquadrão.
+	g_Commands["ability"] = function(player, cmd, data)
+	{
+		const seen = {};
+		for (const ent of data.entities)
+		{
+			let caster = ent;
+			const cmpMember = Engine.QueryInterface(ent, IID_BattalionMember);
+			if (cmpMember && cmpMember.GetLeader() != INVALID_ENTITY)
+				caster = cmpMember.GetLeader();
+			if (seen[caster])
+				continue;
+			seen[caster] = true;
+			const cmpAbilities = Engine.QueryInterface(caster, IID_Abilities);
+			if (cmpAbilities)
+				cmpAbilities.Activate(cmd.ability, cmd.x !== undefined ? { "x": +cmd.x, "z": +cmd.z } : undefined);
+		}
+	};
 }

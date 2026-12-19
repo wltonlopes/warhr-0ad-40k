@@ -112,6 +112,9 @@
     <Recharge>20000</Recharge>
     <Cooldown>2500</Cooldown>
   </AirEvasion>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
   <VisualActor>
     <Actor>vehicle/imperial/valkyrie.xml</Actor>
   </VisualActor>

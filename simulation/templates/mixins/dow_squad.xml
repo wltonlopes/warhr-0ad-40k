@@ -10,6 +10,8 @@
     <Columns>4</Columns>
     <Spacing>3</Spacing>
     <ReinforcementRange>50</ReinforcementRange>
+    <!-- XP do 1º nível de veterano (3x e 6x para os seguintes): BattalionTactics. -->
+    <RequiredXp>400</RequiredXp>
   </BattalionLeader>
   <BattalionTactics/>
   <ProductionQueue/>

@@ -80,6 +80,13 @@
     <UnhealableClasses datatype="tokens">Mechanical</UnhealableClasses>
     <HealableClasses datatype="tokens">Organic</HealableClasses>
   </Heal>
+  <Veterancy/>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Abilities>
+    <List datatype="tokens">pain_tokens fear</List>
+  </Abilities>
   <VisualActor>
     <Actor>units/w40k/dark_eldar/haemonculus.xml</Actor>
   </VisualActor>

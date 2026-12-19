@@ -104,6 +104,7 @@
     <Range>80</Range>
   </Vision>
   <ResourceGatherer disable=""/>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/w40k/eldar/bonesinger.xml</Actor>
   </VisualActor>

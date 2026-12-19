@@ -34,6 +34,10 @@
       <MaxRange>4.5</MaxRange>
       <PrepareTime>500</PrepareTime>
       <RepeatTime>1100</RepeatTime>
+      <Knockback>
+        <Distance>3.5</Distance>
+        <Chance>35</Chance>
+      </Knockback>
     </Melee>
     <Capture>
       <AttackName>Capturar</AttackName>
@@ -97,6 +101,13 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Veterancy/>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Abilities>
+    <List datatype="tokens">mark_of_chaos daemon_weapon</List>
+  </Abilities>
   <VisualActor>
     <Actor>units/w40k/chaos/lord.xml</Actor>
   </VisualActor>

@@ -48,6 +48,9 @@
     <SpecificName>Império Tau</SpecificName>
     <Icon>structures/tau/tau_listening_post.png</Icon>
   </Identity>
+  <Detector>
+    <Range>50</Range>
+  </Detector>
   <VisualActor>
     <Actor>structures/dow/tau/listening_post.xml</Actor>
   </VisualActor>

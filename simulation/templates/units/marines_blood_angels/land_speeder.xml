@@ -82,6 +82,7 @@
   <Repairable>
     <RepairTimeRatio>4.0</RepairTimeRatio>
   </Repairable>
+  <Veterancy/>
   <VisualActor>
     <Actor>vehicle/chapters/blood_angels/land_speeder.xml</Actor>
   </VisualActor>

@@ -25,6 +25,10 @@
         <Damage>
           <Crush>31</Crush>
         </Damage>
+        <Knockback>
+          <Distance>4.7</Distance>
+          <Chance>70</Chance>
+        </Knockback>
       </Splash>
     </Melee>
   </Attack>
@@ -81,6 +85,13 @@
   <Vision>
     <Range>100</Range>
   </Vision>
+  <Veterancy/>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Abilities>
+    <List datatype="tokens">unholy_might terrifying_roar</List>
+  </Abilities>
   <VisualActor>
     <Actor>units/w40k/chaos/daemon_prince.xml</Actor>
   </VisualActor>

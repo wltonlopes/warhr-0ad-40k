@@ -48,6 +48,9 @@
     <SpecificName>Eldar</SpecificName>
     <Icon>structures/eldar/eldar_listening_shirine.png</Icon>
   </Identity>
+  <Detector>
+    <Range>50</Range>
+  </Detector>
   <VisualActor>
     <Actor>structures/dow/eldar/listening_post.xml</Actor>
   </VisualActor>

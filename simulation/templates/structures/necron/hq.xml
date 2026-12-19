@@ -65,6 +65,9 @@
   <StatusBars>
     <HeightOffset>22.2</HeightOffset>
   </StatusBars>
+  <Detector>
+    <Range>60</Range>
+  </Detector>
   <VisualActor>
     <Actor>structures/dow/necron/hq.xml</Actor>
     <FoundationActor>props/structures/decals/dirt_8x8.xml</FoundationActor>

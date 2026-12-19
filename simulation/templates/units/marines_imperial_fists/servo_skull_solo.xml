@@ -86,6 +86,7 @@
     <UnhealableClasses datatype="tokens">Mechanical</UnhealableClasses>
     <HealableClasses datatype="tokens">Organic</HealableClasses>
   </Heal>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/drones/servo_skull.xml</Actor>
   </VisualActor>

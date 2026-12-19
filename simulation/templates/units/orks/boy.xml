@@ -59,6 +59,7 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/w40k/orks/boy.xml</Actor>
   </VisualActor>

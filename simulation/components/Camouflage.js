@@ -9,6 +9,11 @@
  * dele (unidades, estruturas) está a menos de "alcance de visão × fator".
  * O resultado alimenta a visibilidade por script (ZZ_VisibilityCamouflage.js)
  * e o Attack.CanAttack: quem não vê a unidade também não consegue mirá-la.
+ *
+ * Infiltração (<Infiltration/>): a unidade fica invisível para o inimigo,
+ * parada ou andando, a não ser que um detector dele (Detector.js) esteja no
+ * alcance. Ao atacar, fica exposta por RevealTime ms à visão × MovingFactor.
+ * Detectores também revelam unidades só camufladas.
  */
 function Camouflage() {}
 
@@ -26,6 +31,12 @@ Camouflage.prototype.Schema =
 		"</element>" +
 	"</optional>" +
 	"<optional>" +
+		"<element name='Infiltration' a:help='Invisible to enemies without a detector in range, except shortly after attacking.'><empty/></element>" +
+	"</optional>" +
+	"<optional>" +
+		"<element name='RevealTime' a:help='Infiltrated units stay exposed this many milliseconds after attacking.'><data type='nonNegativeInteger'/></element>" +
+	"</optional>" +
+	"<optional>" +
 		"<element name='Interval' a:help='Check interval, in milliseconds.'>" +
 			"<data type='positiveInteger'/>" +
 		"</element>" +
@@ -33,16 +44,48 @@ Camouflage.prototype.Schema =
 
 /** Maior alcance de visão considerado (metros). */
 Camouflage.prototype.MAX_VISION = 200;
+/** Igual a Detector.prototype.MAX_RANGE. */
+Camouflage.prototype.MAX_DETECTION = 120;
 
 Camouflage.prototype.Init = function()
 {
 	this.revealedTo = {};
 	this.lastActive = 0;
+	this.lastAttack = -Infinity;
 	this.concealed = false;
+};
+
+Camouflage.prototype.IsInfiltrator = function()
+{
+	return "Infiltration" in this.template;
+};
+
+/** Infiltrada e sem ter atacado há pouco: só detectores a enxergam. */
+Camouflage.prototype.IsInfiltrated = function()
+{
+	return this.IsInfiltrator() && this.infiltrated !== false;
+};
+
+/** Algum detector do jogador está perto o bastante? */
+Camouflage.prototype.IsDetectedBy = function(player, pos)
+{
+	const cmpRangeManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager);
+	for (const ent of cmpRangeManager.ExecuteQuery(this.entity, 0, this.MAX_DETECTION, [player], IID_Detector, false))
+	{
+		const cmpOtherPosition = Engine.QueryInterface(ent, IID_Position);
+		if (!cmpOtherPosition || !cmpOtherPosition.IsInWorld())
+			continue;
+		const range = Engine.QueryInterface(ent, IID_Detector).GetRange();
+		if (cmpOtherPosition.GetPosition2D().distanceToSquared(pos) <= range * range)
+			return true;
+	}
+	return false;
 };
 
 Camouflage.prototype.GetFactor = function()
 {
+	if (this.IsInfiltrator())
+		return +this.template.MovingFactor;
 	return this.concealed ? +this.template.StillFactor : +this.template.MovingFactor;
 };
 
@@ -126,7 +169,12 @@ Camouflage.prototype.Tick = function()
 	const now = Engine.QueryInterface(SYSTEM_ENTITY, IID_Timer).GetTime();
 	if (this.IsActive())
 		this.lastActive = now;
-	const concealed = now - this.lastActive >= +(this.template.StillDelay || 1500);
+	const unitState = Engine.QueryInterface(this.entity, IID_UnitAI)?.GetCurrentState() || "";
+	if (unitState.indexOf("COMBAT.ATTACKING") != -1)
+		this.lastAttack = now;
+	const infiltrator = this.IsInfiltrator();
+	this.infiltrated = infiltrator && now - this.lastAttack >= +(this.template.RevealTime || 3000);
+	const concealed = infiltrator ? this.infiltrated : now - this.lastActive >= +(this.template.StillDelay || 1500);
 	if (concealed != this.concealed)
 	{
 		this.concealed = concealed;
@@ -145,7 +193,8 @@ Camouflage.prototype.Tick = function()
 	{
 		if (this.IsFriendly(player))
 			continue;
-		let seen = false;
+		let seen = this.IsDetectedBy(player, pos);
+		if (!seen && !this.infiltrated)
 		for (const ent of cmpRangeManager.ExecuteQuery(this.entity, 0, this.MAX_VISION * factor, [player], IID_Vision, false))
 		{
 			const cmpOtherPosition = Engine.QueryInterface(ent, IID_Position);

@@ -36,6 +36,10 @@
         <Damage>
           <Crush>35</Crush>
         </Damage>
+        <Knockback>
+          <Distance>6.3</Distance>
+          <Chance>70</Chance>
+        </Knockback>
       </Splash>
       <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
     </Ranged>
@@ -48,6 +52,10 @@
       <MaxRange>7</MaxRange>
       <PrepareTime>500</PrepareTime>
       <RepeatTime>1600</RepeatTime>
+      <Knockback>
+        <Distance>3.5</Distance>
+        <Chance>35</Chance>
+      </Knockback>
     </Melee>
   </Attack>
   <Cost>
@@ -120,6 +128,7 @@
     <RestrictedClasses datatype="tokens">Structure Vehicle Aircraft Hero</RestrictedClasses>
     <Knockback>4</Knockback>
   </Trample>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/w40k/chaos/defiler.xml</Actor>
   </VisualActor>

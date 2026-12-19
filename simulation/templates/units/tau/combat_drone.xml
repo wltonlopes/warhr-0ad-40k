@@ -68,6 +68,12 @@
   <Vision>
     <Range>100</Range>
   </Vision>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
   <VisualActor>
     <Actor>units/drones/tau_gun_drone.xml</Actor>
   </VisualActor>

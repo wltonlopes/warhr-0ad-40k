@@ -36,6 +36,10 @@
         <Damage>
           <Crush>35</Crush>
         </Damage>
+        <Knockback>
+          <Distance>6.3</Distance>
+          <Chance>70</Chance>
+        </Knockback>
       </Splash>
       <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
     </Ranged>
@@ -110,6 +114,9 @@
     <RestrictedClasses datatype="tokens">Structure Vehicle Aircraft Hero</RestrictedClasses>
     <Knockback>4</Knockback>
   </Trample>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
   <VisualActor>
     <Actor>units/w40k/imperial/heavy_knight.xml</Actor>
   </VisualActor>

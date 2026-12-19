@@ -29,4 +29,5 @@
     <Tooltip>Pequeno, covarde e esperto com uma chave inglesa. Esquadrão de 3: constroem juntos no ritmo de um construtor; reforços comprados com o esquadrão selecionado.</Tooltip>
     <SelectionGroupName/>
   </Identity>
+  <Veterancy/>
 </Entity>

@@ -39,6 +39,10 @@
           <Multiplier>3.0</Multiplier>
         </Specialist>
       </Bonuses>
+      <Knockback>
+        <Distance>3.5</Distance>
+        <Chance>35</Chance>
+      </Knockback>
     </Melee>
   </Attack>
   <Cost>
@@ -99,6 +103,7 @@
   <Repairable>
     <RepairTimeRatio>4.0</RepairTimeRatio>
   </Repairable>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/w40k/orks/killa_kan.xml</Actor>
   </VisualActor>

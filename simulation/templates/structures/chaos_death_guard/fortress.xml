@@ -37,9 +37,6 @@
       <Techs datatype="tokens" replace="">phase_city</Techs>
     </Requirements>
   </Identity>
-  <Researcher>
-    <Technologies datatype="tokens" replace=""/>
-  </Researcher>
   <Attack>
     <Ranged>
       <AttackName>Defesas da fortaleza</AttackName>
@@ -83,6 +80,9 @@
   <GarrisonHolder>
     <Max>10</Max>
   </GarrisonHolder>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/chaos_death_guard/bloodthirster

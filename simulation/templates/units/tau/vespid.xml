@@ -95,6 +95,9 @@
     <BlockMultiplier>0.5</BlockMultiplier>
     <LandDelay>1500</LandDelay>
   </JetPack>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
   <VisualActor>
     <Actor>units/dow_jet/tau_vespid.xml</Actor>
   </VisualActor>

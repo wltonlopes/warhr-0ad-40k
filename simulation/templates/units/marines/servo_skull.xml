@@ -75,6 +75,10 @@
     <UnhealableClasses datatype="tokens">Mechanical</UnhealableClasses>
     <HealableClasses datatype="tokens">Organic</HealableClasses>
   </Heal>
+  <Detector>
+    <Range>45</Range>
+  </Detector>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/drones/servo_skull.xml</Actor>
   </VisualActor>

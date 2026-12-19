@@ -98,6 +98,13 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Veterancy/>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Abilities>
+    <List datatype="tokens">shadow_field power_from_pain</List>
+  </Abilities>
   <VisualActor>
     <Actor>units/w40k/dark_eldar/archon.xml</Actor>
   </VisualActor>

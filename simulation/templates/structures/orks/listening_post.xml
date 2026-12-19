@@ -48,6 +48,9 @@
     <SpecificName>Orks</SpecificName>
     <Icon>structures/orks/orks_listem_post.png</Icon>
   </Identity>
+  <Detector>
+    <Range>50</Range>
+  </Detector>
   <VisualActor>
     <Actor>structures/dow/orks/listening_post.xml</Actor>
   </VisualActor>

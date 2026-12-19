@@ -95,6 +95,7 @@
     <Range>80</Range>
   </Vision>
   <ResourceGatherer disable=""/>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/chapters/salamanders/techmarine.xml</Actor>
   </VisualActor>

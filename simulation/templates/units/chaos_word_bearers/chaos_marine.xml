@@ -84,6 +84,7 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/legions/word_bearers/chaos_marine.xml</Actor>
   </VisualActor>

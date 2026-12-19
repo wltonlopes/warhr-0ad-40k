@@ -309,7 +309,7 @@ g_UnitActionsSortedKeys = Object.keys(g_UnitActions).sort((a, b) => g_UnitAction
 // do meio deixa de mostrá-los. Como entram na conta de botões do painel de
 // treino, as tecnologias (painel Research) continuam logo depois deles.
 {
-	const isSupport = name => name.startsWith("air-support-");
+	const isSupport = name => name.startsWith("air-support-") || name.startsWith("unit-ability-") || name.startsWith("squad-upgrade-");
 
 	g_SelectionPanels.Command.getItems = function(unitEntStates)
 	{

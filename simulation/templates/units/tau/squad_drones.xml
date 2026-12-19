@@ -29,4 +29,8 @@
     <SelectionGroupName/>
     <Requirements disable=""/>
   </Identity>
+  <BattalionTactics>
+    <XpRate>1.5</XpRate>
+    <VeteranBonus>1.5</VeteranBonus>
+  </BattalionTactics>
 </Entity>

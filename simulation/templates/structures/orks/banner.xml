@@ -35,9 +35,6 @@
     <Classes datatype="tokens">DowTierBuilding DowBanner</Classes>
     <Requirements disable=""/>
   </Identity>
-  <Researcher>
-    <Technologies datatype="tokens" replace=""/>
-  </Researcher>
   <Attack>
     <Ranged>
       <AttackName>Big shootas</AttackName>
@@ -82,6 +79,9 @@
     <Max>3</Max>
   </GarrisonHolder>
   <Upgrade disable=""/>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
   <Population>
     <Bonus>10</Bonus>
   </Population>
@@ -114,6 +114,9 @@
     <LaunchSound>attack/siege/ballist_attack.xml</LaunchSound>
     <InterceptSound>attack/destruction/explode_debris.xml</InterceptSound>
   </AirDefense>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
   <VisualActor>
     <Actor>structures/dow/orks/banner.xml</Actor>
     <FoundationActor>props/structures/decals/dirt_2x2.xml</FoundationActor>

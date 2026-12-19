@@ -73,6 +73,7 @@
     <LandDelay>500</LandDelay>
     <GroundMelee/>
   </JetPack>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/dow_jet/marines_salamanders_assault.xml</Actor>
   </VisualActor>

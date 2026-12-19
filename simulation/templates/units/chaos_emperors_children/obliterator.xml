@@ -36,6 +36,10 @@
         <Damage>
           <Crush>10</Crush>
         </Damage>
+        <Knockback>
+          <Distance>3.9</Distance>
+          <Chance>45</Chance>
+        </Knockback>
       </Splash>
       <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
     </Ranged>
@@ -48,6 +52,10 @@
       <MaxRange>5.5</MaxRange>
       <PrepareTime>500</PrepareTime>
       <RepeatTime>1400</RepeatTime>
+      <Knockback>
+        <Distance>3.5</Distance>
+        <Chance>35</Chance>
+      </Knockback>
     </Melee>
     <Capture>
       <AttackName>Capturar</AttackName>
@@ -99,6 +107,7 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/legions/emperors_children/obliterator.xml</Actor>
   </VisualActor>

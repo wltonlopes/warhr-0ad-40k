@@ -31,4 +31,9 @@
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>
   </Identity>
+  <BattalionTactics>
+    <XpRate>1.5</XpRate>
+    <VeteranBonus>1.5</VeteranBonus>
+    <Upgrades datatype="tokens">tau_shasui tau_markerlight tau_pulse_upgrade tau_shield_drone tau_target_lock</Upgrades>
+  </BattalionTactics>
 </Entity>

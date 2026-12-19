@@ -83,6 +83,9 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
   <VisualActor>
     <Actor>units/w40k/tau/fire_warrior.xml</Actor>
   </VisualActor>

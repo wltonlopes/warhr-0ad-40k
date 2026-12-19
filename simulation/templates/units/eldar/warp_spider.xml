@@ -97,6 +97,7 @@
     <BlockMultiplier>0.6</BlockMultiplier>
     <LandDelay>300</LandDelay>
   </JetPack>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/dow_jet/eldar_warp_spider.xml</Actor>
   </VisualActor>

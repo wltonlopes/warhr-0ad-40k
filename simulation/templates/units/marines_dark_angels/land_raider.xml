@@ -36,6 +36,10 @@
         <Damage>
           <Crush>20</Crush>
         </Damage>
+        <Knockback>
+          <Distance>3.9</Distance>
+          <Chance>45</Chance>
+        </Knockback>
       </Splash>
       <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
     </Ranged>
@@ -118,6 +122,7 @@
     <RestrictedClasses datatype="tokens">Structure Vehicle Aircraft</RestrictedClasses>
     <Knockback>5</Knockback>
   </Trample>
+  <Veterancy/>
   <VisualActor>
     <Actor>vehicle/chapters/dark_angels/land_raider.xml</Actor>
   </VisualActor>

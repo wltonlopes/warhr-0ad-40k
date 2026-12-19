@@ -68,6 +68,9 @@
     <LaunchSound>attack/siege/ballist_attack.xml</LaunchSound>
     <InterceptSound>attack/destruction/explode_debris.xml</InterceptSound>
   </AirDefense>
+  <Detector>
+    <Range>45</Range>
+  </Detector>
   <VisualActor>
     <Actor>structures/dow/marines_blood_angels/turret.xml</Actor>
     <FoundationActor>props/structures/decals/dirt_2x2.xml</FoundationActor>

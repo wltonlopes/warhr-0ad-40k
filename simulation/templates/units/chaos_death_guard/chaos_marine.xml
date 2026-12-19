@@ -86,6 +86,7 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/legions/death_guard/chaos_marine.xml</Actor>
   </VisualActor>

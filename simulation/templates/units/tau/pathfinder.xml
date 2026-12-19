@@ -86,6 +86,12 @@
     <StillDelay>1500</StillDelay>
     <Interval>500</Interval>
   </Camouflage>
+  <Detector>
+    <Range>50</Range>
+  </Detector>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
   <VisualActor>
     <Actor>units/w40k/tau/pathfinder.xml</Actor>
   </VisualActor>

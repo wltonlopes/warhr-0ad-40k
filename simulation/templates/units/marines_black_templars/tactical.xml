@@ -84,6 +84,7 @@
   <Vision>
     <Range>80</Range>
   </Vision>
+  <Veterancy/>
   <VisualActor>
     <Actor>units/chapters/black_templars/tactical.xml</Actor>
   </VisualActor>

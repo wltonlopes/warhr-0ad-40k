@@ -102,6 +102,9 @@
     <Prone>false</Prone>
     <Supplement>true</Supplement>
   </DroneLauncher>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
   <VisualActor>
     <Actor>units/dow_jet/tau_crisis.xml</Actor>
   </VisualActor>

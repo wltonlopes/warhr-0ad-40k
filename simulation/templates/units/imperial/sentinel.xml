@@ -81,6 +81,12 @@
   <Repairable>
     <RepairTimeRatio>4.0</RepairTimeRatio>
   </Repairable>
+  <Detector>
+    <Range>50</Range>
+  </Detector>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
   <VisualActor>
     <Actor>units/w40k/imperial/sentinel.xml</Actor>
   </VisualActor>
