@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Drone Harbinger: Plataforma pesada da Casta da Terra: o enxame de drones varre a infantaria e repara o próprio casco. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Enxame de drones de pulso</AttackName>
+      <Damage>
+        <Pierce>16</Pierce>
+      </Damage>
+      <MaxRange>95</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>300</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/pulse_bolt.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/pulse_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>320</Speed>
+        <Spread>1.4</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>8</Population>
+    <BuildTime>55</BuildTime>
+    <Resources replace="">
+      <requisition>500</requisition>
+      <energy>360</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>3200</Max>
+    <RegenRate>6</RegenRate>
+  </Health>
+  <Identity>
+    <Civ>tau</Civ>
+    <GenericName>Drone Harbinger</GenericName>
+    <SpecificName>Império Tau</SpecificName>
+    <Tooltip>Plataforma pesada da Casta da Terra: o enxame de drones varre a infantaria e repara o próprio casco.</Tooltip>
+    <Icon>units/tau/harbinger.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Tank</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>30</Hack>
+        <Pierce>30</Pierce>
+        <Crush>14</Crush>
+        <Fire>14</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/drone/select.xml</select>
+      <order_walk>voice/w40k/drone/walk.xml</order_walk>
+      <order_garrison>voice/w40k/drone/walk.xml</order_garrison>
+      <order_attack>voice/w40k/drone/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/drone/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/pulse.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>10.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
+  <DroneLauncher>
+    <DroneTemplate>units/tau/gun_drone</DroneTemplate>
+    <Count>2</Count>
+    <MaxActive>4</MaxActive>
+    <LaunchInterval>600</LaunchInterval>
+    <Prone>false</Prone>
+    <Supplement>true</Supplement>
+  </DroneLauncher>
+  <VisualActor>
+    <Actor>vehicle/tau/harbinger.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -119,7 +119,12 @@ def render(name, path, bust):
 		head = arm.matrix_world @ arm.pose.bones["head"].head
 		k = max(1.0, (hi.z - lo.z) / HUMAN)
 		centre, radius = head - Vector((0, 0, 0.35 * k)), 1.05 * k
-	scene.render.engine = "BLENDER_EEVEE_NEXT"
+	if bpy.app.version >= (4, 2, 0):
+		scene.render.engine = "BLENDER_EEVEE_NEXT"
+	else:
+		# Blender 2.80 (snap): o EEVEE precisa de tela; o Cycles roda sem ela.
+		scene.render.engine = "CYCLES"
+		scene.cycles.samples = 48
 	scene.render.film_transparent = True
 	scene.render.resolution_x = scene.render.resolution_y = 256
 	scene.render.image_settings.color_mode = "RGBA"

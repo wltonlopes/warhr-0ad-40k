@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Skyray: Canhoneira de mísseis buscadores guiados por marcadores de luz: destrói blindados e aeronaves de muito longe. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Mísseis buscadores</AttackName>
+      <Damage>
+        <Pierce>90</Pierce>
+        <Crush>40</Crush>
+      </Damage>
+      <MaxRange>150</MaxRange>
+      <MinRange>10</MinRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>3800</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/sam_interceptor.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/cannon_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>120</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>3</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Crush>20</Crush>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>5</Population>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>360</requisition>
+      <energy>260</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>1800</Max>
+  </Health>
+  <Identity>
+    <Civ>tau</Civ>
+    <GenericName>Skyray</GenericName>
+    <SpecificName>Império Tau</SpecificName>
+    <Tooltip>Canhoneira de mísseis buscadores guiados por marcadores de luz: destrói blindados e aeronaves de muito longe.</Tooltip>
+    <Icon>units/tau/skyray.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Tank</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>30</Hack>
+        <Pierce>30</Pierce>
+        <Crush>14</Crush>
+        <Fire>14</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/tau_suit/select.xml</select>
+      <order_walk>voice/w40k/tau_suit/walk.xml</order_walk>
+      <order_garrison>voice/w40k/tau_suit/walk.xml</order_garrison>
+      <order_attack>voice/w40k/tau_suit/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/tau_suit/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/cannon_heavy.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>14.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
+  <VisualActor>
+    <Actor>vehicle/tau/skyray.xml</Actor>
+  </VisualActor>
+</Entity>

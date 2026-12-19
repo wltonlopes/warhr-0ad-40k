@@ -36,7 +36,7 @@ W40K = os.path.join(MODS, "40k_wars")
 sys.path.insert(0, HERE)
 import factions as F  # noqa: E402
 import struct_fx  # noqa: E402
-import techs  # noqa: E402
+import techs as tech_table  # noqa: E402  (techs() abaixo são as fases)
 import ritual_fx  # noqa: E402
 import laser_fx  # noqa: E402
 import flight_fx  # noqa: E402
@@ -832,7 +832,7 @@ def gen_structures(civ, f, trains):
 		# os que não pesquisam nada levam a lista vazia, senão herdariam as do
 		# jogo base (cerco no arsenal, forte na fortaleza).
 		if role not in ("generator", "thermo", "turret", "at_turret"):
-			extra += techs.researcher_xml(civ, role) or techs.EMPTY
+			extra += tech_table.researcher_xml(civ, role) or tech_table.EMPTY
 		if role in trains:
 			extra += '  <Trainer>\n    <Entities datatype="tokens" replace="">\n%s    </Entities>\n  </Trainer>\n' % "".join("      %s\n" % t for t in trains[role])
 		elif role not in ("turret", "at_turret", "generator", "thermo", "banner"):

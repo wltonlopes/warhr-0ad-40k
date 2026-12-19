@@ -101,6 +101,13 @@ STRUCTURES = {
 	"dl_predator_chaos": ("chaos", 13.0, 0.0, "vehicle", "chaos_predator"),       # Predator do Caos
 	"dl_rhino_chaos": ("chaos", 11.5, 0.0, "vehicle", "chaos_rhino"),             # Rhino do Caos
 	"dl_hell_talon": ("chaos", 16.0, 0.0, "vehicle", "hell_talon"),               # Hell Talon (caça)
+	# T'au: os quatro vinham juntos num GLB (refs/vehicles/tau/tau_veicle.glb,
+	# separados por altura em refs/vehicles/tau/<nome>/, textura compartilhada).
+	# Antigravitacionais: levantados como o Falcon.
+	"dl_devilfish": ("tau", 13.0, -1.0, "vehicle", "devilfish"),                  # Devilfish (transporte de tropas)
+	"dl_skyray": ("tau", 13.0, -1.0, "vehicle", "skyray"),                        # Skyray (mísseis buscadores)
+	"dl_tau_drone": ("tau", 2.4, -1.6, "vehicle", "attack_drone"),                # Drone do Esquadrão de Drones
+	"dl_harbinger": ("tau", 15.0, -1.0, "vehicle", "harbinger"),                  # Drone Harbinger (plataforma pesada)
 }
 
 
@@ -140,7 +147,11 @@ WEIGHTED_NORMAL_WEIGHT = 100
 
 
 # Aeronaves: AO sem o chão.
-AIRCRAFT = {"dl_fighta_bomb", "dl_nightwing", "dl_hell_talon"}
+AIRCRAFT = {"dl_fighta_bomb", "dl_nightwing", "dl_hell_talon", "dl_tau_drone"}
+
+# Blender 2.80 (o do snap) também serve: sem o importador OBJ novo, sem o
+# "smooth por ângulo" do 4.1 e com o smart_project em graus.
+OLD_BLENDER = bpy.app.version < (3, 2, 0)
 
 
 def write_png(path, arr):
@@ -160,8 +171,11 @@ def pixels(img):
 	if img.colorspace_settings.name != "Non-Color":  # trocar de novo apaga uma imagem gerada (o AO assado)
 		img.colorspace_settings.name = "Non-Color"
 	w, h = img.size
-	a = np.empty(w * h * 4, dtype=np.float32)
-	img.pixels.foreach_get(a)
+	if OLD_BLENDER:
+		a = np.array(img.pixels[:], dtype=np.float32)  # 2.80: sem foreach_get nos pixels
+	else:
+		a = np.empty(w * h * 4, dtype=np.float32)
+		img.pixels.foreach_get(a)
 	return a.reshape(h, w, 4)
 
 
@@ -242,7 +256,10 @@ def bake_ao(o, size, ao_png, ground=True):
 	mesh.uv_layers.active = ao_uv
 	bpy.ops.object.mode_set(mode="EDIT")
 	bpy.ops.mesh.select_all(action="SELECT")
-	bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=0.004, area_weight=0.0, scale_to_bounds=True)
+	if OLD_BLENDER:
+		bpy.ops.uv.smart_project(angle_limit=60, island_margin=0.004, user_area_weight=0.0, stretch_to_bounds=True)
+	else:
+		bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=0.004, area_weight=0.0, scale_to_bounds=True)
 	bpy.ops.object.mode_set(mode="OBJECT")
 	base_uv.active_render = True
 	# Chão em z = 0 (o terreno): escurece o pé das paredes. As aeronaves
@@ -312,7 +329,12 @@ def shade_hard_surface(o):
 	if o.data.has_custom_normals:
 		bpy.ops.mesh.customdata_custom_splitnormals_clear()
 	clean_mesh(o)
-	bpy.ops.object.shade_smooth_by_angle(angle=math.radians(SMOOTH_ANGLE), keep_sharp_edges=True)
+	if OLD_BLENDER:
+		bpy.ops.object.shade_smooth()
+		o.data.use_auto_smooth = True
+		o.data.auto_smooth_angle = math.radians(SMOOTH_ANGLE)
+	else:
+		bpy.ops.object.shade_smooth_by_angle(angle=math.radians(SMOOTH_ANGLE), keep_sharp_edges=True)
 
 
 def weighted_normals(o):
@@ -406,7 +428,10 @@ def build(name, folder, part=None):
 	obj_path = glob.glob(os.path.join(folder, "*.obj"))[0]
 	tex_path = glob.glob(os.path.join(folder, "*basecolor*"))[0]
 	bpy.ops.wm.read_factory_settings(use_empty=True)
-	bpy.ops.wm.obj_import(filepath=obj_path)
+	if OLD_BLENDER:
+		bpy.ops.import_scene.obj(filepath=obj_path, split_mode="OFF")
+	else:
+		bpy.ops.wm.obj_import(filepath=obj_path)
 	objs = [o for o in bpy.context.scene.objects if o.type == "MESH"]
 	if len(objs) != 1:
 		sys.exit("%s: esperava uma malha, achei %d" % (name, len(objs)))
@@ -459,6 +484,14 @@ def build(name, folder, part=None):
 		sys.exit("%s: o jogo só aceita um bloco <triangles>" % mesh_abs)
 	if maps and 'set="1"' not in text:
 		sys.exit("%s: o segundo UV (AO) não foi exportado" % mesh_abs)
+	if OLD_BLENDER:
+		# O bake de AO do Cycles 2.80 sai quase uniforme: refaz pelo .dae
+		# (raios contra a malha, tools/models/mesh_ao.py) no mesmo UV.
+		sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+		import mesh_ao
+		ground = name not in AIRCRAFT and part != "gun"
+		write_png(os.path.join(skins, maps["ao"]), np.repeat(
+			mesh_ao.bake(mesh_abs, AO_SIZE, max(2.5, size * 0.12), ground)[..., None], 3, axis=2))
 	pts = [v.co for v in o.data.vertices]
 	lo = [round(min(p[i] for p in pts), 3) for i in range(3)]
 	hi = [round(max(p[i] for p in pts), 3) for i in range(3)]

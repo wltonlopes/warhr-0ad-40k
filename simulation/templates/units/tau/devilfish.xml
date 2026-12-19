@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Devilfish: Transporte antigravitacional: leva até 10 soldados ao combate e os cobre com o canhão de rajada. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Canhão de rajada</AttackName>
+      <Damage>
+        <Pierce>12</Pierce>
+      </Damage>
+      <MaxRange>75</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>350</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/pulse_bolt.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/pulse_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>320</Speed>
+        <Spread>1.4</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>4</Population>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>280</requisition>
+      <energy>140</energy>
+    </Resources>
+  </Cost>
+  <GarrisonHolder>
+    <Max>10</Max>
+    <EjectHealth>0</EjectHealth>
+    <EjectClassesOnDestroy datatype="tokens">Infantry Support</EjectClassesOnDestroy>
+    <List datatype="tokens">Infantry Support</List>
+    <BuffHeal>0</BuffHeal>
+    <LoadingRange>10</LoadingRange>
+  </GarrisonHolder>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>2200</Max>
+  </Health>
+  <Identity>
+    <Civ>tau</Civ>
+    <GenericName>Devilfish</GenericName>
+    <SpecificName>Império Tau</SpecificName>
+    <Tooltip>Transporte antigravitacional: leva até 10 soldados ao combate e os cobre com o canhão de rajada.</Tooltip>
+    <Icon>units/tau/devilfish.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Tank</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>30</Hack>
+        <Pierce>30</Pierce>
+        <Crush>14</Crush>
+        <Fire>14</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/tau_suit/select.xml</select>
+      <order_walk>voice/w40k/tau_suit/walk.xml</order_walk>
+      <order_garrison>voice/w40k/tau_suit/walk.xml</order_garrison>
+      <order_attack>voice/w40k/tau_suit/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/tau_suit/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/pulse.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>15.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
+  <DroneLauncher>
+    <DroneTemplate>units/tau/gun_drone</DroneTemplate>
+    <Count>1</Count>
+    <MaxActive>2</MaxActive>
+    <LaunchInterval>600</LaunchInterval>
+    <Prone>false</Prone>
+    <Supplement>true</Supplement>
+  </DroneLauncher>
+  <VisualActor>
+    <Actor>vehicle/tau/devilfish.xml</Actor>
+  </VisualActor>
+</Entity>

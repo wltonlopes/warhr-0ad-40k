@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skyray: canhoneira de mísseis buscadores T'au (modelo Tripo do usuário, refs/vehicles/tau/tau_veicle.glb; malha fixa: tools/models/tripo_structures.py, levantada 1,0 m; textura compartilhada tau_grav). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>vehicle/tau/skyray.dae</mesh>
+			<textures>
+				<texture file="vehicle/tau/tau_grav.png" name="baseTex"/>
+				<texture file="vehicle/tau/tau_grav_norm.png" name="normTex"/>
+				<texture file="vehicle/tau/tau_grav_spec.png" name="specTex"/>
+				<texture file="vehicle/tau/ao/skyray.png" name="aoTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant name="Walk">
+			<props>
+				<prop actor="particle/dust_cav.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="Run">
+			<props>
+				<prop actor="particle/dust_cav.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="attack_ranged">
+			<props>
+				<prop actor="particle/pulse_bolt_glow.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="death">
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+				<prop actor="particle/flame_med.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans_ao_parallax_spec.xml</material>
+</actor>

@@ -1,4 +1,23 @@
 {
+	"attack_drone": {
+		"ao": "vehicle/tau/ao/attack_drone.png",
+		"max": [
+			1.2,
+			1.2,
+			3.887
+		],
+		"mesh": "vehicle/tau/attack_drone.dae",
+		"min": [
+			-1.2,
+			-1.2,
+			1.6
+		],
+		"norm": "vehicle/tau/tau_grav_norm.png",
+		"spec": "vehicle/tau/tau_grav_spec.png",
+		"texture": "vehicle/tau/tau_grav.png",
+		"tris": 808,
+		"tris_original": 808
+	},
 	"bolt_pistol": {
 		"max": [
 			0.307,
@@ -1238,6 +1257,25 @@
 		"tris": 5997,
 		"tris_original": 206958
 	},
+	"devilfish": {
+		"ao": "vehicle/tau/ao/devilfish.png",
+		"max": [
+			5.483,
+			6.5,
+			6.822
+		],
+		"mesh": "vehicle/tau/devilfish.dae",
+		"min": [
+			-5.483,
+			-6.5,
+			1.0
+		],
+		"norm": "vehicle/tau/tau_grav_norm.png",
+		"spec": "vehicle/tau/tau_grav_spec.png",
+		"texture": "vehicle/tau/tau_grav.png",
+		"tris": 1186,
+		"tris_original": 1186
+	},
 	"dreadnought": {
 		"max": [
 			4.319,
@@ -1740,6 +1778,25 @@
 		"texture": "vehicle/orks/fighta_bommer.png",
 		"tris": 5844,
 		"tris_original": 5844
+	},
+	"harbinger": {
+		"ao": "vehicle/tau/ao/harbinger.png",
+		"max": [
+			6.88,
+			7.5,
+			7.326
+		],
+		"mesh": "vehicle/tau/harbinger.dae",
+		"min": [
+			-6.88,
+			-7.5,
+			1.0
+		],
+		"norm": "vehicle/tau/tau_grav_norm.png",
+		"spec": "vehicle/tau/tau_grav_spec.png",
+		"texture": "vehicle/tau/tau_grav.png",
+		"tris": 1345,
+		"tris_original": 1345
 	},
 	"heavy_flamer": {
 		"max": [
@@ -4079,6 +4136,25 @@
 		"texture": "props/units/drones/servitor_drone.png",
 		"tris": 1205,
 		"tris_original": 1205
+	},
+	"skyray": {
+		"ao": "vehicle/tau/ao/skyray.png",
+		"max": [
+			5.018,
+			6.5,
+			7.044
+		],
+		"mesh": "vehicle/tau/skyray.dae",
+		"min": [
+			-5.018,
+			-6.5,
+			1.0
+		],
+		"norm": "vehicle/tau/tau_grav_norm.png",
+		"spec": "vehicle/tau/tau_grav_spec.png",
+		"texture": "vehicle/tau/tau_grav.png",
+		"tris": 1298,
+		"tris_original": 1298
 	},
 	"splinter_rifle": {
 		"max": [

@@ -151,6 +151,9 @@ UNIT = {
 		"pathfinder": [CAMO], "kroot": [CAMO],
 		"crisis": [drones("units/tau/gun_drone", 1, 2)],
 		"hero_commander": [drones("units/tau/gun_drone", 2, 2)],
+		# Devilfish: os dois drones de ataque do casco; Harbinger: o porta-drones.
+		"devilfish": [drones("units/tau/gun_drone", 1, 2)],
+		"harbinger": [drones("units/tau/gun_drone", 2, 4)],
 	},
 }
 

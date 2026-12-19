@@ -1177,6 +1177,12 @@
 				"Max": 8
 			},
 			{
+				"Template": "units/tau/squad_drones",
+				"Category": "infantry",
+				"Cost": 120,
+				"Max": 8
+			},
+			{
 				"Template": "units/tau/combat_drone_solo",
 				"Category": "infantry",
 				"Cost": 143,
@@ -1198,6 +1204,24 @@
 				"Template": "units/tau/walker_tank",
 				"Category": "armor",
 				"Cost": 280,
+				"Max": 4
+			},
+			{
+				"Template": "units/tau/devilfish",
+				"Category": "armor",
+				"Cost": 213,
+				"Max": 4
+			},
+			{
+				"Template": "units/tau/skyray",
+				"Category": "armor",
+				"Cost": 240,
+				"Max": 4
+			},
+			{
+				"Template": "units/tau/harbinger",
+				"Category": "armor",
+				"Cost": 286,
 				"Max": 4
 			}
 		]
