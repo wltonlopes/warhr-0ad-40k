@@ -36,8 +36,8 @@
     <Melee>
       <AttackName>Gadanha de guerra</AttackName>
       <Damage>
-        <Hack>80</Hack>
-        <Pierce>20</Pierce>
+        <Hack>70</Hack>
+        <Pierce>18</Pierce>
       </Damage>
       <MaxRange>5.5</MaxRange>
       <PrepareTime>500</PrepareTime>
@@ -63,15 +63,15 @@
     <Population>3</Population>
     <BuildTime>40</BuildTime>
     <Resources replace="">
-      <requisition>320</requisition>
-      <energy>80</energy>
+      <requisition>360</requisition>
+      <energy>100</energy>
     </Resources>
   </Cost>
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
     <Max>1900</Max>
-    <RegenRate>3.0</RegenRate>
+    <RegenRate>2.0</RegenRate>
   </Health>
   <Identity>
     <Civ>necron</Civ>

@@ -6,17 +6,17 @@
     <Ranged>
       <AttackName>Desintegrador gauss</AttackName>
       <Damage>
-        <Pierce>24</Pierce>
-        <Hack>8</Hack>
+        <Pierce>22</Pierce>
+        <Hack>6</Hack>
       </Damage>
-      <MaxRange>80</MaxRange>
+      <MaxRange>75</MaxRange>
       <MinRange>0</MinRange>
       <PrepareTime>300</PrepareTime>
-      <RepeatTime>1300</RepeatTime>
+      <RepeatTime>1400</RepeatTime>
       <Bonuses>
         <Specialist>
           <Classes>Vehicle</Classes>
-          <Multiplier>1.6</Multiplier>
+          <Multiplier>1.5</Multiplier>
         </Specialist>
       </Bonuses>
       <Projectile>
@@ -34,7 +34,7 @@
     <Melee>
       <AttackName>Coronhada</AttackName>
       <Damage>
-        <Hack>16</Hack>
+        <Hack>14</Hack>
       </Damage>
       <MaxRange>4.5</MaxRange>
       <PrepareTime>500</PrepareTime>
@@ -51,8 +51,8 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>380</Max>
-    <RegenRate>1.0</RegenRate>
+    <Max>330</Max>
+    <RegenRate>0.6</RegenRate>
   </Health>
   <Identity>
     <Civ>necron</Civ>
@@ -65,10 +65,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>8</Hack>
-        <Pierce>14</Pierce>
-        <Crush>6</Crush>
-        <Fire>6</Fire>
+        <Hack>7</Hack>
+        <Pierce>11</Pierce>
+        <Crush>5</Crush>
+        <Fire>5</Fire>
         <Poison>10</Poison>
       </Damage>
     </Entity>
@@ -85,7 +85,7 @@
     </SoundGroups>
   </Sound>
   <UnitMotion>
-    <WalkSpeed>8.5</WalkSpeed>
+    <WalkSpeed>8.0</WalkSpeed>
     <RunMultiplier>1.6</RunMultiplier>
   </UnitMotion>
   <Vision>

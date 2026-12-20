@@ -20,6 +20,10 @@ Resistance.prototype.StunEntity = function (entity, miliseconds, playAnimation =
     if (this.isStunned == true) // if the target is already stunned dont try to stun it again
         return;
 
+    // warhr: unidades ágeis (Eldar) não são atordoadas.
+    if (Engine.QueryInterface(entity, IID_Identity)?.HasClass("Agile"))
+        return;
+
     this.isStunned = true; // set the target to stunned state
 
     let cmpUnitMotion = Engine.QueryInterface(entity, IID_UnitMotion);
@@ -108,7 +112,8 @@ Resistance.prototype.ApplyKnockback = function(origin, distance, chance)
 
     // Vehicles still receive the splash damage through AttackHelper, but their
     // mass makes them immune to the positional impulse.
-    if (cmpIdentity.HasClass("Vehicle") || cmpIdentity.HasClass("Aircraft"))
+    // Ágeis (Eldar) rolam para longe da explosão em vez de serem arremessados.
+    if (cmpIdentity.HasClass("Vehicle") || cmpIdentity.HasClass("Aircraft") || cmpIdentity.HasClass("Agile"))
         return;
 
     // warhr: heróis, andadores e criaturas monstruosas (muita vida) não voam.

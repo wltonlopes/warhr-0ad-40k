@@ -55,6 +55,7 @@
     <Phenotype datatype="tokens">male female</Phenotype>
     <Tooltip>Dançarino da guerra do Deus Risonho: acrobata rapidíssimo, pistola shuriken numa mão e o beijo do arlequim.</Tooltip>
     <Icon>units/eldar/eldar_harlequin_t.png</Icon>
+    <Classes datatype="tokens">Agile</Classes>
     <Requirements disable=""/>
   </Identity>
   <Resistance>
@@ -80,8 +81,11 @@
     </SoundGroups>
   </Sound>
   <UnitMotion>
-    <WalkSpeed>15.5</WalkSpeed>
-    <RunMultiplier>1.6</RunMultiplier>
+    <WalkSpeed>17.05</WalkSpeed>
+    <RunMultiplier>1.85</RunMultiplier>
+    <Acceleration>80</Acceleration>
+    <InstantTurnAngle>2.6</InstantTurnAngle>
+    <Weight>30</Weight>
   </UnitMotion>
   <Vision>
     <Range>80</Range>

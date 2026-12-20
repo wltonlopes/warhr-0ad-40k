@@ -6,8 +6,8 @@
     <Ranged>
       <AttackName>Bolter pesado e multimelta</AttackName>
       <Damage>
-        <Pierce>14</Pierce>
-        <Crush>4</Crush>
+        <Pierce>18</Pierce>
+        <Crush>5</Crush>
       </Damage>
       <MaxRange>70</MaxRange>
       <MinRange>0</MinRange>
@@ -37,7 +37,7 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>800</Max>
+    <Max>1040</Max>
   </Health>
   <Identity>
     <Civ>marines_blood_angels</Civ>
@@ -52,10 +52,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>8</Hack>
-        <Pierce>10</Pierce>
-        <Crush>6</Crush>
-        <Fire>6</Fire>
+        <Hack>10</Hack>
+        <Pierce>12</Pierce>
+        <Crush>8</Crush>
+        <Fire>8</Fire>
         <Poison>10</Poison>
       </Damage>
     </Entity>

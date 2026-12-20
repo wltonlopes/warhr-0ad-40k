@@ -71,13 +71,13 @@
 			{
 				"Template": "units/marines/squad_tactical",
 				"Category": "infantry",
-				"Cost": 166,
+				"Cost": 213,
 				"Max": 8
 			},
 			{
 				"Template": "units/marines/squad_assault",
 				"Category": "infantry",
-				"Cost": 186,
+				"Cost": 240,
 				"Max": 8
 			},
 			{
@@ -89,7 +89,7 @@
 			{
 				"Template": "units/marines/squad_terminator",
 				"Category": "infantry",
-				"Cost": 260,
+				"Cost": 333,
 				"Max": 8
 			},
 			{
@@ -119,19 +119,19 @@
 			{
 				"Template": "units/marines/dreadnought",
 				"Category": "armor",
-				"Cost": 226,
+				"Cost": 260,
 				"Max": 4
 			},
 			{
 				"Template": "units/marines/predator",
 				"Category": "armor",
-				"Cost": 246,
+				"Cost": 273,
 				"Max": 4
 			},
 			{
 				"Template": "units/marines/land_raider",
 				"Category": "armor",
-				"Cost": 293,
+				"Cost": 333,
 				"Max": 4
 			}
 		],
@@ -139,13 +139,13 @@
 			{
 				"Template": "units/marines_salamanders/squad_tactical",
 				"Category": "infantry",
-				"Cost": 166,
+				"Cost": 213,
 				"Max": 8
 			},
 			{
 				"Template": "units/marines_salamanders/squad_assault",
 				"Category": "infantry",
-				"Cost": 186,
+				"Cost": 240,
 				"Max": 8
 			},
 			{
@@ -157,7 +157,7 @@
 			{
 				"Template": "units/marines_salamanders/squad_terminator",
 				"Category": "infantry",
-				"Cost": 260,
+				"Cost": 333,
 				"Max": 8
 			},
 			{
@@ -187,19 +187,19 @@
 			{
 				"Template": "units/marines_salamanders/dreadnought",
 				"Category": "armor",
-				"Cost": 226,
+				"Cost": 260,
 				"Max": 4
 			},
 			{
 				"Template": "units/marines_salamanders/predator",
 				"Category": "armor",
-				"Cost": 246,
+				"Cost": 273,
 				"Max": 4
 			},
 			{
 				"Template": "units/marines_salamanders/land_raider",
 				"Category": "armor",
-				"Cost": 293,
+				"Cost": 333,
 				"Max": 4
 			}
 		],
@@ -207,7 +207,7 @@
 			{
 				"Template": "units/marines_blood_angels/squad_tactical",
 				"Category": "infantry",
-				"Cost": 166,
+				"Cost": 213,
 				"Max": 8
 			},
 			{
@@ -225,7 +225,7 @@
 			{
 				"Template": "units/marines_blood_angels/squad_terminator",
 				"Category": "infantry",
-				"Cost": 260,
+				"Cost": 333,
 				"Max": 8
 			},
 			{
@@ -255,19 +255,19 @@
 			{
 				"Template": "units/marines_blood_angels/dreadnought",
 				"Category": "armor",
-				"Cost": 226,
+				"Cost": 260,
 				"Max": 4
 			},
 			{
 				"Template": "units/marines_blood_angels/predator",
 				"Category": "armor",
-				"Cost": 246,
+				"Cost": 273,
 				"Max": 4
 			},
 			{
 				"Template": "units/marines_blood_angels/land_raider",
 				"Category": "armor",
-				"Cost": 293,
+				"Cost": 333,
 				"Max": 4
 			}
 		],
@@ -275,13 +275,13 @@
 			{
 				"Template": "units/marines_dark_angels/squad_tactical",
 				"Category": "infantry",
-				"Cost": 166,
+				"Cost": 213,
 				"Max": 8
 			},
 			{
 				"Template": "units/marines_dark_angels/squad_assault",
 				"Category": "infantry",
-				"Cost": 186,
+				"Cost": 240,
 				"Max": 8
 			},
 			{
@@ -323,19 +323,19 @@
 			{
 				"Template": "units/marines_dark_angels/dreadnought",
 				"Category": "armor",
-				"Cost": 226,
+				"Cost": 260,
 				"Max": 4
 			},
 			{
 				"Template": "units/marines_dark_angels/predator",
 				"Category": "armor",
-				"Cost": 246,
+				"Cost": 273,
 				"Max": 4
 			},
 			{
 				"Template": "units/marines_dark_angels/land_raider",
 				"Category": "armor",
-				"Cost": 293,
+				"Cost": 333,
 				"Max": 4
 			}
 		],
@@ -343,13 +343,13 @@
 			{
 				"Template": "units/marines_space_wolves/squad_tactical",
 				"Category": "infantry",
-				"Cost": 166,
+				"Cost": 213,
 				"Max": 8
 			},
 			{
 				"Template": "units/marines_space_wolves/squad_assault",
 				"Category": "infantry",
-				"Cost": 186,
+				"Cost": 240,
 				"Max": 8
 			},
 			{
@@ -361,7 +361,7 @@
 			{
 				"Template": "units/marines_space_wolves/squad_terminator",
 				"Category": "infantry",
-				"Cost": 260,
+				"Cost": 333,
 				"Max": 8
 			},
 			{
@@ -391,19 +391,19 @@
 			{
 				"Template": "units/marines_space_wolves/dreadnought",
 				"Category": "armor",
-				"Cost": 226,
+				"Cost": 260,
 				"Max": 4
 			},
 			{
 				"Template": "units/marines_space_wolves/predator",
 				"Category": "armor",
-				"Cost": 246,
+				"Cost": 273,
 				"Max": 4
 			},
 			{
 				"Template": "units/marines_space_wolves/land_raider",
 				"Category": "armor",
-				"Cost": 293,
+				"Cost": 333,
 				"Max": 4
 			}
 		],
@@ -411,13 +411,13 @@
 			{
 				"Template": "units/marines_imperial_fists/squad_tactical",
 				"Category": "infantry",
-				"Cost": 166,
+				"Cost": 213,
 				"Max": 8
 			},
 			{
 				"Template": "units/marines_imperial_fists/squad_assault",
 				"Category": "infantry",
-				"Cost": 186,
+				"Cost": 240,
 				"Max": 8
 			},
 			{
@@ -429,7 +429,7 @@
 			{
 				"Template": "units/marines_imperial_fists/squad_terminator",
 				"Category": "infantry",
-				"Cost": 260,
+				"Cost": 333,
 				"Max": 8
 			},
 			{
@@ -459,19 +459,19 @@
 			{
 				"Template": "units/marines_imperial_fists/dreadnought",
 				"Category": "armor",
-				"Cost": 226,
+				"Cost": 260,
 				"Max": 4
 			},
 			{
 				"Template": "units/marines_imperial_fists/predator",
 				"Category": "armor",
-				"Cost": 246,
+				"Cost": 273,
 				"Max": 4
 			},
 			{
 				"Template": "units/marines_imperial_fists/land_raider",
 				"Category": "armor",
-				"Cost": 293,
+				"Cost": 333,
 				"Max": 4
 			}
 		],
@@ -479,13 +479,13 @@
 			{
 				"Template": "units/marines_black_templars/squad_tactical",
 				"Category": "infantry",
-				"Cost": 166,
+				"Cost": 213,
 				"Max": 8
 			},
 			{
 				"Template": "units/marines_black_templars/squad_assault",
 				"Category": "infantry",
-				"Cost": 186,
+				"Cost": 240,
 				"Max": 8
 			},
 			{
@@ -497,7 +497,7 @@
 			{
 				"Template": "units/marines_black_templars/squad_terminator",
 				"Category": "infantry",
-				"Cost": 260,
+				"Cost": 333,
 				"Max": 8
 			},
 			{
@@ -527,19 +527,19 @@
 			{
 				"Template": "units/marines_black_templars/dreadnought",
 				"Category": "armor",
-				"Cost": 226,
+				"Cost": 260,
 				"Max": 4
 			},
 			{
 				"Template": "units/marines_black_templars/predator",
 				"Category": "armor",
-				"Cost": 246,
+				"Cost": 273,
 				"Max": 4
 			},
 			{
 				"Template": "units/marines_black_templars/land_raider",
 				"Category": "armor",
-				"Cost": 293,
+				"Cost": 333,
 				"Max": 4
 			}
 		],
@@ -1117,25 +1117,25 @@
 			{
 				"Template": "units/necron/squad_warriors",
 				"Category": "infantry",
-				"Cost": 140,
+				"Cost": 153,
 				"Max": 8
 			},
 			{
 				"Template": "units/necron/squad_flayed",
 				"Category": "infantry",
-				"Cost": 146,
+				"Cost": 156,
 				"Max": 8
 			},
 			{
 				"Template": "units/necron/squad_skorpekh",
 				"Category": "infantry",
-				"Cost": 166,
+				"Cost": 180,
 				"Max": 8
 			},
 			{
 				"Template": "units/necron/squad_immortals",
 				"Category": "infantry",
-				"Cost": 180,
+				"Cost": 193,
 				"Max": 8
 			},
 			{

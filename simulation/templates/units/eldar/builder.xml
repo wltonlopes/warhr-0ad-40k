@@ -70,6 +70,7 @@
     <SpecificName>Eldar</SpecificName>
     <Tooltip>Canta as estruturas de osso-espectral através da Teia, de braços erguidos com o cajado.</Tooltip>
     <Icon>units/eldar/eldar_bonesinger_t.png</Icon>
+    <Classes datatype="tokens">Agile</Classes>
     <Classes datatype="tokens">Worker DowBuilder</Classes>
   </Identity>
   <Resistance>
@@ -97,8 +98,11 @@
     </SoundGroups>
   </Sound>
   <UnitMotion>
-    <WalkSpeed>12.0</WalkSpeed>
-    <RunMultiplier>1.6</RunMultiplier>
+    <WalkSpeed>13.2</WalkSpeed>
+    <RunMultiplier>1.85</RunMultiplier>
+    <Acceleration>80</Acceleration>
+    <InstantTurnAngle>2.6</InstantTurnAngle>
+    <Weight>30</Weight>
   </UnitMotion>
   <Vision>
     <Range>80</Range>

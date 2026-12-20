@@ -6,18 +6,18 @@
     <Melee>
       <AttackName>Lâminas hiperfásicas</AttackName>
       <Damage>
-        <Hack>55</Hack>
-        <Pierce>12</Pierce>
+        <Hack>48</Hack>
+        <Pierce>10</Pierce>
       </Damage>
       <MaxRange>5.0</MaxRange>
       <PrepareTime>500</PrepareTime>
-      <RepeatTime>1100</RepeatTime>
+      <RepeatTime>1200</RepeatTime>
       <Splash>
         <Shape>Circular</Shape>
         <Range>2.5</Range>
         <FriendlyFire>false</FriendlyFire>
         <Damage>
-          <Hack>20</Hack>
+          <Hack>16</Hack>
         </Damage>
       </Splash>
     </Melee>
@@ -32,8 +32,8 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>650</Max>
-    <RegenRate>1.0</RegenRate>
+    <Max>560</Max>
+    <RegenRate>0.6</RegenRate>
   </Health>
   <Identity>
     <Civ>necron</Civ>
@@ -47,10 +47,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>10</Hack>
-        <Pierce>12</Pierce>
-        <Crush>8</Crush>
-        <Fire>8</Fire>
+        <Hack>9</Hack>
+        <Pierce>10</Pierce>
+        <Crush>7</Crush>
+        <Fire>7</Fire>
         <Poison>10</Poison>
       </Damage>
     </Entity>
@@ -65,7 +65,7 @@
     </SoundGroups>
   </Sound>
   <UnitMotion>
-    <WalkSpeed>11.0</WalkSpeed>
+    <WalkSpeed>10.5</WalkSpeed>
     <RunMultiplier>1.6</RunMultiplier>
   </UnitMotion>
   <Vision>

@@ -16,6 +16,9 @@
  * - Melhorias do esquadrão (simulation/data/squad_upgrades.json): líder,
  *   arma e equipamento, uma de cada espaço, compradas com o esquadrão
  *   selecionado. Valem também para os reforços; a do líder se perde se ele morrer.
+ * - Determinação (CasualtyResolve, Space Marines): cada irmão que cai, em vez
+ *   de abalar o esquadrão, dá moral e um nível de armadura aos que restam
+ *   (até MaxStacks); cada reforço que chega tira um nível.
  *
  * Os efeitos são aplicados como modificadores (ModifiersManager) em todos os
  * soldados do batalhão. BattalionLeader chama Update() no seu próprio tick.
@@ -33,6 +36,13 @@ BattalionTactics.prototype.Schema =
 	"<optional><element name='BrokenThreshold' a:help='Below this, the battalion retreats.'><ref name='nonNegativeDecimal'/></element></optional>" +
 	"<optional><element name='XpRate' a:help='Multiplier of the combat experience gained.'><ref name='nonNegativeDecimal'/></element></optional>" +
 	"<optional><element name='VeteranBonus' a:help='Multiplier of the per-level effects.'><ref name='nonNegativeDecimal'/></element></optional>" +
+"<optional><element name='CasualtyResolve' a:help='Each casualty raises morale and armour instead of lowering morale.'>" +
+		"<interleave>" +
+			"<element name='Morale'><ref name='nonNegativeDecimal'/></element>" +
+			"<element name='Armor' a:help='Armour levels per stack, all damage types.'><ref name='nonNegativeDecimal'/></element>" +
+			"<element name='MaxStacks'><data type='positiveInteger'/></element>" +
+		"</interleave>" +
+	"</element></optional>" +
 	"<optional><element name='Upgrades' a:help='Upgrade ids (simulation/data/squad_upgrades.json) this squad can buy.'><attribute name='datatype'><value>tokens</value></attribute><text/></element></optional>";
 
 BattalionTactics.prototype.UPGRADES_FILE = "simulation/data/squad_upgrades.json";
@@ -76,6 +86,30 @@ BattalionTactics.prototype.Init = function()
 	this.appliedEntities = [];
 	this.upgrades = [];
 	this.lastLevel = 0;
+	this.resolveStacks = 0;
+};
+
+BattalionTactics.prototype.GetResolve = function()
+{
+	return this.template && this.template.CasualtyResolve;
+};
+
+/** Determinação: soldados perdidos (>0) ou reforços chegando (<0). */
+BattalionTactics.prototype.ChangeResolve = function(casualties)
+{
+	const resolve = this.GetResolve();
+	if (!resolve)
+		return false;
+	const before = this.resolveStacks;
+	this.resolveStacks = Math.max(0, Math.min(+resolve.MaxStacks, this.resolveStacks + casualties));
+	if (casualties > 0)
+		this.RestoreMorale(+resolve.Morale * casualties);
+	if (this.resolveStacks != before)
+	{
+		this.appliedKey = "";
+		this.ApplyModifiers();
+	}
+	return true;
 };
 
 BattalionTactics.prototype.GetUpgradeData = function()
@@ -314,7 +348,12 @@ BattalionTactics.prototype.Update = function(dt)
 	// Baixas desde o último tick.
 	const count = cmpLeader.members.length;
 	if (this.lastMemberCount >= 0 && count < this.lastMemberCount)
-		this.ReduceMorale(this.Get("CasualtyMoraleLoss", 12) * (this.lastMemberCount - count));
+	{
+		if (!this.ChangeResolve(this.lastMemberCount - count))
+			this.ReduceMorale(this.Get("CasualtyMoraleLoss", 12) * (this.lastMemberCount - count));
+	}
+	else if (this.lastMemberCount >= 0 && count > this.lastMemberCount && this.resolveStacks)
+		this.ChangeResolve(this.lastMemberCount - count);
 	this.lastMemberCount = count;
 
 	// Recuperação quando não está mais sob fogo.
@@ -417,7 +456,7 @@ BattalionTactics.prototype.ApplyModifiers = function(onlyIfMembersChanged = fals
 	const spread = posture.spread * morale.spread * Math.max(0.5, 1 - 0.08 * level);
 	const repeat = posture.repeat * morale.repeat * Math.max(0.7, 1 - 0.05 * level);
 	const walk = posture.walk * morale.walk;
-	const key = [spread, repeat, walk].map(v => v.toFixed(3)).join("|") + "|" + this.upgrades.join(",") + "|" + this.entity;
+	const key = [spread, repeat, walk].map(v => v.toFixed(3)).join("|") + "|" + this.upgrades.join(",") + "|" + this.entity + "|" + this.resolveStacks;
 
 	const entities = cmpLeader.GetBattalionEntities();
 	const entitiesKey = entities.join(",");
@@ -437,6 +476,10 @@ BattalionTactics.prototype.ApplyModifiers = function(onlyIfMembersChanged = fals
 	add("Attack/Ranged/Projectile/Spread", spread);
 	add("Attack/Ranged/RepeatTime", repeat);
 	add("UnitMotion/WalkSpeed", walk);
+	const resolve = this.GetResolve();
+	if (resolve && this.resolveStacks)
+		for (const type of ["Hack", "Pierce", "Crush", "Fire"])
+			modifiers["Resistance/Entity/Damage/" + type] = [{ "add": this.resolveStacks * +resolve.Armor, "affects": [] }];
 	// Melhorias: modificadores extra (líder: só no líder).
 	const leaderModifiers = {};
 	for (const upgrade of this.GetUpgradeEffects())
@@ -481,7 +524,10 @@ BattalionTactics.prototype.InheritFrom = function(cmpOld, formerLeader)
 	// A melhoria de líder morre com ele; armas e equipamento ficam.
 	const data = this.GetUpgradeData();
 	this.upgrades = cmpOld.upgrades.filter(id => !data[id] || data[id].slot != "leader");
-	this.ReduceMorale(this.Get("LeaderLossMoraleLoss", 25));
+	this.resolveStacks = cmpOld.resolveStacks || 0;
+	// Space Marines: o sargento que cai inflama os irmãos.
+	if (!this.ChangeResolve(1))
+		this.ReduceMorale(this.Get("LeaderLossMoraleLoss", 25));
 };
 
 BattalionTactics.prototype.GetStatus = function()
@@ -497,6 +543,8 @@ BattalionTactics.prototype.GetStatus = function()
 		"xp": cmpLeader ? Math.round(cmpLeader.GetCurrentXp()) : 0,
 		"nextLevelXp": this.GetNextLevelXp(),
 		"veteranBonus": this.Get("VeteranBonus", 1),
+		"resolve": this.resolveStacks,
+		"resolveArmor": this.GetResolve() ? this.resolveStacks * +this.GetResolve().Armor : 0,
 		"upgrades": this.GetUpgradeOptions()
 	};
 };

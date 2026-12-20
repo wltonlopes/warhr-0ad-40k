@@ -44,7 +44,7 @@
   <Promotion disable=""/>
   <Health>
     <Max>900</Max>
-    <RegenRate>1.5</RegenRate>
+    <RegenRate>1.0</RegenRate>
   </Health>
   <Identity>
     <Civ>necron</Civ>

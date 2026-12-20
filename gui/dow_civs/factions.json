@@ -83,7 +83,7 @@
 		"bonuses": [
 			{
 				"name": "E Eles Não Conhecerão o Medo",
-				"desc": "Esquadrões pequenos e muito resistentes; a moral quase não quebra."
+				"desc": "Poucos, caros e devastadores. Cada irmão que cai enche o esquadrão de fúria: mais moral e mais armadura (até +4)."
 			},
 			{
 				"name": "Assalto Orbital",
@@ -853,6 +853,10 @@
 			{
 				"name": "Templos de Aspecto",
 				"desc": "Esquadrões pequenos e especializados."
+			},
+			{
+				"name": "Agilidade Aeldari",
+				"desc": "10% mais rápidos, arrancam e viram na hora; imunes a atordoamento, knockback, lentidão, pisoteio e minas."
 			}
 		],
 		"builder": "Cantor dos Ossos",
@@ -1753,6 +1757,11 @@
 			{
 				"name": "Rompedores Blindados",
 				"icon": "w40k/tau/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Esquadrão de Drones",
+				"icon": "units/tau/attack_drone.png",
 				"kind": "Esquadrão"
 			},
 			{

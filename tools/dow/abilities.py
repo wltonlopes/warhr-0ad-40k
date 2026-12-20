@@ -288,6 +288,10 @@ NO_UPGRADES = {"squad_drones"}
 # Guarda e Tau ganham mais XP e mais efeito por nível (pedido do usuário).
 VETERAN = {"imperial": (1.5, 1.5), "tau": (1.5, 1.5)}
 
+# Space Marines: cada baixa dá moral e armadura ao esquadrão (moral, níveis
+# de armadura por baixa, máximo de acúmulos). BattalionTactics.CasualtyResolve.
+RESOLVE = {"marines": (8, 1, 4)}
+
 
 def squad_block(fam, name):
 	xp_rate, bonus = VETERAN.get(fam, (1, 1))
@@ -297,6 +301,8 @@ def squad_block(fam, name):
 		inner += "    <XpRate>%s</XpRate>\n    <VeteranBonus>%s</VeteranBonus>\n" % (xp_rate, bonus)
 	if upgrades:
 		inner += '    <Upgrades datatype="tokens">%s</Upgrades>\n' % " ".join(upgrades)
+	if fam in RESOLVE:
+		inner += "    <CasualtyResolve>\n      <Morale>%s</Morale>\n      <Armor>%s</Armor>\n      <MaxStacks>%d</MaxStacks>\n    </CasualtyResolve>\n" % RESOLVE[fam]
 	return "  <BattalionTactics>\n%s  </BattalionTactics>\n" % inner if inner else ""
 
 

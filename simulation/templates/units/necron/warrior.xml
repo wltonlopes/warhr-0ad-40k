@@ -6,13 +6,13 @@
     <Ranged>
       <AttackName>Esfolador gauss</AttackName>
       <Damage>
-        <Pierce>14</Pierce>
-        <Hack>4</Hack>
+        <Pierce>13</Pierce>
+        <Hack>3</Hack>
       </Damage>
-      <MaxRange>70</MaxRange>
+      <MaxRange>65</MaxRange>
       <MinRange>0</MinRange>
       <PrepareTime>300</PrepareTime>
-      <RepeatTime>1200</RepeatTime>
+      <RepeatTime>1350</RepeatTime>
       <Projectile>
         <ActorName>props/units/weapons/ammo/gauss_bolt.xml</ActorName>
         <ImpactActorName>props/units/weapons/ammo/gauss_impact.xml</ImpactActorName>
@@ -28,7 +28,7 @@
     <Melee>
       <AttackName>Coronhada</AttackName>
       <Damage>
-        <Hack>14</Hack>
+        <Hack>12</Hack>
       </Damage>
       <MaxRange>4.5</MaxRange>
       <PrepareTime>500</PrepareTime>
@@ -45,8 +45,8 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>260</Max>
-    <RegenRate>0.8</RegenRate>
+    <Max>210</Max>
+    <RegenRate>0.5</RegenRate>
   </Health>
   <Identity>
     <Civ>necron</Civ>
@@ -59,10 +59,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>8</Hack>
-        <Pierce>10</Pierce>
-        <Crush>6</Crush>
-        <Fire>6</Fire>
+        <Hack>6</Hack>
+        <Pierce>8</Pierce>
+        <Crush>5</Crush>
+        <Fire>5</Fire>
         <Poison>10</Poison>
       </Damage>
     </Entity>
@@ -79,7 +79,7 @@
     </SoundGroups>
   </Sound>
   <UnitMotion>
-    <WalkSpeed>8.5</WalkSpeed>
+    <WalkSpeed>8.0</WalkSpeed>
     <RunMultiplier>1.6</RunMultiplier>
   </UnitMotion>
   <Vision>

@@ -6,8 +6,8 @@
     <Melee>
       <AttackName>Espada-serra</AttackName>
       <Damage>
-        <Hack>46</Hack>
-        <Pierce>8</Pierce>
+        <Hack>58</Hack>
+        <Pierce>10</Pierce>
       </Damage>
       <MaxRange>4.5</MaxRange>
       <PrepareTime>500</PrepareTime>
@@ -24,7 +24,7 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>460</Max>
+    <Max>600</Max>
   </Health>
   <Identity>
     <Civ>marines_imperial_fists</Civ>
@@ -36,10 +36,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>12</Hack>
-        <Pierce>14</Pierce>
-        <Crush>8</Crush>
-        <Fire>8</Fire>
+        <Hack>14</Hack>
+        <Pierce>16</Pierce>
+        <Crush>10</Crush>
+        <Fire>10</Fire>
         <Poison>0</Poison>
       </Damage>
     </Entity>

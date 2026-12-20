@@ -6,8 +6,8 @@
     <Ranged>
       <AttackName>Lança-mísseis</AttackName>
       <Damage>
-        <Pierce>45</Pierce>
-        <Crush>30</Crush>
+        <Pierce>56</Pierce>
+        <Crush>38</Crush>
       </Damage>
       <MaxRange>95</MaxRange>
       <MinRange>6</MinRange>
@@ -34,7 +34,7 @@
         <Range>4</Range>
         <FriendlyFire>false</FriendlyFire>
         <Damage>
-          <Crush>15</Crush>
+          <Crush>19</Crush>
         </Damage>
         <Knockback>
           <Distance>4.7</Distance>
@@ -54,7 +54,7 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>420</Max>
+    <Max>550</Max>
   </Health>
   <Identity>
     <Civ>marines_blood_angels</Civ>
@@ -66,10 +66,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>12</Hack>
-        <Pierce>14</Pierce>
-        <Crush>8</Crush>
-        <Fire>8</Fire>
+        <Hack>14</Hack>
+        <Pierce>16</Pierce>
+        <Crush>10</Crush>
+        <Fire>10</Fire>
         <Poison>0</Poison>
       </Damage>
     </Entity>

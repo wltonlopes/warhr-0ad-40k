@@ -6,7 +6,7 @@
     <Ranged>
       <AttackName>Pistola bolter</AttackName>
       <Damage>
-        <Pierce>18</Pierce>
+        <Pierce>22</Pierce>
       </Damage>
       <MaxRange>45</MaxRange>
       <MinRange>0</MinRange>
@@ -53,7 +53,7 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>520</Max>
+    <Max>680</Max>
   </Health>
   <Identity>
     <Civ>marines_black_templars</Civ>
@@ -66,10 +66,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>12</Hack>
-        <Pierce>14</Pierce>
-        <Crush>8</Crush>
-        <Fire>8</Fire>
+        <Hack>14</Hack>
+        <Pierce>16</Pierce>
+        <Crush>10</Crush>
+        <Fire>10</Fire>
         <Poison>0</Poison>
       </Damage>
     </Entity>

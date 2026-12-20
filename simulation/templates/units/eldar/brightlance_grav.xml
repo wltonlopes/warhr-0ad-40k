@@ -52,7 +52,7 @@
     <Phenotype datatype="tokens">male female</Phenotype>
     <Tooltip>Plataforma antigravitacional leve com lança brilhante: rápida e frágil, caça blindados de longe.</Tooltip>
     <Icon>units/eldar/brightlance_grav.png</Icon>
-    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Tank</Classes>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Tank Agile</Classes>
     <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
     <Requirements disable=""/>
   </Identity>
@@ -79,9 +79,12 @@
     </SoundGroups>
   </Sound>
   <UnitMotion>
-    <WalkSpeed>16.0</WalkSpeed>
-    <RunMultiplier>1.6</RunMultiplier>
+    <WalkSpeed>17.6</WalkSpeed>
+    <RunMultiplier>1.85</RunMultiplier>
     <PassabilityClass>large</PassabilityClass>
+    <Acceleration>80</Acceleration>
+    <InstantTurnAngle>2.6</InstantTurnAngle>
+    <Weight>30</Weight>
   </UnitMotion>
   <Vision>
     <Range>100</Range>

@@ -92,6 +92,10 @@ def clean():
 	print("apagados:", removed)
 
 
+# Famílias ágeis (Eldar): +10% de velocidade, corrida mais rápida, classe Agile.
+AGILE_FAMILIES = ("eldar",)
+AGILE_SPEED = 1.1
+
 # ---------------------------------------------------------------- ataques
 def dmg_xml(d, ind):
 	return "".join("%s<%s>%s</%s>\n" % (ind, k, v, k) for k, v in d.items() if v)
@@ -254,6 +258,11 @@ def unit_template(civ, key, u, f, role="soldier"):
 		classes = ["-Human", "-Organic", "Vehicle", "Mechanical", "Walker" if kind == "walker" else "Tank"]
 	if civ in ("necron",):
 		classes.append("Necron")
+	agile = F.base(civ) in AGILE_FAMILIES
+	if agile:
+		# Eldar: ágeis e imunes a atordoamento, knockback, lentidão, pisoteio
+		# e minas (Resistance_Hyrule.js, ProximityMine.js, Trample.js...).
+		classes.append("Agile")
 	if u.get("heal"):
 		classes.append("Healer")
 	h, p, c = u["armor"]
@@ -282,8 +291,13 @@ def unit_template(civ, key, u, f, role="soldier"):
 	if snd:
 		out += "      <attack_ranged>%s</attack_ranged>\n      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>\n" % snd
 	out += "    </SoundGroups>\n  </Sound>\n"
-	out += "  <UnitMotion>\n    <WalkSpeed>%s</WalkSpeed>\n    <RunMultiplier>1.6</RunMultiplier>\n%s  </UnitMotion>\n" % (
-		u["speed"], "    <PassabilityClass>large</PassabilityClass>\n" if kind not in ("infantry", "cavalry") else "")
+	agility = ""
+	if agile:
+		# Arrancam e viram na hora e abrem caminho na multidão (Weight alto).
+		agility = "    <Acceleration>80</Acceleration>\n    <InstantTurnAngle>2.6</InstantTurnAngle>\n    <Weight>30</Weight>\n"
+	out += "  <UnitMotion>\n    <WalkSpeed>%s</WalkSpeed>\n    <RunMultiplier>%s</RunMultiplier>\n%s%s  </UnitMotion>\n" % (
+		round(u["speed"] * AGILE_SPEED, 2) if agile else u["speed"], 1.85 if agile else 1.6,
+		"    <PassabilityClass>large</PassabilityClass>\n" if kind not in ("infantry", "cavalry") else "", agility)
 	if u.get("charge"):
 		# Atira correndo até o corpo a corpo (simulation/components/ChargeFire.js).
 		out += "  <ChargeFire>\n    <RepeatTime>%d</RepeatTime>\n    <MinRange>%s</MinRange>\n  </ChargeFire>\n" % u["charge"]
@@ -1146,9 +1160,12 @@ def main():
 			# Capítulo: a cor da armadura, clareada.
 			c = [max(v, 40) / 255.0 for v in f["color"]]
 			tint = tuple(round(0.6 + 0.9 * v / max(c), 2) for v in c)
-		G["minimap_circle"](civ, tint)
 		G["waypoint_flag"](civ, tint)
 		print(civ, "ok")
+	# Fundos redondos do minimapa, a partir dos emblemas (tools/ui/minimap_backgrounds.py).
+	sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ui"))
+	import minimap_backgrounds
+	minimap_backgrounds.main([])
 	# Mecânicas do Mars Wars / Modern Wars (tools/dow/mechanics.py).
 	mechanics.apply(write)
 	battle_catalog()

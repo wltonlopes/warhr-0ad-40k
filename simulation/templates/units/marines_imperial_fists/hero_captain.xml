@@ -6,8 +6,8 @@
     <Ranged>
       <AttackName>Bolter de assalto</AttackName>
       <Damage>
-        <Pierce>30</Pierce>
-        <Crush>10</Crush>
+        <Pierce>38</Pierce>
+        <Crush>12</Crush>
       </Damage>
       <MaxRange>75</MaxRange>
       <MinRange>0</MinRange>
@@ -28,7 +28,7 @@
     <Melee>
       <AttackName>Punho de combate</AttackName>
       <Damage>
-        <Crush>90</Crush>
+        <Crush>112</Crush>
       </Damage>
       <MaxRange>4.5</MaxRange>
       <PrepareTime>500</PrepareTime>
@@ -50,14 +50,14 @@
     <Population>3</Population>
     <BuildTime>40</BuildTime>
     <Resources replace="">
-      <requisition>300</requisition>
-      <energy>60</energy>
+      <requisition>420</requisition>
+      <energy>100</energy>
     </Resources>
   </Cost>
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>2200</Max>
+    <Max>2860</Max>
   </Health>
   <Identity>
     <Civ>marines_imperial_fists</Civ>
@@ -70,10 +70,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>20</Hack>
-        <Pierce>22</Pierce>
-        <Crush>14</Crush>
-        <Fire>14</Fire>
+        <Hack>22</Hack>
+        <Pierce>24</Pierce>
+        <Crush>16</Crush>
+        <Fire>16</Fire>
         <Poison>0</Poison>
       </Damage>
     </Entity>

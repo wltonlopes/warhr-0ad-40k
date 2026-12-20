@@ -6,8 +6,8 @@
     <Ranged>
       <AttackName>Raio psíquico</AttackName>
       <Damage>
-        <Fire>40</Fire>
-        <Crush>15</Crush>
+        <Fire>50</Fire>
+        <Crush>19</Crush>
       </Damage>
       <MaxRange>55</MaxRange>
       <MinRange>0</MinRange>
@@ -28,7 +28,7 @@
         <Range>4</Range>
         <FriendlyFire>false</FriendlyFire>
         <Damage>
-          <Fire>15</Fire>
+          <Fire>19</Fire>
         </Damage>
       </Splash>
       <PreferredClasses datatype="tokens">Human</PreferredClasses>
@@ -36,8 +36,8 @@
     <Melee>
       <AttackName>Espada de força</AttackName>
       <Damage>
-        <Hack>45</Hack>
-        <Pierce>12</Pierce>
+        <Hack>56</Hack>
+        <Pierce>15</Pierce>
       </Damage>
       <MaxRange>4.5</MaxRange>
       <PrepareTime>500</PrepareTime>
@@ -55,14 +55,14 @@
     <Population>3</Population>
     <BuildTime>40</BuildTime>
     <Resources replace="">
-      <requisition>280</requisition>
-      <energy>100</energy>
+      <requisition>380</requisition>
+      <energy>140</energy>
     </Resources>
   </Cost>
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>1800</Max>
+    <Max>2340</Max>
   </Health>
   <Identity>
     <Civ>marines</Civ>
@@ -77,10 +77,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>20</Hack>
-        <Pierce>22</Pierce>
-        <Crush>14</Crush>
-        <Fire>14</Fire>
+        <Hack>22</Hack>
+        <Pierce>24</Pierce>
+        <Crush>16</Crush>
+        <Fire>16</Fire>
         <Poison>0</Poison>
       </Damage>
     </Entity>

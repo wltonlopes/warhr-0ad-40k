@@ -173,6 +173,9 @@ Trample.prototype.Tick = function()
 
 	for (const target of targets)
 	{
+		// warhr: unidades ágeis (Eldar) saltam de lado e não são pisoteadas.
+		if (Engine.QueryInterface(target, IID_Identity)?.HasClass("Agile"))
+			continue;
 		if (this.lastHit[target] && now - this.lastHit[target] < cooldown)
 			continue;
 		const cmpIdentity = Engine.QueryInterface(target, IID_Identity);

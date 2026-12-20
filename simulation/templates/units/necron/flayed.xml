@@ -6,12 +6,12 @@
     <Melee>
       <AttackName>Garras esfoladoras</AttackName>
       <Damage>
-        <Hack>22</Hack>
+        <Hack>20</Hack>
         <Pierce>4</Pierce>
       </Damage>
       <MaxRange>4.5</MaxRange>
       <PrepareTime>500</PrepareTime>
-      <RepeatTime>700</RepeatTime>
+      <RepeatTime>800</RepeatTime>
     </Melee>
     <Capture>
       <AttackName>Capturar</AttackName>
@@ -24,8 +24,8 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>230</Max>
-    <RegenRate>0.8</RegenRate>
+    <Max>200</Max>
+    <RegenRate>0.5</RegenRate>
   </Health>
   <Identity>
     <Civ>necron</Civ>
@@ -38,10 +38,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>8</Hack>
-        <Pierce>10</Pierce>
-        <Crush>6</Crush>
-        <Fire>6</Fire>
+        <Hack>6</Hack>
+        <Pierce>8</Pierce>
+        <Crush>5</Crush>
+        <Fire>5</Fire>
         <Poison>10</Poison>
       </Damage>
     </Entity>
@@ -56,7 +56,7 @@
     </SoundGroups>
   </Sound>
   <UnitMotion>
-    <WalkSpeed>12.0</WalkSpeed>
+    <WalkSpeed>11.5</WalkSpeed>
     <RunMultiplier>1.6</RunMultiplier>
   </UnitMotion>
   <Vision>

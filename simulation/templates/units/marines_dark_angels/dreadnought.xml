@@ -6,8 +6,8 @@
     <Ranged>
       <AttackName>Canhão de assalto</AttackName>
       <Damage>
-        <Pierce>14</Pierce>
-        <Crush>4</Crush>
+        <Pierce>18</Pierce>
+        <Crush>5</Crush>
       </Damage>
       <MaxRange>75</MaxRange>
       <MinRange>0</MinRange>
@@ -28,7 +28,7 @@
     <Melee>
       <AttackName>Punho do Dreadnought</AttackName>
       <Damage>
-        <Crush>70</Crush>
+        <Crush>88</Crush>
       </Damage>
       <MaxRange>6</MaxRange>
       <PrepareTime>500</PrepareTime>
@@ -44,7 +44,7 @@
         <Range>4</Range>
         <FriendlyFire>false</FriendlyFire>
         <Damage>
-          <Crush>30</Crush>
+          <Crush>38</Crush>
         </Damage>
         <Knockback>
           <Distance>4.7</Distance>
@@ -57,14 +57,14 @@
     <Population>5</Population>
     <BuildTime>40</BuildTime>
     <Resources replace="">
-      <requisition>320</requisition>
-      <energy>220</energy>
+      <requisition>420</requisition>
+      <energy>280</energy>
     </Resources>
   </Cost>
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>2200</Max>
+    <Max>2860</Max>
   </Health>
   <Identity>
     <Civ>marines_dark_angels</Civ>
@@ -80,10 +80,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>18</Hack>
-        <Pierce>20</Pierce>
-        <Crush>8</Crush>
-        <Fire>8</Fire>
+        <Hack>20</Hack>
+        <Pierce>22</Pierce>
+        <Crush>10</Crush>
+        <Fire>10</Fire>
         <Poison>10</Poison>
       </Damage>
     </Entity>

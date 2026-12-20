@@ -126,7 +126,8 @@ DustDevil.prototype.Tick = function(center)
 	});
 
 	this.affected = WeatherHelper.UpdateAreaModifiers(this.GetModifierId(), this.affected,
-		WeatherHelper.GetUnitsInArea(center, radius), {
+		// Ágeis (Eldar) não ficam presos no redemoinho.
+		WeatherHelper.GetUnitsInArea(center, radius).filter(ent => !Engine.QueryInterface(ent, IID_Identity)?.HasClass("Agile")), {
 			"UnitMotion/WalkSpeed": [{ "affects": [], "multiply": +this.template.WalkSpeedMultiplier }]
 		});
 };

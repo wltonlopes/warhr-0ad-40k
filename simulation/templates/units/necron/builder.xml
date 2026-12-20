@@ -57,10 +57,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>8</Hack>
-        <Pierce>10</Pierce>
-        <Crush>6</Crush>
-        <Fire>6</Fire>
+        <Hack>6</Hack>
+        <Pierce>8</Pierce>
+        <Crush>5</Crush>
+        <Fire>5</Fire>
         <Poison>10</Poison>
       </Damage>
     </Entity>

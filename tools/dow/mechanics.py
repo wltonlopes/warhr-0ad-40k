@@ -299,7 +299,7 @@ FACTION = {
 	"necron": {
 		"Name": "Necrons",
 		"Reanimation": {
-			"Chance": 0.35, "Delay": 6, "Health": 0.5,
+			"Chance": 0.22, "Delay": 9, "Health": 0.35,
 			"Classes": ["Infantry"], "ExcludeClasses": ["Hero", "Worker", "Drone"],
 			"Effect": "particle/green_orbital_laser_sparks.xml",
 			"Message": "Protocolos de reanimação: os guerreiros necrons se levantam de novo."

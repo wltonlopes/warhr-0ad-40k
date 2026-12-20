@@ -6,8 +6,8 @@
     <Ranged>
       <AttackName>Autocanhão e canhões laser</AttackName>
       <Damage>
-        <Pierce>40</Pierce>
-        <Crush>50</Crush>
+        <Pierce>50</Pierce>
+        <Crush>62</Crush>
       </Damage>
       <MaxRange>90</MaxRange>
       <MinRange>0</MinRange>
@@ -34,7 +34,7 @@
         <Range>4</Range>
         <FriendlyFire>false</FriendlyFire>
         <Damage>
-          <Crush>20</Crush>
+          <Crush>25</Crush>
         </Damage>
         <Knockback>
           <Distance>4.7</Distance>
@@ -48,14 +48,14 @@
     <Population>6</Population>
     <BuildTime>40</BuildTime>
     <Resources replace="">
-      <requisition>380</requisition>
-      <energy>300</energy>
+      <requisition>460</requisition>
+      <energy>360</energy>
     </Resources>
   </Cost>
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>2600</Max>
+    <Max>3380</Max>
   </Health>
   <Identity>
     <Civ>marines</Civ>
@@ -71,10 +71,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>30</Hack>
-        <Pierce>30</Pierce>
-        <Crush>14</Crush>
-        <Fire>14</Fire>
+        <Hack>32</Hack>
+        <Pierce>32</Pierce>
+        <Crush>16</Crush>
+        <Fire>16</Fire>
         <Poison>10</Poison>
       </Damage>
     </Entity>

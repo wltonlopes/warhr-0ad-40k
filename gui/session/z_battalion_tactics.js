@@ -59,6 +59,8 @@ function GetBattalionTacticsSummary(leaders)
 	});
 	if (tactics.retreating)
 		summary += " — " + translate("retreating");
+	if (tactics.resolve)
+		summary += "\n" + sprintf("Vengeance: +%(armor)s armour for the fallen brothers", { "armor": tactics.resolveArmor });
 	summary += "\n" + (tactics.nextLevelXp !== undefined ?
 		sprintf(translate("Level %(level)s — XP %(xp)s/%(next)s"), { "level": tactics.level, "xp": tactics.xp, "next": tactics.nextLevelXp }) :
 		sprintf(translate("Level %(level)s (maximum)"), { "level": tactics.level }));

@@ -6,7 +6,7 @@
     <Ranged>
       <AttackName>Lança-chamas pesado</AttackName>
       <Damage>
-        <Fire>18</Fire>
+        <Fire>22</Fire>
       </Damage>
       <MaxRange>26</MaxRange>
       <MinRange>0</MinRange>
@@ -27,7 +27,7 @@
         <Range>6</Range>
         <FriendlyFire>false</FriendlyFire>
         <Damage>
-          <Fire>12</Fire>
+          <Fire>15</Fire>
         </Damage>
       </Splash>
       <PreferredClasses datatype="tokens">Human</PreferredClasses>
@@ -43,7 +43,7 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>440</Max>
+    <Max>570</Max>
   </Health>
   <Identity>
     <Civ>marines_blood_angels</Civ>
@@ -55,10 +55,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>12</Hack>
-        <Pierce>14</Pierce>
-        <Crush>8</Crush>
-        <Fire>8</Fire>
+        <Hack>14</Hack>
+        <Pierce>16</Pierce>
+        <Crush>10</Crush>
+        <Fire>10</Fire>
         <Poison>0</Poison>
       </Damage>
     </Entity>

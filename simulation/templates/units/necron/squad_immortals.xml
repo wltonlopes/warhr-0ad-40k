@@ -6,8 +6,8 @@
     <Population>7</Population>
     <BuildTime>25</BuildTime>
     <Resources replace="">
-      <requisition>360</requisition>
-      <energy>160</energy>
+      <requisition>400</requisition>
+      <energy>180</energy>
     </Resources>
   </Cost>
   <BattalionLeader>

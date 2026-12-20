@@ -54,6 +54,7 @@
     <Phenotype datatype="tokens">male female</Phenotype>
     <Tooltip>Salta pela Disformidade com o gerador nas costas e tece redes monofilamento com o fiandeiro da morte.</Tooltip>
     <Icon>units/eldar/eldar_warp_spider_t.png</Icon>
+    <Classes datatype="tokens">Agile</Classes>
     <Requirements disable=""/>
   </Identity>
   <Resistance>
@@ -79,8 +80,11 @@
     </SoundGroups>
   </Sound>
   <UnitMotion>
-    <WalkSpeed>14.0</WalkSpeed>
-    <RunMultiplier>1.6</RunMultiplier>
+    <WalkSpeed>15.4</WalkSpeed>
+    <RunMultiplier>1.85</RunMultiplier>
+    <Acceleration>80</Acceleration>
+    <InstantTurnAngle>2.6</InstantTurnAngle>
+    <Weight>30</Weight>
   </UnitMotion>
   <Vision>
     <Range>80</Range>

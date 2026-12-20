@@ -20,7 +20,7 @@
     <Max>6000</Max>
   </Health>
   <AutoBuildable>
-    <Rate>0.45</Rate>
+    <Rate>0.35</Rate>
   </AutoBuildable>
   <BuildRestrictions>
     <Territory>own neutral</Territory>

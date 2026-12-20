@@ -7,81 +7,81 @@
 	},
 	"icon": "w40k/necron/00.png",
 	"researchTime": 30,
-	"tooltip": "Infantry and Vehicles +20% ranged damage.",
+	"tooltip": "Infantry and Vehicles +12% ranged damage.",
 	"modifications": [
 		{
 			"value": "Attack/Ranged/Damage/Hack",
-			"multiply": 1.2,
+			"multiply": 1.12,
 			"affects": "Infantry"
 		},
 		{
 			"value": "Attack/Ranged/Damage/Pierce",
-			"multiply": 1.2,
+			"multiply": 1.12,
 			"affects": "Infantry"
 		},
 		{
 			"value": "Attack/Ranged/Damage/Crush",
-			"multiply": 1.2,
+			"multiply": 1.12,
 			"affects": "Infantry"
 		},
 		{
 			"value": "Attack/Ranged/Damage/Fire",
-			"multiply": 1.2,
+			"multiply": 1.12,
 			"affects": "Infantry"
 		},
 		{
 			"value": "Attack/Ranged/Damage/Poison",
-			"multiply": 1.2,
+			"multiply": 1.12,
 			"affects": "Infantry"
 		},
 		{
 			"value": "Attack/Ranged/Damage/Hack",
-			"multiply": 1.2,
+			"multiply": 1.12,
 			"affects": "Vehicle"
 		},
 		{
 			"value": "Attack/Ranged/Damage/Pierce",
-			"multiply": 1.2,
+			"multiply": 1.12,
 			"affects": "Vehicle"
 		},
 		{
 			"value": "Attack/Ranged/Damage/Crush",
-			"multiply": 1.2,
+			"multiply": 1.12,
 			"affects": "Vehicle"
 		},
 		{
 			"value": "Attack/Ranged/Damage/Fire",
-			"multiply": 1.2,
+			"multiply": 1.12,
 			"affects": "Vehicle"
 		},
 		{
 			"value": "Attack/Ranged/Damage/Poison",
-			"multiply": 1.2,
+			"multiply": 1.12,
 			"affects": "Vehicle"
 		},
 		{
 			"value": "Attack/Ranged/Damage/Hack",
-			"multiply": 1.2,
+			"multiply": 1.12,
 			"affects": "VehicleTurret"
 		},
 		{
 			"value": "Attack/Ranged/Damage/Pierce",
-			"multiply": 1.2,
+			"multiply": 1.12,
 			"affects": "VehicleTurret"
 		},
 		{
 			"value": "Attack/Ranged/Damage/Crush",
-			"multiply": 1.2,
+			"multiply": 1.12,
 			"affects": "VehicleTurret"
 		},
 		{
 			"value": "Attack/Ranged/Damage/Fire",
-			"multiply": 1.2,
+			"multiply": 1.12,
 			"affects": "VehicleTurret"
 		},
 		{
 			"value": "Attack/Ranged/Damage/Poison",
-			"multiply": 1.2,
+			"multiply": 1.12,
 			"affects": "VehicleTurret"
 		}
 	],

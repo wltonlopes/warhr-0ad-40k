@@ -45,6 +45,11 @@
 			"Name": "Templos de Aspecto",
 			"History": "",
 			"Description": "Esquadrões pequenos e especializados."
+		},
+		{
+			"Name": "Agilidade Aeldari",
+			"History": "",
+			"Description": "10% mais rápidos, arrancam e viram na hora; imunes a atordoamento, knockback, lentidão, pisoteio e minas."
 		}
 	],
 	"WallSets": [],

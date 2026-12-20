@@ -6,8 +6,8 @@
     <Ranged>
       <AttackName>Canhões laser gêmeos</AttackName>
       <Damage>
-        <Pierce>60</Pierce>
-        <Crush>50</Crush>
+        <Pierce>75</Pierce>
+        <Crush>62</Crush>
       </Damage>
       <MaxRange>95</MaxRange>
       <MinRange>0</MinRange>
@@ -34,7 +34,7 @@
         <Range>3</Range>
         <FriendlyFire>false</FriendlyFire>
         <Damage>
-          <Crush>20</Crush>
+          <Crush>25</Crush>
         </Damage>
         <Knockback>
           <Distance>3.9</Distance>
@@ -48,14 +48,14 @@
     <Population>8</Population>
     <BuildTime>55</BuildTime>
     <Resources replace="">
-      <requisition>520</requisition>
-      <energy>400</energy>
+      <requisition>640</requisition>
+      <energy>480</energy>
     </Resources>
   </Cost>
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>4200</Max>
+    <Max>5460</Max>
   </Health>
   <Identity>
     <Civ>marines_black_templars</Civ>
@@ -72,10 +72,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>34</Hack>
-        <Pierce>34</Pierce>
-        <Crush>16</Crush>
-        <Fire>16</Fire>
+        <Hack>36</Hack>
+        <Pierce>36</Pierce>
+        <Crush>18</Crush>
+        <Fire>18</Fire>
         <Poison>10</Poison>
       </Damage>
     </Entity>

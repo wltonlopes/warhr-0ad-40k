@@ -87,6 +87,9 @@ ProximityMine.prototype.IsTrigger = function(ent)
 	const cmpIdentity = Engine.QueryInterface(ent, IID_Identity);
 	if (!cmpIdentity || !cmpIdentity.HasClass("Unit"))
 		return false;
+	// warhr: unidades ágeis (Eldar) passam pelas armadilhas sem acioná-las.
+	if (cmpIdentity.HasClass("Agile"))
+		return false;
 
 	const cmpPosition = Engine.QueryInterface(ent, IID_Position);
 	return !!cmpPosition && cmpPosition.IsInWorld() && cmpPosition.GetHeightOffset() <= this.MAX_TRIGGER_HEIGHT;

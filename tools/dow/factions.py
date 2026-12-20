@@ -137,7 +137,7 @@ TRIPO = {
 }
 
 A_GUARD, A_LIGHT, A_MED = (2, 3, 1), (3, 4, 2), (6, 8, 4)
-A_MARINE, A_TERM, A_NECRON = (12, 14, 8), (20, 22, 14), (8, 10, 6)
+A_MARINE, A_TERM, A_NECRON = (12, 14, 8), (20, 22, 14), (6, 8, 5)
 A_WALKER, A_HEAVY, A_TANK = (18, 20, 8), (24, 26, 12), (30, 30, 14)
 
 P40 = "w40k/"   # retratos pintados (40k_wars) em session/portraits/w40k/
@@ -244,7 +244,7 @@ FACTIONS["imperial"] = dict(
 FACTIONS["marines"] = dict(
 	name="Space Marines", group="Imperium", emblem="ultramarines.png", kit="imperial", mode="orbital",
 	history="Os Anjos da Morte do Imperador: super-soldados em armadura energizada, poucos e devastadores. Chegam do céu em cápsulas e não conhecem o medo.",
-	bonuses=[("E Eles Não Conhecerão o Medo", "Esquadrões pequenos e muito resistentes; a moral quase não quebra."),
+	bonuses=[("E Eles Não Conhecerão o Medo", "Poucos, caros e devastadores. Cada irmão que cai enche o esquadrão de fúria: mais moral e mais armadura (até +4)."),
 		("Assalto Orbital", "Cápsulas de desembarque com esquadras táticas e o Bombardeio Orbital."),
 		("Desembarque de Estruturas", "As estruturas descem do espaço em cápsulas e se montam sozinhas, supervisionadas pelos Tecnomarines.")],
 	ai=["Ultramarines", "Blood Angels", "Salamanders", "Dark Angels", "Space Wolves", "Imperial Fists"],
@@ -300,13 +300,13 @@ FACTIONS["marines"] = dict(
 	),
 	squads=dict(
 		squad_tactical=S("Esquadra Tática", "Fuzileiros com bolter. Cresce até oito fuzileiros; lança-chamas e lança-mísseis são as armas especiais. Um crânio servidor pode ser comprado como reforço.",
-			[("tactical", 6), ("tactical_flamer", 1), ("tactical_missile", 1), ("servo_skull", 1)], 5, (320, 0), (60, 0), at="hq", leader="tactical"),
+			[("tactical", 6), ("tactical_flamer", 1), ("tactical_missile", 1), ("servo_skull", 1)], 5, (460, 40), (95, 10), at="hq", leader="tactical"),
 		squad_assault=S("Esquadra de Assalto", "Retrorreatores e espadas-serra: chega rápido ao corpo a corpo.",
-			[("assault", 6)], 4, (380, 60), (75, 10), tier=1, profile="assault"),
+			[("assault", 6)], 4, (540, 100), (115, 20), tier=1, profile="assault"),
 		squad_scouts=S("Esquadra de Escoteiros", "Neófitos com fuzis de precisão: veem longe e abatem a infantaria antes que ela chegue. Cresce até cinco escoteiros; um crânio servidor pode ser comprado como reforço.",
 			[("scout", 5), ("servo_skull", 1)], 4, (200, 20), (35, 5), tier=1, profile="skirmisher", leader="scout"),
 		squad_terminator=S("Exterminadores", "A Primeira Companhia em armadura tática dreadnought: quase indestrutíveis.",
-			[("terminator", 5)], 3, (600, 300), (180, 80), tier=3, profile="defense", time=40),
+			[("terminator", 5)], 3, (820, 420), (260, 120), tier=3, profile="defense", time=40),
 		# Apoio da Eclesiarquia: Adepta Sororitas, treinadas no Artefato Sagrado.
 		squad_sisters=S("Irmãs de Batalha", "Esquadra de apoio da Adepta Sororitas: bolters e fé. Cresce até oito.",
 			[("sister", 8)], 4, (220, 40), (30, 6), at="fortress", tier=2, profile="skirmisher"),
@@ -314,10 +314,10 @@ FACTIONS["marines"] = dict(
 			[("seraphim", 6)], 3, (260, 80), (45, 12), at="fortress", tier=2, profile="assault"),
 	),
 	vehicles=dict(servo_skull_solo=V("servo_skull", (60, 20), at="barracks", tier=1, pop=1, time=12),
-		land_speeder=V("land_speeder", (180, 80), tier=1, pop=3, time=25), dreadnought=V("dreadnought", (320, 220), tier=2, pop=5),
-		predator=V("predator", (380, 300), tier=2, pop=6), land_raider=V("land_raider", (520, 400), tier=3, pop=8, time=55)),
-	heroes=dict(captain=dict(cost=(300, 60), at="hq", tier=1), chaplain=dict(cost=(260, 60), at="barracks", tier=2),
-		librarian=dict(cost=(280, 100), at="barracks", tier=2)),
+		land_speeder=V("land_speeder", (180, 80), tier=1, pop=3, time=25), dreadnought=V("dreadnought", (420, 280), tier=2, pop=5),
+		predator=V("predator", (460, 360), tier=2, pop=6), land_raider=V("land_raider", (640, 480), tier=3, pop=8, time=55)),
+	heroes=dict(captain=dict(cost=(420, 100), at="hq", tier=1), chaplain=dict(cost=(360, 100), at="barracks", tier=2),
+		librarian=dict(cost=(380, 140), at="barracks", tier=2)),
 	relic=dict(),
 	builder="techmarine",
 	powers=dict(barracks=[("drop_pod", 150, "special/marines/drop_pod", "Cápsula de Desembarque",
@@ -345,6 +345,27 @@ FACTIONS["marines"] = dict(
 )
 
 # ======================================================================= #
+# Astartes caros, porém muito fortes (custos acima): +30% de vida, +25% de
+# dano e 2 níveis a mais de armadura nos Fuzileiros, Exterminadores, heróis e
+# veículos do Capítulo. Irmãs, Escoteiros e o Crânio Servidor ficam como estão.
+ASTARTES = ("tactical", "tactical_flamer", "tactical_missile", "assault", "terminator", "captain", "chaplain",
+	"librarian", "dreadnought", "predator", "land_raider", "land_speeder", "techmarine")
+
+
+def _astartes(units):
+	for key in ASTARTES:
+		u = units[key]
+		u["hp"] = int(round(u["hp"] * 1.3 / 10.0)) * 10
+		u["armor"] = tuple(a + 2 for a in u["armor"])
+		for w in (u["ranged"], u["melee"]):
+			if w:
+				w["dmg"] = {k: int(round(v * 1.25)) for k, v in w["dmg"].items()}
+				if w["splash"]:
+					w["splash"] = (w["splash"][0], {k: int(round(v * 1.25)) for k, v in w["splash"][1].items()})
+
+
+_astartes(FACTIONS["marines"]["units"])
+
 FACTIONS["orks"] = dict(
 	name="Orks", group="Xenos", emblem="orks.png", kit="imperial", mode="build",
 	history="WAAAGH! Hordas verdes, armas barulhentas e sucata com rodas. Os prédios são saque imperial remendado com chapa e tinta vermelha.",
@@ -435,7 +456,8 @@ FACTIONS["eldar"] = dict(
 	name="Eldar", group="Xenos", emblem="eldar.png", kit="eldar", mode="summon",
 	history="Os Aeldari dos mundos-nave: uma raça antiga e moribunda que luta com graça e precisão. As estruturas chegam pela Teia, invocadas pelos Cantores dos Ossos.",
 	bonuses=[("Portais da Teia", "As estruturas são invocadas: chegam quase prontas, sem precisar do construtor."),
-		("Templos de Aspecto", "Esquadrões pequenos e especializados.")],
+		("Templos de Aspecto", "Esquadrões pequenos e especializados."),
+		("Agilidade Aeldari", "10% mais rápidos, arrancam e viram na hora; imunes a atordoamento, knockback, lentidão, pisoteio e minas.")],
 	ai=["Ulthwé", "Biel-Tan", "Saim-Hann", "Iyanden", "Alaitoc"],
 	units=dict(
 		bonesinger=U("Cantor dos Ossos", "units/w40k/eldar/bonesinger.xml", "units/eldar/eldar_bonesinger_t.png", 260, A_LIGHT, 12.0,
@@ -756,48 +778,48 @@ FACTIONS["necron"] = dict(
 	units=dict(
 		scarab=U("Escaravelho Construtor", "units/necron/scarab.xml", "necrons/r2c0.png", 300, A_NECRON, 9.0, None,
 			M("Mandíbulas", 1000, Hack=10), regen=1.0, desc="Escaravelho canóptico: desperta as estruturas da rocha."),
-		warrior=U("Guerreiro Necron", "units/w40k/necron/warrior.xml", "necrons/r0c0.png", 260, A_NECRON, 8.5,
-			R("Esfolador gauss", 70, 1200, ammo="gauss", snd="gauss", Pierce=14, Hack=4), M("Coronhada", 1000, Hack=14), regen=0.8),
-		immortal=U("Imortal", "units/w40k/necron/immortal.xml", "necrons/r0c1.png", 380, (8, 14, 6), 8.5,
-			R("Desintegrador gauss", 80, 1300, ammo="gauss", snd="gauss", vs=("Vehicle", 1.6), Pierce=24, Hack=8), M("Coronhada", 1000, Hack=16), regen=1.0),
-		flayed=U("Esfolado", "units/w40k/necron/flayed.xml", "necrons/r0c3.png", 230, A_NECRON, 12.0, None,
-			M("Garras esfoladoras", 700, Hack=22, Pierce=4), regen=0.8),
+		warrior=U("Guerreiro Necron", "units/w40k/necron/warrior.xml", "necrons/r0c0.png", 210, A_NECRON, 8.0,
+			R("Esfolador gauss", 65, 1350, ammo="gauss", snd="gauss", Pierce=13, Hack=3), M("Coronhada", 1000, Hack=12), regen=0.5),
+		immortal=U("Imortal", "units/w40k/necron/immortal.xml", "necrons/r0c1.png", 330, (7, 11, 5), 8.0,
+			R("Desintegrador gauss", 75, 1400, ammo="gauss", snd="gauss", vs=("Vehicle", 1.5), Pierce=22, Hack=6), M("Coronhada", 1000, Hack=14), regen=0.6),
+		flayed=U("Esfolado", "units/w40k/necron/flayed.xml", "necrons/r0c3.png", 200, A_NECRON, 11.5, None,
+			M("Garras esfoladoras", 800, Hack=20, Pierce=4), regen=0.5),
 		lord=U("Senhor Necron", "units/w40k/necron/lord.xml", "necrons/r1c3.png", 1900, (10, 16, 8), 8.5,
 			R("Cajado de luz", 80, 900, ammo="gauss", snd="gauss", splash=(3, {"Fire": 8}), Pierce=26, Fire=8),
-			M("Gadanha de guerra", 1300, rng=5.5, splash=(3, {"Hack": 30}), Hack=80, Pierce=20), regen=3.0, desc="Herói: nobre de uma dinastia."),
-		skorpekh=U("Destruidor Skorpekh", "units/w40k/necron/skorpekh.xml", "necrons/r2c3.png", 650, (10, 12, 8), 11.0, None,
-			M("Lâminas hiperfásicas", 1100, rng=5.0, splash=(2.5, {"Hack": 20}), Hack=55, Pierce=12), regen=1.0,
+			M("Gadanha de guerra", 1300, rng=5.5, splash=(3, {"Hack": 30}), Hack=70, Pierce=18), regen=2.0, desc="Herói: nobre de uma dinastia."),
+		skorpekh=U("Destruidor Skorpekh", "units/w40k/necron/skorpekh.xml", "necrons/r2c3.png", 560, (9, 10, 7), 10.5, None,
+			M("Lâminas hiperfásicas", 1200, rng=5.0, splash=(2.5, {"Hack": 16}), Hack=48, Pierce=10), regen=0.6,
 			desc="Destruidor sobre pernas de aranha: lâminas hiperfásicas no lugar das mãos."),
 		destroyer=U("Destruidor Pesado", "units/necron/destroyer.xml", "necrons/r3c0.png", 900, (12, 16, 8), 11.0,
-			R("Canhão gauss pesado", 85, 2600, ammo="gauss_heavy", snd="gauss", vs=AT, Pierce=55, Hack=10), kind="hover", regen=1.5,
+			R("Canhão gauss pesado", 85, 2600, ammo="gauss_heavy", snd="gauss", vs=AT, Pierce=55, Hack=10), kind="hover", regen=1.0,
 			desc="Destruidor sobre a base flutuante: o canhão gauss pesado atravessa blindagem."),
 		void_dragon=U("Dragão do Vácuo", "units/necron/void_dragon.xml", "necrons/void_dragon.png", 5000, (20, 26, 12), 9.0,
 			R("Lança do Vácuo", 90, 1500, ammo="gauss_heavy", snd="gauss", splash=(4, {"Fire": 20}), vs=AT, Pierce=45, Fire=25),
-			M("Garras e lança", 1500, rng=7, splash=(4, {"Hack": 40}), Hack=90, Pierce=20), kind="hover", regen=5.0,
+			M("Garras e lança", 1500, rng=7, splash=(4, {"Hack": 40}), Hack=90, Pierce=20), kind="hover", regen=3.0,
 			desc="Fragmento do C'tan das máquinas, preso em necrodermes: ninguém resiste à Lança do Vácuo."),
 		tomb_spyder=U("Aranha Canóptica", "units/w40k/necron/tomb_spyder.xml", "necrons/r2c2.png", 1700, A_WALKER, 9.0,
 			R("Projetor de partículas", 70, 900, ammo="gauss", snd="gauss", splash=(3, {"Fire": 8}), Pierce=20, Fire=12),
-			M("Pisotear", 1800, rng=6, Crush=70), kind="vehicle", regen=2.0),
+			M("Pisotear", 1800, rng=6, Crush=70), kind="vehicle", regen=1.2),
 		monolith=U("Monólito", "units/w40k/necron/monolith.xml", "necrons/r3c3.png", 4500, A_TANK, 5.0,
-			R("Raio mortal", 100, 3000, ammo="gauss_heavy", snd="gauss", splash=(6, {"Fire": 35}), vs=AT, Pierce=40, Fire=40), kind="vehicle", regen=4.0,
+			R("Raio mortal", 100, 3000, ammo="gauss_heavy", snd="gauss", splash=(6, {"Fire": 35}), vs=AT, Pierce=40, Fire=40), kind="vehicle", regen=2.5,
 			desc="Fortaleza voadora com o raio mortal."),
 	),
 	squads=dict(
 		squad_warriors=S("Falange de Guerreiros", "Esfoladores gauss e corpos que se reconstroem. Cresce até dez.",
-			[("warrior", 10)], 5, (240, 0), (35, 0), at="hq", profile="defense"),
-		squad_flayed=S("Esfolados", "Necrons enlouquecidos pela maldição da carne.", [("flayed", 6)], 3, (260, 60), (55, 10), tier=1),
+			[("warrior", 10)], 5, (280, 0), (45, 0), at="hq", profile="defense"),
+		squad_flayed=S("Esfolados", "Necrons enlouquecidos pela maldição da carne.", [("flayed", 6)], 3, (290, 70), (60, 12), tier=1),
 		squad_skorpekh=S("Destruidores Skorpekh", "Destruidores que vivem para matar: corpo a corpo rápido e devastador.",
-			[("skorpekh", 3)], 2, (320, 120), (120, 45), at="stable", tier=2, profile="assault"),
-		squad_immortals=S("Imortais", "Guarda de elite com desintegradores gauss.", [("immortal", 6)], 3, (360, 160), (85, 35), at="stable", tier=2, profile="defense"),
+			[("skorpekh", 3)], 2, (360, 140), (135, 50), at="stable", tier=2, profile="assault"),
+		squad_immortals=S("Imortais", "Guarda de elite com desintegradores gauss.", [("immortal", 6)], 3, (400, 180), (95, 40), at="stable", tier=2, profile="defense"),
 	),
 	vehicles=dict(tomb_spyder=V("tomb_spyder", (300, 200), tier=2, pop=5),
 		destroyer=V("destroyer", (240, 160), tier=2, pop=3)),
-	heroes=dict(lord=dict(cost=(320, 80), at="hq", tier=1)),
+	heroes=dict(lord=dict(cost=(360, 100), at="hq", tier=1)),
 	# Relíquia: um por vez (Monólito ou Dragão do Vácuo).
 	relic=dict(monolith=V("monolith", (900, 700), at="fortress", tier=3, pop=12, time=90),
 		void_dragon=V("void_dragon", (1000, 800), at="fortress", tier=3, pop=12, time=100)),
 	builder="scarab",
-	autobuild=0.45,
+	autobuild=0.35,
 	powers=dict(barracks=[("tunnel", 120, "special/necron/tomb_exit", "Despertar das Tumbas",
 		"Uma tumba se abre no ponto escolhido e dela emerge uma falange.", ["squad_warriors", "squad_immortals"])],
 		armory=[("special_1", 150, "special/dow/powers/necron_lance", "Feixe de Transposição",

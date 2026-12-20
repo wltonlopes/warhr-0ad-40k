@@ -200,12 +200,19 @@ Abilities.prototype.Aura = function(id, ability, point)
 		modifiers[path] = ability.modifiers[path].map(m => Object.assign({ "affects": [] }, m));
 	const hasModifiers = Object.keys(modifiers).length > 0;
 	const leaders = new Set();
+	// Ágeis (Eldar) não sofrem lentidão de poderes inimigos.
+	const agileModifiers = {};
+	for (const path in modifiers)
+		if (path != "UnitMotion/WalkSpeed")
+			agileModifiers[path] = modifiers[path];
 	for (const ent of ents)
 	{
 		if (hasModifiers)
 		{
+			const own = enemies && Engine.QueryInterface(ent, IID_Identity).HasClass("Agile") ? agileModifiers : modifiers;
 			cmpModifiersManager.RemoveAllModifiers(modifierId, ent);
-			cmpModifiersManager.AddModifiers(modifierId, modifiers, ent);
+			if (Object.keys(own).length)
+				cmpModifiersManager.AddModifiers(modifierId, own, ent);
 		}
 		if (ability.heal)
 		{

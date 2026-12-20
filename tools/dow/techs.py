@@ -371,7 +371,7 @@ DARK_ELDAR = [
 
 # ------------------------------------------------------------------ Necrons
 NECRON = [
-	T("nec_gauss", "Gauss Weapons", 0, "armory", 1, "Flaying beams that strip matter atom by atom.", [(INF + " " + VEH_ALL, "rdmg", 1.2)]),
+	T("nec_gauss", "Gauss Weapons", 0, "armory", 1, "Flaying beams that strip matter atom by atom.", [(INF + " " + VEH_ALL, "rdmg", 1.12)]),
 	T("nec_reanimation", "Reanimation Protocols", 1, "armory", 2, "Broken bodies knit themselves back together.", [(INF, "regen", 1.5), (INF, "hp", 1.1)]),
 	T("nec_living_metal", "Living Metal Armour", 2, "armory", 2, "Necrodermis that repairs every wound.",
 		[(INF + " " + VEH, "armor:Hack", 1), (INF + " " + VEH, "armor:Pierce", 1), (VEH, "regen", 1.0)]),

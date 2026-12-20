@@ -6,8 +6,8 @@
     <Ranged>
       <AttackName>Pistola bolt</AttackName>
       <Damage>
-        <Pierce>16</Pierce>
-        <Crush>4</Crush>
+        <Pierce>20</Pierce>
+        <Crush>5</Crush>
       </Damage>
       <MaxRange>40</MaxRange>
       <MinRange>0</MinRange>
@@ -28,8 +28,8 @@
     <Melee>
       <AttackName>Crozius Arcanum</AttackName>
       <Damage>
-        <Crush>70</Crush>
-        <Hack>25</Hack>
+        <Crush>88</Crush>
+        <Hack>31</Hack>
       </Damage>
       <MaxRange>4.5</MaxRange>
       <PrepareTime>500</PrepareTime>
@@ -51,14 +51,14 @@
     <Population>3</Population>
     <BuildTime>40</BuildTime>
     <Resources replace="">
-      <requisition>260</requisition>
-      <energy>60</energy>
+      <requisition>360</requisition>
+      <energy>100</energy>
     </Resources>
   </Cost>
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>2000</Max>
+    <Max>2600</Max>
   </Health>
   <Identity>
     <Civ>marines_dark_angels</Civ>
@@ -73,10 +73,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>20</Hack>
-        <Pierce>22</Pierce>
-        <Crush>14</Crush>
-        <Fire>14</Fire>
+        <Hack>22</Hack>
+        <Pierce>24</Pierce>
+        <Crush>16</Crush>
+        <Fire>16</Fire>
         <Poison>0</Poison>
       </Damage>
     </Entity>
