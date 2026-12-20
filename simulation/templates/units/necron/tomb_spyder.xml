@@ -117,6 +117,13 @@
     <Range>40</Range>
   </Detector>
   <Veterancy/>
+  <Decay>
+    <Active>true</Active>
+    <SinkingAnim>false</SinkingAnim>
+    <DelayTime>1.5</DelayTime>
+    <SinkRate>0.4</SinkRate>
+    <SinkAccel>1.2</SinkAccel>
+  </Decay>
   <VisualActor>
     <Actor>units/w40k/necron/tomb_spyder.xml</Actor>
   </VisualActor>

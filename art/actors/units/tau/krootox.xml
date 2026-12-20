@@ -20,12 +20,12 @@
 		</variant>
 		<variant name="Walk">
 			<animations>
-				<animation file="creature/tau_krootox/walk.dae" name="Walk" speed="48"/>
+				<animation file="creature/tau_krootox/walk.dae" name="Walk" speed="24"/>
 			</animations>
 		</variant>
 		<variant name="Run">
 			<animations>
-				<animation file="creature/tau_krootox/walk.dae" name="Run" speed="48"/>
+				<animation file="creature/tau_krootox/walk.dae" name="Run" speed="24"/>
 			</animations>
 		</variant>
 		<variant name="attack_ranged">

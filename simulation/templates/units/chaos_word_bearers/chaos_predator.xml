@@ -68,6 +68,13 @@
     <Lifetime>10</Lifetime>
   </TrackMarks>
   <Veterancy/>
+  <Decay>
+    <Active>true</Active>
+    <SinkingAnim>false</SinkingAnim>
+    <DelayTime>1.5</DelayTime>
+    <SinkRate>0.4</SinkRate>
+    <SinkAccel>1.2</SinkAccel>
+  </Decay>
   <VisualActor>
     <Actor>vehicle/legions/word_bearers/chaos_predator.xml</Actor>
   </VisualActor>

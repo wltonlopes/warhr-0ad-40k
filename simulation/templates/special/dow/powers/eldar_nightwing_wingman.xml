@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Ala de nightwing: só visual; quem o posiciona e remove é o ReconDrone do líder. -->
+<Entity parent="special/actor">
+  <Ownership/>
+  <Position>
+    <Floating>true</Floating>
+    <TurnRate>1</TurnRate>
+  </Position>
+  <Visibility>
+    <RetainInFog>false</RetainInFog>
+  </Visibility>
+  <VisualActor>
+    <Actor>vehicle/eldar/nightwing.xml</Actor>
+  </VisualActor>
+</Entity>

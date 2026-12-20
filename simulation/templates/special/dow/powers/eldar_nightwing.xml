@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Eldar: Dois caças Nightwing saem do Portal de Apoio e circulam veloz sobre o ponto escolhido por 50 s: lanças brilhantes contra aeronaves e catapultas shuriken no chão. Depois voltam. -->
+<Entity parent="special/actor">
+  <Identity>
+    <Civ>eldar</Civ>
+    <GenericName>Patrulha aérea</GenericName>
+    <Icon>units/global/mustang.png</Icon>
+    <Undeletable>true</Undeletable>
+  </Identity>
+  <Ownership/>
+  <Position>
+    <Floating>true</Floating>
+    <TurnRate>1</TurnRate>
+  </Position>
+  <ReconDrone>
+    <Speed>55</Speed>
+    <FlightAltitude>26</FlightAltitude>
+    <OrbitRadius>45</OrbitRadius>
+    <Duration>50</Duration>
+    <MissionType>air_patrol</MissionType>
+    <ReturnToBase/>
+    <Wingman>special/dow/powers/eldar_nightwing_wingman</Wingman>
+    <Patrol>
+      <Range>90</Range>
+      <Interval>1800</Interval>
+      <AirDamage>190</AirDamage>
+      <GroundDamage>50</GroundDamage>
+      <GroundSplashDamage>15</GroundSplashDamage>
+      <GroundSplashRange>4</GroundSplashRange>
+      <ProjectileActor>props/units/weapons/ammo/sam_interceptor.xml</ProjectileActor>
+      <ProjectileSpeed>200</ProjectileSpeed>
+      <ImpactActor>props/units/weapons/ammo/cannon_impact.xml</ImpactActor>
+      <LaunchSound>attack/siege/ballist_attack.xml</LaunchSound>
+      <ImpactSound>attack/impact/siegeprojectilehit.xml</ImpactSound>
+    </Patrol>
+  </ReconDrone>
+  <Visibility>
+    <RetainInFog>false</RetainInFog>
+  </Visibility>
+  <Vision>
+    <Range>110</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>vehicle/eldar/nightwing.xml</Actor>
+  </VisualActor>
+  <AirEvasion>
+    <Hits>2</Hits>
+    <Flares>3</Flares>
+    <FlareChance>0.50</FlareChance>
+  </AirEvasion>
+</Entity>

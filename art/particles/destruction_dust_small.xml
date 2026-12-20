@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- warhr-0ad-40k: versão mais leve da partícula do 0 A.D. (poeira 50/s por 3-8 s → 20/s por 1-2,5 s). Fica presa nos
+     destroços enquanto eles existem; menor e mais curta para não tapar a batalha. -->
+<particles>
+
+    <texture>art/textures/particles/dust_256a.png</texture>
+    <blend mode="over"/>
+
+    <constant name="emissionrate" value="20"/>
+    <uniform name="lifetime" min="1.2" max="2.5"/>
+
+    <uniform name="position.x" min="-4.0" max="4.0"/>
+    <uniform name="position.z" min="-4.0" max="4.0"/>
+    <constant name="position.y" value="2.0"/>
+
+    <uniform name="angle" min="-3.14" max="3.14"/>
+
+    <uniform name="velocity.x" min="-1.5" max="1.5"/>
+    <uniform name="velocity.y" min="2.0" max="3.0"/>
+    <uniform name="velocity.z" min="-1.5" max="1.5"/>
+    <uniform name="velocity.angle" min="-1.5" max="1.5"/>
+
+    <uniform name="size" min="3.0" max="6.0"/>
+
+    <force y="-0.3"/>
+
+</particles>

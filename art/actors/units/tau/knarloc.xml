@@ -20,12 +20,12 @@
 		</variant>
 		<variant name="Walk">
 			<animations>
-				<animation file="creature/tau_knarloc/walk.dae" name="Walk" speed="45"/>
+				<animation file="creature/tau_knarloc/walk.dae" name="Walk" speed="23"/>
 			</animations>
 		</variant>
 		<variant name="Run">
 			<animations>
-				<animation file="creature/tau_knarloc/walk.dae" name="Run" speed="45"/>
+				<animation file="creature/tau_knarloc/walk.dae" name="Run" speed="23"/>
 			</animations>
 		</variant>
 		<variant name="attack_melee">

@@ -94,14 +94,14 @@ def J(preset, style, nozzle):
 	return dict(preset=preset, style=style, nozzle=nozzle)
 
 
-def S(name, desc, members, start, cost, reinforce, at="barracks", tier=1, time=25, profile="assault", leader=None, hq_only=False):
+def S(name, desc, members, start, cost, reinforce, at="barracks", tier=1, time=25, profile="assault", leader=None, hq_only=False, spacing=None):
 	"""Esquadrão: members = [(unidade, máximo)]; o líder é o primeiro soldado
 	(ou leader). start = soldados ao nascer (contando o líder).
 	cost = (requisição, energia) do esquadrão inicial; reinforce = custo de
 	cada reforço (as vagas de arma especial custam o dobro).
 	at="hq" também põe o esquadrão na caserna, salvo hq_only=True."""
 	return dict(name=name, desc=desc, members=members, start=start, cost=cost, reinforce=reinforce, at=at, tier=tier,
-		time=time, profile=profile, leader=leader or members[0][0], hq_only=hq_only)
+		time=time, profile=profile, leader=leader or members[0][0], hq_only=hq_only, spacing=spacing)
 
 
 def V(unit, cost, at="stable", tier=2, pop=4, time=40, garrison=0):
@@ -186,7 +186,7 @@ FACTIONS["imperial"] = dict(
 			R("Canhão pesado", 100, 4500, ammo="cannon", snd="cannon", splash=(6, {"Crush": 35}), vs=AT, minr=10, Pierce=40, Crush=80),
 			kind="walker"),
 	),
-	turret_vehicles=["vehicle_chimera", "vehicle_leman_russ", "vehicle_basilisk"], aircraft=["aircraft_valkyrie", "aircraft_thunderbolt"],
+	turret_vehicles=["vehicle_chimera", "vehicle_leman_russ", "vehicle_basilisk"], aircraft=["aircraft_valkyrie"],
 	squads=dict(
 		squad_guardsmen=S("Pelotão de Guardas de Cádia", "Guardas de Cádia com fuzil laser. Cresce até dez; o lança-granadas é a arma especial.",
 			[("cadian", 8), ("cadian_gl", 2)], 5, (180, 0), (20, 0), profile="assault"),
@@ -203,19 +203,32 @@ FACTIONS["imperial"] = dict(
 		heavy_knight=V("heavy_knight", (420, 220), at="arsenal", tier=3, pop=6)),
 	# Como no Dawn of War: o Comando Mecanizado faz os leves (Sentinela,
 	# Chimera, Valkyrie) e o Comando Padrão Marte os blindados pesados.
-	vehicle_at=dict(vehicle_leman_russ="arsenal", vehicle_basilisk="arsenal", aircraft_thunderbolt="arsenal"),
+	vehicle_at=dict(vehicle_leman_russ="arsenal", vehicle_basilisk="arsenal"),
 	heroes=dict(commissar=dict(cost=(250, 50), at="barracks", tier=1)),
 	# Sem Bastião: o Cavaleiro sai do Comando Padrão Marte, a estrutura de nível.
 	relic=dict(knight=V("knight", (900, 600), at="arsenal", tier=3, pop=12, time=90)),
+	# Caças e bombardeiros: não são treinados, são botões de ataque especial no
+	# prédio que os treinava (gen_dow.air_strikes; o avião passa e volta).
+	air_strikes=[
+		dict(key="thunderbolt", at="arsenal", actor="vehicle/imperial/thunderbolt.xml", cooldown=150, tech="phase_city", mission="air_patrol",
+			name="Patrulha de Thunderbolts", speed=55, altitude=26, orbit=45, rng=90, patrol={'duration': 45, 'interval': 2200, 'air': 170, 'ground': 60, 'splash': 22, 'splash_range': 5, 'projectile': 'props/units/weapons/ammo/tracer_cannon.xml'},
+			tip="Dois caças Thunderbolt decolam do Comando Padrão Marte, circulam sobre o ponto escolhido por 45 s abatendo aeronaves e metralhando veículos e tropas com autocanhões, e voltam para pousar."),
+		dict(key="marauder", at="arsenal", actor="vehicle/imperial/marauder.xml", cooldown=240, tech="phase_city",
+			name="Bombardeio do Marauder", bombs=22, length=110, speed=38, altitude=34, radius=9, bomb="props/units/weapons/frag_grenade.xml",
+			damage={"Crush": 120, "Fire": 40},
+			tip="Um bombardeiro pesado Marauder cruza o campo devagar e despeja um tapete longo de bombas: arrasa infantaria em massa e bases. Fere também quem for seu."),
+	],
 	builder="engineer",
 	powers=dict(barracks=[("drop_pod", 150, "special/imperial/drop_pod", "Cápsula de Desembarque",
 		"Uma cápsula cai no ponto escolhido, esmaga quem estiver embaixo e libera um pelotão.", ["squad_guardsmen", "squad_krieg"])],
 		armory=[("special_1", 150, "special/dow/powers/imperial_artillery", "Bombardeio de Artilharia",
 		"O Controle Tático manda as coordenadas para as baterias Basilisk fora do mapa: uma barragem de obuses cai em arco sobre a área. Fere também quem for seu.",
 		None, "orbital_saturation", "artillery")],
-		stable=[("special_1", 140, "special/dow/powers/imperial_valkyrie", "Ataque de Valquírias",
-		"Uma Valkyrie vem da direção do Comando Mecanizado e passa rasante sobre o alvo disparando uma salva de foguetes ao longo da linha.",
-		None, "strategic_bomber", "valkyrie", 12, 70)],
+		# Valkyrie: ataque de precisão (poucos foguetes fortes num trecho curto);
+		# o tapete de bombas é o do Marauder (air_strikes).
+		stable=[("special_1", 120, "special/dow/powers/imperial_valkyrie", "Ataque de Precisão da Valkyrie",
+		"Uma Valkyrie vem da direção do Comando Mecanizado e dispara uma salva curta de foguetes pesados exatamente sobre o alvo: ótimo contra blindados e estruturas isoladas.",
+		None, "strategic_bomber", "valkyrie", 4, 14)],
 		arsenal=[("orbital_laser", 240, "special/orbital_laser", "Bombardeio Orbital",
 		"Uma nave da frota imperial dispara sua lança contra o ponto escolhido.", None)]),
 	names=dict(hq="Comando de Campo", barracks="Comando de Infantaria", generator="Gerador de Plasma",
@@ -237,8 +250,8 @@ FACTIONS["imperial"] = dict(
 		armory="Controle Tático: arma e treina a infantaria avançada; pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2.",
 		generator="Gerador de Plasma: 1,5 de Energia por segundo (a Guarda não tem gerador avançado). Limite de 4, mais 2 por Quartel-General.",
 		turret="Torre de Bólter Pesado: a única defesa fixa da Guarda; barata, segura a infantaria. Contra blindados, use os Leman Russ e os lança-granadas.",
-		stable="Comando Mecanizado: treina os Cavaleiros da Morte de Krieg e os veículos leves: Sentinela, Chimera e Valkyrie.",
-		arsenal="Comando Padrão Marte (Nível 2): forja dos blindados pesados; treina o Leman Russ, a Armadura Pesada e o Cavaleiro Imperial (Nível 3). Exigido pelo Nível 3; libera o Bombardeio Orbital."),
+		stable="Comando Mecanizado: treina os Cavaleiros da Morte de Krieg e os veículos leves: Sentinela, Chimera e Valkyrie. Poder (Nível 2): Ataque de Precisão da Valkyrie.",
+		arsenal="Comando Padrão Marte (Nível 2): forja dos blindados pesados; treina o Leman Russ, a Armadura Pesada e o Cavaleiro Imperial (Nível 3). Exigido pelo Nível 3; libera o Bombardeio Orbital, a Patrulha de Thunderbolts e o Bombardeio do Marauder."),
 	tint=None,
 )
 
@@ -422,12 +435,12 @@ FACTIONS["orks"] = dict(
 		squigoth=V("squigoth", (450, 220), tier=3, pop=8, time=55)),
 	heroes=dict(warboss=dict(cost=(320, 40), at="hq", tier=1), mad_doc=dict(cost=(220, 60), at="barracks", tier=2)),
 	# Aeronave própria (gen_civs.aircraft): weapon = (args de ranged, munição de gen_civs, kwargs).
-	own_aircraft=dict(aircraft_fighta_bommer=dict(model="fighta_bommer", generic="Caça-Bombardeiro", specific="Fighta-Bommer",
-		comment="Fighta-Bommer: caça-bombardeiro Ork (modelo Tripo do usuário). Big shootas e rokkits.",
-		tooltip="Caça-bombardeiro Ork (Nível 3): rápido, barulhento, metralha e despeja rokkits em quem estiver embaixo.",
-		cost=(200, 350, 5, 45), hp=700, phase="phase_city", at="stable",
-		weapon=(("Big shootas e rokkits", 22, 30, 70, 1100, "Human Vehicle"), "ROCKET", dict(splash=(4, 6, 14))))),
 	relic=dict(),
+	air_strikes=[
+		dict(key="fighta_bommer_strafe", at="stable", actor="vehicle/orks/fighta_bommer.xml", cooldown=170, tech="phase_city", mission="air_patrol",
+			name="Patrulha de Fighta-Bommerz", speed=55, altitude=26, orbit=45, rng=90, patrol={'duration': 40, 'interval': 2000, 'air': 130, 'ground': 55, 'splash': 30, 'splash_range': 6, 'projectile': 'props/units/weapons/ammo/sam_interceptor.xml'},
+			tip="Dois Fighta-Bommerz decolam da Oficina do Mek, rodam sobre o ponto escolhido por 40 s metralhando com big shootas e rokkits tudo o que se mexe, e voltam (se der)."),
+	],
 	builder="grot",
 	# Os Gretchins vêm em esquadrões de três (pedido do usuário): somados,
 	# constroem e atiram como o Gretchin avulso de antes (gen_dow).
@@ -530,14 +543,14 @@ FACTIONS["eldar"] = dict(
 	vehicles=dict(brightlance_grav=V("brightlance_grav", (150, 80), tier=1, pop=3, time=25),
 		falcon=V("falcon", (340, 240), tier=2, pop=5), wraithlord=V("wraithlord", (420, 280), tier=3, pop=7)),
 	# Aeronave própria (modelo Tripo do usuário, nightwing.zip).
-	own_aircraft=dict(aircraft_nightwing=dict(model="nightwing", generic="Caça", specific="Nightwing",
-		comment="Nightwing: caça interceptador Eldar (modelo Tripo do usuário). Catapultas shuriken e lanças brilhantes.",
-		tooltip="Caça Eldar (Nível 3): o mais rápido dos céus; catapultas shuriken contra infantaria e lanças brilhantes contra blindados.",
-		cost=(220, 320, 5, 45), hp=650, phase="phase_city", at="stable",
-		weapon=(("Catapultas shuriken e lanças brilhantes", 26, 34, 75, 900, "Human Vehicle"), "ROCKET", dict(splash=(3, 8, 12))))),
 	heroes=dict(autarch=dict(cost=(320, 80), at="barracks", tier=1), farseer=dict(cost=(360, 160), at="armory", tier=2),
 		avatar=dict(cost=(800, 600), at="arsenal", tier=3)),
 	relic=dict(),
+	air_strikes=[
+		dict(key="nightwing", at="stable", actor="vehicle/eldar/nightwing.xml", cooldown=150, tech="phase_city", mission="air_patrol",
+			name="Patrulha de Nightwings", speed=55, altitude=26, orbit=45, rng=90, patrol={'duration': 50, 'interval': 1800, 'air': 190, 'ground': 50, 'splash': 15, 'splash_range': 4, 'projectile': 'props/units/weapons/ammo/sam_interceptor.xml'},
+			tip="Dois caças Nightwing saem do Portal de Apoio e circulam veloz sobre o ponto escolhido por 50 s: lanças brilhantes contra aeronaves e catapultas shuriken no chão. Depois voltam."),
+	],
 	builder="bonesinger",
 	powers=dict(barracks=[("tunnel", 150, "special/dow/webway_exit", "Portal da Teia",
 		"Um portal da Teia se abre no ponto escolhido e dele sai uma hoste.", ["squad_guardians", "squad_avengers", "squad_banshees"])],
@@ -566,7 +579,7 @@ FACTIONS["eldar"] = dict(
 		generator="Gerador de Plasma: 1 de Energia por segundo. Limite de 4, mais 2 por Assembleia da Teia.",
 		thermo="Gerador Termoplasma: 3 de Energia por segundo. Limite de 2.",
 		armory="Santuário das Almas: guarda as pedras-espírito; pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2.",
-		stable="Portal de Apoio: os veículos e constructos espectrais chegam por aqui: a plataforma de lança brilhante, o Falcon, o Senhor Espectral e o Nightwing.",
+		stable="Portal de Apoio: os veículos e constructos espectrais chegam por aqui: a plataforma de lança brilhante, o Falcon e o Senhor Espectral. Poder (Nível 3): Patrulha de Nightwings.",
 		arsenal="Portal da Teia: arco de osso-espectral ligado à Teia; o mundo-nave se mobiliza para a guerra. Exigido pelo Nível 3; libera a Tempestade Eldritch.",
 		turret="Plataforma de Apoio: plataforma antigravitacional com arma pesada contra infantaria."),
 	tint=None,
@@ -681,7 +694,7 @@ FACTIONS["chaos"] = dict(
 			desc="Corre atirando com a pistola bolt e chega no machado-serra.", charge=(1000, 8)),
 		# Lote do Caos (modelos Tripo do usuário): Possuídos, Horrores, Obliteradores
 		# (no lugar dos Exterminadores do Caos), Senhor, Feiticeiro, Devorador de Sangue,
-		# Príncipe-Demônio alado, Profanador, Predator, Rhino e Hell Talon.
+		# Príncipe-Demônio alado, Profanador, Predator, Rhino (o Hell Talon é poder do Fosso).
 		possessed=U("Possuído", "units/w40k/chaos/possessed.xml", "units/chaos/chaos_possessed_t.png", 620, A_MARINE, 13.0, None,
 			M("Garras mutantes", 850, Hack=50, Pierce=10), desc="Fuzileiro tomado por um demônio: rápido e brutal no corpo a corpo.", regen=2),
 		horror=U("Horror Rosa", "units/w40k/chaos/horror.xml", "units/chaos/chaos_horror_t.png", 200, A_LIGHT, 10.0,
@@ -737,12 +750,12 @@ FACTIONS["chaos"] = dict(
 	heroes=dict(lord=dict(cost=(300, 60), at="hq", tier=1), sorcerer=dict(cost=(280, 100), at="barracks", tier=2),
 		daemon_prince=dict(cost=(700, 500), at="arsenal", tier=3)),
 	# Aeronave própria (modelo Tripo do usuário, hell_talon.zip).
-	own_aircraft=dict(aircraft_hell_talon=dict(model="hell_talon", generic="Caça", specific="Hell Talon",
-		comment="Hell Talon: caça-bombardeiro do Caos (modelo Tripo do usuário). Autocanhões e bombas infernais.",
-		tooltip="Caça do Caos (Nível 3): metralha a infantaria e despeja bombas infernais nos blindados.",
-		cost=(220, 330, 5, 45), hp=700, phase="phase_city", at="stable",
-		weapon=(("Autocanhões e bombas infernais", 24, 32, 70, 1000, "Human Vehicle"), "ROCKET", dict(splash=(4, 8, 14))))),
 	relic=dict(bloodthirster=V("bloodthirster", (900, 650), at="fortress", tier=3, pop=12, time=90)),
+	air_strikes=[
+		dict(key="hell_talon", at="stable", actor="vehicle/chaos/hell_talon.xml", cooldown=170, tech="phase_city", mission="air_patrol",
+			name="Patrulha de Hell Talons", speed=55, altitude=26, orbit=45, rng=90, patrol={'duration': 45, 'interval': 2400, 'air': 150, 'ground': 70, 'splash': 35, 'splash_range': 6, 'projectile': 'props/units/weapons/ammo/tracer_cannon.xml'},
+			tip="Dois Hell Talons decolam do Fosso Mecânico, circulam sobre o ponto escolhido por 45 s com autocanhões e bombas infernais, e voltam."),
+	],
 	builder="heretic",
 	powers=dict(arsenal=[("sandstorm", 230, "special/dow/powers/chaos_warp_storm", "Tempestade Disforme",
 		"A Disformidade transborda no ponto escolhido: uma tempestade púrpura vai à deriva, e os raios profanos só atingem os inimigos.", None, None, "warp_storm")],
@@ -763,7 +776,7 @@ FACTIONS["chaos"] = dict(
 		thermo="chaos_reator_level_02", armory="chaos_armory", stable="chaos_mechanical_pit", arsenal="chaos_sacrificial_cicle",
 		turret="chaos_chaos_bolter_tower", fortress="chaos_daemon_pit_portal", listening_post="chaos_listerning_tower"),
 	tooltips=dict(
-		stable="Fosso Mecânico: forja dos veículos e máquinas demoníacas: Rhino, Helbrute, Predator, Profanador e o Hell Talon.",
+		stable="Fosso Mecânico: forja dos veículos e máquinas demoníacas: Rhino, Helbrute, Predator e Profanador. Poder (Nível 3): Patrulha de Hell Talons.",
 		arsenal="Círculo Sacrificial (Nível 2): sangue derramado para os Deuses Sombrios. Exigido pelo Nível 3; treina o Príncipe-Demônio e libera a Tempestade Disforme.",
 		fortress="Fosso dos Demônios (Nível 3): um portal para a Disformidade. Invoca o Devorador de Sangue.",
 		turret="Torre de Bólter Profano: o bólter pesado gira sobre a base e segue os inimigos. Segura a infantaria."),
@@ -929,9 +942,9 @@ FACTIONS["tau"] = dict(
 		squad_breachers=S("Rompedores Blindados", "Infantaria pesada de abordagem.", [("breacher", 6)], 3, (320, 120), (70, 25), tier=2,
 			profile="defense"),
 		squad_knarloc=S("Cavaleiros Knarloc", "Kroot montados em Knarlocs: carga rápida, bicos e garras. Cresce até cinco.",
-			[("knarloc", 5)], 3, (260, 40), (60, 10), at="auxiliary", tier=1, profile="assault"),
+			[("knarloc", 5)], 3, (260, 40), (60, 10), at="auxiliary", tier=1, profile="assault", spacing=11.0),
 		squad_krootox=S("Krootox", "Bestas de carga com o canhão kroot: artilharia leve que também briga de perto. Cresce até três.",
-			[("krootox", 3)], 2, (320, 120), (120, 40), at="auxiliary", tier=2, profile="defense"),
+			[("krootox", 3)], 2, (320, 120), (120, 40), at="auxiliary", tier=2, profile="defense", spacing=13.0),
 		squad_drones=S("Esquadrão de Drones", "Drones de ataque com carabinas de pulso gêmeas: batedores rápidos que flanqueiam a infantaria.",
 			[("attack_drone", 6)], 3, (180, 60), (40, 12), at="stable", tier=1, profile="skirmisher"),
 	),
@@ -940,12 +953,12 @@ FACTIONS["tau"] = dict(
 		devilfish=V("devilfish", (280, 140), tier=2, pop=4, garrison=10), skyray=V("skyray", (360, 260), tier=2, pop=5),
 		harbinger=V("harbinger", (500, 360), tier=3, pop=8, time=55), hammerhead=V("hammerhead", (420, 320), tier=3, pop=6, time=50)),
 	heroes=dict(commander=dict(cost=(300, 60), at="barracks", tier=1)),
-	own_aircraft=dict(aircraft_barracuda=dict(model="barracuda", generic="Caça", specific="Barracuda",
-		comment="Barracuda: caça de superioridade aérea da Casta do Ar (modelo Tripo do usuário). Canhão de íons e mísseis buscadores.",
-		tooltip="Caça Tau (Nível 3): canhão de íons contra blindados e mísseis buscadores; o alcance mais longo dos céus.",
-		cost=(220, 340, 5, 45), hp=650, phase="phase_city", at="stable",
-		weapon=(("Canhão de íons e mísseis buscadores", 24, 34, 90, 1000, "Vehicle Human"), "ROCKET", dict(splash=(3, 8, 14))))),
 	relic=dict(shaso=V("shaso", (900, 650), at="fortress", tier=3, pop=12, time=90)),
+	air_strikes=[
+		dict(key="barracuda", at="stable", actor="vehicle/tau/barracuda.xml", cooldown=150, tech="phase_city", mission="air_patrol",
+			name="Patrulha de Barracudas", speed=55, altitude=26, orbit=45, rng=90, patrol={'duration': 50, 'interval': 2200, 'air': 200, 'ground': 65, 'splash': 15, 'splash_range': 4, 'projectile': 'props/units/weapons/ammo/sam_interceptor.xml'},
+			tip="Dois caças Barracuda decolam do Farol de Veículos e circulam sobre o ponto escolhido por 50 s: canhão de íons e mísseis buscadores, primeiro nas aeronaves, depois no chão. Voltam para pousar."),
+	],
 	builder="drone",
 	powers=dict(arsenal=[("orbital_laser", 240, "special/orbital_laser", "Golpe Mont'ka",
 		"Uma nave da Casta do Ar dispara contra o ponto escolhido.", None)],
@@ -975,7 +988,7 @@ FACTIONS["tau"] = dict(
 		generator="Gerador de Plasma: 1 de Energia por segundo. Limite de 4, mais 2 por Quadro.",
 		thermo="Gerador Termoplasma: 3 de Energia por segundo. Limite de 2.",
 		armory="Caminho da Iluminação: pesquisa as melhorias da Casta da Terra. Exigido pelo Nível 2.",
-		stable="Farol de Veículos: o Esquadrão de Drones; a Manta desce o Devilfish, o Skyray e o Crisis XV8 (Nível 2), o Broadside, o Tanque Andador, o Hammerhead, o Drone Harbinger e o caça Barracuda (Nível 3).",
+		stable="Farol de Veículos: o Esquadrão de Drones; a Manta desce o Devilfish, o Skyray e o Crisis XV8 (Nível 2), o Broadside, o Tanque Andador, o Hammerhead e o Drone Harbinger (Nível 3). Poder (Nível 3): Patrulha de Barracudas.",
 		arsenal="Posto de Comando Mont'ka: doutrina do golpe mortal. Exigido pelo Nível 3; libera o Golpe Mont'ka.",
 		turret="Posto de Comando Kauyon: doutrina da emboscada paciente; armas de pulso seguram a infantaria que chega perto.",
 		fortress="Centro de Coalizão (Nível 3): reúne as castas e treina o Shas'O."),

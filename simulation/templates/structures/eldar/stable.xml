@@ -30,7 +30,7 @@
     <Civ>eldar</Civ>
     <GenericName>Portal de Apoio</GenericName>
     <SpecificName>Eldar</SpecificName>
-    <Tooltip>Portal de Apoio: os veículos e constructos espectrais chegam por aqui: a plataforma de lança brilhante, o Falcon, o Senhor Espectral e o Nightwing.</Tooltip>
+    <Tooltip>Portal de Apoio: os veículos e constructos espectrais chegam por aqui: a plataforma de lança brilhante, o Falcon e o Senhor Espectral. Poder (Nível 3): Patrulha de Nightwings. Poder especial (Nível 2): Patrulha de Nightwings.</Tooltip>
     <Icon>structures/eldar/eldar_support_portal.png</Icon>
     <Classes datatype="tokens">DowSummoned DowStable</Classes>
     <Requirements disable=""/>
@@ -49,12 +49,22 @@
       units/eldar/brightlance_grav
       units/eldar/falcon
       units/eldar/wraithlord
-      units/eldar/aircraft_nightwing
     </Entities>
   </Trainer>
   <Population>
     <Bonus>10</Bonus>
   </Population>
+  <AirSupportProvider>
+    <special_1>
+      <Cooldown>150</Cooldown>
+      <Template>special/dow/powers/eldar_nightwing</Template>
+      <Mission>air_patrol</Mission>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Icon>special/eldar_nightwing.png</Icon>
+      <Name>Patrulha de Nightwings</Name>
+      <Tooltip>Dois caças Nightwing saem do Portal de Apoio e circulam veloz sobre o ponto escolhido por 50 s: lanças brilhantes contra aeronaves e catapultas shuriken no chão. Depois voltam.</Tooltip>
+    </special_1>
+  </AirSupportProvider>
   <StatusBars>
     <HeightOffset>17.1</HeightOffset>
   </StatusBars>

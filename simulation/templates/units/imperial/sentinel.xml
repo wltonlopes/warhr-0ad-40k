@@ -78,6 +78,10 @@
   <Vision>
     <Range>100</Range>
   </Vision>
+  <Footprint replace="">
+    <Square width="6.0" depth="7.0"/>
+    <Height>15.0</Height>
+  </Footprint>
   <Repairable>
     <RepairTimeRatio>4.0</RepairTimeRatio>
   </Repairable>

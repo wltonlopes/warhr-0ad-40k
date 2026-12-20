@@ -20,7 +20,7 @@
 		</variant>
 		<variant name="Walk">
 			<animations>
-				<animation file="creature/imperial_sentinel_walker/walk.dae" name="Walk" speed="38"/>
+				<animation file="creature/imperial_sentinel_walker/walk.dae" name="Walk" speed="19"/>
 			</animations>
 			<props>
 				<prop actor="particle/dust_cav.xml" attachpoint="root"/>
@@ -28,7 +28,7 @@
 		</variant>
 		<variant name="Run">
 			<animations>
-				<animation file="creature/imperial_sentinel_walker/walk.dae" name="Run" speed="38"/>
+				<animation file="creature/imperial_sentinel_walker/walk.dae" name="Run" speed="19"/>
 			</animations>
 			<props>
 				<prop actor="particle/dust_cav.xml" attachpoint="root"/>

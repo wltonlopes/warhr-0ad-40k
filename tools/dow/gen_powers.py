@@ -311,6 +311,7 @@ def gen_scrap():
 CIV_TINT = {"imperial": (0.55, 0.62, 0.38), "marines": (0.25, 0.45, 0.95), "orks": (0.45, 0.75, 0.2), "eldar": (0.3, 0.8, 1.0),
 	"dark_eldar": (0.65, 0.3, 0.85), "chaos": (0.95, 0.2, 0.15), "necron": (0.2, 1.0, 0.4), "tau": (0.95, 0.65, 0.25)}
 BASE_ICON = {"orbital_saturation": "orbital.png", "orbital_laser": "orbital.png", "strategic_bomber": "strategic_bomber.png",
+	"air_patrol": "strategic_bomber.png",
 	"sandstorm": "sandstorm.png"}
 
 
@@ -361,6 +362,38 @@ def bomber(civ, key, comment, actor, speed, altitude, damage, radius, bomb, impa
 		"    <Speed>%s</Speed>\n    <FlightAltitude>%s</FlightAltitude>\n    <Bomb>\n      <Damage replace=\"\">\n%s      </Damage>\n"
 		"      <Radius>%s</Radius>\n      <ActorName>%s</ActorName>\n      <ImpactActorName>%s</ImpactActorName>\n    </Bomb>\n  </StrategicBomber>\n"
 		"  <VisualActor>\n    <Actor>%s</Actor>\n  </VisualActor>\n</Entity>\n" % (comment, civ, speed, altitude, dmg, radius, bomb, impact, actor))
+
+
+def patrol(civ, key, comment, actor, speed, altitude, orbit, duration, rng, interval, air, ground, splash, splash_range,
+		projectile, impact="props/units/weapons/ammo/cannon_impact.xml", hits=2, flares=3, wingman=True,
+		sound="attack/siege/ballist_attack.xml"):
+	"""Caças em patrulha (missão air_patrol, simulation/components/ReconDrone.js,
+	como no Modern Wars): decolam do prédio, orbitam o ponto por `duration` s
+	atacando a cada `interval` ms o que estiver a até `rng` m (aeronaves
+	primeiro, depois veículos e tropas) e voltam para pousar no prédio."""
+	base = "special/dow/powers/%s_%s" % (civ, key)
+	wing = ""
+	if wingman:
+		wing = "    <Wingman>%s_wingman</Wingman>\n" % base
+		write("simulation/templates/%s_wingman.xml" % base, '<?xml version="1.0" encoding="utf-8"?>\n' + HEADER +
+			"<!-- Ala de %s: só visual; quem o posiciona e remove é o ReconDrone do líder. -->\n<Entity parent=\"special/actor\">\n"
+			"  <Ownership/>\n  <Position>\n    <Floating>true</Floating>\n    <TurnRate>1</TurnRate>\n  </Position>\n"
+			"  <Visibility>\n    <RetainInFog>false</RetainInFog>\n  </Visibility>\n  <VisualActor>\n    <Actor>%s</Actor>\n  </VisualActor>\n</Entity>\n"
+			% (key, actor))
+	write("simulation/templates/%s.xml" % base, '<?xml version="1.0" encoding="utf-8"?>\n' + HEADER +
+		"<!-- %s -->\n<Entity parent=\"special/actor\">\n  <Identity>\n    <Civ>%s</Civ>\n    <GenericName>Patrulha aérea</GenericName>\n"
+		"    <Icon>units/global/mustang.png</Icon>\n    <Undeletable>true</Undeletable>\n  </Identity>\n  <Ownership/>\n"
+		"  <Position>\n    <Floating>true</Floating>\n    <TurnRate>1</TurnRate>\n  </Position>\n  <ReconDrone>\n"
+		"    <Speed>%s</Speed>\n    <FlightAltitude>%s</FlightAltitude>\n    <OrbitRadius>%s</OrbitRadius>\n    <Duration>%s</Duration>\n"
+		"    <MissionType>air_patrol</MissionType>\n    <ReturnToBase/>\n%s    <Patrol>\n      <Range>%s</Range>\n      <Interval>%d</Interval>\n"
+		"      <AirDamage>%s</AirDamage>\n      <GroundDamage>%s</GroundDamage>\n      <GroundSplashDamage>%s</GroundSplashDamage>\n"
+		"      <GroundSplashRange>%s</GroundSplashRange>\n      <ProjectileActor>%s</ProjectileActor>\n      <ProjectileSpeed>200</ProjectileSpeed>\n"
+		"      <ImpactActor>%s</ImpactActor>\n      <LaunchSound>%s</LaunchSound>\n      <ImpactSound>attack/impact/siegeprojectilehit.xml</ImpactSound>\n"
+		"    </Patrol>\n  </ReconDrone>\n  <Visibility>\n    <RetainInFog>false</RetainInFog>\n  </Visibility>\n"
+		"  <Vision>\n    <Range>%d</Range>\n  </Vision>\n  <VisualActor>\n    <Actor>%s</Actor>\n  </VisualActor>\n"
+		"  <AirEvasion>\n    <Hits>%d</Hits>\n    <Flares>%d</Flares>\n    <FlareChance>0.50</FlareChance>\n  </AirEvasion>\n</Entity>\n"
+		% (comment, civ, speed, altitude, orbit, duration, wing, rng, interval, air, ground, splash, splash_range, projectile, impact, sound,
+			rng + 20, actor, hits, flares))
 
 
 def storm(civ, key, comment, theme, name, **kw):

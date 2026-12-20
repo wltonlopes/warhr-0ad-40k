@@ -13,7 +13,7 @@
   <BattalionLeader>
     <Role>assault</Role>
     <Columns>3</Columns>
-    <Spacing>7.0</Spacing>
+    <Spacing>11.0</Spacing>
     <MemberTemplates>units/tau/member_knarloc:4</MemberTemplates>
     <InitialMembers>2</InitialMembers>
     <ReinforceAnywhere/>

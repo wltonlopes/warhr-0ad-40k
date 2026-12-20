@@ -30,7 +30,7 @@
     <Civ>imperial</Civ>
     <GenericName>Comando Mecanizado</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
-    <Tooltip>Comando Mecanizado: treina os Cavaleiros da Morte de Krieg e os veículos leves: Sentinela, Chimera e Valkyrie. Poder especial (Nível 2): Ataque de Valquírias.</Tooltip>
+    <Tooltip>Comando Mecanizado: treina os Cavaleiros da Morte de Krieg e os veículos leves: Sentinela, Chimera e Valkyrie. Poder (Nível 2): Ataque de Precisão da Valkyrie. Poder especial (Nível 2): Ataque de Precisão da Valkyrie.</Tooltip>
     <Icon>structures/imperial/imperial_mechanical_control.png</Icon>
     <Classes datatype="tokens">DowStable</Classes>
     <Requirements disable=""/>
@@ -59,15 +59,15 @@
   </Population>
   <AirSupportProvider>
     <special_1>
-      <Cooldown>140</Cooldown>
+      <Cooldown>120</Cooldown>
       <Template>special/dow/powers/imperial_valkyrie</Template>
       <Mission>strategic_bomber</Mission>
-      <BombCount>12</BombCount>
-      <BombingLength>70</BombingLength>
+      <BombCount>4</BombCount>
+      <BombingLength>14</BombingLength>
       <RequiredTechnology>phase_town</RequiredTechnology>
       <Icon>special/imperial_valkyrie.png</Icon>
-      <Name>Ataque de Valquírias</Name>
-      <Tooltip>Uma Valkyrie vem da direção do Comando Mecanizado e passa rasante sobre o alvo disparando uma salva de foguetes ao longo da linha.</Tooltip>
+      <Name>Ataque de Precisão da Valkyrie</Name>
+      <Tooltip>Uma Valkyrie vem da direção do Comando Mecanizado e dispara uma salva curta de foguetes pesados exatamente sobre o alvo: ótimo contra blindados e estruturas isoladas.</Tooltip>
     </special_1>
   </AirSupportProvider>
   <StatusBars>

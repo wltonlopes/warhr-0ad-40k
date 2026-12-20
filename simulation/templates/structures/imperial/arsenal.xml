@@ -30,7 +30,7 @@
     <Civ>imperial</Civ>
     <GenericName>Comando Padrão Marte</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
-    <Tooltip>Comando Padrão Marte (Nível 2): forja dos blindados pesados; treina o Leman Russ, a Armadura Pesada e o Cavaleiro Imperial (Nível 3). Exigido pelo Nível 3; libera o Bombardeio Orbital.</Tooltip>
+    <Tooltip>Comando Padrão Marte (Nível 2): forja dos blindados pesados; treina o Leman Russ, a Armadura Pesada e o Cavaleiro Imperial (Nível 3). Exigido pelo Nível 3; libera o Bombardeio Orbital, a Patrulha de Thunderbolts e o Bombardeio do Marauder.</Tooltip>
     <Icon>structures/imperial/imperial_mars_partner_command.png</Icon>
     <Classes datatype="tokens">DowTierBuilding DowArsenal</Classes>
     <Requirements>
@@ -57,7 +57,6 @@
       units/imperial/knight
       units/imperial/vehicle_leman_russ
       units/imperial/vehicle_basilisk
-      units/imperial/aircraft_thunderbolt
     </Entities>
   </Trainer>
   <Population>
@@ -71,6 +70,26 @@
       <Name>Bombardeio Orbital</Name>
       <Tooltip>Uma nave da frota imperial dispara sua lança contra o ponto escolhido.</Tooltip>
     </orbital_laser>
+    <special_1>
+      <Cooldown>150</Cooldown>
+      <Template>special/dow/powers/imperial_thunderbolt</Template>
+      <Mission>air_patrol</Mission>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Icon>special/imperial_thunderbolt.png</Icon>
+      <Name>Patrulha de Thunderbolts</Name>
+      <Tooltip>Dois caças Thunderbolt decolam do Comando Padrão Marte, circulam sobre o ponto escolhido por 45 s abatendo aeronaves e metralhando veículos e tropas com autocanhões, e voltam para pousar.</Tooltip>
+    </special_1>
+    <special_2>
+      <Cooldown>240</Cooldown>
+      <Template>special/dow/powers/imperial_marauder</Template>
+      <Mission>strategic_bomber</Mission>
+      <BombCount>22</BombCount>
+      <BombingLength>110</BombingLength>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Icon>special/imperial_marauder.png</Icon>
+      <Name>Bombardeio do Marauder</Name>
+      <Tooltip>Um bombardeiro pesado Marauder cruza o campo devagar e despeja um tapete longo de bombas: arrasa infantaria em massa e bases. Fere também quem for seu.</Tooltip>
+    </special_2>
   </AirSupportProvider>
   <StatusBars>
     <HeightOffset>21.6</HeightOffset>

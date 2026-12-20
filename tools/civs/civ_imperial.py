@@ -229,12 +229,6 @@ IMPERIAL = {
 			tooltip="Aeronave de assalto (fase 2): leva até 8 soldados, ataca com multilaser e foguetes.",
 			cost=(200, 450, 4, 45), hp=650, garrison=8, phase="phase_town",
 			attack=lambda: ranged("Multilaser e foguetes", 20, 30, 80, 1200, "Human Vehicle", splash=(4, 6, 15), **LAS_HEAVY)),
-		"aircraft_thunderbolt": dict(
-			model="thunderbolt", generic="Caça", specific="Thunderbolt",
-			comment="Thunderbolt: caça pesado da Marinha Imperial (modelo Tripo do usuário). Autocanhões e mísseis.",
-			tooltip="Caça da Marinha Imperial (fase 3): autocanhões contra infantaria e mísseis contra blindados e aeronaves. Rápido, sem transporte.",
-			cost=(220, 360, 5, 45), hp=700, phase="phase_city",
-			attack=lambda: ranged("Autocanhões e mísseis", 26, 34, 80, 1000, "Vehicle Human", splash=(3, 8, 14), **ROCKET)),
 	},
 	"specials": [
 		("drop_pod", "special/drop_pod", "Cápsula de Desembarque", "props/special/imperial_drop_pod.xml",
@@ -261,7 +255,6 @@ IMPERIAL = {
 		{"Template": "units/imperial/vehicle_leman_russ", "Category": "armor", "Cost": 300, "Max": 4},
 		{"Template": "units/imperial/aircraft_valkyrie", "Category": "air", "Cost": 260, "Max": 3},
 		{"Template": "units/imperial/vehicle_basilisk", "Category": "armor", "Cost": 280, "Max": 3},
-		{"Template": "units/imperial/aircraft_thunderbolt", "Category": "air", "Cost": 280, "Max": 3},
 	],
 	# Base dos prédios: (cor, juntas, veios ou None).
 	"plinth": ((150, 147, 140), (105, 102, 96), None),

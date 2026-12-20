@@ -22,6 +22,11 @@
  * abatida; aeronave ou helicóptero inimigo; tropa ou veículo no chão.
  * <Wingman> é um segundo caça, só visual, que voa em formação.
  *
+ * Volta à base (<ReturnToBase/>, caças do warhr): em vez de entrar e sair
+ * pela borda do mapa, decola do prédio que pediu o apoio, sobe até a altitude
+ * de voo, orbita o ponto atacando e, no fim do tempo (ou da munição), volta em
+ * linha reta ao prédio e desce para pousar nele.
+ *
  * Drone de ataque (poder "drone_strike"): a mesma patrulha com <GroundOnly>
  * (só alvos no chão) e <Shots> (os mísseis que leva): depois do último disparo
  * ele sai da órbita e vai embora, sem esperar o fim de <Duration>.
@@ -58,6 +63,9 @@ ReconDrone.prototype.Schema =
 				"<optional><element name='Shots' a:help='Leaves as soon as it has fired this many times (attack drones with a few missiles).'><data type='positiveInteger'/></element></optional>" +
 			"</interleave>" +
 		"</element>" +
+	"</optional>" +
+	"<optional>" +
+		"<element name='ReturnToBase' a:help='Takes off from the building that called it and lands back there, instead of entering and leaving by the map edge.'><empty/></element>" +
 	"</optional>" +
 	"<optional>" +
 		"<element name='Wingman' a:help='Template of a second, purely visual aircraft flying in formation.'><text/></element>" +
@@ -97,20 +105,37 @@ ReconDrone.prototype.StartMission = function(missionId, provider, target, direct
 	// chegada: o drone entra no círculo sem quebrar a rota.
 	const startAngle = Math.atan2(-dir.x, dir.z);
 	const orbitStart = { "x": target.x + radius * Math.cos(startAngle), "z": target.z + radius * Math.sin(startAngle) };
-	const back = { "x": -dir.x, "z": -dir.z };
-	const inbound = AirSupport.IsInsideMap(orbitStart, margin) ? AirSupport.DistanceToMapEdge(orbitStart, back, margin) : 0;
+	let back = { "x": -dir.x, "z": -dir.z };
+	let inbound = AirSupport.IsInsideMap(orbitStart, margin) ? AirSupport.DistanceToMapEdge(orbitStart, back, margin) : 0;
 	const orbit = speed * +this.template.Duration;
 
 	const endAngle = startAngle + orbit / radius;
 	const orbitEnd = { "x": target.x + radius * Math.cos(endAngle), "z": target.z + radius * Math.sin(endAngle) };
-	const exitDirection = { "x": -Math.sin(endAngle), "z": Math.cos(endAngle) };
-	const outbound = AirSupport.IsInsideMap(orbitEnd, margin) ? AirSupport.DistanceToMapEdge(orbitEnd, exitDirection, margin) : 0;
+	let exitDirection = { "x": -Math.sin(endAngle), "z": Math.cos(endAngle) };
+	let outbound = AirSupport.IsInsideMap(orbitEnd, margin) ? AirSupport.DistanceToMapEdge(orbitEnd, exitDirection, margin) : 0;
+
+	// Volta à base: decola do prédio e volta para ele.
+	const cmpBase = this.template.ReturnToBase !== undefined && Engine.QueryInterface(provider, IID_Position);
+	this.base = cmpBase && cmpBase.IsInWorld() ? cmpBase.GetPosition2D() : null;
+	let entry;
+	let inDir = dir;
+	if (this.base)
+	{
+		this.base = { "x": this.base.x, "z": this.base.y };
+		inbound = Math.hypot(orbitStart.x - this.base.x, orbitStart.z - this.base.z);
+		inDir = AirSupport.Normalize({ "x": orbitStart.x - this.base.x, "z": orbitStart.z - this.base.z });
+		entry = { "x": this.base.x, "z": this.base.z };
+		outbound = Math.hypot(this.base.x - orbitEnd.x, this.base.z - orbitEnd.z);
+		exitDirection = AirSupport.Normalize({ "x": this.base.x - orbitEnd.x, "z": this.base.z - orbitEnd.z });
+	}
+	else
+		entry = AirSupport.Offset(orbitStart, back, inbound);
 
 	this.route = {
 		"target": { "x": target.x, "z": target.z },
 		"radius": radius,
-		"entry": AirSupport.Offset(orbitStart, back, inbound),
-		"direction": dir,
+		"entry": entry,
+		"direction": inDir,
 		"startAngle": startAngle,
 		"orbitEnd": orbitEnd,
 		"exitDirection": exitDirection,
@@ -120,7 +145,7 @@ ReconDrone.prototype.StartMission = function(missionId, provider, target, direct
 	};
 
 	this.Place(0);
-	Engine.QueryInterface(this.entity, IID_Position).SetHeightOffset(+this.template.FlightAltitude);
+	Engine.QueryInterface(this.entity, IID_Position).SetHeightOffset(this.GetAltitude(0));
 
 	const cmpVisual = Engine.QueryInterface(this.entity, IID_Visual);
 	if (cmpVisual)
@@ -164,6 +189,20 @@ ReconDrone.prototype.GetRoutePoint = function(distance)
 	return { "x": point.x, "z": point.z, "heading": route.exitDirection };
 };
 
+/**
+ * Altura de voo: constante, ou, voltando à base, subindo depois da decolagem
+ * e descendo na aproximação para o pouso.
+ */
+ReconDrone.prototype.GetAltitude = function(distance)
+{
+	const altitude = +this.template.FlightAltitude;
+	if (!this.base || !this.route)
+		return altitude;
+	const ramp = altitude * 2.5;
+	const k = Math.min(distance, this.route.length - distance) / ramp;
+	return altitude * Math.max(0.12, Math.min(1, k));
+};
+
 ReconDrone.prototype.Place = function(distance)
 {
 	const point = this.GetRoutePoint(distance);
@@ -195,6 +234,8 @@ ReconDrone.prototype.PlaceWingman = function(distance)
 	}
 	else
 		cmpPosition.MoveTo(x, z);
+	if (this.base)
+		cmpPosition.SetHeightOffset(Math.max(1, this.GetAltitude(distance - this.WINGMAN_BEHIND) - 3));
 	cmpPosition.SetYRotation(Math.atan2(point.heading.x, point.heading.z));
 };
 
@@ -306,6 +347,12 @@ ReconDrone.prototype.LeaveNow = function()
 	const point = this.GetRoutePoint(this.travelled);
 	route.orbit = this.travelled - route.inbound;
 	route.orbitEnd = { "x": point.x, "z": point.z };
+	if (this.base)
+	{
+		route.exitDirection = AirSupport.Normalize({ "x": this.base.x - point.x, "z": this.base.z - point.z });
+		route.length = this.travelled + Math.hypot(this.base.x - point.x, this.base.z - point.z);
+		return;
+	}
 	route.exitDirection = point.heading;
 	const margin = Engine.QueryInterface(SYSTEM_ENTITY, IID_AirSupportManager).MAP_EDGE_MARGIN;
 	route.length = this.travelled + (AirSupport.IsInsideMap(point, margin) ? AirSupport.DistanceToMapEdge(point, point.heading, margin) : 0);
@@ -331,7 +378,7 @@ ReconDrone.prototype.GetWorldPosition = function(distance)
 {
 	const point = this.GetRoutePoint(distance);
 	const ground = Engine.QueryInterface(SYSTEM_ENTITY, IID_Terrain).GetGroundLevel(point.x, point.z);
-	return new Vector3D(point.x, ground + +this.template.FlightAltitude, point.z);
+	return new Vector3D(point.x, ground + this.GetAltitude(distance), point.z);
 };
 
 ReconDrone.prototype.GetTime = function()
@@ -357,6 +404,8 @@ ReconDrone.prototype.OnUpdate = function(msg)
 
 	this.travelled = Math.min(this.route.length, this.travelled + this.template.Speed * msg.turnLength);
 	const point = this.Place(this.travelled);
+	if (this.base)
+		Engine.QueryInterface(this.entity, IID_Position).SetHeightOffset(this.GetAltitude(this.travelled));
 	this.PlaceWingman(this.travelled);
 
 	if (this.template.Patrol && this.IsOnStation())

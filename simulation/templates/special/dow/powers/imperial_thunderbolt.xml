@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Guarda Imperial: Dois caças Thunderbolt decolam do Comando Padrão Marte, circulam sobre o ponto escolhido por 45 s abatendo aeronaves e metralhando veículos e tropas com autocanhões, e voltam para pousar. -->
+<Entity parent="special/actor">
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Patrulha aérea</GenericName>
+    <Icon>units/global/mustang.png</Icon>
+    <Undeletable>true</Undeletable>
+  </Identity>
+  <Ownership/>
+  <Position>
+    <Floating>true</Floating>
+    <TurnRate>1</TurnRate>
+  </Position>
+  <ReconDrone>
+    <Speed>55</Speed>
+    <FlightAltitude>26</FlightAltitude>
+    <OrbitRadius>45</OrbitRadius>
+    <Duration>45</Duration>
+    <MissionType>air_patrol</MissionType>
+    <ReturnToBase/>
+    <Wingman>special/dow/powers/imperial_thunderbolt_wingman</Wingman>
+    <Patrol>
+      <Range>90</Range>
+      <Interval>2200</Interval>
+      <AirDamage>170</AirDamage>
+      <GroundDamage>60</GroundDamage>
+      <GroundSplashDamage>22</GroundSplashDamage>
+      <GroundSplashRange>5</GroundSplashRange>
+      <ProjectileActor>props/units/weapons/ammo/tracer_cannon.xml</ProjectileActor>
+      <ProjectileSpeed>200</ProjectileSpeed>
+      <ImpactActor>props/units/weapons/ammo/cannon_impact.xml</ImpactActor>
+      <LaunchSound>attack/siege/ballist_attack.xml</LaunchSound>
+      <ImpactSound>attack/impact/siegeprojectilehit.xml</ImpactSound>
+    </Patrol>
+  </ReconDrone>
+  <Visibility>
+    <RetainInFog>false</RetainInFog>
+  </Visibility>
+  <Vision>
+    <Range>110</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>vehicle/imperial/thunderbolt.xml</Actor>
+  </VisualActor>
+  <AirEvasion>
+    <Hits>2</Hits>
+    <Flares>3</Flares>
+    <FlareChance>0.50</FlareChance>
+  </AirEvasion>
+</Entity>

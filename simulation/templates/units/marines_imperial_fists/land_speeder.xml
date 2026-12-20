@@ -83,6 +83,13 @@
     <RepairTimeRatio>4.0</RepairTimeRatio>
   </Repairable>
   <Veterancy/>
+  <Decay>
+    <Active>true</Active>
+    <SinkingAnim>false</SinkingAnim>
+    <DelayTime>1.5</DelayTime>
+    <SinkRate>0.4</SinkRate>
+    <SinkAccel>1.2</SinkAccel>
+  </Decay>
   <VisualActor>
     <Actor>vehicle/chapters/imperial_fists/land_speeder.xml</Actor>
   </VisualActor>

@@ -456,6 +456,8 @@ def make_action(arm, name, anim_name, spec, cfg):
 			for _, kind, axis, amp, phase, form in ks:
 				s = shape(form, t, phase) * amp
 				if kind == "move":
+					# "move_scale": deslocamentos em metros acompanham a escala do modelo
+					s *= cfg.get("move_scale", 1.0)
 					M = Matrix.Translation(Vector({"x": (s, 0, 0), "y": (0, s, 0), "z": (0, 0, s)}[axis])) @ M
 				else:
 					# "out": ângulo positivo levanta a ponta da pata para fora;
@@ -608,9 +610,10 @@ def build(name, cfg):
 # pisada é um baque: o corpo afunda de uma vez e volta devagar (peso), com
 # o balanço lateral para cima da perna de apoio.
 SENT_FRAMES = 44
-SENT_STRIDE = 2.4      # quanto o pé de apoio corre para trás (m)
+SENT_K = 2.0           # escala do andador (dobro do modelo original de 7,5 m)
+SENT_STRIDE = 2.4 * SENT_K   # quanto o pé de apoio corre para trás (m)
 SENT_DUTY = 0.62       # fração do ciclo com o pé no chão
-SENT_LIFT = 0.55       # altura do pé no meio do passo (m)
+SENT_LIFT = 0.55 * SENT_K    # altura do pé no meio do passo (m)
 
 
 def _rx(deg_or_rad, rad=False):
@@ -651,7 +654,7 @@ def _leg_ik(D, side, H, T, body, ankle_target, foot_pitch):
 def _body(H, bob=0.0, pitch=0.0, roll=0.0, sway=0.0, back=0.0):
 	c = H["body"]
 	R = Matrix.Rotation(math.radians(roll), 4, "Y") @ Matrix.Rotation(math.radians(pitch), 4, "X")
-	return Matrix.Translation(Vector((sway, back, bob))) @ _pivot(c, R)
+	return Matrix.Translation(Vector((sway, back, bob)) * SENT_K) @ _pivot(c, R)
 
 
 def _thud(tau):
@@ -700,7 +703,7 @@ def _sent_attack(t, H, T):
 	k = math.exp(-t * 7) * min(1.0, t * 25)
 	body = _body(H, bob=-0.06 * k - 0.05, pitch=-1.6 * k, back=0.12 * k)
 	D = _planted(H, T, body, {"body": body})
-	D["gun"] = Matrix.Translation(Vector((0, 0.38 * k, 0))) @ body
+	D["gun"] = Matrix.Translation(Vector((0, 0.38 * SENT_K * k, 0))) @ body
 	return D
 
 
@@ -716,7 +719,7 @@ for _side, _x, _x0, _x1 in (("R", 0.22, 0.0, 0.45), ("L", 0.78, 0.55, 1.0)):
 	_SENT_LEGS.append((_side, _x, _x0, _x1))
 CREATURES["imperial_sentinel_walker"] = {
 	"civ": "imperial", "src": "imperial/dl_sentinel/tripo_convert_dl_sentinel.obj",
-	"tex_file": "imperial/dl_sentinel/dl_sentinel_basecolor.jpg", "height": 7.5, "pivot": (0.5, 0.74),
+	"tex_file": "imperial/dl_sentinel/dl_sentinel_basecolor.jpg", "height": 7.5 * SENT_K, "pivot": (0.5, 0.74),
 	"bones": [("root", None, (0.5, 0.74, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.72, 0.55), (0.5, 0.72, 0.85)),
 		("gun", "body", (0.5, 0.45, 0.6), (0.5, 0.05, 0.6))]
 		+ sum([[("thigh_" + sd, "body", (x, 0.655, 0.43), (x, 0.865, 0.31)),
@@ -765,7 +768,8 @@ def _krootox_anims():
 
 CREATURES["tau_krootox"] = {
 	"civ": "tau", "src": "tau/dl_krootox/tripo_convert_dl_krootox.obj", "tex_file": "tau/dl_krootox/dl_krootox_basecolor.jpg",
-	"height": 3.8, "blend": 0.07,
+	# Dobro do tamanho original (pedido do usuário): 7,6 m de altura.
+	"height": 7.6, "move_scale": 2.0, "blend": 0.07,
 	"bones": [("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.62, 0.38), (0.5, 0.3, 0.5)),
 		("head", "body", (0.5, 0.2, 0.48), (0.5, 0.0, 0.42)), ("rider", "body", (0.5, 0.68, 0.6), (0.5, 0.68, 0.95)),
 		("arm_R", "body", (0.18, 0.3, 0.55), (0.18, 0.3, 0.03)), ("arm_L", "body", (0.82, 0.3, 0.55), (0.82, 0.3, 0.03)),
@@ -802,7 +806,8 @@ def _knarloc_anims():
 
 CREATURES["tau_knarloc"] = {
 	"civ": "tau", "src": "tau/dl_knarloc/tripo_convert_dl_knarloc.obj", "tex_file": "tau/dl_knarloc/dl_knarloc_basecolor.jpg",
-	"matrix": rot_z(180), "length": 5.5, "blend": 0.08,
+	# Dobro do tamanho original (pedido do usuário): 11 m do bico à cauda.
+	"matrix": rot_z(180), "length": 11.0, "move_scale": 2.0, "blend": 0.08,
 	"bones": [("root", None, (0.5, 0.45, 0.0), (0.5, 0.55, 0.0)), ("body", "root", (0.5, 0.48, 0.5), (0.5, 0.28, 0.62)),
 		("neck", "body", (0.5, 0.28, 0.62), (0.5, 0.1, 0.8)), ("head", "neck", (0.5, 0.1, 0.8), (0.5, 0.0, 0.75)),
 		("tail1", "body", (0.5, 0.56, 0.5), (0.5, 0.76, 0.42)), ("tail2", "tail1", (0.5, 0.76, 0.42), (0.5, 1.0, 0.28)),

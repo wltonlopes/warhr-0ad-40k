@@ -30,7 +30,7 @@
     <Civ>orks</Civ>
     <GenericName>Oficina do Mek</GenericName>
     <SpecificName>Orks</SpecificName>
-    <Tooltip>Treina veículos e andadores.</Tooltip>
+    <Tooltip>Treina veículos e andadores. Poder especial (Nível 2): Patrulha de Fighta-Bommerz.</Tooltip>
     <Icon>structures/orks/orks_da_mek_shop.png</Icon>
     <Classes datatype="tokens">DowStable</Classes>
     <Requirements disable=""/>
@@ -49,12 +49,22 @@
       units/orks/killa_kan
       units/orks/looted_wagon
       units/orks/squigoth
-      units/orks/aircraft_fighta_bommer
     </Entities>
   </Trainer>
   <Population>
     <Bonus>10</Bonus>
   </Population>
+  <AirSupportProvider>
+    <special_1>
+      <Cooldown>170</Cooldown>
+      <Template>special/dow/powers/orks_fighta_bommer_strafe</Template>
+      <Mission>air_patrol</Mission>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Icon>special/orks_fighta_bommer_strafe.png</Icon>
+      <Name>Patrulha de Fighta-Bommerz</Name>
+      <Tooltip>Dois Fighta-Bommerz decolam da Oficina do Mek, rodam sobre o ponto escolhido por 40 s metralhando com big shootas e rokkits tudo o que se mexe, e voltam (se der).</Tooltip>
+    </special_1>
+  </AirSupportProvider>
   <StatusBars>
     <HeightOffset>15.7</HeightOffset>
   </StatusBars>

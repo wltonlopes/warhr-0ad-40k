@@ -107,6 +107,10 @@
   <Vision>
     <Range>100</Range>
   </Vision>
+  <Footprint replace="">
+    <Square width="6.0" depth="8.5"/>
+    <Height>7.6</Height>
+  </Footprint>
   <Veterancy>
     <Bonus>1.5</Bonus>
   </Veterancy>

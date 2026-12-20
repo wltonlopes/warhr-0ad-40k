@@ -147,13 +147,11 @@ UNIT = {
 	},
 	"orks": {
 		"squigoth": [trample(True)], "wartrak": [trample(False)], "looted_wagon": [trample(False)],
-		"aircraft_fighta_bommer": [FLARES],
 		"burna": [FUEL_TANK],
 		"hero_warboss": [trainer(5)],
 	},
 	"eldar": {
 		"wraithlord": [trample(True)],
-		"aircraft_nightwing": [FLARES],
 		"scorpion": [INFILTRATE], "harlequin": [INFILTRATE], "swooping_hawk": [detector(40)],
 		"hero_autarch": [trainer(5)],
 	},
@@ -162,7 +160,6 @@ UNIT = {
 	},
 	"chaos": {
 		"defiler": [trample(True)], "bloodthirster": [trample(True)], "chaos_rhino": [trample(False)],
-		"aircraft_hell_talon": [FLARES],
 		"horror": [FUEL_TANK], "possessed": [detector(40)],
 	},
 	"necron": {
@@ -182,7 +179,7 @@ UNIT = {
 
 AIR_DEFENSE = """  <AirDefense>
     <Range>90</Range>
-    <Intercepts datatype="tokens">orbital_saturation strategic_bomber icbm nuke vehicle_airdrop parachute_bomb recon_drone recon_aircraft drone_strike</Intercepts>
+    <Intercepts datatype="tokens">orbital_saturation strategic_bomber icbm nuke vehicle_airdrop parachute_bomb recon_drone recon_aircraft air_patrol drone_strike</Intercepts>
     <InterceptorActor>props/units/weapons/ammo/sam_interceptor.xml</InterceptorActor>
     <InterceptorSpeed>140</InterceptorSpeed>
     <LaunchHeight>8</LaunchHeight>
@@ -322,6 +319,64 @@ def inject(text, blocks):
 	return text[:i] + new + text[i:]
 
 
+# ------------------------------------------------------------ destroços
+# Drones, crânios, andadores e tanques feitos sobre a infantaria herdam o
+# cadáver dela: fica 5 s e afunda a 0,003 m/s (uns dois minutos no chão), e
+# a fumaça e o fogo da variante Death ficam presos nele esse tempo todo.
+# Quem morre em chamas some em ~3 s.
+WRECK_DECAY = ("  <Decay>\n    <Active>true</Active>\n    <SinkingAnim>false</SinkingAnim>\n    <DelayTime>1.5</DelayTime>\n"
+	"    <SinkRate>0.4</SinkRate>\n    <SinkAccel>1.2</SinkAccel>\n  </Decay>\n")
+WRECK_PROPS = ("particle/destruction_smoke", "particle/flame_", "particle/smoke_", "particle/exp_")
+
+
+def _template_chain(rel, seen=None):
+	"""(actor, tem Decay próprio na cadeia, herda de veículo) seguindo os pais do mod."""
+	import re
+	path = os.path.join(MOD, "simulation/templates", rel + ".xml")
+	if not os.path.exists(path) or (seen and rel in seen):
+		return None, False, "vehicle" in rel or "siege" in rel or "turret" in rel
+	text = open(path, encoding="utf-8").read()
+	m = re.search(r"<Actor>([^<]+)</Actor>", text)
+	actor = m.group(1) if m else None
+	own = "<Decay>" in text or "<Decay " in text
+	par = re.search(r'<Entity parent="([^"]+)"', text)
+	if par:
+		pa, pown, pveh = _template_chain(par.group(1).split("|")[-1], (seen or set()) | {rel})
+		return actor or pa, own or pown, pveh
+	return actor, own, False
+
+
+def _burns(actor):
+	path = os.path.join(MOD, "art/actors", actor or "")
+	if not actor or not os.path.exists(path):
+		return False
+	text = open(path, encoding="utf-8").read()
+	i = text.find('name="Death"')
+	if i < 0:
+		i = text.find('name="death"')
+	if i < 0:
+		return False
+	part = text[i:text.find("</variant>", i)]
+	return any(k in part for k in WRECK_PROPS)
+
+
+def wreck_decay(write):
+	count = 0
+	root = os.path.join(MOD, "simulation/templates/units")
+	for dirpath, _, names in os.walk(root):
+		for fname in sorted(names):
+			if not fname.endswith(".xml") or fname.startswith(("squad_", "member_")):
+				continue
+			rel = os.path.relpath(os.path.join(dirpath, fname), os.path.join(MOD, "simulation/templates"))[:-4]
+			actor, own, vehicle = _template_chain(rel)
+			if own or vehicle or not _burns(actor):
+				continue
+			path = os.path.join(MOD, "simulation/templates", rel + ".xml")
+			write("simulation/templates/%s.xml" % rel, inject(open(path, encoding="utf-8").read(), [WRECK_DECAY]))
+			count += 1
+	return count
+
+
 def apply(write):
 	count = 0
 	for civ in F.ORDER:
@@ -354,7 +409,8 @@ def apply(write):
 		if data:
 			write("simulation/data/factions/%s.json" % civ, json.dumps(data, ensure_ascii=False, indent="\t") + "\n")
 			files += 1
-	print("mecânicas:", count, "templates,", len(DRONES), "drones,", files, "facções")
+	wrecks = wreck_decay(write)
+	print("mecânicas:", count, "templates,", len(DRONES), "drones,", files, "facções,", wrecks, "destroços que afundam rápido")
 
 
 def apply_extras(write):

@@ -30,7 +30,7 @@
     <Civ>chaos_word_bearers</Civ>
     <GenericName>Fosso Mecânico</GenericName>
     <SpecificName>Word Bearers</SpecificName>
-    <Tooltip>Fosso Mecânico: forja dos veículos e máquinas demoníacas: Rhino, Helbrute, Predator, Profanador e o Hell Talon.</Tooltip>
+    <Tooltip>Fosso Mecânico: forja dos veículos e máquinas demoníacas: Rhino, Helbrute, Predator e Profanador. Poder (Nível 3): Patrulha de Hell Talons. Poder especial (Nível 2): Patrulha de Hell Talons.</Tooltip>
     <Icon>structures/chaos/chaos_mechanical_pit.png</Icon>
     <Classes datatype="tokens">DowSummoned DowStable</Classes>
     <Requirements disable=""/>
@@ -46,12 +46,22 @@
       units/chaos_word_bearers/helbrute
       units/chaos_word_bearers/chaos_predator
       units/chaos_word_bearers/defiler
-      units/chaos_word_bearers/aircraft_hell_talon
     </Entities>
   </Trainer>
   <Population>
     <Bonus>10</Bonus>
   </Population>
+  <AirSupportProvider>
+    <special_1>
+      <Cooldown>170</Cooldown>
+      <Template>special/dow/powers/chaos_word_bearers_hell_talon</Template>
+      <Mission>air_patrol</Mission>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Icon>special/chaos_word_bearers_hell_talon.png</Icon>
+      <Name>Patrulha de Hell Talons</Name>
+      <Tooltip>Dois Hell Talons decolam do Fosso Mecânico, circulam sobre o ponto escolhido por 45 s com autocanhões e bombas infernais, e voltam.</Tooltip>
+    </special_1>
+  </AirSupportProvider>
   <StatusBars>
     <HeightOffset>15.4</HeightOffset>
   </StatusBars>

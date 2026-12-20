@@ -30,7 +30,7 @@
     <Civ>tau</Civ>
     <GenericName>Farol de Veículos</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Farol de Veículos: o Esquadrão de Drones; a Manta desce o Devilfish, o Skyray e o Crisis XV8 (Nível 2), o Broadside, o Tanque Andador, o Hammerhead, o Drone Harbinger e o caça Barracuda (Nível 3).</Tooltip>
+    <Tooltip>Farol de Veículos: o Esquadrão de Drones; a Manta desce o Devilfish, o Skyray e o Crisis XV8 (Nível 2), o Broadside, o Tanque Andador, o Hammerhead e o Drone Harbinger (Nível 3). Poder (Nível 3): Patrulha de Barracudas. Poder especial (Nível 2): Patrulha de Barracudas.</Tooltip>
     <Icon>structures/tau/tau_vehicle_beacon.png</Icon>
     <Classes datatype="tokens">DowStable</Classes>
     <Requirements disable=""/>
@@ -53,12 +53,22 @@
       units/tau/skyray
       units/tau/harbinger
       units/tau/hammerhead
-      units/tau/aircraft_barracuda
     </Entities>
   </Trainer>
   <Population>
     <Bonus>10</Bonus>
   </Population>
+  <AirSupportProvider>
+    <special_1>
+      <Cooldown>150</Cooldown>
+      <Template>special/dow/powers/tau_barracuda</Template>
+      <Mission>air_patrol</Mission>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Icon>special/tau_barracuda.png</Icon>
+      <Name>Patrulha de Barracudas</Name>
+      <Tooltip>Dois caças Barracuda decolam do Farol de Veículos e circulam sobre o ponto escolhido por 50 s: canhão de íons e mísseis buscadores, primeiro nas aeronaves, depois no chão. Voltam para pousar.</Tooltip>
+    </special_1>
+  </AirSupportProvider>
   <StatusBars>
     <HeightOffset>12.4</HeightOffset>
   </StatusBars>

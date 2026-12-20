@@ -239,6 +239,10 @@ def track_marks(key, u):
 CREATURES = {"squigoth", "void_dragon", "daemon_prince", "bloodthirster", "avatar", "warp_beast", "horror", "possessed"}
 
 
+# Footprint (largura, profundidade, altura) das bestas Kroot e do Sentinela no dobro do tamanho.
+BIG_FOOTPRINT = {"krootox": (6.0, 8.5, 7.6), "knarloc": (4.5, 11.0, 6.0), "sentinel": (6.0, 7.0, 15.0)}
+
+
 def unit_template(civ, key, u, f, role="soldier"):
 	"""role: soldier (base dos esquadrões), hero, vehicle, builder."""
 	kind = u["kind"]
@@ -302,6 +306,8 @@ def unit_template(civ, key, u, f, role="soldier"):
 		# Atira correndo até o corpo a corpo (simulation/components/ChargeFire.js).
 		out += "  <ChargeFire>\n    <RepeatTime>%d</RepeatTime>\n    <MinRange>%s</MinRange>\n  </ChargeFire>\n" % u["charge"]
 	out += "  <Vision>\n    <Range>%d</Range>\n  </Vision>\n" % (u["vision"] + (20 if kind != "infantry" else 0))
+	if key in BIG_FOOTPRINT:  # bestas grandes: anel de seleção do tamanho do modelo
+		out += '  <Footprint replace="">\n    <Square width="%.1f" depth="%.1f"/>\n    <Height>%.1f</Height>\n  </Footprint>\n' % BIG_FOOTPRINT[key]
 	if role == "builder":
 		out += '  <ResourceGatherer disable=""/>\n'
 	if u.get("heal"):
@@ -352,6 +358,8 @@ def gen_units(civ, f):
 		cols, spacing = PROFILES[s["profile"]]
 		if any(units[m]["kind"] == "cavalry" for m, _ in s["members"]):
 			spacing = max(float(spacing), 7.0)  # cavalos precisam de mais espaço
+		if s.get("spacing"):
+			spacing = max(float(spacing), s["spacing"])  # bestas grandes (Krootox, Knarloc)
 		maxsize = sum(n for _, n in s["members"])
 		members = " ".join("%smember_%s:%d" % (base, m, n - (1 if m == leader else 0)) for m, n in s["members"] if n - (1 if m == leader else 0) > 0)
 		# Armas especiais (reforço pelo dobro): os outros tipos, menos o do líder e
@@ -501,14 +509,7 @@ def gen_units(civ, f):
 		for k in f["turret_vehicles"] + f.get("aircraft", []):
 			add_voice(base + k, F.VOICES[civ].get("vehicles", F.VOICES[civ]["_"]))
 			trains.setdefault(f.get("vehicle_at", {}).get(k, "stable"), []).append(base + k)
-	# Aeronave própria da facção (mesmo gerador da Valkyrie, outra tabela).
-	for k, a in f.get("own_aircraft", {}).items():
-		spec = dict(a)
-		args, ammo, kw = spec.pop("weapon")
-		spec["attack"] = lambda args=args, ammo=ammo, kw=kw: G["ranged"](*args, **dict(G[ammo], **kw))
-		G["aircraft"](civ, {k: spec})
-		add_voice(base + k, F.VOICES[civ].get("vehicles", F.VOICES[civ]["_"]))
-		trains.setdefault(spec.get("at", "stable"), []).append(base + k)
+	air_strikes(civ, f)
 	return trains
 
 
@@ -617,6 +618,43 @@ def vehicle_turrets(civ, base, name, u, text):
 		lambda _: '  <Attack replace="">\n%s  </Attack>\n' % hull_attack if hull_attack else '  <Attack disable=""/>\n', text, count=1, flags=re.S)
 	head, tail = text.rsplit("</Entity>", 1)
 	return head + turret_points(points, "%s%s_turret" % (base, name)) + "</Entity>" + tail
+
+
+# ------------------------------------------------------------ ataques aéreos
+# Caças e bombardeiros (modelos Tripo do usuário) não são treinados: são
+# botões de ataque especial (AirSupportProvider, missão strategic_bomber) no
+# prédio que os treinava, como o Ataque dos Bommerz. O avião entra pela
+# borda, passa sobre a linha escolhida e sai.
+# Marauder: ator próprio; enquanto não há o modelo, usa a malha do Thunderbolt.
+MARAUDER_MESH = "thunderbolt"
+
+
+def air_strikes(civ, f):
+	for st in f.get("air_strikes", []):
+		model = os.path.basename(st["actor"])[:-4]
+		src = MARAUDER_MESH if model == "marauder" else model
+		r = REPORT[src]
+		civdir = r["mesh"].split("/")[1]
+		G["vehicle_actor"](civdir, src, "Avião do ataque aéreo (modelo Tripo do usuário).", dust=False, flash=True)
+		if model == "marauder":
+			text = open(os.path.join(MOD, "art/actors/vehicle/%s/%s.xml" % (civdir, src)), encoding="utf-8").read()
+			text = text.replace("<!-- Avião do ataque aéreo", "<!-- Marauder (provisório: malha do Thunderbolt até chegar o modelo próprio; troque MARAUDER_MESH em tools/dow/gen_dow.py)", 1)
+			write("art/actors/" + st["actor"], text)
+		key = st["key"]
+		mission = st.get("mission", "strategic_bomber")
+		comment = "%s: %s" % (f["name"], st["tip"])
+		if mission == "air_patrol":
+			# Caças: patrulha que circula o ponto atacando e volta à base (Modern Wars).
+			gen_powers.patrol(civ, key, comment, st["actor"], st["speed"], st["altitude"], st["orbit"], rng=st["rng"], **st["patrol"])
+		else:
+			gen_powers.bomber(civ, key, comment, st["actor"], st["speed"], st["altitude"], st["damage"], st["radius"], st["bomb"])
+		slots = f["powers"].setdefault(st["at"], [])
+		if any(item[7:8] == (key,) for item in slots):
+			continue
+		used = {item[0] for item in slots}
+		slot = next(n for n in ("special_1", "special_2", "special_3") if n not in used)
+		slots.append((slot, st["cooldown"], "special/dow/powers/%s_%s" % (civ, key), st["name"], st["tip"], None,
+			mission, key, st.get("bombs", 0), st.get("length", 0), st.get("tech")))
 
 
 # ------------------------------------------------------------ estruturas
@@ -886,8 +924,9 @@ def powers_xml(civ, f, where):
 			out += '      <Battalion datatype="tokens">%s</Battalion>\n' % " ".join("units/%s/%s" % (civ, s) for s in squads)
 			if kind == "tunnel":
 				out += "      <MinDistanceFromEnemyStructures>40</MinDistanceFromEnemyStructures>\n"
-		if POWER_TECH.get(where):
-			out += "      <RequiredTechnology>%s</RequiredTechnology>\n" % POWER_TECH[where]
+		tech = item[10] if len(item) > 10 and item[10] else POWER_TECH.get(where)
+		if tech:
+			out += "      <RequiredTechnology>%s</RequiredTechnology>\n" % tech
 		if icon:
 			out += "      <Icon>%s</Icon>\n" % gen_powers.gen_icon(civ, icon, mission or kind)
 		out += "      <Name>%s</Name>\n      <Tooltip>%s</Tooltip>\n    </%s>\n" % (escape(name), escape(tip), kind)
