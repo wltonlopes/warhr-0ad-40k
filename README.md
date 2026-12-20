@@ -85,6 +85,39 @@ Mundo-Tumba e Fenda Disforme.
 | Xenos | Eldar (`eldar`), Eldar Sombrios (`dark_eldar`) | invocadas |
 | Caos | Caos (`chaos`) | invocadas |
 
+## Campanha (Cruzadas do 41º Milênio)
+
+A campanha de grande estratégia veio do mod **40k_wars** e abre pelo botão
+**Campanha — Cruzadas do 41º Milênio** do menu principal (Iniciar, Continuar
+e Carregar Cruzada, Batalha Avulsa e Códex). São dez campanhas (Armageddon,
+Damocles, Cadia, o Grande Jogo dos Deuses, Thaurus, Badab, Vraks, Baal, a
+Guerra da Praga, Sautekh) com 22 facções: frotas, províncias, construções,
+generais, rituais, eventos, batalhas espaciais e batalhas 2D.
+
+- **Batalha 3D** (mapa `maps/random/wh40k_battle`, gatilho
+  `maps/scripts/WH40KBattle.js`): cada batalhão da campanha vira o
+  **esquadrão** do mod (líder, membros, moral, táticas, melhorias e reforços),
+  do tamanho da força que tem na campanha; veículos, monstros e heróis vêm
+  soltos. Cada facção joga com a nossa civ (legiões do Caos e capítulos com a
+  sua cor; Custódios com os Imperial Fists, Lamenters com os Blood Angels). Os
+  Tiranídeos ainda não têm modelos e usam horrores, possuídos e demônios.
+- **Mapeamento**: `python3 tools/campaign/build_units3d.py` gera
+  `campaigns/wh40k/data/units3d.json` a partir da tabela original
+  (`tools/campaign/units3d_40kwars.json`) e acha o esquadrão de cada soldado.
+  Rode de novo depois de mudar unidades ou esquadrões.
+- **Arquivos**: `campaigns/wh40k/` (dados e idiomas), `gui/campaigns/wh40k/`
+  (interface), `gui/session/z_wh40k_battle.js` (painel da batalha 3D),
+  `art/textures/ui/campaigns/`, `art/textures/ui/wh40k/` (retratos e
+  emblemas) e `audio/interface/wh40k/`. As músicas são as de
+  `audio/music/w40k/`.
+- **Testes**: `sh tools/campaign/test/gui_sim.sh [facção] [json]` percorre a
+  interface sem o jogo; `SAVE_3D=<json> sh tools/campaign/test/gui_sim.sh orks`
+  grava a configuração de uma batalha 3D, e
+  `WH_SETTINGS=<json> WH_CIV1=orks WH_CIV2=imperial sh tools/campaign/test/battletest3d.sh 300`
+  roda essa batalha no jogo sem janela.
+
+O menu sorteia três fundos: a batalha gótica, Armageddon e a vidente eldar.
+
 ## Regras
 
 - **Construtor**: um por facção no começo (limite 4, categoria Worker).

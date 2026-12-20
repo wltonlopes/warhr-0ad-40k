@@ -323,8 +323,9 @@ def inject(text, blocks):
 # Drones, crânios, andadores e tanques feitos sobre a infantaria herdam o
 # cadáver dela: fica 5 s e afunda a 0,003 m/s (uns dois minutos no chão), e
 # a fumaça e o fogo da variante Death ficam presos nele esse tempo todo.
-# Quem morre em chamas some em ~3 s.
-WRECK_DECAY = ("  <Decay>\n    <Active>true</Active>\n    <SinkingAnim>false</SinkingAnim>\n    <DelayTime>1.5</DelayTime>\n"
+# Quem morre em chamas some em ~3 s. (Sem <Active>: o motor só o liga no
+# cadáver local; ativo numa entidade viva ele derruba o jogo.)
+WRECK_DECAY = ("  <Decay>\n    <SinkingAnim>false</SinkingAnim>\n    <DelayTime>1.5</DelayTime>\n"
 	"    <SinkRate>0.4</SinkRate>\n    <SinkAccel>1.2</SinkAccel>\n  </Decay>\n")
 WRECK_PROPS = ("particle/destruction_smoke", "particle/flame_", "particle/smoke_", "particle/exp_")
 

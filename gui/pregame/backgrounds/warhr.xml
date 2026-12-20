@@ -7,6 +7,21 @@
 			round_coordinates="false"
 		/>
 	</sprite>
+	<!-- Fundos da campanha (vieram do mod 40k_wars): a batalha de Armageddon e a vidente eldar. -->
+	<sprite name="background-warhr-armageddon">
+		<image texture="pregame/backgrounds/wh40k_armageddon.png"
+			real_texture_placement="0 0 2048 1024"
+			size="0 0 100% 100%"
+			round_coordinates="false"
+		/>
+	</sprite>
+	<sprite name="background-warhr-eldar">
+		<image texture="pregame/backgrounds/wh40k_eldar.png"
+			real_texture_placement="0 0 2048 1024"
+			size="0 0 100% 100%"
+			round_coordinates="false"
+		/>
+	</sprite>
 	<sprite name="background-warhr-vignette">
 		<image texture="pregame/warhr/vignette.png"
 			real_texture_placement="0 0 512 256"

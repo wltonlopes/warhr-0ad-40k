@@ -1,0 +1,331 @@
+{
+	"Description": "Campanhas (cenários). sector: arquivo do setor; factions: facções em jogo; playable: as que o jogador pode escolher; objective: corpo cujas cidades-colmeia (hive 2) decidem a vitória; intro: texto da escolha de lado; portraits: retratos da janela. teams: alianças {nome: [facções]} — aliados não se atacam e vencem juntos.",
+	"scenarios": [
+		{
+			"id": "armageddon",
+			"name": "Cruzada de Armageddon",
+			"sector": "sector.json",
+			"factions": [
+				"imperial",
+				"orks"
+			],
+			"playable": [
+				"imperial",
+				"orks"
+			],
+			"objective": {
+				"body": "armageddon",
+				"label": "Colmeias de Armageddon",
+				"text": "controlar todas as cidades-colmeia de Armageddon"
+			},
+			"portraits": [
+				"imperial/r0c6.png",
+				"orks/r0c5.png"
+			],
+			"intro": "999.M41. A Waaagh! de Ghazghkull Mag Uruk Thraka cai sobre o Sistema Armageddon.",
+			"summary": "Guarda Imperial contra a Waaagh! de Ghazghkull."
+		},
+		{
+			"id": "damocles",
+			"name": "Invasão Tirânida",
+			"sector": "sector_damocles.json",
+			"factions": [
+				"imperial",
+				"tau",
+				"tyranids"
+			],
+			"playable": [
+				"imperial",
+				"tau",
+				"tyranids"
+			],
+			"objective": {
+				"body": "agrellan",
+				"label": "Colmeias de Agrellan",
+				"text": "controlar todas as cidades de Agrellan"
+			},
+			"portraits": [
+				"tyranids/r2c3.png",
+				"tau/r1c2.png"
+			],
+			"intro": "999.M41. Enquanto Imperium e Tau disputam o Golfo de Damocles, uma lasca da Frota-Colmeia Gorgon desce das estrelas. Agrellan será o campo de batalha — ou o banquete.",
+			"summary": "Imperium, Império Tau e a Frota-Colmeia Gorgon no Golfo de Damocles."
+		},
+		{
+			"id": "cadia",
+			"name": "13ª Cruzada Negra",
+			"sector": "sector_cadia.json",
+			"factions": [
+				"imperial",
+				"chaos",
+				"eldar",
+				"necrons"
+			],
+			"playable": [
+				"imperial",
+				"chaos",
+				"eldar",
+				"necrons"
+			],
+			"objective": {
+				"body": "cadia",
+				"label": "Kasrs de Cadia",
+				"text": "controlar todos os kasrs de Cadia"
+			},
+			"portraits": [
+				"chaos/r2c0.png",
+				"imperial/r0c5.png"
+			],
+			"intro": "999.M41. Abaddon, o Saqueador, lança a 13ª Cruzada Negra contra Cadia. Os videntes de Ulthwé enxergam a ruína, e sob os pilones algo antigo desperta.",
+			"summary": "Cadia contra a Legião Negra, com Ulthwé e os Necrons dos pilones."
+		},
+		{
+			"id": "great_game",
+			"name": "O Grande Jogo dos Deuses",
+			"sector": "sector_great_game.json",
+			"factions": [
+				"world_eaters",
+				"death_guard",
+				"thousand_sons",
+				"emperors_children",
+				"ultramarines",
+				"blood_angels",
+				"salamanders",
+				"grey_knights"
+			],
+			"playable": [
+				"world_eaters",
+				"death_guard",
+				"thousand_sons",
+				"emperors_children",
+				"ultramarines",
+				"blood_angels",
+				"salamanders",
+				"grey_knights"
+			],
+			"teams": {
+				"astartes": [
+					"ultramarines",
+					"blood_angels",
+					"salamanders",
+					"grey_knights"
+				]
+			},
+			"neutralName": "Defesa Planetária",
+			"objective": {
+				"body": "aeternum",
+				"label": "Relicários de Aeternum",
+				"text": "controlar todas as cidades de Aeternum Sanctus, inclusive as quatro profanadas pelas legiões (os Astartes vencem juntos)"
+			},
+			"portraits": [
+				"khorne/r1c2.png",
+				"ultramarines/r2c0.png"
+			],
+			"intro": "012.M42. Khorne, Nurgle, Tzeentch e Slaanesh apostaram um mundo-santuário no Grande Jogo. Quatro legiões traidoras abrem brechas em Aeternum Sanctus — e cada uma quer o prêmio só para o seu deus. Ultramarines, Blood Angels e Salamandras juram defendê-lo juntos.",
+			"summary": "As quatro legiões dos Deuses do Caos, umas contra as outras, contra os capítulos Astartes e os Cavaleiros Cinzentos aliados."
+		},
+		{
+			"id": "thaurus",
+			"name": "A Profanação de Thaurus",
+			"sector": "sector_thaurus.json",
+			"factions": [
+				"mechanicus",
+				"sororitas",
+				"custodes",
+				"grey_knights",
+				"drukhari",
+				"death_guard",
+				"thousand_sons"
+			],
+			"playable": [
+				"mechanicus",
+				"sororitas",
+				"custodes",
+				"grey_knights",
+				"drukhari",
+				"death_guard",
+				"thousand_sons"
+			],
+			"teams": {
+				"imperium": [
+					"mechanicus",
+					"sororitas",
+					"custodes",
+					"grey_knights"
+				]
+			},
+			"neutralName": "Defesa Planetária",
+			"objective": {
+				"body": "thaurus",
+				"label": "Forjas de Thaurus",
+				"text": "controlar todas as cidades de Thaurus Prime, inclusive as três tomadas pelos invasores (o Imperium vence junto)"
+			},
+			"portraits": [
+				"mechanicus/r2c0.png",
+				"drukhari/r2c0.png"
+			],
+			"intro": "015.M42. O mundo-forja Thaurus Prime guarda um arquivo STC intacto. A Death Guard quer infectar as forjas, os Thousand Sons querem o arquivo para Magnus e os Drukhari querem milhões de escravos. O Mechanicus resiste, e o Imperium responde: Irmãs de Batalha, Custódios e Cavaleiros Cinzentos.",
+			"summary": "Mechanicus, Sororitas, Custódios e Grey Knights aliados contra os Drukhari, a Death Guard e os Thousand Sons."
+		},
+		{
+			"id": "badab",
+			"name": "A Guerra de Badab",
+			"sector": "sector_badab.json",
+			"factions": [
+				"astral_claws",
+				"salamanders",
+				"ultramarines",
+				"imperial"
+			],
+			"playable": [
+				"astral_claws",
+				"salamanders",
+				"ultramarines",
+				"imperial"
+			],
+			"teams": {
+				"loyalists": [
+					"salamanders",
+					"ultramarines",
+					"imperial"
+				]
+			},
+			"neutralName": "Forças de Defesa de Badab",
+			"objective": {
+				"body": "badab_primaris",
+				"label": "Colmeias de Badab",
+				"text": "controlar todas as cidades de Badab Primaris (os lealistas vencem juntos)"
+			},
+			"portraits": [
+				"badab_claws/r1c0.png",
+				"salamanders/r2c0.png"
+			],
+			"intro": "904.M41. Lugft Huron, Mestre dos Astral Claws, recusou o dízimo de semente genética e se declarou Tirano de Badab. Lamenters, Mantis Warriors e Executioners o seguiram. Agora a cruzada lealista — Salamandras, Ultramarines e a Armada — chega para esmagar a secessão.",
+			"summary": "Huron e os capítulos secessionistas contra a cruzada lealista: Salamandras, Ultramarines e a Guarda Imperial."
+		},
+		{
+			"id": "vraks",
+			"name": "O Cerco de Vraks",
+			"sector": "sector_vraks.json",
+			"factions": [
+				"krieg",
+				"vraks",
+				"grey_knights",
+				"world_eaters"
+			],
+			"playable": [
+				"krieg",
+				"vraks",
+				"grey_knights",
+				"world_eaters"
+			],
+			"teams": {
+				"imperium": [
+					"krieg",
+					"grey_knights"
+				],
+				"traitors": [
+					"vraks",
+					"world_eaters"
+				]
+			},
+			"neutralName": "Terra de Ninguém",
+			"objective": {
+				"body": "vraks_prime",
+				"label": "Cidadelas de Vraks",
+				"text": "controlar todas as cidades e arsenais de Vraks Prime (cada aliança vence junta)"
+			},
+			"portraits": [
+				"krieg/r2c0.png",
+				"vraks/r2c0.png"
+			],
+			"intro": "813.M41. O Cardeal Xaphan proclamou Vraks livre do Imperador e entregou o arsenal ao Caos. Os Death Korps of Krieg cavam trincheiras ao redor da Cidadela: o cerco vai durar anos. Nas sombras, a Alpha Legion arma os rebeldes, uma fenda de sangue se abre para Khorne — e os Cavaleiros Cinzentos vigiam.",
+			"summary": "Krieg e os Grey Knights contra os rebeldes de Xaphan e os demônios de Khorne, numa guerra de trincheiras."
+		},
+		{
+			"id": "baal",
+			"name": "O Cerco de Baal",
+			"sector": "sector_baal.json",
+			"factions": [
+				"blood_angels",
+				"tyranids"
+			],
+			"playable": [
+				"blood_angels",
+				"tyranids"
+			],
+			"neutralName": "Tribos de Baal",
+			"objective": {
+				"body": "baal_prime",
+				"label": "Fortalezas de Baal",
+				"text": "controlar todas as cidades de Baal"
+			},
+			"portraits": [
+				"blood_angels/r2c0.png",
+				"tyranids/r2c3.png"
+			],
+			"intro": "999.M41. A Frota-Colmeia Leviatã cerca Baal, o mundo natal dos Blood Angels. Dante reúne o que resta do Capítulo na Arx Angelicum. Os esporos já caem nas planícies do norte — e a fome do enxame não tem fim.",
+			"summary": "Os Blood Angels defendem o seu mundo natal contra a Frota-Colmeia Leviatã."
+		},
+		{
+			"id": "ultramar",
+			"name": "A Guerra da Praga",
+			"sector": "sector_ultramar.json",
+			"factions": [
+				"ultramarines",
+				"imperial",
+				"death_guard"
+			],
+			"playable": [
+				"ultramarines",
+				"imperial",
+				"death_guard"
+			],
+			"teams": {
+				"ultramar": [
+					"ultramarines",
+					"imperial"
+				]
+			},
+			"neutralName": "Defesa de Ultramar",
+			"objective": {
+				"body": "iax",
+				"label": "Cidades de Iax",
+				"text": "controlar todas as cidades de Iax (Ultramarines e Guarda vencem juntos)"
+			},
+			"portraits": [
+				"ultramarines/r2c0.png",
+				"nurgle/r1c2.png"
+			],
+			"intro": "111.M42. A Death Guard invade Ultramar. Typhus semeia a praga em Iax, o mundo-jardim. Marneus Calgar e os regimentos de Espandor juram queimar cada mosca do planeta.",
+			"summary": "Ultramarines e a Guarda Imperial contra a Death Guard no mundo-jardim de Iax."
+		},
+		{
+			"id": "sautekh",
+			"name": "O Despertar de Sautekh",
+			"sector": "sector_sautekh.json",
+			"factions": [
+				"tau",
+				"necrons",
+				"orks"
+			],
+			"playable": [
+				"tau",
+				"necrons",
+				"orks"
+			],
+			"neutralName": "Colonos de Dal'ryn",
+			"objective": {
+				"body": "dalryn",
+				"label": "Cidades de Dal'ryn",
+				"text": "controlar todas as cidades de Dal'ryn"
+			},
+			"portraits": [
+				"tau/r1c2.png",
+				"necrons/r1c3.png"
+			],
+			"intro": "014.M42. O Império Tau ergueu a colônia Dal'ryn sobre dunas douradas — sem saber que dormia ali uma tumba da Dinastia Sautekh. Imotekh desperta, furioso. E no céu, um Rok cheio de Orks já sentiu o cheiro da maior briga do setor.",
+			"summary": "Três lados num mundo-tumba: o Império Tau, os Necrons que despertam e uma Waaagh! de Orks."
+		}
+	]
+}

@@ -1,0 +1,1696 @@
+{
+	"Description": "Gerado por tools/campaign/build_units3d.py: unidades da batalha 3D com os modelos do warhr-0ad-40k. units: template e soldados de um batalhão completo, e squad: o esquadrão do mod que a batalha cria; factions: civ do jogador, general e reforço da cápsula.",
+	"units": {
+		"guard_platoon": {
+			"template": "units/imperial/cadian",
+			"count": 7,
+			"squad": "units/imperial/squad_guardsmen"
+		},
+		"guard_grenadiers": {
+			"template": "units/imperial/kasrkin",
+			"count": 7,
+			"squad": "units/imperial/squad_kasrkin"
+		},
+		"sentinel": {
+			"template": "units/imperial/sentinel",
+			"count": 1
+		},
+		"chimera": {
+			"template": "units/imperial/vehicle_chimera",
+			"count": 1
+		},
+		"leman_russ": {
+			"template": "units/imperial/vehicle_leman_russ",
+			"count": 1
+		},
+		"valkyrie": {
+			"template": "units/imperial/vehicle_chimera",
+			"count": 1
+		},
+		"heavy_weapons": {
+			"template": "units/imperial/cadian",
+			"count": 6,
+			"squad": "units/imperial/squad_guardsmen"
+		},
+		"field_artillery": {
+			"template": "units/imperial/vehicle_basilisk",
+			"count": 3
+		},
+		"commissar": {
+			"template": "units/imperial/cadian",
+			"count": 5,
+			"squad": "units/imperial/squad_guardsmen",
+			"lead": "units/imperial/hero_commissar"
+		},
+		"special_weapons": {
+			"template": "units/imperial/cadian_gl",
+			"count": 6,
+			"squad": "units/imperial/squad_guardsmen"
+		},
+		"flamers": {
+			"template": "units/imperial/krieg_flamer",
+			"count": 6,
+			"squad": "units/imperial/squad_krieg"
+		},
+		"ogryns": {
+			"template": "units/imperial/ogryn",
+			"count": 3,
+			"squad": "units/imperial/squad_ogryn"
+		},
+		"bullgryns": {
+			"template": "units/imperial/ogryn",
+			"count": 3,
+			"squad": "units/imperial/squad_ogryn"
+		},
+		"ratlings": {
+			"template": "units/imperial/cadian",
+			"count": 5,
+			"squad": "units/imperial/squad_guardsmen"
+		},
+		"hellhound": {
+			"template": "units/imperial/vehicle_chimera",
+			"count": 1
+		},
+		"manticore": {
+			"template": "units/imperial/vehicle_basilisk",
+			"count": 1
+		},
+		"hydra": {
+			"template": "units/imperial/vehicle_chimera",
+			"count": 1
+		},
+		"vendetta": {
+			"template": "units/imperial/vehicle_chimera",
+			"count": 1
+		},
+		"baneblade": {
+			"template": "units/imperial/heavy_knight",
+			"count": 1
+		},
+		"intercessors": {
+			"template": "units/marines/tactical",
+			"count": 5,
+			"squad": "units/marines/squad_tactical"
+		},
+		"assault_marines": {
+			"template": "units/marines/assault",
+			"count": 5,
+			"squad": "units/marines/squad_assault"
+		},
+		"devastators": {
+			"template": "units/marines/tactical_missile",
+			"count": 5,
+			"squad": "units/marines/squad_tactical"
+		},
+		"terminators": {
+			"template": "units/marines/terminator",
+			"count": 5,
+			"squad": "units/marines/squad_terminator"
+		},
+		"dreadnought": {
+			"template": "units/marines/dreadnought",
+			"count": 1
+		},
+		"battle_sisters": {
+			"template": "units/marines/sister",
+			"count": 7,
+			"squad": "units/marines/squad_sisters"
+		},
+		"retributors": {
+			"template": "units/marines/sister",
+			"count": 5,
+			"squad": "units/marines/squad_sisters"
+		},
+		"seraphim": {
+			"template": "units/marines/seraphim",
+			"count": 5,
+			"squad": "units/marines/squad_seraphim"
+		},
+		"exorcist": {
+			"template": "units/imperial/vehicle_basilisk",
+			"count": 1
+		},
+		"skitarii_rangers": {
+			"template": "units/imperial/cadian",
+			"count": 8,
+			"squad": "units/imperial/squad_guardsmen"
+		},
+		"sicarians": {
+			"template": "units/imperial/kasrkin",
+			"count": 5,
+			"squad": "units/imperial/squad_kasrkin"
+		},
+		"kataphron": {
+			"template": "units/imperial/cadian",
+			"count": 4,
+			"squad": "units/imperial/squad_guardsmen"
+		},
+		"onager": {
+			"template": "units/imperial/sentinel",
+			"count": 1
+		},
+		"skorpius": {
+			"template": "units/imperial/vehicle_leman_russ",
+			"count": 1
+		},
+		"inquisitor": {
+			"template": "units/imperial/cadian",
+			"count": 4,
+			"squad": "units/imperial/squad_guardsmen",
+			"lead": "units/imperial/hero_commissar"
+		},
+		"custodes": {
+			"template": "units/marines/terminator",
+			"count": 3,
+			"squad": "units/marines/squad_terminator"
+		},
+		"grey_knights": {
+			"template": "units/marines/terminator",
+			"count": 5,
+			"squad": "units/marines/squad_terminator"
+		},
+		"eversor": {
+			"template": "units/imperial/hero_commissar",
+			"count": 1
+		},
+		"deathwatch": {
+			"template": "units/marines/assault",
+			"count": 5,
+			"squad": "units/marines/squad_assault"
+		},
+		"boyz": {
+			"template": "units/orks/boy",
+			"count": 9,
+			"squad": "units/orks/squad_boyz"
+		},
+		"shoota_boyz": {
+			"template": "units/orks/shoota",
+			"count": 8,
+			"squad": "units/orks/squad_shoota"
+		},
+		"nobz": {
+			"template": "units/orks/nob",
+			"count": 5,
+			"squad": "units/orks/squad_nobz"
+		},
+		"trukk": {
+			"template": "units/orks/wartrak",
+			"count": 1
+		},
+		"looted_wagon": {
+			"template": "units/orks/looted_wagon",
+			"count": 1
+		},
+		"dakkajet": {
+			"template": "units/orks/looted_wagon",
+			"count": 1
+		},
+		"gretchin": {
+			"template": "units/orks/grot",
+			"count": 10
+		},
+		"kommandos": {
+			"template": "units/orks/boy",
+			"count": 6,
+			"squad": "units/orks/squad_boyz"
+		},
+		"stormboyz": {
+			"template": "units/orks/boy",
+			"count": 6,
+			"squad": "units/orks/squad_boyz"
+		},
+		"burna_boyz": {
+			"template": "units/orks/burna",
+			"count": 5,
+			"squad": "units/orks/squad_boyz"
+		},
+		"lootas": {
+			"template": "units/orks/shoota",
+			"count": 5,
+			"squad": "units/orks/squad_shoota"
+		},
+		"tankbustas": {
+			"template": "units/orks/tankbusta",
+			"count": 5,
+			"squad": "units/orks/squad_shoota"
+		},
+		"meganobz": {
+			"template": "units/orks/meganob",
+			"count": 1
+		},
+		"warbikers": {
+			"template": "units/orks/wartrak",
+			"count": 3
+		},
+		"battlewagon": {
+			"template": "units/orks/looted_wagon",
+			"count": 1
+		},
+		"deffkoptas": {
+			"template": "units/orks/wartrak",
+			"count": 2
+		},
+		"burna_bommer": {
+			"template": "units/orks/looted_wagon",
+			"count": 1
+		},
+		"big_gunz": {
+			"template": "units/orks/looted_wagon",
+			"count": 3
+		},
+		"killa_kans": {
+			"template": "units/orks/killa_kan",
+			"count": 3
+		},
+		"deff_dread": {
+			"template": "units/orks/killa_kan",
+			"count": 1
+		},
+		"gorkanaut": {
+			"template": "units/orks/squigoth",
+			"count": 1
+		},
+		"stompa": {
+			"template": "units/orks/squigoth",
+			"count": 1
+		},
+		"termagants": {
+			"template": "units/chaos/horror",
+			"count": 10,
+			"squad": "units/chaos/squad_horrors"
+		},
+		"hormagaunts": {
+			"template": "units/necron/flayed",
+			"count": 10,
+			"squad": "units/necron/squad_flayed"
+		},
+		"gargoyles": {
+			"template": "units/chaos/horror",
+			"count": 10,
+			"squad": "units/chaos/squad_horrors"
+		},
+		"genestealers": {
+			"template": "units/chaos/possessed",
+			"count": 6,
+			"squad": "units/chaos/squad_possessed"
+		},
+		"warriors": {
+			"template": "units/chaos/possessed",
+			"count": 3,
+			"squad": "units/chaos/squad_possessed"
+		},
+		"raveners": {
+			"template": "units/necron/skorpekh",
+			"count": 3,
+			"squad": "units/necron/squad_skorpekh"
+		},
+		"lictor": {
+			"template": "units/chaos/possessed",
+			"count": 1
+		},
+		"zoanthropes": {
+			"template": "units/chaos/horror",
+			"count": 3,
+			"squad": "units/chaos/squad_horrors"
+		},
+		"hive_guard": {
+			"template": "units/chaos/possessed",
+			"count": 3,
+			"squad": "units/chaos/squad_possessed"
+		},
+		"tyrant_guard": {
+			"template": "units/chaos/possessed",
+			"count": 3,
+			"squad": "units/chaos/squad_possessed"
+		},
+		"carnifex": {
+			"template": "units/chaos/bloodthirster",
+			"count": 1
+		},
+		"haruspex": {
+			"template": "units/chaos/bloodthirster",
+			"count": 1
+		},
+		"mawloc": {
+			"template": "units/chaos/bloodthirster",
+			"count": 1
+		},
+		"tervigon": {
+			"template": "units/chaos/bloodthirster",
+			"count": 1
+		},
+		"cultists": {
+			"template": "units/chaos/cultist",
+			"count": 10,
+			"squad": "units/chaos/squad_cultists"
+		},
+		"chaos_marines": {
+			"template": "units/chaos/chaos_marine",
+			"count": 5,
+			"squad": "units/chaos/squad_marines"
+		},
+		"havocs": {
+			"template": "units/chaos/havoc",
+			"count": 5,
+			"squad": "units/chaos/squad_marines"
+		},
+		"raptors": {
+			"template": "units/chaos/berserker",
+			"count": 5,
+			"squad": "units/chaos/squad_berserkers"
+		},
+		"warp_talons": {
+			"template": "units/chaos/berserker",
+			"count": 5,
+			"squad": "units/chaos/squad_berserkers"
+		},
+		"chosen": {
+			"template": "units/chaos/berserker",
+			"count": 5,
+			"squad": "units/chaos/squad_berserkers"
+		},
+		"chaos_terminators": {
+			"template": "units/chaos/chaos_terminator",
+			"count": 5,
+			"squad": "units/chaos/squad_terminators"
+		},
+		"possessed": {
+			"template": "units/chaos/possessed",
+			"count": 2,
+			"squad": "units/chaos/squad_possessed"
+		},
+		"chaos_rhino": {
+			"template": "units/chaos/chaos_rhino",
+			"count": 1
+		},
+		"predator": {
+			"template": "units/chaos/chaos_predator",
+			"count": 1
+		},
+		"obliterators": {
+			"template": "units/chaos/obliterator",
+			"count": 1
+		},
+		"defiler": {
+			"template": "units/chaos/defiler",
+			"count": 1
+		},
+		"chaos_spawn": {
+			"template": "units/chaos/possessed",
+			"count": 1
+		},
+		"guardians": {
+			"template": "units/eldar/guardian",
+			"count": 10,
+			"squad": "units/eldar/squad_guardians"
+		},
+		"dire_avengers": {
+			"template": "units/eldar/avenger",
+			"count": 5,
+			"squad": "units/eldar/squad_avengers"
+		},
+		"rangers": {
+			"template": "units/eldar/guardian_heavy",
+			"count": 5,
+			"squad": "units/eldar/squad_guardians"
+		},
+		"howling_banshees": {
+			"template": "units/eldar/banshee",
+			"count": 5,
+			"squad": "units/eldar/squad_banshees"
+		},
+		"striking_scorpions": {
+			"template": "units/eldar/scorpion",
+			"count": 5,
+			"squad": "units/eldar/squad_scorpions"
+		},
+		"fire_dragons": {
+			"template": "units/eldar/fire_dragon",
+			"count": 5,
+			"squad": "units/eldar/squad_dragons"
+		},
+		"dark_reapers": {
+			"template": "units/eldar/reaper",
+			"count": 5,
+			"squad": "units/eldar/squad_reapers"
+		},
+		"swooping_hawks": {
+			"template": "units/eldar/swooping_hawk",
+			"count": 5,
+			"squad": "units/eldar/squad_hawks"
+		},
+		"warp_spiders": {
+			"template": "units/eldar/warp_spider",
+			"count": 5,
+			"squad": "units/eldar/squad_spiders"
+		},
+		"wraithguard": {
+			"template": "units/eldar/wraithlord",
+			"count": 1
+		},
+		"jetbikes": {
+			"template": "units/eldar/brightlance_grav",
+			"count": 3
+		},
+		"falcon": {
+			"template": "units/eldar/falcon",
+			"count": 1
+		},
+		"necron_warriors": {
+			"template": "units/necron/warrior",
+			"count": 10,
+			"squad": "units/necron/squad_warriors"
+		},
+		"immortals": {
+			"template": "units/necron/immortal",
+			"count": 5,
+			"squad": "units/necron/squad_immortals"
+		},
+		"deathmarks": {
+			"template": "units/necron/immortal",
+			"count": 5,
+			"squad": "units/necron/squad_immortals"
+		},
+		"flayed_ones": {
+			"template": "units/necron/flayed",
+			"count": 6,
+			"squad": "units/necron/squad_flayed"
+		},
+		"lychguard": {
+			"template": "units/necron/immortal",
+			"count": 5,
+			"squad": "units/necron/squad_immortals"
+		},
+		"praetorians": {
+			"template": "units/necron/immortal",
+			"count": 5,
+			"squad": "units/necron/squad_immortals"
+		},
+		"scarabs": {
+			"template": "units/necron/canoptek_scarab",
+			"count": 10
+		},
+		"canoptek_wraiths": {
+			"template": "units/necron/skorpekh",
+			"count": 3,
+			"squad": "units/necron/squad_skorpekh"
+		},
+		"skorpekh": {
+			"template": "units/necron/skorpekh",
+			"count": 3,
+			"squad": "units/necron/squad_skorpekh"
+		},
+		"spyder": {
+			"template": "units/necron/tomb_spyder",
+			"count": 1
+		},
+		"destroyers": {
+			"template": "units/necron/destroyer",
+			"count": 3
+		},
+		"doomsday_ark": {
+			"template": "units/necron/monolith",
+			"count": 1
+		},
+		"monolith": {
+			"template": "units/necron/monolith",
+			"count": 1
+		},
+		"fire_warriors": {
+			"template": "units/tau/fire_warrior",
+			"count": 8,
+			"squad": "units/tau/squad_fire"
+		},
+		"breachers": {
+			"template": "units/tau/breacher",
+			"count": 8,
+			"squad": "units/tau/squad_breachers"
+		},
+		"pathfinders": {
+			"template": "units/tau/pathfinder",
+			"count": 6,
+			"squad": "units/tau/squad_fire"
+		},
+		"kroot": {
+			"template": "units/tau/kroot",
+			"count": 10,
+			"squad": "units/tau/squad_kroot"
+		},
+		"vespid": {
+			"template": "units/tau/vespid",
+			"count": 6,
+			"squad": "units/tau/squad_vespid"
+		},
+		"drones": {
+			"template": "units/tau/attack_drone",
+			"count": 6,
+			"squad": "units/tau/squad_drones"
+		},
+		"stealth_suits": {
+			"template": "units/tau/crisis",
+			"count": 1
+		},
+		"crisis_suits": {
+			"template": "units/tau/crisis",
+			"count": 1
+		},
+		"broadsides": {
+			"template": "units/tau/battlesuit",
+			"count": 1
+		},
+		"riptide": {
+			"template": "units/tau/walker_tank",
+			"count": 1
+		},
+		"piranha": {
+			"template": "units/tau/devilfish",
+			"count": 1
+		},
+		"devilfish": {
+			"template": "units/tau/devilfish",
+			"count": 1
+		},
+		"hammerhead": {
+			"template": "units/tau/hammerhead",
+			"count": 1
+		},
+		"sky_ray": {
+			"template": "units/tau/skyray",
+			"count": 1
+		},
+		"we_jakhals": {
+			"template": "units/chaos_world_eaters/cultist",
+			"count": 10,
+			"squad": "units/chaos_world_eaters/squad_cultists"
+		},
+		"we_berzerkers": {
+			"template": "units/chaos_world_eaters/berserker",
+			"count": 5,
+			"squad": "units/chaos_world_eaters/squad_berserkers"
+		},
+		"we_eightbound": {
+			"template": "units/chaos_world_eaters/berserker",
+			"count": 3,
+			"squad": "units/chaos_world_eaters/squad_berserkers"
+		},
+		"we_exalted": {
+			"template": "units/chaos_world_eaters/berserker",
+			"count": 3,
+			"squad": "units/chaos_world_eaters/squad_berserkers"
+		},
+		"we_terminators": {
+			"template": "units/chaos/chaos_terminator",
+			"count": 5,
+			"squad": "units/chaos/squad_terminators"
+		},
+		"we_bloodletters": {
+			"template": "units/chaos_world_eaters/possessed",
+			"count": 2,
+			"squad": "units/chaos_world_eaters/squad_possessed"
+		},
+		"we_bloodcrushers": {
+			"template": "units/chaos_world_eaters/possessed",
+			"count": 3,
+			"squad": "units/chaos_world_eaters/squad_possessed"
+		},
+		"we_flesh_hounds": {
+			"template": "units/chaos_world_eaters/possessed",
+			"count": 2,
+			"squad": "units/chaos_world_eaters/squad_possessed"
+		},
+		"we_skull_cannon": {
+			"template": "units/chaos_world_eaters/chaos_predator",
+			"count": 1
+		},
+		"we_rhino": {
+			"template": "units/chaos_world_eaters/chaos_rhino",
+			"count": 1
+		},
+		"we_helbrute": {
+			"template": "units/chaos_world_eaters/helbrute",
+			"count": 1
+		},
+		"we_forgefiend": {
+			"template": "units/chaos_world_eaters/defiler",
+			"count": 1
+		},
+		"we_maulerfiend": {
+			"template": "units/chaos_world_eaters/defiler",
+			"count": 1
+		},
+		"we_spawn": {
+			"template": "units/chaos_world_eaters/possessed",
+			"count": 1
+		},
+		"dg_poxwalkers": {
+			"template": "units/chaos_death_guard/militia",
+			"count": 10,
+			"squad": "units/chaos_death_guard/squad_militia"
+		},
+		"dg_plague_marines": {
+			"template": "units/chaos_death_guard/chaos_marine",
+			"count": 5,
+			"squad": "units/chaos_death_guard/squad_marines"
+		},
+		"dg_blight_launchers": {
+			"template": "units/chaos_death_guard/chaos_marine",
+			"count": 5,
+			"squad": "units/chaos_death_guard/squad_marines"
+		},
+		"dg_blightlords": {
+			"template": "units/chaos/chaos_terminator",
+			"count": 5,
+			"squad": "units/chaos/squad_terminators"
+		},
+		"dg_deathshroud": {
+			"template": "units/chaos/chaos_terminator",
+			"count": 3,
+			"squad": "units/chaos/squad_terminators"
+		},
+		"dg_tallyman": {
+			"template": "units/chaos/chaos_terminator",
+			"count": 1
+		},
+		"dg_blightspawn": {
+			"template": "units/chaos/chaos_terminator",
+			"count": 1
+		},
+		"dg_putrifier": {
+			"template": "units/chaos/chaos_terminator",
+			"count": 1
+		},
+		"dg_blightbringer": {
+			"template": "units/chaos/chaos_terminator",
+			"count": 1
+		},
+		"dg_rhino": {
+			"template": "units/chaos_death_guard/chaos_rhino",
+			"count": 1
+		},
+		"dg_blight_hauler": {
+			"template": "units/chaos_death_guard/chaos_predator",
+			"count": 1
+		},
+		"dg_bloat_drone": {
+			"template": "units/chaos_death_guard/defiler",
+			"count": 1
+		},
+		"dg_plagueburst": {
+			"template": "units/chaos_death_guard/chaos_predator",
+			"count": 1
+		},
+		"dg_spawn": {
+			"template": "units/chaos_death_guard/possessed",
+			"count": 1
+		},
+		"ts_cultists": {
+			"template": "units/chaos_thousand_sons/cultist",
+			"count": 10,
+			"squad": "units/chaos_thousand_sons/squad_cultists"
+		},
+		"ts_tzaangors": {
+			"template": "units/chaos_thousand_sons/cultist",
+			"count": 8,
+			"squad": "units/chaos_thousand_sons/squad_cultists"
+		},
+		"ts_rubrics": {
+			"template": "units/chaos_thousand_sons/chaos_marine",
+			"count": 5,
+			"squad": "units/chaos_thousand_sons/squad_marines"
+		},
+		"ts_warpflamers": {
+			"template": "units/chaos_thousand_sons/chaos_marine",
+			"count": 5,
+			"squad": "units/chaos_thousand_sons/squad_marines"
+		},
+		"ts_scarab_occult": {
+			"template": "units/chaos/chaos_terminator",
+			"count": 5,
+			"squad": "units/chaos/squad_terminators"
+		},
+		"ts_shaman": {
+			"template": "units/chaos_thousand_sons/hero_sorcerer",
+			"count": 1
+		},
+		"ts_enlightened": {
+			"template": "units/chaos_thousand_sons/chaos_marine",
+			"count": 3,
+			"squad": "units/chaos_thousand_sons/squad_marines",
+			"lead": "units/chaos/chaos_terminator"
+		},
+		"ts_horrors": {
+			"template": "units/chaos_thousand_sons/horror",
+			"count": 8,
+			"squad": "units/chaos_thousand_sons/squad_horrors"
+		},
+		"ts_screamers": {
+			"template": "units/chaos_thousand_sons/horror",
+			"count": 3,
+			"squad": "units/chaos_thousand_sons/squad_horrors"
+		},
+		"ts_rhino": {
+			"template": "units/chaos_thousand_sons/chaos_rhino",
+			"count": 1
+		},
+		"ts_helbrute": {
+			"template": "units/chaos_thousand_sons/helbrute",
+			"count": 1
+		},
+		"ts_mutalith": {
+			"template": "units/chaos_thousand_sons/defiler",
+			"count": 1
+		},
+		"ts_defiler": {
+			"template": "units/chaos_thousand_sons/defiler",
+			"count": 1
+		},
+		"ts_spawn": {
+			"template": "units/chaos_thousand_sons/possessed",
+			"count": 1
+		},
+		"ec_tormentors": {
+			"template": "units/chaos_emperors_children/berserker",
+			"count": 5,
+			"squad": "units/chaos_emperors_children/squad_berserkers"
+		},
+		"ec_infractors": {
+			"template": "units/chaos_emperors_children/berserker",
+			"count": 5,
+			"squad": "units/chaos_emperors_children/squad_berserkers"
+		},
+		"ec_noise_marines": {
+			"template": "units/chaos_emperors_children/chaos_marine",
+			"count": 5,
+			"squad": "units/chaos_emperors_children/squad_marines"
+		},
+		"ec_blastmaster": {
+			"template": "units/chaos_emperors_children/chaos_marine",
+			"count": 5,
+			"squad": "units/chaos_emperors_children/squad_marines"
+		},
+		"ec_terminators": {
+			"template": "units/chaos/chaos_terminator",
+			"count": 5,
+			"squad": "units/chaos/squad_terminators"
+		},
+		"ec_daemonettes": {
+			"template": "units/chaos_emperors_children/possessed",
+			"count": 2,
+			"squad": "units/chaos_emperors_children/squad_possessed"
+		},
+		"ec_seekers": {
+			"template": "units/chaos_emperors_children/possessed",
+			"count": 2,
+			"squad": "units/chaos_emperors_children/squad_possessed"
+		},
+		"ec_fiends": {
+			"template": "units/chaos_emperors_children/possessed",
+			"count": 3,
+			"squad": "units/chaos_emperors_children/squad_possessed"
+		},
+		"ec_keeper": {
+			"template": "units/chaos_emperors_children/bloodthirster",
+			"count": 1
+		},
+		"ec_rhino": {
+			"template": "units/chaos_emperors_children/chaos_rhino",
+			"count": 1
+		},
+		"ec_predator": {
+			"template": "units/chaos_emperors_children/chaos_predator",
+			"count": 1
+		},
+		"ec_land_raider": {
+			"template": "units/chaos_emperors_children/chaos_predator",
+			"count": 1
+		},
+		"ec_maulerfiend": {
+			"template": "units/chaos_emperors_children/defiler",
+			"count": 1
+		},
+		"ec_spawn": {
+			"template": "units/chaos_emperors_children/possessed",
+			"count": 1
+		},
+		"um_intercessors": {
+			"template": "units/marines/tactical",
+			"count": 5,
+			"squad": "units/marines/squad_tactical"
+		},
+		"um_assault_intercessors": {
+			"template": "units/marines/assault",
+			"count": 5,
+			"squad": "units/marines/squad_assault"
+		},
+		"um_sternguard": {
+			"template": "units/marines/tactical",
+			"count": 5,
+			"squad": "units/marines/squad_tactical"
+		},
+		"um_scouts": {
+			"template": "units/marines/scout",
+			"count": 5,
+			"squad": "units/marines/squad_scouts"
+		},
+		"um_hellblasters": {
+			"template": "units/marines/tactical",
+			"count": 5,
+			"squad": "units/marines/squad_tactical"
+		},
+		"um_aggressors": {
+			"template": "units/marines/tactical",
+			"count": 3,
+			"squad": "units/marines/squad_tactical"
+		},
+		"um_inceptors": {
+			"template": "units/marines/tactical",
+			"count": 3,
+			"squad": "units/marines/squad_tactical"
+		},
+		"um_snipers": {
+			"template": "units/marines/scout",
+			"count": 5,
+			"squad": "units/marines/squad_scouts"
+		},
+		"um_apothecary": {
+			"template": "units/marines/hero_chaplain",
+			"count": 1
+		},
+		"um_eradicators": {
+			"template": "units/marines/tactical_missile",
+			"count": 3,
+			"squad": "units/marines/squad_tactical"
+		},
+		"um_redemptor": {
+			"template": "units/marines/dreadnought",
+			"count": 1
+		},
+		"um_repulsor": {
+			"template": "units/marines/land_raider",
+			"count": 1
+		},
+		"um_predator": {
+			"template": "units/marines/predator",
+			"count": 1
+		},
+		"ba_intercessors": {
+			"template": "units/marines_blood_angels/tactical",
+			"count": 5,
+			"squad": "units/marines_blood_angels/squad_tactical"
+		},
+		"ba_assault": {
+			"template": "units/marines_blood_angels/assault",
+			"count": 5,
+			"squad": "units/marines_blood_angels/squad_assault"
+		},
+		"ba_scouts": {
+			"template": "units/marines_blood_angels/scout",
+			"count": 5,
+			"squad": "units/marines_blood_angels/squad_scouts"
+		},
+		"ba_bladeguard": {
+			"template": "units/marines_blood_angels/assault",
+			"count": 5,
+			"squad": "units/marines_blood_angels/squad_assault"
+		},
+		"ba_inceptors": {
+			"template": "units/marines_blood_angels/tactical",
+			"count": 3,
+			"squad": "units/marines_blood_angels/squad_tactical"
+		},
+		"ba_death_company": {
+			"template": "units/marines_blood_angels/assault",
+			"count": 5,
+			"squad": "units/marines_blood_angels/squad_assault"
+		},
+		"ba_sanguinary_guard": {
+			"template": "units/marines_blood_angels/assault",
+			"count": 5,
+			"squad": "units/marines_blood_angels/squad_assault"
+		},
+		"ba_assault_terminators": {
+			"template": "units/marines_blood_angels/terminator",
+			"count": 5,
+			"squad": "units/marines_blood_angels/squad_terminator"
+		},
+		"ba_baal_predator": {
+			"template": "units/marines_blood_angels/predator",
+			"count": 1
+		},
+		"ba_furioso": {
+			"template": "units/marines_blood_angels/dreadnought",
+			"count": 1
+		},
+		"ba_dc_dreadnought": {
+			"template": "units/marines_blood_angels/dreadnought",
+			"count": 1
+		},
+		"ba_stormraven": {
+			"template": "units/marines_blood_angels/land_raider",
+			"count": 1
+		},
+		"sal_intercessors": {
+			"template": "units/marines_salamanders/tactical",
+			"count": 5,
+			"squad": "units/marines_salamanders/squad_tactical"
+		},
+		"sal_assault": {
+			"template": "units/marines_salamanders/assault",
+			"count": 5,
+			"squad": "units/marines_salamanders/squad_assault"
+		},
+		"sal_scouts": {
+			"template": "units/marines_salamanders/scout",
+			"count": 5,
+			"squad": "units/marines_salamanders/squad_scouts"
+		},
+		"sal_bladeguard": {
+			"template": "units/marines_salamanders/assault",
+			"count": 5,
+			"squad": "units/marines_salamanders/squad_assault"
+		},
+		"sal_infernus": {
+			"template": "units/marines_salamanders/tactical_flamer",
+			"count": 5,
+			"squad": "units/marines_salamanders/squad_tactical"
+		},
+		"sal_eradicators": {
+			"template": "units/marines_salamanders/tactical_missile",
+			"count": 3,
+			"squad": "units/marines_salamanders/squad_tactical"
+		},
+		"sal_vanguard": {
+			"template": "units/marines_salamanders/assault",
+			"count": 5,
+			"squad": "units/marines_salamanders/squad_assault"
+		},
+		"sal_terminators": {
+			"template": "units/marines_salamanders/terminator",
+			"count": 5,
+			"squad": "units/marines_salamanders/squad_terminator"
+		},
+		"sal_techmarine": {
+			"template": "units/marines_salamanders/terminator",
+			"count": 1
+		},
+		"sal_apothecary": {
+			"template": "units/marines_salamanders/hero_chaplain",
+			"count": 1
+		},
+		"sal_invictor": {
+			"template": "units/marines_salamanders/dreadnought",
+			"count": 1
+		},
+		"sal_redemptor": {
+			"template": "units/marines_salamanders/dreadnought",
+			"count": 1
+		},
+		"sal_redeemer": {
+			"template": "units/marines_salamanders/land_raider",
+			"count": 1
+		},
+		"sal_gladiator": {
+			"template": "units/marines_salamanders/predator",
+			"count": 1
+		},
+		"gk_strike": {
+			"template": "units/marines/tactical",
+			"count": 5,
+			"squad": "units/marines/squad_tactical"
+		},
+		"gk_purifiers": {
+			"template": "units/marines/tactical",
+			"count": 5,
+			"squad": "units/marines/squad_tactical"
+		},
+		"gk_interceptors": {
+			"template": "units/marines/assault",
+			"count": 5,
+			"squad": "units/marines/squad_assault"
+		},
+		"gk_purgators": {
+			"template": "units/marines/tactical",
+			"count": 5,
+			"squad": "units/marines/squad_tactical"
+		},
+		"gk_terminators": {
+			"template": "units/marines/terminator",
+			"count": 5,
+			"squad": "units/marines/squad_terminator"
+		},
+		"gk_paladins": {
+			"template": "units/marines/terminator",
+			"count": 3,
+			"squad": "units/marines/squad_terminator"
+		},
+		"gk_librarian": {
+			"template": "units/marines/hero_librarian",
+			"count": 1
+		},
+		"gk_chaplain": {
+			"template": "units/marines/hero_chaplain",
+			"count": 1
+		},
+		"gk_dreadknight": {
+			"template": "units/marines/dreadnought",
+			"count": 1
+		},
+		"gk_dreadnought": {
+			"template": "units/marines/dreadnought",
+			"count": 1
+		},
+		"gk_land_raider": {
+			"template": "units/marines/land_raider",
+			"count": 1
+		},
+		"gk_stormraven": {
+			"template": "units/marines/land_raider",
+			"count": 1
+		},
+		"mc_rangers": {
+			"template": "units/imperial/cadian",
+			"count": 8,
+			"squad": "units/imperial/squad_guardsmen"
+		},
+		"mc_vanguard": {
+			"template": "units/imperial/kasrkin",
+			"count": 8,
+			"squad": "units/imperial/squad_kasrkin"
+		},
+		"mc_infiltrators": {
+			"template": "units/imperial/kasrkin",
+			"count": 5,
+			"squad": "units/imperial/squad_kasrkin"
+		},
+		"mc_ruststalkers": {
+			"template": "units/imperial/kasrkin",
+			"count": 5,
+			"squad": "units/imperial/squad_kasrkin"
+		},
+		"mc_corpuscarii": {
+			"template": "units/imperial/cadian",
+			"count": 5,
+			"squad": "units/imperial/squad_guardsmen",
+			"lead": "units/imperial/hero_commissar"
+		},
+		"mc_fulgurites": {
+			"template": "units/imperial/cadian",
+			"count": 5,
+			"squad": "units/imperial/squad_guardsmen",
+			"lead": "units/imperial/hero_commissar"
+		},
+		"mc_pteraxii": {
+			"template": "units/imperial/cadian",
+			"count": 5,
+			"squad": "units/imperial/squad_guardsmen"
+		},
+		"mc_serberys": {
+			"template": "units/imperial/krieg_rider",
+			"count": 3,
+			"squad": "units/imperial/squad_krieg_riders"
+		},
+		"mc_kataphron": {
+			"template": "units/imperial/cadian",
+			"count": 3,
+			"squad": "units/imperial/squad_guardsmen"
+		},
+		"mc_kastelan": {
+			"template": "units/imperial/sentinel",
+			"count": 2
+		},
+		"mc_ironstrider": {
+			"template": "units/imperial/sentinel",
+			"count": 1
+		},
+		"mc_onager": {
+			"template": "units/imperial/sentinel",
+			"count": 1
+		},
+		"mc_skorpius": {
+			"template": "units/imperial/vehicle_leman_russ",
+			"count": 1
+		},
+		"sr_novitiates": {
+			"template": "units/marines/sister",
+			"count": 10,
+			"squad": "units/marines/squad_sisters"
+		},
+		"sr_militants": {
+			"template": "units/marines/sister",
+			"count": 8,
+			"squad": "units/marines/squad_sisters"
+		},
+		"sr_battle_sisters": {
+			"template": "units/marines/sister",
+			"count": 6,
+			"squad": "units/marines/squad_sisters"
+		},
+		"sr_dominions": {
+			"template": "units/marines/sister",
+			"count": 5,
+			"squad": "units/marines/squad_sisters"
+		},
+		"sr_veterans": {
+			"template": "units/marines/sister",
+			"count": 5,
+			"squad": "units/marines/squad_sisters"
+		},
+		"sr_celestians": {
+			"template": "units/marines/sister",
+			"count": 5,
+			"squad": "units/marines/squad_sisters"
+		},
+		"sr_repentia": {
+			"template": "units/marines/seraphim",
+			"count": 5,
+			"squad": "units/marines/squad_seraphim"
+		},
+		"sr_crusaders": {
+			"template": "units/marines/sister",
+			"count": 5,
+			"squad": "units/marines/squad_sisters"
+		},
+		"sr_geminae": {
+			"template": "units/marines/seraphim",
+			"count": 2,
+			"squad": "units/marines/squad_seraphim",
+			"lead": "units/imperial/hero_commissar"
+		},
+		"sr_arco": {
+			"template": "units/imperial/kasrkin",
+			"count": 5,
+			"squad": "units/imperial/squad_kasrkin"
+		},
+		"sr_penitent": {
+			"template": "units/imperial/sentinel",
+			"count": 1
+		},
+		"sr_mortifier": {
+			"template": "units/imperial/sentinel",
+			"count": 1
+		},
+		"sr_castigator": {
+			"template": "units/imperial/vehicle_leman_russ",
+			"count": 1
+		},
+		"cu_spears": {
+			"template": "units/marines_imperial_fists/assault",
+			"count": 3,
+			"squad": "units/marines_imperial_fists/squad_assault"
+		},
+		"cu_shields": {
+			"template": "units/marines_imperial_fists/assault",
+			"count": 3,
+			"squad": "units/marines_imperial_fists/squad_assault"
+		},
+		"cu_wardens": {
+			"template": "units/marines_imperial_fists/assault",
+			"count": 3,
+			"squad": "units/marines_imperial_fists/squad_assault"
+		},
+		"cu_vexilus": {
+			"template": "units/marines_imperial_fists/terminator",
+			"count": 1
+		},
+		"cu_allarus": {
+			"template": "units/marines_imperial_fists/terminator",
+			"count": 3,
+			"squad": "units/marines_imperial_fists/squad_terminator"
+		},
+		"cu_aquilon": {
+			"template": "units/marines_imperial_fists/terminator",
+			"count": 3,
+			"squad": "units/marines_imperial_fists/squad_terminator"
+		},
+		"cu_vertus": {
+			"template": "units/marines_imperial_fists/land_speeder",
+			"count": 3
+		},
+		"cu_venatari": {
+			"template": "units/marines_imperial_fists/tactical",
+			"count": 3,
+			"squad": "units/marines_imperial_fists/squad_tactical"
+		},
+		"cu_witchseekers": {
+			"template": "units/imperial/kasrkin",
+			"count": 5,
+			"squad": "units/imperial/squad_kasrkin"
+		},
+		"cu_achillus": {
+			"template": "units/marines_imperial_fists/dreadnought",
+			"count": 1
+		},
+		"cu_galatus": {
+			"template": "units/marines_imperial_fists/dreadnought",
+			"count": 1
+		},
+		"cu_telemon": {
+			"template": "units/marines_imperial_fists/dreadnought",
+			"count": 1
+		},
+		"cu_caladius": {
+			"template": "units/marines_imperial_fists/predator",
+			"count": 1
+		},
+		"dk_kabalites": {
+			"template": "units/dark_eldar/kabalite",
+			"count": 8,
+			"squad": "units/dark_eldar/squad_kabalites"
+		},
+		"dk_trueborn": {
+			"template": "units/dark_eldar/trueborn",
+			"count": 5,
+			"squad": "units/dark_eldar/squad_kabalites"
+		},
+		"dk_wyches": {
+			"template": "units/dark_eldar/wych",
+			"count": 8,
+			"squad": "units/dark_eldar/squad_wyches"
+		},
+		"dk_bloodbrides": {
+			"template": "units/dark_eldar/wych",
+			"count": 5,
+			"squad": "units/dark_eldar/squad_wyches"
+		},
+		"dk_incubi": {
+			"template": "units/dark_eldar/incubus",
+			"count": 5,
+			"squad": "units/dark_eldar/squad_incubi"
+		},
+		"dk_mandrakes": {
+			"template": "units/dark_eldar/incubus",
+			"count": 5,
+			"squad": "units/dark_eldar/squad_incubi"
+		},
+		"dk_hellions": {
+			"template": "units/dark_eldar/wych",
+			"count": 5,
+			"squad": "units/dark_eldar/squad_wyches"
+		},
+		"dk_scourges": {
+			"template": "units/dark_eldar/scourge",
+			"count": 5,
+			"squad": "units/dark_eldar/squad_scourges"
+		},
+		"dk_wracks": {
+			"template": "units/dark_eldar/incubus",
+			"count": 5,
+			"squad": "units/dark_eldar/squad_incubi"
+		},
+		"dk_talos": {
+			"template": "units/dark_eldar/warp_beast",
+			"count": 1
+		},
+		"dk_reavers": {
+			"template": "units/dark_eldar/warp_beast",
+			"count": 3
+		},
+		"dk_raider": {
+			"template": "units/dark_eldar/warp_beast",
+			"count": 1
+		},
+		"dk_ravager": {
+			"template": "units/dark_eldar/warp_beast",
+			"count": 1
+		},
+		"ac_tactical": {
+			"template": "units/marines/tactical",
+			"count": 5,
+			"squad": "units/marines/squad_tactical"
+		},
+		"ac_assault": {
+			"template": "units/marines/assault",
+			"count": 5,
+			"squad": "units/marines/squad_assault"
+		},
+		"ac_devastators": {
+			"template": "units/marines/tactical_missile",
+			"count": 5,
+			"squad": "units/marines/squad_tactical"
+		},
+		"ac_terminators": {
+			"template": "units/marines/terminator",
+			"count": 5,
+			"squad": "units/marines/squad_terminator"
+		},
+		"ac_apothecary": {
+			"template": "units/marines/hero_chaplain",
+			"count": 1
+		},
+		"ac_dreadnought": {
+			"template": "units/marines/dreadnought",
+			"count": 1
+		},
+		"ac_rhino": {
+			"template": "units/marines/predator",
+			"count": 1
+		},
+		"ac_predator": {
+			"template": "units/marines/predator",
+			"count": 1
+		},
+		"tl_rifles": {
+			"template": "units/imperial/cadian",
+			"count": 10,
+			"squad": "units/imperial/squad_guardsmen"
+		},
+		"tl_veterans": {
+			"template": "units/imperial/cadian",
+			"count": 8,
+			"squad": "units/imperial/squad_guardsmen"
+		},
+		"tl_heavy": {
+			"template": "units/imperial/cadian",
+			"count": 6,
+			"squad": "units/imperial/squad_guardsmen"
+		},
+		"tl_chimera": {
+			"template": "units/imperial/vehicle_chimera",
+			"count": 1
+		},
+		"tl_russ": {
+			"template": "units/imperial/vehicle_leman_russ",
+			"count": 1
+		},
+		"lm_tactical": {
+			"template": "units/marines_blood_angels/tactical",
+			"count": 5,
+			"squad": "units/marines_blood_angels/squad_tactical"
+		},
+		"lm_assault": {
+			"template": "units/marines_blood_angels/assault",
+			"count": 5,
+			"squad": "units/marines_blood_angels/squad_assault"
+		},
+		"lm_priest": {
+			"template": "units/marines_blood_angels/hero_chaplain",
+			"count": 1
+		},
+		"lm_dreadnought": {
+			"template": "units/marines_blood_angels/dreadnought",
+			"count": 1
+		},
+		"lm_baal": {
+			"template": "units/marines_blood_angels/predator",
+			"count": 1
+		},
+		"mw_scouts": {
+			"template": "units/marines/scout",
+			"count": 5,
+			"squad": "units/marines/squad_scouts"
+		},
+		"mw_tactical": {
+			"template": "units/marines/tactical",
+			"count": 5,
+			"squad": "units/marines/squad_tactical"
+		},
+		"mw_snipers": {
+			"template": "units/marines/scout",
+			"count": 5,
+			"squad": "units/marines/squad_scouts"
+		},
+		"mw_speeder": {
+			"template": "units/marines/land_speeder",
+			"count": 2
+		},
+		"ex_tactical": {
+			"template": "units/marines/tactical",
+			"count": 5,
+			"squad": "units/marines/squad_tactical"
+		},
+		"ex_vanguard": {
+			"template": "units/marines/assault",
+			"count": 5,
+			"squad": "units/marines/squad_assault"
+		},
+		"ex_terminators": {
+			"template": "units/marines/terminator",
+			"count": 5,
+			"squad": "units/marines/squad_terminator"
+		},
+		"ex_land_raider": {
+			"template": "units/marines/land_raider",
+			"count": 1
+		},
+		"kr_rifles": {
+			"template": "units/imperial/krieg",
+			"count": 10,
+			"squad": "units/imperial/squad_krieg"
+		},
+		"kr_watchmaster": {
+			"template": "units/imperial/krieg",
+			"count": 8,
+			"squad": "units/imperial/squad_krieg",
+			"lead": "units/imperial/hero_commissar"
+		},
+		"kr_grenadiers": {
+			"template": "units/imperial/kasrkin",
+			"count": 6,
+			"squad": "units/imperial/squad_kasrkin"
+		},
+		"kr_engineers": {
+			"template": "units/imperial/krieg",
+			"count": 6,
+			"squad": "units/imperial/squad_krieg"
+		},
+		"kr_plasma": {
+			"template": "units/imperial/cadian_gl",
+			"count": 6,
+			"squad": "units/imperial/squad_guardsmen"
+		},
+		"kr_flamers": {
+			"template": "units/imperial/krieg_flamer",
+			"count": 6,
+			"squad": "units/imperial/squad_krieg"
+		},
+		"kr_heavy": {
+			"template": "units/imperial/krieg",
+			"count": 6,
+			"squad": "units/imperial/squad_krieg"
+		},
+		"kr_riders": {
+			"template": "units/imperial/krieg_rider",
+			"count": 3,
+			"squad": "units/imperial/squad_krieg_riders"
+		},
+		"kr_quartermaster": {
+			"template": "units/imperial/hero_commissar",
+			"count": 1
+		},
+		"kr_vox": {
+			"template": "units/imperial/hero_commissar",
+			"count": 1
+		},
+		"kr_centaur": {
+			"template": "units/imperial/vehicle_chimera",
+			"count": 1
+		},
+		"kr_demolisher": {
+			"template": "units/imperial/vehicle_leman_russ",
+			"count": 1
+		},
+		"kr_earthshaker": {
+			"template": "units/imperial/vehicle_basilisk",
+			"count": 2
+		},
+		"kr_hades": {
+			"template": "units/imperial/vehicle_chimera",
+			"count": 1
+		},
+		"vr_rifles": {
+			"template": "units/imperial/cadian",
+			"count": 10,
+			"squad": "units/imperial/squad_guardsmen"
+		},
+		"vr_raiders": {
+			"template": "units/imperial/cadian",
+			"count": 10,
+			"squad": "units/imperial/squad_guardsmen"
+		},
+		"vr_grenadiers": {
+			"template": "units/imperial/kasrkin",
+			"count": 6,
+			"squad": "units/imperial/squad_kasrkin"
+		},
+		"vr_hmg": {
+			"template": "units/imperial/cadian",
+			"count": 6,
+			"squad": "units/imperial/squad_guardsmen"
+		},
+		"vr_preachers": {
+			"template": "units/chaos/cultist",
+			"count": 3,
+			"squad": "units/chaos/squad_cultists"
+		},
+		"vr_disciplinarians": {
+			"template": "units/imperial/cadian",
+			"count": 5,
+			"squad": "units/imperial/squad_guardsmen",
+			"lead": "units/imperial/hero_commissar"
+		},
+		"vr_heretek": {
+			"template": "units/imperial/hero_commissar",
+			"count": 1
+		},
+		"vr_cultists": {
+			"template": "units/chaos/cultist",
+			"count": 10,
+			"squad": "units/chaos/squad_cultists"
+		},
+		"vr_alpha": {
+			"template": "units/chaos/chaos_marine",
+			"count": 5,
+			"squad": "units/chaos/squad_marines"
+		},
+		"vr_chimera": {
+			"template": "units/imperial/vehicle_chimera",
+			"count": 1
+		},
+		"vr_russ": {
+			"template": "units/imperial/vehicle_leman_russ",
+			"count": 1
+		},
+		"vr_basilisk": {
+			"template": "units/imperial/vehicle_basilisk",
+			"count": 1
+		},
+		"vr_truck": {
+			"template": "units/imperial/vehicle_chimera",
+			"count": 2
+		}
+	},
+	"factions": {
+		"imperial": {
+			"race": "imperial",
+			"civ": "imperial",
+			"general": "units/imperial/hero_commissar",
+			"pod": "units/imperial/cadian"
+		},
+		"orks": {
+			"race": "orks",
+			"civ": "orks",
+			"general": "units/orks/hero_warboss",
+			"pod": "units/orks/boy"
+		},
+		"eldar": {
+			"race": "eldar",
+			"civ": "eldar",
+			"general": "units/eldar/hero_farseer",
+			"pod": "units/eldar/avenger"
+		},
+		"ultramarines": {
+			"race": "marines",
+			"civ": "marines",
+			"general": "units/marines/hero_captain",
+			"pod": "units/marines/tactical"
+		},
+		"tyranids": {
+			"race": "tyranids",
+			"civ": "chaos",
+			"general": "units/chaos/hero_daemon_prince",
+			"pod": "units/chaos/horror"
+		},
+		"chaos": {
+			"race": "chaos",
+			"civ": "chaos",
+			"general": "units/chaos/hero_lord",
+			"pod": "units/chaos/chaos_marine"
+		},
+		"necrons": {
+			"race": "necron",
+			"civ": "necron",
+			"general": "units/necron/hero_lord",
+			"pod": "units/necron/warrior"
+		},
+		"tau": {
+			"race": "tau",
+			"civ": "tau",
+			"general": "units/tau/hero_commander",
+			"pod": "units/tau/fire_warrior"
+		},
+		"world_eaters": {
+			"race": "chaos",
+			"civ": "chaos_world_eaters",
+			"general": "units/chaos_world_eaters/hero_lord",
+			"pod": "units/chaos_world_eaters/chaos_marine"
+		},
+		"death_guard": {
+			"race": "chaos",
+			"civ": "chaos_death_guard",
+			"general": "units/chaos_death_guard/hero_lord",
+			"pod": "units/chaos_death_guard/chaos_marine"
+		},
+		"thousand_sons": {
+			"race": "chaos",
+			"civ": "chaos_thousand_sons",
+			"general": "units/chaos_thousand_sons/hero_lord",
+			"pod": "units/chaos_thousand_sons/chaos_marine"
+		},
+		"emperors_children": {
+			"race": "chaos",
+			"civ": "chaos_emperors_children",
+			"general": "units/chaos_emperors_children/hero_lord",
+			"pod": "units/chaos_emperors_children/chaos_marine"
+		},
+		"blood_angels": {
+			"race": "marines",
+			"civ": "marines_blood_angels",
+			"general": "units/marines_blood_angels/hero_captain",
+			"pod": "units/marines_blood_angels/tactical"
+		},
+		"salamanders": {
+			"race": "marines",
+			"civ": "marines_salamanders",
+			"general": "units/marines_salamanders/hero_captain",
+			"pod": "units/marines_salamanders/tactical"
+		},
+		"grey_knights": {
+			"race": "marines",
+			"civ": "marines",
+			"general": "units/marines/hero_captain",
+			"pod": "units/marines/terminator"
+		},
+		"mechanicus": {
+			"race": "imperial",
+			"civ": "imperial",
+			"general": "units/imperial/hero_commissar",
+			"pod": "units/imperial/kasrkin"
+		},
+		"sororitas": {
+			"race": "imperial",
+			"civ": "imperial",
+			"general": "units/imperial/hero_commissar",
+			"pod": "units/marines/sister"
+		},
+		"custodes": {
+			"race": "marines",
+			"civ": "marines_imperial_fists",
+			"general": "units/marines_imperial_fists/hero_captain",
+			"pod": "units/marines_imperial_fists/tactical"
+		},
+		"drukhari": {
+			"race": "dark_eldar",
+			"civ": "dark_eldar",
+			"general": "units/dark_eldar/hero_archon",
+			"pod": "units/dark_eldar/kabalite"
+		},
+		"astral_claws": {
+			"race": "marines",
+			"civ": "marines",
+			"general": "units/marines/hero_captain",
+			"pod": "units/marines/tactical"
+		},
+		"krieg": {
+			"race": "imperial",
+			"civ": "imperial",
+			"general": "units/imperial/hero_commissar",
+			"pod": "units/imperial/krieg"
+		},
+		"vraks": {
+			"race": "imperial",
+			"civ": "imperial",
+			"general": "units/imperial/hero_commissar",
+			"pod": "units/imperial/cadian"
+		}
+	}
+}

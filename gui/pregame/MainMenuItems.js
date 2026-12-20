@@ -10,6 +10,84 @@ export const mainMenuItems = [
 		}
 	},
 	{
+		// Campanha de grande estratégia (veio do mod 40k_wars: gui/campaigns/wh40k/,
+		// campaigns/wh40k/); as batalhas 3D usam os esquadrões e modelos deste mod.
+		"caption": "[color=\"235 190 90\"]Campanha — Cruzadas do 41º Milênio[/color]",
+		"tooltip": "Grande estratégia: dez campanhas (Armageddon, Damocles, Cadia, o Grande Jogo dos Deuses, Thaurus, Badab, Vraks, Baal, a Guerra da Praga, Sautekh). Mova frotas, conquiste províncias e lidere as batalhas com os esquadrões do mod.",
+		"submenu": [
+			{
+				"caption": "Iniciar Cruzada",
+				"tooltip": "Começa uma nova campanha: escolha o cenário, o lado e a dificuldade.",
+				"onPress": closePageCallback =>
+				{
+					const template = CampaignTemplate.getTemplate("wh40k");
+					if (!template)
+					{
+						error("Campanha 'wh40k' não encontrada.");
+						return;
+					}
+					const run = new CampaignRun("wh40k_" + Date.now() + "_" + Math.floor(Math.random() * 100000))
+						.setTemplate(template)
+						.setMeta("Cruzada do 41º Milênio")
+						.save()
+						.setCurrent();
+					closePageCallback({ [Engine.openRequest]: {
+						"page": run.getMenuPath(),
+						"argument": { "filename": run.filename }
+					} });
+				}
+			},
+			{
+				"caption": "Continuar Cruzada",
+				"tooltip": "Volta para a última cruzada jogada.",
+				"onPress": closePageCallback =>
+				{
+					try
+					{
+						closePageCallback({ [Engine.openRequest]: {
+							"page": CampaignRun.getCurrentRun().getMenuPath()
+						} });
+					}
+					catch (err)
+					{
+						error("Erro ao abrir a cruzada: " + err);
+					}
+				},
+				"enabled": () => CampaignRun.hasCurrentRun()
+			},
+			{
+				"caption": "Carregar Cruzada",
+				"tooltip": "Escolhe uma cruzada salva.",
+				"onPress": closePageCallback =>
+				{
+					closePageCallback({ [Engine.openRequest]: { "page": "campaigns/load_modal/page.xml" } });
+				}
+			},
+			{
+				"caption": "Batalha Avulsa da Campanha",
+				"tooltip": "Uma batalha sem campanha, no mapa estratégico: escolha as facções, o terreno e o tamanho.",
+				"onPress": closePageCallback =>
+				{
+					closePageCallback({ [Engine.openRequest]: {
+						"page": "campaigns/wh40k/page.xml",
+						"argument": { "skirmish": true }
+					} });
+				}
+			},
+			{
+				"caption": "Códex",
+				"tooltip": "Todas as facções da campanha: unidades, generais, recursos especiais e rituais.",
+				"onPress": closePageCallback =>
+				{
+					closePageCallback({ [Engine.openRequest]: {
+						"page": "campaigns/wh40k/page.xml",
+						"argument": { "codex": true }
+					} });
+				}
+			}
+		]
+	},
+	{
 		"caption": translate("Learn to Play"),
 		"tooltip": translate("Learn how to play, start the tutorial, discover the technology trees, and the history behind the civilizations."),
 		"submenu": [

@@ -65,7 +65,6 @@
     <Bonus>1.5</Bonus>
   </Veterancy>
   <Decay>
-    <Active>true</Active>
     <SinkingAnim>false</SinkingAnim>
     <DelayTime>1.5</DelayTime>
     <SinkRate>0.4</SinkRate>

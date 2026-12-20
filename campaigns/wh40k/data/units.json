@@ -1,0 +1,8557 @@
+{
+	"Description": "Batalhões recrutáveis na campanha. power = força de um batalhão completo (resolução automática e dano na batalha 2D). category: infantry, vehicle, air (fileira no desdobramento, velocidade e alcance na batalha; air também acelera o apoio aéreo). range/speed/armor (opcionais) mudam o padrão da categoria na batalha 2D (core/Combat.js). men = homens ou veículos (baixas do apoio killstreak). portrait = retrato do líder (art/textures/ui/wh40k/portraits/<arquivo>); icon = ícone do tipo de tropa. quotes = frases do líder. needsHive: só recruta numa cidade ou fortaleza. group: força aliada do Império (factions.json: allies) — títulos e nomes próprios dos líderes. requires: orbit (frota própria na órbita), hive (cidade-colmeia), forge (estaleiro ou zona industrial), unique (um só na cruzada). terrain: afinidades de terreno da unidade na batalha 2D, por terreno da província (hive, jungle, ash...) ou feição (ruins, forest, crater, rocks, hill, water): multiplicadores de speed, range, dmg (dano causado) e taken (dano recebido), somados aos efeitos padrão da categoria (core/Combat.js). allTerrain: ignora as penalidades de velocidade do terreno (mochilas de salto). vsVehicle/vsInfantry/vsAir: multiplicador do dano contra veículos, infantaria ou aeronaves.",
+	"imperial": [
+		{
+			"id": "guard_platoon",
+			"name": "Pelotão de Infantaria",
+			"category": "infantry",
+			"cost": 100,
+			"upkeep": 8,
+			"power": 10,
+			"men": 7,
+			"portrait": "astra_inf/r0c0.png",
+			"desc": "Guardas de Krieg com lasgun e granadas. Baratos e numerosos.",
+			"quotes": [
+				"Pelotão pronto. Aguardando ordens, senhor!",
+				"Pelo Imperador! Diga para onde marchar.",
+				"Só na morte termina o dever.",
+				"Lasguns carregados. Estamos prontos."
+			],
+			"group": "guard",
+			"icon": "astra_inf/r0c0.png",
+			"terrain": {
+				"ruins": {
+					"taken": 0.9
+				},
+				"hive": {
+					"dmg": 1.05
+				}
+			}
+		},
+		{
+			"id": "guard_grenadiers",
+			"name": "Granadeiros de Krieg",
+			"category": "infantry",
+			"cost": 150,
+			"upkeep": 12,
+			"power": 15,
+			"men": 7,
+			"portrait": "astra_inf/r1c3.png",
+			"desc": "Tropa de choque com armadura de carapaça. Avançam sob fogo.",
+			"quotes": [
+				"Granadeiros a postos. Apontem o alvo.",
+				"Nossas vidas pertencem ao Imperador.",
+				"Daremos o primeiro passo na brecha."
+			],
+			"group": "guard",
+			"icon": "astra_inf/r1c3.png",
+			"terrain": {
+				"crater": {
+					"taken": 0.75
+				},
+				"water": {
+					"speed": 1.3
+				}
+			},
+			"entrench": true
+		},
+		{
+			"id": "sentinel",
+			"name": "Sentinela",
+			"category": "vehicle",
+			"cost": 170,
+			"upkeep": 12,
+			"power": 15,
+			"men": 1,
+			"portrait": "astra_veh/r0c2.png",
+			"desc": "Andador de reconhecimento com multilaser. Rápido em terreno difícil.",
+			"quotes": [
+				"Sentinela on-line. Varrendo o perímetro.",
+				"Pernas firmes, multilaser quente.",
+				"Contato à vista. Aguardo ordens."
+			],
+			"group": "guard",
+			"icon": "astra_veh/r0c2.png",
+			"terrain": {
+				"forest": {
+					"speed": 2.0
+				},
+				"jungle": {
+					"speed": 1.35
+				},
+				"rocks": {
+					"speed": 1.5
+				}
+			}
+		},
+		{
+			"id": "chimera",
+			"name": "Chimera",
+			"category": "vehicle",
+			"cost": 180,
+			"upkeep": 14,
+			"power": 18,
+			"men": 1,
+			"portrait": "astra_veh/r0c0.png",
+			"desc": "Transporte blindado com multilaser. Rápido e resistente.",
+			"quotes": [
+				"Chimera em movimento. Destino, senhor?",
+				"Motores quentes, torre girando.",
+				"Blindagem pronta para o fogo inimigo."
+			],
+			"group": "guard",
+			"icon": "astra_veh/r0c0.png",
+			"terrain": {
+				"water": {
+					"speed": 2.5
+				},
+				"mire": {
+					"speed": 1.3
+				}
+			}
+		},
+		{
+			"id": "leman_russ",
+			"name": "Leman Russ",
+			"category": "vehicle",
+			"cost": 300,
+			"upkeep": 22,
+			"power": 32,
+			"men": 1,
+			"portrait": "astra_veh/r1c0.png",
+			"needsHive": true,
+			"desc": "Carro de combate principal. Canhão de batalha devastador.",
+			"quotes": [
+				"Leman Russ pronto. Que o inimigo sinta a ira do Imperador.",
+				"Canhão carregado. Mostre-me o alvo.",
+				"Aço de Armageddon, fé de Terra."
+			],
+			"group": "guard",
+			"icon": "astra_veh/r1c0.png",
+			"terrain": {
+				"plains": {
+					"dmg": 1.15
+				},
+				"ash": {
+					"dmg": 1.1
+				},
+				"hive": {
+					"range": 0.9
+				}
+			}
+		},
+		{
+			"id": "valkyrie",
+			"name": "Valkyrie",
+			"category": "air",
+			"cost": 260,
+			"upkeep": 20,
+			"power": 24,
+			"men": 1,
+			"portrait": "astra_veh/r3c0.png",
+			"needsHive": true,
+			"desc": "Aeronave de assalto. Libera o apoio aéreo dos Marauders na batalha.",
+			"quotes": [
+				"Valkyrie no ar. Coordenadas?",
+				"Céus limpos, armas quentes.",
+				"Pronta para o mergulho, comandante."
+			],
+			"group": "guard",
+			"icon": "astra_veh/r3c0.png"
+		},
+		{
+			"id": "heavy_weapons",
+			"name": "Equipe de Armas Pesadas",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 140,
+			"upkeep": 10,
+			"power": 14,
+			"men": 6,
+			"portrait": "astra_inf/r1c2.png",
+			"icon": "astra_inf/r1c2.png",
+			"range": 0.13,
+			"speed": 0.016,
+			"desc": "Autocanhões e bólteres pesados da Guarda. Lenta, mas atira de longe.",
+			"quotes": [
+				"Tripé montado. Alvo designado?",
+				"Fogo de supressão quando quiser, senhor.",
+				"Munição pesada pronta."
+			],
+			"terrain": {
+				"hill": {
+					"dmg": 1.2
+				},
+				"ruins": {
+					"dmg": 1.15
+				}
+			}
+		},
+		{
+			"id": "field_artillery",
+			"name": "Bateria de Artilharia",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 220,
+			"upkeep": 16,
+			"power": 20,
+			"men": 3,
+			"portrait": "astra_veh/r2c0.png",
+			"icon": "astra_veh/r2c0.png",
+			"range": 0.27,
+			"speed": 0.011,
+			"armor": 0.7,
+			"needsHive": true,
+			"desc": "Canhões de campo: alcance enorme, mas frágeis se o inimigo chegar perto.",
+			"quotes": [
+				"Bateria pronta. Coordenadas?",
+				"Peças carregadas. Fogo ao seu sinal.",
+				"O Imperador guia os nossos obuses."
+			],
+			"terrain": {
+				"hill": {
+					"range": 1.3
+				},
+				"hive": {
+					"range": 0.8
+				}
+			}
+		},
+		{
+			"id": "commissar",
+			"name": "Comissário e Esquadra de Comando",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 200,
+			"upkeep": 14,
+			"power": 16,
+			"men": 5,
+			"portrait": "astra_inf/r2c0.png",
+			"icon": "astra_inf/r2c0.png",
+			"requires": [
+				"unique"
+			],
+			"desc": "Comissário com a esquadra de comando: a tropa por perto luta sem recuar.",
+			"quotes": [
+				"Covardia é traição. Avante!",
+				"Quem recuar responde a mim.",
+				"Pelo Imperador — e pela minha pistola."
+			],
+			"terrain": {
+				"hive": {
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "special_weapons",
+			"name": "Esquadra de Armas Especiais",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 170,
+			"upkeep": 12,
+			"power": 16,
+			"men": 6,
+			"portrait": "astra_inf/r0c2.png",
+			"icon": "astra_inf/r0c2.png",
+			"range": 0.09,
+			"vsVehicle": 1.3,
+			"desc": "Rifles de plasma e fuzis de fusão: fura blindagem de perto.",
+			"quotes": [
+				"Plasma carregado. Cuidado com o superaquecimento.",
+				"Mostre o blindado e ele derrete.",
+				"Arma especial, sorte especial."
+			]
+		},
+		{
+			"id": "flamers",
+			"name": "Esquadra de Lança-Chamas",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 150,
+			"upkeep": 10,
+			"power": 14,
+			"men": 6,
+			"portrait": "astra_inf/r0c3.png",
+			"icon": "astra_inf/r0c3.png",
+			"range": 0.04,
+			"vsInfantry": 1.3,
+			"terrain": {
+				"ruins": {
+					"dmg": 1.2
+				},
+				"forest": {
+					"dmg": 1.2
+				},
+				"jungle": {
+					"dmg": 1.15
+				}
+			},
+			"desc": "Purificação pelo fogo. Devastadora em ruínas e selvas.",
+			"quotes": [
+				"Queimem tudo!",
+				"O fogo purifica.",
+				"Prometio pronto, sargento."
+			]
+		},
+		{
+			"id": "ogryns",
+			"name": "Ogryns",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 220,
+			"upkeep": 16,
+			"power": 22,
+			"men": 3,
+			"portrait": "astra_inf/r3c0.png",
+			"icon": "astra_inf/r3c0.png",
+			"range": 0.04,
+			"armor": 1.3,
+			"speed": 0.024,
+			"desc": "Abomináveis leais: grandes, fortes e não muito espertos.",
+			"quotes": [
+				"Ogryn esmaga!",
+				"Senhor diz, Ogryn faz.",
+				"Cadê os inimigo pequeno?"
+			]
+		},
+		{
+			"id": "bullgryns",
+			"name": "Bullgryns",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 260,
+			"upkeep": 18,
+			"power": 24,
+			"men": 3,
+			"portrait": "astra_inf/r3c1.png",
+			"icon": "astra_inf/r3c1.png",
+			"range": 0.04,
+			"armor": 1.7,
+			"speed": 0.018,
+			"desc": "Ogryns com escudos de laje: muralha viva.",
+			"quotes": [
+				"Escudo levantado!",
+				"Ninguém passa por Bullgryn.",
+				"Bate no escudo, bate de volta."
+			]
+		},
+		{
+			"id": "ratlings",
+			"name": "Atiradores Ratling",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 150,
+			"upkeep": 10,
+			"power": 12,
+			"men": 5,
+			"portrait": "astra_inf/r3c2.png",
+			"icon": "astra_inf/r3c2.png",
+			"range": 0.22,
+			"speed": 0.018,
+			"terrain": {
+				"ruins": {
+					"taken": 0.7
+				},
+				"forest": {
+					"taken": 0.7
+				},
+				"hill": {
+					"range": 1.15
+				}
+			},
+			"desc": "Abhumanos franco-atiradores, mestres da camuflagem.",
+			"quotes": [
+				"Um tiro, um herege.",
+				"Fica quieto que eu acerto.",
+				"Tem chá? Depois do tiro."
+			]
+		},
+		{
+			"id": "hellhound",
+			"name": "Hellhound",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 230,
+			"upkeep": 16,
+			"power": 22,
+			"men": 1,
+			"portrait": "astra_veh/r0c3.png",
+			"icon": "astra_veh/r0c3.png",
+			"range": 0.06,
+			"vsInfantry": 1.3,
+			"terrain": {
+				"forest": {
+					"dmg": 1.2
+				},
+				"jungle": {
+					"dmg": 1.15
+				}
+			},
+			"desc": "Tanque lança-chamas: limpa trincheiras e selvas.",
+			"quotes": [
+				"Tanque de prometio cheio.",
+				"Vamos acender essa selva.",
+				"Nada se esconde do fogo."
+			]
+		},
+		{
+			"id": "manticore",
+			"name": "Manticore",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 280,
+			"upkeep": 20,
+			"power": 24,
+			"men": 1,
+			"portrait": "astra_veh/r2c2.png",
+			"icon": "astra_veh/r2c2.png",
+			"range": 0.3,
+			"speed": 0.016,
+			"armor": 0.8,
+			"needsHive": true,
+			"desc": "Lança-foguetes Storm Eagle: saturação de longo alcance.",
+			"quotes": [
+				"Foguetes no trilho.",
+				"Coordenadas recebidas.",
+				"Salva completa pronta."
+			]
+		},
+		{
+			"id": "hydra",
+			"name": "Hydra",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 240,
+			"upkeep": 16,
+			"power": 20,
+			"men": 1,
+			"portrait": "astra_veh/r2c3.png",
+			"icon": "astra_veh/r2c3.png",
+			"range": 0.16,
+			"vsAir": 1.6,
+			"desc": "Autocanhões quádruplos antiaéreos.",
+			"quotes": [
+				"Céu limpo? Por pouco tempo.",
+				"Autocanhões rodando.",
+				"Nenhum caça passa."
+			]
+		},
+		{
+			"id": "vendetta",
+			"name": "Vendetta",
+			"group": "guard",
+			"category": "air",
+			"cost": 300,
+			"upkeep": 22,
+			"power": 28,
+			"men": 1,
+			"portrait": "astra_veh/r3c1.png",
+			"icon": "astra_veh/r3c1.png",
+			"needsHive": true,
+			"vsVehicle": 1.3,
+			"desc": "Caça-tanques com canhões laser gêmeos.",
+			"quotes": [
+				"Vendetta no ar.",
+				"Lasers carregados, caçando blindados.",
+				"Alvo travado."
+			]
+		},
+		{
+			"id": "baneblade",
+			"name": "Baneblade",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 900,
+			"upkeep": 60,
+			"power": 70,
+			"men": 1,
+			"portrait": "astra_veh/r3c2.png",
+			"icon": "astra_veh/r3c2.png",
+			"range": 0.18,
+			"speed": 0.014,
+			"armor": 1.3,
+			"requires": [
+				"hive",
+				"unique"
+			],
+			"desc": "Super-pesado: uma catedral de aço sobre lagartas.",
+			"quotes": [
+				"A Baneblade avança. Abram caminho.",
+				"Canhão principal pronto. Que o Imperador guie.",
+				"Somos a fortaleza que anda."
+			]
+		},
+		{
+			"id": "intercessors",
+			"name": "Esquadra de Intercessores",
+			"group": "astartes",
+			"category": "infantry",
+			"cost": 380,
+			"upkeep": 26,
+			"power": 30,
+			"men": 5,
+			"portrait": "imperium/intercessor.png",
+			"icon": "imperium/intercessor.png",
+			"requires": [
+				"orbit"
+			],
+			"armor": 1.3,
+			"desc": "Primaris Space Marines com rifles bolter. Descem da Barca de Batalha.",
+			"quotes": [
+				"Esquadra pronta. Diga o alvo, e ele cai.",
+				"Somos a muralha do Imperador.",
+				"Bolters carregados. Sem misericórdia."
+			],
+			"terrain": {
+				"hive": {
+					"dmg": 1.1
+				},
+				"ruins": {
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "assault_marines",
+			"name": "Marines de Assalto",
+			"group": "astartes",
+			"category": "infantry",
+			"cost": 360,
+			"upkeep": 24,
+			"power": 28,
+			"men": 5,
+			"portrait": "imperium/assault_marine.png",
+			"icon": "imperium/assault_marine.png",
+			"requires": [
+				"orbit"
+			],
+			"speed": 0.04,
+			"range": 0.05,
+			"armor": 1.2,
+			"desc": "Mochilas de salto e espadas-serra: caem sobre o inimigo como raios.",
+			"quotes": [
+				"Mochilas acesas! Morte vinda do céu!",
+				"Espadas-serra prontas.",
+				"Saltaremos sobre eles."
+			],
+			"allTerrain": true
+		},
+		{
+			"id": "devastators",
+			"name": "Esquadra Devastadora",
+			"group": "astartes",
+			"category": "infantry",
+			"cost": 400,
+			"upkeep": 28,
+			"power": 30,
+			"men": 5,
+			"portrait": "imperium/devastator.png",
+			"icon": "imperium/devastator.png",
+			"requires": [
+				"orbit"
+			],
+			"range": 0.15,
+			"speed": 0.016,
+			"armor": 1.3,
+			"desc": "Armas pesadas dos Astartes: canhões laser e lança-mísseis.",
+			"quotes": [
+				"Canhões apontados. Apenas indique.",
+				"Nenhum blindado passará.",
+				"Fogo pesado ao seu comando."
+			],
+			"terrain": {
+				"hill": {
+					"range": 1.2
+				}
+			}
+		},
+		{
+			"id": "terminators",
+			"name": "Exterminadores",
+			"group": "astartes",
+			"category": "infantry",
+			"cost": 560,
+			"upkeep": 38,
+			"power": 42,
+			"men": 5,
+			"portrait": "imperium/terminator.png",
+			"icon": "imperium/terminator.png",
+			"requires": [
+				"orbit"
+			],
+			"speed": 0.015,
+			"armor": 1.7,
+			"desc": "Armadura Tática Dreadnought: quase indestrutíveis.",
+			"quotes": [
+				"Teleporte concluído. Purgar.",
+				"Nenhum xenos resiste à armadura Terminator.",
+				"Avançamos. Sempre."
+			],
+			"terrain": {
+				"station": {
+					"dmg": 1.2,
+					"taken": 0.85
+				},
+				"ruins": {
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "dreadnought",
+			"name": "Dreadnought",
+			"group": "astartes",
+			"category": "vehicle",
+			"cost": 540,
+			"upkeep": 36,
+			"power": 44,
+			"men": 1,
+			"portrait": "imperium/dreadnought.png",
+			"icon": "imperium/dreadnought.png",
+			"requires": [
+				"orbit"
+			],
+			"speed": 0.02,
+			"armor": 1.1,
+			"desc": "Um herói antigo num sarcófago blindado. Lento e implacável.",
+			"quotes": [
+				"Desperto mais uma vez para a guerra.",
+				"Séculos de batalha... e ainda há xenos.",
+				"Meu punho é o martelo do Imperador."
+			],
+			"terrain": {
+				"rocks": {
+					"speed": 1.4
+				}
+			}
+		},
+		{
+			"id": "battle_sisters",
+			"name": "Esquadra de Irmãs de Batalha",
+			"group": "sororitas",
+			"category": "infantry",
+			"cost": 220,
+			"upkeep": 15,
+			"power": 18,
+			"men": 7,
+			"portrait": "imperium/battle_sister.png",
+			"icon": "imperium/battle_sister.png",
+			"requires": [
+				"hive"
+			],
+			"armor": 1.1,
+			"desc": "Adepta Sororitas com bolters e lança-chamas. A fé é a sua armadura.",
+			"quotes": [
+				"A fé é o nosso escudo!",
+				"Em nome do Imperador, purificaremos.",
+				"Hinos nos lábios, bolters nas mãos."
+			],
+			"terrain": {
+				"hive": {
+					"dmg": 1.15,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "retributors",
+			"name": "Retribuidoras",
+			"group": "sororitas",
+			"category": "infantry",
+			"cost": 270,
+			"upkeep": 18,
+			"power": 22,
+			"men": 5,
+			"portrait": "imperium/retributor.png",
+			"icon": "imperium/retributor.png",
+			"requires": [
+				"hive"
+			],
+			"range": 0.13,
+			"speed": 0.016,
+			"desc": "Armas pesadas das Irmãs: bólteres pesados e multifusões.",
+			"quotes": [
+				"Retribuição para os hereges!",
+				"Armas pesadas abençoadas e prontas.",
+				"Que caiam sob o fogo sagrado."
+			],
+			"terrain": {
+				"hill": {
+					"range": 1.15
+				},
+				"hive": {
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "seraphim",
+			"name": "Serafins",
+			"group": "sororitas",
+			"category": "infantry",
+			"cost": 280,
+			"upkeep": 19,
+			"power": 22,
+			"men": 5,
+			"portrait": "imperium/seraphim.png",
+			"icon": "imperium/seraphim.png",
+			"requires": [
+				"hive"
+			],
+			"speed": 0.04,
+			"range": 0.06,
+			"desc": "Irmãs com mochilas de salto e pistolas gêmeas. Rápidas e mortais.",
+			"quotes": [
+				"Asas da fé, abram-se!",
+				"Desceremos como anjos vingadores.",
+				"O Imperador nos dá asas."
+			],
+			"allTerrain": true
+		},
+		{
+			"id": "exorcist",
+			"name": "Exorcista",
+			"group": "sororitas",
+			"category": "vehicle",
+			"cost": 380,
+			"upkeep": 26,
+			"power": 32,
+			"men": 1,
+			"portrait": "imperium/exorcist.png",
+			"icon": "imperium/exorcist.png",
+			"requires": [
+				"hive"
+			],
+			"range": 0.24,
+			"speed": 0.022,
+			"desc": "Órgão de mísseis num chassi Rhino: hinos e explosões de longe.",
+			"quotes": [
+				"O órgão canta a ira do Imperador.",
+				"Mísseis abençoados prontos.",
+				"Que a música da fé os destrua."
+			],
+			"terrain": {
+				"hill": {
+					"range": 1.2
+				}
+			}
+		},
+		{
+			"id": "skitarii_rangers",
+			"name": "Patrulheiros Skitarii",
+			"group": "mechanicus",
+			"category": "infantry",
+			"cost": 170,
+			"upkeep": 12,
+			"power": 15,
+			"men": 8,
+			"portrait": "imperium/skitarii_ranger.png",
+			"icon": "imperium/skitarii_ranger.png",
+			"requires": [
+				"forge"
+			],
+			"range": 0.12,
+			"desc": "Soldados ciborgues do Mechanicus com armas galvânicas de longo alcance.",
+			"quotes": [
+				"Parâmetros de combate carregados.",
+				"Alvo adquirido. Executando.",
+				"Pelo Omnissiah."
+			],
+			"terrain": {
+				"ash": {
+					"dmg": 1.15,
+					"taken": 0.9
+				},
+				"industrial": {
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "sicarians",
+			"name": "Sicários Infiltradores",
+			"group": "mechanicus",
+			"category": "infantry",
+			"cost": 240,
+			"upkeep": 16,
+			"power": 20,
+			"men": 5,
+			"portrait": "imperium/sicarian_infiltrator.png",
+			"icon": "imperium/sicarian_infiltrator.png",
+			"requires": [
+				"forge"
+			],
+			"speed": 0.034,
+			"range": 0.05,
+			"desc": "Caçadores silenciosos do Mechanicus. Confundem o inimigo e atacam de perto.",
+			"quotes": [
+				"Infiltração iniciada.",
+				"Ruído neural ativo.",
+				"O alvo não nos verá chegar."
+			],
+			"terrain": {
+				"ruins": {
+					"taken": 0.75
+				},
+				"forest": {
+					"taken": 0.75
+				},
+				"industrial": {
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "kataphron",
+			"name": "Destruidores Kataphron",
+			"group": "mechanicus",
+			"category": "infantry",
+			"cost": 330,
+			"upkeep": 22,
+			"power": 28,
+			"men": 4,
+			"portrait": "imperium/kataphron_destroyer.png",
+			"icon": "imperium/kataphron_destroyer.png",
+			"requires": [
+				"forge"
+			],
+			"speed": 0.015,
+			"armor": 1.4,
+			"range": 0.1,
+			"desc": "Servidores de combate sobre lagartas, com canhões de plasma.",
+			"quotes": [
+				"Plasma em temperatura de culto.",
+				"Protocolo de destruição.",
+				"Rodando para a frente. Sempre."
+			],
+			"terrain": {
+				"industrial": {
+					"dmg": 1.15
+				},
+				"station": {
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "onager",
+			"name": "Onager Dunecrawler",
+			"group": "mechanicus",
+			"category": "vehicle",
+			"cost": 380,
+			"upkeep": 26,
+			"power": 32,
+			"men": 1,
+			"portrait": "imperium/onager.png",
+			"icon": "imperium/onager.png",
+			"requires": [
+				"forge"
+			],
+			"range": 0.17,
+			"desc": "Andador de quatro pernas com canhão de erradicação.",
+			"quotes": [
+				"Pernas firmes. Canhão aquecido.",
+				"Dunas ou ruínas: tanto faz.",
+				"Varredura completa. Alvos marcados."
+			],
+			"terrain": {
+				"ash": {
+					"speed": 1.2
+				},
+				"rocks": {
+					"speed": 1.6
+				},
+				"mountains": {
+					"speed": 1.25
+				}
+			}
+		},
+		{
+			"id": "skorpius",
+			"name": "Skorpius Desintegrador",
+			"group": "mechanicus",
+			"category": "vehicle",
+			"cost": 400,
+			"upkeep": 28,
+			"power": 34,
+			"men": 1,
+			"portrait": "imperium/skorpius_disintegrator.png",
+			"icon": "imperium/skorpius_disintegrator.png",
+			"requires": [
+				"forge"
+			],
+			"speed": 0.036,
+			"desc": "Tanque antigravitacional com canhão desintegrador.",
+			"quotes": [
+				"Desintegrador pronto.",
+				"Flutuando sobre o campo, Omnissiah conosco.",
+				"Matéria será desfeita."
+			],
+			"terrain": {
+				"water": {
+					"speed": 2.8
+				},
+				"mire": {
+					"speed": 1.4
+				}
+			}
+		},
+		{
+			"id": "inquisitor",
+			"name": "Inquisidor e Séquito",
+			"group": "agents",
+			"category": "infantry",
+			"cost": 400,
+			"upkeep": 24,
+			"power": 26,
+			"men": 4,
+			"portrait": "imperium/inquisitor.png",
+			"icon": "imperium/inquisitor.png",
+			"requires": [
+				"hive",
+				"unique"
+			],
+			"leaderTitles": [
+				"Inquisidor"
+			],
+			"desc": "Um Inquisidor do Ordo Xenos com acólitos. Ninguém escapa à Inquisição.",
+			"quotes": [
+				"A Inquisição tem olhos em toda parte.",
+				"Inocência não prova nada.",
+				"Queimem o xenos."
+			]
+		},
+		{
+			"id": "custodes",
+			"name": "Destacamento de Custódios",
+			"group": "agents",
+			"category": "infantry",
+			"cost": 700,
+			"upkeep": 40,
+			"power": 50,
+			"men": 3,
+			"portrait": "imperium/custodes.png",
+			"icon": "imperium/custodes.png",
+			"requires": [
+				"hive",
+				"unique"
+			],
+			"armor": 1.8,
+			"leaderTitles": [
+				"Capitão-Escudo"
+			],
+			"desc": "Guardiões dourados do Imperador. Raramente deixam Terra.",
+			"quotes": [
+				"Viemos de Terra. Isso basta.",
+				"O Imperador nos enviou.",
+				"Lâminas de guarda prontas."
+			]
+		},
+		{
+			"id": "grey_knights",
+			"name": "Cavaleiros Cinzentos",
+			"group": "agents",
+			"category": "infantry",
+			"cost": 600,
+			"upkeep": 36,
+			"power": 40,
+			"men": 5,
+			"portrait": "imperium/grey_knight.png",
+			"icon": "imperium/grey_knight.png",
+			"requires": [
+				"orbit",
+				"unique"
+			],
+			"armor": 1.5,
+			"leaderTitles": [
+				"Justicar",
+				"Irmão-Cavaleiro"
+			],
+			"desc": "Caçadores de demônios psíquicos. Teleportam para a batalha.",
+			"quotes": [
+				"Eu sou o martelo.",
+				"A escuridão não resiste à nossa luz.",
+				"Nemesis pronta."
+			]
+		},
+		{
+			"id": "eversor",
+			"name": "Assassino Eversor",
+			"group": "agents",
+			"category": "infantry",
+			"cost": 450,
+			"upkeep": 20,
+			"power": 30,
+			"men": 1,
+			"portrait": "imperium/eversor.png",
+			"icon": "imperium/eversor.png",
+			"requires": [
+				"hive",
+				"unique"
+			],
+			"speed": 0.045,
+			"range": 0.04,
+			"armor": 2.2,
+			"leaderTitles": [
+				"Agente"
+			],
+			"desc": "Assassino do Officio Assassinorum, cheio de drogas de combate.",
+			"quotes": [
+				"Alvo marcado.",
+				"...",
+				"Ninguém sobrevive ao Eversor."
+			],
+			"terrain": {
+				"ruins": {
+					"dmg": 1.3
+				},
+				"hive": {
+					"dmg": 1.2
+				}
+			}
+		},
+		{
+			"id": "deathwatch",
+			"name": "Equipe de Matança Deathwatch",
+			"group": "agents",
+			"category": "infantry",
+			"cost": 520,
+			"upkeep": 32,
+			"power": 36,
+			"men": 5,
+			"portrait": "imperium/deathwatch.png",
+			"icon": "imperium/deathwatch.png",
+			"requires": [
+				"orbit",
+				"unique"
+			],
+			"armor": 1.4,
+			"range": 0.1,
+			"leaderTitles": [
+				"Vigia-Sargento"
+			],
+			"desc": "Veteranos de vários Capítulos, especialistas em caçar xenos.",
+			"quotes": [
+				"Proteger. Purgar. Destruir xenos.",
+				"Munição especial carregada.",
+				"Sufoque o xenos."
+			],
+			"terrain": {
+				"jungle": {
+					"dmg": 1.15
+				}
+			}
+		}
+	],
+	"orks": [
+		{
+			"id": "boyz",
+			"name": "Bando de Rapazes",
+			"category": "infantry",
+			"cost": 80,
+			"upkeep": 6,
+			"power": 10,
+			"men": 9,
+			"portrait": "orks_inf/r0c0.png",
+			"desc": "Rapazes com choppa e slugga. Muitos, verdes e loucos por briga.",
+			"quotes": [
+				"WAAAGH! Onde é a briga, chefe?",
+				"Os rapazes tão coçando pra bater em alguém!",
+				"Mais dakka, menos papo!",
+				"Aponta pros humies e sai da frente!"
+			],
+			"group": "guard",
+			"terrain": {
+				"jungle": {
+					"dmg": 1.15,
+					"taken": 0.9
+				},
+				"forest": {
+					"dmg": 1.1
+				}
+			},
+			"icon": "orks_inf/r0c0.png"
+		},
+		{
+			"id": "shoota_boyz",
+			"name": "Rapazes Atiradores",
+			"category": "infantry",
+			"cost": 100,
+			"upkeep": 8,
+			"power": 11,
+			"men": 8,
+			"portrait": "orks_inf/r0c1.png",
+			"desc": "Shootas barulhentas: nem sempre acertam, mas atiram muito.",
+			"quotes": [
+				"Dakka dakka dakka!",
+				"Se fizer barulho, a gente acerta!",
+				"Chefe, cadê os alvos? As shootas tão com fome!"
+			],
+			"group": "guard",
+			"terrain": {
+				"ruins": {
+					"dmg": 1.1
+				}
+			},
+			"icon": "orks_inf/r0c1.png"
+		},
+		{
+			"id": "nobz",
+			"name": "Nobz",
+			"category": "infantry",
+			"cost": 170,
+			"upkeep": 14,
+			"power": 19,
+			"men": 5,
+			"portrait": "orks_inf/r1c0.png",
+			"desc": "Os maiores e mais brutos do bando, com garras de poder.",
+			"quotes": [
+				"Nobz prontos. Quem é o próximo a levar?",
+				"Grandes, verdes e de mau humor!",
+				"A gente arranca as latinha dos humies!"
+			],
+			"group": "guard",
+			"terrain": {
+				"hive": {
+					"dmg": 1.15
+				}
+			},
+			"icon": "orks_inf/r1c0.png"
+		},
+		{
+			"id": "trukk",
+			"name": "Trukk",
+			"category": "vehicle",
+			"cost": 150,
+			"upkeep": 10,
+			"power": 15,
+			"men": 1,
+			"portrait": "orks_veh/r1c0.png",
+			"desc": "Caminhão saqueado e pintado de vermelho: vermelho vai mais rápido!",
+			"quotes": [
+				"Vruum vruum! Pisa fundo!",
+				"Os vermelho vão mais rápido, chefe!",
+				"Trukk pronto pra atropelar!"
+			],
+			"group": "guard",
+			"terrain": {
+				"plains": {
+					"speed": 1.3
+				},
+				"ash": {
+					"speed": 1.3
+				}
+			},
+			"icon": "orks_veh/r1c0.png"
+		},
+		{
+			"id": "looted_wagon",
+			"name": "Vagão Saqueado",
+			"category": "vehicle",
+			"cost": 280,
+			"upkeep": 20,
+			"power": 30,
+			"men": 1,
+			"portrait": "orks_veh/r1c2.png",
+			"needsHive": true,
+			"desc": "Tanque dos humies, agora muito melhor: mais placas, mais dentes, mais kannon.",
+			"quotes": [
+				"A lata dos humies agora é nossa!",
+				"Kannon grandão carregado!",
+				"Bota mais placa e vai que vai!"
+			],
+			"group": "guard",
+			"terrain": {
+				"ash": {
+					"dmg": 1.1
+				},
+				"rok": {
+					"dmg": 1.1
+				}
+			},
+			"icon": "orks_veh/r1c2.png"
+		},
+		{
+			"id": "dakkajet",
+			"name": "Dakkajet",
+			"category": "air",
+			"cost": 220,
+			"upkeep": 16,
+			"power": 22,
+			"men": 1,
+			"portrait": "orks_veh/r2c1.png",
+			"needsHive": true,
+			"desc": "Caça barulhento. Libera o bombardeio dos Dakkajets na batalha.",
+			"quotes": [
+				"Dakkajet no ar! Ninguém é mais rápido!",
+				"Vou mergulhar e dar dakka!",
+				"Bombas soltas, chefe!"
+			],
+			"group": "guard",
+			"icon": "orks_veh/r2c1.png"
+		},
+		{
+			"id": "gretchin",
+			"name": "Bando de Grots",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 40,
+			"upkeep": 3,
+			"power": 5,
+			"men": 12,
+			"portrait": "orks_inf/r0c2.png",
+			"icon": "orks_inf/r0c2.png",
+			"range": 0.06,
+			"armor": 0.8,
+			"desc": "Grots baratos e covardes. Servem para absorver tiros.",
+			"quotes": [
+				"Precisa mesmo, chefe?",
+				"A gente vai... depois de vocês.",
+				"Grot também briga! Um pouquinho."
+			]
+		},
+		{
+			"id": "kommandos",
+			"name": "Kommandos",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 150,
+			"upkeep": 10,
+			"power": 14,
+			"men": 6,
+			"portrait": "orks_inf/r1c2.png",
+			"icon": "orks_inf/r1c2.png",
+			"range": 0.04,
+			"terrain": {
+				"forest": {
+					"taken": 0.7
+				},
+				"jungle": {
+					"taken": 0.75,
+					"dmg": 1.15
+				},
+				"ruins": {
+					"taken": 0.75
+				}
+			},
+			"desc": "Orks furtivos (pra um Ork). Atacam de onde ninguém espera.",
+			"quotes": [
+				"Shhh... os humies não viu a gente.",
+				"Pega pelas costas!",
+				"Sorrateiro é o nosso nome."
+			]
+		},
+		{
+			"id": "stormboyz",
+			"name": "Rapazes Foguete",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 170,
+			"upkeep": 12,
+			"power": 16,
+			"men": 6,
+			"portrait": "orks_inf/r1c3.png",
+			"icon": "orks_inf/r1c3.png",
+			"range": 0.04,
+			"speed": 0.042,
+			"allTerrain": true,
+			"desc": "Mochilas-foguete que às vezes explodem. Às vezes no inimigo.",
+			"quotes": [
+				"FOGUETE LIGADO!",
+				"Lá vem nóis do céu!",
+				"Se cair, cai em cima deles!"
+			]
+		},
+		{
+			"id": "burna_boyz",
+			"name": "Rapazes Lança-Chamas",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 160,
+			"upkeep": 11,
+			"power": 16,
+			"men": 5,
+			"portrait": "orks_inf/r2c0.png",
+			"icon": "orks_inf/r2c0.png",
+			"range": 0.045,
+			"vsInfantry": 1.3,
+			"terrain": {
+				"ruins": {
+					"dmg": 1.25
+				},
+				"hive": {
+					"dmg": 1.15
+				}
+			},
+			"desc": "Queimadores: fogo e cortes de maçarico.",
+			"quotes": [
+				"Esquenta eles!",
+				"Fogo bonito, chefe!",
+				"Queima, queima, QUEIMA!"
+			]
+		},
+		{
+			"id": "lootas",
+			"name": "Saqueadores (Lootas)",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 200,
+			"upkeep": 14,
+			"power": 18,
+			"men": 5,
+			"portrait": "orks_inf/r2c1.png",
+			"icon": "orks_inf/r2c1.png",
+			"range": 0.15,
+			"speed": 0.017,
+			"desc": "Deffguns montadas com peças saqueadas: muito dakka de longe.",
+			"quotes": [
+				"Deffgun cheia de dakka!",
+				"Mais dente pra nóis!",
+				"Mira? Pra que mira?"
+			]
+		},
+		{
+			"id": "tankbustas",
+			"name": "Caça-Tanques",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 190,
+			"upkeep": 13,
+			"power": 18,
+			"men": 5,
+			"portrait": "orks_inf/r2c2.png",
+			"icon": "orks_inf/r2c2.png",
+			"range": 0.1,
+			"vsVehicle": 1.6,
+			"desc": "Orks obcecados por explodir blindados com foguetes.",
+			"quotes": [
+				"Cadê os tanque?",
+				"Bum na lata!",
+				"Foguete grande pra lata grande!"
+			]
+		},
+		{
+			"id": "meganobz",
+			"name": "Meganobz",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 320,
+			"upkeep": 22,
+			"power": 30,
+			"men": 3,
+			"portrait": "orks_inf/r1c1.png",
+			"icon": "orks_inf/r1c1.png",
+			"range": 0.04,
+			"armor": 1.6,
+			"speed": 0.015,
+			"needsHive": true,
+			"desc": "Nobz em mega-armadura: lentos e quase inquebráveis.",
+			"quotes": [
+				"Mega-armadura no talo!",
+				"Pode atirar, num faz cosquinha!",
+				"A gente é os mais grandão!"
+			]
+		},
+		{
+			"id": "warbikers",
+			"name": "Motoqueiros da Guerra",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 200,
+			"upkeep": 14,
+			"power": 18,
+			"men": 3,
+			"portrait": "orks_veh/r0c3.png",
+			"icon": "orks_veh/r0c3.png",
+			"speed": 0.055,
+			"range": 0.08,
+			"terrain": {
+				"plains": {
+					"speed": 1.2
+				},
+				"ash": {
+					"speed": 1.2
+				}
+			},
+			"desc": "Motos barulhentas com dakka. Velocidade é tudo.",
+			"quotes": [
+				"Acelera!",
+				"Vruuum dakka dakka!",
+				"Ninguém pega nóis!"
+			]
+		},
+		{
+			"id": "battlewagon",
+			"name": "Vagão de Batalha",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 380,
+			"upkeep": 26,
+			"power": 40,
+			"men": 1,
+			"portrait": "orks_veh/r1c1.png",
+			"icon": "orks_veh/r1c1.png",
+			"armor": 1.2,
+			"needsHive": true,
+			"desc": "Fortaleza sobre lagartas, cheia de rapazes e dentes.",
+			"quotes": [
+				"Todo mundo a bordo!",
+				"Mais placas, mais dentes!",
+				"Atropela que é mais rápido!"
+			]
+		},
+		{
+			"id": "deffkoptas",
+			"name": "Deffkoptas",
+			"group": "guard",
+			"category": "air",
+			"cost": 180,
+			"upkeep": 12,
+			"power": 16,
+			"men": 2,
+			"portrait": "orks_veh/r2c0.png",
+			"icon": "orks_veh/r2c0.png",
+			"desc": "Helicópteros de sucata com serras e foguetes.",
+			"quotes": [
+				"Hélice girando, chefe!",
+				"Mergulho de dakka!",
+				"Voa que nem doido!"
+			]
+		},
+		{
+			"id": "burna_bommer",
+			"name": "Burna-Bommer",
+			"group": "guard",
+			"category": "air",
+			"cost": 280,
+			"upkeep": 20,
+			"power": 26,
+			"men": 1,
+			"portrait": "orks_veh/r2c2.png",
+			"icon": "orks_veh/r2c2.png",
+			"needsHive": true,
+			"vsInfantry": 1.2,
+			"desc": "Bombardeiro de bombas incendiárias.",
+			"quotes": [
+				"Bombas de fogo prontas!",
+				"Vai cair fogo do céu!",
+				"Queima geral!"
+			]
+		},
+		{
+			"id": "big_gunz",
+			"name": "Grandes Kanhões",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 180,
+			"upkeep": 12,
+			"power": 18,
+			"men": 3,
+			"portrait": "orks_veh/r2c3.png",
+			"icon": "orks_veh/r2c3.png",
+			"range": 0.26,
+			"speed": 0.01,
+			"armor": 0.7,
+			"desc": "Kanhões enormes operados por grots apavorados.",
+			"quotes": [
+				"Kanhão carregado... eu acho.",
+				"Tampa os ouvido!",
+				"Fogo! FOGO!"
+			]
+		},
+		{
+			"id": "killa_kans",
+			"name": "Killa Kans",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 210,
+			"upkeep": 14,
+			"power": 22,
+			"men": 3,
+			"portrait": "orks_veh/r3c0.png",
+			"icon": "orks_veh/r3c0.png",
+			"desc": "Latas-andantes pilotadas por grots com raiva.",
+			"quotes": [
+				"Agora o grot é grandão!",
+				"Esmaga!",
+				"Lata de matar pronta!"
+			]
+		},
+		{
+			"id": "deff_dread",
+			"name": "Deff Dread",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 300,
+			"upkeep": 20,
+			"power": 32,
+			"men": 1,
+			"portrait": "orks_veh/r3c1.png",
+			"icon": "orks_veh/r3c1.png",
+			"needsHive": true,
+			"range": 0.06,
+			"desc": "Andador de garras e kanhões: um Mek muito orgulhoso.",
+			"quotes": [
+				"Garras afiadas!",
+				"Corta e atira!",
+				"Dread de Ork é o melhor!"
+			]
+		},
+		{
+			"id": "gorkanaut",
+			"name": "Gorkanaut",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 700,
+			"upkeep": 46,
+			"power": 60,
+			"men": 1,
+			"portrait": "orks_veh/r3c2.png",
+			"icon": "orks_veh/r3c2.png",
+			"armor": 1.3,
+			"speed": 0.015,
+			"requires": [
+				"hive",
+				"unique"
+			],
+			"desc": "Andador gigante à imagem de Gork (ou Mork).",
+			"quotes": [
+				"Pisa neles!",
+				"Gork tá aqui!",
+				"Maior é melhor!"
+			]
+		},
+		{
+			"id": "stompa",
+			"name": "Stompa",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 1100,
+			"upkeep": 70,
+			"power": 85,
+			"men": 1,
+			"portrait": "orks_veh/r3c3.png",
+			"icon": "orks_veh/r3c3.png",
+			"armor": 1.4,
+			"speed": 0.011,
+			"range": 0.18,
+			"requires": [
+				"hive",
+				"unique"
+			],
+			"desc": "Uma catedral de sucata que anda. A maior lata da Waaagh!",
+			"quotes": [
+				"STOMPA PISA!",
+				"Pequenino tudo lá embaixo!",
+				"WAAAAAGH!"
+			]
+		}
+	],
+	"tyranids": [
+		{
+			"id": "termagants",
+			"name": "Ninhada de Termagantes",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 50,
+			"upkeep": 4,
+			"power": 7,
+			"men": 12,
+			"portrait": "tyranids/r0c0.png",
+			"icon": "tyranids/r0c0.png",
+			"range": 0.06,
+			"desc": "Criaturas de enxame com armas vivas. Muitas e descartáveis.",
+			"quotes": [
+				"(chiado do enxame)",
+				"...fome...",
+				"(sibilos em uníssono)"
+			],
+			"terrain": {
+				"biomass": {
+					"speed": 1.25,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "hormagaunts",
+			"name": "Ninhada de Hormagantes",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 55,
+			"upkeep": 4,
+			"power": 8,
+			"men": 12,
+			"portrait": "tyranids/r0c1.png",
+			"icon": "tyranids/r0c1.png",
+			"speed": 0.032,
+			"range": 0.03,
+			"vsInfantry": 1.1,
+			"desc": "Garras-foice e saltos: avançam rápido para o corpo a corpo.",
+			"quotes": [
+				"(guinchos famintos)",
+				"...rasgar...",
+				"(estalar de garras)"
+			],
+			"terrain": {
+				"biomass": {
+					"speed": 1.25,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "gargoyles",
+			"name": "Revoada de Gárgulas",
+			"group": "guard",
+			"category": "air",
+			"cost": 90,
+			"upkeep": 6,
+			"power": 10,
+			"men": 10,
+			"portrait": "tyranids/r0c2.png",
+			"icon": "tyranids/r0c2.png",
+			"desc": "Enxame alado que escurece o céu.",
+			"quotes": [
+				"(bater de asas)",
+				"...caçar do alto...",
+				"(gritos estridentes)"
+			],
+			"terrain": {
+				"biomass": {
+					"speed": 1.25,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "genestealers",
+			"name": "Genestealers",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 170,
+			"upkeep": 12,
+			"power": 18,
+			"men": 6,
+			"portrait": "tyranids/r0c3.png",
+			"icon": "tyranids/r0c3.png",
+			"speed": 0.032,
+			"range": 0.03,
+			"terrain": {
+				"hive": {
+					"dmg": 1.2,
+					"taken": 0.85
+				},
+				"ruins": {
+					"dmg": 1.15
+				},
+				"station": {
+					"dmg": 1.2
+				},
+				"biomass": {
+					"speed": 1.25,
+					"taken": 0.9
+				}
+			},
+			"desc": "Predadores infiltradores com garras que rasgam ceramita.",
+			"quotes": [
+				"...a prole cresce...",
+				"(silêncio mortal)",
+				"...o Patriarca chama..."
+			]
+		},
+		{
+			"id": "warriors",
+			"name": "Guerreiros Tiranídeos",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 190,
+			"upkeep": 13,
+			"power": 20,
+			"men": 3,
+			"portrait": "tyranids/r1c0.png",
+			"icon": "tyranids/r1c0.png",
+			"armor": 1.3,
+			"range": 0.08,
+			"desc": "Criaturas sinápticas: conduzem o enxame menor.",
+			"quotes": [
+				"A Mente da Colmeia ordena.",
+				"...consumir...",
+				"(rugido sináptico)"
+			],
+			"terrain": {
+				"biomass": {
+					"speed": 1.25,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "raveners",
+			"name": "Raveners",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 180,
+			"upkeep": 12,
+			"power": 18,
+			"men": 3,
+			"portrait": "tyranids/r1c1.png",
+			"icon": "tyranids/r1c1.png",
+			"speed": 0.04,
+			"range": 0.03,
+			"allTerrain": true,
+			"desc": "Serpentes escavadoras que surgem do chão.",
+			"quotes": [
+				"(tremor no solo)",
+				"...por baixo...",
+				"(silvo)"
+			],
+			"terrain": {
+				"biomass": {
+					"speed": 1.25,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "lictor",
+			"name": "Lictor",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 150,
+			"upkeep": 10,
+			"power": 14,
+			"men": 1,
+			"portrait": "tyranids/r1c2.png",
+			"icon": "tyranids/r1c2.png",
+			"range": 0.03,
+			"terrain": {
+				"forest": {
+					"taken": 0.6,
+					"dmg": 1.2
+				},
+				"jungle": {
+					"taken": 0.6,
+					"dmg": 1.2
+				},
+				"ruins": {
+					"taken": 0.65
+				},
+				"biomass": {
+					"speed": 1.25,
+					"taken": 0.9
+				}
+			},
+			"desc": "Caçador camaleônico que marca as presas para o enxame.",
+			"quotes": [
+				"...observando...",
+				"(nada se ouve)",
+				"...presa marcada..."
+			]
+		},
+		{
+			"id": "zoanthropes",
+			"name": "Zoantropos",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 240,
+			"upkeep": 16,
+			"power": 22,
+			"men": 3,
+			"portrait": "tyranids/r1c3.png",
+			"icon": "tyranids/r1c3.png",
+			"range": 0.14,
+			"armor": 1.3,
+			"needsHive": true,
+			"desc": "Cérebros flutuantes que disparam raios psíquicos.",
+			"quotes": [
+				"(zumbido psíquico)",
+				"...a sombra na disformidade...",
+				"(pressão na mente)"
+			],
+			"terrain": {
+				"biomass": {
+					"speed": 1.25,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "hive_guard",
+			"name": "Guarda da Colmeia",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 260,
+			"upkeep": 18,
+			"power": 24,
+			"men": 3,
+			"portrait": "tyranids/r2c0.png",
+			"icon": "tyranids/r2c0.png",
+			"range": 0.16,
+			"vsVehicle": 1.4,
+			"desc": "Armas impaladoras que caçam blindados.",
+			"quotes": [
+				"...proteger a sinapse...",
+				"(estalos de quitina)",
+				"...perfurar..."
+			],
+			"terrain": {
+				"biomass": {
+					"speed": 1.25,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "tyrant_guard",
+			"name": "Guarda do Tirano",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 280,
+			"upkeep": 18,
+			"power": 26,
+			"men": 3,
+			"portrait": "tyranids/r3c0.png",
+			"icon": "tyranids/r3c0.png",
+			"armor": 1.6,
+			"range": 0.03,
+			"desc": "Escudos vivos com lâminas de osso.",
+			"quotes": [
+				"(passos pesados)",
+				"...guardar...",
+				"(rosnado)"
+			],
+			"terrain": {
+				"biomass": {
+					"speed": 1.25,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "carnifex",
+			"name": "Carnifex",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 320,
+			"upkeep": 22,
+			"power": 36,
+			"men": 1,
+			"portrait": "tyranids/r2c1.png",
+			"icon": "tyranids/r2c1.png",
+			"armor": 1.2,
+			"range": 0.05,
+			"vsVehicle": 1.3,
+			"desc": "Monstro-aríete que derruba muralhas e tanques.",
+			"quotes": [
+				"(rugido ensurdecedor)",
+				"...esmagar...",
+				"(carga)"
+			],
+			"terrain": {
+				"biomass": {
+					"speed": 1.25,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "haruspex",
+			"name": "Haruspex",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 360,
+			"upkeep": 24,
+			"power": 40,
+			"men": 1,
+			"portrait": "tyranids/r3c1.png",
+			"icon": "tyranids/r3c1.png",
+			"range": 0.03,
+			"needsHive": true,
+			"desc": "Devorador colossal que engole as presas inteiras.",
+			"quotes": [
+				"(mandíbulas)",
+				"...devorar...",
+				"(fome sem fim)"
+			],
+			"terrain": {
+				"biomass": {
+					"speed": 1.25,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "mawloc",
+			"name": "Mawloc",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 420,
+			"upkeep": 28,
+			"power": 44,
+			"men": 1,
+			"portrait": "tyranids/r3c2.png",
+			"icon": "tyranids/r3c2.png",
+			"range": 0.04,
+			"allTerrain": true,
+			"needsHive": true,
+			"desc": "Verme gigante que emerge sob o inimigo.",
+			"quotes": [
+				"(o chão se abre)",
+				"...por baixo...",
+				"(estrondo)"
+			],
+			"terrain": {
+				"biomass": {
+					"speed": 1.25,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "tervigon",
+			"name": "Tervigon",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 520,
+			"upkeep": 34,
+			"power": 50,
+			"men": 1,
+			"portrait": "tyranids/r3c3.png",
+			"icon": "tyranids/r3c3.png",
+			"armor": 1.3,
+			"needsHive": true,
+			"desc": "Ninhada viva que gera termagantes sem parar.",
+			"quotes": [
+				"...a prole nasce...",
+				"(pulsar dos sacos)",
+				"...mais..."
+			],
+			"terrain": {
+				"biomass": {
+					"speed": 1.25,
+					"taken": 0.9
+				}
+			}
+		}
+	],
+	"chaos": [
+		{
+			"id": "cultists",
+			"name": "Cultistas",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 45,
+			"upkeep": 3,
+			"power": 6,
+			"men": 12,
+			"portrait": "chaos/r0c0.png",
+			"icon": "chaos/r0c0.png",
+			"range": 0.06,
+			"armor": 0.8,
+			"desc": "Fanáticos armados com o que encontram.",
+			"quotes": [
+				"Sangue para os Deuses!",
+				"O Saqueador nos guia!",
+				"Morte ao Falso Imperador!"
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "chaos_marines",
+			"name": "Marines do Caos",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 300,
+			"upkeep": 22,
+			"power": 26,
+			"men": 5,
+			"portrait": "chaos/r0c1.png",
+			"icon": "chaos/r0c1.png",
+			"armor": 1.3,
+			"desc": "Traidores da Legião Negra, dez mil anos de ódio.",
+			"quotes": [
+				"Pela Legião Negra!",
+				"Lembramos da traição.",
+				"Nossas armas têm fome."
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "havocs",
+			"name": "Havocs",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 360,
+			"upkeep": 24,
+			"power": 28,
+			"men": 5,
+			"portrait": "chaos/r0c2.png",
+			"icon": "chaos/r0c2.png",
+			"range": 0.15,
+			"speed": 0.016,
+			"armor": 1.3,
+			"vsVehicle": 1.3,
+			"desc": "Armas pesadas dos traidores.",
+			"quotes": [
+				"Fogo pesado!",
+				"Destruam as muralhas.",
+				"Que nada fique de pé."
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "raptors",
+			"name": "Raptores",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 320,
+			"upkeep": 22,
+			"power": 24,
+			"men": 5,
+			"portrait": "chaos/r0c3.png",
+			"icon": "chaos/r0c3.png",
+			"speed": 0.04,
+			"range": 0.05,
+			"armor": 1.2,
+			"allTerrain": true,
+			"desc": "Mochilas de salto e gritos de terror.",
+			"quotes": [
+				"Do céu, o terror!",
+				"Caçamos os fracos.",
+				"Ouçam nossos gritos!"
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "warp_talons",
+			"name": "Garras da Disformidade",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 360,
+			"upkeep": 24,
+			"power": 28,
+			"men": 5,
+			"portrait": "chaos/r1c0.png",
+			"icon": "chaos/r1c0.png",
+			"speed": 0.042,
+			"range": 0.03,
+			"armor": 1.2,
+			"allTerrain": true,
+			"desc": "Raptores mutados que saltam pela disformidade.",
+			"quotes": [
+				"A disformidade nos leva.",
+				"Garras famintas.",
+				"Rasgar a carne!"
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "chosen",
+			"name": "Escolhidos",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 400,
+			"upkeep": 26,
+			"power": 32,
+			"men": 5,
+			"portrait": "chaos/r1c1.png",
+			"icon": "chaos/r1c1.png",
+			"armor": 1.4,
+			"needsHive": true,
+			"desc": "Os veteranos favoritos dos Deuses.",
+			"quotes": [
+				"Os Deuses nos olham.",
+				"Provaremos nosso valor.",
+				"Glória ao Caos!"
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "chaos_terminators",
+			"name": "Exterminadores do Caos",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 560,
+			"upkeep": 38,
+			"power": 42,
+			"men": 5,
+			"portrait": "chaos/r1c2.png",
+			"icon": "chaos/r1c2.png",
+			"speed": 0.015,
+			"armor": 1.7,
+			"needsHive": true,
+			"desc": "Armadura Tática Dreadnought profanada.",
+			"quotes": [
+				"Teleporte concluído. Matem todos.",
+				"Somos imortais.",
+				"A Legião Negra marcha."
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "possessed",
+			"name": "Possuídos",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 380,
+			"upkeep": 26,
+			"power": 30,
+			"men": 5,
+			"portrait": "chaos/r1c3.png",
+			"icon": "chaos/r1c3.png",
+			"speed": 0.03,
+			"range": 0.03,
+			"armor": 1.3,
+			"desc": "Marines com demônios na carne.",
+			"quotes": [
+				"(risos que não são humanos)",
+				"A carne é nossa.",
+				"Libertem-nos!"
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "chaos_rhino",
+			"name": "Rhino do Caos",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 200,
+			"upkeep": 14,
+			"power": 20,
+			"men": 1,
+			"portrait": "chaos/r3c0.png",
+			"icon": "chaos/r3c0.png",
+			"desc": "Transporte blindado coberto de espinhos.",
+			"quotes": [
+				"Motores do ódio.",
+				"Todos a bordo, irmãos.",
+				"Atropelem os fracos."
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "predator",
+			"name": "Predator",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 340,
+			"upkeep": 24,
+			"power": 34,
+			"men": 1,
+			"portrait": "chaos/r3c1.png",
+			"icon": "chaos/r3c1.png",
+			"range": 0.14,
+			"needsHive": true,
+			"vsVehicle": 1.2,
+			"desc": "Tanque de apoio dos traidores.",
+			"quotes": [
+				"Canhões prontos.",
+				"Caçamos blindados.",
+				"Nada sobrevive."
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "obliterators",
+			"name": "Obliteradores",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 420,
+			"upkeep": 28,
+			"power": 40,
+			"men": 1,
+			"portrait": "chaos/r3c2.png",
+			"icon": "chaos/r3c2.png",
+			"range": 0.12,
+			"speed": 0.015,
+			"needsHive": true,
+			"desc": "Marines fundidos às armas pelo vírus da obliteração.",
+			"quotes": [
+				"(metal e carne rangem)",
+				"Armas... de carne...",
+				"OBLITERAR!"
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "defiler",
+			"name": "Profanador",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 480,
+			"upkeep": 32,
+			"power": 46,
+			"men": 1,
+			"portrait": "chaos/r3c3.png",
+			"icon": "chaos/r3c3.png",
+			"range": 0.2,
+			"needsHive": true,
+			"desc": "Máquina-demônio aracnídea com canhão de batalha.",
+			"quotes": [
+				"(o demônio ruge na máquina)",
+				"Profanar tudo.",
+				"Esmagar os fiéis."
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "chaos_spawn",
+			"name": "Cria do Caos",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 0,
+			"upkeep": 0,
+			"power": 34,
+			"men": 1,
+			"portrait": "chaos/r1c3.png",
+			"icon": "chaos/r1c3.png",
+			"range": 0.03,
+			"speed": 0.03,
+			"armor": 1.2,
+			"noRecruit": true,
+			"desc": "O que restou de um campeão rejeitado pelos deuses: uma massa de carne, garras e bocas. Não se recruta.",
+			"quotes": [
+				"(gorgolejos)",
+				"(gritos de mil bocas)",
+				"...eu... era... alguém..."
+			]
+		}
+	],
+	"eldar": [
+		{
+			"id": "guardians",
+			"name": "Guardiões",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 80,
+			"upkeep": 6,
+			"power": 9,
+			"men": 10,
+			"portrait": "eldar/r0c0.png",
+			"icon": "eldar/r0c0.png",
+			"range": 0.08,
+			"armor": 0.9,
+			"desc": "Civis do mundo-nave chamados às armas, com catapultas shuriken.",
+			"quotes": [
+				"Por Ulthwé.",
+				"O caminho nos guia.",
+				"Que o futuro seja nosso."
+			]
+		},
+		{
+			"id": "dire_avengers",
+			"name": "Vingadores Implacáveis",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 180,
+			"upkeep": 12,
+			"power": 18,
+			"men": 5,
+			"portrait": "eldar/r0c3.png",
+			"icon": "eldar/r0c3.png",
+			"range": 0.09,
+			"desc": "Guerreiros de Aspecto: disciplina e catapultas.",
+			"quotes": [
+				"Vingança para os caídos.",
+				"O Aspecto nos fortalece.",
+				"Nenhum passo atrás."
+			]
+		},
+		{
+			"id": "rangers",
+			"name": "Patrulheiros",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 160,
+			"upkeep": 11,
+			"power": 12,
+			"men": 5,
+			"portrait": "eldar/r0c2.png",
+			"icon": "eldar/r0c2.png",
+			"range": 0.22,
+			"speed": 0.02,
+			"terrain": {
+				"forest": {
+					"taken": 0.65
+				},
+				"ruins": {
+					"taken": 0.65
+				}
+			},
+			"desc": "Exilados do caminho com rifles longos e mantos camaleônicos.",
+			"quotes": [
+				"Já vi seu destino.",
+				"Um tiro, uma alma.",
+				"As sombras são minhas."
+			]
+		},
+		{
+			"id": "howling_banshees",
+			"name": "Banshees Uivantes",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 190,
+			"upkeep": 13,
+			"power": 18,
+			"men": 5,
+			"portrait": "eldar/r1c0.png",
+			"icon": "eldar/r1c0.png",
+			"speed": 0.034,
+			"range": 0.03,
+			"vsInfantry": 1.2,
+			"desc": "O grito delas paralisa; as espadas terminam o trabalho.",
+			"quotes": [
+				"Ouçam nosso lamento!",
+				"A morte é rápida.",
+				"Silêncio, depois o grito."
+			]
+		},
+		{
+			"id": "striking_scorpions",
+			"name": "Escorpiões Golpeadores",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 200,
+			"upkeep": 14,
+			"power": 20,
+			"men": 5,
+			"portrait": "eldar/r1c1.png",
+			"icon": "eldar/r1c1.png",
+			"range": 0.03,
+			"terrain": {
+				"forest": {
+					"taken": 0.75,
+					"dmg": 1.15
+				},
+				"jungle": {
+					"taken": 0.75,
+					"dmg": 1.15
+				}
+			},
+			"desc": "Emboscadores das selvas, ferrão nas máscaras.",
+			"quotes": [
+				"O escorpião espera.",
+				"Da selva, a morte.",
+				"Ferrão pronto."
+			]
+		},
+		{
+			"id": "fire_dragons",
+			"name": "Dragões de Fogo",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 230,
+			"upkeep": 16,
+			"power": 22,
+			"men": 5,
+			"portrait": "eldar/r1c2.png",
+			"icon": "eldar/r1c2.png",
+			"range": 0.05,
+			"vsVehicle": 1.8,
+			"desc": "Armas de fusão: derretem qualquer blindado.",
+			"quotes": [
+				"Cinzas a cinzas.",
+				"O dragão desperta.",
+				"Nenhuma armadura resiste."
+			]
+		},
+		{
+			"id": "dark_reapers",
+			"name": "Ceifadores Sombrios",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 240,
+			"upkeep": 16,
+			"power": 22,
+			"men": 5,
+			"portrait": "eldar/r1c3.png",
+			"icon": "eldar/r1c3.png",
+			"range": 0.17,
+			"speed": 0.016,
+			"desc": "Lança-mísseis precisos: ceifam de longe.",
+			"quotes": [
+				"A morte tem muitos nomes.",
+				"Ceifamos.",
+				"Alvos à vista."
+			]
+		},
+		{
+			"id": "swooping_hawks",
+			"name": "Falcões Mergulhadores",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 200,
+			"upkeep": 14,
+			"power": 16,
+			"men": 5,
+			"portrait": "eldar/r2c0.png",
+			"icon": "eldar/r2c0.png",
+			"speed": 0.045,
+			"allTerrain": true,
+			"desc": "Asas e granadas: caem de qualquer lugar.",
+			"quotes": [
+				"Do céu!",
+				"As asas nos levam.",
+				"Mergulho!"
+			]
+		},
+		{
+			"id": "warp_spiders",
+			"name": "Aranhas da Disformidade",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 220,
+			"upkeep": 15,
+			"power": 20,
+			"men": 5,
+			"portrait": "eldar/r2c1.png",
+			"icon": "eldar/r2c1.png",
+			"speed": 0.045,
+			"range": 0.07,
+			"allTerrain": true,
+			"desc": "Saltam curtas distâncias pela disformidade.",
+			"quotes": [
+				"Salto.",
+				"Estamos em toda parte.",
+				"A teia nos guarda."
+			]
+		},
+		{
+			"id": "wraithguard",
+			"name": "Guarda Espectral",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 380,
+			"upkeep": 26,
+			"power": 34,
+			"men": 3,
+			"portrait": "eldar/r3c1.png",
+			"icon": "eldar/r3c1.png",
+			"armor": 1.6,
+			"speed": 0.014,
+			"needsHive": true,
+			"desc": "Construtos de osso-espectral animados por almas.",
+			"quotes": [
+				"(eco das almas)",
+				"Nós lembramos.",
+				"Os mortos guardam os vivos."
+			]
+		},
+		{
+			"id": "jetbikes",
+			"name": "Jetbikes",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 220,
+			"upkeep": 15,
+			"power": 18,
+			"men": 3,
+			"portrait": "eldar/r3c2.png",
+			"icon": "eldar/r3c2.png",
+			"speed": 0.06,
+			"terrain": {
+				"water": {
+					"speed": 2.5
+				},
+				"mire": {
+					"speed": 1.3
+				},
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			},
+			"desc": "Motos antigravitacionais velozes.",
+			"quotes": [
+				"Mais rápido que o pensamento.",
+				"Ventos de Ulthwé!",
+				"Ataque e sumiço."
+			]
+		},
+		{
+			"id": "falcon",
+			"name": "Falcão",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 360,
+			"upkeep": 24,
+			"power": 34,
+			"men": 1,
+			"portrait": "eldar/r3c3.png",
+			"icon": "eldar/r3c3.png",
+			"range": 0.15,
+			"speed": 0.04,
+			"needsHive": true,
+			"terrain": {
+				"water": {
+					"speed": 2.5
+				},
+				"mire": {
+					"speed": 1.3
+				},
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			},
+			"desc": "Tanque antigravitacional gracioso e mortal.",
+			"quotes": [
+				"Graça e fúria.",
+				"Canhões de pulso prontos.",
+				"Flutuando sobre a ruína."
+			]
+		}
+	],
+	"necrons": [
+		{
+			"id": "necron_warriors",
+			"name": "Guerreiros Necrons",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 120,
+			"upkeep": 8,
+			"power": 12,
+			"men": 10,
+			"portrait": "necrons/r0c0.png",
+			"icon": "necrons/r0c0.png",
+			"armor": 1.2,
+			"desc": "Legiões de metal vivo com esfoladores gauss. Levantam-se de novo.",
+			"quotes": [
+				"(estalos metálicos)",
+				"...protocolos ativos...",
+				"Obedecemos."
+			],
+			"terrain": {
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "immortals",
+			"name": "Imortais",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 240,
+			"upkeep": 16,
+			"power": 22,
+			"men": 5,
+			"portrait": "necrons/r0c1.png",
+			"icon": "necrons/r0c1.png",
+			"armor": 1.4,
+			"desc": "Veteranos de elite das dinastias.",
+			"quotes": [
+				"Somos eternos.",
+				"A galáxia é nossa por direito.",
+				"Ordens recebidas."
+			],
+			"terrain": {
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "deathmarks",
+			"name": "Marcadores da Morte",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 200,
+			"upkeep": 14,
+			"power": 16,
+			"men": 5,
+			"portrait": "necrons/r0c2.png",
+			"icon": "necrons/r0c2.png",
+			"range": 0.22,
+			"speed": 0.018,
+			"desc": "Assassinos que caçam de dimensões paralelas.",
+			"quotes": [
+				"Alvo marcado.",
+				"Caçamos entre dimensões.",
+				"Ninguém escapa."
+			],
+			"terrain": {
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "flayed_ones",
+			"name": "Esfolados",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 170,
+			"upkeep": 11,
+			"power": 18,
+			"men": 6,
+			"portrait": "necrons/r0c3.png",
+			"icon": "necrons/r0c3.png",
+			"speed": 0.028,
+			"range": 0.03,
+			"terrain": {
+				"ruins": {
+					"dmg": 1.2
+				},
+				"hive": {
+					"dmg": 1.2
+				},
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			},
+			"desc": "Necrons amaldiçoados que vestem a pele das vítimas.",
+			"quotes": [
+				"(raspar de garras)",
+				"...carne...",
+				"(sussurros loucos)"
+			]
+		},
+		{
+			"id": "lychguard",
+			"name": "Guarda-Lych",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 340,
+			"upkeep": 22,
+			"power": 30,
+			"men": 5,
+			"portrait": "necrons/r1c0.png",
+			"icon": "necrons/r1c0.png",
+			"armor": 1.6,
+			"needsHive": true,
+			"desc": "Guarda pessoal dos nobres, com escudos dispersores.",
+			"quotes": [
+				"Protegemos o Senhor.",
+				"Nenhum passo.",
+				"Lealdade eterna."
+			],
+			"terrain": {
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "praetorians",
+			"name": "Pretorianos Triarcas",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 320,
+			"upkeep": 22,
+			"power": 26,
+			"men": 5,
+			"portrait": "necrons/r1c1.png",
+			"icon": "necrons/r1c1.png",
+			"allTerrain": true,
+			"speed": 0.032,
+			"armor": 1.3,
+			"desc": "Juízes antigos que voam com motores antigravitacionais.",
+			"quotes": [
+				"As leis antigas valem.",
+				"Julgamento.",
+				"Desonrados morrerão."
+			],
+			"terrain": {
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "scarabs",
+			"name": "Enxame de Escaravelhos",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 100,
+			"upkeep": 7,
+			"power": 10,
+			"men": 12,
+			"portrait": "necrons/r2c0.png",
+			"icon": "necrons/r2c0.png",
+			"speed": 0.035,
+			"range": 0.02,
+			"vsVehicle": 1.3,
+			"desc": "Construtos que devoram matéria — e blindagem.",
+			"quotes": [
+				"(zumbido metálico)",
+				"(enxame)",
+				"(estalidos)"
+			],
+			"terrain": {
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "canoptek_wraiths",
+			"name": "Espectros Canoptek",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 320,
+			"upkeep": 22,
+			"power": 26,
+			"men": 3,
+			"portrait": "necrons/r2c1.png",
+			"icon": "necrons/r2c1.png",
+			"speed": 0.04,
+			"range": 0.03,
+			"allTerrain": true,
+			"desc": "Construtos que atravessam paredes.",
+			"quotes": [
+				"(fase)",
+				"(atravessando)",
+				"(garras)"
+			],
+			"terrain": {
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "skorpekh",
+			"name": "Destruidores Skorpekh",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 340,
+			"upkeep": 22,
+			"power": 30,
+			"men": 3,
+			"portrait": "necrons/r2c3.png",
+			"icon": "necrons/r2c3.png",
+			"speed": 0.03,
+			"range": 0.03,
+			"armor": 1.3,
+			"desc": "Niilistas com lâminas hiperfásicas.",
+			"quotes": [
+				"Exterminar.",
+				"Toda vida acabará.",
+				"Lâminas famintas."
+			],
+			"terrain": {
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "spyder",
+			"name": "Aranha Canoptek",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 260,
+			"upkeep": 18,
+			"power": 24,
+			"men": 1,
+			"portrait": "necrons/r2c2.png",
+			"icon": "necrons/r2c2.png",
+			"desc": "Construto que repara a legião e solta escaravelhos.",
+			"quotes": [
+				"(reparo em andamento)",
+				"(zumbido)",
+				"(escaravelhos liberados)"
+			],
+			"terrain": {
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "destroyers",
+			"name": "Destruidores",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 340,
+			"upkeep": 22,
+			"power": 28,
+			"men": 3,
+			"portrait": "necrons/r3c0.png",
+			"icon": "necrons/r3c0.png",
+			"range": 0.16,
+			"speed": 0.035,
+			"terrain": {
+				"water": {
+					"speed": 2.5
+				},
+				"mire": {
+					"speed": 1.3
+				},
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			},
+			"desc": "Necrons fundidos a plataformas flutuantes de canhões.",
+			"quotes": [
+				"Purgar a vida.",
+				"Disparo.",
+				"Nenhum sobrevivente."
+			]
+		},
+		{
+			"id": "doomsday_ark",
+			"name": "Arca do Juízo Final",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 480,
+			"upkeep": 32,
+			"power": 44,
+			"men": 1,
+			"portrait": "necrons/r3c2.png",
+			"icon": "necrons/r3c2.png",
+			"range": 0.26,
+			"speed": 0.02,
+			"needsHive": true,
+			"desc": "Barca com canhão do juízo final.",
+			"quotes": [
+				"Carregando o juízo.",
+				"Fim.",
+				"Disparo apocalíptico."
+			],
+			"terrain": {
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "monolith",
+			"name": "Monólito",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 1100,
+			"upkeep": 70,
+			"power": 80,
+			"men": 1,
+			"portrait": "necrons/r3c3.png",
+			"icon": "necrons/r3c3.png",
+			"armor": 1.6,
+			"speed": 0.01,
+			"range": 0.16,
+			"requires": [
+				"hive",
+				"unique"
+			],
+			"desc": "Pirâmide flutuante e portal da eternidade.",
+			"quotes": [
+				"(o portal se abre)",
+				"A eternidade chegou.",
+				"(ressonância)"
+			],
+			"terrain": {
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			}
+		}
+	],
+	"tau": [
+		{
+			"id": "fire_warriors",
+			"name": "Guerreiros de Fogo",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 120,
+			"upkeep": 8,
+			"power": 12,
+			"men": 8,
+			"portrait": "tau/r0c0.png",
+			"icon": "tau/r0c0.png",
+			"range": 0.14,
+			"armor": 0.9,
+			"desc": "Rifles de pulso de longo alcance: fogo constante.",
+			"quotes": [
+				"Pelo Bem Maior!",
+				"Fogo de pulso pronto.",
+				"Mantenham a distância."
+			]
+		},
+		{
+			"id": "breachers",
+			"name": "Equipe de Rompedores",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 130,
+			"upkeep": 9,
+			"power": 14,
+			"men": 8,
+			"portrait": "tau/r0c1.png",
+			"icon": "tau/r0c1.png",
+			"range": 0.06,
+			"desc": "Carabinas de pulso para combate a curta distância.",
+			"quotes": [
+				"Rompendo.",
+				"Curta distância, alto impacto.",
+				"Avancem com cautela."
+			]
+		},
+		{
+			"id": "pathfinders",
+			"name": "Batedores",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 120,
+			"upkeep": 8,
+			"power": 10,
+			"men": 6,
+			"portrait": "tau/r0c2.png",
+			"icon": "tau/r0c2.png",
+			"range": 0.16,
+			"terrain": {
+				"forest": {
+					"taken": 0.75
+				},
+				"ruins": {
+					"taken": 0.75
+				}
+			},
+			"desc": "Marcadores laser: guiam o fogo do resto do exército.",
+			"quotes": [
+				"Alvo marcado.",
+				"Batedores em posição.",
+				"Vemos tudo."
+			]
+		},
+		{
+			"id": "kroot",
+			"name": "Kroot",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 80,
+			"upkeep": 6,
+			"power": 10,
+			"men": 10,
+			"portrait": "tau/r0c3.png",
+			"icon": "tau/r0c3.png",
+			"range": 0.05,
+			"terrain": {
+				"jungle": {
+					"dmg": 1.2,
+					"taken": 0.75
+				},
+				"forest": {
+					"dmg": 1.2,
+					"taken": 0.75
+				}
+			},
+			"desc": "Mercenários caçadores, mestres da selva.",
+			"quotes": [
+				"A caça começa.",
+				"Carne fresca.",
+				"Os Kroot seguem a trilha."
+			]
+		},
+		{
+			"id": "vespid",
+			"name": "Vespídeos",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 130,
+			"upkeep": 9,
+			"power": 12,
+			"men": 6,
+			"portrait": "tau/r1c0.png",
+			"icon": "tau/r1c0.png",
+			"speed": 0.042,
+			"allTerrain": true,
+			"desc": "Insetoides alados com armas de neutrões.",
+			"quotes": [
+				"(zumbido)",
+				"A colmeia serve ao Bem Maior.",
+				"Voar e atacar."
+			]
+		},
+		{
+			"id": "drones",
+			"name": "Esquadrilha de Drones",
+			"group": "guard",
+			"category": "air",
+			"cost": 70,
+			"upkeep": 5,
+			"power": 8,
+			"men": 6,
+			"portrait": "tau/r1c3.png",
+			"icon": "tau/r1c3.png",
+			"desc": "Drones de combate autônomos.",
+			"quotes": [
+				"(bip)",
+				"Protocolo de combate.",
+				"(zumbido)"
+			]
+		},
+		{
+			"id": "stealth_suits",
+			"name": "Trajes Furtivos",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 220,
+			"upkeep": 15,
+			"power": 18,
+			"men": 3,
+			"portrait": "tau/r2c0.png",
+			"icon": "tau/r2c0.png",
+			"allTerrain": true,
+			"terrain": {
+				"ruins": {
+					"taken": 0.7
+				},
+				"forest": {
+					"taken": 0.7
+				}
+			},
+			"desc": "Trajes com camuflagem: atacam sem ser vistos.",
+			"quotes": [
+				"Invisíveis.",
+				"Atacamos das sombras.",
+				"Ninguém nos viu."
+			]
+		},
+		{
+			"id": "crisis_suits",
+			"name": "Trajes de Batalha Crisis",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 300,
+			"upkeep": 20,
+			"power": 26,
+			"men": 3,
+			"portrait": "tau/r2c1.png",
+			"icon": "tau/r2c1.png",
+			"armor": 1.3,
+			"allTerrain": true,
+			"speed": 0.03,
+			"range": 0.1,
+			"desc": "Armaduras saltadoras com armas pesadas: a elite.",
+			"quotes": [
+				"Propulsores prontos.",
+				"Mont'ka: o golpe mortal.",
+				"Pelo Bem Maior."
+			]
+		},
+		{
+			"id": "broadsides",
+			"name": "Trajes Broadside",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 360,
+			"upkeep": 24,
+			"power": 30,
+			"men": 3,
+			"portrait": "tau/r2c2.png",
+			"icon": "tau/r2c2.png",
+			"range": 0.2,
+			"speed": 0.014,
+			"armor": 1.4,
+			"vsVehicle": 1.4,
+			"needsHive": true,
+			"desc": "Canhões ferroviários: destroem tanques de longe.",
+			"quotes": [
+				"Canhões ferroviários carregados.",
+				"Alvo blindado à vista.",
+				"Firmes."
+			]
+		},
+		{
+			"id": "riptide",
+			"name": "Riptide",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 600,
+			"upkeep": 40,
+			"power": 52,
+			"men": 1,
+			"portrait": "tau/r2c3.png",
+			"icon": "tau/r2c3.png",
+			"armor": 1.3,
+			"needsHive": true,
+			"desc": "Traje gigante com canhão de íons e reator nova.",
+			"quotes": [
+				"Reator nova pronto.",
+				"Riptide em campo.",
+				"Sobrecarga autorizada."
+			]
+		},
+		{
+			"id": "piranha",
+			"name": "Piranha",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 180,
+			"upkeep": 12,
+			"power": 16,
+			"men": 1,
+			"portrait": "tau/r3c0.png",
+			"icon": "tau/r3c0.png",
+			"speed": 0.055,
+			"terrain": {
+				"water": {
+					"speed": 2.5
+				},
+				"mire": {
+					"speed": 1.3
+				},
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			},
+			"desc": "Skimmer leve e veloz.",
+			"quotes": [
+				"Velocidade máxima.",
+				"Ataque rápido.",
+				"Já estamos longe."
+			]
+		},
+		{
+			"id": "devilfish",
+			"name": "Devilfish",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 220,
+			"upkeep": 15,
+			"power": 22,
+			"men": 1,
+			"portrait": "tau/r3c1.png",
+			"icon": "tau/r3c1.png",
+			"terrain": {
+				"water": {
+					"speed": 2.5
+				},
+				"mire": {
+					"speed": 1.3
+				},
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			},
+			"desc": "Transporte antigravitacional.",
+			"quotes": [
+				"Embarquem.",
+				"Flutuando para a linha.",
+				"Blindagem pronta."
+			]
+		},
+		{
+			"id": "hammerhead",
+			"name": "Hammerhead",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 400,
+			"upkeep": 27,
+			"power": 38,
+			"men": 1,
+			"portrait": "tau/r3c2.png",
+			"icon": "tau/r3c2.png",
+			"range": 0.2,
+			"vsVehicle": 1.4,
+			"needsHive": true,
+			"terrain": {
+				"water": {
+					"speed": 2.5
+				},
+				"mire": {
+					"speed": 1.3
+				},
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			},
+			"desc": "Tanque antigravitacional com canhão ferroviário.",
+			"quotes": [
+				"Canhão ferroviário pronto.",
+				"Nenhum tanque resiste.",
+				"Alvo destruído."
+			]
+		},
+		{
+			"id": "sky_ray",
+			"name": "Sky Ray",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 360,
+			"upkeep": 24,
+			"power": 30,
+			"men": 1,
+			"portrait": "tau/r3c3.png",
+			"icon": "tau/r3c3.png",
+			"range": 0.22,
+			"needsHive": true,
+			"vsAir": 1.5,
+			"terrain": {
+				"water": {
+					"speed": 2.5
+				},
+				"mire": {
+					"speed": 1.3
+				},
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			},
+			"desc": "Lançador de mísseis buscadores guiados.",
+			"quotes": [
+				"Mísseis buscadores armados.",
+				"Céu limpo.",
+				"Disparo guiado."
+			]
+		}
+	],
+	"world_eaters": [
+		{
+			"id": "we_jakhals",
+			"name": "Jakhals",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 50,
+			"upkeep": 3,
+			"power": 7,
+			"men": 10,
+			"portrait": "khorne/r0c0.png",
+			"icon": "khorne/r0c0.png",
+			"range": 0.03,
+			"speed": 0.032,
+			"armor": 0.8,
+			"desc": "Escravos e cultistas que correm à frente dos Berzerkers, com cutelos e serras.",
+			"quotes": [
+				"Sangue! Sangue!",
+				"Crânios para o Trono!",
+				"Corram, matem, morram!"
+			]
+		},
+		{
+			"id": "we_berzerkers",
+			"name": "Berzerkers de Khorne",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 280,
+			"upkeep": 20,
+			"power": 28,
+			"men": 5,
+			"portrait": "khorne/r0c1.png",
+			"icon": "khorne/r0c1.png",
+			"range": 0.03,
+			"speed": 0.034,
+			"armor": 1.25,
+			"vsInfantry": 1.2,
+			"desc": "Os Pregos do Açougueiro queimam o que restou da mente: só existe a matança.",
+			"quotes": [
+				"SANGUE PARA O DEUS DO SANGUE!",
+				"Crânios! Mais crânios!",
+				"Matar... matar... MATAR!"
+			]
+		},
+		{
+			"id": "we_eightbound",
+			"name": "Oito-Vinculados",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 380,
+			"upkeep": 26,
+			"power": 34,
+			"men": 3,
+			"portrait": "khorne/r0c2.png",
+			"icon": "khorne/r0c2.png",
+			"range": 0.03,
+			"speed": 0.038,
+			"armor": 1.4,
+			"desc": "Marines que aceitaram demônios de Khorne na carne. Garras-serra e fúria sem fim.",
+			"quotes": [
+				"(rugido de demônio)",
+				"A fome não acaba.",
+				"Rasgar!"
+			]
+		},
+		{
+			"id": "we_exalted",
+			"name": "Oito-Vinculados Exaltados",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 460,
+			"upkeep": 30,
+			"power": 40,
+			"men": 3,
+			"portrait": "khorne/r0c3.png",
+			"icon": "khorne/r0c3.png",
+			"range": 0.03,
+			"speed": 0.036,
+			"armor": 1.5,
+			"needsHive": true,
+			"desc": "Os mais antigos possuídos, quase demônios por inteiro.",
+			"quotes": [
+				"Khorne nos olha.",
+				"(risos borbulhantes)",
+				"Tudo será sangue."
+			]
+		},
+		{
+			"id": "we_terminators",
+			"name": "Exterminadores de Khorne",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 540,
+			"upkeep": 36,
+			"power": 42,
+			"men": 5,
+			"portrait": "khorne/r1c3.png",
+			"icon": "khorne/r1c3.png",
+			"range": 0.04,
+			"speed": 0.016,
+			"armor": 1.7,
+			"needsHive": true,
+			"desc": "Armadura Tática Dreadnought coberta de crânios e correntes.",
+			"quotes": [
+				"Teleporte! Ao massacre!",
+				"Nada nos para.",
+				"O Trono de Crânios espera."
+			]
+		},
+		{
+			"id": "we_bloodletters",
+			"name": "Sanguinários (Bloodletters)",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 260,
+			"upkeep": 18,
+			"power": 26,
+			"men": 6,
+			"portrait": "khorne/r2c0.png",
+			"icon": "khorne/r2c0.png",
+			"range": 0.03,
+			"speed": 0.036,
+			"vsInfantry": 1.2,
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			},
+			"desc": "Demônios menores de Khorne, com lâminas infernais.",
+			"quotes": [
+				"(sibilo de lâmina)",
+				"Sangue...",
+				"Pelo Deus do Sangue!"
+			]
+		},
+		{
+			"id": "we_bloodcrushers",
+			"name": "Esmagadores de Sangue",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 420,
+			"upkeep": 28,
+			"power": 40,
+			"men": 3,
+			"portrait": "khorne/r2c1.png",
+			"icon": "khorne/r2c1.png",
+			"range": 0.03,
+			"speed": 0.04,
+			"armor": 1.1,
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			},
+			"desc": "Sanguinários montados em Juggernauts de bronze e carne.",
+			"quotes": [
+				"(trovão de cascos)",
+				"Atropelar!",
+				"Esmagar os fracos!"
+			]
+		},
+		{
+			"id": "we_flesh_hounds",
+			"name": "Cães de Carne",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 200,
+			"upkeep": 14,
+			"power": 18,
+			"men": 5,
+			"portrait": "khorne/r2c2.png",
+			"icon": "khorne/r2c2.png",
+			"range": 0.03,
+			"speed": 0.055,
+			"allTerrain": true,
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			},
+			"desc": "Matilha demoníaca que caça psíquicos e covardes.",
+			"quotes": [
+				"(uivos)",
+				"...o cheiro do medo...",
+				"(rosnado)"
+			]
+		},
+		{
+			"id": "we_skull_cannon",
+			"name": "Canhão de Crânios",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 320,
+			"upkeep": 22,
+			"power": 30,
+			"men": 1,
+			"portrait": "khorne/r2c3.png",
+			"icon": "khorne/r2c3.png",
+			"range": 0.18,
+			"speed": 0.022,
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			},
+			"desc": "Carro de guerra demoníaco que dispara crânios em chamas.",
+			"quotes": [
+				"Fogo de crânios!",
+				"Mais munição... das cabeças deles.",
+				"Khorne aprova."
+			]
+		},
+		{
+			"id": "we_rhino",
+			"name": "Rhino dos Devoradores",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 200,
+			"upkeep": 14,
+			"power": 20,
+			"men": 1,
+			"portrait": "khorne/r3c0.png",
+			"icon": "khorne/r3c0.png",
+			"desc": "Transporte cheio de espinhos que leva os Berzerkers à matança.",
+			"quotes": [
+				"Motores rugindo!",
+				"Abram as portas: hora de matar!",
+				"Mais rápido!"
+			]
+		},
+		{
+			"id": "we_helbrute",
+			"name": "Helbrute",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 380,
+			"upkeep": 26,
+			"power": 36,
+			"men": 1,
+			"portrait": "khorne/r3c1.png",
+			"icon": "khorne/r3c1.png",
+			"range": 0.05,
+			"armor": 1.2,
+			"needsHive": true,
+			"desc": "Um marine enlouquecido preso num sarcófago de guerra.",
+			"quotes": [
+				"(gritos de dentro do metal)",
+				"SOLTEM-ME!",
+				"Esmagar... tudo..."
+			]
+		},
+		{
+			"id": "we_forgefiend",
+			"name": "Demônio-Forja",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 460,
+			"upkeep": 30,
+			"power": 44,
+			"men": 1,
+			"portrait": "khorne/r3c2.png",
+			"icon": "khorne/r3c2.png",
+			"range": 0.16,
+			"speed": 0.02,
+			"vsVehicle": 1.25,
+			"needsHive": true,
+			"desc": "Máquina-demônio com canhões ectoplásmicos e autocanhões.",
+			"quotes": [
+				"(metal rangendo)",
+				"Fogo... fome...",
+				"Disparar!"
+			]
+		},
+		{
+			"id": "we_maulerfiend",
+			"name": "Demônio-Triturador",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 440,
+			"upkeep": 30,
+			"power": 42,
+			"men": 1,
+			"portrait": "khorne/r3c3.png",
+			"icon": "khorne/r3c3.png",
+			"range": 0.03,
+			"speed": 0.034,
+			"vsVehicle": 1.4,
+			"armor": 1.2,
+			"needsHive": true,
+			"desc": "Máquina-demônio de assalto com garras-cortadoras.",
+			"quotes": [
+				"(rugido metálico)",
+				"Rasgar a blindagem!",
+				"Caçar!"
+			]
+		},
+		{
+			"id": "we_spawn",
+			"name": "Cria do Caos",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 0,
+			"upkeep": 0,
+			"power": 34,
+			"men": 1,
+			"portrait": "khorne/r2c2.png",
+			"icon": "khorne/r2c2.png",
+			"range": 0.03,
+			"speed": 0.03,
+			"armor": 1.2,
+			"noRecruit": true,
+			"desc": "O que restou de um campeão rejeitado pelos deuses: uma massa de carne, garras e bocas. Não se recruta.",
+			"quotes": [
+				"(gorgolejos)",
+				"(gritos de mil bocas)",
+				"...eu... era... alguém..."
+			]
+		}
+	],
+	"death_guard": [
+		{
+			"id": "dg_poxwalkers",
+			"name": "Andarilhos da Peste",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 40,
+			"upkeep": 2,
+			"power": 6,
+			"men": 12,
+			"portrait": "nurgle/r0c0.png",
+			"icon": "nurgle/r0c0.png",
+			"range": 0.03,
+			"speed": 0.015,
+			"armor": 1.0,
+			"desc": "Vítimas da Praga Andarilha. Lentos e incansáveis.",
+			"quotes": [
+				"(gemido)",
+				"...vovô... ama...",
+				"(arrastar de pés)"
+			],
+			"terrain": {
+				"mire": {
+					"taken": 0.8,
+					"speed": 1.3
+				}
+			}
+		},
+		{
+			"id": "dg_plague_marines",
+			"name": "Marines da Peste",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 320,
+			"upkeep": 22,
+			"power": 26,
+			"men": 5,
+			"portrait": "nurgle/r0c1.png",
+			"icon": "nurgle/r0c1.png",
+			"range": 0.06,
+			"speed": 0.017,
+			"armor": 1.55,
+			"desc": "Inchados de doença, quase impossíveis de derrubar.",
+			"quotes": [
+				"Pelos presentes do Avô!",
+				"Não sentimos dor.",
+				"A podridão é eterna."
+			],
+			"terrain": {
+				"mire": {
+					"taken": 0.8,
+					"speed": 1.3
+				}
+			}
+		},
+		{
+			"id": "dg_blight_launchers",
+			"name": "Marines da Peste com Lança-Pragas",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 340,
+			"upkeep": 24,
+			"power": 26,
+			"men": 5,
+			"portrait": "nurgle/r0c2.png",
+			"icon": "nurgle/r0c2.png",
+			"range": 0.12,
+			"speed": 0.016,
+			"armor": 1.5,
+			"vsInfantry": 1.15,
+			"desc": "Disparam granadas de praga que corroem carne e blindagem.",
+			"quotes": [
+				"Cartuchos de praga!",
+				"Deixem apodrecer.",
+				"Abençoem-nos com a ferrugem."
+			],
+			"terrain": {
+				"mire": {
+					"taken": 0.8,
+					"speed": 1.3
+				}
+			}
+		},
+		{
+			"id": "dg_blightlords",
+			"name": "Exterminadores Blightlord",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 560,
+			"upkeep": 38,
+			"power": 40,
+			"men": 5,
+			"portrait": "nurgle/r1c0.png",
+			"icon": "nurgle/r1c0.png",
+			"range": 0.06,
+			"speed": 0.014,
+			"armor": 1.85,
+			"needsHive": true,
+			"desc": "Os primeiros da legião, fundidos à armadura Tática Dreadnought.",
+			"quotes": [
+				"O Avô nos guarda.",
+				"Avancem devagar. Sempre.",
+				"Nada nos derruba."
+			],
+			"terrain": {
+				"mire": {
+					"taken": 0.8,
+					"speed": 1.3
+				}
+			}
+		},
+		{
+			"id": "dg_deathshroud",
+			"name": "Exterminadores Mortalha",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 600,
+			"upkeep": 40,
+			"power": 44,
+			"men": 3,
+			"portrait": "nurgle/r1c1.png",
+			"icon": "nurgle/r1c1.png",
+			"range": 0.035,
+			"speed": 0.015,
+			"armor": 1.85,
+			"vsInfantry": 1.2,
+			"requires": [
+				"hive"
+			],
+			"desc": "Guarda silenciosa de Mortarion, com foices-de-manifestação.",
+			"quotes": [
+				"...",
+				"(respiração úmida)",
+				"A colheita chegou."
+			],
+			"terrain": {
+				"mire": {
+					"taken": 0.8,
+					"speed": 1.3
+				}
+			}
+		},
+		{
+			"id": "dg_tallyman",
+			"name": "Contador",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 160,
+			"upkeep": 10,
+			"power": 12,
+			"men": 1,
+			"portrait": "nurgle/r2c0.png",
+			"icon": "nurgle/r2c0.png",
+			"range": 0.08,
+			"speed": 0.016,
+			"armor": 1.4,
+			"desc": "Conta as bênçãos de Nurgle e dá ritmo à marcha da legião.",
+			"quotes": [
+				"Sete... sete... sete.",
+				"A conta está certa.",
+				"Mais uma bênção registrada."
+			],
+			"terrain": {
+				"mire": {
+					"taken": 0.8,
+					"speed": 1.3
+				}
+			}
+		},
+		{
+			"id": "dg_blightspawn",
+			"name": "Prole Fétida",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 200,
+			"upkeep": 14,
+			"power": 16,
+			"men": 1,
+			"portrait": "nurgle/r2c1.png",
+			"icon": "nurgle/r2c1.png",
+			"range": 0.04,
+			"speed": 0.016,
+			"armor": 1.4,
+			"vsInfantry": 1.4,
+			"desc": "Lança-pragas que borrifa ácido por trincheiras e ruínas.",
+			"quotes": [
+				"Respirem fundo!",
+				"O hálito do Avô.",
+				"(borbulhar)"
+			],
+			"terrain": {
+				"mire": {
+					"taken": 0.8,
+					"speed": 1.3
+				}
+			}
+		},
+		{
+			"id": "dg_putrifier",
+			"name": "Biologus Putrificador",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 200,
+			"upkeep": 14,
+			"power": 16,
+			"men": 1,
+			"portrait": "nurgle/r2c2.png",
+			"icon": "nurgle/r2c2.png",
+			"range": 0.09,
+			"speed": 0.016,
+			"armor": 1.4,
+			"vsInfantry": 1.25,
+			"desc": "Mestre das granadas de doença. Pequenas, mas que presentes!",
+			"quotes": [
+				"Novas cepas, novos presentes.",
+				"Uma pitada de praga.",
+				"Estudem o resultado."
+			],
+			"terrain": {
+				"mire": {
+					"taken": 0.8,
+					"speed": 1.3
+				}
+			}
+		},
+		{
+			"id": "dg_blightbringer",
+			"name": "Portador da Peste",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 180,
+			"upkeep": 12,
+			"power": 14,
+			"men": 1,
+			"portrait": "nurgle/r2c3.png",
+			"icon": "nurgle/r2c3.png",
+			"range": 0.05,
+			"speed": 0.018,
+			"armor": 1.5,
+			"desc": "O sino de Nurgle derruba o moral dos inimigos.",
+			"quotes": [
+				"(o sino toca)",
+				"Ouçam o chamado!",
+				"Todos virão ao jardim."
+			],
+			"terrain": {
+				"mire": {
+					"taken": 0.8,
+					"speed": 1.3
+				}
+			}
+		},
+		{
+			"id": "dg_rhino",
+			"name": "Rhino da Guarda da Morte",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 210,
+			"upkeep": 14,
+			"power": 20,
+			"men": 1,
+			"portrait": "nurgle/r3c0.png",
+			"icon": "nurgle/r3c0.png",
+			"armor": 1.1,
+			"desc": "Transporte enferrujado e coberto de moscas.",
+			"quotes": [
+				"Motor engasgando... mas vai.",
+				"Todos a bordo.",
+				"Avançar."
+			],
+			"terrain": {
+				"mire": {
+					"taken": 0.8,
+					"speed": 1.3
+				}
+			}
+		},
+		{
+			"id": "dg_blight_hauler",
+			"name": "Blight-hauler Mifítico",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 360,
+			"upkeep": 24,
+			"power": 32,
+			"men": 1,
+			"portrait": "nurgle/r3c1.png",
+			"icon": "nurgle/r3c1.png",
+			"range": 0.11,
+			"speed": 0.022,
+			"vsVehicle": 1.3,
+			"armor": 1.2,
+			"needsHive": true,
+			"desc": "Motor-demônio aracnídeo com canhão de fusão e lança-bílis.",
+			"quotes": [
+				"(zumbido)",
+				"Derreter a blindagem.",
+				"Fome de metal."
+			],
+			"terrain": {
+				"mire": {
+					"taken": 0.8,
+					"speed": 1.3
+				}
+			}
+		},
+		{
+			"id": "dg_bloat_drone",
+			"name": "Drone Fétido",
+			"group": "guard",
+			"category": "air",
+			"cost": 300,
+			"upkeep": 20,
+			"power": 26,
+			"men": 1,
+			"portrait": "nurgle/r3c2.png",
+			"icon": "nurgle/r3c2.png",
+			"vsInfantry": 1.25,
+			"desc": "Motor-demônio voador que espalha gás pestilento.",
+			"quotes": [
+				"(zumbido de moscas)",
+				"Do céu, a peste.",
+				"Respirem!"
+			],
+			"terrain": {
+				"mire": {
+					"taken": 0.8,
+					"speed": 1.3
+				}
+			}
+		},
+		{
+			"id": "dg_plagueburst",
+			"name": "Rastejador Plagueburst",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 480,
+			"upkeep": 32,
+			"power": 46,
+			"men": 1,
+			"portrait": "nurgle/r3c3.png",
+			"icon": "nurgle/r3c3.png",
+			"range": 0.24,
+			"speed": 0.014,
+			"armor": 1.4,
+			"needsHive": true,
+			"desc": "Morteiro de praga sobre lagartas. Artilharia lenta e inabalável.",
+			"quotes": [
+				"Morteiro pronto.",
+				"Que chovam bênçãos.",
+				"Mais longe... mais podre."
+			],
+			"terrain": {
+				"mire": {
+					"taken": 0.8,
+					"speed": 1.3
+				}
+			}
+		},
+		{
+			"id": "dg_spawn",
+			"name": "Cria do Caos",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 0,
+			"upkeep": 0,
+			"power": 34,
+			"men": 1,
+			"portrait": "nurgle/r2c1.png",
+			"icon": "nurgle/r2c1.png",
+			"range": 0.03,
+			"speed": 0.03,
+			"armor": 1.2,
+			"noRecruit": true,
+			"desc": "O que restou de um campeão rejeitado pelos deuses: uma massa de carne, garras e bocas. Não se recruta.",
+			"quotes": [
+				"(gorgolejos)",
+				"(gritos de mil bocas)",
+				"...eu... era... alguém..."
+			]
+		}
+	],
+	"thousand_sons": [
+		{
+			"id": "ts_cultists",
+			"name": "Cultistas de Tzeentch",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 45,
+			"upkeep": 3,
+			"power": 6,
+			"men": 12,
+			"portrait": "tzeentch/r0c0.png",
+			"icon": "tzeentch/r0c0.png",
+			"range": 0.07,
+			"armor": 0.8,
+			"desc": "Adoradores do Mudador de Caminhos, armados com fuzis velhos.",
+			"quotes": [
+				"Tudo muda!",
+				"O plano é perfeito.",
+				"Pelo Deus de Muitas Faces!"
+			],
+			"terrain": {
+				"warp": {
+					"range": 1.1
+				}
+			}
+		},
+		{
+			"id": "ts_tzaangors",
+			"name": "Tzaangors",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 140,
+			"upkeep": 9,
+			"power": 14,
+			"men": 8,
+			"portrait": "tzeentch/r0c1.png",
+			"icon": "tzeentch/r0c1.png",
+			"range": 0.03,
+			"speed": 0.034,
+			"desc": "Homens-fera de Tzeentch, ágeis e cruéis.",
+			"quotes": [
+				"(balido estridente)",
+				"Pelos feiticeiros!",
+				"Lâminas prontas."
+			],
+			"terrain": {
+				"warp": {
+					"range": 1.1
+				}
+			}
+		},
+		{
+			"id": "ts_rubrics",
+			"name": "Marines Rubricae",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 340,
+			"upkeep": 24,
+			"power": 26,
+			"men": 5,
+			"portrait": "tzeentch/r0c2.png",
+			"icon": "tzeentch/r0c2.png",
+			"range": 0.11,
+			"speed": 0.016,
+			"armor": 1.55,
+			"vsInfantry": 1.1,
+			"desc": "Pó animado em armaduras seladas. Disparam bolters de fogo-infernal.",
+			"quotes": [
+				"...",
+				"(eco metálico)",
+				"Obedecemos."
+			],
+			"terrain": {
+				"warp": {
+					"range": 1.1
+				}
+			}
+		},
+		{
+			"id": "ts_warpflamers",
+			"name": "Rubricae com Chama Disforme",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 340,
+			"upkeep": 24,
+			"power": 26,
+			"men": 5,
+			"portrait": "tzeentch/r0c3.png",
+			"icon": "tzeentch/r0c3.png",
+			"range": 0.045,
+			"speed": 0.016,
+			"armor": 1.55,
+			"vsInfantry": 1.35,
+			"desc": "Chamas que queimam a alma, não só o corpo.",
+			"quotes": [
+				"...",
+				"(fogo azul)",
+				"Arder."
+			],
+			"terrain": {
+				"warp": {
+					"range": 1.1
+				}
+			}
+		},
+		{
+			"id": "ts_scarab_occult",
+			"name": "Exterminadores Escaravelho Oculto",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 580,
+			"upkeep": 38,
+			"power": 42,
+			"men": 5,
+			"portrait": "tzeentch/r1c1.png",
+			"icon": "tzeentch/r1c1.png",
+			"range": 0.11,
+			"speed": 0.015,
+			"armor": 1.8,
+			"needsHive": true,
+			"desc": "A elite dos Rubricae em armadura Tática Dreadnought.",
+			"quotes": [
+				"...",
+				"(o feitiço ressoa)",
+				"Guardamos o Rei Carmesim."
+			],
+			"terrain": {
+				"warp": {
+					"range": 1.1
+				}
+			}
+		},
+		{
+			"id": "ts_shaman",
+			"name": "Xamã Tzaangor",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 220,
+			"upkeep": 14,
+			"power": 18,
+			"men": 1,
+			"portrait": "tzeentch/r2c0.png",
+			"icon": "tzeentch/r2c0.png",
+			"range": 0.14,
+			"speed": 0.04,
+			"allTerrain": true,
+			"desc": "Psíquico homem-fera sobre um disco de Tzeentch.",
+			"quotes": [
+				"Vejo os fios do destino.",
+				"(cântico)",
+				"Mudem!"
+			],
+			"terrain": {
+				"warp": {
+					"range": 1.1
+				}
+			}
+		},
+		{
+			"id": "ts_enlightened",
+			"name": "Tzaangors Iluminados",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 240,
+			"upkeep": 16,
+			"power": 20,
+			"men": 3,
+			"portrait": "tzeentch/r2c1.png",
+			"icon": "tzeentch/r2c1.png",
+			"range": 0.12,
+			"speed": 0.05,
+			"allTerrain": true,
+			"desc": "Tzaangors sobre discos, com arcos de destino.",
+			"quotes": [
+				"O destino guia a flecha.",
+				"Do céu!",
+				"(guinchos)"
+			],
+			"terrain": {
+				"warp": {
+					"range": 1.1
+				}
+			}
+		},
+		{
+			"id": "ts_horrors",
+			"name": "Horrores Rosados",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 220,
+			"upkeep": 14,
+			"power": 20,
+			"men": 8,
+			"portrait": "tzeentch/r2c2.png",
+			"icon": "tzeentch/r2c2.png",
+			"range": 0.1,
+			"speed": 0.022,
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85,
+					"range": 1.1
+				}
+			},
+			"desc": "Demônios que riem e disparam fogo mutante.",
+			"quotes": [
+				"Hihihihi!",
+				"Muda, muda, muda!",
+				"(gargalhadas)"
+			]
+		},
+		{
+			"id": "ts_screamers",
+			"name": "Gritadores",
+			"group": "guard",
+			"category": "air",
+			"cost": 220,
+			"upkeep": 14,
+			"power": 18,
+			"men": 3,
+			"portrait": "tzeentch/r2c3.png",
+			"icon": "tzeentch/r2c3.png",
+			"vsVehicle": 1.3,
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85,
+					"range": 1.1
+				}
+			},
+			"desc": "Arraias demoníacas que cortam blindados em voo rasante.",
+			"quotes": [
+				"(guincho)",
+				"...cortar...",
+				"(zumbido)"
+			]
+		},
+		{
+			"id": "ts_rhino",
+			"name": "Rhino dos Mil Filhos",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 210,
+			"upkeep": 14,
+			"power": 20,
+			"men": 1,
+			"portrait": "tzeentch/r3c0.png",
+			"icon": "tzeentch/r3c0.png",
+			"desc": "Transporte azul e ouro coberto de runas de Prospero.",
+			"quotes": [
+				"Para Prospero!",
+				"Embarquem, irmãos.",
+				"Avançar."
+			],
+			"terrain": {
+				"warp": {
+					"range": 1.1
+				}
+			}
+		},
+		{
+			"id": "ts_helbrute",
+			"name": "Helbrute de Tzeentch",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 380,
+			"upkeep": 26,
+			"power": 36,
+			"men": 1,
+			"portrait": "tzeentch/r3c1.png",
+			"icon": "tzeentch/r3c1.png",
+			"range": 0.08,
+			"armor": 1.2,
+			"needsHive": true,
+			"desc": "Sarcófago de guerra de um feiticeiro louco.",
+			"quotes": [
+				"(sussurros)",
+				"O que eu era...",
+				"MUDEM!"
+			],
+			"terrain": {
+				"warp": {
+					"range": 1.1
+				}
+			}
+		},
+		{
+			"id": "ts_mutalith",
+			"name": "Besta-Vórtice Mutalith",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 480,
+			"upkeep": 32,
+			"power": 44,
+			"men": 1,
+			"portrait": "tzeentch/r3c2.png",
+			"icon": "tzeentch/r3c2.png",
+			"range": 0.1,
+			"speed": 0.022,
+			"armor": 1.2,
+			"needsHive": true,
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85,
+					"range": 1.1
+				}
+			},
+			"desc": "Monstro de carne mutante com um vórtice de disformidade nas costas.",
+			"quotes": [
+				"(rugido de muitas bocas)",
+				"...mudar...",
+				"(o vórtice gira)"
+			]
+		},
+		{
+			"id": "ts_defiler",
+			"name": "Profanador de Tzeentch",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 480,
+			"upkeep": 32,
+			"power": 46,
+			"men": 1,
+			"portrait": "tzeentch/r3c3.png",
+			"icon": "tzeentch/r3c3.png",
+			"range": 0.2,
+			"needsHive": true,
+			"desc": "Máquina-demônio aracnídea com canhão de batalha.",
+			"quotes": [
+				"(o demônio ri)",
+				"Profanar.",
+				"O destino ordena."
+			],
+			"terrain": {
+				"warp": {
+					"range": 1.1
+				}
+			}
+		},
+		{
+			"id": "ts_spawn",
+			"name": "Cria do Caos",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 0,
+			"upkeep": 0,
+			"power": 34,
+			"men": 1,
+			"portrait": "tzeentch/r3c2.png",
+			"icon": "tzeentch/r3c2.png",
+			"range": 0.03,
+			"speed": 0.03,
+			"armor": 1.2,
+			"noRecruit": true,
+			"desc": "O que restou de um campeão rejeitado pelos deuses: uma massa de carne, garras e bocas. Não se recruta.",
+			"quotes": [
+				"(gorgolejos)",
+				"(gritos de mil bocas)",
+				"...eu... era... alguém..."
+			]
+		}
+	],
+	"emperors_children": [
+		{
+			"id": "ec_tormentors",
+			"name": "Atormentadores",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 300,
+			"upkeep": 20,
+			"power": 26,
+			"men": 5,
+			"portrait": "slaanesh/r0c0.png",
+			"icon": "slaanesh/r0c0.png",
+			"range": 0.08,
+			"speed": 0.032,
+			"armor": 1.3,
+			"desc": "Duelistas com bolters, sempre em busca do tiro perfeito.",
+			"quotes": [
+				"Perfeição!",
+				"Mais rápido. Mais belo.",
+				"Sintam!"
+			]
+		},
+		{
+			"id": "ec_infractors",
+			"name": "Infratores",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 300,
+			"upkeep": 20,
+			"power": 26,
+			"men": 5,
+			"portrait": "slaanesh/r0c1.png",
+			"icon": "slaanesh/r0c1.png",
+			"range": 0.03,
+			"speed": 0.038,
+			"armor": 1.25,
+			"vsInfantry": 1.15,
+			"desc": "Espadachins vaidosos, rápidos como o desejo.",
+			"quotes": [
+				"Uma dança!",
+				"Dor e prazer são um só.",
+				"Pela perfeição!"
+			]
+		},
+		{
+			"id": "ec_noise_marines",
+			"name": "Marines do Ruído",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 330,
+			"upkeep": 22,
+			"power": 26,
+			"men": 5,
+			"portrait": "slaanesh/r0c2.png",
+			"icon": "slaanesh/r0c2.png",
+			"range": 0.12,
+			"speed": 0.026,
+			"armor": 1.3,
+			"vsInfantry": 1.2,
+			"desc": "Armas sônicas que despedaçam corpos com notas impossíveis.",
+			"quotes": [
+				"(acorde estridente)",
+				"Ouçam a sinfonia!",
+				"Mais alto!"
+			]
+		},
+		{
+			"id": "ec_blastmaster",
+			"name": "Marines do Ruído com Blastmaster",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 360,
+			"upkeep": 24,
+			"power": 28,
+			"men": 5,
+			"portrait": "slaanesh/r0c3.png",
+			"icon": "slaanesh/r0c3.png",
+			"range": 0.16,
+			"speed": 0.022,
+			"armor": 1.3,
+			"vsVehicle": 1.25,
+			"desc": "Ondas de choque sônico que racham blindados.",
+			"quotes": [
+				"(nota grave)",
+				"O crescendo final!",
+				"Que tudo vibre!"
+			]
+		},
+		{
+			"id": "ec_terminators",
+			"name": "Exterminadores de Slaanesh",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 540,
+			"upkeep": 36,
+			"power": 42,
+			"men": 5,
+			"portrait": "slaanesh/r1c3.png",
+			"icon": "slaanesh/r1c3.png",
+			"range": 0.06,
+			"speed": 0.017,
+			"armor": 1.7,
+			"needsHive": true,
+			"desc": "Veteranos excessivos em armadura Tática Dreadnought.",
+			"quotes": [
+				"Excesso!",
+				"Ninguém nos toca.",
+				"Gloriosos!"
+			]
+		},
+		{
+			"id": "ec_daemonettes",
+			"name": "Demonetes",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 220,
+			"upkeep": 14,
+			"power": 20,
+			"men": 6,
+			"portrait": "slaanesh/r2c0.png",
+			"icon": "slaanesh/r2c0.png",
+			"range": 0.03,
+			"speed": 0.048,
+			"vsInfantry": 1.2,
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			},
+			"desc": "Demônios graciosos de garras afiadas.",
+			"quotes": [
+				"(risos)",
+				"Venha brincar.",
+				"Que doce sofrimento."
+			]
+		},
+		{
+			"id": "ec_seekers",
+			"name": "Buscadoras",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 260,
+			"upkeep": 18,
+			"power": 22,
+			"men": 5,
+			"portrait": "slaanesh/r2c1.png",
+			"icon": "slaanesh/r2c1.png",
+			"range": 0.03,
+			"speed": 0.065,
+			"allTerrain": true,
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			},
+			"desc": "Demonetes montadas em corcéis de Slaanesh, as mais rápidas do Caos.",
+			"quotes": [
+				"(galope)",
+				"Mais rápido!",
+				"Alcançamos todos."
+			]
+		},
+		{
+			"id": "ec_fiends",
+			"name": "Demônios de Slaanesh",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 360,
+			"upkeep": 24,
+			"power": 32,
+			"men": 3,
+			"portrait": "slaanesh/r2c2.png",
+			"icon": "slaanesh/r2c2.png",
+			"range": 0.03,
+			"speed": 0.045,
+			"armor": 1.1,
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			},
+			"desc": "Bestas-escorpião que entorpecem as vítimas.",
+			"quotes": [
+				"(silvo hipnótico)",
+				"...doce...",
+				"(garras)"
+			]
+		},
+		{
+			"id": "ec_keeper",
+			"name": "Guardiã dos Segredos",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 900,
+			"upkeep": 60,
+			"power": 70,
+			"men": 1,
+			"portrait": "slaanesh/r2c3.png",
+			"icon": "slaanesh/r2c3.png",
+			"range": 0.05,
+			"speed": 0.03,
+			"armor": 1.4,
+			"requires": [
+				"hive",
+				"unique"
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.15,
+					"taken": 0.85
+				}
+			},
+			"desc": "Demônio Maior de Slaanesh: beleza que mata. Uma só por cruzada.",
+			"quotes": [
+				"Ajoelhem-se diante da perfeição.",
+				"Seus desejos são meus.",
+				"Que delícia de guerra."
+			]
+		},
+		{
+			"id": "ec_rhino",
+			"name": "Rhino dos Filhos do Imperador",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 200,
+			"upkeep": 14,
+			"power": 20,
+			"men": 1,
+			"portrait": "slaanesh/r3c0.png",
+			"icon": "slaanesh/r3c0.png",
+			"desc": "Transporte púrpura e ouro, decorado em excesso.",
+			"quotes": [
+				"Mais rápido!",
+				"Que entrada gloriosa.",
+				"Embarquem."
+			]
+		},
+		{
+			"id": "ec_predator",
+			"name": "Predator de Slaanesh",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 340,
+			"upkeep": 24,
+			"power": 34,
+			"men": 1,
+			"portrait": "slaanesh/r3c1.png",
+			"icon": "slaanesh/r3c1.png",
+			"range": 0.14,
+			"vsVehicle": 1.2,
+			"needsHive": true,
+			"desc": "Tanque de apoio com canhões gêmeos.",
+			"quotes": [
+				"Mira perfeita.",
+				"Fogo!",
+				"Um tiro elegante."
+			]
+		},
+		{
+			"id": "ec_land_raider",
+			"name": "Land Raider de Slaanesh",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 600,
+			"upkeep": 40,
+			"power": 52,
+			"men": 1,
+			"portrait": "slaanesh/r3c2.png",
+			"icon": "slaanesh/r3c2.png",
+			"range": 0.14,
+			"speed": 0.018,
+			"armor": 1.5,
+			"needsHive": true,
+			"vsVehicle": 1.2,
+			"desc": "Tanque pesado e transporte de assalto. Quase indestrutível.",
+			"quotes": [
+				"Avançar com estilo.",
+				"Nada nos arranha.",
+				"Abram caminho!"
+			]
+		},
+		{
+			"id": "ec_maulerfiend",
+			"name": "Demônio-Triturador de Slaanesh",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 440,
+			"upkeep": 30,
+			"power": 42,
+			"men": 1,
+			"portrait": "slaanesh/r3c3.png",
+			"icon": "slaanesh/r3c3.png",
+			"range": 0.03,
+			"speed": 0.036,
+			"vsVehicle": 1.4,
+			"armor": 1.2,
+			"needsHive": true,
+			"desc": "Máquina-demônio veloz que dilacera blindados.",
+			"quotes": [
+				"(rugido)",
+				"Rasgar!",
+				"Que gritos lindos."
+			]
+		},
+		{
+			"id": "ec_spawn",
+			"name": "Cria do Caos",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 0,
+			"upkeep": 0,
+			"power": 34,
+			"men": 1,
+			"portrait": "slaanesh/r2c2.png",
+			"icon": "slaanesh/r2c2.png",
+			"range": 0.03,
+			"speed": 0.03,
+			"armor": 1.2,
+			"noRecruit": true,
+			"desc": "O que restou de um campeão rejeitado pelos deuses: uma massa de carne, garras e bocas. Não se recruta.",
+			"quotes": [
+				"(gorgolejos)",
+				"(gritos de mil bocas)",
+				"...eu... era... alguém..."
+			]
+		}
+	],
+	"ultramarines": [
+		{
+			"id": "um_intercessors",
+			"name": "Intercessores",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 260,
+			"upkeep": 18,
+			"power": 24,
+			"men": 5,
+			"portrait": "ultramarines/r0c0.png",
+			"icon": "ultramarines/r0c0.png",
+			"range": 0.1,
+			"armor": 1.35,
+			"desc": "A linha de frente dos Primaris, com fuzis bolt.",
+			"quotes": [
+				"Por Macragge!",
+				"Coragem e honra!",
+				"Conforme o Codex."
+			]
+		},
+		{
+			"id": "um_assault_intercessors",
+			"name": "Intercessores de Assalto",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 260,
+			"upkeep": 18,
+			"power": 24,
+			"men": 5,
+			"portrait": "ultramarines/r0c1.png",
+			"icon": "ultramarines/r0c1.png",
+			"range": 0.03,
+			"speed": 0.03,
+			"armor": 1.35,
+			"vsInfantry": 1.15,
+			"desc": "Pistolas e espadas-serra para o corpo a corpo.",
+			"quotes": [
+				"Ao combate!",
+				"Por Guilliman!",
+				"Sem recuar!"
+			]
+		},
+		{
+			"id": "um_sternguard",
+			"name": "Veteranos Sternguard",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 380,
+			"upkeep": 26,
+			"power": 30,
+			"men": 5,
+			"portrait": "ultramarines/r0c2.png",
+			"icon": "ultramarines/r0c2.png",
+			"range": 0.13,
+			"armor": 1.4,
+			"needsHive": true,
+			"desc": "Veteranos com munição especial: cada tiro conta.",
+			"quotes": [
+				"Munição especial carregada.",
+				"Um tiro, um traidor.",
+				"Já vimos coisa pior."
+			]
+		},
+		{
+			"id": "um_scouts",
+			"name": "Batedores",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 140,
+			"upkeep": 9,
+			"power": 12,
+			"men": 5,
+			"portrait": "ultramarines/r0c3.png",
+			"icon": "ultramarines/r0c3.png",
+			"range": 0.09,
+			"speed": 0.03,
+			"terrain": {
+				"forest": {
+					"taken": 0.7
+				},
+				"jungle": {
+					"taken": 0.7
+				},
+				"ruins": {
+					"taken": 0.75
+				}
+			},
+			"desc": "Neófitos que se infiltram à frente da linha.",
+			"quotes": [
+				"Posição tomada.",
+				"Ninguém nos viu.",
+				"Inimigo à vista."
+			]
+		},
+		{
+			"id": "um_hellblasters",
+			"name": "Hellblasters",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 340,
+			"upkeep": 24,
+			"power": 28,
+			"men": 5,
+			"portrait": "ultramarines/r1c0.png",
+			"icon": "ultramarines/r1c0.png",
+			"range": 0.12,
+			"speed": 0.02,
+			"armor": 1.35,
+			"vsVehicle": 1.3,
+			"desc": "Fuzis de plasma: derretem blindagem e armaduras pesadas.",
+			"quotes": [
+				"Plasma carregado!",
+				"Purguem o inimigo.",
+				"Cuidado com o superaquecimento."
+			]
+		},
+		{
+			"id": "um_aggressors",
+			"name": "Agressores",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 360,
+			"upkeep": 24,
+			"power": 30,
+			"men": 3,
+			"portrait": "ultramarines/r1c1.png",
+			"icon": "ultramarines/r1c1.png",
+			"range": 0.05,
+			"speed": 0.016,
+			"armor": 1.65,
+			"vsInfantry": 1.3,
+			"desc": "Armadura Gravis com punhos de força e lança-chamas.",
+			"quotes": [
+				"Avancem sob fogo.",
+				"Esmagar a linha!",
+				"Nada nos para."
+			]
+		},
+		{
+			"id": "um_inceptors",
+			"name": "Inceptores",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 340,
+			"upkeep": 24,
+			"power": 26,
+			"men": 3,
+			"portrait": "ultramarines/r1c2.png",
+			"icon": "ultramarines/r1c2.png",
+			"range": 0.08,
+			"speed": 0.045,
+			"armor": 1.35,
+			"allTerrain": true,
+			"desc": "Mochilas de salto e bolters pesados: caem como meteoros.",
+			"quotes": [
+				"Descendo!",
+				"Do céu, a ira do Imperador!",
+				"Impacto!"
+			]
+		},
+		{
+			"id": "um_snipers",
+			"name": "Batedores Atiradores",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 180,
+			"upkeep": 12,
+			"power": 14,
+			"men": 5,
+			"portrait": "ultramarines/r1c3.png",
+			"icon": "ultramarines/r1c3.png",
+			"range": 0.22,
+			"speed": 0.018,
+			"terrain": {
+				"forest": {
+					"taken": 0.7
+				},
+				"ruins": {
+					"taken": 0.7
+				},
+				"mountains": {
+					"range": 1.15
+				}
+			},
+			"desc": "Capas camufladas e fuzis de precisão.",
+			"quotes": [
+				"Alvo na mira.",
+				"Respire... dispare.",
+				"Um oficial a menos."
+			]
+		},
+		{
+			"id": "um_apothecary",
+			"name": "Apotecário",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 180,
+			"upkeep": 12,
+			"power": 12,
+			"men": 1,
+			"portrait": "ultramarines/r2c3.png",
+			"icon": "ultramarines/r2c3.png",
+			"range": 0.06,
+			"armor": 1.45,
+			"desc": "Salva os feridos e recolhe a semente genética dos caídos.",
+			"quotes": [
+				"Aguente, irmão.",
+				"A semente genética está segura.",
+				"Ainda não é sua hora."
+			]
+		},
+		{
+			"id": "um_eradicators",
+			"name": "Erradicadores",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 380,
+			"upkeep": 26,
+			"power": 30,
+			"men": 3,
+			"portrait": "ultramarines/r3c0.png",
+			"icon": "ultramarines/r3c0.png",
+			"range": 0.07,
+			"speed": 0.017,
+			"armor": 1.6,
+			"vsVehicle": 1.6,
+			"desc": "Armadura Gravis com fuzis de fusão: caçadores de tanques.",
+			"quotes": [
+				"Alvo blindado à frente.",
+				"Derreter.",
+				"Nada sobrevive à fusão."
+			]
+		},
+		{
+			"id": "um_redemptor",
+			"name": "Dreadnought Redemptor",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 520,
+			"upkeep": 34,
+			"power": 48,
+			"men": 1,
+			"portrait": "ultramarines/r3c1.png",
+			"icon": "ultramarines/r3c1.png",
+			"range": 0.12,
+			"armor": 1.35,
+			"needsHive": true,
+			"desc": "Herói caído que luta além da morte num sarcófago de guerra.",
+			"quotes": [
+				"Na morte, ainda sirvo.",
+				"Por Macragge!",
+				"Minha guerra não acabou."
+			]
+		},
+		{
+			"id": "um_repulsor",
+			"name": "Repulsor",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 560,
+			"upkeep": 38,
+			"power": 50,
+			"men": 1,
+			"portrait": "ultramarines/r3c2.png",
+			"icon": "ultramarines/r3c2.png",
+			"range": 0.14,
+			"speed": 0.024,
+			"armor": 1.4,
+			"needsHive": true,
+			"terrain": {
+				"water": {
+					"speed": 2.5
+				},
+				"mire": {
+					"speed": 1.3
+				},
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			},
+			"desc": "Tanque antigravitacional de transporte, coberto de armas.",
+			"quotes": [
+				"Repulsor em movimento.",
+				"Escudos no máximo.",
+				"Atravessamos tudo."
+			]
+		},
+		{
+			"id": "um_predator",
+			"name": "Predator",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 360,
+			"upkeep": 24,
+			"power": 36,
+			"men": 1,
+			"portrait": "ultramarines/r3c3.png",
+			"icon": "ultramarines/r3c3.png",
+			"range": 0.15,
+			"vsVehicle": 1.2,
+			"needsHive": true,
+			"desc": "Tanque de apoio com canhão e lasers laterais.",
+			"quotes": [
+				"Canhão pronto.",
+				"Caçando blindados.",
+				"Fogo à vontade."
+			]
+		}
+	],
+	"blood_angels": [
+		{
+			"id": "ba_intercessors",
+			"name": "Intercessores Anjos Sangrentos",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 260,
+			"upkeep": 18,
+			"power": 24,
+			"men": 5,
+			"portrait": "blood_angels/r0c0.png",
+			"icon": "blood_angels/r0c0.png",
+			"range": 0.1,
+			"armor": 1.35,
+			"desc": "Primaris de Baal, com a Sede Vermelha sob controle.",
+			"quotes": [
+				"Por Sanguinius!",
+				"O Anjo nos guia.",
+				"Ao ataque!"
+			]
+		},
+		{
+			"id": "ba_assault",
+			"name": "Veteranos de Assalto",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 300,
+			"upkeep": 20,
+			"power": 28,
+			"men": 5,
+			"portrait": "blood_angels/r0c1.png",
+			"icon": "blood_angels/r0c1.png",
+			"range": 0.03,
+			"speed": 0.034,
+			"armor": 1.35,
+			"vsInfantry": 1.2,
+			"desc": "Espadas-serra e furor: a especialidade dos Anjos.",
+			"quotes": [
+				"Pelo sangue de Sanguinius!",
+				"Ao corpo a corpo!",
+				"Sintam a fúria!"
+			]
+		},
+		{
+			"id": "ba_scouts",
+			"name": "Batedores de Baal",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 140,
+			"upkeep": 9,
+			"power": 12,
+			"men": 5,
+			"portrait": "blood_angels/r0c2.png",
+			"icon": "blood_angels/r0c2.png",
+			"range": 0.09,
+			"speed": 0.03,
+			"terrain": {
+				"ash": {
+					"taken": 0.75
+				},
+				"ruins": {
+					"taken": 0.75
+				}
+			},
+			"desc": "Neófitos dos desertos radioativos de Baal.",
+			"quotes": [
+				"Posição.",
+				"Silêncio.",
+				"Vamos."
+			]
+		},
+		{
+			"id": "ba_bladeguard",
+			"name": "Veteranos Lâmina-Guarda",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 380,
+			"upkeep": 26,
+			"power": 32,
+			"men": 5,
+			"portrait": "blood_angels/r0c3.png",
+			"icon": "blood_angels/r0c3.png",
+			"range": 0.03,
+			"speed": 0.022,
+			"armor": 1.6,
+			"needsHive": true,
+			"desc": "Escudos de tempestade e espadas de força.",
+			"quotes": [
+				"Escudos à frente!",
+				"Nenhum passa.",
+				"Pela honra do capítulo."
+			]
+		},
+		{
+			"id": "ba_inceptors",
+			"name": "Inceptores Anjos Sangrentos",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 340,
+			"upkeep": 24,
+			"power": 26,
+			"men": 3,
+			"portrait": "blood_angels/r1c0.png",
+			"icon": "blood_angels/r1c0.png",
+			"range": 0.08,
+			"speed": 0.048,
+			"armor": 1.35,
+			"allTerrain": true,
+			"desc": "Mochilas de salto e plasma: anjos que caem do céu.",
+			"quotes": [
+				"Asas de Sanguinius!",
+				"Descendo!",
+				"Impacto!"
+			]
+		},
+		{
+			"id": "ba_death_company",
+			"name": "Companhia da Morte",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 320,
+			"upkeep": 22,
+			"power": 32,
+			"men": 5,
+			"portrait": "blood_angels/r1c1.png",
+			"icon": "blood_angels/r1c1.png",
+			"range": 0.03,
+			"speed": 0.038,
+			"armor": 1.2,
+			"vsInfantry": 1.3,
+			"desc": "Irmãos perdidos para a Fúria Negra: lutam até a morte, sem medo.",
+			"quotes": [
+				"(gritos de Horus! HORUS!)",
+				"Pelo Pai!",
+				"MORRAM, TRAIDORES!"
+			]
+		},
+		{
+			"id": "ba_sanguinary_guard",
+			"name": "Guarda Sanguinária",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 480,
+			"upkeep": 32,
+			"power": 38,
+			"men": 5,
+			"portrait": "blood_angels/r1c2.png",
+			"icon": "blood_angels/r1c2.png",
+			"range": 0.03,
+			"speed": 0.045,
+			"armor": 1.5,
+			"allTerrain": true,
+			"requires": [
+				"hive"
+			],
+			"desc": "Guerreiros de armadura dourada e asas, guarda de Dante.",
+			"quotes": [
+				"Pela glória de Baal!",
+				"Asas abertas, lâminas prontas.",
+				"O Anjo vive em nós."
+			]
+		},
+		{
+			"id": "ba_assault_terminators",
+			"name": "Exterminadores de Assalto",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 560,
+			"upkeep": 38,
+			"power": 44,
+			"men": 5,
+			"portrait": "blood_angels/r1c3.png",
+			"icon": "blood_angels/r1c3.png",
+			"range": 0.03,
+			"speed": 0.016,
+			"armor": 1.85,
+			"needsHive": true,
+			"desc": "Martelos-trovão e escudos de tempestade.",
+			"quotes": [
+				"Teleporte concluído.",
+				"Martelos ao alto!",
+				"Pela Arca do Sangue!"
+			]
+		},
+		{
+			"id": "ba_baal_predator",
+			"name": "Baal Predator",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 360,
+			"upkeep": 24,
+			"power": 34,
+			"men": 1,
+			"portrait": "blood_angels/r3c0.png",
+			"icon": "blood_angels/r3c0.png",
+			"range": 0.1,
+			"speed": 0.034,
+			"vsInfantry": 1.2,
+			"needsHive": true,
+			"desc": "Predator veloz com canhão de assalto rotativo.",
+			"quotes": [
+				"Motores no máximo!",
+				"Canhão rotativo girando.",
+				"Pela velocidade!"
+			]
+		},
+		{
+			"id": "ba_furioso",
+			"name": "Dreadnought Furioso",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 480,
+			"upkeep": 32,
+			"power": 44,
+			"men": 1,
+			"portrait": "blood_angels/r3c1.png",
+			"icon": "blood_angels/r3c1.png",
+			"range": 0.04,
+			"speed": 0.024,
+			"armor": 1.35,
+			"needsHive": true,
+			"desc": "Dreadnought de assalto com punhos de força.",
+			"quotes": [
+				"A guerra me chama.",
+				"Ainda luto pelo Anjo!",
+				"Esmagar!"
+			]
+		},
+		{
+			"id": "ba_dc_dreadnought",
+			"name": "Dreadnought da Companhia da Morte",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 520,
+			"upkeep": 34,
+			"power": 48,
+			"men": 1,
+			"portrait": "blood_angels/r3c2.png",
+			"icon": "blood_angels/r3c2.png",
+			"range": 0.03,
+			"speed": 0.03,
+			"armor": 1.3,
+			"vsVehicle": 1.3,
+			"needsHive": true,
+			"desc": "Um irmão da Fúria Negra preso para sempre num sarcófago.",
+			"quotes": [
+				"(rugido)",
+				"HORUS!",
+				"Sangue... sangue..."
+			]
+		},
+		{
+			"id": "ba_stormraven",
+			"name": "Stormraven",
+			"group": "guard",
+			"category": "air",
+			"cost": 420,
+			"upkeep": 28,
+			"power": 36,
+			"men": 1,
+			"portrait": "blood_angels/r3c3.png",
+			"icon": "blood_angels/r3c3.png",
+			"needsHive": true,
+			"vsVehicle": 1.2,
+			"desc": "Canhoneira de assalto com mísseis e canhões.",
+			"quotes": [
+				"Stormraven no ar.",
+				"Soltando os irmãos.",
+				"Fogo de cobertura!"
+			]
+		}
+	],
+	"salamanders": [
+		{
+			"id": "sal_intercessors",
+			"name": "Intercessores Salamandras",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 260,
+			"upkeep": 18,
+			"power": 24,
+			"men": 5,
+			"portrait": "salamanders/r0c0.png",
+			"icon": "salamanders/r0c0.png",
+			"range": 0.1,
+			"armor": 1.4,
+			"desc": "Os filhos de Vulkan: firmes como a rocha de Nocturne.",
+			"quotes": [
+				"Para o fogo da batalha!",
+				"Vulkan vive!",
+				"Firmes!"
+			],
+			"terrain": {
+				"ash": {
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "sal_assault",
+			"name": "Intercessores de Assalto Salamandras",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 260,
+			"upkeep": 18,
+			"power": 24,
+			"men": 5,
+			"portrait": "salamanders/r0c1.png",
+			"icon": "salamanders/r0c1.png",
+			"range": 0.03,
+			"speed": 0.03,
+			"armor": 1.4,
+			"vsInfantry": 1.15,
+			"desc": "Espadas-serra marcadas a fogo.",
+			"quotes": [
+				"Ao combate!",
+				"Pelo Pai das Forjas!",
+				"Queimem!"
+			],
+			"terrain": {
+				"ash": {
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "sal_scouts",
+			"name": "Batedores de Nocturne",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 140,
+			"upkeep": 9,
+			"power": 12,
+			"men": 5,
+			"portrait": "salamanders/r0c2.png",
+			"icon": "salamanders/r0c2.png",
+			"range": 0.09,
+			"speed": 0.03,
+			"terrain": {
+				"ash": {
+					"taken": 0.85
+				},
+				"mountains": {
+					"taken": 0.8
+				}
+			},
+			"desc": "Neófitos acostumados ao calor das montanhas de fogo.",
+			"quotes": [
+				"Posição.",
+				"O calor não me incomoda.",
+				"Inimigo à vista."
+			]
+		},
+		{
+			"id": "sal_bladeguard",
+			"name": "Veteranos Lâmina-Guarda Salamandras",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 380,
+			"upkeep": 26,
+			"power": 32,
+			"men": 5,
+			"portrait": "salamanders/r0c3.png",
+			"icon": "salamanders/r0c3.png",
+			"range": 0.03,
+			"speed": 0.022,
+			"armor": 1.65,
+			"needsHive": true,
+			"desc": "Escudos de tempestade forjados em Nocturne.",
+			"quotes": [
+				"Escudos!",
+				"Ninguém passa por nós.",
+				"Forjados no fogo."
+			],
+			"terrain": {
+				"ash": {
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "sal_infernus",
+			"name": "Marines Infernus",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 300,
+			"upkeep": 20,
+			"power": 26,
+			"men": 5,
+			"portrait": "salamanders/r1c0.png",
+			"icon": "salamanders/r1c0.png",
+			"range": 0.045,
+			"armor": 1.4,
+			"vsInfantry": 1.4,
+			"terrain": {
+				"ruins": {
+					"dmg": 1.2
+				},
+				"forest": {
+					"dmg": 1.2
+				},
+				"jungle": {
+					"dmg": 1.2
+				},
+				"ash": {
+					"taken": 0.85
+				}
+			},
+			"desc": "Lança-chamas pirolíticos: a arma preferida de Vulkan.",
+			"quotes": [
+				"Que o fogo purifique!",
+				"Queimar!",
+				"Nada resiste à chama."
+			]
+		},
+		{
+			"id": "sal_eradicators",
+			"name": "Erradicadores Salamandras",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 380,
+			"upkeep": 26,
+			"power": 30,
+			"men": 3,
+			"portrait": "salamanders/r1c1.png",
+			"icon": "salamanders/r1c1.png",
+			"range": 0.07,
+			"speed": 0.017,
+			"armor": 1.6,
+			"vsVehicle": 1.65,
+			"desc": "Multi-fusões: blindados viram escória.",
+			"quotes": [
+				"Alvo blindado.",
+				"Derreter!",
+				"Fusão pronta."
+			],
+			"terrain": {
+				"ash": {
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "sal_vanguard",
+			"name": "Vanguarda de Salto",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 320,
+			"upkeep": 22,
+			"power": 26,
+			"men": 5,
+			"portrait": "salamanders/r1c2.png",
+			"icon": "salamanders/r1c2.png",
+			"range": 0.04,
+			"speed": 0.045,
+			"armor": 1.35,
+			"allTerrain": true,
+			"vsInfantry": 1.25,
+			"desc": "Mochilas de salto e lança-chamas de mão: fogo que cai do céu.",
+			"quotes": [
+				"Descendo em chamas!",
+				"Por Nocturne!",
+				"Impacto!"
+			],
+			"terrain": {
+				"ash": {
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "sal_terminators",
+			"name": "Exterminadores de Prometeu",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 560,
+			"upkeep": 38,
+			"power": 42,
+			"men": 5,
+			"portrait": "salamanders/r1c3.png",
+			"icon": "salamanders/r1c3.png",
+			"range": 0.05,
+			"speed": 0.016,
+			"armor": 1.85,
+			"vsInfantry": 1.3,
+			"needsHive": true,
+			"desc": "Armadura Tática Dreadnought com lança-chamas pesados.",
+			"quotes": [
+				"Teleporte concluído.",
+				"Fogo pesado!",
+				"O credo de Prometeu nos guia."
+			],
+			"terrain": {
+				"ash": {
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "sal_techmarine",
+			"name": "Tecnomarine",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 220,
+			"upkeep": 14,
+			"power": 16,
+			"men": 1,
+			"portrait": "salamanders/r2c2.png",
+			"icon": "salamanders/r2c2.png",
+			"range": 0.08,
+			"armor": 1.5,
+			"vsVehicle": 1.2,
+			"desc": "Servo do Deus-Máquina e da forja: braços servo e fogo.",
+			"quotes": [
+				"O espírito da máquina está calmo.",
+				"Reparos em andamento.",
+				"Forjado e abençoado."
+			],
+			"terrain": {
+				"ash": {
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "sal_apothecary",
+			"name": "Apotecário Salamandra",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 180,
+			"upkeep": 12,
+			"power": 12,
+			"men": 1,
+			"portrait": "salamanders/r2c3.png",
+			"icon": "salamanders/r2c3.png",
+			"range": 0.06,
+			"armor": 1.45,
+			"desc": "Cura os irmãos e protege os civis — o orgulho dos Salamandras.",
+			"quotes": [
+				"Aguente, irmão.",
+				"Ninguém fica para trás.",
+				"Os inocentes primeiro."
+			],
+			"terrain": {
+				"ash": {
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "sal_invictor",
+			"name": "Traje de Guerra Invictor",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 360,
+			"upkeep": 24,
+			"power": 34,
+			"men": 1,
+			"portrait": "salamanders/r3c0.png",
+			"icon": "salamanders/r3c0.png",
+			"range": 0.1,
+			"speed": 0.03,
+			"armor": 1.2,
+			"desc": "Traje de batalha leve, rápido para um dreadnought.",
+			"quotes": [
+				"Invictor pronto.",
+				"Avançando.",
+				"Fogo pesado na linha!"
+			],
+			"terrain": {
+				"ash": {
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "sal_redemptor",
+			"name": "Dreadnought Redemptor Salamandra",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 520,
+			"upkeep": 34,
+			"power": 48,
+			"men": 1,
+			"portrait": "salamanders/r3c1.png",
+			"icon": "salamanders/r3c1.png",
+			"range": 0.12,
+			"armor": 1.4,
+			"needsHive": true,
+			"desc": "Herói de Nocturne num sarcófago de ceramite.",
+			"quotes": [
+				"Ainda sirvo a Vulkan.",
+				"Meu fogo não se apaga.",
+				"Avançar!"
+			],
+			"terrain": {
+				"ash": {
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "sal_redeemer",
+			"name": "Land Raider Redeemer",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 600,
+			"upkeep": 40,
+			"power": 52,
+			"men": 1,
+			"portrait": "salamanders/r3c2.png",
+			"icon": "salamanders/r3c2.png",
+			"range": 0.06,
+			"speed": 0.018,
+			"armor": 1.55,
+			"vsInfantry": 1.35,
+			"needsHive": true,
+			"desc": "Tanque pesado com lança-chamas-furacão: limpa trincheiras.",
+			"quotes": [
+				"Os lança-chamas estão quentes.",
+				"Abram as rampas!",
+				"Purificação pelo fogo."
+			],
+			"terrain": {
+				"ash": {
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "sal_gladiator",
+			"name": "Gladiator Lancer",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 480,
+			"upkeep": 32,
+			"power": 42,
+			"men": 1,
+			"portrait": "salamanders/r3c3.png",
+			"icon": "salamanders/r3c3.png",
+			"range": 0.16,
+			"speed": 0.026,
+			"vsVehicle": 1.35,
+			"needsHive": true,
+			"terrain": {
+				"water": {
+					"speed": 2.5
+				},
+				"mire": {
+					"speed": 1.3
+				},
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				},
+				"ash": {
+					"taken": 0.85
+				}
+			},
+			"desc": "Tanque antigravitacional com canhão laser pesado.",
+			"quotes": [
+				"Lancer pronto.",
+				"Alvo blindado travado.",
+				"Fogo!"
+			]
+		}
+	],
+	"grey_knights": [
+		{
+			"id": "gk_strike",
+			"name": "Esquadra de Ataque",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 300,
+			"upkeep": 21,
+			"power": 28,
+			"men": 5,
+			"portrait": "grey_knights/r0c0.png",
+			"icon": "grey_knights/r0c0.png",
+			"range": 0.09,
+			"armor": 1.4,
+			"desc": "Cavaleiros Cinzentos com bolters de tempestade e armas Nêmesis: psíquicos, puros e incorruptíveis.",
+			"quotes": [
+				"Eu sou o martelo.",
+				"Nenhuma mancha nos toca.",
+				"O Imperador protege os puros."
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.25,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "gk_purifiers",
+			"name": "Purificadores",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 360,
+			"upkeep": 25,
+			"power": 32,
+			"men": 5,
+			"portrait": "grey_knights/r0c1.png",
+			"icon": "grey_knights/r0c1.png",
+			"range": 0.05,
+			"armor": 1.4,
+			"vsInfantry": 1.25,
+			"desc": "Os mais puros da ordem. A Chama Purificadora queima demônios e hereges ao redor.",
+			"quotes": [
+				"A chama purifica.",
+				"Queimem a mácula!",
+				"Nenhum demônio resiste."
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.25,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "gk_interceptors",
+			"name": "Interceptadores",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 340,
+			"upkeep": 24,
+			"power": 28,
+			"men": 5,
+			"portrait": "grey_knights/r0c2.png",
+			"icon": "grey_knights/r0c2.png",
+			"range": 0.07,
+			"speed": 0.046,
+			"armor": 1.35,
+			"allTerrain": true,
+			"desc": "Teleportadores pessoais: saltam pelo campo e caem sobre o inimigo.",
+			"quotes": [
+				"Teleporte!",
+				"Estamos atrás deles.",
+				"Golpeiem e sumam."
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.25,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "gk_purgators",
+			"name": "Purgadores",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 360,
+			"upkeep": 25,
+			"power": 30,
+			"men": 5,
+			"portrait": "grey_knights/r0c3.png",
+			"icon": "grey_knights/r0c3.png",
+			"range": 0.15,
+			"speed": 0.017,
+			"armor": 1.35,
+			"vsVehicle": 1.2,
+			"desc": "Armas pesadas psíquicas: canhões psíquicos e incineradores de longo alcance.",
+			"quotes": [
+				"Fogo pesado sobre a mácula.",
+				"Canhões psíquicos prontos.",
+				"Nada se aproxima."
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.25,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "gk_terminators",
+			"name": "Exterminadores da Irmandade",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 540,
+			"upkeep": 36,
+			"power": 44,
+			"men": 5,
+			"portrait": "grey_knights/r1c0.png",
+			"icon": "grey_knights/r1c0.png",
+			"range": 0.06,
+			"speed": 0.016,
+			"armor": 1.75,
+			"needsHive": true,
+			"desc": "A espinha da ordem: Armadura Tática Dreadnought e alabardas Nêmesis.",
+			"quotes": [
+				"Teleporte concluído.",
+				"Somos a muralha contra a disformidade.",
+				"Nenhum passo atrás."
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.25,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "gk_paladins",
+			"name": "Paladinos",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 640,
+			"upkeep": 42,
+			"power": 50,
+			"men": 3,
+			"portrait": "grey_knights/r1c1.png",
+			"icon": "grey_knights/r1c1.png",
+			"range": 0.04,
+			"speed": 0.016,
+			"armor": 1.85,
+			"requires": [
+				"hive"
+			],
+			"desc": "Os campeões da ordem, cada um vencedor das Provas dos Paladinos.",
+			"quotes": [
+				"Eu venci as provas.",
+				"Pela honra da ordem.",
+				"Mostrem-me o demônio maior."
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.25,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "gk_librarian",
+			"name": "Bibliotecário da Irmandade",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 260,
+			"upkeep": 18,
+			"power": 22,
+			"men": 1,
+			"portrait": "grey_knights/r1c2.png",
+			"icon": "grey_knights/r1c2.png",
+			"range": 0.12,
+			"armor": 1.6,
+			"vsInfantry": 1.3,
+			"desc": "Mestre psíquico: tempestades da mente que despedaçam esquadras inteiras.",
+			"quotes": [
+				"Minha mente é uma espada.",
+				"Sinto a mácula.",
+				"Silêncio, demônio."
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.25,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "gk_chaplain",
+			"name": "Capelão da Irmandade",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 240,
+			"upkeep": 16,
+			"power": 20,
+			"men": 1,
+			"portrait": "grey_knights/r1c3.png",
+			"icon": "grey_knights/r1c3.png",
+			"range": 0.04,
+			"armor": 1.6,
+			"vsInfantry": 1.15,
+			"desc": "Guardião do espírito da ordem: ninguém recua perto dele.",
+			"quotes": [
+				"A fé é nossa armadura.",
+				"Queimem o herege.",
+				"Avante, irmãos!"
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.25,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "gk_dreadknight",
+			"name": "Cavaleiro Nêmesis (Dreadknight)",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 560,
+			"upkeep": 38,
+			"power": 50,
+			"men": 1,
+			"portrait": "grey_knights/r3c0.png",
+			"icon": "grey_knights/r3c0.png",
+			"range": 0.06,
+			"speed": 0.03,
+			"armor": 1.4,
+			"needsHive": true,
+			"desc": "Um Cavaleiro Cinzento dentro de um exoesqueleto gigante com espada e canhões.",
+			"quotes": [
+				"Um passo, um demônio a menos.",
+				"Espada Nêmesis erguida.",
+				"Eu caminho sobre eles."
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.25,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "gk_dreadnought",
+			"name": "Dreadnought Venerável",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 520,
+			"upkeep": 34,
+			"power": 46,
+			"men": 1,
+			"portrait": "grey_knights/r3c1.png",
+			"icon": "grey_knights/r3c1.png",
+			"range": 0.12,
+			"speed": 0.02,
+			"armor": 1.45,
+			"needsHive": true,
+			"desc": "Um herói antigo da ordem, ainda lutando num sarcófago.",
+			"quotes": [
+				"Eu vi a Heresia.",
+				"Ainda sirvo.",
+				"A ordem não esquece."
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.25,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "gk_land_raider",
+			"name": "Land Raider",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 680,
+			"upkeep": 44,
+			"power": 58,
+			"men": 1,
+			"portrait": "grey_knights/r3c2.png",
+			"icon": "grey_knights/r3c2.png",
+			"range": 0.15,
+			"armor": 1.5,
+			"vsVehicle": 1.3,
+			"requires": [
+				"hive",
+				"orbit"
+			],
+			"desc": "Fortaleza blindada com canhões laser: leva Paladinos ao coração do inimigo.",
+			"quotes": [
+				"Blindagem total.",
+				"Canhões laser carregados.",
+				"Ninguém nos para."
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.25,
+					"taken": 0.85
+				}
+			}
+		},
+		{
+			"id": "gk_stormraven",
+			"name": "Stormraven",
+			"group": "guard",
+			"category": "air",
+			"cost": 460,
+			"upkeep": 30,
+			"power": 38,
+			"men": 1,
+			"portrait": "grey_knights/r3c3.png",
+			"icon": "grey_knights/r3c3.png",
+			"armor": 1.2,
+			"vsVehicle": 1.2,
+			"requires": [
+				"orbit"
+			],
+			"desc": "Canhoneira da ordem: mísseis, canhões e uma esquadra a bordo.",
+			"quotes": [
+				"Stormraven no ar.",
+				"Descendo sobre o alvo.",
+				"Mísseis prontos."
+			],
+			"terrain": {
+				"warp": {
+					"dmg": 1.25,
+					"taken": 0.85
+				}
+			}
+		}
+	],
+	"mechanicus": [
+		{
+			"id": "mc_rangers",
+			"name": "Skitarii Rangers",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 120,
+			"upkeep": 8,
+			"power": 12,
+			"men": 8,
+			"portrait": "mechanicus/r0c0.png",
+			"icon": "mechanicus/r0c0.png",
+			"range": 0.13,
+			"speed": 0.022,
+			"desc": "Soldados cibernéticos com rifles galvânicos: precisos e incansáveis.",
+			"quotes": [
+				"Alvo calculado.",
+				"Pela vontade do Omnissiah.",
+				"Disparo dentro dos parâmetros."
+			],
+			"terrain": {
+				"industrial": {
+					"dmg": 1.12,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "mc_vanguard",
+			"name": "Skitarii Vanguard",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 130,
+			"upkeep": 9,
+			"power": 14,
+			"men": 8,
+			"portrait": "mechanicus/r0c1.png",
+			"icon": "mechanicus/r0c1.png",
+			"range": 0.08,
+			"vsInfantry": 1.2,
+			"desc": "Carabinas de radiação: envenenam o inimigo só de chegar perto.",
+			"quotes": [
+				"Radiação liberada.",
+				"Corpos falham. Máquinas não.",
+				"Avançar e saturar."
+			],
+			"terrain": {
+				"industrial": {
+					"dmg": 1.12,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "mc_infiltrators",
+			"name": "Sicarian Infiltrators",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 260,
+			"upkeep": 18,
+			"power": 22,
+			"men": 5,
+			"portrait": "mechanicus/r0c2.png",
+			"icon": "mechanicus/r0c2.png",
+			"range": 0.05,
+			"speed": 0.032,
+			"terrain": {
+				"ruins": {
+					"taken": 0.7
+				},
+				"industrial": {
+					"taken": 0.9,
+					"dmg": 1.12
+				}
+			},
+			"desc": "Assassinos cibernéticos que embaralham os sentidos do inimigo.",
+			"quotes": [
+				"Neurostática ativa.",
+				"Eles não nos veem.",
+				"Execução silenciosa."
+			]
+		},
+		{
+			"id": "mc_ruststalkers",
+			"name": "Sicarian Ruststalkers",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 260,
+			"upkeep": 18,
+			"power": 24,
+			"men": 5,
+			"portrait": "mechanicus/r0c3.png",
+			"icon": "mechanicus/r0c3.png",
+			"range": 0.03,
+			"speed": 0.034,
+			"vsVehicle": 1.2,
+			"desc": "Lâminas transônicas que cortam ceramita e armadura de tanque.",
+			"quotes": [
+				"Frequência de corte ajustada.",
+				"Lâminas vibrando.",
+				"Partir ao meio."
+			],
+			"terrain": {
+				"industrial": {
+					"dmg": 1.12,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "mc_corpuscarii",
+			"name": "Eletro-Sacerdotes Corpuscarii",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 200,
+			"upkeep": 14,
+			"power": 20,
+			"men": 5,
+			"portrait": "mechanicus/r1c0.png",
+			"icon": "mechanicus/r1c0.png",
+			"range": 0.06,
+			"vsInfantry": 1.15,
+			"desc": "Fanáticos que acumulam a Força-Motriz e a soltam em relâmpagos.",
+			"quotes": [
+				"A Força-Motriz flui!",
+				"Sintam a fúria do Omnissiah!",
+				"Relâmpago sagrado!"
+			],
+			"terrain": {
+				"industrial": {
+					"dmg": 1.12,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "mc_fulgurites",
+			"name": "Eletro-Sacerdotes Fulguritas",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 210,
+			"upkeep": 15,
+			"power": 22,
+			"men": 5,
+			"portrait": "mechanicus/r1c1.png",
+			"icon": "mechanicus/r1c1.png",
+			"range": 0.03,
+			"speed": 0.026,
+			"armor": 1.2,
+			"desc": "Bebem a energia do inimigo com cajados elétricos no corpo a corpo.",
+			"quotes": [
+				"Drenar a energia!",
+				"O impuro se apaga.",
+				"Bendita voltagem."
+			],
+			"terrain": {
+				"industrial": {
+					"dmg": 1.12,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "mc_pteraxii",
+			"name": "Pteraxii Esterilizadores",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 260,
+			"upkeep": 18,
+			"power": 22,
+			"men": 5,
+			"portrait": "mechanicus/r1c2.png",
+			"icon": "mechanicus/r1c2.png",
+			"range": 0.05,
+			"speed": 0.045,
+			"vsInfantry": 1.2,
+			"allTerrain": true,
+			"desc": "Skitarii com asas mecânicas e lança-chamas de fósforo.",
+			"quotes": [
+				"Esterilização aérea.",
+				"Purgar por cima.",
+				"Asas ativas."
+			],
+			"terrain": {
+				"industrial": {
+					"dmg": 1.12,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "mc_serberys",
+			"name": "Cavaleiros Serberys",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 240,
+			"upkeep": 16,
+			"power": 22,
+			"men": 3,
+			"portrait": "mechanicus/r1c3.png",
+			"icon": "mechanicus/r1c3.png",
+			"range": 0.09,
+			"speed": 0.055,
+			"terrain": {
+				"plains": {
+					"speed": 1.15
+				},
+				"ash": {
+					"speed": 1.15
+				},
+				"industrial": {
+					"dmg": 1.12,
+					"taken": 0.9
+				}
+			},
+			"desc": "Batedores montados em cães-autômatos de guerra.",
+			"quotes": [
+				"Varredura completa.",
+				"Perseguir e caçar.",
+				"Montarias em velocidade máxima."
+			]
+		},
+		{
+			"id": "mc_kataphron",
+			"name": "Kataphron Breachers",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 360,
+			"upkeep": 24,
+			"power": 32,
+			"men": 3,
+			"portrait": "mechanicus/r2c3.png",
+			"icon": "mechanicus/r2c3.png",
+			"range": 0.07,
+			"speed": 0.015,
+			"armor": 1.6,
+			"vsVehicle": 1.3,
+			"desc": "Servos de combate sobre lagartas, com canhões arc pesados.",
+			"quotes": [
+				"Brecha aberta.",
+				"Peso total.",
+				"Lagartas avançando."
+			],
+			"terrain": {
+				"industrial": {
+					"dmg": 1.12,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "mc_kastelan",
+			"name": "Robôs Kastelan",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 520,
+			"upkeep": 34,
+			"power": 48,
+			"men": 2,
+			"portrait": "mechanicus/r3c0.png",
+			"icon": "mechanicus/r3c0.png",
+			"range": 0.08,
+			"speed": 0.016,
+			"armor": 1.5,
+			"needsHive": true,
+			"desc": "Autômatos antigos guiados por protocolos de batalha. Escudos de repulsão.",
+			"quotes": [
+				"PROTOCOLO: AEGIS.",
+				"PROTOCOLO: CONQUISTADOR.",
+				"ALVO IDENTIFICADO."
+			],
+			"terrain": {
+				"industrial": {
+					"dmg": 1.12,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "mc_ironstrider",
+			"name": "Ironstrider Ballistarius",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 280,
+			"upkeep": 18,
+			"power": 26,
+			"men": 1,
+			"portrait": "mechanicus/r3c1.png",
+			"icon": "mechanicus/r3c1.png",
+			"range": 0.14,
+			"speed": 0.04,
+			"vsVehicle": 1.2,
+			"desc": "Andador ágil com autocanhões gêmeos ou canhão laser.",
+			"quotes": [
+				"Passos rápidos.",
+				"Mira travada.",
+				"Caçando blindados."
+			],
+			"terrain": {
+				"industrial": {
+					"dmg": 1.12,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "mc_onager",
+			"name": "Onager Dunecrawler",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 360,
+			"upkeep": 24,
+			"power": 36,
+			"men": 1,
+			"portrait": "mechanicus/r3c2.png",
+			"icon": "mechanicus/r3c2.png",
+			"range": 0.17,
+			"speed": 0.022,
+			"armor": 1.25,
+			"vsVehicle": 1.25,
+			"requires": [
+				"forge"
+			],
+			"desc": "Plataforma de quatro patas com canhão de erradicação ou neutron-laser.",
+			"quotes": [
+				"Escudo de emanação ativo.",
+				"Canhão carregado.",
+				"Pelo Deus-Máquina."
+			],
+			"terrain": {
+				"industrial": {
+					"dmg": 1.12,
+					"taken": 0.9
+				}
+			}
+		},
+		{
+			"id": "mc_skorpius",
+			"name": "Skorpius Disintegrator",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 420,
+			"upkeep": 28,
+			"power": 40,
+			"men": 1,
+			"portrait": "mechanicus/r3c3.png",
+			"icon": "mechanicus/r3c3.png",
+			"range": 0.16,
+			"speed": 0.03,
+			"armor": 1.25,
+			"needsHive": true,
+			"terrain": {
+				"water": {
+					"speed": 2.5
+				},
+				"mire": {
+					"speed": 1.3
+				},
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				},
+				"industrial": {
+					"dmg": 1.12,
+					"taken": 0.9
+				}
+			},
+			"desc": "Tanque antigravitacional com canhão desintegrador.",
+			"quotes": [
+				"Desintegração em curso.",
+				"Flutuando sobre o campo.",
+				"Matéria apagada."
+			]
+		}
+	],
+	"sororitas": [
+		{
+			"id": "sr_novitiates",
+			"name": "Noviças",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 80,
+			"upkeep": 5,
+			"power": 9,
+			"men": 10,
+			"portrait": "sororitas/r0c0.png",
+			"icon": "sororitas/r0c0.png",
+			"range": 0.06,
+			"speed": 0.026,
+			"armor": 0.9,
+			"desc": "Jovens irmãs ainda em treinamento, com fé no lugar da experiência.",
+			"quotes": [
+				"Pelo Imperador!",
+				"Minha fé é meu escudo.",
+				"Eu não temo."
+			],
+			"terrain": {
+				"hive": {
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "sr_militants",
+			"name": "Noviças Militantes",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 110,
+			"upkeep": 7,
+			"power": 12,
+			"men": 8,
+			"portrait": "sororitas/r0c1.png",
+			"icon": "sororitas/r0c1.png",
+			"range": 0.03,
+			"speed": 0.03,
+			"vsInfantry": 1.1,
+			"desc": "Noviças com espadas sagradas, guiadas por uma superiora.",
+			"quotes": [
+				"Espadas ao alto!",
+				"Que o Imperador guie a lâmina.",
+				"Atacar!"
+			],
+			"terrain": {
+				"hive": {
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "sr_battle_sisters",
+			"name": "Esquadra de Irmãs de Batalha",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 220,
+			"upkeep": 15,
+			"power": 22,
+			"men": 6,
+			"portrait": "sororitas/r0c2.png",
+			"icon": "sororitas/r0c2.png",
+			"range": 0.1,
+			"armor": 1.25,
+			"desc": "Irmãs em armadura de poder com bolters de tempestade: a espinha das Ordens Militantes.",
+			"quotes": [
+				"Fé e fogo.",
+				"O Imperador protege.",
+				"Purguem o herege!"
+			],
+			"terrain": {
+				"hive": {
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "sr_dominions",
+			"name": "Dominions",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 230,
+			"upkeep": 16,
+			"power": 22,
+			"men": 5,
+			"portrait": "sororitas/r0c3.png",
+			"icon": "sororitas/r0c3.png",
+			"range": 0.05,
+			"speed": 0.028,
+			"armor": 1.2,
+			"vsInfantry": 1.25,
+			"terrain": {
+				"ruins": {
+					"dmg": 1.2
+				},
+				"jungle": {
+					"dmg": 1.15
+				},
+				"hive": {
+					"dmg": 1.1
+				}
+			},
+			"desc": "Vanguarda das Ordens: lança-chamas e fusões para abrir caminho.",
+			"quotes": [
+				"Fogo sagrado!",
+				"Queimem os ímpios.",
+				"Na frente da fé."
+			]
+		},
+		{
+			"id": "sr_veterans",
+			"name": "Irmãs Veteranas",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 300,
+			"upkeep": 20,
+			"power": 28,
+			"men": 5,
+			"portrait": "sororitas/r1c0.png",
+			"icon": "sororitas/r1c0.png",
+			"range": 0.07,
+			"armor": 1.3,
+			"needsHive": true,
+			"desc": "Irmãs superioras de muitas guerras, com espadas de energia.",
+			"quotes": [
+				"Já vi pior.",
+				"Firmes, irmãs.",
+				"A fé nunca falha."
+			],
+			"terrain": {
+				"hive": {
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "sr_celestians",
+			"name": "Celestinas Sacresantas",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 340,
+			"upkeep": 22,
+			"power": 30,
+			"men": 5,
+			"portrait": "sororitas/r1c1.png",
+			"icon": "sororitas/r1c1.png",
+			"range": 0.04,
+			"armor": 1.55,
+			"needsHive": true,
+			"desc": "Guardiãs dos santos e das cônegas, com escudos e maças sagradas.",
+			"quotes": [
+				"Nenhum mal a alcança.",
+				"Escudos sagrados!",
+				"Morreremos antes."
+			],
+			"terrain": {
+				"hive": {
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "sr_repentia",
+			"name": "Repentia",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 180,
+			"upkeep": 12,
+			"power": 22,
+			"men": 5,
+			"portrait": "sororitas/r1c2.png",
+			"icon": "sororitas/r1c2.png",
+			"range": 0.03,
+			"speed": 0.034,
+			"armor": 0.85,
+			"vsInfantry": 1.3,
+			"vsVehicle": 1.15,
+			"desc": "Irmãs que buscam o perdão na morte, com espadas-serra gigantes.",
+			"quotes": [
+				"Perdão pela lâmina!",
+				"Minha culpa morre comigo.",
+				"Que o sangue me lave."
+			],
+			"terrain": {
+				"hive": {
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "sr_crusaders",
+			"name": "Cruzados do Ministorum",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 160,
+			"upkeep": 11,
+			"power": 16,
+			"men": 5,
+			"portrait": "sororitas/r1c3.png",
+			"icon": "sororitas/r1c3.png",
+			"range": 0.03,
+			"armor": 1.3,
+			"desc": "Guerreiros devotos com escudos e espadas de energia.",
+			"quotes": [
+				"Pela Eclesiarquia!",
+				"Meu escudo, sua fé.",
+				"Avante!"
+			],
+			"terrain": {
+				"hive": {
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "sr_geminae",
+			"name": "Gêmeas Superia",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 260,
+			"upkeep": 18,
+			"power": 24,
+			"men": 2,
+			"portrait": "sororitas/r2c1.png",
+			"icon": "sororitas/r2c1.png",
+			"range": 0.06,
+			"speed": 0.046,
+			"armor": 1.3,
+			"allTerrain": true,
+			"desc": "Guardiãs aladas da Santa, com mochilas de salto.",
+			"quotes": [
+				"Pela Santa!",
+				"Do céu, a fúria.",
+				"Asas sagradas."
+			],
+			"terrain": {
+				"hive": {
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "sr_arco",
+			"name": "Arco-Flagelantes",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 150,
+			"upkeep": 10,
+			"power": 18,
+			"men": 5,
+			"portrait": "sororitas/r3c0.png",
+			"icon": "sororitas/r3c0.png",
+			"range": 0.03,
+			"speed": 0.038,
+			"armor": 0.9,
+			"vsInfantry": 1.3,
+			"desc": "Hereges reprogramados em máquinas de matar com chicotes elétricos.",
+			"quotes": [
+				"(gritos de êxtase)",
+				"...matar...",
+				"(estalos elétricos)"
+			],
+			"terrain": {
+				"hive": {
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "sr_penitent",
+			"name": "Motor Penitente",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 300,
+			"upkeep": 20,
+			"power": 32,
+			"men": 1,
+			"portrait": "sororitas/r3c1.png",
+			"icon": "sororitas/r3c1.png",
+			"range": 0.04,
+			"speed": 0.03,
+			"vsInfantry": 1.2,
+			"desc": "Um condenado preso a um andador com serras e lança-chamas.",
+			"quotes": [
+				"(lamento sem fim)",
+				"Perdão! Perdão!",
+				"(serras rugindo)"
+			],
+			"terrain": {
+				"hive": {
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "sr_mortifier",
+			"name": "Mortificador",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 340,
+			"upkeep": 22,
+			"power": 36,
+			"men": 1,
+			"portrait": "sororitas/r3c2.png",
+			"icon": "sororitas/r3c2.png",
+			"range": 0.08,
+			"speed": 0.026,
+			"armor": 1.1,
+			"needsHive": true,
+			"desc": "Andador penitente com estandarte sagrado e armas pesadas.",
+			"quotes": [
+				"(orações gritadas)",
+				"A dor me guia.",
+				"Pelo Trono!"
+			],
+			"terrain": {
+				"hive": {
+					"dmg": 1.1
+				}
+			}
+		},
+		{
+			"id": "sr_castigator",
+			"name": "Castigator",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 480,
+			"upkeep": 32,
+			"power": 44,
+			"men": 1,
+			"portrait": "sororitas/r3c3.png",
+			"icon": "sororitas/r3c3.png",
+			"range": 0.17,
+			"armor": 1.3,
+			"vsVehicle": 1.2,
+			"needsHive": true,
+			"desc": "Tanque-relicário com canhão de batalha e altares em cada torre.",
+			"quotes": [
+				"Canhão abençoado.",
+				"O fogo do céu desce.",
+				"Que o herege queime."
+			],
+			"terrain": {
+				"hive": {
+					"dmg": 1.1
+				}
+			}
+		}
+	],
+	"custodes": [
+		{
+			"id": "cu_spears",
+			"name": "Guarda Custódia (lanças)",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 420,
+			"upkeep": 28,
+			"power": 40,
+			"men": 3,
+			"portrait": "custodes/r0c0.png",
+			"icon": "custodes/r0c0.png",
+			"range": 0.08,
+			"armor": 1.8,
+			"desc": "Os guarda-costas do Imperador. Cada um vale um esquadrão inteiro de Marines.",
+			"quotes": [
+				"Nós somos os Dez Mil.",
+				"Ninguém passa.",
+				"Pelo Imperador, sempre."
+			]
+		},
+		{
+			"id": "cu_shields",
+			"name": "Guarda Custódia (escudos)",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 440,
+			"upkeep": 30,
+			"power": 40,
+			"men": 3,
+			"portrait": "custodes/r0c1.png",
+			"icon": "custodes/r0c1.png",
+			"range": 0.04,
+			"armor": 2.0,
+			"desc": "Espadas sentinela e escudos de tempestade: muralha dourada.",
+			"quotes": [
+				"Escudos ao alto.",
+				"Eu sou a muralha.",
+				"O Trono vive."
+			]
+		},
+		{
+			"id": "cu_wardens",
+			"name": "Guardiões Custódios",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 520,
+			"upkeep": 34,
+			"power": 46,
+			"men": 3,
+			"portrait": "custodes/r0c2.png",
+			"icon": "custodes/r0c2.png",
+			"range": 0.06,
+			"armor": 1.9,
+			"needsHive": true,
+			"desc": "Veteranos das Câmaras Seladas, com lâminas castelãs.",
+			"quotes": [
+				"Guardamos o que não pode cair.",
+				"Mil anos de vigília.",
+				"Avançar."
+			]
+		},
+		{
+			"id": "cu_vexilus",
+			"name": "Vexilus Praetor",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 300,
+			"upkeep": 20,
+			"power": 26,
+			"men": 1,
+			"portrait": "custodes/r0c3.png",
+			"icon": "custodes/r0c3.png",
+			"range": 0.05,
+			"armor": 1.9,
+			"desc": "Porta-estandarte custódio: onde a bandeira está, os Dez Mil não cedem.",
+			"quotes": [
+				"O estandarte não cai.",
+				"Sob a águia!",
+				"Firmes."
+			]
+		},
+		{
+			"id": "cu_allarus",
+			"name": "Exterminadores Allarus",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 620,
+			"upkeep": 42,
+			"power": 52,
+			"men": 3,
+			"portrait": "custodes/r1c0.png",
+			"icon": "custodes/r1c0.png",
+			"range": 0.06,
+			"speed": 0.018,
+			"armor": 2.1,
+			"needsHive": true,
+			"desc": "A armadura de exterminador dos Custódios: teleporte e alabardas guardiãs.",
+			"quotes": [
+				"Teleporte.",
+				"Decapitar o comando inimigo.",
+				"Ninguém escapa."
+			]
+		},
+		{
+			"id": "cu_aquilon",
+			"name": "Exterminadores Aquilon",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 640,
+			"upkeep": 42,
+			"power": 54,
+			"men": 3,
+			"portrait": "custodes/r1c1.png",
+			"icon": "custodes/r1c1.png",
+			"range": 0.12,
+			"speed": 0.016,
+			"armor": 2.1,
+			"vsVehicle": 1.2,
+			"requires": [
+				"hive"
+			],
+			"desc": "Exterminadores com armas pesadas de última geração.",
+			"quotes": [
+				"Fogo pesado.",
+				"Nada passa por nós.",
+				"Abram caminho."
+			]
+		},
+		{
+			"id": "cu_vertus",
+			"name": "Vertus Praetors",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 560,
+			"upkeep": 36,
+			"power": 46,
+			"men": 3,
+			"portrait": "custodes/r1c2.png",
+			"icon": "custodes/r1c2.png",
+			"range": 0.09,
+			"speed": 0.058,
+			"armor": 1.6,
+			"terrain": {
+				"water": {
+					"speed": 2.5
+				},
+				"mire": {
+					"speed": 1.3
+				},
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			},
+			"desc": "Motos antigravitacionais Dawneagle: caçadores rápidos.",
+			"quotes": [
+				"Velocidade e ouro.",
+				"Caçar.",
+				"Varrer o flanco."
+			]
+		},
+		{
+			"id": "cu_venatari",
+			"name": "Venatari",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 480,
+			"upkeep": 32,
+			"power": 42,
+			"men": 3,
+			"portrait": "custodes/r1c3.png",
+			"icon": "custodes/r1c3.png",
+			"range": 0.06,
+			"speed": 0.046,
+			"armor": 1.8,
+			"allTerrain": true,
+			"desc": "Custódios com mochilas de salto e lanças kinetos.",
+			"quotes": [
+				"Do alto!",
+				"Lança em riste.",
+				"Caímos sobre eles."
+			]
+		},
+		{
+			"id": "cu_witchseekers",
+			"name": "Caçadoras de Bruxas (Irmãs do Silêncio)",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 220,
+			"upkeep": 15,
+			"power": 20,
+			"men": 5,
+			"portrait": "custodes/r2c3.png",
+			"icon": "custodes/r2c3.png",
+			"range": 0.05,
+			"speed": 0.028,
+			"vsInfantry": 1.2,
+			"terrain": {
+				"warp": {
+					"dmg": 1.25,
+					"taken": 0.85
+				}
+			},
+			"desc": "Irmãs sem alma psíquica, com lança-chamas. Os feiticeiros perdem a força perto delas.",
+			"quotes": [
+				"(silêncio)",
+				"(gesto de mão: queimem)",
+				"(olhar frio)"
+			]
+		},
+		{
+			"id": "cu_achillus",
+			"name": "Contemptor-Achillus",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 560,
+			"upkeep": 36,
+			"power": 48,
+			"men": 1,
+			"portrait": "custodes/r3c0.png",
+			"icon": "custodes/r3c0.png",
+			"range": 0.07,
+			"speed": 0.022,
+			"armor": 1.5,
+			"vsVehicle": 1.3,
+			"needsHive": true,
+			"desc": "Dreadnought custódio com lança Achillus.",
+			"quotes": [
+				"A lança perfura.",
+				"Ainda sirvo ao Trono.",
+				"Avante."
+			]
+		},
+		{
+			"id": "cu_galatus",
+			"name": "Contemptor-Galatus",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 560,
+			"upkeep": 36,
+			"power": 48,
+			"men": 1,
+			"portrait": "custodes/r3c1.png",
+			"icon": "custodes/r3c1.png",
+			"range": 0.04,
+			"speed": 0.02,
+			"armor": 1.7,
+			"needsHive": true,
+			"desc": "Dreadnought com escudo e lâmina: defensor imóvel.",
+			"quotes": [
+				"Escudo erguido.",
+				"Nada passa.",
+				"A muralha anda."
+			]
+		},
+		{
+			"id": "cu_telemon",
+			"name": "Dreadnought Pesado Telemon",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 820,
+			"upkeep": 54,
+			"power": 68,
+			"men": 1,
+			"portrait": "custodes/r3c2.png",
+			"icon": "custodes/r3c2.png",
+			"range": 0.1,
+			"speed": 0.016,
+			"armor": 1.8,
+			"requires": [
+				"hive",
+				"unique"
+			],
+			"desc": "Um colosso de ouro com punhos de cauterização e armas espirais.",
+			"quotes": [
+				"O peso do Imperium.",
+				"Esmagar.",
+				"Ninguém resiste."
+			]
+		},
+		{
+			"id": "cu_caladius",
+			"name": "Caladius Grav-Tank",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 620,
+			"upkeep": 40,
+			"power": 52,
+			"men": 1,
+			"portrait": "custodes/r3c3.png",
+			"icon": "custodes/r3c3.png",
+			"range": 0.16,
+			"speed": 0.032,
+			"armor": 1.5,
+			"vsVehicle": 1.35,
+			"needsHive": true,
+			"terrain": {
+				"water": {
+					"speed": 2.5
+				},
+				"mire": {
+					"speed": 1.3
+				},
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			},
+			"desc": "Tanque antigravitacional com canhões iliastus de disparo rápido.",
+			"quotes": [
+				"Canhões girando.",
+				"Flutuar e destruir.",
+				"Caçando blindados."
+			]
+		}
+	],
+	"drukhari": [
+		{
+			"id": "dk_kabalites",
+			"name": "Guerreiros Kabalitas",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 100,
+			"upkeep": 7,
+			"power": 11,
+			"men": 8,
+			"portrait": "drukhari/r0c0.png",
+			"icon": "drukhari/r0c0.png",
+			"range": 0.11,
+			"speed": 0.03,
+			"armor": 0.9,
+			"desc": "Atiradores das cabalas de Commorragh, com rifles de estilhaços venenosos.",
+			"quotes": [
+				"Que gritem bonito.",
+				"Seus escravos serão nossos.",
+				"Um tiro, uma agonia."
+			]
+		},
+		{
+			"id": "dk_trueborn",
+			"name": "Natos-Verdadeiros",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 220,
+			"upkeep": 15,
+			"power": 22,
+			"men": 5,
+			"portrait": "drukhari/r0c1.png",
+			"icon": "drukhari/r0c1.png",
+			"range": 0.12,
+			"speed": 0.03,
+			"vsVehicle": 1.3,
+			"desc": "A elite da cabala, com armas de lança negra e um sibarita no comando.",
+			"quotes": [
+				"Nascidos para governar.",
+				"Vocês são gado.",
+				"Lanças escuras, mirem."
+			]
+		},
+		{
+			"id": "dk_wyches",
+			"name": "Wyches",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 140,
+			"upkeep": 10,
+			"power": 16,
+			"men": 8,
+			"portrait": "drukhari/r0c2.png",
+			"icon": "drukhari/r0c2.png",
+			"range": 0.03,
+			"speed": 0.04,
+			"vsInfantry": 1.2,
+			"desc": "Gladiadoras das arenas, rápidas como o pensamento.",
+			"quotes": [
+				"Dancem comigo.",
+				"A arena me chama.",
+				"Mais rápido, mais sangue!"
+			]
+		},
+		{
+			"id": "dk_bloodbrides",
+			"name": "Noivas de Sangue",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 240,
+			"upkeep": 16,
+			"power": 24,
+			"men": 5,
+			"portrait": "drukhari/r0c3.png",
+			"icon": "drukhari/r0c3.png",
+			"range": 0.03,
+			"speed": 0.04,
+			"vsInfantry": 1.3,
+			"needsHive": true,
+			"desc": "Veteranas das arenas lideradas por uma Hekatrix.",
+			"quotes": [
+				"Que comece o espetáculo.",
+				"A plateia quer sangue.",
+				"Dançaremos sobre eles."
+			]
+		},
+		{
+			"id": "dk_incubi",
+			"name": "Íncubos",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 340,
+			"upkeep": 22,
+			"power": 32,
+			"men": 5,
+			"portrait": "drukhari/r1c0.png",
+			"icon": "drukhari/r1c0.png",
+			"range": 0.03,
+			"speed": 0.032,
+			"armor": 1.3,
+			"vsInfantry": 1.3,
+			"desc": "Mercenários-monges com klaives: matadores perfeitos por um preço.",
+			"quotes": [
+				"O contrato está pago.",
+				"Klaives prontas.",
+				"Silêncio e corte."
+			]
+		},
+		{
+			"id": "dk_mandrakes",
+			"name": "Mandrágoras",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 200,
+			"upkeep": 14,
+			"power": 18,
+			"men": 5,
+			"portrait": "drukhari/r1c1.png",
+			"icon": "drukhari/r1c1.png",
+			"range": 0.05,
+			"speed": 0.036,
+			"terrain": {
+				"ruins": {
+					"taken": 0.6,
+					"dmg": 1.2
+				},
+				"forest": {
+					"taken": 0.6
+				},
+				"jungle": {
+					"taken": 0.65,
+					"dmg": 1.15
+				}
+			},
+			"desc": "Criaturas da sombra que surgem de qualquer escuridão.",
+			"quotes": [
+				"(sussurros)",
+				"...nas sombras...",
+				"(fogo-frio verde)"
+			]
+		},
+		{
+			"id": "dk_hellions",
+			"name": "Hellions",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 220,
+			"upkeep": 15,
+			"power": 20,
+			"men": 5,
+			"portrait": "drukhari/r1c2.png",
+			"icon": "drukhari/r1c2.png",
+			"range": 0.04,
+			"speed": 0.058,
+			"allTerrain": true,
+			"desc": "Gangues em skyboards com glaives: chegam e somem num piscar.",
+			"quotes": [
+				"Woo-hoo! Vamos cortar!",
+				"Ninguém nos pega.",
+				"Rápido demais pra vocês!"
+			]
+		},
+		{
+			"id": "dk_scourges",
+			"name": "Flagelos",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 280,
+			"upkeep": 19,
+			"power": 24,
+			"men": 5,
+			"portrait": "drukhari/r1c3.png",
+			"icon": "drukhari/r1c3.png",
+			"range": 0.12,
+			"speed": 0.05,
+			"vsVehicle": 1.3,
+			"allTerrain": true,
+			"desc": "Mercenários alados com armas pesadas: caçam blindados do alto.",
+			"quotes": [
+				"Do céu, a lança.",
+				"Asas e veneno.",
+				"Alvo marcado."
+			]
+		},
+		{
+			"id": "dk_wracks",
+			"name": "Wracks",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 160,
+			"upkeep": 11,
+			"power": 18,
+			"men": 5,
+			"portrait": "drukhari/r2c3.png",
+			"icon": "drukhari/r2c3.png",
+			"range": 0.03,
+			"armor": 1.2,
+			"vsInfantry": 1.1,
+			"desc": "Servos do Haemonculus, carne remendada e cheia de toxinas.",
+			"quotes": [
+				"(respiração molhada)",
+				"O mestre quer amostras.",
+				"Dor é arte."
+			]
+		},
+		{
+			"id": "dk_talos",
+			"name": "Talos",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 420,
+			"upkeep": 28,
+			"power": 40,
+			"men": 1,
+			"portrait": "drukhari/r3c0.png",
+			"icon": "drukhari/r3c0.png",
+			"range": 0.05,
+			"speed": 0.026,
+			"armor": 1.3,
+			"needsHive": true,
+			"desc": "Motor de dor esculpido pelos Haemonculi: garras, ferrões e canhões.",
+			"quotes": [
+				"(zumbido de lâminas)",
+				"(gritos presos)",
+				"(o motor sente fome)"
+			]
+		},
+		{
+			"id": "dk_reavers",
+			"name": "Reavers",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 220,
+			"upkeep": 15,
+			"power": 20,
+			"men": 3,
+			"portrait": "drukhari/r3c1.png",
+			"icon": "drukhari/r3c1.png",
+			"range": 0.05,
+			"speed": 0.066,
+			"vsInfantry": 1.15,
+			"terrain": {
+				"water": {
+					"speed": 2.5
+				},
+				"mire": {
+					"speed": 1.3
+				},
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			},
+			"desc": "Motos a jato que cortam o inimigo ao passar.",
+			"quotes": [
+				"Vruuum!",
+				"Cortar e sumir.",
+				"Ninguém é mais rápido."
+			]
+		},
+		{
+			"id": "dk_raider",
+			"name": "Raider",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 260,
+			"upkeep": 18,
+			"power": 26,
+			"men": 1,
+			"portrait": "drukhari/r3c2.png",
+			"icon": "drukhari/r3c2.png",
+			"range": 0.1,
+			"speed": 0.05,
+			"armor": 0.9,
+			"terrain": {
+				"water": {
+					"speed": 2.5
+				},
+				"mire": {
+					"speed": 1.3
+				},
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			},
+			"desc": "Barca antigravitacional rápida que despeja a tripulação no inimigo.",
+			"quotes": [
+				"Velas abertas.",
+				"Todos a bordo.",
+				"Caçar escravos!"
+			]
+		},
+		{
+			"id": "dk_ravager",
+			"name": "Ravager",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 380,
+			"upkeep": 26,
+			"power": 36,
+			"men": 1,
+			"portrait": "drukhari/r3c3.png",
+			"icon": "drukhari/r3c3.png",
+			"range": 0.16,
+			"speed": 0.042,
+			"armor": 0.95,
+			"vsVehicle": 1.35,
+			"needsHive": true,
+			"terrain": {
+				"water": {
+					"speed": 2.5
+				},
+				"mire": {
+					"speed": 1.3
+				},
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			},
+			"desc": "Barca de guerra com três lanças escuras: o terror dos blindados.",
+			"quotes": [
+				"Lanças escuras carregadas.",
+				"Nenhum tanque escapa.",
+				"Fogo de cima."
+			]
+		}
+	],
+	"astral_claws": [
+		{
+			"id": "ac_tactical",
+			"name": "Esquadra Tática dos Astral Claws",
+			"group": "claws",
+			"category": "infantry",
+			"cost": 250,
+			"upkeep": 17,
+			"power": 24,
+			"men": 5,
+			"portrait": "badab_claws/r0c0.png",
+			"icon": "badab_claws/r0c0.png",
+			"range": 0.1,
+			"armor": 1.35,
+			"desc": "Marines da Primeira Fundação de Huron, em armadura de prata e azul.",
+			"quotes": [
+				"Pelo Tirano de Badab!",
+				"Nenhum dízimo para Terra.",
+				"Firmes, irmãos."
+			]
+		},
+		{
+			"id": "ac_assault",
+			"name": "Esquadra de Assalto",
+			"group": "claws",
+			"category": "infantry",
+			"cost": 260,
+			"upkeep": 18,
+			"power": 24,
+			"men": 5,
+			"portrait": "badab_claws/r0c1.png",
+			"icon": "badab_claws/r0c1.png",
+			"range": 0.03,
+			"speed": 0.042,
+			"armor": 1.3,
+			"allTerrain": true,
+			"desc": "Mochilas de salto e espadas-serra: caem sobre os lealistas.",
+			"quotes": [
+				"Saltar!",
+				"Do céu, a lâmina.",
+				"Pelo Tirano!"
+			]
+		},
+		{
+			"id": "ac_devastators",
+			"name": "Devastadores",
+			"group": "claws",
+			"category": "infantry",
+			"cost": 340,
+			"upkeep": 24,
+			"power": 28,
+			"men": 5,
+			"portrait": "badab_claws/r0c2.png",
+			"icon": "badab_claws/r0c2.png",
+			"range": 0.15,
+			"speed": 0.016,
+			"armor": 1.35,
+			"vsVehicle": 1.25,
+			"desc": "Armas pesadas para quebrar os assaltos lealistas.",
+			"quotes": [
+				"Fogo pesado!",
+				"Que venham.",
+				"Ninguém passa da muralha."
+			]
+		},
+		{
+			"id": "ac_terminators",
+			"name": "Exterminadores dos Astral Claws",
+			"group": "claws",
+			"category": "infantry",
+			"cost": 540,
+			"upkeep": 36,
+			"power": 42,
+			"men": 5,
+			"portrait": "badab_claws/r0c3.png",
+			"icon": "badab_claws/r0c3.png",
+			"range": 0.06,
+			"speed": 0.016,
+			"armor": 1.7,
+			"needsHive": true,
+			"desc": "A guarda de honra do Tirano, em Armadura Tática Dreadnought.",
+			"quotes": [
+				"Teleporte.",
+				"O Tirano manda.",
+				"Esmaguem os lealistas."
+			]
+		},
+		{
+			"id": "ac_apothecary",
+			"name": "Apotecário",
+			"group": "claws",
+			"category": "infantry",
+			"cost": 180,
+			"upkeep": 12,
+			"power": 12,
+			"men": 1,
+			"portrait": "badab_claws/r1c2.png",
+			"icon": "badab_claws/r1c2.png",
+			"range": 0.06,
+			"armor": 1.45,
+			"desc": "Guarda a semente genética que Huron se recusa a entregar a Terra.",
+			"quotes": [
+				"A semente é nossa.",
+				"Aguente, irmão.",
+				"Nada se perde."
+			]
+		},
+		{
+			"id": "ac_dreadnought",
+			"name": "Dreadnought",
+			"group": "claws",
+			"category": "vehicle",
+			"cost": 480,
+			"upkeep": 32,
+			"power": 44,
+			"men": 1,
+			"portrait": "badab_claws/r1c3.png",
+			"icon": "badab_claws/r1c3.png",
+			"range": 0.1,
+			"speed": 0.02,
+			"armor": 1.4,
+			"needsHive": true,
+			"desc": "Um herói antigo do capítulo, preso num sarcófago de guerra.",
+			"quotes": [
+				"Lembro de Badab antes do Tirano.",
+				"Avante.",
+				"Ainda luto."
+			]
+		},
+		{
+			"id": "ac_rhino",
+			"name": "Rhino",
+			"group": "claws",
+			"category": "vehicle",
+			"cost": 200,
+			"upkeep": 14,
+			"power": 20,
+			"men": 1,
+			"portrait": "badab_claws/r3c0.png",
+			"icon": "badab_claws/r3c0.png",
+			"desc": "Transporte blindado de prata e azul.",
+			"quotes": [
+				"Todos a bordo.",
+				"Motores ligados.",
+				"Avançar."
+			]
+		},
+		{
+			"id": "ac_predator",
+			"name": "Predator",
+			"group": "claws",
+			"category": "vehicle",
+			"cost": 360,
+			"upkeep": 24,
+			"power": 36,
+			"men": 1,
+			"portrait": "badab_claws/r3c1.png",
+			"icon": "badab_claws/r3c1.png",
+			"range": 0.15,
+			"vsVehicle": 1.2,
+			"needsHive": true,
+			"desc": "Tanque de apoio dos Astral Claws.",
+			"quotes": [
+				"Canhões prontos.",
+				"Alvo blindado.",
+				"Fogo!"
+			]
+		},
+		{
+			"id": "tl_rifles",
+			"name": "Fuzileiros da Legião do Tirano",
+			"group": "tyrant",
+			"category": "infantry",
+			"cost": 50,
+			"upkeep": 3,
+			"power": 7,
+			"men": 10,
+			"portrait": "badab_claws/r2c0.png",
+			"icon": "badab_claws/r2c0.png",
+			"range": 0.08,
+			"armor": 0.85,
+			"desc": "Mercenários e renegados humanos armados pelo Tirano.",
+			"quotes": [
+				"Pago para lutar.",
+				"Pelo Tirano... e pelo soldo.",
+				"Fogo!"
+			]
+		},
+		{
+			"id": "tl_veterans",
+			"name": "Veteranos da Legião",
+			"group": "tyrant",
+			"category": "infantry",
+			"cost": 110,
+			"upkeep": 7,
+			"power": 12,
+			"men": 8,
+			"portrait": "badab_claws/r2c1.png",
+			"icon": "badab_claws/r2c1.png",
+			"range": 0.09,
+			"desc": "Sargentos endurecidos que mantêm os mercenários na linha.",
+			"quotes": [
+				"Ninguém foge!",
+				"Linha firme!",
+				"Atirem!"
+			]
+		},
+		{
+			"id": "tl_heavy",
+			"name": "Equipe de Armas Pesadas",
+			"group": "tyrant",
+			"category": "infantry",
+			"cost": 130,
+			"upkeep": 9,
+			"power": 12,
+			"men": 6,
+			"portrait": "badab_claws/r2c2.png",
+			"icon": "badab_claws/r2c2.png",
+			"range": 0.15,
+			"speed": 0.016,
+			"armor": 0.8,
+			"desc": "Autocanhões e bolters pesados em tripés.",
+			"quotes": [
+				"Tripé montado.",
+				"Varrer a linha.",
+				"Munição!"
+			]
+		},
+		{
+			"id": "tl_chimera",
+			"name": "Chimera da Legião",
+			"group": "tyrant",
+			"category": "vehicle",
+			"cost": 200,
+			"upkeep": 14,
+			"power": 20,
+			"men": 1,
+			"portrait": "badab_claws/r3c2.png",
+			"icon": "badab_claws/r3c2.png",
+			"desc": "Transporte blindado com as cores do Tirano.",
+			"quotes": [
+				"Blindado pronto.",
+				"Todos dentro.",
+				"Avançar."
+			]
+		},
+		{
+			"id": "tl_russ",
+			"name": "Leman Russ da Legião",
+			"group": "tyrant",
+			"category": "vehicle",
+			"cost": 320,
+			"upkeep": 22,
+			"power": 32,
+			"men": 1,
+			"portrait": "badab_claws/r3c3.png",
+			"icon": "badab_claws/r3c3.png",
+			"range": 0.16,
+			"speed": 0.022,
+			"armor": 1.2,
+			"needsHive": true,
+			"desc": "Tanques de batalha tomados dos arsenais de Badab.",
+			"quotes": [
+				"Canhão carregado.",
+				"Esmaga!",
+				"Pelo Tirano."
+			]
+		},
+		{
+			"id": "lm_tactical",
+			"name": "Táticos dos Lamenters",
+			"group": "lamenters",
+			"category": "infantry",
+			"cost": 250,
+			"upkeep": 17,
+			"power": 24,
+			"men": 5,
+			"portrait": "badab_allies/r0c0.png",
+			"icon": "badab_allies/r0c0.png",
+			"range": 0.1,
+			"armor": 1.35,
+			"desc": "Sucessores amaldiçoados de Sanguinius, em amarelo e xadrez.",
+			"quotes": [
+				"Pela honra perdida.",
+				"Seguimos Huron.",
+				"Avante."
+			]
+		},
+		{
+			"id": "lm_assault",
+			"name": "Assalto dos Lamenters",
+			"group": "lamenters",
+			"category": "infantry",
+			"cost": 270,
+			"upkeep": 18,
+			"power": 26,
+			"men": 5,
+			"portrait": "badab_allies/r0c1.png",
+			"icon": "badab_allies/r0c1.png",
+			"range": 0.03,
+			"speed": 0.042,
+			"armor": 1.3,
+			"vsInfantry": 1.15,
+			"allTerrain": true,
+			"desc": "A Sede Vermelha os leva ao corpo a corpo.",
+			"quotes": [
+				"Sangue!",
+				"Saltar!",
+				"Pela linhagem do Anjo!"
+			]
+		},
+		{
+			"id": "lm_priest",
+			"name": "Sacerdote Sanguinário",
+			"group": "lamenters",
+			"category": "infantry",
+			"cost": 200,
+			"upkeep": 14,
+			"power": 14,
+			"men": 1,
+			"portrait": "badab_allies/r0c2.png",
+			"icon": "badab_allies/r0c2.png",
+			"range": 0.05,
+			"armor": 1.45,
+			"desc": "Guardião do Cálice e da sanidade dos irmãos.",
+			"quotes": [
+				"O Cálice nos fortalece.",
+				"Resista à Sede.",
+				"Aguente, irmão."
+			]
+		},
+		{
+			"id": "lm_dreadnought",
+			"name": "Dreadnought dos Lamenters",
+			"group": "lamenters",
+			"category": "vehicle",
+			"cost": 480,
+			"upkeep": 32,
+			"power": 44,
+			"men": 1,
+			"portrait": "badab_allies/r3c0.png",
+			"icon": "badab_allies/r3c0.png",
+			"range": 0.08,
+			"speed": 0.022,
+			"armor": 1.4,
+			"needsHive": true,
+			"desc": "Andador de guerra do capítulo amaldiçoado.",
+			"quotes": [
+				"Ainda luto.",
+				"Pelo Anjo.",
+				"Avançar."
+			]
+		},
+		{
+			"id": "lm_baal",
+			"name": "Baal Predator",
+			"group": "lamenters",
+			"category": "vehicle",
+			"cost": 360,
+			"upkeep": 24,
+			"power": 34,
+			"men": 1,
+			"portrait": "badab_allies/r3c1.png",
+			"icon": "badab_allies/r3c1.png",
+			"range": 0.08,
+			"speed": 0.04,
+			"vsInfantry": 1.25,
+			"desc": "Tanque rápido de lança-chamas e canhões de assalto.",
+			"quotes": [
+				"Fogo e velocidade!",
+				"Atropelem.",
+				"Pelo Anjo!"
+			]
+		},
+		{
+			"id": "mw_scouts",
+			"name": "Batedores dos Mantis Warriors",
+			"group": "mantis",
+			"category": "infantry",
+			"cost": 130,
+			"upkeep": 9,
+			"power": 12,
+			"men": 5,
+			"portrait": "badab_allies/r1c0.png",
+			"icon": "badab_allies/r1c0.png",
+			"range": 0.1,
+			"speed": 0.03,
+			"terrain": {
+				"jungle": {
+					"taken": 0.7,
+					"dmg": 1.15
+				},
+				"forest": {
+					"taken": 0.7
+				},
+				"ruins": {
+					"taken": 0.75
+				}
+			},
+			"desc": "Mestres da emboscada nas selvas e ruínas.",
+			"quotes": [
+				"Ninguém nos viu.",
+				"Emboscada pronta.",
+				"Um tiro."
+			]
+		},
+		{
+			"id": "mw_tactical",
+			"name": "Táticos dos Mantis Warriors",
+			"group": "mantis",
+			"category": "infantry",
+			"cost": 250,
+			"upkeep": 17,
+			"power": 24,
+			"men": 5,
+			"portrait": "badab_allies/r1c1.png",
+			"icon": "badab_allies/r1c1.png",
+			"range": 0.1,
+			"armor": 1.3,
+			"terrain": {
+				"jungle": {
+					"taken": 0.85
+				}
+			},
+			"desc": "Guerreiros verdes de táticas de guerrilha.",
+			"quotes": [
+				"Golpear e sumir.",
+				"Paciência.",
+				"Pelo capítulo."
+			]
+		},
+		{
+			"id": "mw_snipers",
+			"name": "Atiradores 'Tranquilidade'",
+			"group": "mantis",
+			"category": "infantry",
+			"cost": 200,
+			"upkeep": 14,
+			"power": 16,
+			"men": 5,
+			"portrait": "badab_allies/r1c2.png",
+			"icon": "badab_allies/r1c2.png",
+			"range": 0.24,
+			"speed": 0.018,
+			"terrain": {
+				"jungle": {
+					"taken": 0.65
+				},
+				"forest": {
+					"taken": 0.65
+				},
+				"hill": {
+					"range": 1.15
+				}
+			},
+			"desc": "Atiradores camuflados que derrubam oficiais de muito longe.",
+			"quotes": [
+				"Respire...",
+				"Alvo abatido.",
+				"Silêncio."
+			]
+		},
+		{
+			"id": "mw_speeder",
+			"name": "Land Speeder",
+			"group": "mantis",
+			"category": "vehicle",
+			"cost": 240,
+			"upkeep": 16,
+			"power": 22,
+			"men": 2,
+			"portrait": "badab_allies/r3c2.png",
+			"icon": "badab_allies/r3c2.png",
+			"range": 0.09,
+			"speed": 0.06,
+			"armor": 0.9,
+			"terrain": {
+				"water": {
+					"speed": 2.5
+				},
+				"mire": {
+					"speed": 1.3
+				},
+				"tomb": {
+					"taken": 0.85,
+					"dmg": 1.1
+				}
+			},
+			"desc": "Antigravitacional rápido para ataques relâmpago.",
+			"quotes": [
+				"Rasante!",
+				"Passar e atirar.",
+				"Rápido demais."
+			]
+		},
+		{
+			"id": "ex_tactical",
+			"name": "Táticos dos Executioners",
+			"group": "executioners",
+			"category": "infantry",
+			"cost": 250,
+			"upkeep": 17,
+			"power": 24,
+			"men": 5,
+			"portrait": "badab_allies/r2c0.png",
+			"icon": "badab_allies/r2c0.png",
+			"range": 0.1,
+			"armor": 1.35,
+			"desc": "Os caçadores de troféus de cinza e vermelho.",
+			"quotes": [
+				"Mais uma cabeça.",
+				"Caçar.",
+				"Pelos Executioners!"
+			]
+		},
+		{
+			"id": "ex_vanguard",
+			"name": "Veteranos de Vanguarda",
+			"group": "executioners",
+			"category": "infantry",
+			"cost": 340,
+			"upkeep": 22,
+			"power": 30,
+			"men": 5,
+			"portrait": "badab_allies/r2c1.png",
+			"icon": "badab_allies/r2c1.png",
+			"range": 0.03,
+			"speed": 0.042,
+			"armor": 1.35,
+			"vsInfantry": 1.25,
+			"allTerrain": true,
+			"desc": "Machados e mochilas de salto: caçam os campeões inimigos.",
+			"quotes": [
+				"Ao campeão deles!",
+				"Machados!",
+				"Do alto!"
+			]
+		},
+		{
+			"id": "ex_terminators",
+			"name": "Exterminadores dos Executioners",
+			"group": "executioners",
+			"category": "infantry",
+			"cost": 540,
+			"upkeep": 36,
+			"power": 42,
+			"men": 5,
+			"portrait": "badab_allies/r2c2.png",
+			"icon": "badab_allies/r2c2.png",
+			"range": 0.05,
+			"speed": 0.016,
+			"armor": 1.7,
+			"needsHive": true,
+			"desc": "Veteranos em Armadura Tática Dreadnought, com machados de troféu.",
+			"quotes": [
+				"Teleporte.",
+				"Cabeças para o salão.",
+				"Avante."
+			]
+		},
+		{
+			"id": "ex_land_raider",
+			"name": "Land Raider dos Executioners",
+			"group": "executioners",
+			"category": "vehicle",
+			"cost": 640,
+			"upkeep": 42,
+			"power": 56,
+			"men": 1,
+			"portrait": "badab_allies/r3c3.png",
+			"icon": "badab_allies/r3c3.png",
+			"range": 0.15,
+			"armor": 1.5,
+			"vsVehicle": 1.3,
+			"requires": [
+				"hive",
+				"unique"
+			],
+			"desc": "Fortaleza blindada que leva os caçadores ao alvo.",
+			"quotes": [
+				"Blindagem total.",
+				"Canhões laser!",
+				"Caçada."
+			]
+		}
+	],
+	"krieg": [
+		{
+			"id": "kr_rifles",
+			"name": "Pelotão de Fuzileiros de Krieg",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 45,
+			"upkeep": 3,
+			"power": 7,
+			"men": 12,
+			"portrait": "krieg/r0c0.png",
+			"icon": "krieg/r0c0.png",
+			"range": 0.08,
+			"desc": "Soldados que nasceram para morrer pelo Imperador. Nunca recuam.",
+			"quotes": [
+				"Pelo Imperador, a morte.",
+				"Avançar.",
+				"Nossas vidas não importam."
+			],
+			"entrench": true
+		},
+		{
+			"id": "kr_watchmaster",
+			"name": "Esquadra de Watchmaster",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 100,
+			"upkeep": 7,
+			"power": 12,
+			"men": 8,
+			"portrait": "krieg/r0c1.png",
+			"icon": "krieg/r0c1.png",
+			"range": 0.05,
+			"vsInfantry": 1.15,
+			"desc": "Veteranos de trincheira com espadas-serra e pistolas.",
+			"quotes": [
+				"Por cima da trincheira!",
+				"Sigam-me.",
+				"Sem medo."
+			],
+			"entrench": true
+		},
+		{
+			"id": "kr_grenadiers",
+			"name": "Granadeiros de Krieg",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 180,
+			"upkeep": 12,
+			"power": 18,
+			"men": 6,
+			"portrait": "krieg/r0c2.png",
+			"icon": "krieg/r0c2.png",
+			"range": 0.08,
+			"armor": 1.25,
+			"terrain": {
+				"ruins": {
+					"dmg": 1.15
+				}
+			},
+			"desc": "Tropas de choque com armadura de carapaça e armas de raio quente.",
+			"quotes": [
+				"Granadeiros, avante!",
+				"Limpar a trincheira.",
+				"Pelo Trono."
+			],
+			"entrench": true
+		},
+		{
+			"id": "kr_engineers",
+			"name": "Engenheiros de Combate",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 120,
+			"upkeep": 8,
+			"power": 12,
+			"men": 6,
+			"portrait": "krieg/r0c3.png",
+			"icon": "krieg/r0c3.png",
+			"range": 0.04,
+			"vsVehicle": 1.2,
+			"terrain": {
+				"ruins": {
+					"taken": 0.75
+				},
+				"hive": {
+					"dmg": 1.15
+				}
+			},
+			"desc": "Sapadores que cavam, minam e explodem fortificações.",
+			"quotes": [
+				"Carga colocada.",
+				"Cavar.",
+				"Abrir caminho."
+			],
+			"entrench": true
+		},
+		{
+			"id": "kr_plasma",
+			"name": "Esquadra de Plasma",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 170,
+			"upkeep": 12,
+			"power": 16,
+			"men": 6,
+			"portrait": "krieg/r1c0.png",
+			"icon": "krieg/r1c0.png",
+			"range": 0.09,
+			"vsVehicle": 1.3,
+			"desc": "Rifles de plasma contra blindados rebeldes.",
+			"quotes": [
+				"Plasma carregado.",
+				"Derreter.",
+				"Cuidado com o calor."
+			],
+			"entrench": true
+		},
+		{
+			"id": "kr_flamers",
+			"name": "Esquadra de Lança-Chamas",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 150,
+			"upkeep": 10,
+			"power": 14,
+			"men": 6,
+			"portrait": "krieg/r1c1.png",
+			"icon": "krieg/r1c1.png",
+			"range": 0.04,
+			"vsInfantry": 1.3,
+			"terrain": {
+				"ruins": {
+					"dmg": 1.2
+				}
+			},
+			"desc": "Limpam bunkers e trincheiras com prometio.",
+			"quotes": [
+				"Queimar a trincheira.",
+				"Fogo!",
+				"Nada sai vivo."
+			],
+			"entrench": true
+		},
+		{
+			"id": "kr_heavy",
+			"name": "Equipe de Bolter Pesado",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 140,
+			"upkeep": 9,
+			"power": 14,
+			"men": 6,
+			"portrait": "krieg/r1c2.png",
+			"icon": "krieg/r1c2.png",
+			"range": 0.15,
+			"speed": 0.016,
+			"armor": 0.85,
+			"desc": "Fogo de supressão sobre a terra de ninguém.",
+			"quotes": [
+				"Suprimir!",
+				"Varrer.",
+				"Munição!"
+			],
+			"entrench": true
+		},
+		{
+			"id": "kr_riders",
+			"name": "Cavaleiros da Morte (Death Riders)",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 200,
+			"upkeep": 14,
+			"power": 18,
+			"men": 4,
+			"portrait": "krieg/r1c3.png",
+			"icon": "krieg/r1c3.png",
+			"range": 0.03,
+			"speed": 0.055,
+			"vsInfantry": 1.2,
+			"desc": "Cavalaria de lanças explosivas, montada em cavalos de Krieg.",
+			"quotes": [
+				"Carga!",
+				"Lanças baixas!",
+				"Pelo Imperador!"
+			]
+		},
+		{
+			"id": "kr_quartermaster",
+			"name": "Quartermaster",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 120,
+			"upkeep": 8,
+			"power": 10,
+			"men": 1,
+			"portrait": "krieg/r2c2.png",
+			"icon": "krieg/r2c2.png",
+			"range": 0.05,
+			"armor": 1.2,
+			"desc": "Decide quem ainda serve e quem recebe a misericórdia do Imperador.",
+			"quotes": [
+				"Ainda serve.",
+				"O Imperador o recebe.",
+				"Próximo."
+			],
+			"entrench": true
+		},
+		{
+			"id": "kr_vox",
+			"name": "Operador Vox",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 90,
+			"upkeep": 6,
+			"power": 8,
+			"men": 1,
+			"portrait": "krieg/r2c3.png",
+			"icon": "krieg/r2c3.png",
+			"range": 0.12,
+			"armor": 1.0,
+			"desc": "Chama a artilharia sobre as coordenadas inimigas.",
+			"quotes": [
+				"Coordenadas enviadas.",
+				"Barragem a caminho.",
+				"Câmbio."
+			],
+			"entrench": true
+		},
+		{
+			"id": "kr_centaur",
+			"name": "Centaur",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 140,
+			"upkeep": 10,
+			"power": 14,
+			"men": 1,
+			"portrait": "krieg/r3c0.png",
+			"icon": "krieg/r3c0.png",
+			"range": 0.08,
+			"speed": 0.035,
+			"desc": "Trator blindado que reboca a artilharia.",
+			"quotes": [
+				"Rebocando.",
+				"Lagartas firmes.",
+				"Avançar."
+			]
+		},
+		{
+			"id": "kr_demolisher",
+			"name": "Leman Russ Demolisher",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 380,
+			"upkeep": 26,
+			"power": 38,
+			"men": 1,
+			"portrait": "krieg/r3c1.png",
+			"icon": "krieg/r3c1.png",
+			"range": 0.1,
+			"speed": 0.02,
+			"armor": 1.3,
+			"vsVehicle": 1.15,
+			"terrain": {
+				"hive": {
+					"dmg": 1.2
+				}
+			},
+			"desc": "Canhão de demolição para derrubar muralhas.",
+			"quotes": [
+				"Muralha à frente.",
+				"Demolir.",
+				"Fogo!"
+			]
+		},
+		{
+			"id": "kr_earthshaker",
+			"name": "Canhão Earthshaker",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 260,
+			"upkeep": 18,
+			"power": 26,
+			"men": 2,
+			"portrait": "krieg/r3c2.png",
+			"icon": "krieg/r3c2.png",
+			"range": 0.32,
+			"speed": 0.008,
+			"armor": 0.7,
+			"needsHive": true,
+			"desc": "A artilharia que transforma Vraks num mar de crateras.",
+			"quotes": [
+				"Carregar!",
+				"Fogo!",
+				"Mais um mês de barragem."
+			],
+			"entrench": true
+		},
+		{
+			"id": "kr_hades",
+			"name": "Perfuratriz Hades",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 300,
+			"upkeep": 20,
+			"power": 28,
+			"men": 1,
+			"portrait": "krieg/r3c3.png",
+			"icon": "krieg/r3c3.png",
+			"range": 0.04,
+			"speed": 0.03,
+			"armor": 1.2,
+			"allTerrain": true,
+			"desc": "Escava túneis por baixo das linhas e surge atrás delas.",
+			"quotes": [
+				"Perfurando.",
+				"Saindo atrás deles.",
+				"Surpresa."
+			]
+		}
+	],
+	"vraks": [
+		{
+			"id": "vr_rifles",
+			"name": "Fuzileiros Renegados",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 40,
+			"upkeep": 3,
+			"power": 6,
+			"men": 12,
+			"portrait": "vraks/r0c0.png",
+			"icon": "vraks/r0c0.png",
+			"range": 0.08,
+			"armor": 0.85,
+			"desc": "Milicianos de Vraks com armas do arsenal imperial.",
+			"quotes": [
+				"Por Xaphan!",
+				"Morte a Krieg!",
+				"Livres do Imperador!"
+			]
+		},
+		{
+			"id": "vr_raiders",
+			"name": "Assaltantes de Trincheira",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 70,
+			"upkeep": 5,
+			"power": 10,
+			"men": 10,
+			"portrait": "vraks/r0c1.png",
+			"icon": "vraks/r0c1.png",
+			"range": 0.03,
+			"speed": 0.032,
+			"vsInfantry": 1.2,
+			"desc": "Rebeldes com porretes cravejados que saltam nas trincheiras de Krieg.",
+			"quotes": [
+				"Na trincheira!",
+				"Esmaga!",
+				"Sangue!"
+			]
+		},
+		{
+			"id": "vr_grenadiers",
+			"name": "Granadeiros Traidores",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 150,
+			"upkeep": 10,
+			"power": 16,
+			"men": 6,
+			"portrait": "vraks/r0c2.png",
+			"icon": "vraks/r0c2.png",
+			"range": 0.08,
+			"armor": 1.15,
+			"desc": "Antigos soldados imperiais que viraram as costas ao Trono.",
+			"quotes": [
+				"O Trono mentiu.",
+				"Avançar!",
+				"Granadas!"
+			]
+		},
+		{
+			"id": "vr_hmg",
+			"name": "Equipe de Metralhadora Pesada",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 120,
+			"upkeep": 8,
+			"power": 14,
+			"men": 6,
+			"portrait": "vraks/r0c3.png",
+			"icon": "vraks/r0c3.png",
+			"range": 0.15,
+			"speed": 0.016,
+			"armor": 0.85,
+			"terrain": {
+				"ruins": {
+					"taken": 0.8
+				}
+			},
+			"desc": "Ninhos de metralhadora nas ruínas da cidadela.",
+			"quotes": [
+				"Varrer!",
+				"Ninguém passa.",
+				"Mais fita!"
+			]
+		},
+		{
+			"id": "vr_preachers",
+			"name": "Pregadores Apóstatas",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 110,
+			"upkeep": 7,
+			"power": 10,
+			"men": 3,
+			"portrait": "vraks/r1c0.png",
+			"icon": "vraks/r1c0.png",
+			"range": 0.05,
+			"vsInfantry": 1.1,
+			"desc": "Sacerdotes renegados que inflamam a milícia.",
+			"quotes": [
+				"Xaphan é a verdade!",
+				"Queimem os fiéis do cadáver!",
+				"Ouçam!"
+			]
+		},
+		{
+			"id": "vr_disciplinarians",
+			"name": "Disciplinadores da Milícia",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 130,
+			"upkeep": 9,
+			"power": 14,
+			"men": 5,
+			"portrait": "vraks/r1c1.png",
+			"icon": "vraks/r1c1.png",
+			"range": 0.04,
+			"armor": 1.1,
+			"desc": "Mantêm os rebeldes na linha com porretes e medo.",
+			"quotes": [
+				"Ninguém recua!",
+				"Lute ou morra!",
+				"Avante, vermes!"
+			]
+		},
+		{
+			"id": "vr_heretek",
+			"name": "Heretek",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 160,
+			"upkeep": 11,
+			"power": 14,
+			"men": 1,
+			"portrait": "vraks/r1c3.png",
+			"icon": "vraks/r1c3.png",
+			"range": 0.08,
+			"armor": 1.3,
+			"desc": "Tecno-sacerdote renegado que mantém as máquinas profanas.",
+			"quotes": [
+				"As máquinas servem a outros deuses agora.",
+				"Reparo profano.",
+				"Óleo e sangue."
+			]
+		},
+		{
+			"id": "vr_cultists",
+			"name": "Cultistas do Caos",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 45,
+			"upkeep": 3,
+			"power": 6,
+			"men": 12,
+			"portrait": "vraks/r2c1.png",
+			"icon": "vraks/r2c1.png",
+			"range": 0.05,
+			"speed": 0.03,
+			"armor": 0.8,
+			"desc": "Fanáticos encapuzados que adoram os Deuses Sombrios.",
+			"quotes": [
+				"Sangue para os Deuses!",
+				"O Imperador está morto!",
+				"Morte!"
+			]
+		},
+		{
+			"id": "vr_alpha",
+			"name": "Infiltradores da Alpha Legion",
+			"group": "guard",
+			"category": "infantry",
+			"cost": 320,
+			"upkeep": 22,
+			"power": 28,
+			"men": 5,
+			"portrait": "vraks/r2c2.png",
+			"icon": "vraks/r2c2.png",
+			"range": 0.08,
+			"speed": 0.03,
+			"armor": 1.35,
+			"terrain": {
+				"ruins": {
+					"taken": 0.7
+				},
+				"hive": {
+					"taken": 0.8
+				}
+			},
+			"needsHive": true,
+			"desc": "Marines traidores que ninguém sabe de onde vieram. Atacam pelas sombras.",
+			"quotes": [
+				"Eu sou Alpharius.",
+				"Já estávamos aqui.",
+				"Golpe preciso."
+			]
+		},
+		{
+			"id": "vr_chimera",
+			"name": "Chimera Capturado",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 180,
+			"upkeep": 12,
+			"power": 18,
+			"men": 1,
+			"portrait": "vraks/r3c0.png",
+			"icon": "vraks/r3c0.png",
+			"desc": "Transporte imperial pintado com as estrelas do Caos.",
+			"quotes": [
+				"Motores do ódio.",
+				"Todos dentro.",
+				"Atropelar!"
+			]
+		},
+		{
+			"id": "vr_russ",
+			"name": "Leman Russ Saqueado",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 300,
+			"upkeep": 20,
+			"power": 30,
+			"men": 1,
+			"portrait": "vraks/r3c1.png",
+			"icon": "vraks/r3c1.png",
+			"range": 0.15,
+			"speed": 0.022,
+			"armor": 1.15,
+			"needsHive": true,
+			"desc": "Tanques roubados do arsenal de Vraks.",
+			"quotes": [
+				"Canhão roubado, fogo roubado.",
+				"Esmaga Krieg!",
+				"Fogo!"
+			]
+		},
+		{
+			"id": "vr_basilisk",
+			"name": "Basilisk Capturado",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 240,
+			"upkeep": 16,
+			"power": 24,
+			"men": 1,
+			"portrait": "vraks/r3c2.png",
+			"icon": "vraks/r3c2.png",
+			"range": 0.3,
+			"speed": 0.012,
+			"armor": 0.75,
+			"needsHive": true,
+			"desc": "Artilharia do arsenal virada contra o Imperium.",
+			"quotes": [
+				"Coordenadas de Krieg.",
+				"Fogo!",
+				"Barragem!"
+			]
+		},
+		{
+			"id": "vr_truck",
+			"name": "Caminhão Blindado Improvisado",
+			"group": "guard",
+			"category": "vehicle",
+			"cost": 110,
+			"upkeep": 7,
+			"power": 12,
+			"men": 2,
+			"portrait": "vraks/r3c3.png",
+			"icon": "vraks/r3c3.png",
+			"range": 0.08,
+			"speed": 0.05,
+			"armor": 0.7,
+			"desc": "Caminhões com placas soldadas e metralhadoras: rápidos e frágeis.",
+			"quotes": [
+				"Pisa fundo!",
+				"Pula, pula!",
+				"Atropela!"
+			]
+		}
+	]
+}

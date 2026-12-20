@@ -8,7 +8,7 @@
 			resolutions, when they might be covered by project information.
 			Players should be able to exit at least. -->
 		<object name="mainMenuButtons" size="8 146 100%-8 346" z="60">
-			<repeat count="10">
+			<repeat count="12">
 				<object name="mainMenuButton[n]" type="button" style="WarhrMenuButton" tooltip_style="pgToolTip"/>
 			</repeat>
 		</object>

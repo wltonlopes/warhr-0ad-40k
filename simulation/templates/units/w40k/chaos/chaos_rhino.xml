@@ -78,7 +78,6 @@
     <Range>90</Range>
   </Vision>
   <Decay>
-    <Active>true</Active>
     <SinkingAnim>false</SinkingAnim>
     <DelayTime>1.5</DelayTime>
     <SinkRate>0.4</SinkRate>

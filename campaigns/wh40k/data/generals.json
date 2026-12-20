@@ -1,0 +1,2523 @@
+{
+	"Description": "Generais (heróis da campanha). attack/defense: bônus (fração) na força do exército atacando/defendendo. move: províncias extras por turno. support: cargas de apoio que já começam prontas na batalha. hireCost: preço para contratar. battleTemplate: unidade do general na batalha. As frases são ditas quando o general é selecionado.",
+	"generals": [
+		{
+			"id": "yarrick",
+			"faction": "imperial",
+			"name": "Sebastian Yarrick",
+			"title": "Comissário-Mor",
+			"portrait": "imperial/r0c6.png",
+			"attack": 0.05,
+			"defense": 0.3,
+			"move": 0,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Herói de Hades: o exército dele defende com +30% de força e o inimigo hesita diante do Velho Teimoso.",
+			"quotes": [
+				"Já enfrentei essa praga verde antes. Vou enfrentá-la de novo.",
+				"Ordens, soldado? O inimigo não espera — e eu também não.",
+				"Armageddon não cairá enquanto eu respirar.",
+				"Coragem e fé. O resto é munição."
+			],
+			"ability": {
+				"type": "smite",
+				"name": "Olhar Malvado",
+				"desc": "Fere todos os inimigos numa área escolhida.",
+				"power": 0.35,
+				"radius": 0.05,
+				"cooldown": 45
+			}
+		},
+		{
+			"id": "creed",
+			"faction": "imperial",
+			"name": "Ursarkar E. Creed",
+			"title": "Lorde Castelão",
+			"portrait": "imperial/r0c5.png",
+			"attack": 0.2,
+			"defense": 0.1,
+			"move": 0,
+			"support": 2,
+			"hireCost": 400,
+			"trait": "Gênio tático de Cadia: +20% no ataque e começa as batalhas com duas cargas de apoio.",
+			"quotes": [
+				"Mostre-me o mapa. Eu mostro a vitória.",
+				"Cadia resiste. E nós também.",
+				"Artilharia primeiro, perguntas depois.",
+				"Cada batalha é um problema. Eu resolvo problemas."
+			],
+			"ability": {
+				"type": "shield",
+				"name": "Escudo de Campo",
+				"desc": "Os aliados perto do general recebem 40% menos dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "straken",
+			"faction": "imperial",
+			"name": "'Ferro' Straken",
+			"title": "Coronel de Catachan",
+			"portrait": "imperial/r2c0.png",
+			"attack": 0.3,
+			"defense": 0,
+			"move": 1,
+			"support": 0,
+			"hireCost": 350,
+			"trait": "Selvagem de Catachan: +30% no ataque e marcha uma província a mais por turno.",
+			"quotes": [
+				"Ordens? Aponte o inimigo e saia da frente!",
+				"Já comi coisa pior que um Ork no café da manhã.",
+				"Faca na mão, coração firme. Vamos!",
+				"A selva me ensinou: quem hesita, morre."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "cain",
+			"faction": "imperial",
+			"name": "Ciaphas Cain",
+			"title": "Comissário",
+			"portrait": "imperial/r0c4.png",
+			"attack": 0.1,
+			"defense": 0.15,
+			"move": 0,
+			"support": 1,
+			"hireCost": 300,
+			"trait": "Herói da Sociedade (com certa relutância): +10% no ataque e +15% na defesa.",
+			"quotes": [
+				"Claro, claro... na frente da batalha, como sempre.",
+				"Um bom comissário sabe onde fica a saída — para os outros, é claro.",
+				"Pelo Imperador! E, de preferência, de uma distância segura.",
+				"Jurgen, meu chá. E as ordens do dia."
+			],
+			"ability": {
+				"type": "inspire",
+				"name": "Sermão Inflamado",
+				"desc": "Todo o exército: sem pânico, +15% de velocidade e +15% de dano por 20 s.",
+				"power": 0.15,
+				"duration": 20,
+				"cooldown": 70
+			}
+		},
+		{
+			"id": "gaunt",
+			"faction": "imperial",
+			"name": "Ibram Gaunt",
+			"title": "Comissário-Coronel",
+			"portrait": "imperial/r1c3.png",
+			"attack": 0.15,
+			"defense": 0.15,
+			"move": 0,
+			"support": 0,
+			"hireCost": 300,
+			"trait": "Os Fantasmas de Tanith: +15% no ataque e na defesa.",
+			"quotes": [
+				"Primeiro e Único, aguardando ordens.",
+				"Os Fantasmas andam onde os outros não ousam.",
+				"Façam silêncio. Deixem o inimigo nos procurar."
+			],
+			"ability": {
+				"type": "inspire",
+				"name": "Sermão Inflamado",
+				"desc": "Todo o exército: sem pânico, +15% de velocidade e +15% de dano por 20 s.",
+				"power": 0.15,
+				"duration": 20,
+				"cooldown": 70
+			}
+		},
+		{
+			"id": "sturnn",
+			"faction": "imperial",
+			"name": "Sturnn",
+			"title": "Lorde General",
+			"portrait": "imperial/r1c6.png",
+			"attack": 0,
+			"defense": 0.25,
+			"move": 0,
+			"support": 1,
+			"hireCost": 250,
+			"trait": "Mestre de cerco: +25% na defesa das províncias.",
+			"quotes": [
+				"Linhas firmes, trincheiras fundas.",
+				"A paciência também é uma arma.",
+				"Que venham. As defesas estão prontas."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "ghazghkull",
+			"faction": "orks",
+			"name": "Ghazghkull Mag Uruk Thraka",
+			"title": "Profeta de Gork e Mork",
+			"portrait": "orks/r0c5.png",
+			"attack": 0.35,
+			"defense": 0.1,
+			"move": 0,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "A Grande Waaagh!: +35% no ataque. Onde ele vai, os rapazes seguem.",
+			"quotes": [
+				"WAAAGH! Gork e Mork mandaram a gente!",
+				"Esse planeta vai ser nosso. Esse, e o próximo.",
+				"Yarrick! Cadê você, velhote?",
+				"Dá as ordens logo que eu tô com pressa de bater."
+			],
+			"ability": {
+				"type": "inspire",
+				"name": "WAAAGH!",
+				"desc": "Todo o exército: sem pânico, +15% de velocidade e +15% de dano por 20 s.",
+				"power": 0.25,
+				"duration": 20,
+				"cooldown": 70
+			}
+		},
+		{
+			"id": "gorgutz",
+			"faction": "orks",
+			"name": "Gorgutz 'Ead'unter",
+			"title": "Chefão de Guerra",
+			"portrait": "orks/r0c6.png",
+			"attack": 0.25,
+			"defense": 0.05,
+			"move": 0,
+			"support": 0,
+			"hireCost": 300,
+			"start": true,
+			"trait": "Caçador de cabeças: +25% no ataque e o saque das conquistas é maior.",
+			"quotes": [
+				"Mais cabeças pra minha coleção!",
+				"O Gorgutz chegou, e chegou com fome!",
+				"Cadê o próximo chefão humie?"
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "nazdreg",
+			"faction": "orks",
+			"name": "Nazdreg Ug Urdgrub",
+			"title": "Chefão dos Bad Moons",
+			"portrait": "orks_inf/r2c3.png",
+			"attack": 0.15,
+			"defense": 0.15,
+			"move": 0,
+			"support": 1,
+			"hireCost": 350,
+			"trait": "Dentes de ouro dos Bad Moons: +15% no ataque e na defesa, manutenção mais barata.",
+			"upkeep": -0.2,
+			"quotes": [
+				"Dentes não faltam. Armas também não!",
+				"Os Bad Moons pagam bem e atiram mais.",
+				"Brilha, né? É dente de ouro."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "wazdakka",
+			"faction": "orks",
+			"name": "Wazdakka Gutsmek",
+			"title": "Speedboss",
+			"portrait": "orks_veh/r0c3.png",
+			"attack": 0.2,
+			"defense": 0,
+			"move": 1,
+			"support": 0,
+			"hireCost": 300,
+			"trait": "Mais rápido que todo mundo: +20% no ataque e marcha uma província a mais por turno.",
+			"quotes": [
+				"Vruuum! Vamo que vamo!",
+				"Ninguém pega o Wazdakka!",
+				"Acelera, rapaziada!"
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "zagstruk",
+			"faction": "orks",
+			"name": "Zagstruk",
+			"title": "Chefe dos Stormboyz",
+			"portrait": "orks/r0c2.png",
+			"attack": 0.2,
+			"defense": 0.05,
+			"move": 0,
+			"support": 1,
+			"hireCost": 280,
+			"trait": "Vulturez: +20% no ataque e uma carga de apoio pronta no início.",
+			"quotes": [
+				"Disciplina, seus vermes! E depois, WAAAGH!",
+				"Foguete nas costas e bota nos dentes do inimigo!",
+				"Caindo do céu em três, dois..."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "zogwort",
+			"faction": "orks",
+			"name": "Velho Zogwort",
+			"title": "Weirdboy",
+			"portrait": "orks_inf/r3c3.png",
+			"attack": 0.1,
+			"defense": 0.1,
+			"move": 0,
+			"support": 2,
+			"hireCost": 280,
+			"trait": "Energia da Waaagh!: começa as batalhas com duas cargas de apoio.",
+			"quotes": [
+				"A cabeça tá zumbindo... vai explodir alguma coisa!",
+				"Gork tá falando comigo. Ele quer briga.",
+				"Sai de perto que vai dar choque!"
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "tycho",
+			"faction": "imperial",
+			"name": "Erasmus Tycho",
+			"title": "Capitão dos Anjos Sangrentos",
+			"portrait": "imperium/sm_captain.png",
+			"attack": 0.3,
+			"defense": 0.1,
+			"move": 1,
+			"support": 1,
+			"hireCost": 700,
+			"ally": true,
+			"trait": "Herói dos Anjos Sangrentos em Armageddon: +30% no ataque e marcha uma província a mais.",
+			"quotes": [
+				"Pelo sangue de Sanguinius!",
+				"Armageddon não cairá enquanto houver um Anjo de pé.",
+				"Ataquem agora, e ataquem com fúria."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "grimaldus",
+			"faction": "imperial",
+			"name": "Grimaldus",
+			"title": "Capelão dos Templários Negros",
+			"portrait": "imperium/chaplain.png",
+			"attack": 0.15,
+			"defense": 0.3,
+			"move": 0,
+			"support": 1,
+			"hireCost": 650,
+			"ally": true,
+			"trait": "O herói de Helsreach: +30% na defesa e +15% no ataque.",
+			"quotes": [
+				"Helsreach não caiu enquanto eu respirei.",
+				"Sem piedade! Sem remorso! Sem medo!",
+				"A fé é mais dura que a ceramita."
+			],
+			"ability": {
+				"type": "inspire",
+				"name": "Sermão Inflamado",
+				"desc": "Todo o exército: sem pânico, +15% de velocidade e +15% de dano por 20 s.",
+				"power": 0.15,
+				"duration": 20,
+				"cooldown": 70
+			}
+		},
+		{
+			"id": "veridyan",
+			"faction": "imperial",
+			"name": "Veridyan",
+			"title": "Canonisa da Ordem da Senhora Mártir",
+			"portrait": "imperium/canoness.png",
+			"attack": 0.2,
+			"defense": 0.15,
+			"move": 0,
+			"support": 2,
+			"hireCost": 600,
+			"ally": true,
+			"trait": "Lidera as Irmãs com fé ardente: começa as batalhas com duas cargas de apoio.",
+			"quotes": [
+				"O Imperador protege.",
+				"Queimem o herege, o xenos e o mutante.",
+				"Que a chama da fé nos guie."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "kord",
+			"faction": "imperial",
+			"name": "Kord-Ixion",
+			"title": "Magos Dominus do Mechanicus",
+			"portrait": "imperium/dominus.png",
+			"attack": 0.15,
+			"defense": 0.2,
+			"move": 0,
+			"support": 1,
+			"hireCost": 550,
+			"ally": true,
+			"trait": "Senhor de forja: +20% na defesa e +15% no ataque; o Omnissiah guia os seus cálculos.",
+			"quotes": [
+				"Cálculo concluído: vitória provável.",
+				"Pelo Omnissiah.",
+				"A carne é fraca. O metal resiste."
+			],
+			"ability": {
+				"type": "shield",
+				"name": "Escudo de Campo",
+				"desc": "Os aliados perto do general recebem 40% menos dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "buzzgob",
+			"faction": "orks",
+			"name": "Buzzgob",
+			"title": "Grande Mek",
+			"portrait": "orks_inf/r3c1.png",
+			"attack": 0.15,
+			"defense": 0.15,
+			"move": 0,
+			"support": 1,
+			"hireCost": 380,
+			"trait": "Mek de Ghazghkull: +15% no ataque e na defesa; as máquinas dele quase sempre funcionam.",
+			"quotes": [
+				"Mais peças, mais dakka!",
+				"Funciona? Funciona!",
+				"Vô consertar essa lata."
+			],
+			"ability": {
+				"type": "shield",
+				"name": "Escudo de Campo",
+				"desc": "Os aliados perto do general recebem 40% menos dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "grotsnik",
+			"faction": "orks",
+			"name": "Grotsnik",
+			"title": "Doutor Louco",
+			"portrait": "orks_inf/r3c2.png",
+			"attack": 0.1,
+			"defense": 0.25,
+			"move": 0,
+			"support": 1,
+			"hireCost": 360,
+			"trait": "Cirurgião doido: os rapazes dele aguentam mais (+25% na defesa).",
+			"quotes": [
+				"Fica parado que dói menos.",
+				"Um cérebro novo? Tenho aqui!",
+				"Hehehe... próximo paciente!"
+			],
+			"ability": {
+				"type": "heal",
+				"name": "Cura de Campo",
+				"desc": "Os aliados perto do general recuperam 25% da força.",
+				"power": 0.25,
+				"radius": 0.18,
+				"cooldown": 55
+			}
+		},
+		{
+			"id": "hive_tyrant",
+			"faction": "tyranids",
+			"name": "Gorgon Primus",
+			"title": "Tirano da Colmeia",
+			"portrait": "tyranids/r2c3.png",
+			"attack": 0.25,
+			"defense": 0.2,
+			"move": 0,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Comandante da Frota-Colmeia: +25% no ataque, o enxame obedece sem medo.",
+			"quotes": [
+				"(a Mente da Colmeia fala através dele)",
+				"...consumir...",
+				"Tudo será biomassa."
+			],
+			"ability": {
+				"type": "summon",
+				"name": "Ninhada Sináptica",
+				"desc": "Tropas temporárias surgem junto ao general.",
+				"power": 2,
+				"cooldown": 60,
+				"unit": "termagants"
+			}
+		},
+		{
+			"id": "old_one_eye",
+			"faction": "tyranids",
+			"name": "Velho Olho Vermelho",
+			"title": "Carnifex Lendário",
+			"portrait": "tyranids/r2c1.png",
+			"attack": 0.35,
+			"defense": 0.1,
+			"move": 0,
+			"support": 0,
+			"hireCost": 500,
+			"start": true,
+			"trait": "Carnifex que regenera e não morre: +35% no ataque.",
+			"quotes": [
+				"(rugido que faz tremer a terra)",
+				"...esmagar...",
+				"(o olho brilha)"
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "deathleaper",
+			"faction": "tyranids",
+			"name": "Saltador da Morte",
+			"title": "Lictor",
+			"portrait": "tyranids/r1c2.png",
+			"attack": 0.2,
+			"defense": 0.05,
+			"move": 1,
+			"support": 1,
+			"hireCost": 420,
+			"trait": "Caçador que aterroriza comandantes: +20% no ataque e marcha uma província a mais.",
+			"quotes": [
+				"...eu vejo você...",
+				"(nada)",
+				"...o caçador espera..."
+			],
+			"ability": {
+				"type": "teleport",
+				"name": "Ataque Relâmpago",
+				"desc": "O general e os dois batalhões mais próximos saltam para o ponto escolhido.",
+				"radius": 0.35,
+				"cooldown": 55
+			}
+		},
+		{
+			"id": "broodlord",
+			"faction": "tyranids",
+			"name": "Xhar'kun",
+			"title": "Patriarca Genestealer",
+			"portrait": "tyranids/r2c2.png",
+			"attack": 0.2,
+			"defense": 0.15,
+			"move": 0,
+			"support": 2,
+			"hireCost": 450,
+			"trait": "Pai do culto: começa as batalhas com duas cargas de apoio.",
+			"quotes": [
+				"...meus filhos estão em toda parte...",
+				"A prole aguarda.",
+				"(sorriso de muitas presas)"
+			],
+			"ability": {
+				"type": "summon",
+				"name": "Invocação",
+				"desc": "Tropas temporárias surgem junto ao general.",
+				"power": 2,
+				"cooldown": 60
+			}
+		},
+		{
+			"id": "neurothrope",
+			"faction": "tyranids",
+			"name": "Sombra Sináptica",
+			"title": "Neurotropo",
+			"portrait": "tyranids/r1c3.png",
+			"attack": 0.1,
+			"defense": 0.3,
+			"move": 0,
+			"support": 2,
+			"hireCost": 400,
+			"trait": "Sombra na disformidade: +30% na defesa.",
+			"quotes": [
+				"(pressão psíquica)",
+				"...silêncio...",
+				"A sombra cai."
+			],
+			"ability": {
+				"type": "smite",
+				"name": "Tempestade Psíquica",
+				"desc": "Fere todos os inimigos numa área escolhida.",
+				"power": 0.25,
+				"radius": 0.08,
+				"cooldown": 45
+			}
+		},
+		{
+			"id": "abaddon",
+			"faction": "chaos",
+			"name": "Abaddon, o Saqueador",
+			"title": "Mestre de Guerra",
+			"portrait": "chaos/r2c0.png",
+			"attack": 0.35,
+			"defense": 0.15,
+			"move": 1,
+			"support": 2,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Senhor da 13ª Cruzada Negra: +35% no ataque, marcha uma província a mais e começa com duas cargas.",
+			"quotes": [
+				"Cadia cairá.",
+				"Dez mil anos esperei por isto.",
+				"Ajoelhem-se ou morram."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "A Garra de Horus",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.5,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "haarken",
+			"faction": "chaos",
+			"name": "Haarken Worldclaimer",
+			"title": "Arauto",
+			"portrait": "chaos/r1c1.png",
+			"attack": 0.3,
+			"defense": 0.05,
+			"move": 1,
+			"support": 1,
+			"hireCost": 480,
+			"trait": "Arauto de Abaddon: +30% no ataque e marcha uma província a mais.",
+			"quotes": [
+				"O Saqueador chega!",
+				"Eu proclamo o fim deste mundo.",
+				"Sangue e glória!"
+			],
+			"ability": {
+				"type": "inspire",
+				"name": "Sermão Inflamado",
+				"desc": "Todo o exército: sem pânico, +15% de velocidade e +15% de dano por 20 s.",
+				"power": 0.15,
+				"duration": 20,
+				"cooldown": 70
+			}
+		},
+		{
+			"id": "zaraphiston",
+			"faction": "chaos",
+			"name": "Zaraphiston",
+			"title": "Feiticeiro",
+			"portrait": "chaos/r2c1.png",
+			"attack": 0.15,
+			"defense": 0.2,
+			"move": 0,
+			"support": 3,
+			"hireCost": 460,
+			"trait": "Mestre da disformidade: começa as batalhas com três cargas de apoio.",
+			"quotes": [
+				"A disformidade sussurra.",
+				"Vejo seus medos.",
+				"O véu está fino."
+			],
+			"ability": {
+				"type": "smite",
+				"name": "Tempestade Psíquica",
+				"desc": "Fere todos os inimigos numa área escolhida.",
+				"power": 0.25,
+				"radius": 0.08,
+				"cooldown": 45
+			}
+		},
+		{
+			"id": "jarulek",
+			"faction": "chaos",
+			"name": "Jarulek",
+			"title": "Apóstolo Sombrio",
+			"portrait": "chaos/r2c2.png",
+			"attack": 0.2,
+			"defense": 0.25,
+			"move": 0,
+			"support": 1,
+			"hireCost": 420,
+			"trait": "Pregador da Palavra: os fiéis lutam sem medo (+25% na defesa).",
+			"quotes": [
+				"A Palavra é verdade.",
+				"Ajoelhem-se perante os Deuses.",
+				"Queimem os falsos ídolos."
+			],
+			"ability": {
+				"type": "inspire",
+				"name": "Sermão Inflamado",
+				"desc": "Todo o exército: sem pânico, +15% de velocidade e +15% de dano por 20 s.",
+				"power": 0.15,
+				"duration": 20,
+				"cooldown": 70
+			}
+		},
+		{
+			"id": "vorkh",
+			"faction": "chaos",
+			"name": "Vorkh",
+			"title": "Ferreiro da Disformidade",
+			"portrait": "chaos/r2c3.png",
+			"attack": 0.15,
+			"defense": 0.2,
+			"move": 0,
+			"support": 1,
+			"hireCost": 400,
+			"trait": "Senhor das máquinas-demônio: +20% na defesa.",
+			"quotes": [
+				"As máquinas têm fome.",
+				"Metal e demônio, unidos.",
+				"Forjamos o apocalipse."
+			],
+			"ability": {
+				"type": "shield",
+				"name": "Escudo de Campo",
+				"desc": "Os aliados perto do general recebem 40% menos dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "eldrad",
+			"faction": "eldar",
+			"name": "Eldrad Ulthran",
+			"title": "Vidente-Mor",
+			"portrait": "eldar/r2c2.png",
+			"attack": 0.15,
+			"defense": 0.2,
+			"move": 0,
+			"support": 3,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Vidente lendário: começa as batalhas com três cargas de apoio.",
+			"quotes": [
+				"Eu vi este momento mil vezes.",
+				"O destino é um fio que eu puxo.",
+				"Sigam meus passos e vivam."
+			],
+			"ability": {
+				"type": "shield",
+				"name": "Destino Selado",
+				"desc": "Os aliados perto do general recebem 40% menos dano por 15 s.",
+				"power": 0.5,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "taldeer",
+			"faction": "eldar",
+			"name": "Taldeer",
+			"title": "Vidente",
+			"portrait": "eldar/r2c3.png",
+			"attack": 0.1,
+			"defense": 0.3,
+			"move": 0,
+			"support": 2,
+			"hireCost": 420,
+			"trait": "Visões de defesa: +30% na defesa.",
+			"quotes": [
+				"O futuro mostra perigo.",
+				"Não nesta noite.",
+				"As runas falam."
+			],
+			"ability": {
+				"type": "smite",
+				"name": "Tempestade Psíquica",
+				"desc": "Fere todos os inimigos numa área escolhida.",
+				"power": 0.25,
+				"radius": 0.08,
+				"cooldown": 45
+			}
+		},
+		{
+			"id": "jain_zar",
+			"faction": "eldar",
+			"name": "Jain Zar",
+			"title": "Senhora Fênix",
+			"portrait": "eldar/r1c0.png",
+			"attack": 0.35,
+			"defense": 0.05,
+			"move": 1,
+			"support": 0,
+			"hireCost": 520,
+			"trait": "Primeira das Banshees: +35% no ataque e marcha uma província a mais.",
+			"quotes": [
+				"Ouçam o grito.",
+				"Silêncio... e morte.",
+				"Eu fui a primeira."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "karandras",
+			"faction": "eldar",
+			"name": "Karandras",
+			"title": "Senhor Fênix",
+			"portrait": "eldar/r1c1.png",
+			"attack": 0.25,
+			"defense": 0.15,
+			"move": 0,
+			"support": 1,
+			"hireCost": 480,
+			"trait": "Mestre da emboscada: +25% no ataque.",
+			"quotes": [
+				"O escorpião não se apressa.",
+				"Das sombras.",
+				"Ferrão e lâmina."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "fuegan",
+			"faction": "eldar",
+			"name": "Fuegan",
+			"title": "Senhor Fênix",
+			"portrait": "eldar/r1c2.png",
+			"attack": 0.3,
+			"defense": 0.1,
+			"move": 0,
+			"support": 1,
+			"hireCost": 480,
+			"trait": "Senhor dos Dragões de Fogo: +30% no ataque.",
+			"quotes": [
+				"Eu sou a chama.",
+				"Nada resiste ao fogo.",
+				"Cinzas."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "imotekh",
+			"faction": "necrons",
+			"name": "Imotekh, o Senhor da Tempestade",
+			"title": "Faraó",
+			"portrait": "necrons/r1c3.png",
+			"attack": 0.3,
+			"defense": 0.15,
+			"move": 0,
+			"support": 2,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Faraó da Dinastia Sautekh: +30% no ataque, duas cargas de apoio.",
+			"quotes": [
+				"Ajoelhem-se perante a dinastia.",
+				"Eu domino as tempestades.",
+				"Esta galáxia é minha."
+			],
+			"ability": {
+				"type": "smite",
+				"name": "Tempestade de Relâmpagos",
+				"desc": "Fere todos os inimigos numa área escolhida.",
+				"power": 0.25,
+				"radius": 0.1,
+				"cooldown": 45
+			}
+		},
+		{
+			"id": "trazyn",
+			"faction": "necrons",
+			"name": "Trazyn, o Infinito",
+			"title": "Senhor",
+			"portrait": "necrons/r1c1.png",
+			"attack": 0.15,
+			"defense": 0.25,
+			"move": 0,
+			"support": 1,
+			"hireCost": 460,
+			"trait": "Colecionador eterno: +25% na defesa; se cair, um corpo novo aparece.",
+			"quotes": [
+				"Que peça magnífica para a coleção!",
+				"Eu nunca morro de verdade.",
+				"Ah, um artefato!"
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "orikan",
+			"faction": "necrons",
+			"name": "Orikan, o Adivinho",
+			"title": "Criptek",
+			"portrait": "necrons/r1c2.png",
+			"attack": 0.1,
+			"defense": 0.2,
+			"move": 0,
+			"support": 3,
+			"hireCost": 440,
+			"trait": "Cronomante: começa as batalhas com três cargas de apoio.",
+			"quotes": [
+				"Eu já sei como isto termina.",
+				"As estrelas se alinham.",
+				"O tempo é meu instrumento."
+			],
+			"ability": {
+				"type": "smite",
+				"name": "Tempestade Psíquica",
+				"desc": "Fere todos os inimigos numa área escolhida.",
+				"power": 0.25,
+				"radius": 0.08,
+				"cooldown": 45
+			}
+		},
+		{
+			"id": "anrakyr",
+			"faction": "necrons",
+			"name": "Anrakyr, o Viajante",
+			"title": "Senhor",
+			"portrait": "necrons/r1c0.png",
+			"attack": 0.25,
+			"defense": 0.2,
+			"move": 1,
+			"support": 0,
+			"hireCost": 480,
+			"trait": "Senhor que desperta tumbas: +25% no ataque e marcha uma província a mais.",
+			"quotes": [
+				"Despertem, irmãos.",
+				"A guerra nunca acabou.",
+				"Os vivos tomaram o que é nosso."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "farsight",
+			"faction": "tau",
+			"name": "Farsight",
+			"title": "Comandante",
+			"portrait": "tau/r1c2.png",
+			"attack": 0.3,
+			"defense": 0.1,
+			"move": 1,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Senhor dos Enclaves: +30% no ataque e marcha uma província a mais.",
+			"quotes": [
+				"Pelo Bem Maior — à minha maneira.",
+				"Mont'ka: o golpe mortal.",
+				"A lâmina do alvorecer está pronta."
+			],
+			"ability": {
+				"type": "teleport",
+				"name": "Mont'ka",
+				"desc": "O general e os dois batalhões mais próximos saltam para o ponto escolhido.",
+				"radius": 0.35,
+				"cooldown": 55
+			}
+		},
+		{
+			"id": "shadowsun",
+			"faction": "tau",
+			"name": "Sombra do Sol",
+			"title": "Comandante",
+			"portrait": "tau/r2c0.png",
+			"attack": 0.15,
+			"defense": 0.25,
+			"move": 0,
+			"support": 2,
+			"hireCost": 460,
+			"trait": "Mestre do Kauyon: +25% na defesa e duas cargas de apoio.",
+			"quotes": [
+				"Kauyon: a paciência do caçador.",
+				"Eles virão até nós.",
+				"Em silêncio, vencemos."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "aunva",
+			"faction": "tau",
+			"name": "Aun'Va",
+			"title": "Etéreo Supremo",
+			"portrait": "tau/r1c1.png",
+			"attack": 0.0,
+			"defense": 0.35,
+			"move": 0,
+			"support": 3,
+			"hireCost": 420,
+			"trait": "Etéreo supremo: os guerreiros não recuam (+35% na defesa) e três cargas de apoio.",
+			"quotes": [
+				"O Bem Maior une todos.",
+				"Lutem pela harmonia.",
+				"Nossa causa é justa."
+			],
+			"ability": {
+				"type": "inspire",
+				"name": "Sermão Inflamado",
+				"desc": "Todo o exército: sem pânico, +15% de velocidade e +15% de dano por 20 s.",
+				"power": 0.15,
+				"duration": 20,
+				"cooldown": 70
+			}
+		},
+		{
+			"id": "anghkor",
+			"faction": "tau",
+			"name": "Anghkor Prok",
+			"title": "Modelador Kroot",
+			"portrait": "tau/r0c3.png",
+			"attack": 0.25,
+			"defense": 0.1,
+			"move": 1,
+			"support": 0,
+			"hireCost": 380,
+			"trait": "Caçador Kroot: +25% no ataque e marcha uma província a mais.",
+			"quotes": [
+				"A caça nos fortalece.",
+				"Comeremos os fortes.",
+				"Sigam a trilha."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "kharn",
+			"faction": "world_eaters",
+			"name": "Khârn, o Traidor",
+			"title": "Campeão de Khorne",
+			"portrait": "khorne/r1c0.png",
+			"attack": 0.4,
+			"defense": 0.0,
+			"move": 0,
+			"support": 0,
+			"hireCost": 0,
+			"start": true,
+			"trait": "O campeão mais sanguinário de Khorne: +40% no ataque, nenhum interesse em defesa.",
+			"quotes": [
+				"SANGUE PARA O DEUS DO SANGUE! CRÂNIOS PARA O TRONO DE CRÂNIOS!",
+				"Mate! Mutile! Queime!",
+				"Não importa de quem é o sangue."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Sangue para o Deus do Sangue!",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.6,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "invocatus",
+			"faction": "world_eaters",
+			"name": "Invocatus",
+			"title": "Lorde dos Devoradores",
+			"portrait": "khorne/r1c2.png",
+			"attack": 0.3,
+			"defense": 0.1,
+			"move": 1,
+			"support": 0,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Montado num Juggernaut: +30% no ataque e marcha uma província a mais.",
+			"quotes": [
+				"Angron quer crânios. Vamos buscá-los.",
+				"Avante, Devoradores!",
+				"A estratégia é matar mais rápido."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "executioner",
+			"faction": "world_eaters",
+			"name": "Vorrak",
+			"title": "Mestre das Execuções",
+			"portrait": "khorne/r1c1.png",
+			"attack": 0.3,
+			"defense": 0.05,
+			"move": 0,
+			"support": 1,
+			"hireCost": 380,
+			"trait": "Colhe os crânios dos comandantes inimigos: +30% no ataque.",
+			"quotes": [
+				"Seu crânio é meu.",
+				"A corrente pesa. Tem espaço para mais.",
+				"Ajoelhe-se."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "typhus",
+			"faction": "death_guard",
+			"name": "Typhus",
+			"title": "Arauto de Nurgle",
+			"portrait": "nurgle/r1c2.png",
+			"attack": 0.2,
+			"defense": 0.3,
+			"move": 0,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Hospedeiro do Enxame Destruidor: +20% no ataque, +30% na defesa.",
+			"quotes": [
+				"Abracem a podridão.",
+				"O Avô é generoso.",
+				"Não há fim, só mudança de estação."
+			],
+			"ability": {
+				"type": "smite",
+				"name": "Enxame Destruidor",
+				"desc": "Fere todos os inimigos numa área escolhida.",
+				"power": 0.25,
+				"radius": 0.11,
+				"cooldown": 45
+			}
+		},
+		{
+			"id": "felthius",
+			"faction": "death_guard",
+			"name": "Felthius",
+			"title": "Lorde da Virulência",
+			"portrait": "nurgle/r0c3.png",
+			"attack": 0.15,
+			"defense": 0.35,
+			"move": 0,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Guerreiro da praga incansável: +35% na defesa.",
+			"quotes": [
+				"Avancem. Devagar. Sempre.",
+				"Somos a doença do universo.",
+				"Nada morre de verdade."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "plaguecaster",
+			"faction": "death_guard",
+			"name": "Crullis Brax",
+			"title": "Feiticeiro Pestilento",
+			"portrait": "nurgle/r1c3.png",
+			"attack": 0.1,
+			"defense": 0.25,
+			"move": 0,
+			"support": 2,
+			"hireCost": 420,
+			"trait": "Psíquico da praga: começa as batalhas com duas cargas de apoio.",
+			"quotes": [
+				"Uma névoa amarela... que linda.",
+				"O jardim cresce.",
+				"Sintam os presentes."
+			],
+			"ability": {
+				"type": "smite",
+				"name": "Tempestade Psíquica",
+				"desc": "Fere todos os inimigos numa área escolhida.",
+				"power": 0.25,
+				"radius": 0.08,
+				"cooldown": 45
+			}
+		},
+		{
+			"id": "ahriman",
+			"faction": "thousand_sons",
+			"name": "Ahzek Ahriman",
+			"title": "Feiticeiro Exaltado",
+			"portrait": "tzeentch/r1c2.png",
+			"attack": 0.25,
+			"defense": 0.2,
+			"move": 0,
+			"support": 2,
+			"hireCost": 0,
+			"start": true,
+			"trait": "O maior feiticeiro da legião: duas cargas de apoio e +25% no ataque.",
+			"quotes": [
+				"O conhecimento é poder. Escondam-no bem.",
+				"Tudo segue o meu plano.",
+				"O Rubricae obedece."
+			],
+			"ability": {
+				"type": "smite",
+				"name": "Fogo de Tzeentch",
+				"desc": "Fere todos os inimigos numa área escolhida.",
+				"power": 0.3,
+				"radius": 0.08,
+				"cooldown": 45
+			}
+		},
+		{
+			"id": "amon",
+			"faction": "thousand_sons",
+			"name": "Amon",
+			"title": "Feiticeiro Aspirante",
+			"portrait": "tzeentch/r1c0.png",
+			"attack": 0.15,
+			"defense": 0.25,
+			"move": 0,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Leal a Magnus: +25% na defesa.",
+			"quotes": [
+				"Pelo Rei Carmesim.",
+				"A Rubrica nos protege.",
+				"Prospero lembra."
+			],
+			"ability": {
+				"type": "smite",
+				"name": "Tempestade Psíquica",
+				"desc": "Fere todos os inimigos numa área escolhida.",
+				"power": 0.25,
+				"radius": 0.08,
+				"cooldown": 45
+			}
+		},
+		{
+			"id": "ankhu",
+			"faction": "thousand_sons",
+			"name": "Ankhu Anen",
+			"title": "Mestre Infernal",
+			"portrait": "tzeentch/r1c3.png",
+			"attack": 0.3,
+			"defense": 0.1,
+			"move": 0,
+			"support": 1,
+			"hireCost": 420,
+			"trait": "Invocador de demônios: +30% no ataque.",
+			"quotes": [
+				"Venham, filhos da disformidade.",
+				"Os nomes verdadeiros obedecem.",
+				"Mudança!"
+			],
+			"ability": {
+				"type": "summon",
+				"name": "Invocar Horrores",
+				"desc": "Tropas temporárias surgem junto ao general.",
+				"power": 1,
+				"cooldown": 60,
+				"unit": "ts_horrors"
+			}
+		},
+		{
+			"id": "lucius",
+			"faction": "emperors_children",
+			"name": "Lucius, o Eterno",
+			"title": "Espadachim",
+			"portrait": "slaanesh/r1c0.png",
+			"attack": 0.35,
+			"defense": 0.05,
+			"move": 0,
+			"support": 0,
+			"hireCost": 0,
+			"start": true,
+			"trait": "O espadachim que nunca morre: +35% no ataque.",
+			"quotes": [
+				"Finalmente, um adversário digno?",
+				"Que decepção.",
+				"Perfeição em cada golpe."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "xantine",
+			"faction": "emperors_children",
+			"name": "Xantine",
+			"title": "Lorde Exultante",
+			"portrait": "slaanesh/r1c1.png",
+			"attack": 0.25,
+			"defense": 0.15,
+			"move": 1,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Senhor dos Salvadores: +25% no ataque e marcha uma província a mais.",
+			"quotes": [
+				"Eu os salvo... da mediocridade.",
+				"Que espetáculo!",
+				"O mundo será nosso palco."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "kakophonist",
+			"faction": "emperors_children",
+			"name": "Vhorasse",
+			"title": "Lorde Kakofonista",
+			"portrait": "slaanesh/r1c2.png",
+			"attack": 0.2,
+			"defense": 0.15,
+			"move": 0,
+			"support": 2,
+			"hireCost": 420,
+			"trait": "Maestro da guerra sônica: duas cargas de apoio.",
+			"quotes": [
+				"Ouçam a sinfonia!",
+				"Mais alto!",
+				"(acorde ensurdecedor)"
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "calgar",
+			"faction": "ultramarines",
+			"name": "Marneus Calgar",
+			"title": "Mestre de Capítulo",
+			"portrait": "ultramarines/r2c0.png",
+			"attack": 0.25,
+			"defense": 0.25,
+			"move": 0,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Senhor de Macragge: +25% no ataque e na defesa.",
+			"quotes": [
+				"Coragem e honra!",
+				"Conforme o Codex.",
+				"Ultramar resistirá."
+			],
+			"ability": {
+				"type": "shield",
+				"name": "Escudo de Macragge",
+				"desc": "Os aliados perto do general recebem 40% menos dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "tigurius",
+			"faction": "ultramarines",
+			"name": "Varro Tigurius",
+			"title": "Bibliotecário-Chefe",
+			"portrait": "ultramarines/r2c2.png",
+			"attack": 0.15,
+			"defense": 0.2,
+			"move": 0,
+			"support": 2,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Vidente do capítulo: duas cargas de apoio.",
+			"quotes": [
+				"Eu vi este dia.",
+				"A disformidade se curva.",
+				"O futuro está turvo, mas não perdido."
+			],
+			"ability": {
+				"type": "smite",
+				"name": "Tempestade Psíquica",
+				"desc": "Fere todos os inimigos numa área escolhida.",
+				"power": 0.25,
+				"radius": 0.08,
+				"cooldown": 45
+			}
+		},
+		{
+			"id": "sicarius",
+			"faction": "ultramarines",
+			"name": "Cato Sicarius",
+			"title": "Capitão da 2ª Companhia",
+			"portrait": "ultramarines/r2c1.png",
+			"attack": 0.3,
+			"defense": 0.1,
+			"move": 1,
+			"support": 0,
+			"hireCost": 400,
+			"trait": "Audacioso: +30% no ataque e marcha uma província a mais.",
+			"quotes": [
+				"Pela glória da 2ª!",
+				"Avançar! Agora!",
+				"Nenhum traidor sobrevive."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "ventris",
+			"faction": "ultramarines",
+			"name": "Uriel Ventris",
+			"title": "Capitão da 4ª Companhia",
+			"portrait": "ultramarines/r0c2.png",
+			"attack": 0.2,
+			"defense": 0.2,
+			"move": 0,
+			"support": 1,
+			"hireCost": 380,
+			"trait": "Veterano do Olho do Terror: +20% no ataque e na defesa.",
+			"quotes": [
+				"Já atravessei o Olho. Isso não me assusta.",
+				"Pela 4ª!",
+				"Avante."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "dante",
+			"faction": "blood_angels",
+			"name": "Dante",
+			"title": "Comandante",
+			"portrait": "blood_angels/r2c0.png",
+			"attack": 0.3,
+			"defense": 0.2,
+			"move": 0,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "O mais antigo Mestre de Capítulo: +30% no ataque, +20% na defesa.",
+			"quotes": [
+				"Pelo Anjo!",
+				"Já vi mil guerras. Esta será vencida.",
+				"Baal resiste."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "A Lança de Sanguinius",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.5,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "mephiston",
+			"faction": "blood_angels",
+			"name": "Mephiston",
+			"title": "Senhor da Morte",
+			"portrait": "blood_angels/r2c3.png",
+			"attack": 0.3,
+			"defense": 0.15,
+			"move": 0,
+			"support": 2,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Bibliotecário que venceu a Fúria Negra: duas cargas de apoio.",
+			"quotes": [
+				"Eu venci a escuridão. Vocês não vencerão.",
+				"Morra.",
+				"A disformidade é minha."
+			],
+			"ability": {
+				"type": "smite",
+				"name": "Tempestade de Sangue",
+				"desc": "Fere todos os inimigos numa área escolhida.",
+				"power": 0.3,
+				"radius": 0.08,
+				"cooldown": 45
+			}
+		},
+		{
+			"id": "lemartes",
+			"faction": "blood_angels",
+			"name": "Lemartes",
+			"title": "Guardião dos Perdidos",
+			"portrait": "blood_angels/r2c2.png",
+			"attack": 0.4,
+			"defense": 0.0,
+			"move": 0,
+			"support": 0,
+			"hireCost": 380,
+			"trait": "Capelão da Companhia da Morte: +40% no ataque.",
+			"quotes": [
+				"Pela memória de Sanguinius!",
+				"Irmãos perdidos, comigo!",
+				"Morte aos traidores!"
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "corbulo",
+			"faction": "blood_angels",
+			"name": "Irmão Corbulo",
+			"title": "Sacerdote Sanguinário",
+			"portrait": "blood_angels/r2c1.png",
+			"attack": 0.1,
+			"defense": 0.3,
+			"move": 0,
+			"support": 1,
+			"hireCost": 360,
+			"trait": "Guardião do Cálice Vermelho: +30% na defesa.",
+			"quotes": [
+				"Bebam e lembrem do Anjo.",
+				"Nenhum irmão cai sem bênção.",
+				"A sede está controlada."
+			],
+			"ability": {
+				"type": "heal",
+				"name": "Cura de Campo",
+				"desc": "Os aliados perto do general recuperam 25% da força.",
+				"power": 0.25,
+				"radius": 0.18,
+				"cooldown": 55
+			}
+		},
+		{
+			"id": "tushan",
+			"faction": "salamanders",
+			"name": "Tu'Shan",
+			"title": "Senhor do Capítulo",
+			"portrait": "salamanders/r2c0.png",
+			"attack": 0.25,
+			"defense": 0.25,
+			"move": 0,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Regente de Prometeu: +25% no ataque e na defesa.",
+			"quotes": [
+				"Para o fogo da batalha!",
+				"Na bigorna da guerra somos forjados.",
+				"Protejam os inocentes."
+			],
+			"ability": {
+				"type": "shield",
+				"name": "Bigorna de Nocturne",
+				"desc": "Os aliados perto do general recebem 40% menos dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "hestan",
+			"faction": "salamanders",
+			"name": "Vulkan He'stan",
+			"title": "Pai das Forjas",
+			"portrait": "salamanders/r0c3.png",
+			"attack": 0.25,
+			"defense": 0.2,
+			"move": 1,
+			"support": 0,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Busca os artefatos de Vulkan: +25% no ataque e marcha uma província a mais.",
+			"quotes": [
+				"Vulkan vive!",
+				"A busca continua.",
+				"O fogo nos guia."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "elysius",
+			"faction": "salamanders",
+			"name": "Elysius",
+			"title": "Capelão",
+			"portrait": "salamanders/r2c1.png",
+			"attack": 0.3,
+			"defense": 0.15,
+			"move": 0,
+			"support": 1,
+			"hireCost": 380,
+			"trait": "Capelão de fé ardente: +30% no ataque.",
+			"quotes": [
+				"A fé é nossa armadura.",
+				"Queimem os hereges!",
+				"O Imperador protege."
+			],
+			"ability": {
+				"type": "inspire",
+				"name": "Sermão Inflamado",
+				"desc": "Todo o exército: sem pânico, +15% de velocidade e +15% de dano por 20 s.",
+				"power": 0.15,
+				"duration": 20,
+				"cooldown": 70
+			}
+		},
+		{
+			"id": "ashmantle",
+			"faction": "salamanders",
+			"name": "Bray'arth Ashmantle",
+			"title": "Dreadnought Ancião",
+			"portrait": "salamanders/r3c1.png",
+			"attack": 0.2,
+			"defense": 0.35,
+			"move": 0,
+			"support": 0,
+			"hireCost": 420,
+			"trait": "Ancião em sarcófago de guerra: +35% na defesa.",
+			"quotes": [
+				"Lutei na fundação deste capítulo.",
+				"Ainda queimo.",
+				"Avançar, filhos de Vulkan."
+			],
+			"ability": {
+				"type": "shield",
+				"name": "Escudo de Campo",
+				"desc": "Os aliados perto do general recebem 40% menos dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "draigo",
+			"faction": "grey_knights",
+			"name": "Kaldor Draigo",
+			"title": "Mestre Supremo",
+			"portrait": "grey_knights/r2c3.png",
+			"attack": 0.3,
+			"defense": 0.25,
+			"move": 0,
+			"support": 2,
+			"hireCost": 0,
+			"start": true,
+			"trait": "O Mestre Supremo que caminha pela disformidade: +30% no ataque, +25% na defesa, duas cargas de apoio.",
+			"quotes": [
+				"Eu gravei o meu nome no coração de Mortarion.",
+				"Somos o martelo.",
+				"A disformidade não me prende."
+			],
+			"ability": {
+				"type": "teleport",
+				"name": "Caminhante da Disformidade",
+				"desc": "O general e os dois batalhões mais próximos saltam para o ponto escolhido.",
+				"radius": 0.35,
+				"cooldown": 55
+			}
+		},
+		{
+			"id": "voldus",
+			"faction": "grey_knights",
+			"name": "Aldrik Voldus",
+			"title": "Grão-Mestre",
+			"portrait": "grey_knights/r2c1.png",
+			"attack": 0.2,
+			"defense": 0.2,
+			"move": 0,
+			"support": 3,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Grão-Mestre da 3ª Irmandade, o maior psíquico da ordem: três cargas de apoio.",
+			"quotes": [
+				"A mente é a arma mais afiada.",
+				"Abram o portal.",
+				"Pela pureza."
+			],
+			"ability": {
+				"type": "smite",
+				"name": "Martelo do Imperador",
+				"desc": "Fere todos os inimigos numa área escolhida.",
+				"power": 0.3,
+				"radius": 0.08,
+				"cooldown": 45
+			}
+		},
+		{
+			"id": "crowe",
+			"faction": "grey_knights",
+			"name": "Castelão Crowe",
+			"title": "Campeão da Espada",
+			"portrait": "grey_knights/r2c2.png",
+			"attack": 0.35,
+			"defense": 0.1,
+			"move": 0,
+			"support": 0,
+			"hireCost": 420,
+			"trait": "Guardião da Lâmina Negra de Antwyr: +35% no ataque.",
+			"quotes": [
+				"A espada sussurra. Eu não escuto.",
+				"Nada me corrompe.",
+				"Em guarda."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "stern",
+			"faction": "grey_knights",
+			"name": "Arvann Stern",
+			"title": "Capitão da Irmandade",
+			"portrait": "grey_knights/r2c0.png",
+			"attack": 0.2,
+			"defense": 0.25,
+			"move": 1,
+			"support": 1,
+			"hireCost": 400,
+			"trait": "Caçador de demônios incansável: +25% na defesa e marcha uma província a mais.",
+			"quotes": [
+				"O nome do demônio é meu escudo.",
+				"Avançar.",
+				"Já matei pior."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "dominus_vantor",
+			"faction": "mechanicus",
+			"name": "Orsk Vantor",
+			"title": "Magos Dominus",
+			"portrait": "mechanicus/r2c0.png",
+			"attack": 0.2,
+			"defense": 0.25,
+			"move": 0,
+			"support": 2,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Senhor da Forja de Thaurus: +25% na defesa e duas cargas de apoio.",
+			"quotes": [
+				"O Omnissiah calcula a vitória.",
+				"Carne é fraca.",
+				"Parâmetros de guerra aceitos."
+			],
+			"ability": {
+				"type": "shield",
+				"name": "Escudo de Campo",
+				"desc": "Os aliados perto do general recebem 40% menos dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "manipulus_hexa",
+			"faction": "mechanicus",
+			"name": "Hexa-Rho",
+			"title": "Magos Manipulus",
+			"portrait": "mechanicus/r2c1.png",
+			"attack": 0.25,
+			"defense": 0.15,
+			"move": 1,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Comandante dos Skitarii: +25% no ataque e marcha uma província a mais.",
+			"quotes": [
+				"Avançar em formação Delta.",
+				"A vontade da forja guia.",
+				"Execução eficiente."
+			],
+			"ability": {
+				"type": "shield",
+				"name": "Escudo de Campo",
+				"desc": "Os aliados perto do general recebem 40% menos dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "datasmith_kelvar",
+			"faction": "mechanicus",
+			"name": "Kelvar-9",
+			"title": "Datasmith Cybernetica",
+			"portrait": "mechanicus/r2c2.png",
+			"attack": 0.15,
+			"defense": 0.3,
+			"move": 0,
+			"support": 1,
+			"hireCost": 380,
+			"trait": "Mestre dos robôs Kastelan: +30% na defesa.",
+			"quotes": [
+				"Protocolos carregados.",
+				"Os autômatos obedecem.",
+				"PROTOCOLO: FORTALEZA."
+			],
+			"ability": {
+				"type": "shield",
+				"name": "Escudo de Campo",
+				"desc": "Os aliados perto do general recebem 40% menos dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "vahl",
+			"faction": "sororitas",
+			"name": "Morvenn Vahl",
+			"title": "Abadessa Sanctorum",
+			"portrait": "sororitas/r2c2.png",
+			"attack": 0.25,
+			"defense": 0.3,
+			"move": 0,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "A senhora das Ordens Militantes, num exo-traje Paragon: +25% no ataque, +30% na defesa.",
+			"quotes": [
+				"A fé é a nossa armadura.",
+				"Pelo Imperador e pela Santa!",
+				"Nenhum herege fica de pé."
+			],
+			"ability": {
+				"type": "inspire",
+				"name": "Sermão Inflamado",
+				"desc": "Todo o exército: sem pânico, +15% de velocidade e +15% de dano por 20 s.",
+				"power": 0.15,
+				"duration": 20,
+				"cooldown": 70
+			}
+		},
+		{
+			"id": "celestine",
+			"faction": "sororitas",
+			"name": "Santa Celestine",
+			"title": "A Viva Santa",
+			"portrait": "sororitas/r2c0.png",
+			"attack": 0.35,
+			"defense": 0.25,
+			"move": 1,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "A Santa que sempre volta: +35% no ataque, +25% na defesa e marcha uma província a mais.",
+			"quotes": [
+				"Eu fui enviada.",
+				"Levantem-se, irmãs!",
+				"A luz do Imperador está conosco."
+			],
+			"ability": {
+				"type": "heal",
+				"name": "Milagre da Viva Santa",
+				"desc": "Os aliados perto do general recuperam 25% da força.",
+				"power": 0.35,
+				"radius": 0.24,
+				"cooldown": 55
+			}
+		},
+		{
+			"id": "eruita",
+			"faction": "sororitas",
+			"name": "Junith Eruita",
+			"title": "Cônega",
+			"portrait": "sororitas/r2c3.png",
+			"attack": 0.15,
+			"defense": 0.25,
+			"move": 0,
+			"support": 2,
+			"hireCost": 400,
+			"trait": "Pregadora no Púlpito de Santa Holine: duas cargas de apoio.",
+			"quotes": [
+				"Ouçam a Palavra!",
+				"Queimem o herege!",
+				"O púlpito avança."
+			],
+			"ability": {
+				"type": "inspire",
+				"name": "Sermão Inflamado",
+				"desc": "Todo o exército: sem pânico, +15% de velocidade e +15% de dano por 20 s.",
+				"power": 0.15,
+				"duration": 20,
+				"cooldown": 70
+			}
+		},
+		{
+			"id": "trajann",
+			"faction": "custodes",
+			"name": "Trajann Valoris",
+			"title": "Capitão-Geral",
+			"portrait": "custodes/r2c2.png",
+			"attack": 0.35,
+			"defense": 0.3,
+			"move": 0,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "O comandante dos Dez Mil: +35% no ataque, +30% na defesa.",
+			"quotes": [
+				"Eu respondo ao Imperador.",
+				"Ninguém toca no Trono.",
+				"Avançar, Companheiros."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Juramento dos Dez Mil",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "valerian",
+			"faction": "custodes",
+			"name": "Valerian",
+			"title": "Capitão-Escudo",
+			"portrait": "custodes/r2c0.png",
+			"attack": 0.25,
+			"defense": 0.3,
+			"move": 0,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Veterano de cem guerras: +30% na defesa.",
+			"quotes": [
+				"Escudos dourados.",
+				"Eu guardo.",
+				"Firmes."
+			],
+			"ability": {
+				"type": "shield",
+				"name": "Escudo de Campo",
+				"desc": "Os aliados perto do general recebem 40% menos dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "ixion",
+			"faction": "custodes",
+			"name": "Ixion Hale",
+			"title": "Campeão da Lâmina",
+			"portrait": "custodes/r2c1.png",
+			"attack": 0.4,
+			"defense": 0.1,
+			"move": 0,
+			"support": 0,
+			"hireCost": 440,
+			"trait": "Duelista que desafia os campeões inimigos: +40% no ataque.",
+			"quotes": [
+				"Mostre-me o seu melhor.",
+				"Um golpe basta.",
+				"Duelo aceito."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "malidrach",
+			"faction": "drukhari",
+			"name": "Vraesque Malidrach",
+			"title": "Arconte",
+			"portrait": "drukhari/r2c0.png",
+			"attack": 0.3,
+			"defense": 0.15,
+			"move": 1,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Senhor da Cabala da Lâmina Dilacerada: +30% no ataque e marcha uma província a mais.",
+			"quotes": [
+				"Escravos. Muitos escravos.",
+				"A dor deles me rejuvenesce.",
+				"Que gritem."
+			],
+			"ability": {
+				"type": "summon",
+				"name": "Portal da Teia",
+				"desc": "Tropas temporárias surgem junto ao general.",
+				"power": 1,
+				"cooldown": 60,
+				"unit": "dk_incubi"
+			}
+		},
+		{
+			"id": "lelith",
+			"faction": "drukhari",
+			"name": "Lelith Hesperax",
+			"title": "Rainha das Facas",
+			"portrait": "drukhari/r2c1.png",
+			"attack": 0.4,
+			"defense": 0.05,
+			"move": 1,
+			"support": 0,
+			"hireCost": 0,
+			"start": true,
+			"trait": "A maior gladiadora de Commorragh: +40% no ataque e marcha uma província a mais.",
+			"quotes": [
+				"Vamos dançar?",
+				"Lento demais.",
+				"A plateia me adora."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Dança das Lâminas",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.5,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "rakarth",
+			"faction": "drukhari",
+			"name": "Urien Rakarth",
+			"title": "Mestre Haemonculus",
+			"portrait": "drukhari/r2c2.png",
+			"attack": 0.15,
+			"defense": 0.35,
+			"move": 0,
+			"support": 2,
+			"hireCost": 440,
+			"trait": "O escultor da carne: +35% na defesa, duas cargas de apoio.",
+			"quotes": [
+				"Que material interessante.",
+				"A dor é arte.",
+				"Nada morre de verdade comigo."
+			],
+			"ability": {
+				"type": "heal",
+				"name": "Cura de Campo",
+				"desc": "Os aliados perto do general recuperam 25% da força.",
+				"power": 0.25,
+				"radius": 0.18,
+				"cooldown": 55
+			}
+		},
+		{
+			"id": "huron",
+			"faction": "astral_claws",
+			"name": "Lugft Huron",
+			"title": "Tirano de Badab",
+			"portrait": "badab_claws/r1c0.png",
+			"attack": 0.3,
+			"defense": 0.25,
+			"move": 0,
+			"support": 2,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Mestre dos Astral Claws que se recusou a entregar o dízimo a Terra: +30% no ataque, +25% na defesa, duas cargas.",
+			"quotes": [
+				"Terra esqueceu as Marcas de Badab. Eu não.",
+				"Sou o Tirano, e isto é meu.",
+				"Que venham os lealistas."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Fúria do Tirano",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "vharkus",
+			"faction": "astral_claws",
+			"name": "Garrox Vharkus",
+			"title": "Capitão dos Astral Claws",
+			"portrait": "badab_claws/r1c1.png",
+			"attack": 0.25,
+			"defense": 0.15,
+			"move": 1,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Capitão de confiança do Tirano: +25% no ataque e marcha uma província a mais.",
+			"quotes": [
+				"O Tirano manda, eu cumpro.",
+				"Avançar, irmãos.",
+				"Nenhuma piedade."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "tarrek",
+			"faction": "astral_claws",
+			"name": "Tarrek Mund",
+			"title": "Coronel da Legião do Tirano",
+			"portrait": "badab_claws/r2c3.png",
+			"attack": 0.1,
+			"defense": 0.25,
+			"move": 0,
+			"support": 1,
+			"hireCost": 340,
+			"trait": "Comandante dos mercenários humanos: +25% na defesa; tropas baratas.",
+			"quotes": [
+				"Os homens lutam pelo soldo.",
+				"Firmes!",
+				"Linha de fogo!"
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "phoros",
+			"faction": "astral_claws",
+			"name": "Malakim Phoros",
+			"title": "Mestre dos Lamenters",
+			"portrait": "badab_allies/r0c3.png",
+			"attack": 0.25,
+			"defense": 0.2,
+			"move": 0,
+			"support": 1,
+			"hireCost": 420,
+			"trait": "Mestre do capítulo amaldiçoado que seguiu Huron: +25% no ataque, +20% na defesa.",
+			"quotes": [
+				"A honra nos trouxe até aqui.",
+				"Lamentamos, e lutamos.",
+				"Pelo Anjo."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "redth",
+			"faction": "astral_claws",
+			"name": "Ahazra Redth",
+			"title": "Bibliotecário-Chefe dos Mantis Warriors",
+			"portrait": "badab_allies/r1c3.png",
+			"attack": 0.15,
+			"defense": 0.2,
+			"move": 0,
+			"support": 3,
+			"hireCost": 420,
+			"trait": "Psíquico dos Mantis Warriors: três cargas de apoio.",
+			"quotes": [
+				"Eu vejo a emboscada antes deles.",
+				"A mente é uma lâmina.",
+				"Paciência."
+			],
+			"ability": {
+				"type": "smite",
+				"name": "Tempestade Psíquica",
+				"desc": "Fere todos os inimigos numa área escolhida.",
+				"power": 0.25,
+				"radius": 0.08,
+				"cooldown": 45
+			}
+		},
+		{
+			"id": "kane",
+			"faction": "astral_claws",
+			"name": "Thulsa Kane",
+			"title": "Mestre dos Executioners",
+			"portrait": "badab_allies/r2c3.png",
+			"attack": 0.35,
+			"defense": 0.05,
+			"move": 0,
+			"support": 0,
+			"hireCost": 420,
+			"trait": "Caçador de troféus: +35% no ataque.",
+			"quotes": [
+				"Mais uma cabeça para o salão.",
+				"Caçem o campeão deles.",
+				"Morte com honra."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "zuehlke",
+			"faction": "krieg",
+			"name": "Zuehlke",
+			"title": "Lorde-Comandante",
+			"portrait": "krieg/r2c0.png",
+			"attack": 0.15,
+			"defense": 0.3,
+			"move": 0,
+			"support": 2,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Comandante do cerco de Vraks: paciência de anos, +30% na defesa e duas cargas de artilharia.",
+			"quotes": [
+				"Vraks cairá. O tempo não importa.",
+				"Mais uma onda.",
+				"O Imperador conta os mortos."
+			],
+			"ability": {
+				"type": "smite",
+				"name": "Barragem de Krieg",
+				"desc": "Fere todos os inimigos numa área escolhida.",
+				"power": 0.2,
+				"radius": 0.12,
+				"cooldown": 45
+			}
+		},
+		{
+			"id": "vosk",
+			"faction": "krieg",
+			"name": "Vosk",
+			"title": "Comissário-Mor",
+			"portrait": "krieg/r2c1.png",
+			"attack": 0.25,
+			"defense": 0.15,
+			"move": 0,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Ninguém recua com ele por perto: +25% no ataque.",
+			"quotes": [
+				"Avancem.",
+				"A morte é dever.",
+				"Recuar é heresia."
+			],
+			"ability": {
+				"type": "inspire",
+				"name": "Sermão Inflamado",
+				"desc": "Todo o exército: sem pânico, +15% de velocidade e +15% de dano por 20 s.",
+				"power": 0.15,
+				"duration": 20,
+				"cooldown": 70
+			}
+		},
+		{
+			"id": "kerrig",
+			"faction": "krieg",
+			"name": "Kerrig",
+			"title": "Marechal da Cavalaria",
+			"portrait": "krieg/r1c3.png",
+			"attack": 0.25,
+			"defense": 0.05,
+			"move": 1,
+			"support": 0,
+			"hireCost": 360,
+			"trait": "Comandante dos Death Riders: +25% no ataque e marcha uma província a mais.",
+			"quotes": [
+				"Lanças baixas!",
+				"Carga!",
+				"Pela glória da morte."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "xaphan",
+			"faction": "vraks",
+			"name": "Cardeal Xaphan",
+			"title": "Senhor de Vraks",
+			"portrait": "vraks/r2c0.png",
+			"attack": 0.15,
+			"defense": 0.3,
+			"move": 0,
+			"support": 2,
+			"hireCost": 0,
+			"start": true,
+			"trait": "O cardeal apóstata que entregou Vraks ao Caos: +30% na defesa e duas cargas.",
+			"quotes": [
+				"O Imperador é um cadáver.",
+				"Vraks é livre.",
+				"Ajoelhem-se perante a verdade."
+			],
+			"ability": {
+				"type": "inspire",
+				"name": "Sermão Apóstata",
+				"desc": "Todo o exército: sem pânico, +15% de velocidade e +15% de dano por 20 s.",
+				"power": 0.15,
+				"duration": 20,
+				"cooldown": 70
+			}
+		},
+		{
+			"id": "drax",
+			"faction": "vraks",
+			"name": "Vosen Drax",
+			"title": "Comandante Rebelde",
+			"portrait": "vraks/r1c2.png",
+			"attack": 0.25,
+			"defense": 0.15,
+			"move": 1,
+			"support": 1,
+			"hireCost": 0,
+			"start": true,
+			"trait": "Antigo oficial imperial: +25% no ataque e marcha uma província a mais.",
+			"quotes": [
+				"Eu conheço as táticas deles.",
+				"Avançar!",
+				"Krieg sangrará."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		},
+		{
+			"id": "ugrak",
+			"faction": "vraks",
+			"name": "Ugrak, o Marcado",
+			"title": "Campeão do Caos",
+			"portrait": "vraks/r2c3.png",
+			"attack": 0.35,
+			"defense": 0.1,
+			"move": 0,
+			"support": 0,
+			"hireCost": 400,
+			"trait": "Campeão escolhido dos Deuses: +35% no ataque.",
+			"quotes": [
+				"Sangue para o Deus do Sangue!",
+				"Desafio!",
+				"Os Deuses me olham."
+			],
+			"ability": {
+				"type": "warcry",
+				"name": "Grito de Guerra",
+				"desc": "Os aliados perto do general causam +40% de dano por 15 s.",
+				"power": 0.4,
+				"radius": 0.18,
+				"duration": 15,
+				"cooldown": 50
+			}
+		}
+	]
+}
