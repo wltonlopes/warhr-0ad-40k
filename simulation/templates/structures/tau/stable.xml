@@ -30,7 +30,7 @@
     <Civ>tau</Civ>
     <GenericName>Farol de Veículos</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Farol de Veículos: o Esquadrão de Drones; a Manta desce o Devilfish, o Skyray e o Crisis XV8 (Nível 2), o Broadside, o Tanque Andador e o Drone Harbinger (Nível 3).</Tooltip>
+    <Tooltip>Farol de Veículos: o Esquadrão de Drones; a Manta desce o Devilfish, o Skyray e o Crisis XV8 (Nível 2), o Broadside, o Tanque Andador, o Hammerhead, o Drone Harbinger e o caça Barracuda (Nível 3).</Tooltip>
     <Icon>structures/tau/tau_vehicle_beacon.png</Icon>
     <Classes datatype="tokens">DowStable</Classes>
     <Requirements disable=""/>
@@ -52,6 +52,8 @@
       units/tau/devilfish
       units/tau/skyray
       units/tau/harbinger
+      units/tau/hammerhead
+      units/tau/aircraft_barracuda
     </Entities>
   </Trainer>
   <Population>

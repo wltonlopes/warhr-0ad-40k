@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tau_krootox). -->
+<skeletons>
+  <standard_skeleton title="tau_krootox" id="tau_krootox">
+    <bone name="tau_krootox_root">
+      <bone name="tau_krootox_body">
+        <bone name="tau_krootox_head">
+        </bone>
+        <bone name="tau_krootox_rider">
+        </bone>
+        <bone name="tau_krootox_arm_R">
+        </bone>
+        <bone name="tau_krootox_arm_L">
+        </bone>
+        <bone name="tau_krootox_leg_R">
+        </bone>
+        <bone name="tau_krootox_leg_L">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tau_krootox" target="tau_krootox">
+    <identifier>
+      <root>tau_krootox_root</root>
+    </identifier>
+    <bone name="tau_krootox_root">
+      <target>tau_krootox_root</target>
+      <bone name="tau_krootox_body">
+        <target>tau_krootox_body</target>
+        <bone name="tau_krootox_head">
+          <target>tau_krootox_head</target>
+        </bone>
+        <bone name="tau_krootox_rider">
+          <target>tau_krootox_rider</target>
+        </bone>
+        <bone name="tau_krootox_arm_R">
+          <target>tau_krootox_arm_R</target>
+        </bone>
+        <bone name="tau_krootox_arm_L">
+          <target>tau_krootox_arm_L</target>
+        </bone>
+        <bone name="tau_krootox_leg_R">
+          <target>tau_krootox_leg_R</target>
+        </bone>
+        <bone name="tau_krootox_leg_L">
+          <target>tau_krootox_leg_L</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

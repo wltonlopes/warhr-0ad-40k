@@ -2,48 +2,7 @@
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
 <!-- Tanque Saqueado: Tanque imperial roubado e 'melhorado' com chapas, espigões e um kannon ainda maior. -->
 <Entity parent="template_unit_champion_infantry_archer">
-  <Attack replace="">
-    <Ranged>
-      <AttackName>Kannon</AttackName>
-      <Damage>
-        <Pierce>25</Pierce>
-        <Crush>50</Crush>
-      </Damage>
-      <MaxRange>90</MaxRange>
-      <MinRange>8</MinRange>
-      <PrepareTime>300</PrepareTime>
-      <RepeatTime>4200</RepeatTime>
-      <Bonuses>
-        <Specialist>
-          <Classes>Vehicle Structure</Classes>
-          <Multiplier>3.0</Multiplier>
-        </Specialist>
-      </Bonuses>
-      <Projectile>
-        <ActorName>props/units/weapons/ammo/tracer_cannon.xml</ActorName>
-        <ImpactActorName>props/units/weapons/ammo/cannon_impact.xml</ImpactActorName>
-        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
-        <Speed>220</Speed>
-        <Spread>1.2</Spread>
-        <Gravity>9.81</Gravity>
-        <FriendlyFire>false</FriendlyFire>
-        <LaunchPoint y="2.2"/>
-      </Projectile>
-      <Splash>
-        <Shape>Circular</Shape>
-        <Range>6</Range>
-        <FriendlyFire>false</FriendlyFire>
-        <Damage>
-          <Crush>35</Crush>
-        </Damage>
-        <Knockback>
-          <Distance>6.3</Distance>
-          <Chance>70</Chance>
-        </Knockback>
-      </Splash>
-      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
-    </Ranged>
-  </Attack>
+  <Attack disable=""/>
   <Cost>
     <Population>6</Population>
     <BuildTime>40</BuildTime>
@@ -126,4 +85,15 @@
   <VisualActor>
     <Actor>vehicle/orks/looted_tank.xml</Actor>
   </VisualActor>
+  <TurretHolder>
+    <TurretPoints>
+      <T0>
+        <X>0.17</X>
+        <Y>4.16</Y>
+        <Z>0.56</Z>
+        <Template>units/orks/looted_wagon_turret</Template>
+        <Ejectable>false</Ejectable>
+      </T0>
+    </TurretPoints>
+  </TurretHolder>
 </Entity>

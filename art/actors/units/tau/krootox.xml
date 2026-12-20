@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Krootox (modelo Tripo do usuário, TAU_UNITS_VEIC_02.glb): besta de carga dos Kroot com o atirador e o canhão kroot nas costas; pele com pesos suavizados nas juntas.
+     Esqueleto próprio e animações: tools/fps/rig/rig_creature.py tau_krootox.
+     Velocidade do andar = duração do ciclo x 100 / passada (m), para os pés não deslizarem. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>skeletal/tau/tau_krootox.dae</mesh>
+			<textures>
+				<texture file="skeletal/tau/tau_krootox.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle">
+			<animations>
+				<animation file="creature/tau_krootox/idle.dae" name="Idle" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="Walk">
+			<animations>
+				<animation file="creature/tau_krootox/walk.dae" name="Walk" speed="48"/>
+			</animations>
+		</variant>
+		<variant name="Run">
+			<animations>
+				<animation file="creature/tau_krootox/walk.dae" name="Run" speed="48"/>
+			</animations>
+		</variant>
+		<variant name="attack_ranged">
+			<animations>
+				<animation event="0.15" load="0.8" file="creature/tau_krootox/shoot.dae" name="attack_ranged" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/muzzleflash_1.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="attack_melee">
+			<animations>
+				<animation event="0.5" file="creature/tau_krootox/attack.dae" name="attack_melee" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="death">
+			<animations>
+				<animation file="creature/tau_krootox/death.dae" name="Death" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

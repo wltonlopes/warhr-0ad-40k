@@ -56,7 +56,7 @@
 			},
 			{
 				"name": "Sentinela",
-				"icon": "w40k/astra_veh/r0c2.png",
+				"icon": "units/imperial/imperial_sentinel_walker.png",
 				"kind": "Veículo"
 			},
 			{
@@ -1726,7 +1726,7 @@
 			},
 			{
 				"name": "Auxiliares",
-				"desc": "Kroot e Vespid completam o exército."
+				"desc": "Kroot (a pé, em Knarlocs e Krootox) e Vespid completam o exército."
 			}
 		],
 		"builder": "Drone Construtor",
@@ -1736,6 +1736,8 @@
 			"Bando Kroot",
 			"Vespid Stingwing",
 			"Rompedores Blindados",
+			"Cavaleiros Knarloc",
+			"Krootox",
 			"Esquadrão de Drones"
 		],
 		"roster": [
@@ -1757,6 +1759,16 @@
 			{
 				"name": "Rompedores Blindados",
 				"icon": "w40k/tau/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Cavaleiros Knarloc",
+				"icon": "units/tau/tau_knarloc.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Krootox",
+				"icon": "units/tau/tau_krootox.png",
 				"kind": "Esquadrão"
 			},
 			{

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Torre do Hammerhead (gira sobre o casco). Malha e textura: tools/models/export_models.py. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>vehicle/tau/hammerhead_turret.dae</mesh>
+			<textures>
+				<texture file="vehicle/tau/hammerhead.png" name="baseTex"/>
+				<texture file="vehicle/tau/hammerhead_norm.png" name="normTex"/>
+				<texture file="vehicle/tau/hammerhead_spec.png" name="specTex"/>
+				<texture file="vehicle/tau/ao/hammerhead_turret.png" name="aoTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant name="attack_ranged">
+			<props>
+				<prop actor="particle/muzzleflash_1.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="death">
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+				<prop actor="particle/flame_med.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans_ao_parallax_spec.xml</material>
+</actor>

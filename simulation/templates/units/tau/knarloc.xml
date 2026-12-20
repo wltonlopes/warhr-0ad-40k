@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Cavaleiro Knarloc: Kroot montado num Knarloc: cavalaria de choque rápida, que dilacera a infantaria. -->
+<Entity parent="template_unit_champion_cavalry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Bico e garras</AttackName>
+      <Damage>
+        <Hack>26</Hack>
+        <Pierce>6</Pierce>
+      </Damage>
+      <MaxRange>4</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1100</RepeatTime>
+    </Melee>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>420</Max>
+  </Health>
+  <Identity>
+    <Civ>tau</Civ>
+    <GenericName>Cavaleiro Knarloc</GenericName>
+    <SpecificName>Império Tau</SpecificName>
+    <Tooltip>Kroot montado num Knarloc: cavalaria de choque rápida, que dilacera a infantaria.</Tooltip>
+    <Icon>units/tau/tau_knarloc.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>3</Hack>
+        <Pierce>4</Pierce>
+        <Crush>2</Crush>
+        <Fire>2</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/kroot/select.xml</select>
+      <order_walk>voice/w40k/kroot/walk.xml</order_walk>
+      <order_garrison>voice/w40k/kroot/walk.xml</order_garrison>
+      <order_attack>voice/w40k/kroot/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/kroot/attack.xml</order_attack_move>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>16.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <VisualActor>
+    <Actor>units/tau/knarloc.xml</Actor>
+  </VisualActor>
+</Entity>

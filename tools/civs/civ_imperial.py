@@ -211,6 +211,16 @@ IMPERIAL = {
 			cost=(180, 520, 4, 50), hp=1400, speed=9, armor=(8, 11, 8), phase="phase_town",
 			turret_sound="attack/weapon/cannon_heavy.xml",
 			turret_attack=lambda: ranged("Canhão de batalha", 55, 140, 100, 5000, "Vehicle Structure", splash=(6, 12, 40), **CANNON)),
+		# Modelo Tripo do usuário (refs/vehicles/imperial/GUARDA_VEICULOS.glb): o
+		# Earthshaker é a torre (gira e mira sozinho); o casco só anda.
+		"vehicle_basilisk": dict(
+			model="basilisk", turret=True, generic="Artilharia Autopropulsada", specific="Basilisk",
+			comment="Basilisk: artilharia sobre o chassi do Chimera. O canhão Earthshaker gira e bombardeia de muito longe.",
+			tooltip="Artilharia (fase 2): o Earthshaker acerta de muito longe, com explosão grande, forte contra infantaria em massa e estruturas. Não atira de perto; blindagem leve.",
+			cost=(160, 480, 4, 50), hp=850, speed=9, armor=(2, 3, 2), phase="phase_town",
+			turret_sound="attack/weapon/cannon_heavy.xml",
+			turret_attack=lambda: ranged("Canhão Earthshaker", 30, 150, 160, 7000, "Structure Infantry", minrange=30, prepare=900,
+				splash=(10, 20, 55), **dict(CANNON, speed=120, spread=5.0))),
 	},
 	"aircraft": {
 		"aircraft_valkyrie": dict(
@@ -219,6 +229,12 @@ IMPERIAL = {
 			tooltip="Aeronave de assalto (fase 2): leva até 8 soldados, ataca com multilaser e foguetes.",
 			cost=(200, 450, 4, 45), hp=650, garrison=8, phase="phase_town",
 			attack=lambda: ranged("Multilaser e foguetes", 20, 30, 80, 1200, "Human Vehicle", splash=(4, 6, 15), **LAS_HEAVY)),
+		"aircraft_thunderbolt": dict(
+			model="thunderbolt", generic="Caça", specific="Thunderbolt",
+			comment="Thunderbolt: caça pesado da Marinha Imperial (modelo Tripo do usuário). Autocanhões e mísseis.",
+			tooltip="Caça da Marinha Imperial (fase 3): autocanhões contra infantaria e mísseis contra blindados e aeronaves. Rápido, sem transporte.",
+			cost=(220, 360, 5, 45), hp=700, phase="phase_city",
+			attack=lambda: ranged("Autocanhões e mísseis", 26, 34, 80, 1000, "Vehicle Human", splash=(3, 8, 14), **ROCKET)),
 	},
 	"specials": [
 		("drop_pod", "special/drop_pod", "Cápsula de Desembarque", "props/special/imperial_drop_pod.xml",
@@ -244,6 +260,8 @@ IMPERIAL = {
 		{"Template": "units/imperial/vehicle_chimera", "Category": "armor", "Cost": 180, "Max": 6},
 		{"Template": "units/imperial/vehicle_leman_russ", "Category": "armor", "Cost": 300, "Max": 4},
 		{"Template": "units/imperial/aircraft_valkyrie", "Category": "air", "Cost": 260, "Max": 3},
+		{"Template": "units/imperial/vehicle_basilisk", "Category": "armor", "Cost": 280, "Max": 3},
+		{"Template": "units/imperial/aircraft_thunderbolt", "Category": "air", "Cost": 280, "Max": 3},
 	],
 	# Base dos prédios: (cor, juntas, veios ou None).
 	"plinth": ((150, 147, 140), (105, 102, 96), None),

@@ -406,6 +406,7 @@ def gen_units(civ, f):
 	for name, v in list(f["vehicles"].items()) + list(f["relic"].items()):
 		u = units[v["unit"]]
 		text = unit_template(civ, name, u, f, "vehicle")
+		text = vehicle_turrets(civ, base, name, u, text)
 		req, en = v["cost"]
 		extra = cost_xml(req, en, v["pop"], v["time"])
 		ident = tier_req(v["tier"])
@@ -509,6 +510,113 @@ def gen_units(civ, f):
 		add_voice(base + k, F.VOICES[civ].get("vehicles", F.VOICES[civ]["_"]))
 		trains.setdefault(spec.get("at", "stable"), []).append(base + k)
 	return trains
+
+
+# ------------------------------------------------------------ torres dos veículos
+# Veículos com a torre de cima separada do casco (tools/models/tripo_structures.py
+# GUNS: "<modelo>_turret" no relatório, com o "mount"): a torre é uma entidade
+# de torreta (TurretHolder, como os blindados da Guarda em gen_civs.py), que
+# gira e atira sozinha no que entra no alcance e volta para a frente sem alvo
+# (TurretRest); o casco fica só com o corpo a corpo, se tiver.
+# Tripulação atiradora (CREW): soldados em pé sobre a criatura, cada um uma
+# torreta com a sua parte do tiro (o dano por segundo somado é o mesmo).
+CREW = {
+	# Squigoth: três Garotos Shoota na plataforma das costas (malha de 12 m,
+	# piso da plataforma a ~6,4 m; X = lado, Y = altura, Z = frente).
+	"squigoth": dict(actor="units/orks/ork_boy_shoota.xml", name="Garoto Shoota do Squigoth",
+		points=[(0.0, 6.4, 0.4), (1.6, 6.4, -3.0), (-1.6, 6.4, -3.0)]),
+}
+
+TURRET_TEMPLATE = XML + HEADER + """<!-- %s: torreta de %s (gira e atira sozinha; o casco só anda). -->
+<Entity parent="template_unit_vehicle_turret">
+  <Attack replace="">
+%s  </Attack>
+  <Cost>
+    <Population>0</Population>
+    <Resources replace="">
+      <requisition>0</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>%s</Civ>
+    <GenericName>%s</GenericName>
+    <SpecificName>%s</SpecificName>
+  </Identity>
+  <Resistance disable=""/>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>%s</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <Vision>
+    <Range>%d</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>%s</Actor>
+  </VisualActor>
+</Entity>
+"""
+
+
+def turret_points(points, template):
+	out = "  <TurretHolder>\n    <TurretPoints>\n"
+	for i, (x, y, z) in enumerate(points):
+		out += ("      <T%d>\n        <X>%.2f</X>\n        <Y>%.2f</Y>\n        <Z>%.2f</Z>\n        <Template>%s</Template>\n"
+			"        <Ejectable>false</Ejectable>\n      </T%d>\n") % (i, x, y, z, template, i)
+	return out + "    </TurretPoints>\n  </TurretHolder>\n"
+
+
+def turret_actor(u, key):
+	"""Actor da torre ao lado do actor do casco (u["model"]); nas Legiões e
+	Capítulos (actor do casco com outra textura), a mesma troca na torre."""
+	r = REPORT[key]
+	civdir = r["mesh"].split("/")[1]
+	hull = os.path.basename(REPORT[key[:-len("_turret")]]["texture"])[:-4]
+	G["vehicle_actor"](civdir, key, "Torre do %s (gira sobre o casco)." % u["name"], texture=hull, dust=False, flash=True)
+	actor = u["model"][:-4] + "_turret.xml"
+	base_actor = "vehicle/%s/%s.xml" % (civdir, key)
+	if actor != base_actor:
+		hull_text = open(os.path.join(MOD, "art/actors", u["model"]), encoding="utf-8").read()
+		tex = re.search(r'file="([^"]+)" name="baseTex"', hull_text).group(1)
+		text = open(os.path.join(MOD, "art/actors", base_actor), encoding="utf-8").read()
+		text = re.sub(r'file="[^"]+" name="baseTex"', 'file="%s" name="baseTex"' % tex, text)
+		write("art/actors/" + actor, text)
+	return actor
+
+
+def vehicle_turrets(civ, base, name, u, text):
+	hull = os.path.basename(u["model"])[:-4]
+	if u["model"].startswith("vehicle/") and hull in REPORT and not os.path.isfile(os.path.join(MOD, "art/actors", u["model"])):
+		# Modelo Tripo sem actor escrito à mão (Hammerhead): o actor padrão dos veículos.
+		G["vehicle_actor"](REPORT[hull]["mesh"].split("/")[1], hull, "%s (modelo Tripo do usuário): %s" % (u["name"], u["desc"]), flash=False)
+	key = hull + "_turret"
+	crew = CREW.get(name)
+	if not u["ranged"] or not (crew or key in REPORT):
+		return text
+	r = dict(u["ranged"])
+	if crew:
+		points, actor, tname = crew["points"], crew["actor"], crew["name"]
+		r["repeat"] = r["repeat"] * len(points)
+		launch = 1.4
+	else:
+		m = REPORT[key]["mount"]
+		points = [(-m[0] + 0.0, m[2], -m[1] + 0.0)]
+		actor = turret_actor(u, key)
+		tname = "Torre do %s" % u["name"]
+		launch = round(0.5 * (REPORT[key]["max"][2] - REPORT[key]["min"][2]), 1)
+	attack = re.sub(r'<LaunchPoint y="[0-9.]+"/>', '<LaunchPoint y="%.1f"/>' % launch, ranged_xml(r))
+	attack = attack.replace('<PreferredClasses datatype="tokens">', '<PreferredClasses datatype="tokens" replace="">')
+	snd = F.SND[r["snd"]]
+	write("simulation/templates/%s%s_turret.xml" % (base, name), TURRET_TEMPLATE % (
+		escape(tname), escape(u["name"]), attack, civ, escape(tname), escape(tname), snd, max(int(r["range"]) + 10, 60), actor))
+	# Casco: sem o tiro (a torre atira); o corpo a corpo fica.
+	hull_attack = melee_xml(u["melee"]) if u["melee"] else ""
+	text = re.sub(r'  <Attack replace="">\n.*?  </Attack>\n',
+		lambda _: '  <Attack replace="">\n%s  </Attack>\n' % hull_attack if hull_attack else '  <Attack disable=""/>\n', text, count=1, flags=re.S)
+	head, tail = text.rsplit("</Entity>", 1)
+	return head + turret_points(points, "%s%s_turret" % (base, name)) + "</Entity>" + tail
 
 
 # ------------------------------------------------------------ estruturas

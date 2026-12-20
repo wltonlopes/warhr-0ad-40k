@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Krootox -->
+<Entity parent="dow_squad|units/tau/krootox">
+  <Cost>
+    <Population>4</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>320</requisition>
+      <energy>120</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>defense</Role>
+    <Columns>4</Columns>
+    <Spacing>7.0</Spacing>
+    <MemberTemplates>units/tau/member_krootox:2</MemberTemplates>
+    <InitialMembers>1</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/tau/member_krootox</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Krootox</GenericName>
+    <SpecificName>Império Tau</SpecificName>
+    <Tooltip>Bestas de carga com o canhão kroot: artilharia leve que também briga de perto. Cresce até três. Começa com 2, cresce até 3: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/tau/tau_krootox.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <BattalionTactics>
+    <XpRate>1.5</XpRate>
+    <VeteranBonus>1.5</VeteranBonus>
+    <Upgrades datatype="tokens">tau_shasui tau_markerlight tau_pulse_upgrade tau_shield_drone tau_target_lock</Upgrades>
+  </BattalionTactics>
+</Entity>

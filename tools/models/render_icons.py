@@ -27,7 +27,7 @@ if os.path.isfile(RIG_REPORT):
 		REPORT.setdefault(_k, _v)
 # Criaturas de tools/fps/rig/rig_creature.py (esqueleto próprio): retrato do
 # corpo inteiro, como os veículos, sem a pose de bípede.
-CREATURES = {"ork_squigoth": "orks", "chaos_defiler": "chaos"}
+CREATURES = {"ork_squigoth": "orks", "chaos_defiler": "chaos", "imperial_sentinel_walker": "imperial", "tau_krootox": "tau", "tau_knarloc": "tau"}
 for _k, _civ in CREATURES.items():
 	REPORT.setdefault(_k, {"mesh": "skeletal/%s/%s.dae" % (_civ, _k), "texture": "skeletal/%s/%s.png" % (_civ, _k), "whole": True})
 # Warp Beast dos Dark Eldar: o Bio-Dragão do mars_wars (modelo Tripo do
@@ -44,6 +44,9 @@ MOUNTS = {"leman_russ": ["leman_russ_turret"], "chimera": ["chimera_turret"]}
 # Torres com a arma separada (tripo_structures.GUNS): a arma volta para o retrato.
 for _k in [k for k in REPORT if k.endswith("_gun") and "mount" in REPORT[k]]:
 	MOUNTS[_k[:-4]] = [_k]
+# Veículos Tripo com a torre separada (tripo_structures.GUNS, "<modelo>_turret").
+for _k in [k for k in REPORT if k.endswith("_turret") and "mount" in REPORT[k] and "ao" in REPORT[k]]:
+	MOUNTS[_k[:-7]] = [_k]
 SKIP = {"lasgun"}
 
 

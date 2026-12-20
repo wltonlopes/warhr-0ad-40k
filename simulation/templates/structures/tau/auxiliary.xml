@@ -30,7 +30,7 @@
     <Civ>tau</Civ>
     <GenericName>Centro de Moldagem Kroot</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Centro de Moldagem Kroot: os Moldadores escolhem a carne que os Kroot devoram; treina o Bando Kroot.</Tooltip>
+    <Tooltip>Centro de Moldagem Kroot: os Moldadores escolhem a carne que os Kroot devoram; treina o Bando Kroot, os Cavaleiros Knarloc e os Krootox (Nível 2).</Tooltip>
     <Icon>structures/tau/tau_kroot_center.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowAuxiliary</Classes>
     <Requirements disable=""/>
@@ -41,6 +41,8 @@
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/tau/squad_kroot
+      units/tau/squad_knarloc
+      units/tau/squad_krootox
     </Entities>
   </Trainer>
   <Population>

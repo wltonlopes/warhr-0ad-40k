@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (imperial_sentinel_walker). -->
+<skeletons>
+  <standard_skeleton title="imperial_sentinel_walker" id="imperial_sentinel_walker">
+    <bone name="imperial_sentinel_walker_root">
+      <bone name="imperial_sentinel_walker_body">
+        <bone name="imperial_sentinel_walker_gun">
+        </bone>
+        <bone name="imperial_sentinel_walker_thigh_R">
+          <bone name="imperial_sentinel_walker_shin_R">
+            <bone name="imperial_sentinel_walker_foot_R">
+            </bone>
+          </bone>
+        </bone>
+        <bone name="imperial_sentinel_walker_thigh_L">
+          <bone name="imperial_sentinel_walker_shin_L">
+            <bone name="imperial_sentinel_walker_foot_L">
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="imperial_sentinel_walker" target="imperial_sentinel_walker">
+    <identifier>
+      <root>imperial_sentinel_walker_root</root>
+    </identifier>
+    <bone name="imperial_sentinel_walker_root">
+      <target>imperial_sentinel_walker_root</target>
+      <bone name="imperial_sentinel_walker_body">
+        <target>imperial_sentinel_walker_body</target>
+        <bone name="imperial_sentinel_walker_gun">
+          <target>imperial_sentinel_walker_gun</target>
+        </bone>
+        <bone name="imperial_sentinel_walker_thigh_R">
+          <target>imperial_sentinel_walker_thigh_R</target>
+          <bone name="imperial_sentinel_walker_shin_R">
+            <target>imperial_sentinel_walker_shin_R</target>
+            <bone name="imperial_sentinel_walker_foot_R">
+              <target>imperial_sentinel_walker_foot_R</target>
+            </bone>
+          </bone>
+        </bone>
+        <bone name="imperial_sentinel_walker_thigh_L">
+          <target>imperial_sentinel_walker_thigh_L</target>
+          <bone name="imperial_sentinel_walker_shin_L">
+            <target>imperial_sentinel_walker_shin_L</target>
+            <bone name="imperial_sentinel_walker_foot_L">
+              <target>imperial_sentinel_walker_foot_L</target>
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

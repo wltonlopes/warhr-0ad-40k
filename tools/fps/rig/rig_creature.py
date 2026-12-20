@@ -260,7 +260,11 @@ def frac(lo, hi, f):
 def import_model(path):
 	before = set(bpy.context.scene.objects)
 	if path.endswith(".obj"):
-		bpy.ops.wm.obj_import(filepath=path)
+		if bpy.app.version < (3, 2, 0):
+			# Blender 2.80 (o do snap): o importador antigo, mesmos eixos (-Z frente, Y em cima).
+			bpy.ops.import_scene.obj(filepath=path, split_mode="OFF")
+		else:
+			bpy.ops.wm.obj_import(filepath=path)
 	elif path.endswith(".dae"):
 		bpy.ops.wm.collada_import(filepath=path)
 	elif path.endswith(".stl"):
@@ -293,7 +297,10 @@ def place(char, cfg):
 		k = cfg["height"] / size.z
 	else:
 		k = cfg["length"] / max(size.x, size.y)
-	char.data.transform(Matrix.Translation(Vector((-(lo.x + hi.x) / 2, -(lo.y + hi.y) / 2, -lo.z))))
+	# "pivot": (x, y) em frações da caixa que vira a origem (o centro das
+	# pernas, quando o canhão comprido puxa o centro da caixa para a frente).
+	px, py = cfg.get("pivot", (0.5, 0.5))
+	char.data.transform(Matrix.Translation(Vector((-(lo.x + px * size.x), -(lo.y + py * size.y), -lo.z))))
 	char.data.transform(Matrix.Scale(k, 4))
 	char.data.transform(Matrix.Translation(Vector((0, 0, cfg.get("lift", 0.0)))))
 	char.data.update()
@@ -350,6 +357,10 @@ def build_armature(char, cfg, name):
 	# pesos: cada vértice inteiro num osso (a primeira caixa que o contém)
 	groups = {bname: char.vertex_groups.new(name=name + "_" + bname) for bname, _, _, _ in cfg["bones"]}
 	boxes = [(frac(lo, hi, a), frac(lo, hi, b), bone) for a, b, bone in cfg["parts"]]
+	# "blend" (fração do maior lado): perto da junta o vértice divide o peso
+	# com o osso vizinho (pai ou filho), para a pele orgânica dobrar sem rasgar.
+	radius = cfg.get("blend", 0.0) * max(hi - lo)
+	rest = {bname: (frac(lo, hi, head), frac(lo, hi, tail), parent) for bname, parent, head, tail in cfg["bones"]}
 	count = {}
 	for v in char.data.vertices:
 		bone = "body"
@@ -357,13 +368,41 @@ def build_armature(char, cfg, name):
 			if all(p0[i] <= v.co[i] <= p1[i] for i in range(3)):
 				bone = bn
 				break
-		groups[bone].add([v.index], 1.0, "REPLACE")
 		count[bone] = count.get(bone, 0) + 1
+		w = blend_weights(v.co, bone, cfg, rest, radius) if radius else {bone: 1.0}
+		for bn, wt in w.items():
+			groups[bn].add([v.index], wt, "REPLACE")
 	log("   vértices por osso:", ", ".join("%s %d" % kv for kv in sorted(count.items())))
 	char.parent = arm
 	mod = char.modifiers.new("Armature", "ARMATURE")
 	mod.object = arm
 	return arm
+
+
+def blend_weights(co, bone, cfg, rest, radius):
+	"""Peso do osso da peça, dividido perto das juntas: com o pai, perto da
+	cabeça do osso; com cada filho, perto da cabeça do filho."""
+	def along(bn):
+		h, tl, _ = rest[bn]
+		d = tl - h
+		return (co - h).dot(d.normalized()) if d.length > 1e-6 else 1e9
+	w = {bone: 1.0}
+	head, tail, parent = rest[bone]
+	if parent and parent in rest and rest[parent][2] is not None:
+		k = min(1.0, max(0.0, 0.5 + 0.5 * along(bone) / radius))
+		if k < 1.0:
+			w = {bone: k, parent: 1.0 - k}
+	for child, (h, tl, p) in rest.items():
+		if p == bone:
+			# só o que está na altura da junta do filho (e não de outro galho)
+			if (co - h).length > 2.5 * radius:
+				continue
+			k = min(1.0, max(0.0, 0.5 + 0.5 * along(child) / radius))
+			if k > 0.0:
+				own = w.get(bone, 0.0) * (1.0 - k)
+				w[child] = w.get(child, 0.0) + w.get(bone, 0.0) * k
+				w[bone] = own
+	return {b: x for b, x in w.items() if x > 1e-3}
 
 
 def shape(kind, t, phase):
@@ -374,6 +413,10 @@ def shape(kind, t, phase):
 		return math.sin(2 * x)
 	if kind == "lift":
 		return max(0.0, math.sin(x))
+	if kind == "pos2":
+		# sobe e desce duas vezes por ciclo, sem passar do repouso para baixo
+		# (as patas presas ao corpo não entram no chão)
+		return 0.5 + 0.5 * math.sin(2 * x)
 	if kind == "ramp":
 		return min(1.0, t * 1.15) ** 1.5
 	if kind == "pulse":
@@ -392,6 +435,8 @@ def make_action(arm, name, anim_name, spec, cfg):
 	pbs = arm.pose.bones
 	for pb in pbs:
 		pb.rotation_mode = "QUATERNION"
+	if "fn" in spec:
+		return absolute_action(arm, name, spec, pbs), frames
 	last = frames if not spec["loop"] else frames
 	for f in range(0, last + 1):
 		t = f / frames
@@ -433,6 +478,30 @@ def make_action(arm, name, anim_name, spec, cfg):
 			pb.keyframe_insert("location", frame=f)
 			pb.keyframe_insert("rotation_quaternion", frame=f)
 	return act, frames
+
+
+def absolute_action(arm, name, spec, pbs):
+	"""Animação calculada quadro a quadro (cinemática inversa): spec["fn"](t,
+	cabeças, caudas) devolve, por osso, o deslocamento no espaço do esqueleto
+	(matriz aplicada à pose de repouso); o osso que não aparece segue o pai."""
+	frames = spec["frames"]
+	short = {pb.name: pb.name[len(name) + 1:] for pb in pbs}
+	rest = {short[pb.name]: pb.bone.matrix_local.copy() for pb in pbs}
+	heads = {short[pb.name]: pb.bone.head_local.copy() for pb in pbs}
+	tails = {short[pb.name]: pb.bone.tail_local.copy() for pb in pbs}
+	order = sorted(pbs, key=lambda p: len(p.parent_recursive))
+	for f in range(0, frames + 1):
+		D = spec["fn"](f / frames, heads, tails)
+		delta = {}
+		for pb in order:
+			b = short[pb.name]
+			delta[b] = D.get(b, delta[short[pb.parent.name]] if pb.parent else Matrix.Identity(4))
+			pb.matrix = delta[b] @ rest[b]
+			bpy.context.view_layer.update()
+		for pb in pbs:
+			pb.keyframe_insert("location", frame=f)
+			pb.keyframe_insert("rotation_quaternion", frame=f)
+	return arm.animation_data.action
 
 
 SKELETON = '''<?xml version="1.0" encoding="utf-8"?>
@@ -480,7 +549,9 @@ def export_dae(path, objs, anim=False):
 			sampling_rate=1, keep_keyframes=False)
 	else:
 		kw.update(include_animations=False)
-	bpy.ops.wm.collada_export(**kw)
+	# Blender 2.80: sem algumas opções novas (só passa as que o operador tem).
+	known = set(bpy.ops.wm.collada_export.get_rna_type().properties.keys())
+	bpy.ops.wm.collada_export(**{k: v for k, v in kw.items() if k in known})
 	# sem caminhos absolutos da máquina no .dae (só o nome do arquivo)
 	import re
 	txt = open(path, encoding="utf-8").read()
@@ -525,6 +596,224 @@ def build(name, cfg):
 		log("   animação %s: %d quadros" % (anim_name, frames))
 	lo, hi = em.bounds([char])
 	return {"min": [round(c, 3) for c in lo], "max": [round(c, 3) for c in hi]}
+
+
+# ------------------------------------------------------------ Sentinela (IK)
+# Sentinela da Guarda (refs/vehicles/imperial/GUARDA_VEICULOS.glb, separado por
+# tools/models/glb_split.py): andador de duas pernas de joelho invertido. A
+# malha é rígida: cada peça (coxa, canela, pé) inteira num osso, e o andar é
+# mecânico, por cinemática inversa: o pé de apoio fica cravado no chão e
+# desliza para trás em linha reta enquanto o corpo passa por cima; o outro
+# sobe num arco curto, com a ponta do pé erguida, e desce de chapa. Cada
+# pisada é um baque: o corpo afunda de uma vez e volta devagar (peso), com
+# o balanço lateral para cima da perna de apoio.
+SENT_FRAMES = 44
+SENT_STRIDE = 2.4      # quanto o pé de apoio corre para trás (m)
+SENT_DUTY = 0.62       # fração do ciclo com o pé no chão
+SENT_LIFT = 0.55       # altura do pé no meio do passo (m)
+
+
+def _rx(deg_or_rad, rad=False):
+	return Matrix.Rotation(deg_or_rad if rad else math.radians(deg_or_rad), 4, "X")
+
+
+def _ang(v):
+	return math.atan2(v.z, v.y)
+
+
+def _pivot(p, R):
+	return Matrix.Translation(p) @ R @ Matrix.Translation(-p)
+
+
+def _smooth(u):
+	return u * u * (3 - 2 * u)
+
+
+def _leg_ik(D, side, H, T, body, ankle_target, foot_pitch):
+	"""Duas barras (coxa, canela) no plano y-z, joelho para trás (+Y)."""
+	hip_r, knee_r, ankle_r = H["thigh_" + side], H["shin_" + side], H["foot_" + side]
+	l1, l2 = (knee_r - hip_r).length, (ankle_r - knee_r).length
+	hip = body @ hip_r
+	a = Vector((0, ankle_target.y - hip.y, ankle_target.z - hip.z))
+	dist = min(max(a.length, abs(l1 - l2) + 1e-3), l1 + l2 - 1e-3)
+	base = math.atan2(a.z, a.y)
+	off = math.acos((l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist))
+	cands = [Vector((hip.x, hip.y + l1 * math.cos(base + sg * off), hip.z + l1 * math.sin(base + sg * off))) for sg in (1, -1)]
+	knee = max(cands, key=lambda k: k.y)
+	ankle = Vector((hip.x, hip.y + dist * math.cos(base), hip.z + dist * math.sin(base)))
+	t1 = _ang(knee - hip) - _ang(knee_r - hip_r)
+	t2 = _ang(ankle - knee) - _ang(ankle_r - knee_r)
+	D["thigh_" + side] = Matrix.Translation(hip) @ _rx(t1, True) @ Matrix.Translation(-hip_r)
+	D["shin_" + side] = Matrix.Translation(knee) @ _rx(t2, True) @ Matrix.Translation(-knee_r)
+	D["foot_" + side] = Matrix.Translation(ankle) @ _rx(foot_pitch) @ Matrix.Translation(-ankle_r)
+
+
+def _body(H, bob=0.0, pitch=0.0, roll=0.0, sway=0.0, back=0.0):
+	c = H["body"]
+	R = Matrix.Rotation(math.radians(roll), 4, "Y") @ Matrix.Rotation(math.radians(pitch), 4, "X")
+	return Matrix.Translation(Vector((sway, back, bob))) @ _pivot(c, R)
+
+
+def _thud(tau):
+	"""Baque da pisada (tau: fração do ciclo desde a pisada): desce rápido, volta devagar."""
+	if tau < 0.035:
+		return tau / 0.035
+	return math.exp(-(tau - 0.035) / 0.09)
+
+
+def _sent_walk(t, H, T):
+	D = {}
+	since = min((t - 0.0) % 0.5, (t - 0.5) % 0.5)
+	thud = _thud(since)
+	body = _body(H, bob=-0.16 * thud + 0.04, pitch=1.2 * thud, roll=-2.2 * math.sin(2 * math.pi * t),
+		sway=-0.10 * math.sin(2 * math.pi * t))
+	D["body"] = body
+	for side, ph in (("R", 0.0), ("L", 0.5)):
+		u = (t + ph) % 1.0
+		if u < SENT_DUTY:
+			# apoio: do ponto da frente (-Y) para trás, em linha reta, de chapa
+			y = -SENT_STRIDE / 2 + SENT_STRIDE * (u / SENT_DUTY)
+			z, pitch = 0.0, 0.0
+		else:
+			w = (u - SENT_DUTY) / (1 - SENT_DUTY)
+			y = SENT_STRIDE / 2 - SENT_STRIDE * _smooth(w)
+			z = SENT_LIFT * math.sin(math.pi * w) ** 0.8
+			pitch = -14 * math.sin(math.pi * min(1.0, w * 1.15))   # ponta para cima, desce de chapa
+		_leg_ik(D, side, H, T, body, H["foot_" + side] + Vector((0, y, z)), pitch)
+	return D
+
+
+def _planted(H, T, body, D):
+	for side in ("R", "L"):
+		_leg_ik(D, side, H, T, body, H["foot_" + side].copy(), 0.0)
+	return D
+
+
+def _sent_idle(t, H, T):
+	# Servos parados: um zumbido de ajuste, o corpo sobe e desce pouco.
+	body = _body(H, bob=-0.05 + 0.035 * math.sin(2 * math.pi * t), pitch=0.6 * math.sin(2 * math.pi * t + 1.0))
+	return _planted(H, T, body, {"body": body})
+
+
+def _sent_attack(t, H, T):
+	# Multilaser: coice seco do canhão e do corpo, pernas firmes.
+	k = math.exp(-t * 7) * min(1.0, t * 25)
+	body = _body(H, bob=-0.06 * k - 0.05, pitch=-1.6 * k, back=0.12 * k)
+	D = _planted(H, T, body, {"body": body})
+	D["gun"] = Matrix.Translation(Vector((0, 0.38 * k, 0))) @ body
+	return D
+
+
+def _sent_death(t, H, T):
+	# Os joelhos cedem, o corpo despenca para a frente e tomba de lado.
+	k = min(1.0, t * 1.25) ** 1.6
+	body = _body(H, bob=-1.7 * k, pitch=16 * k, roll=-7 * k, back=-0.3 * k)
+	return _planted(H, T, body, {"body": body})
+
+
+_SENT_LEGS = []
+for _side, _x, _x0, _x1 in (("R", 0.22, 0.0, 0.45), ("L", 0.78, 0.55, 1.0)):
+	_SENT_LEGS.append((_side, _x, _x0, _x1))
+CREATURES["imperial_sentinel_walker"] = {
+	"civ": "imperial", "src": "imperial/dl_sentinel/tripo_convert_dl_sentinel.obj",
+	"tex_file": "imperial/dl_sentinel/dl_sentinel_basecolor.jpg", "height": 7.5, "pivot": (0.5, 0.74),
+	"bones": [("root", None, (0.5, 0.74, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.72, 0.55), (0.5, 0.72, 0.85)),
+		("gun", "body", (0.5, 0.45, 0.6), (0.5, 0.05, 0.6))]
+		+ sum([[("thigh_" + sd, "body", (x, 0.655, 0.43), (x, 0.865, 0.31)),
+			("shin_" + sd, "thigh_" + sd, (x, 0.865, 0.31), (x, 0.72, 0.07)),
+			("foot_" + sd, "shin_" + sd, (x, 0.72, 0.07), (x, 0.55, 0.02))] for sd, x, _, _ in _SENT_LEGS], []),
+	# pé, canela e coxa (a primeira caixa vale); o canhão é o que passa da cabine para a frente
+	"parts": sum([[((x0, 0.45, 0.0), (x1, 1.0, 0.075), "foot_" + sd), ((x0, 0.55, 0.075), (x1, 1.0, 0.30), "shin_" + sd),
+		((x0, 0.55, 0.30), (x1, 0.97, 0.465), "thigh_" + sd)] for sd, _, x0, x1 in _SENT_LEGS], [])
+		+ [((0.0, 0.0, 0.5), (1.0, 0.43, 0.72), "gun")],
+	"anims": {"idle": {"frames": 90, "loop": True, "fn": _sent_idle}, "walk": {"frames": SENT_FRAMES, "loop": True, "fn": _sent_walk},
+		"attack": {"frames": 20, "loop": False, "fn": _sent_attack}, "death": {"frames": 50, "loop": False, "fn": _sent_death}},
+}
+
+
+# ------------------------------------------------------------ montarias T'au
+def _xgait(legs, swing, lift, frames, bob=0.0, extra=()):
+	"""Passo de bicho de pernas (não de aranha): cada perna balança em volta
+	do eixo X (negativo = para a frente) e sobe enquanto avança."""
+	keys = []
+	for bone, ph in legs:
+		keys.append((bone, "rot", "x", swing, ph, "sin"))
+		keys.append((bone, "move", "z", lift, ph - 0.25, "lift"))
+	if bob:
+		keys.append(("body", "move", "z", bob, 0.0, "pos2"))
+	return {"frames": frames, "loop": True, "keys": keys + list(extra)}
+
+
+# Krootox (TAU_UNITS_VEIC_02.glb): besta enorme que anda apoiada nos nós
+# dos dedos, com o Kroot e o canhão kroot nas costas. Frente em -Y.
+KROOTOX_LEGS = [("arm_R", 0.0), ("leg_L", 0.0), ("arm_L", 0.5), ("leg_R", 0.5)]
+
+
+def _krootox_anims():
+	walk = _xgait(KROOTOX_LEGS, 18, 0.35, 36, bob=0.1, extra=[("head", "rot", "x", 4, 0.1, "sin2"), ("rider", "rot", "x", 3, 0.6, "sin2"),
+		("body", "rot", "y", 2.5, 0.0, "sin")])
+	idle = {"frames": 100, "loop": True, "keys": [("body", "move", "z", 0.04, 0.0, "sin"), ("head", "rot", "z", 8, 0.0, "sin"),
+		("head", "rot", "x", 4, 0.3, "sin"), ("rider", "rot", "z", 5, 0.5, "sin")]}
+	shoot = {"frames": 22, "loop": False, "keys": [("rider", "rot", "x", 9, 0.0, "pulse"), ("rider", "move", "y", 0.15, 0.0, "pulse"),
+		("body", "move", "y", 0.12, 0.0, "pulse")]}
+	attack = {"frames": 26, "loop": False, "keys": [("arm_R", "rot", "x", -55, 0.0, "pulse"), ("arm_L", "rot", "x", -40, 0.1, "pulse"),
+		("body", "rot", "x", 6, 0.0, "pulse"), ("head", "rot", "x", -12, 0.0, "pulse")]}
+	death = {"frames": 50, "loop": False, "keys": [("body", "rot", "y", 75, 0.0, "ramp"), ("body", "move", "z", 0.4, 0.0, "pulse"),
+		("rider", "rot", "y", 30, 0.0, "ramp"), ("head", "rot", "x", 20, 0.0, "ramp")]}
+	return {"idle": idle, "walk": walk, "shoot": shoot, "attack": attack, "death": death}
+
+
+CREATURES["tau_krootox"] = {
+	"civ": "tau", "src": "tau/dl_krootox/tripo_convert_dl_krootox.obj", "tex_file": "tau/dl_krootox/dl_krootox_basecolor.jpg",
+	"height": 3.8, "blend": 0.07,
+	"bones": [("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.62, 0.38), (0.5, 0.3, 0.5)),
+		("head", "body", (0.5, 0.2, 0.48), (0.5, 0.0, 0.42)), ("rider", "body", (0.5, 0.68, 0.6), (0.5, 0.68, 0.95)),
+		("arm_R", "body", (0.18, 0.3, 0.55), (0.18, 0.3, 0.03)), ("arm_L", "body", (0.82, 0.3, 0.55), (0.82, 0.3, 0.03)),
+		("leg_R", "body", (0.22, 0.85, 0.36), (0.22, 0.88, 0.02)), ("leg_L", "body", (0.78, 0.85, 0.36), (0.78, 0.88, 0.02))],
+	"parts": [((0.25, 0.45, 0.62), (0.75, 0.88, 1.0), "rider"), ((0.3, 0.0, 0.28), (0.7, 0.2, 0.62), "head"),
+		((0.0, 0.08, 0.0), (0.36, 0.52, 0.62), "arm_R"), ((0.64, 0.08, 0.0), (1.0, 0.52, 0.62), "arm_L"),
+		((0.0, 0.66, 0.0), (0.42, 1.0, 0.4), "leg_R"), ((0.58, 0.66, 0.0), (1.0, 1.0, 0.4), "leg_L")],
+	"anims": _krootox_anims(),
+}
+
+# Knarloc (o mesmo GLB): ave-lagarto bípede dos Kroot, cauda comprida para
+# trás. Frente em +Y no arquivo: gira 180 graus. Pernas digitígradas.
+KNARLOC_LEGS = [("thigh_R", 0.0), ("thigh_L", 0.5)]
+
+
+def _knarloc_anims():
+	keys = []
+	for side, ph in (("R", 0.0), ("L", 0.5)):
+		# a canela dobra para trás enquanto a perna avança (passo de ave) e
+		# estica de novo antes de pisar
+		keys += [("thigh_" + side, "rot", "x", 20, ph, "sin"), ("thigh_" + side, "move", "z", 0.14, ph - 0.25, "lift"),
+			("shin_" + side, "rot", "x", 16, ph - 0.25, "lift")]
+	walk = {"frames": 26, "loop": True, "keys": keys + [("body", "move", "z", 0.07, 0.0, "pos2"), ("body", "rot", "y", 3, 0.0, "sin"),
+		("neck", "rot", "x", -6, 0.0, "sin2"), ("tail1", "rot", "z", 8, 0.0, "sin"), ("tail2", "rot", "z", 12, -0.15, "sin")]}
+	idle = {"frames": 90, "loop": True, "keys": [("body", "move", "z", 0.03, 0.0, "sin"), ("neck", "rot", "z", 12, 0.0, "sin"),
+		("head", "rot", "x", 8, 0.3, "sin"), ("tail1", "rot", "z", 6, 0.1, "sin"), ("tail2", "rot", "z", 10, 0.0, "sin")]}
+	# Bicada: o pescoço dá o bote para a frente e o corpo acompanha.
+	attack = {"frames": 20, "loop": False, "keys": [("neck", "rot", "x", 30, 0.0, "pulse"), ("head", "rot", "x", 18, 0.0, "pulse"),
+		("body", "move", "y", -0.35, 0.0, "pulse"), ("tail1", "rot", "x", -10, 0.0, "pulse")]}
+	death = {"frames": 44, "loop": False, "keys": [("body", "rot", "y", 80, 0.0, "ramp"), ("body", "move", "z", 0.3, 0.0, "pulse"),
+		("neck", "rot", "x", -25, 0.0, "ramp"), ("thigh_R", "rot", "x", -30, 0.0, "ramp"), ("thigh_L", "rot", "x", 20, 0.0, "ramp")]}
+	return {"idle": idle, "walk": walk, "attack": attack, "death": death}
+
+
+CREATURES["tau_knarloc"] = {
+	"civ": "tau", "src": "tau/dl_knarloc/tripo_convert_dl_knarloc.obj", "tex_file": "tau/dl_knarloc/dl_knarloc_basecolor.jpg",
+	"matrix": rot_z(180), "length": 5.5, "blend": 0.08,
+	"bones": [("root", None, (0.5, 0.45, 0.0), (0.5, 0.55, 0.0)), ("body", "root", (0.5, 0.48, 0.5), (0.5, 0.28, 0.62)),
+		("neck", "body", (0.5, 0.28, 0.62), (0.5, 0.1, 0.8)), ("head", "neck", (0.5, 0.1, 0.8), (0.5, 0.0, 0.75)),
+		("tail1", "body", (0.5, 0.56, 0.5), (0.5, 0.76, 0.42)), ("tail2", "tail1", (0.5, 0.76, 0.42), (0.5, 1.0, 0.28)),
+		("thigh_R", "body", (0.27, 0.46, 0.46), (0.27, 0.52, 0.22)), ("shin_R", "thigh_R", (0.27, 0.52, 0.22), (0.27, 0.46, 0.02)),
+		("thigh_L", "body", (0.73, 0.46, 0.46), (0.73, 0.52, 0.22)), ("shin_L", "thigh_L", (0.73, 0.52, 0.22), (0.73, 0.46, 0.02))],
+	"parts": [((0.0, 0.3, 0.0), (0.47, 0.66, 0.22), "shin_R"), ((0.53, 0.3, 0.0), (1.0, 0.66, 0.22), "shin_L"),
+		((0.0, 0.32, 0.22), (0.42, 0.62, 0.5), "thigh_R"), ((0.58, 0.32, 0.22), (1.0, 0.62, 0.5), "thigh_L"),
+		((0.0, 0.0, 0.55), (1.0, 0.12, 1.0), "head"), ((0.0, 0.12, 0.55), (1.0, 0.3, 1.0), "neck"),
+		((0.0, 0.76, 0.0), (1.0, 1.0, 0.62), "tail2"), ((0.0, 0.58, 0.0), (1.0, 0.76, 0.6), "tail1")],
+	"anims": _knarloc_anims(),
+}
 
 
 def main():

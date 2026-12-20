@@ -43,7 +43,7 @@
     <Civ>imperial</Civ>
     <GenericName>Sentinela</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
-    <Icon>w40k/astra_veh/r0c2.png</Icon>
+    <Icon>units/imperial/imperial_sentinel_walker.png</Icon>
     <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker</Classes>
     <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
     <Requirements disable=""/>
@@ -71,7 +71,7 @@
     </SoundGroups>
   </Sound>
   <UnitMotion>
-    <WalkSpeed>10.0</WalkSpeed>
+    <WalkSpeed>9.0</WalkSpeed>
     <RunMultiplier>1.6</RunMultiplier>
     <PassabilityClass>large</PassabilityClass>
   </UnitMotion>
@@ -88,6 +88,6 @@
     <Bonus>1.5</Bonus>
   </Veterancy>
   <VisualActor>
-    <Actor>units/w40k/imperial/sentinel.xml</Actor>
+    <Actor>units/imperial/sentinel_walker.xml</Actor>
   </VisualActor>
 </Entity>

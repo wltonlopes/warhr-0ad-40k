@@ -160,13 +160,19 @@ FLASH = '''		<variant name="attack_ranged">
 
 def vehicle_actor(civ, name, comment, texture=None, props="", dust=True, flash=False, cat="vehicle"):
 	props_xml = ("\t\t\t<props>\n%s\t\t\t</props>\n" % props) if props else ""
+	r = REPORT.get(name, {})
+	# Malhas sem pontos de encaixe (modelos Tripo): poeira e clarão na raiz.
+	pts = r.get("props", {}) if r else {"w_01": 0, "projectile": 0}
+	dust_xml = DUST if "w_01" in pts else DUST.replace('attachpoint="w_01"', 'attachpoint="root"').replace(
+		'\t\t\t\t<prop actor="particle/dust_cav.xml" attachpoint="w_02"/>\n', "")
+	flash_xml = FLASH if "projectile" in pts else FLASH.replace('attachpoint="projectile"', 'attachpoint="root"')
 	text = VEHICLE_ACTOR % (HEADER, comment, cat, civ, name, props_xml, cat, civ,
-		texture or name, (DUST if dust else "") + (FLASH if flash else ""))
+		texture or name, (dust_xml if dust else "") + (flash_xml if flash else ""))
 	# Modelos Tripo com AO, normal e especular (tools/models/tripo_structures.py):
-	# material completo. Só na malha do próprio modelo (o AO usa o 2º UV dela).
-	r = REPORT.get(name, {}) if texture is None else {}
+	# material completo. O AO é o da própria malha (usa o 2º UV dela); a
+	# torre usa a textura do casco.
 	if "ao" in r:
-		base = '\t\t\t\t<texture file="%s/%s/%s.png" name="baseTex"/>\n' % (cat, civ, name)
+		base = '\t\t\t\t<texture file="%s/%s/%s.png" name="baseTex"/>\n' % (cat, civ, texture or name)
 		extra = "".join('\t\t\t\t<texture file="%s" name="%s"/>\n' % (r[k], t) for k, t in (("norm", "normTex"), ("spec", "specTex"), ("ao", "aoTex")))
 		text = text.replace(base, base + extra).replace("<material>player_trans.xml</material>", "<material>player_trans_ao_parallax_spec.xml</material>")
 	write("art/actors/%s/%s/%s.xml" % (cat, civ, name), text)

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Cavaleiros Knarloc -->
+<Entity parent="dow_squad|units/tau/knarloc">
+  <Cost>
+    <Population>6</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>260</requisition>
+      <energy>40</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>7.0</Spacing>
+    <MemberTemplates>units/tau/member_knarloc:4</MemberTemplates>
+    <InitialMembers>2</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/tau/member_knarloc</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Cavaleiros Knarloc</GenericName>
+    <SpecificName>Império Tau</SpecificName>
+    <Tooltip>Kroot montados em Knarlocs: carga rápida, bicos e garras. Cresce até cinco. Começa com 3, cresce até 5: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/tau/tau_knarloc.png</Icon>
+    <SelectionGroupName/>
+    <Requirements disable=""/>
+  </Identity>
+  <BattalionTactics>
+    <XpRate>1.5</XpRate>
+    <VeteranBonus>1.5</VeteranBonus>
+    <Upgrades datatype="tokens">tau_shasui tau_markerlight tau_pulse_upgrade tau_shield_drone tau_target_lock</Upgrades>
+  </BattalionTactics>
+</Entity>

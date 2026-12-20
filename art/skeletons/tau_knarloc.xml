@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tau_knarloc). -->
+<skeletons>
+  <standard_skeleton title="tau_knarloc" id="tau_knarloc">
+    <bone name="tau_knarloc_root">
+      <bone name="tau_knarloc_body">
+        <bone name="tau_knarloc_neck">
+          <bone name="tau_knarloc_head">
+          </bone>
+        </bone>
+        <bone name="tau_knarloc_tail1">
+          <bone name="tau_knarloc_tail2">
+          </bone>
+        </bone>
+        <bone name="tau_knarloc_thigh_R">
+          <bone name="tau_knarloc_shin_R">
+          </bone>
+        </bone>
+        <bone name="tau_knarloc_thigh_L">
+          <bone name="tau_knarloc_shin_L">
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tau_knarloc" target="tau_knarloc">
+    <identifier>
+      <root>tau_knarloc_root</root>
+    </identifier>
+    <bone name="tau_knarloc_root">
+      <target>tau_knarloc_root</target>
+      <bone name="tau_knarloc_body">
+        <target>tau_knarloc_body</target>
+        <bone name="tau_knarloc_neck">
+          <target>tau_knarloc_neck</target>
+          <bone name="tau_knarloc_head">
+            <target>tau_knarloc_head</target>
+          </bone>
+        </bone>
+        <bone name="tau_knarloc_tail1">
+          <target>tau_knarloc_tail1</target>
+          <bone name="tau_knarloc_tail2">
+            <target>tau_knarloc_tail2</target>
+          </bone>
+        </bone>
+        <bone name="tau_knarloc_thigh_R">
+          <target>tau_knarloc_thigh_R</target>
+          <bone name="tau_knarloc_shin_R">
+            <target>tau_knarloc_shin_R</target>
+          </bone>
+        </bone>
+        <bone name="tau_knarloc_thigh_L">
+          <target>tau_knarloc_thigh_L</target>
+          <bone name="tau_knarloc_shin_L">
+            <target>tau_knarloc_shin_L</target>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

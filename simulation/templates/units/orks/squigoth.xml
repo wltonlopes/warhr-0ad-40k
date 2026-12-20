@@ -3,27 +3,6 @@
 <!-- Squigoth: Squig gigante com presas que derrubam muralhas e uma torre de garotos atirando das costas. -->
 <Entity parent="template_unit_champion_infantry_archer">
   <Attack replace="">
-    <Ranged>
-      <AttackName>Shootas da torre</AttackName>
-      <Damage>
-        <Pierce>9</Pierce>
-      </Damage>
-      <MaxRange>60</MaxRange>
-      <MinRange>0</MinRange>
-      <PrepareTime>300</PrepareTime>
-      <RepeatTime>500</RepeatTime>
-      <Projectile>
-        <ActorName>props/units/weapons/ammo/tracer_rifle.xml</ActorName>
-        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
-        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
-        <Speed>260</Speed>
-        <Spread>2.4</Spread>
-        <Gravity>9.81</Gravity>
-        <FriendlyFire>false</FriendlyFire>
-        <LaunchPoint y="2.2"/>
-      </Projectile>
-      <PreferredClasses datatype="tokens">Human</PreferredClasses>
-    </Ranged>
     <Melee>
       <AttackName>Presas e pisoteio</AttackName>
       <Damage>
@@ -125,4 +104,29 @@
   <VisualActor>
     <Actor>units/orks/squigoth.xml</Actor>
   </VisualActor>
+  <TurretHolder>
+    <TurretPoints>
+      <T0>
+        <X>0.00</X>
+        <Y>6.40</Y>
+        <Z>0.40</Z>
+        <Template>units/orks/squigoth_turret</Template>
+        <Ejectable>false</Ejectable>
+      </T0>
+      <T1>
+        <X>1.60</X>
+        <Y>6.40</Y>
+        <Z>-3.00</Z>
+        <Template>units/orks/squigoth_turret</Template>
+        <Ejectable>false</Ejectable>
+      </T1>
+      <T2>
+        <X>-1.60</X>
+        <Y>6.40</Y>
+        <Z>-3.00</Z>
+        <Template>units/orks/squigoth_turret</Template>
+        <Ejectable>false</Ejectable>
+      </T2>
+    </TurretPoints>
+  </TurretHolder>
 </Entity>

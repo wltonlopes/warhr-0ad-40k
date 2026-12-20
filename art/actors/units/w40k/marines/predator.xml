@@ -5,9 +5,9 @@
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
-			<mesh>vehicle/imperial/leman_russ.dae</mesh>
+			<mesh>vehicle/imperial/leman_russ_classic.dae</mesh>
 			<textures>
-				<texture file="vehicle/imperial/leman_russ.png" name="baseTex"/>
+				<texture file="vehicle/imperial/leman_russ_classic.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>
@@ -15,7 +15,7 @@
 		<variant frequency="1" name="Idle"/>
 		<variant name="Walk">
 			<props>
-				<prop actor="vehicle/imperial/leman_russ_turret.xml" attachpoint="root"/>
+				<prop actor="vehicle/imperial/leman_russ_classic_turret.xml" attachpoint="root"/>
 				<prop actor="particle/dust_cav.xml" attachpoint="w_01"/>
 				<prop actor="particle/dust_cav.xml" attachpoint="w_02"/>
 			</props>

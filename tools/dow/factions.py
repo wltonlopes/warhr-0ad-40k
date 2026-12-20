@@ -174,7 +174,9 @@ FACTIONS["imperial"] = dict(
 		commissar=U("Comissário", "units/w40k/imperial/commissar.xml", "astra_inf/r2c0.png", 900, A_MED, 10.0,
 			R("Pistola bolter", 45, 900, ammo="bolt", snd="bolt", Pierce=18), M("Espada-serra", 900, Hack=40, Pierce=8),
 			desc="Herói: mantém a disciplina dos pelotões à sua volta."),
-		sentinel=U("Sentinela", "units/w40k/imperial/sentinel.xml", "astra_veh/r0c2.png", 1100, A_WALKER, 10.0,
+		# Sentinela (modelo Tripo do usuário, GUARDA_VEICULOS.glb): andar mecânico
+		# pesado, por cinemática inversa (tools/fps/rig/rig_creature.py).
+		sentinel=U("Sentinela", "units/imperial/sentinel_walker.xml", "units/imperial/imperial_sentinel_walker.png", 1100, A_WALKER, 9.0,
 			R("Multilaser", 75, 350, ammo="las_heavy", snd="multilaser", Pierce=12, Crush=2), kind="walker"),
 		knight=U("Cavaleiro Imperial", "units/w40k/imperial/knight.xml", "astra_veh/r3c2.png", 7000, A_HEAVY, 7.0,
 			R("Canhão rotativo", 85, 380, ammo="heavy", snd="bolt", splash=(3, {"Crush": 10}), vs=AT, Pierce=22, Crush=10),
@@ -184,7 +186,7 @@ FACTIONS["imperial"] = dict(
 			R("Canhão pesado", 100, 4500, ammo="cannon", snd="cannon", splash=(6, {"Crush": 35}), vs=AT, minr=10, Pierce=40, Crush=80),
 			kind="walker"),
 	),
-	turret_vehicles=["vehicle_chimera", "vehicle_leman_russ"], aircraft=["aircraft_valkyrie"],
+	turret_vehicles=["vehicle_chimera", "vehicle_leman_russ", "vehicle_basilisk"], aircraft=["aircraft_valkyrie", "aircraft_thunderbolt"],
 	squads=dict(
 		squad_guardsmen=S("Pelotão de Guardas de Cádia", "Guardas de Cádia com fuzil laser. Cresce até dez; o lança-granadas é a arma especial.",
 			[("cadian", 8), ("cadian_gl", 2)], 5, (180, 0), (20, 0), profile="assault"),
@@ -201,7 +203,7 @@ FACTIONS["imperial"] = dict(
 		heavy_knight=V("heavy_knight", (420, 220), at="arsenal", tier=3, pop=6)),
 	# Como no Dawn of War: o Comando Mecanizado faz os leves (Sentinela,
 	# Chimera, Valkyrie) e o Comando Padrão Marte os blindados pesados.
-	vehicle_at=dict(vehicle_leman_russ="arsenal"),
+	vehicle_at=dict(vehicle_leman_russ="arsenal", vehicle_basilisk="arsenal", aircraft_thunderbolt="arsenal"),
 	heroes=dict(commissar=dict(cost=(250, 50), at="barracks", tier=1)),
 	# Sem Bastião: o Cavaleiro sai do Comando Padrão Marte, a estrutura de nível.
 	relic=dict(knight=V("knight", (900, 600), at="arsenal", tier=3, pop=12, time=90)),
@@ -853,7 +855,7 @@ FACTIONS["tau"] = dict(
 	name="Império Tau", group="Xenos", emblem="tau.png", kit="tau", mode="build",
 	history="Pelo Bem Maior: armas de pulso de longo alcance, drones e trajes de batalha. Auxiliares Kroot e Vespid lutam ao lado da Casta do Fogo.",
 	bonuses=[("Pelo Bem Maior", "O melhor alcance da galáxia."),
-		("Auxiliares", "Kroot e Vespid completam o exército.")],
+		("Auxiliares", "Kroot (a pé, em Knarlocs e Krootox) e Vespid completam o exército.")],
 	ai=["Seita de Vior'la", "Seita de T'au", "Seita de Sa'cea", "Enclave de Farsight", "Seita de Dal'yth"],
 	units=dict(
 		drone=U("Drone Construtor", "units/w40k/tau/drone.xml", "tau/r1c3.png", 200, A_LIGHT, 13.0,
@@ -898,6 +900,21 @@ FACTIONS["tau"] = dict(
 		harbinger=U("Drone Harbinger", "vehicle/tau/harbinger.xml", "units/tau/harbinger.png", 3200, A_TANK, 10.0,
 			R("Enxame de drones de pulso", 95, 300, ammo="pulse", snd="pulse", Pierce=16), kind="vehicle", regen=6,
 			desc="Plataforma pesada da Casta da Terra: o enxame de drones varre a infantaria e repara o próprio casco."),
+		# Lote 2 (refs/vehicles/tau/TAU_UNITS_VEIC_02.glb): o canhão de trilho
+		# é a torre (gen_dow: torre separada do casco, gira sozinha).
+		# Montarias Kroot (o mesmo GLB; tools/fps/rig/rig_creature.py tau_krootox
+		# e tau_knarloc, pele com pesos suavizados nas juntas).
+		krootox=U("Krootox", "units/tau/krootox.xml", "units/tau/tau_krootox.png", 900, A_MED, 9.5,
+			R("Canhão kroot", 90, 2600, ammo="cannon", snd="cannon", splash=(3, {"Crush": 12}), vs=("Vehicle Structure", 1.5), Pierce=35, Crush=25),
+			M("Punhos do krootox", 1500, rng=4, Hack=10, Crush=30), kind="cavalry",
+			desc="Besta enorme dos Kroot: o atirador nas costas dispara o canhão kroot, e os punhos derrubam quem chegar perto."),
+		knarloc=U("Cavaleiro Knarloc", "units/tau/knarloc.xml", "units/tau/tau_knarloc.png", 420, A_LIGHT, 16.0,
+			mel=M("Bico e garras", 1100, rng=4, Hack=26, Pierce=6), kind="cavalry",
+			desc="Kroot montado num Knarloc: cavalaria de choque rápida, que dilacera a infantaria."),
+		hammerhead=U("Hammerhead", "vehicle/tau/hammerhead.xml", "units/tau/hammerhead.png", 2600, A_TANK, 13.0,
+			R("Canhão de trilho", 110, 4200, ammo="pulse_heavy", snd="rail", splash=(2, {"Crush": 20}), vs=AT, minr=6, prep=700,
+				Pierce=140, Crush=40), kind="vehicle",
+			desc="Tanque antigravitacional de caça: o canhão de trilho na torre atravessa qualquer blindagem de muito longe."),
 		shaso=U("Shas'O", "units/w40k/tau/shaso.xml", "tau/r2c3.png", 6500, (24, 32, 12), 8.5,
 			R("Canhões de rajada", 80, 180, ammo="pulse", snd="pulse", vs=("Vehicle", 1.5), Pierce=16, Fire=4), kind="walker",
 			desc="O comandante supremo em traje pesado: a unidade suprema dos Tau."),
@@ -911,14 +928,23 @@ FACTIONS["tau"] = dict(
 		squad_vespid=S("Vespid Stingwing", "Auxiliares alados com blasters de nêutrons.", [("vespid", 6)], 3, (260, 60), (55, 12), at="hq", hq_only=True, tier=2),
 		squad_breachers=S("Rompedores Blindados", "Infantaria pesada de abordagem.", [("breacher", 6)], 3, (320, 120), (70, 25), tier=2,
 			profile="defense"),
+		squad_knarloc=S("Cavaleiros Knarloc", "Kroot montados em Knarlocs: carga rápida, bicos e garras. Cresce até cinco.",
+			[("knarloc", 5)], 3, (260, 40), (60, 10), at="auxiliary", tier=1, profile="assault"),
+		squad_krootox=S("Krootox", "Bestas de carga com o canhão kroot: artilharia leve que também briga de perto. Cresce até três.",
+			[("krootox", 3)], 2, (320, 120), (120, 40), at="auxiliary", tier=2, profile="defense"),
 		squad_drones=S("Esquadrão de Drones", "Drones de ataque com carabinas de pulso gêmeas: batedores rápidos que flanqueiam a infantaria.",
 			[("attack_drone", 6)], 3, (180, 60), (40, 12), at="stable", tier=1, profile="skirmisher"),
 	),
 	vehicles=dict(combat_drone_solo=V("combat_drone", (70, 25), at="barracks", tier=1, pop=1, time=12), crisis=V("crisis", (300, 180), tier=2, pop=5), battlesuit=V("battlesuit", (440, 320), tier=3, pop=7),
 		walker_tank=V("walker_tank", (480, 340), tier=3, pop=8, time=55),
 		devilfish=V("devilfish", (280, 140), tier=2, pop=4, garrison=10), skyray=V("skyray", (360, 260), tier=2, pop=5),
-		harbinger=V("harbinger", (500, 360), tier=3, pop=8, time=55)),
+		harbinger=V("harbinger", (500, 360), tier=3, pop=8, time=55), hammerhead=V("hammerhead", (420, 320), tier=3, pop=6, time=50)),
 	heroes=dict(commander=dict(cost=(300, 60), at="barracks", tier=1)),
+	own_aircraft=dict(aircraft_barracuda=dict(model="barracuda", generic="Caça", specific="Barracuda",
+		comment="Barracuda: caça de superioridade aérea da Casta do Ar (modelo Tripo do usuário). Canhão de íons e mísseis buscadores.",
+		tooltip="Caça Tau (Nível 3): canhão de íons contra blindados e mísseis buscadores; o alcance mais longo dos céus.",
+		cost=(220, 340, 5, 45), hp=650, phase="phase_city", at="stable",
+		weapon=(("Canhão de íons e mísseis buscadores", 24, 34, 90, 1000, "Vehicle Human"), "ROCKET", dict(splash=(3, 8, 14))))),
 	relic=dict(shaso=V("shaso", (900, 650), at="fortress", tier=3, pop=12, time=90)),
 	builder="drone",
 	powers=dict(arsenal=[("orbital_laser", 240, "special/orbital_laser", "Golpe Mont'ka",
@@ -945,11 +971,11 @@ FACTIONS["tau"] = dict(
 	tooltips=dict(
 		hq="Quartel-General do Quadro: treina o Drone Construtor, a Equipe de Fogo e os Vespid (Nível 2); pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.",
 		barracks="Caserna Tau: treina a Equipe de Fogo com o Desbravador, os Rompedores e o Shas'el. Chama o Desembarque da Manta.",
-		auxiliary="Centro de Moldagem Kroot: os Moldadores escolhem a carne que os Kroot devoram; treina o Bando Kroot.",
+		auxiliary="Centro de Moldagem Kroot: os Moldadores escolhem a carne que os Kroot devoram; treina o Bando Kroot, os Cavaleiros Knarloc e os Krootox (Nível 2).",
 		generator="Gerador de Plasma: 1 de Energia por segundo. Limite de 4, mais 2 por Quadro.",
 		thermo="Gerador Termoplasma: 3 de Energia por segundo. Limite de 2.",
 		armory="Caminho da Iluminação: pesquisa as melhorias da Casta da Terra. Exigido pelo Nível 2.",
-		stable="Farol de Veículos: o Esquadrão de Drones; a Manta desce o Devilfish, o Skyray e o Crisis XV8 (Nível 2), o Broadside, o Tanque Andador e o Drone Harbinger (Nível 3).",
+		stable="Farol de Veículos: o Esquadrão de Drones; a Manta desce o Devilfish, o Skyray e o Crisis XV8 (Nível 2), o Broadside, o Tanque Andador, o Hammerhead, o Drone Harbinger e o caça Barracuda (Nível 3).",
 		arsenal="Posto de Comando Mont'ka: doutrina do golpe mortal. Exigido pelo Nível 3; libera o Golpe Mont'ka.",
 		turret="Posto de Comando Kauyon: doutrina da emboscada paciente; armas de pulso seguram a infantaria que chega perto.",
 		fortress="Centro de Coalizão (Nível 3): reúne as castas e treina o Shas'O."),
@@ -975,9 +1001,9 @@ VOICES = {
 	"chaos": dict(_="chaos", heretic="cultist", cultist="cultist", militia="cultist", berserker="berserker", helbrute="daemon", defiler="daemon",
 		daemon_prince="daemon", bloodthirster="daemon", possessed="daemon", horror="daemon"),
 	"necron": dict(_="necron", scarab="scarab", lord="necron_lord", monolith="necron_lord", flayed="flayed", void_dragon="ctan"),
-	"tau": dict(_="tau_{phenotype}", drone="drone", combat_drone="drone", kroot="kroot", vespid="vespid", commander="tau_suit", crisis="tau_suit",
+	"tau": dict(_="tau_{phenotype}", drone="drone", combat_drone="drone", kroot="kroot", krootox="kroot", knarloc="kroot", vespid="vespid", commander="tau_suit", crisis="tau_suit",
 		battlesuit="tau_suit", walker_tank="tau_suit", shaso="tau_suit", attack_drone="drone", devilfish="tau_suit", skyray="tau_suit",
-		harbinger="drone", vehicles="tau_suit"),
+		harbinger="drone", hammerhead="tau_suit", vehicles="tau_suit"),
 }
 
 ORDER = ["imperial", "marines", "orks", "eldar", "dark_eldar", "chaos", "necron", "tau"]

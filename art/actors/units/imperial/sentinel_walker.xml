@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sentinela (modelo Tripo do usuário, GUARDA_VEICULOS.glb): andador de joelho invertido, malha rígida, andar mecânico por cinemática inversa (pé de apoio cravado, baque a cada pisada).
+     Esqueleto próprio e animações: tools/fps/rig/rig_creature.py imperial_sentinel_walker.
+     Velocidade do andar = duração do ciclo x 100 / passada (m), para os pés não deslizarem. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>skeletal/imperial/imperial_sentinel_walker.dae</mesh>
+			<textures>
+				<texture file="skeletal/imperial/imperial_sentinel_walker.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle">
+			<animations>
+				<animation file="creature/imperial_sentinel_walker/idle.dae" name="Idle" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="Walk">
+			<animations>
+				<animation file="creature/imperial_sentinel_walker/walk.dae" name="Walk" speed="38"/>
+			</animations>
+			<props>
+				<prop actor="particle/dust_cav.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="Run">
+			<animations>
+				<animation file="creature/imperial_sentinel_walker/walk.dae" name="Run" speed="38"/>
+			</animations>
+			<props>
+				<prop actor="particle/dust_cav.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="attack_ranged">
+			<animations>
+				<animation event="0.15" load="0.8" file="creature/imperial_sentinel_walker/attack.dae" name="attack_ranged" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/muzzleflash_1.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="death">
+			<animations>
+				<animation file="creature/imperial_sentinel_walker/death.dae" name="Death" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

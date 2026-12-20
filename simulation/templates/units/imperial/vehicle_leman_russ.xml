@@ -12,8 +12,8 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="13.0" depth="21.0"/>
-    <Height>6.5</Height>
+    <Square width="9.2" depth="15.0"/>
+    <Height>6.3</Height>
     <MaxSpawnDistance>10</MaxSpawnDistance>
   </Footprint>
   <Health>
@@ -43,9 +43,9 @@
       <Turret>
         <!-- X = lado, Y = altura, Z = frente: "mount" de tools/models/export_report.json
              (X = -x, Y = z, Z = -y). -->
-        <X>0.00</X>
-        <Y>6.11</Y>
-        <Z>1.73</Z>
+        <X>-0.11</X>
+        <Y>4.68</Y>
+        <Z>1.85</Z>
         <Template>units/imperial/vehicle_leman_russ_turret</Template>
         <Angle>180.00</Angle>
         <Ejectable>false</Ejectable>
@@ -60,11 +60,11 @@
     <Interval>1450</Interval>
   </VehicleSound>
   <VehicleSeparation>
-    <Radius>8.4</Radius>
+    <Radius>6.0</Radius>
   </VehicleSeparation>
   <TrackMarks>
     <Template>special/tracks/track_tracked</Template>
-    <Offset>5.51</Offset>
+    <Offset>3.69</Offset>
     <Spacing>2.6</Spacing>
     <Lifetime>10</Lifetime>
   </TrackMarks>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Krootox: Besta enorme dos Kroot: o atirador nas costas dispara o canhão kroot, e os punhos derrubam quem chegar perto. -->
+<Entity parent="template_unit_champion_cavalry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Canhão kroot</AttackName>
+      <Damage>
+        <Pierce>35</Pierce>
+        <Crush>25</Crush>
+      </Damage>
+      <MaxRange>90</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>2600</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>1.5</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_cannon.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/cannon_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>220</Speed>
+        <Spread>1.2</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>3</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Crush>12</Crush>
+        </Damage>
+        <Knockback>
+          <Distance>3.9</Distance>
+          <Chance>45</Chance>
+        </Knockback>
+      </Splash>
+      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Punhos do krootox</AttackName>
+      <Damage>
+        <Hack>10</Hack>
+        <Crush>30</Crush>
+      </Damage>
+      <MaxRange>4</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1500</RepeatTime>
+      <Knockback>
+        <Distance>3.5</Distance>
+        <Chance>35</Chance>
+      </Knockback>
+    </Melee>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>900</Max>
+  </Health>
+  <Identity>
+    <Civ>tau</Civ>
+    <GenericName>Krootox</GenericName>
+    <SpecificName>Império Tau</SpecificName>
+    <Tooltip>Besta enorme dos Kroot: o atirador nas costas dispara o canhão kroot, e os punhos derrubam quem chegar perto.</Tooltip>
+    <Icon>units/tau/tau_krootox.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>6</Hack>
+        <Pierce>8</Pierce>
+        <Crush>4</Crush>
+        <Fire>4</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/kroot/select.xml</select>
+      <order_walk>voice/w40k/kroot/walk.xml</order_walk>
+      <order_garrison>voice/w40k/kroot/walk.xml</order_garrison>
+      <order_attack>voice/w40k/kroot/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/kroot/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/cannon_heavy.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>9.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <VisualActor>
+    <Actor>units/tau/krootox.xml</Actor>
+  </VisualActor>
+</Entity>

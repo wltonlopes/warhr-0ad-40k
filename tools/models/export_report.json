@@ -18,6 +18,71 @@
 		"tris": 808,
 		"tris_original": 808
 	},
+	"barracuda": {
+		"ao": "vehicle/tau/ao/barracuda.png",
+		"max": [
+			7.5,
+			6.878,
+			4.839
+		],
+		"mesh": "vehicle/tau/barracuda.dae",
+		"min": [
+			-7.5,
+			-6.878,
+			0.0
+		],
+		"norm": "vehicle/tau/barracuda_norm.png",
+		"props": {},
+		"spec": "vehicle/tau/barracuda_spec.png",
+		"texture": "vehicle/tau/barracuda.png",
+		"tris": 386,
+		"tris_original": 386
+	},
+	"basilisk": {
+		"ao": "vehicle/imperial/ao/basilisk.png",
+		"max": [
+			4.415,
+			7.75,
+			7.325
+		],
+		"mesh": "vehicle/imperial/basilisk.dae",
+		"min": [
+			-4.415,
+			-6.965,
+			0.0
+		],
+		"norm": "vehicle/imperial/basilisk_norm.png",
+		"props": {},
+		"spec": "vehicle/imperial/basilisk_spec.png",
+		"texture": "vehicle/imperial/basilisk.png",
+		"tris": 2794,
+		"tris_original": 2794
+	},
+	"basilisk_turret": {
+		"ao": "vehicle/imperial/ao/basilisk_turret.png",
+		"max": [
+			2.387,
+			4.265,
+			4.284
+		],
+		"mesh": "vehicle/imperial/basilisk_turret.dae",
+		"min": [
+			-2.387,
+			-7.638,
+			0.0
+		],
+		"mount": [
+			0.131,
+			-0.112,
+			4.284
+		],
+		"norm": "vehicle/imperial/basilisk_norm.png",
+		"props": {},
+		"spec": "vehicle/imperial/basilisk_spec.png",
+		"texture": "vehicle/imperial/basilisk.png",
+		"tris": 1264,
+		"tris_original": 1264
+	},
 	"bolt_pistol": {
 		"max": [
 			0.307,
@@ -441,14 +506,40 @@
 		"mesh": "vehicle/chaos/chaos_predator.dae",
 		"min": [
 			-5.482,
-			-6.5,
+			-6.475,
 			0.0
 		],
 		"norm": "vehicle/chaos/chaos_predator_norm.png",
+		"props": {},
 		"spec": "vehicle/chaos/chaos_predator_spec.png",
 		"texture": "vehicle/chaos/chaos_predator.png",
-		"tris": 2785,
-		"tris_original": 2785
+		"tris": 2315,
+		"tris_original": 2315
+	},
+	"chaos_predator_turret": {
+		"ao": "vehicle/chaos/ao/chaos_predator_turret.png",
+		"max": [
+			2.862,
+			3.18,
+			3.179
+		],
+		"mesh": "vehicle/chaos/chaos_predator_turret.dae",
+		"min": [
+			-2.862,
+			-7.403,
+			0.0
+		],
+		"mount": [
+			0.0,
+			0.903,
+			5.496
+		],
+		"norm": "vehicle/chaos/chaos_predator_norm.png",
+		"props": {},
+		"spec": "vehicle/chaos/chaos_predator_spec.png",
+		"texture": "vehicle/chaos/chaos_predator.png",
+		"tris": 594,
+		"tris_original": 594
 	},
 	"chaos_range": {
 		"max": [
@@ -1755,10 +1846,36 @@
 			1.2
 		],
 		"norm": "vehicle/eldar/falcon_norm.png",
+		"props": {},
 		"spec": "vehicle/eldar/falcon_spec.png",
 		"texture": "vehicle/eldar/falcon.png",
-		"tris": 4786,
-		"tris_original": 4786
+		"tris": 4024,
+		"tris_original": 4024
+	},
+	"falcon_turret": {
+		"ao": "vehicle/eldar/ao/falcon_turret.png",
+		"max": [
+			1.534,
+			2.808,
+			1.763
+		],
+		"mesh": "vehicle/eldar/falcon_turret.dae",
+		"min": [
+			-1.507,
+			-2.863,
+			0.0
+		],
+		"mount": [
+			-0.041,
+			1.37,
+			6.643
+		],
+		"norm": "vehicle/eldar/falcon_norm.png",
+		"props": {},
+		"spec": "vehicle/eldar/falcon_spec.png",
+		"texture": "vehicle/eldar/falcon.png",
+		"tris": 1044,
+		"tris_original": 1044
 	},
 	"fighta_bommer": {
 		"ao": "vehicle/orks/ao/fighta_bommer.png",
@@ -1778,6 +1895,51 @@
 		"texture": "vehicle/orks/fighta_bommer.png",
 		"tris": 5844,
 		"tris_original": 5844
+	},
+	"hammerhead": {
+		"ao": "vehicle/tau/ao/hammerhead.png",
+		"max": [
+			5.786,
+			7.5,
+			5.5
+		],
+		"mesh": "vehicle/tau/hammerhead.dae",
+		"min": [
+			-5.786,
+			-7.5,
+			1.0
+		],
+		"norm": "vehicle/tau/hammerhead_norm.png",
+		"props": {},
+		"spec": "vehicle/tau/hammerhead_spec.png",
+		"texture": "vehicle/tau/hammerhead.png",
+		"tris": 575,
+		"tris_original": 575
+	},
+	"hammerhead_turret": {
+		"ao": "vehicle/tau/ao/hammerhead_turret.png",
+		"max": [
+			2.476,
+			6.964,
+			3.223
+		],
+		"mesh": "vehicle/tau/hammerhead_turret.dae",
+		"min": [
+			-2.31,
+			-6.536,
+			0.0
+		],
+		"mount": [
+			0.096,
+			-0.964,
+			4.491
+		],
+		"norm": "vehicle/tau/hammerhead_norm.png",
+		"props": {},
+		"spec": "vehicle/tau/hammerhead_spec.png",
+		"texture": "vehicle/tau/hammerhead.png",
+		"tris": 325,
+		"tris_original": 325
 	},
 	"harbinger": {
 		"ao": "vehicle/tau/ao/harbinger.png",
@@ -3284,67 +3446,56 @@
 		"tris_original": 100133
 	},
 	"leman_russ": {
+		"ao": "vehicle/imperial/ao/leman_russ.png",
 		"max": [
-			6.488,
-			10.5,
-			6.534
+			4.613,
+			7.5,
+			6.338
 		],
 		"mesh": "vehicle/imperial/leman_russ.dae",
 		"min": [
-			-6.488,
-			-10.5,
+			-4.613,
+			-7.5,
 			0.0
 		],
-		"props": {
-			"w_01": [
-				5.515,
-				6.3,
-				0.0
-			],
-			"w_02": [
-				-5.515,
-				6.3,
-				0.0
-			]
-		},
+		"norm": "vehicle/imperial/leman_russ_norm.png",
+		"props": {},
+		"spec": "vehicle/imperial/leman_russ_spec.png",
 		"texture": "vehicle/imperial/leman_russ.png",
-		"tris": 4068,
-		"tris_original": 4068
+		"tris": 1982,
+		"tris_original": 1982
 	},
 	"leman_russ_turret": {
+		"ao": "vehicle/imperial/ao/leman_russ_turret.png",
 		"max": [
-			2.742,
-			3.502,
-			3.778
+			2.183,
+			3.787,
+			2.007
 		],
 		"mesh": "vehicle/imperial/leman_russ_turret.dae",
 		"min": [
-			-2.742,
-			-8.656,
+			-2.113,
+			-5.087,
 			0.0
 		],
 		"mount": [
-			0.0,
-			-1.725,
-			6.109
+			0.106,
+			-1.85,
+			4.683
 		],
-		"props": {
-			"projectile": [
-				-0.079,
-				-8.656,
-				0.901
-			]
-		},
+		"norm": "vehicle/imperial/leman_russ_norm.png",
+		"props": {},
+		"spec": "vehicle/imperial/leman_russ_spec.png",
 		"texture": "vehicle/imperial/leman_russ.png",
-		"tris": 1650,
-		"tris_original": 1650
+		"tris": 505,
+		"tris_original": 505
 	},
 	"looted_tank": {
 		"ao": "vehicle/orks/ao/looted_tank.png",
 		"max": [
 			3.799,
 			5.5,
-			7.427
+			6.695
 		],
 		"mesh": "vehicle/orks/looted_tank.dae",
 		"min": [
@@ -3353,10 +3504,36 @@
 			0.0
 		],
 		"norm": "vehicle/orks/looted_tank_norm.png",
+		"props": {},
 		"spec": "vehicle/orks/looted_tank_spec.png",
 		"texture": "vehicle/orks/looted_tank.png",
-		"tris": 5452,
-		"tris_original": 5452
+		"tris": 3628,
+		"tris_original": 3628
+	},
+	"looted_tank_turret": {
+		"ao": "vehicle/orks/ao/looted_tank_turret.png",
+		"max": [
+			2.591,
+			4.101,
+			3.268
+		],
+		"mesh": "vehicle/orks/looted_tank_turret.dae",
+		"min": [
+			-2.575,
+			-4.101,
+			0.0
+		],
+		"mount": [
+			-0.169,
+			-0.56,
+			4.159
+		],
+		"norm": "vehicle/orks/looted_tank_norm.png",
+		"props": {},
+		"spec": "vehicle/orks/looted_tank_spec.png",
+		"texture": "vehicle/orks/looted_tank.png",
+		"tris": 2136,
+		"tris_original": 2136
 	},
 	"marine_mk7": {
 		"max": [
@@ -4696,6 +4873,26 @@
 		"texture": "structural/tau/tau_vehicle_beacon.png",
 		"tris": 672,
 		"tris_original": 672
+	},
+	"thunderbolt": {
+		"ao": "vehicle/imperial/ao/thunderbolt.png",
+		"max": [
+			6.18,
+			8.0,
+			6.066
+		],
+		"mesh": "vehicle/imperial/thunderbolt.dae",
+		"min": [
+			-6.18,
+			-8.0,
+			0.0
+		],
+		"norm": "vehicle/imperial/thunderbolt_norm.png",
+		"props": {},
+		"spec": "vehicle/imperial/thunderbolt_spec.png",
+		"texture": "vehicle/imperial/thunderbolt.png",
+		"tris": 1060,
+		"tris_original": 1060
 	},
 	"tomb_spyder": {
 		"max": [

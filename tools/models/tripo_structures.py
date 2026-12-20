@@ -108,6 +108,14 @@ STRUCTURES = {
 	"dl_skyray": ("tau", 13.0, -1.0, "vehicle", "skyray"),                        # Skyray (mísseis buscadores)
 	"dl_tau_drone": ("tau", 2.4, -1.6, "vehicle", "attack_drone"),                # Drone do Esquadrão de Drones
 	"dl_harbinger": ("tau", 15.0, -1.0, "vehicle", "harbinger"),                  # Drone Harbinger (plataforma pesada)
+	# T'au, lote 2 (refs/vehicles/tau/TAU_UNITS_VEIC_02.glb, separado por tools/models/glb_split.py).
+	"dl_hammerhead": ("tau", 15.0, -1.0, "vehicle", "hammerhead"),                # Hammerhead (canhão de trilho na torre)
+	"dl_barracuda": ("tau", 15.0, 0.0, "vehicle", "barracuda"),                   # Barracuda (caça)
+	# Guarda Imperial (refs/vehicles/imperial/GUARDA_VEICULOS.glb, idem); o Leman
+	# Russ substitui o modelo antigo (mesmos nomes de arquivo).
+	"dl_leman_russ": ("imperial", 15.0, 0.0, "vehicle", "leman_russ"),            # Leman Russ (carro de combate)
+	"dl_basilisk": ("imperial", 15.5, 0.0, "vehicle", "basilisk"),                # Basilisk (artilharia Earthshaker)
+	"dl_thunderbolt": ("imperial", 16.0, 0.0, "vehicle", "thunderbolt"),          # Thunderbolt (caça)
 }
 
 
@@ -147,7 +155,7 @@ WEIGHTED_NORMAL_WEIGHT = 100
 
 
 # Aeronaves: AO sem o chão.
-AIRCRAFT = {"dl_fighta_bomb", "dl_nightwing", "dl_hell_talon", "dl_tau_drone"}
+AIRCRAFT = {"dl_fighta_bomb", "dl_nightwing", "dl_hell_talon", "dl_tau_drone", "dl_barracuda", "dl_thunderbolt"}
 
 # Blender 2.80 (o do snap) também serve: sem o importador OBJ novo, sem o
 # "smooth por ângulo" do 4.1 e com o smart_project em graus.
@@ -357,6 +365,15 @@ GUNS = {
 	"chaos_bolter_tower": 0.53,
 	"heavy_bolter_turret": 0.516,
 	"heavy_botter_tower": 0.45,
+	# Veículos: torre no topo, só dentro da caixa da planta (x0, x1, y0, y1 em
+	# frações; y 0 = frente), para não levar junto o motor ou as aletas mais
+	# altas que o anel da torre. A malha sai como "<nome>_turret" (gen_civs.py).
+	"dl_leman_russ": (0.70, (0.27, 0.75, 0.0, 0.62)),
+	"dl_basilisk": (0.50, (0.25, 0.75, 0.0, 0.74)),
+	"dl_hammerhead": (0.52, (0.2, 0.8, 0.0, 0.95)),
+	"dl_falcon_grav": (0.66, (0.36, 0.64, 0.3, 0.78)),
+	"dl_predator_chaos": (0.57, (0.2, 0.8, 0.0, 0.72)),
+	"dl_looted_tank": (0.56, (0.15, 0.85, 0.0, 0.7)),
 }
 
 
@@ -365,14 +382,27 @@ def size_of(bm):
 
 
 def split_gun(o, frac, part):
-	"""Corta a malha num plano horizontal e fica com a base ou com a arma."""
+	"""Corta a malha num plano horizontal e fica com a base ou com a arma
+	(frac: altura do corte, ou (altura, caixa da planta) nos veículos)."""
 	import bmesh
 	bm = bmesh.new()
 	bm.from_mesh(o.data)
-	cut = frac * max(v.co.z for v in bm.verts)
+	box = None
+	if isinstance(frac, tuple):
+		frac, box = frac
+		xs = [v.co.x for v in bm.verts]
+		ys = [v.co.y for v in bm.verts]
+		bx = (min(xs) + box[0] * (max(xs) - min(xs)), min(xs) + box[1] * (max(xs) - min(xs)),
+			min(ys) + box[2] * (max(ys) - min(ys)), min(ys) + box[3] * (max(ys) - min(ys)))
+	zs = [v.co.z for v in bm.verts]
+	# Veículos: fração da altura da própria malha (os antigravitacionais
+	# começam acima do chão).
+	cut = (min(zs) + frac * (max(zs) - min(zs))) if box else frac * max(zs)
 	bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-5, plane_co=(0, 0, cut), plane_no=(0, 0, 1))
 	bm.faces.ensure_lookup_table()
-	upper = [f for f in bm.faces if f.calc_center_median().z > cut]
+	def inside(c):
+		return box is None or (bx[0] <= c.x <= bx[1] and bx[2] <= c.y <= bx[3])
+	upper = [f for f in bm.faces if f.calc_center_median().z > cut and inside(f.calc_center_median())]
 	# Peças acima do corte que não são da arma (pontas de espigões, antenas
 	# da base): ilhas pequenas, longe do centro e encostadas no corte, ficam
 	# na base (a boca do cano, solta no ar, continua na arma).
@@ -401,7 +431,13 @@ def split_gun(o, frac, part):
 	bmesh.ops.delete(bm, geom=[f for f in bm.faces if f not in keep], context="FACES")
 	bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
 	# Tampa: as bordas abertas no plano do corte.
-	edges = [e for e in bm.edges if e.is_boundary and all(abs(v.co.z - cut) < 1e-4 for v in e.verts)]
+	# Nos veículos o recorte da caixa sobe pela lateral da torre: a borda
+	# do buraco não fica só no plano, então vale toda borda aberta do corte
+	# para cima.
+	if box:
+		edges = [e for e in bm.edges if e.is_boundary and all(v.co.z > cut - 1e-4 for v in e.verts)]
+	else:
+		edges = [e for e in bm.edges if e.is_boundary and all(abs(v.co.z - cut) < 1e-4 for v in e.verts)]
 	uv = bm.loops.layers.uv.active
 	uvs = [l[uv].uv.copy() for e in edges for v in e.verts for l in v.link_loops]
 	new = bmesh.ops.holes_fill(bm, edges=edges, sides=0)["faces"]
@@ -452,8 +488,9 @@ def build(name, folder, part=None):
 		part = part or "base"
 		mount = split_gun(o, GUNS[name], part)
 	tex_name = out
+	suffix = "_turret" if cat == "vehicle" else "_gun"
 	if part == "gun":
-		out += "_gun"
+		out += suffix
 	o.name = out
 	shade_hard_surface(o)
 	# Textura: PNG ao lado das outras do mod; o material aponta para ela.
@@ -498,7 +535,9 @@ def build(name, folder, part=None):
 	tris = sum(len(p.vertices) - 2 for p in o.data.polygons)
 	print("  %s: %s x %s x %s, %d tris" % (out, *(round(b - a, 1) for a, b in zip(lo, hi)), tris))
 	extra = {"mount": mount} if part == "gun" else {}
-	key = ("%s_%s" % (civ, name) if cat == "structural" else out) + ("_gun" if part == "gun" else "")
+	if cat == "vehicle":
+		extra["props"] = {}
+	key = "%s_%s" % (civ, name) + ("_gun" if part == "gun" else "") if cat == "structural" else out
 	return key, {**extra, "mesh": mesh_rel, "texture": tex_rel, "min": lo, "max": hi, "tris": tris, "tris_original": tris, **maps}
 
 

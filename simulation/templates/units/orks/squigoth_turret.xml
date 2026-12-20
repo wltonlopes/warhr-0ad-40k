@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Garoto Shoota do Squigoth: torreta de Squigoth (gira e atira sozinha; o casco só anda). -->
+<Entity parent="template_unit_vehicle_turret">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Shootas da torre</AttackName>
+      <Damage>
+        <Pierce>9</Pierce>
+      </Damage>
+      <MaxRange>60</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>1500</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_rifle.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>260</Speed>
+        <Spread>2.4</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="1.4"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens" replace="">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>0</Population>
+    <Resources replace="">
+      <requisition>0</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>orks</Civ>
+    <GenericName>Garoto Shoota do Squigoth</GenericName>
+    <SpecificName>Garoto Shoota do Squigoth</SpecificName>
+  </Identity>
+  <Resistance disable=""/>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/rifle_real.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <Vision>
+    <Range>70</Range>
+  </Vision>
+  <Veterancy/>
+  <VisualActor>
+    <Actor>units/orks/ork_boy_shoota.xml</Actor>
+  </VisualActor>
+</Entity>

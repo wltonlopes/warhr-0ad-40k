@@ -8,6 +8,9 @@
 			<mesh>vehicle/imperial/leman_russ_turret.dae</mesh>
 			<textures>
 				<texture file="vehicle/imperial/leman_russ.png" name="baseTex"/>
+				<texture file="vehicle/imperial/leman_russ_norm.png" name="normTex"/>
+				<texture file="vehicle/imperial/leman_russ_spec.png" name="specTex"/>
+				<texture file="vehicle/imperial/ao/leman_russ_turret.png" name="aoTex"/>
 			</textures>
 		</variant>
 	</group>
@@ -15,7 +18,7 @@
 		<variant frequency="1" name="Idle"/>
 		<variant name="attack_ranged">
 			<props>
-				<prop actor="particle/muzzleflash_1.xml" attachpoint="projectile"/>
+				<prop actor="particle/muzzleflash_1.xml" attachpoint="root"/>
 			</props>
 		</variant>
 		<variant name="death">
@@ -26,5 +29,5 @@
 			</props>
 		</variant>
 	</group>
-	<material>player_trans.xml</material>
+	<material>player_trans_ao_parallax_spec.xml</material>
 </actor>

@@ -56,6 +56,8 @@
       units/imperial/heavy_knight
       units/imperial/knight
       units/imperial/vehicle_leman_russ
+      units/imperial/vehicle_basilisk
+      units/imperial/aircraft_thunderbolt
     </Entities>
   </Trainer>
   <Population>

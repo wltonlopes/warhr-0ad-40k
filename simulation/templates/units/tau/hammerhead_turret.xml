@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Torre do Hammerhead: torreta de Hammerhead (gira e atira sozinha; o casco só anda). -->
+<Entity parent="template_unit_vehicle_turret">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Canhão de trilho</AttackName>
+      <Damage>
+        <Pierce>140</Pierce>
+        <Crush>40</Crush>
+      </Damage>
+      <MaxRange>110</MaxRange>
+      <MinRange>6</MinRange>
+      <PrepareTime>700</PrepareTime>
+      <RepeatTime>4200</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/pulse_bolt_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/pulse_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>360</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="1.6"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>2</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Crush>20</Crush>
+        </Damage>
+        <Knockback>
+          <Distance>3.1</Distance>
+          <Chance>45</Chance>
+        </Knockback>
+      </Splash>
+      <PreferredClasses datatype="tokens" replace="">Vehicle Structure</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>0</Population>
+    <Resources replace="">
+      <requisition>0</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>tau</Civ>
+    <GenericName>Torre do Hammerhead</GenericName>
+    <SpecificName>Torre do Hammerhead</SpecificName>
+  </Identity>
+  <Resistance disable=""/>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/w40k/railgun.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <Vision>
+    <Range>120</Range>
+  </Vision>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <VisualActor>
+    <Actor>vehicle/tau/hammerhead_turret.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Torre de units/imperial/vehicle_basilisk: é ela que atira; o casco só anda. -->
+<Entity parent="template_unit_vehicle_turret">
+  <Cost>
+    <Resources replace="">
+      <requisition>0</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Attack>
+    <Ranged>
+      <AttackName>Canhão Earthshaker</AttackName>
+      <Damage>
+        <Pierce>30</Pierce>
+        <Crush>150</Crush>
+      </Damage>
+      <MaxRange>160</MaxRange>
+      <MinRange>30</MinRange>
+      <PrepareTime>900</PrepareTime>
+      <RepeatTime>7000</RepeatTime>
+      <PreferredClasses datatype="tokens" replace="">Structure Infantry</PreferredClasses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_cannon.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/cannon_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>1.0</ImpactAnimationLifetime>
+        <Speed>120</Speed>
+        <Spread>5.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>10</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Pierce>20</Pierce>
+          <Crush>55</Crush>
+        </Damage>
+        <Knockback>
+          <Distance>3</Distance>
+          <Chance>60</Chance>
+        </Knockback>
+      </Splash>
+    </Ranged>
+  </Attack>
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Torre do Basilisk</GenericName>
+    <SpecificName>Torre do Basilisk</SpecificName>
+  </Identity>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/cannon_heavy.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <VisualActor>
+    <Actor>vehicle/imperial/basilisk_turret.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Knarloc (modelo Tripo do usuário, TAU_UNITS_VEIC_02.glb): ave-lagarto de montaria dos Kroot, com o cavaleiro; pele com pesos suavizados nas juntas.
+     Esqueleto próprio e animações: tools/fps/rig/rig_creature.py tau_knarloc.
+     Velocidade do andar = duração do ciclo x 100 / passada (m), para os pés não deslizarem. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>skeletal/tau/tau_knarloc.dae</mesh>
+			<textures>
+				<texture file="skeletal/tau/tau_knarloc.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle">
+			<animations>
+				<animation file="creature/tau_knarloc/idle.dae" name="Idle" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="Walk">
+			<animations>
+				<animation file="creature/tau_knarloc/walk.dae" name="Walk" speed="45"/>
+			</animations>
+		</variant>
+		<variant name="Run">
+			<animations>
+				<animation file="creature/tau_knarloc/walk.dae" name="Run" speed="45"/>
+			</animations>
+		</variant>
+		<variant name="attack_melee">
+			<animations>
+				<animation event="0.5" file="creature/tau_knarloc/attack.dae" name="attack_melee" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="death">
+			<animations>
+				<animation file="creature/tau_knarloc/death.dae" name="Death" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>
