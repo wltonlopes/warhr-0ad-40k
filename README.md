@@ -1,6 +1,6 @@
 # Warhammer 40.000 (warhr)
 
-Mod do 0 A.D. (0.29) com oito facções do Warhammer 40.000 e regras de RTS de
+Mod do 0 A.D. (0.29) com nove facções do Warhammer 40.000 e regras de RTS de
 esquadrões (pontos estratégicos, níveis de tecnologia, esquadrões que crescem
 com reforços), sobre as mecânicas do Mars Wars trazidas para dentro do mod.
 Roda sozinho sobre o jogo base: ative só `warhr`. Arte, ícones, efeitos,
@@ -162,7 +162,7 @@ O menu sorteia três fundos: a batalha gótica, Armageddon e a vidente eldar.
   com reforços comprados nele mesmo, em qualquer lugar (`ReinforceAnywhere`
   em BattalionLeader.js); vagas de arma especial custam o dobro. A
   população do esquadrão é a do tamanho máximo.
-- **IA**: Petra + `ZZ_AIStrategistDirector.js`, que conduz as oito facções:
+- **IA**: Petra + `ZZ_AIStrategistDirector.js`, que conduz as nove facções:
   ordem de obras por nível, captura e upgrade dos pontos, reforço automático
   dos esquadrões e ataques em ondas.
 

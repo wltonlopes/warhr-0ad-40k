@@ -3,7 +3,7 @@
   "label": "Warhammer 40.000",
   "version": "0.1.0",
   "url": "https://github.com",
-  "description": "Warhammer 40.000 em estilo Dawn of War: 8 facções (Guarda Imperial, Fuzileiros Espaciais, Orks, Eldar, Eldar Sombrios, Caos, Necrons e T'au), esquadrões com reforço, pontos estratégicos, Requisição e Energia, mundos do 40K. Inclui o Modo FPS (tiro em primeira pessoa, no menu principal), que veio do mod 30000k_fps.",
+  "description": "Warhammer 40.000 em estilo Dawn of War: 9 facções (Guarda Imperial, Fuzileiros Espaciais, Orks, Eldar, Eldar Sombrios, Caos, Necrons, T'au e Tirânidas), esquadrões com reforço, pontos estratégicos, Requisição e Energia, mundos do 40K. Inclui o Modo FPS (tiro em primeira pessoa, no menu principal), que veio do mod 30000k_fps.",
   "dependencies": [
     "0ad>=0.29.0"
   ],
