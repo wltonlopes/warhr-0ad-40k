@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trincheira da Guarda Imperial: vala rasa com paredes de sacos de areia
+     (malha e textura: tools/dow/trench_mesh.py). -->
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant name="Base">
+      <mesh>structural/imperial/trench.dae</mesh>
+      <textures>
+        <texture file="structural/imperial/trench.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>default.xml</material>
+</actor>

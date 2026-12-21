@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trincheira da Guarda Imperial (o construtor cava; liberada pela pesquisa
+     "Trenches and Defence Lines" do Comando Padrão Marte). Não bloqueia a
+     passagem: a infantaria entra nela e, lá dentro, tem cobertura de
+     trincheira contra tiros e estilhaços de qualquer lado (classe Trench,
+     simulation/helpers/Cover.js). Encostado por fora nos sacos de areia,
+     cobertura leve. Malha: tools/dow/trench_mesh.py. -->
+<Entity parent="template_structure">
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+    <Category>Trench</Category>
+  </BuildRestrictions>
+  <Capturable disable=""/>
+  <TerritoryDecay disable=""/>
+  <Cost>
+    <BuildTime>20</BuildTime>
+    <Resources replace="">
+      <requisition>40</requisition>
+    </Resources>
+  </Cost>
+  <Footprint>
+    <Square width="16.0" depth="7.0"/>
+    <Height>1.6</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="16.0" depth="7.0"/>
+    <BlockMovement>false</BlockMovement>
+    <BlockPathfinding>false</BlockPathfinding>
+    <BlockFoundation>true</BlockFoundation>
+    <BlockConstruction>true</BlockConstruction>
+  </Obstruction>
+  <Health>
+    <Max>800</Max>
+    <SpawnEntityOnDeath disable=""/>
+  </Health>
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Trincheira</GenericName>
+    <SpecificName>Guarda Imperial</SpecificName>
+    <Tooltip>Vala com sacos de areia, cavada pelo construtor. Não bloqueia a passagem: a infantaria dentro dela leva só 45% do dano de tiros e estilhaços vindos de longe, de qualquer direção (escudo verde sobre os soldados). Requer a pesquisa Trincheiras e Linhas de Defesa.</Tooltip>
+    <Icon>structures/imperial/imperial_trench.png</Icon>
+    <Classes datatype="tokens">Trench</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">w40k_ig_trenches</Techs>
+    </Requirements>
+  </Identity>
+  <Loot disable=""/>
+  <RallyPoint disable=""/>
+  <RallyPointRenderer disable=""/>
+  <StatusBars>
+    <HeightOffset>4.0</HeightOffset>
+  </StatusBars>
+  <Vision>
+    <Range>20</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>structures/dow/imperial/trench.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_2x2.xml</FoundationActor>
+  </VisualActor>
+</Entity>

@@ -391,6 +391,10 @@ AttackHelper.prototype.HandleAttackEffects = function(target, data, bonusMultipl
 
 	bonusMultiplier *= !data.attackData.Bonuses ? 1 : this.GetAttackBonus(data.attacker, target, data.type, data.attackData.Bonuses);
 
+	// warhr: armadura direcional dos veículos e cobertura da infantaria
+	// (simulation/helpers/Cover.js), só no dano de vida.
+	const damageMultiplier = data.attackData.Damage ? GetDirectionalArmorMultiplier(target, data) * GetCoverMultiplier(target, data) : 1;
+
 	const targetState = {};
 	for (const receiver of g_AttackEffects.Receivers())
 	{
@@ -401,7 +405,8 @@ AttackHelper.prototype.HandleAttackEffects = function(target, data, bonusMultipl
 		if (!cmpReceiver)
 			continue;
 
-		Object.assign(targetState, cmpReceiver[receiver.method](this.GetTotalAttackEffects(target, data.attackData, receiver.type, bonusMultiplier, cmpResistance), data.attacker, data.attackerOwner));
+		const multiplier = receiver.type == "Damage" ? bonusMultiplier * damageMultiplier : bonusMultiplier;
+		Object.assign(targetState, cmpReceiver[receiver.method](this.GetTotalAttackEffects(target, data.attackData, receiver.type, multiplier, cmpResistance), data.attacker, data.attackerOwner));
 	}
 
 	if (!Object.keys(targetState).length)

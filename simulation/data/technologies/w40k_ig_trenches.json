@@ -1,6 +1,6 @@
 {
 	"genericName": "Trenches and Defence Lines",
-	"description": "Dig in. The Emperor protects those who dig.",
+	"description": "Dig in. The Emperor protects those who dig. Unlocks the Trench for the builder.",
 	"cost": {
 		"requisition": 150,
 		"energy": 50

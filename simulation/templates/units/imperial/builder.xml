@@ -43,6 +43,7 @@
       structures/imperial/stable
       structures/imperial/arsenal
       structures/imperial/turret
+      structures/imperial/trench
     </Entities>
   </Builder>
   <TrainingRestrictions>

@@ -147,6 +147,7 @@ FACTIONS = {}
 # ======================================================================= #
 FACTIONS["imperial"] = dict(
 	name="Guarda Imperial", group="Imperium", emblem="imperial.png", kit="imperial", mode="build",
+	extra_builds=["trench"],  # trincheira (pesquisa ig_trenches)
 	history="O Astra Militarum: bilhões de soldados, regimentos de mundos inteiros e blindados aos milhares. Cádia e Krieg mandam os seus melhores para a linha.",
 	bonuses=[("Pelotões Numerosos", "Esquadrões baratos que crescem até dez guardas."),
 		("A Frota Imperial", "Cápsulas de desembarque e o Bombardeio Orbital."),

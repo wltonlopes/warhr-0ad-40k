@@ -446,7 +446,7 @@ def gen_units(civ, f):
 		trains.setdefault(h.get("at", "hq"), []).append(base + "hero_" + name)
 	# Construtor.
 	b = units[f["builder"]]
-	builds = "".join("      structures/%s/%s\n" % (civ, r) for r in roles_of(f))
+	builds = "".join("      structures/%s/%s\n" % (civ, r) for r in roles_of(f) + f.get("extra_builds", []))
 	n = f.get("builder_squad", 1)
 	if n > 1:
 		# Esquadrão de construtores (Orks: três Gretchins). Cada um constrói e

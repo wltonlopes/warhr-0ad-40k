@@ -234,7 +234,7 @@ IMPERIAL = [
 		[(VEH_ALL + " Structure", "range", 1.1)]),
 	T("ig_he_shells", "High-Explosive Shells", 17, "arsenal", 3, "Shells packed with high explosive.",
 		[(VEH_ALL + " Structure", "rdmg:Crush", 1.3)]),
-	T("ig_trenches", "Trenches and Defence Lines", 18, "arsenal", 1, "Dig in. The Emperor protects those who dig.",
+	T("ig_trenches", "Trenches and Defence Lines", 18, "arsenal", 1, "Dig in. The Emperor protects those who dig. Unlocks the Trench for the builder.",
 		[("Structure", "armor:Pierce", 2)]),
 	T("ig_obstacles", "Obstacles (Wire, Mines, Stakes)", 19, "arsenal", 2, "Razor wire and mines around every position.",
 		[("Structure", "capregen", 2.0), ("Structure", "armor:Hack", 2)]),

@@ -162,6 +162,23 @@ O menu sorteia três fundos: a batalha gótica, Armageddon e a vidente eldar.
   com reforços comprados nele mesmo, em qualquer lugar (`ReinforceAnywhere`
   em BattalionLeader.js); vagas de arma especial custam o dobro. A
   população do esquadrão é a do tamanho máximo.
+- **Armadura direcional**: veículos levam 75% do dano pela frente, 100% pelo
+  lado e 140% por trás; andadores 85/100/125% (`simulation/helpers/Cover.js`,
+  chamado por `AttackHelper.HandleAttackEffects`). O lado é medido entre a
+  frente do veículo e o atacante (ou o centro da explosão).
+- **Cobertura**: infantaria atingida de longe (8 m ou mais) por tiros ou
+  estilhaços perde menos vida com algo entre ela e o atirador: trincheira,
+  cratera ou crista no terreno (45%), prédio, muro ou destroço alto encostado
+  nela (50%), barricada, sacos de areia ou entulho (70%). A postura
+  "cobertura" do esquadrão reforça (×0,85). Corpo a corpo ignora a cobertura.
+- **Trincheira da Guarda** (`structures/imperial/trench`): vala com sacos de
+  areia que o construtor cava depois da pesquisa *Trenches and Defence Lines*.
+  Não bloqueia a passagem; a infantaria dentro dela tem cobertura de trincheira
+  (45%) de qualquer direção, e encostada por fora, cobertura leve. Malha:
+  `tools/dow/trench_mesh.py`.
+- **Aviso "em cobertura"**: um escudo sobre cada soldado, mesmo sem
+  selecionar: verde dentro de trincheira ou cratera, âmbar encostado em
+  parede, barricada ou crista (`CoverTracker.js`, `ZZ_CoverStatusBar.js`).
 - **IA**: Petra + `ZZ_AIStrategistDirector.js`, que conduz as nove facções:
   ordem de obras por nível, captura e upgrade dos pontos, reforço automático
   dos esquadrões e ataques em ondas.
