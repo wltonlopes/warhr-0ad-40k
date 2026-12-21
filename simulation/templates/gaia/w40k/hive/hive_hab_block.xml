@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="38.0" depth="19.2"/>
+    <Height>21.4</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Bloco popular</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="34.2" depth="17.2"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_hab_block.xml</Actor>
+  </VisualActor>
+</Entity>

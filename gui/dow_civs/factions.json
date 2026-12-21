@@ -68,6 +68,11 @@
 				"name": "Comissário",
 				"icon": "w40k/astra_inf/r2c0.png",
 				"kind": "Herói"
+			},
+			{
+				"name": "Lord General",
+				"icon": "w40k/astra_inf/r1c2.png",
+				"kind": "Herói"
 			}
 		],
 		"color": "240 195 90",

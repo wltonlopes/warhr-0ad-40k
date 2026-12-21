@@ -129,6 +129,24 @@ def trainer(amount):
 """ % amount
 
 
+# Lord General: "Chamar Reforços" (AirSupportProvider no próprio herói,
+# missão vehicle_airdrop): com o Operador Vox (tecnologia Sistemas Vox do QG),
+# uma Valkyrie vem da direção dele e solta de paraquedas o esquadrão escolhido
+# (special/imperial/valkyrie_reinforce e special/imperial/paratroopers).
+LORD_GENERAL_VOX = """  <AirSupportProvider>
+    <special_1>
+      <Cooldown>150</Cooldown>
+      <Template>special/imperial/valkyrie_reinforce</Template>
+      <Mission>vehicle_airdrop</Mission>
+      <Battalion datatype="tokens">units/imperial/squad_guardsmen units/imperial/squad_kasrkin</Battalion>
+      <RequiredTechnology>w40k_ig_vox</RequiredTechnology>
+      <Icon>special/imperial_valkyrie.png</Icon>
+      <Name>Chamar Reforços</Name>
+      <Tooltip>O Operador Vox do Lord General chama uma Valkyrie: ela vem da direção do general, passa baixa sobre o ponto escolhido e solta um esquadrão de paraquedas. Defesa aérea inimiga pode abatê-la antes da entrega. Precisa da pesquisa Sistemas Vox (Operador Vox).</Tooltip>
+    </special_1>
+  </AirSupportProvider>
+"""
+
 # Família da facção -> {arquivo em units/<civ>/: [blocos]}.
 UNIT = {
 	"imperial": {
@@ -137,6 +155,7 @@ UNIT = {
 		"aircraft_valkyrie": [FLARES],
 		"krieg_flamer": [FUEL_TANK],
 		"hero_commissar": [trainer(5)],
+		"hero_lord_general": [trainer(6), LORD_GENERAL_VOX],
 		"sentinel": [detector(50)], "krieg_rider": [detector(40)],
 	},
 	"marines": {

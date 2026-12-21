@@ -1,6 +1,6 @@
 {
 	"genericName": "Vox Systems",
-	"description": "Vox-casters link every squad to command.",
+	"description": "Vox-casters link every squad to command. The Lord General gains his Vox Operator: Call Reinforcements (a Valkyrie drops a squad by parachute).",
 	"cost": {
 		"requisition": 150,
 		"energy": 50

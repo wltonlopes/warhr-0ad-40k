@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paraquedistas da Guarda Imperial, soltos pela Valkyrie do poder "Chamar
+     Reforços" do Lord General (special/imperial/valkyrie_reinforce). Descem
+     devagar sob os velames e, ao tocar o chão, viram o esquadrão escolhido. -->
+<Entity parent="special/supply_drop">
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Paraquedistas</GenericName>
+    <Icon>units/infantry.png</Icon>
+  </Identity>
+  <ReinforcementDelivery>
+    <DeployTime>0.4</DeployTime>
+    <LingerTime>0.6</LingerTime>
+    <ExitDistance>0</ExitDistance>
+    <Descent>
+      <!-- Igual a AirDropCarrier/FlightAltitude da Valkyrie. -->
+      <StartHeight>42</StartHeight>
+      <FallSpeed>7</FallSpeed>
+      <BrakeHeight>6</BrakeHeight>
+      <BrakeSpeed>3</BrakeSpeed>
+    </Descent>
+  </ReinforcementDelivery>
+  <VisualActor>
+    <Actor>props/special/imperial_paratroopers.xml</Actor>
+  </VisualActor>
+</Entity>

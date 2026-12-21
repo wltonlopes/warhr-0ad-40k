@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Valkyrie do poder "Chamar Reforços" do Lord General (AirSupportProvider
+     special_1, missão vehicle_airdrop; tools/dow/mechanics.py). Vem da direção
+     do general, passa baixa e devagar sobre o ponto, solta o esquadrão de
+     paraquedas (special/imperial/paratroopers) e sai pela borda oposta. A
+     defesa aérea inimiga pode abatê-la antes da entrega. -->
+<Entity parent="special/airdrop_carrier">
+  <AirDropCarrier>
+    <Speed>26</Speed>
+    <FlightAltitude>42</FlightAltitude>
+    <CargoTemplate>special/imperial/paratroopers</CargoTemplate>
+  </AirDropCarrier>
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Valkyrie</GenericName>
+    <Icon>units/vtol.png</Icon>
+  </Identity>
+  <VisualActor>
+    <Actor>vehicle/imperial/valkyrie.xml</Actor>
+  </VisualActor>
+</Entity>

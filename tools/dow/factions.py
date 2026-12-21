@@ -174,6 +174,11 @@ FACTIONS["imperial"] = dict(
 		commissar=U("Comissário", "units/w40k/imperial/commissar.xml", "astra_inf/r2c0.png", 900, A_MED, 10.0,
 			R("Pistola bolter", 45, 900, ammo="bolt", snd="bolt", Pierce=18), M("Espada-serra", 900, Hack=40, Pierce=8),
 			desc="Herói: mantém a disciplina dos pelotões à sua volta."),
+		# Lord General: herói de comando; com o Operador Vox (Sistemas Vox, no QG)
+		# chama a Valkyrie com reforços de paraquedas (tools/dow/mechanics.py).
+		lord_general=U("Lord General", "units/imperial/lord_general.xml", "astra_inf/r1c2.png", 1300, A_MED, 9.5,
+			R("Pistola de plasma", 50, 1100, ammo="las_heavy", snd="lasgun", Pierce=26, Fire=8), M("Espada de energia", 900, Hack=50, Pierce=12),
+			desc="Herói de comando: inspira os pelotões em volta. Com o Operador Vox (pesquisa Sistemas Vox) chama uma Valkyrie que solta um esquadrão de paraquedas onde ele mandar."),
 		# Sentinela (modelo Tripo do usuário, GUARDA_VEICULOS.glb): andar mecânico
 		# pesado, por cinemática inversa (tools/fps/rig/rig_creature.py).
 		sentinel=U("Sentinela", "units/imperial/sentinel_walker.xml", "units/imperial/imperial_sentinel_walker.png", 1100, A_WALKER, 9.0,
@@ -204,7 +209,7 @@ FACTIONS["imperial"] = dict(
 	# Como no Dawn of War: o Comando Mecanizado faz os leves (Sentinela,
 	# Chimera, Valkyrie) e o Comando Padrão Marte os blindados pesados.
 	vehicle_at=dict(vehicle_leman_russ="arsenal", vehicle_basilisk="arsenal"),
-	heroes=dict(commissar=dict(cost=(250, 50), at="barracks", tier=1)),
+	heroes=dict(commissar=dict(cost=(250, 50), at="barracks", tier=1), lord_general=dict(cost=(420, 140), at="hq", tier=2)),
 	# Sem Bastião: o Cavaleiro sai do Comando Padrão Marte, a estrutura de nível.
 	relic=dict(knight=V("knight", (900, 600), at="arsenal", tier=3, pop=12, time=90)),
 	# Caças e bombardeiros: não são treinados, são botões de ataque especial no
@@ -450,8 +455,9 @@ FACTIONS["orks"] = dict(
 		armory=[("special_1", 170, "special/dow/powers/orks_scrap_meteor", "Chuva de Sucata",
 		"Os Meks puxam do céu um enxame de sucata e destroços em chamas: cada pedaço esmaga o que estiver embaixo e fica ardendo no chão. Os Orks não ligam se acertar os próprios garotos.",
 		None, "orbital_saturation", "scrap_meteor")],
-		barracks=[("drop_pod", 160, "special/imperial/drop_pod", "Teleporta dos Mekboyz",
-		"Os mekboyz teleportam uma turba de garotos para o ponto escolhido.", ["squad_boyz"])]),
+		# Rok: asteroide adaptado cheio de garotos (special/orks/rok, tools/dow/rok_mesh.py).
+		barracks=[("drop_pod", 170, "special/orks/rok", "Lançar Rok",
+		"Os Meks puxam do céu um Rok, um asteroide adaptado cheio de garotos: ele cai em chamas no ponto escolhido, esmaga tudo em volta (inclusive garotos, que ninguém liga) e a turba sai pulando de dentro dele.", ["squad_boyz", "squad_shoota"])]),
 	names=dict(hq="Forte da Turba", barracks="Kabana dos Garotos", generator="Reator Ork", armory="Pilha di Armas",
 		stable="Oficina do Mek", banner="Estandarte da WAAAGH!", listening_post="Posto de Vigia Ork", mine="Bombas-Esquilo"),
 	# Só os prédios Ork do usuário (Tripo3D, tools/models/tripo_structures.py):
@@ -1075,7 +1081,7 @@ FACTIONS["tyranids"] = dict(
 # "{phenotype}" na voz: cada soldado sorteia masculino ou feminino.
 VOICES = {
 	"imperial": dict(_="guard_{phenotype}", krieg="krieg", krieg_flamer="krieg", krieg_rider="krieg", ogryn="ogryn", kasrkin="kasrkin",
-		commissar="commissar", sentinel="guard_crew", knight="knight", heavy_knight="knight", vehicles="guard_crew"),
+		commissar="commissar", lord_general="commissar", sentinel="guard_crew", knight="knight", heavy_knight="knight", vehicles="guard_crew"),
 	"marines": dict(_="marine", servo_skull="drone", terminator="marine_elite", captain="marine_elite", dreadnought="dreadnought", predator="marine_crew",
 		chaplain="chaplain", librarian="librarian", sister="sister", seraphim="sister"),
 	"orks": dict(_="ork", grot="grot", nob="ork_boss", meganob="ork_boss", warboss="ork_boss",

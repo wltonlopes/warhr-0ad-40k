@@ -129,6 +129,14 @@ PIECES = {
 	"hive_lamppost": ("Poste de lanternas", "none", {}),
 	"hive_obelisk": ("Obelisco imperial", "box", {}),
 	"hive_marine_statue": ("Estátua do Astartes", "box", {}),
+	# PREDIOS DA HIVECITY.glb (2026-12-21): moradias, retexturizadas
+	# (tools/models/tripo_structures.py, RETEXTURE)
+	"hive_worker_house": ("Casa operária", "box", {}),
+	"hive_hab_block": ("Bloco popular", "box", {}),
+	"hive_tenement": ("Cortiço", "box", {}),
+	"hive_dormitory": ("Dormitório operário", "box", {}),
+	"hive_hab_tower": ("Torre residencial", "box", {}),
+	"hive_stepped_complex": ("Complexo escalonado", "box", {}),
 }
 
 
@@ -154,7 +162,7 @@ def pieces():
 			props = "\n\t\t\t<props>%s\n\t\t\t</props>" % props
 		write("art/actors/props/hive/%s.xml" % name, """<?xml version="1.0" encoding="utf-8"?>
 <!-- %s -->
-<!-- %s: modelo Tripo3D do usuário (kit %s, tools/models/tripo_kits.py). -->
+<!-- %s: modelo Tripo3D do usuário (kit %s, tools/models/%s). -->
 <actor version="1">
 	<castshadow/>
 	<group>
@@ -166,7 +174,7 @@ def pieces():
 	</group>
 	<material>%s</material>
 </actor>
-""" % (MARK, title, e["kit"], e["mesh"], props, textures(e), "no_trans_ao_parallax_spec.xml" if "ao" in e else "default.xml"))
+""" % (MARK, title, e["kit"], "tripo_structures.py" if e["kit"] == "hive_housing" else "tripo_kits.py", e["mesh"], props, textures(e), "no_trans_ao_parallax_spec.xml" if "ao" in e else "default.xml"))
 		if block == "none":
 			obstruction = '  <Obstruction disable=""/>\n'
 		elif block == "box":
@@ -242,9 +250,10 @@ PLAN = {
 	# fachadas ao longo das ruas: [rua ou zona, estilo]
 	"facades": {
 		"gothic": ["hive_townhouse", "hive_townhouse", "hive_chapel_ruin", "hive_kiosk", "hive_wall", "hive_hab_bastion", "hive_cathedral",
-			"hive_tower_block", "hive_planter", "hive_gatepost"],
+			"hive_tower_block", "hive_planter", "hive_gatepost", "hive_worker_house", "hive_worker_house", "hive_hab_block", "hive_tenement",
+			"hive_hab_tower", "hive_stepped_complex", "hive_dormitory"],
 		"industrial": ["hive_pump", "gaia/w40k/imperial_reactor", "gaia/w40k/imperial_generator", "hive_cogitator", "hive_pump", "hive_boxcar",
-			"hive_manufactorum", "hive_warehouse", "hive_tower_block"],
+			"hive_manufactorum", "hive_warehouse", "hive_tower_block", "hive_dormitory", "hive_tenement", "hive_worker_house"],
 		"yard": ["hive_kiosk", "hive_boxcar", "hive_pump", "hive_townhouse", "hive_warehouse", "hive_bastion_deck"],
 		"ruin": ["hive_chapel_ruin", "hive_rubble", "hive_wall", "hive_rubble", "hive_townhouse", "hive_bastion_deck"],
 	},
@@ -254,9 +263,10 @@ PLAN = {
 	"interior": {
 		"cell": 10, "courtyard": 0.4,
 		"gothic": ["hive_townhouse", "hive_townhouse", "hive_chapel_ruin", "hive_wall", "hive_townhouse", "hive_hab_bastion", "hive_cathedral",
-			"hive_tower_block", "hive_bastion_deck"],
+			"hive_tower_block", "hive_bastion_deck", "hive_worker_house", "hive_worker_house", "hive_hab_block", "hive_tenement", "hive_hab_tower",
+			"hive_stepped_complex"],
 		"industrial": ["hive_pump", "gaia/w40k/imperial_reactor", "gaia/w40k/imperial_generator", "hive_townhouse", "hive_wall",
-			"hive_manufactorum", "hive_warehouse", "hive_tower_block"],
+			"hive_manufactorum", "hive_warehouse", "hive_tower_block", "hive_worker_house", "hive_tenement", "hive_dormitory"],
 		"ruin": ["hive_chapel_ruin", "hive_rubble", "hive_wall", "hive_townhouse", "hive_bastion_deck"],
 	},
 	"clutter": {

@@ -56,11 +56,11 @@
   </Population>
   <AirSupportProvider>
     <drop_pod>
-      <Cooldown>160</Cooldown>
-      <Template>special/imperial/drop_pod</Template>
-      <Battalion datatype="tokens">units/orks/squad_boyz</Battalion>
-      <Name>Teleporta dos Mekboyz</Name>
-      <Tooltip>Os mekboyz teleportam uma turba de garotos para o ponto escolhido.</Tooltip>
+      <Cooldown>170</Cooldown>
+      <Template>special/orks/rok</Template>
+      <Battalion datatype="tokens">units/orks/squad_boyz units/orks/squad_shoota</Battalion>
+      <Name>Lançar Rok</Name>
+      <Tooltip>Os Meks puxam do céu um Rok, um asteroide adaptado cheio de garotos: ele cai em chamas no ponto escolhido, esmaga tudo em volta (inclusive garotos, que ninguém liga) e a turba sai pulando de dentro dele.</Tooltip>
     </drop_pod>
   </AirSupportProvider>
   <StatusBars>

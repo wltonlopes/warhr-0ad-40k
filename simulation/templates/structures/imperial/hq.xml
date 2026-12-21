@@ -58,6 +58,7 @@
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/imperial/builder
+      units/imperial/hero_lord_general
     </Entities>
   </Trainer>
   <Population>

@@ -36,8 +36,8 @@ def read_dae(path):
 			out["pos"] = src[vpos][p[:, :, off]]
 		elif sem == "NORMAL":
 			out["nor"] = src[s][p[:, :, off]]
-		elif sem == "TEXCOORD" and i.get("set", "0") == "1":
-			out["uv1"] = src[s][p[:, :, off]][:, :, :2]
+		elif sem == "TEXCOORD":
+			out["uv" + i.get("set", "0")] = src[s][p[:, :, off]][:, :, :2]
 	return out
 
 

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="11.6" depth="13.0"/>
+    <Height>18.0</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Casa operária</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="10.5" depth="11.7"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_worker_house.xml</Actor>
+  </VisualActor>
+</Entity>

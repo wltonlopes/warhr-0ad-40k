@@ -128,6 +128,28 @@ STRUCTURES = {
 	"capillary_tower": ("tyranids", 10.0, 0.3),     # Torre Capilar (defesa)
 	"spore_chimney": ("tyranids", 12.0, 0.3),       # Chaminé de Esporos (posto de escuta)
 	"trygon_warren": ("tyranids", 26.0, 0.4),       # Toca do Trygon (fortaleza)
+	# Hive City, moradias (refs/props/hive/hive_housing/PREDIOS DA HIVECITY.glb,
+	# separado por tools/models/glb_split.py; no GLB, de baixo para cima, a
+	# ordem inversa da prancha). Peças do mapa: art/meshes/props/hive/.
+	"hive_stepped_complex": ("hive", 42.0, 0.3, "props"),   # Complexo Escalonado
+	"hive_hab_tower": ("hive", 26.0, 0.3, "props"),         # Torre Residencial
+	"hive_dormitory": ("hive", 44.0, 0.3, "props"),         # Dormitório Operário
+	"hive_tenement": ("hive", 34.0, 0.3, "props"),          # Cortiço
+	"hive_hab_block": ("hive", 38.0, 0.3, "props"),         # Bloco Popular
+	"hive_worker_house": ("hive", 13.0, 0.2, "props"),      # Casa Operária
+}
+
+# Textura do Tripo inútil (quase toda preta, faixas borradas): UV novo
+# (projeção inteligente) e textura procedural pintada pela posição e pela
+# normal (tools/models/hive_retexture.py). Valor: altura do andar em metros
+# (a grade de janelas segue os andares da prancha do usuário).
+RETEXTURE = {
+	"hive_stepped_complex": 3.3,
+	"hive_hab_tower": 4.6,
+	"hive_dormitory": 4.4,
+	"hive_tenement": 5.6,
+	"hive_hab_block": 4.2,
+	"hive_worker_house": 5.6,
 }
 
 
@@ -292,7 +314,8 @@ def bake_ao(o, size, ao_png, ground=True):
 	scene = bpy.context.scene
 	scene.render.engine = "CYCLES"
 	scene.cycles.device = "CPU"
-	scene.cycles.samples = AO_SAMPLES
+	# 2.80: o bake sai quase uniforme e é refeito pelo mesh_ao (abaixo, em build): poucas amostras
+	scene.cycles.samples = 2 if OLD_BLENDER else AO_SAMPLES
 	if scene.world is None:
 		scene.world = bpy.data.worlds.new("w")
 	scene.world.light_settings.distance = max(2.5, size * 0.12)
@@ -468,6 +491,21 @@ def split_gun(o, frac, part):
 	return [round(c, 3) for c in pivot]
 
 
+def new_uv(o):
+	"""Troca o UV do Tripo por uma projeção inteligente (para a textura nova)."""
+	mesh = o.data
+	while len(mesh.uv_layers) > 1:
+		mesh.uv_layers.remove(mesh.uv_layers[-1])
+	mesh.uv_layers.active = mesh.uv_layers[0]
+	bpy.ops.object.mode_set(mode="EDIT")
+	bpy.ops.mesh.select_all(action="SELECT")
+	if OLD_BLENDER:
+		bpy.ops.uv.smart_project(angle_limit=55, island_margin=0.004, user_area_weight=0.0, stretch_to_bounds=True)
+	else:
+		bpy.ops.uv.smart_project(angle_limit=math.radians(55), island_margin=0.004, area_weight=0.0, scale_to_bounds=True)
+	bpy.ops.object.mode_set(mode="OBJECT")
+
+
 def fix_inside_out(o):
 	"""Malha do avesso (a maior parte da área virada para o centro, como a
 	Colmeia de Ninhada depois do recalc_face_normals): inverte todas as faces. O jogo desenha
@@ -523,6 +561,8 @@ def build(name, folder, part=None):
 	o.name = out
 	shade_hard_surface(o)
 	fix_inside_out(o)  # o recalc_face_normals erra em malhas abertas (Colmeia de Ninhada)
+	if name in RETEXTURE:
+		new_uv(o)
 	# Textura: PNG ao lado das outras do mod; o material aponta para ela.
 	tex_rel = "%s/%s/%s.png" % (cat, civ, tex_name)
 	tex_abs = os.path.join(MOD, "art/textures/skins", tex_rel)
@@ -537,7 +577,8 @@ def build(name, folder, part=None):
 	stem = tex_rel[:-4]
 	maps = {"norm": stem + "_norm.png", "spec": stem + "_spec.png", "ao": "%s/%s/ao/%s.png" % (cat, civ, out)}
 	skins = os.path.join(MOD, "art/textures/skins")
-	surface_maps(tex_abs, os.path.join(skins, maps["norm"]), os.path.join(skins, maps["spec"]))
+	if name not in RETEXTURE:
+		surface_maps(tex_abs, os.path.join(skins, maps["norm"]), os.path.join(skins, maps["spec"]))
 	bake_ao(o, size, os.path.join(skins, maps["ao"]), ground=name not in AIRCRAFT and part != "gun")
 	weighted_normals(o)
 	mesh_rel = "%s/%s/%s.dae" % (cat, civ, out)
@@ -551,14 +592,19 @@ def build(name, folder, part=None):
 		sys.exit("%s: o jogo só aceita um bloco <triangles>" % mesh_abs)
 	if maps and 'set="1"' not in text:
 		sys.exit("%s: o segundo UV (AO) não foi exportado" % mesh_abs)
-	if OLD_BLENDER:
+	sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+	import mesh_ao
+	ao = None
+	if OLD_BLENDER or name in RETEXTURE:
 		# O bake de AO do Cycles 2.80 sai quase uniforme: refaz pelo .dae
 		# (raios contra a malha, tools/models/mesh_ao.py) no mesmo UV.
-		sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-		import mesh_ao
 		ground = name not in AIRCRAFT and part != "gun"
-		write_png(os.path.join(skins, maps["ao"]), np.repeat(
-			mesh_ao.bake(mesh_abs, AO_SIZE, max(2.5, size * 0.12), ground)[..., None], 3, axis=2))
+		ao = mesh_ao.bake(mesh_abs, AO_SIZE, max(2.5, size * 0.12), ground)
+		write_png(os.path.join(skins, maps["ao"]), np.repeat(ao[..., None], 3, axis=2))
+	if name in RETEXTURE:
+		import hive_retexture
+		write_png(tex_abs, hive_retexture.paint(mesh_abs, MAPS_SIZE, RETEXTURE[name], ao))
+		surface_maps(tex_abs, os.path.join(skins, maps["norm"]), os.path.join(skins, maps["spec"]))
 	pts = [v.co for v in o.data.vertices]
 	lo = [round(min(p[i] for p in pts), 3) for i in range(3)]
 	hi = [round(max(p[i] for p in pts), 3) for i in range(3)]
@@ -567,6 +613,8 @@ def build(name, folder, part=None):
 	extra = {"mount": mount} if part == "gun" else {}
 	if cat == "vehicle":
 		extra["props"] = {}
+	if civ == "hive":
+		extra["kit"] = "hive_housing"
 	key = "%s_%s" % (civ, name) + ("_gun" if part == "gun" else "") if cat == "structural" else out
 	return key, {**extra, "mesh": mesh_rel, "texture": tex_rel, "min": lo, "max": hi, "tris": tris, "tris_original": tris, **maps}
 
@@ -576,13 +624,14 @@ def main():
 	if not args:
 		sys.exit(__doc__)
 	work, only = os.path.abspath(args[0]), args[1:] or list(STRUCTURES)
-	report = json.load(open(REPORT, encoding="utf-8"))
 	for arg in only:
 		name, _, part = arg.partition(":")
 		key, entry = build(name, os.path.join(work, name), part or None)
+		# relê na hora de gravar: vários Blenders em paralelo somam no relatório
+		report = json.load(open(REPORT, encoding="utf-8"))
 		report[key] = entry
-	with open(REPORT, "w", encoding="utf-8") as f:
-		json.dump(report, f, indent="\t", sort_keys=True)
+		with open(REPORT, "w", encoding="utf-8") as f:
+			json.dump(report, f, indent="\t", sort_keys=True)
 	print("relatório:", REPORT)
 
 

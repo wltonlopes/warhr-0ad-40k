@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lord General da Guarda Imperial (herói, tools/dow/factions.py): a malha e
+     as animações do Comissário com o sobretudo verde-oliva de Cádia
+     (textura: tools/dow/lord_general_skin.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/imperial_commissar/sword_2h/relax.xml">
+			<mesh>skeletal/imperial/imperial_commissar.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_imperial_power_sword.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/imperial/imperial_lord_general.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/imperial_commissar/sword_2h/ready.xml" name="ready"/>
+		<variant file="biped/rt/imperial_commissar/attack_capture.xml"/>
+		<variant file="biped/rt/imperial_commissar/build.xml"/>
+		<variant file="biped/rt/imperial_commissar/death_infantry.xml"/>
+		<variant file="biped/rt/imperial_commissar/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

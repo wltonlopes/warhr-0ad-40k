@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<!-- Bloco popular: modelo Tripo3D do usuário (kit hive_housing, tools/models/tripo_structures.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/hive/hive_hab_block.dae</mesh>
+			<textures>
+				<texture file="props/hive/hive_hab_block.png" name="baseTex"/>
+				<texture file="props/hive/hive_hab_block_norm.png" name="normTex"/>
+				<texture file="props/hive/hive_hab_block_spec.png" name="specTex"/>
+				<texture file="props/hive/ao/hive_hab_block.png" name="aoTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>no_trans_ao_parallax_spec.xml</material>
+</actor>

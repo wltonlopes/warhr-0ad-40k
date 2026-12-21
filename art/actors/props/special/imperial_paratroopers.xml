@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reforços da Valkyrie (poder "Chamar Reforços" do Lord General): três
+     guardas Cadianos descendo de paraquedas, soltos pela Valkyrie
+     (special/imperial/valkyrie_reinforce). Malha dos velames:
+     tools/dow/paratroop_mesh.py. Ao tocar o chão (fase "landed") o grupo some
+     e o esquadrão de verdade aparece no lugar (ReinforcementDelivery). -->
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant name="Base">
+      <mesh>props/imperial/paratroop_chutes.dae</mesh>
+      <props>
+        <prop actor="units/w40k/imperial/cadian.xml" attachpoint="trooper1"/>
+        <prop actor="units/w40k/imperial/cadian.xml" attachpoint="trooper2"/>
+        <prop actor="units/w40k/imperial/cadian.xml" attachpoint="trooper3"/>
+      </props>
+      <textures>
+        <texture file="props/parachute.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="reentry"/>
+    <variant frequency="0" name="braking"/>
+    <variant frequency="0" name="landed">
+      <props>
+        <prop actor="particle/drop_pod_retro_dust.xml" attachpoint="root"/>
+      </props>
+    </variant>
+  </group>
+  <material>player_trans.xml</material>
+</actor>

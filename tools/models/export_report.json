@@ -2167,6 +2167,26 @@
 		"tris": 2009,
 		"tris_original": 2009
 	},
+	"hive_dormitory": {
+		"ao": "props/hive/ao/hive_dormitory.png",
+		"kit": "hive_housing",
+		"max": [
+			22.0,
+			8.691,
+			13.28
+		],
+		"mesh": "props/hive/hive_dormitory.dae",
+		"min": [
+			-22.0,
+			-8.691,
+			-0.3
+		],
+		"norm": "props/hive/hive_dormitory_norm.png",
+		"spec": "props/hive/hive_dormitory_spec.png",
+		"texture": "props/hive/hive_dormitory.png",
+		"tris": 1507,
+		"tris_original": 1507
+	},
 	"hive_flatcar": {
 		"ao": "props/hive/ao/hive_flatcar.png",
 		"kit": "hivecity_props",
@@ -2246,6 +2266,46 @@
 		"texture": "props/hive/hive_structures.png",
 		"tris": 10559,
 		"tris_original": 10559
+	},
+	"hive_hab_block": {
+		"ao": "props/hive/ao/hive_hab_block.png",
+		"kit": "hive_housing",
+		"max": [
+			19.0,
+			9.579,
+			21.056
+		],
+		"mesh": "props/hive/hive_hab_block.dae",
+		"min": [
+			-19.0,
+			-9.579,
+			-0.3
+		],
+		"norm": "props/hive/hive_hab_block_norm.png",
+		"spec": "props/hive/hive_hab_block_spec.png",
+		"texture": "props/hive/hive_hab_block.png",
+		"tris": 3110,
+		"tris_original": 3110
+	},
+	"hive_hab_tower": {
+		"ao": "props/hive/ao/hive_hab_tower.png",
+		"kit": "hive_housing",
+		"max": [
+			13.0,
+			11.05,
+			44.333
+		],
+		"mesh": "props/hive/hive_hab_tower.dae",
+		"min": [
+			-13.0,
+			-11.05,
+			-0.3
+		],
+		"norm": "props/hive/hive_hab_tower_norm.png",
+		"spec": "props/hive/hive_hab_tower_spec.png",
+		"texture": "props/hive/hive_hab_tower.png",
+		"tris": 3344,
+		"tris_original": 3344
 	},
 	"hive_kiosk": {
 		"ao": "props/hive/ao/hive_kiosk.png",
@@ -2507,6 +2567,26 @@
 		"tris": 517,
 		"tris_original": 517
 	},
+	"hive_stepped_complex": {
+		"ao": "props/hive/ao/hive_stepped_complex.png",
+		"kit": "hive_housing",
+		"max": [
+			21.0,
+			9.683,
+			21.58
+		],
+		"mesh": "props/hive/hive_stepped_complex.dae",
+		"min": [
+			-21.0,
+			-9.683,
+			-0.3
+		],
+		"norm": "props/hive/hive_stepped_complex_norm.png",
+		"spec": "props/hive/hive_stepped_complex_spec.png",
+		"texture": "props/hive/hive_stepped_complex.png",
+		"tris": 6208,
+		"tris_original": 6208
+	},
 	"hive_streetlamp": {
 		"ao": "props/hive/ao/hive_streetlamp.png",
 		"kit": "industrial_props",
@@ -2526,6 +2606,26 @@
 		"texture": "props/hive/industrial_props.png",
 		"tris": 2989,
 		"tris_original": 2989
+	},
+	"hive_tenement": {
+		"ao": "props/hive/ao/hive_tenement.png",
+		"kit": "hive_housing",
+		"max": [
+			17.0,
+			9.797,
+			22.175
+		],
+		"mesh": "props/hive/hive_tenement.dae",
+		"min": [
+			-17.0,
+			-9.797,
+			-0.3
+		],
+		"norm": "props/hive/hive_tenement_norm.png",
+		"spec": "props/hive/hive_tenement_spec.png",
+		"texture": "props/hive/hive_tenement.png",
+		"tris": 1687,
+		"tris_original": 1687
 	},
 	"hive_tower_block": {
 		"ao": "props/hive/ao/hive_tower_block.png",
@@ -2606,6 +2706,26 @@
 		"texture": "props/hive/hive_structures.png",
 		"tris": 7597,
 		"tris_original": 7597
+	},
+	"hive_worker_house": {
+		"ao": "props/hive/ao/hive_worker_house.png",
+		"kit": "hive_housing",
+		"max": [
+			5.816,
+			6.5,
+			17.818
+		],
+		"mesh": "props/hive/hive_worker_house.dae",
+		"min": [
+			-5.816,
+			-6.5,
+			-0.2
+		],
+		"norm": "props/hive/hive_worker_house_norm.png",
+		"spec": "props/hive/hive_worker_house_spec.png",
+		"texture": "props/hive/hive_worker_house.png",
+		"tris": 747,
+		"tris_original": 747
 	},
 	"imperial_arsenal": {
 		"max": [

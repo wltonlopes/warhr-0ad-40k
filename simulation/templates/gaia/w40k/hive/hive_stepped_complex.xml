@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="42.0" depth="19.4"/>
+    <Height>21.9</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Complexo escalonado</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="37.8" depth="17.4"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_stepped_complex.xml</Actor>
+  </VisualActor>
+</Entity>

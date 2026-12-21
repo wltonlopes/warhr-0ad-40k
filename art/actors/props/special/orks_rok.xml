@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rok Ork (poder "Lançar Rok" da caserna dos Orks): asteroide adaptado,
+     cheio de garotos, que cai em chamas e fica cravado no chão. Malha e
+     textura: tools/dow/rok_mesh.py. O ReinforcementDelivery troca a variante
+     do grupo de fases: reentry e braking (no ar, pegando fogo), landed
+     (cravado, soltando fumaça). -->
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant name="Base">
+      <mesh>props/orks/rok.dae</mesh>
+      <textures>
+        <texture file="props/orks/rok.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="reentry">
+      <props>
+        <prop actor="particle/drop_pod_reentry_plasma.xml" attachpoint="root"/>
+        <prop actor="particle/drop_pod_reentry_trail.xml" attachpoint="root"/>
+        <prop actor="particle/drop_pod_reentry_smoke.xml" attachpoint="root"/>
+        <prop actor="particle/flame_large.xml" attachpoint="root"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="braking">
+      <props>
+        <prop actor="particle/drop_pod_reentry_trail.xml" attachpoint="root"/>
+        <prop actor="particle/drop_pod_reentry_smoke.xml" attachpoint="root"/>
+        <prop actor="particle/flame_large.xml" attachpoint="root"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="landed">
+      <props>
+        <prop actor="particle/drop_pod_landed_smoke.xml" attachpoint="root"/>
+      </props>
+    </variant>
+  </group>
+  <material>player_trans.xml</material>
+</actor>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_hive.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="44.0" depth="17.4"/>
+    <Height>13.6</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Dormitório operário</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="96" g="92" b="86"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="39.6" depth="15.6"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/hive/hive_dormitory.xml</Actor>
+  </VisualActor>
+</Entity>

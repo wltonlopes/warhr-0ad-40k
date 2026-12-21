@@ -264,7 +264,14 @@
 			"hive_cathedral",
 			"hive_tower_block",
 			"hive_planter",
-			"hive_gatepost"
+			"hive_gatepost",
+			"hive_worker_house",
+			"hive_worker_house",
+			"hive_hab_block",
+			"hive_tenement",
+			"hive_hab_tower",
+			"hive_stepped_complex",
+			"hive_dormitory"
 		],
 		"industrial": [
 			"hive_pump",
@@ -275,7 +282,10 @@
 			"hive_boxcar",
 			"hive_manufactorum",
 			"hive_warehouse",
-			"hive_tower_block"
+			"hive_tower_block",
+			"hive_dormitory",
+			"hive_tenement",
+			"hive_worker_house"
 		],
 		"yard": [
 			"hive_kiosk",
@@ -328,7 +338,13 @@
 			"hive_hab_bastion",
 			"hive_cathedral",
 			"hive_tower_block",
-			"hive_bastion_deck"
+			"hive_bastion_deck",
+			"hive_worker_house",
+			"hive_worker_house",
+			"hive_hab_block",
+			"hive_tenement",
+			"hive_hab_tower",
+			"hive_stepped_complex"
 		],
 		"industrial": [
 			"hive_pump",
@@ -338,7 +354,10 @@
 			"hive_wall",
 			"hive_manufactorum",
 			"hive_warehouse",
-			"hive_tower_block"
+			"hive_tower_block",
+			"hive_worker_house",
+			"hive_tenement",
+			"hive_dormitory"
 		],
 		"ruin": [
 			"hive_chapel_ruin",
@@ -425,6 +444,10 @@
 			2.8,
 			1.78
 		],
+		"gaia/w40k/hive/hive_dormitory": [
+			44.0,
+			17.38
+		],
 		"gaia/w40k/hive/hive_flatcar": [
 			8.78,
 			10.0
@@ -440,6 +463,14 @@
 		"gaia/w40k/hive/hive_hab_bastion": [
 			40.59,
 			38.55
+		],
+		"gaia/w40k/hive/hive_hab_block": [
+			38.0,
+			19.16
+		],
+		"gaia/w40k/hive/hive_hab_tower": [
+			26.0,
+			22.1
 		],
 		"gaia/w40k/hive/hive_kiosk": [
 			7.5,
@@ -493,9 +524,17 @@
 			8.08,
 			7.07
 		],
+		"gaia/w40k/hive/hive_stepped_complex": [
+			42.0,
+			19.37
+		],
 		"gaia/w40k/hive/hive_streetlamp": [
 			4.71,
 			2.23
+		],
+		"gaia/w40k/hive/hive_tenement": [
+			34.0,
+			19.59
 		],
 		"gaia/w40k/hive/hive_tower_block": [
 			29.2,
@@ -512,6 +551,10 @@
 		"gaia/w40k/hive/hive_warehouse": [
 			38.0,
 			30.02
+		],
+		"gaia/w40k/hive/hive_worker_house": [
+			11.63,
+			13.0
 		]
 	},
 	"prefix": "gaia/w40k/hive/",

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rok Ork (poder "Lançar Rok" da caserna dos Orks, missão drop_pod;
+     tools/dow/factions.py): o asteroide cai de bico sem frear, esmaga tudo
+     em volta (inclusive garotos, os Orks não ligam), fica cravado no chão e
+     os garotos saem pulando de dentro dele. -->
+<Entity parent="special/drop_pod">
+  <Identity>
+    <Civ>orks</Civ>
+    <GenericName>Rok</GenericName>
+  </Identity>
+  <ReinforcementDelivery>
+    <DeployTime>2</DeployTime>
+    <LingerTime>40</LingerTime>
+    <ExitDistance>13</ExitDistance>
+    <Descent>
+      <StartHeight>420</StartHeight>
+      <FallSpeed>150</FallSpeed>
+      <BrakeHeight>0</BrakeHeight>
+      <BrakeSpeed>150</BrakeSpeed>
+    </Descent>
+    <Impact>
+      <Damage replace="">
+        <Crush>180</Crush>
+        <Hack>30</Hack>
+        <Fire>30</Fire>
+      </Damage>
+      <Radius>20</Radius>
+      <FriendlyFire>true</FriendlyFire>
+      <ImpactActorName>props/units/explosions/large_explosion.xml</ImpactActorName>
+      <ImpactAnimationLifetime>4</ImpactAnimationLifetime>
+    </Impact>
+  </ReinforcementDelivery>
+  <Vision>
+    <Range>40</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>props/special/orks_rok.xml</Actor>
+  </VisualActor>
+</Entity>

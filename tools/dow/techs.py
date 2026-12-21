@@ -213,7 +213,7 @@ IMPERIAL = [
 	T("ig_flak_armour", "Flak Armour", 4, "armory", 1, "Standard-issue flak vests and helmets.",
 		[(INF, "armor:Pierce", 1), (INF, "armor:Hack", 1)]),
 	T("ig_recon", "Recon Equipment", 5, "armory", 1, "Magnoculars and scouting gear for every squad.", [(INF, "vision", 1.25)]),
-	T("ig_vox", "Vox Systems", 6, "hq", 1, "Vox-casters link every squad to command.", [(INF + " " + VEH, "vision", 1.1), (INF, "capture", 1.15)]),
+	T("ig_vox", "Vox Systems", 6, "hq", 1, "Vox-casters link every squad to command. The Lord General gains his Vox Operator: Call Reinforcements (a Valkyrie drops a squad by parachute).", [(INF + " " + VEH, "vision", 1.1), (INF, "capture", 1.15)]),
 	T("ig_command_post", "Command Post (C2)", 7, "hq", 2, "A fortified command centre to coordinate the regiment.",
 		[("DowHq", "hp", 1.25), ("DowHq", "pop", 10)]),
 	T("ig_tactical_planning", "Tactical Planning", 8, "hq", 3, "Officers plan firing lanes and fields of fire.",
