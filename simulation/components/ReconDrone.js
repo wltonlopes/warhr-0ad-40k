@@ -115,7 +115,7 @@ ReconDrone.prototype.StartMission = function(missionId, provider, target, direct
 	let outbound = AirSupport.IsInsideMap(orbitEnd, margin) ? AirSupport.DistanceToMapEdge(orbitEnd, exitDirection, margin) : 0;
 
 	// Volta à base: decola do prédio e volta para ele.
-	const cmpBase = this.template.ReturnToBase !== undefined && Engine.QueryInterface(provider, IID_Position);
+	const cmpBase = "ReturnToBase" in this.template && Engine.QueryInterface(provider, IID_Position);
 	this.base = cmpBase && cmpBase.IsInWorld() ? cmpBase.GetPosition2D() : null;
 	let entry;
 	let inDir = dir;

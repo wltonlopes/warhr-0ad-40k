@@ -989,7 +989,8 @@ function()
 BattalionLeader.prototype.IsReinforceAnywhere =
 function()
 {
-	return this.template.ReinforceAnywhere !== undefined;
+	// Tag vazia no template chega como undefined: vale a presença da chave.
+	return "ReinforceAnywhere" in this.template;
 };
 
 /** Soldados na fila de treino do próprio esquadrão, por template. */
@@ -1030,6 +1031,58 @@ function(template)
 		total += queued[name];
 	ofType += queued[template] || 0;
 	return ofType < slot.count && total < this.GetMemberCapacity();
+};
+
+/** Vagas do esquadrão para a interface, por template (contando a fila). */
+BattalionLeader.prototype.GetReinforcementStatus =
+function()
+{
+	if (!this.IsReinforceAnywhere())
+		return undefined;
+	const cmpTemplateManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager);
+	const counts = this.GetQueuedMemberCounts();
+	for (const ent of this.GetAliveMembers())
+	{
+		const name = cmpTemplateManager.GetCurrentTemplateName(ent);
+		counts[name] = (counts[name] || 0) + 1;
+	}
+	const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
+	const capacity = this.GetMemberCapacity();
+	const slots = {};
+	for (const member of this.memberTemplates)
+	{
+		const count = counts[member.template] || 0;
+		slots[member.template] = { "count": count, "max": member.count, "room": count < member.count && total < capacity };
+	}
+	return { "total": total, "capacity": capacity, "slots": slots };
+};
+
+/** Por que o reforço não pode ser comprado agora (texto), ou undefined se pode. */
+BattalionLeader.prototype.GetReinforcementProblem =
+function(template)
+{
+	this.CleanupMembers();
+	if (this.IsReinforceAnywhere())
+	{
+		const status = this.GetReinforcementStatus();
+		const slot = status.slots[template];
+		if (!slot)
+			return "Este esquadr\u00e3o n\u00e3o aceita esse soldado.";
+		if (slot.room)
+			return undefined;
+		// O líder também conta: é o que o jogador vê em campo.
+		if (status.total >= status.capacity)
+			return "Esquadr\u00e3o completo: " + (status.total + 1) + " de " + (status.capacity + 1) + " soldados, contando a fila.";
+		return "As vagas desse tipo de soldado est\u00e3o cheias (" + slot.count + " de " + slot.max + ").";
+	}
+	if (this.pendingReinforcement)
+		return "J\u00e1 h\u00e1 um refor\u00e7o a caminho deste esquadr\u00e3o.";
+	if (!this.IsNearReinforcementPoint())
+		return "O esquadr\u00e3o est\u00e1 longe de um ponto de refor\u00e7o (quartel-general, caserna ou ponto estrat\u00e9gico).";
+	const missing = this.GetMissingMemberTemplate();
+	if (!missing)
+		return "O esquadr\u00e3o est\u00e1 completo.";
+	return missing == template ? undefined : "O esquadr\u00e3o precisa repor outro tipo de soldado primeiro.";
 };
 
 /** Soldado que voltou à vida (Reanimação Necron) retoma a vaga no esquadrão. */

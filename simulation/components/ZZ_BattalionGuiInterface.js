@@ -37,6 +37,7 @@
 				"leader": ent,
 				"members": cmpLeader.GetBattalionEntities(),
 				"pending": cmpLeader.pendingReinforcement,
+				"reinforcement": cmpLeader.GetReinforcementStatus(),
 				"nearReinforcementPoint": cmpLeader.IsNearReinforcementPoint(),
 				"xp": cmpLeader.GetCurrentXp(),
 				"requiredXp": cmpLeader.GetRequiredXp()

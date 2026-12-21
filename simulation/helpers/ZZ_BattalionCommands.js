@@ -5,14 +5,40 @@
 	g_Commands.train = function(player, cmd, data)
 	{
 		const ordinaryEntities = [];
+		const isAI = data.cmpPlayer.IsAI();
+		// Clique com Shift: vários reforços de uma vez, até encher.
+		const count = isAI || !Number.isInteger(cmd.count) ? 1 : cmd.count;
+		let accepted = false;
+		let problem;
 		for (const ent of data.entities)
 		{
 			const cmpLeader = Engine.QueryInterface(ent, IID_BattalionLeader);
-			if (cmpLeader)
-				cmpLeader.QueueReinforcement(cmd.template);
-			else
+			if (!cmpLeader)
+			{
 				ordinaryEntities.push(ent);
+				continue;
+			}
+			for (let i = 0; i < count; ++i)
+			{
+				const refusal = cmpLeader.GetReinforcementProblem(cmd.template);
+				if (refusal)
+				{
+					problem = refusal;
+					break;
+				}
+				// Vaga existe: outras recusas (recursos, fila cheia) já avisam o jogador.
+				accepted = true;
+				if (!cmpLeader.QueueReinforcement(cmd.template))
+					break;
+			}
 		}
+
+		// Nenhum esquadrão pôde aceitar o reforço: diz o motivo.
+		if (problem && !accepted && !isAI)
+			Engine.QueryInterface(SYSTEM_ENTITY, IID_GuiInterface).AddTimeNotification({
+				"players": [player],
+				"message": problem
+			}, 5000);
 
 		if (ordinaryEntities.length)
 		{

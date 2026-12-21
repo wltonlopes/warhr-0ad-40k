@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- warhr: avisos (tempestades, ataques especiais, recursos insuficientes, esquadrão
+     cheio) logo abaixo do emblema da facção, cuja flâmula desce até y = 134. O texto
+     cresce para baixo; altura e fundo em gui/session/zz_notices.js. -->
+<object name="notificationPanel" type="image" sprite="color:0 0 0 150" size="50%-240 142 50%+240 182" ghost="true" hidden="true" z="45">
+	<object name="notificationText" type="text" size="8 4 100%-8 100%-4" font="sans-bold-stroke-16" textcolor="255 236 200" text_align="center" text_valign="top" ghost="true"/>
+</object>

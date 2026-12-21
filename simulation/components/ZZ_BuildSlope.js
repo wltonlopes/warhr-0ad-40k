@@ -64,7 +64,7 @@
 		if (!ground || ground.drop <= this.MaxGroundDrop(ground.size))
 			return result;
 		result.success = false;
-		result.message = markForTranslation("%(name)s não pode ser construído em terreno tão inclinado");
+		result.message = markForTranslation("%(name)s n\u00e3o pode ser constru\u00eddo em terreno t\u00e3o inclinado");
 		return result;
 	};
 }
