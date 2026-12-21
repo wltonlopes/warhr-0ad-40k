@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Colmeia de Ninhada (barracks) -->
+<Entity parent="structures/rome/barracks">
+  <Cost>
+    <BuildTime>45</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="31.0" depth="21.7"/>
+    <Height>8.9</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="29.0" depth="19.7"/>
+  </Obstruction>
+  <Health>
+    <Max>2500</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.5</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>tyranids</Civ>
+    <GenericName>Colmeia de Ninhada</GenericName>
+    <SpecificName>Tirânidas</SpecificName>
+    <Tooltip>Colmeia de Ninhada: choca as ninhadas de Termagantes, Hormagantes e os Genestealers. Abre a Emboscada da Colmeia.</Tooltip>
+    <Icon>structures/tyranids/tyranids_gaunt_hive.png</Icon>
+    <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/tyranids/squad_termagants
+      units/tyranids/squad_hormagaunts
+      units/tyranids/squad_genestealers
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <AirSupportProvider>
+    <tunnel>
+      <Cooldown>140</Cooldown>
+      <Template>special/dow/trygon_exit</Template>
+      <Battalion datatype="tokens">units/tyranids/squad_hormagaunts units/tyranids/squad_genestealers</Battalion>
+      <MinDistanceFromEnemyStructures>40</MinDistanceFromEnemyStructures>
+      <Name>Emboscada da Colmeia</Name>
+      <Tooltip>Um túnel de Trygon se abre no ponto escolhido e dele brota uma ninhada.</Tooltip>
+    </tunnel>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>11.9</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/tyranids/barracks.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
+  </VisualActor>
+</Entity>

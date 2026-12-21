@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Raveners -->
+<Entity parent="dow_squad|units/tyranids/ravener">
+  <Cost>
+    <Population>4</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>260</requisition>
+      <energy>180</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>9.0</Spacing>
+    <MemberTemplates>units/tyranids/member_ravener:2</MemberTemplates>
+    <InitialMembers>1</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/tyranids/member_ravener</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Raveners</GenericName>
+    <SpecificName>Tirânidas</SpecificName>
+    <Tooltip>Serpentes de assalto que surgem do chão no meio do inimigo. Cresce até três. Começa com 2, cresce até 3: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>w40k/tyranids/r1c1.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

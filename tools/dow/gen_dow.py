@@ -240,7 +240,10 @@ CREATURES = {"squigoth", "void_dragon", "daemon_prince", "bloodthirster", "avata
 
 
 # Footprint (largura, profundidade, altura) das bestas Kroot e do Sentinela no dobro do tamanho.
-BIG_FOOTPRINT = {"krootox": (6.0, 8.5, 7.6), "knarloc": (4.5, 11.0, 6.0), "sentinel": (6.0, 7.0, 15.0)}
+BIG_FOOTPRINT = {"krootox": (6.0, 8.5, 7.6), "knarloc": (4.5, 11.0, 6.0), "sentinel": (6.0, 7.0, 15.0),
+	# Tirânidas no dobro do tamanho (chave "civ:unidade": "warrior" existe em outras civs)
+	"tyranids:termagant": (3.0, 4.5, 3.6), "tyranids:hormagaunt": (3.8, 4.5, 3.8), "tyranids:genestealer": (4.2, 3.8, 4.4),
+	"tyranids:warrior": (5.5, 5.0, 7.2), "tyranids:ravener": (5.0, 4.5, 6.4), "tyranids:prime": (6.5, 6.0, 8.8)}
 
 
 def unit_template(civ, key, u, f, role="soldier"):
@@ -306,8 +309,9 @@ def unit_template(civ, key, u, f, role="soldier"):
 		# Atira correndo até o corpo a corpo (simulation/components/ChargeFire.js).
 		out += "  <ChargeFire>\n    <RepeatTime>%d</RepeatTime>\n    <MinRange>%s</MinRange>\n  </ChargeFire>\n" % u["charge"]
 	out += "  <Vision>\n    <Range>%d</Range>\n  </Vision>\n" % (u["vision"] + (20 if kind != "infantry" else 0))
-	if key in BIG_FOOTPRINT:  # bestas grandes: anel de seleção do tamanho do modelo
-		out += '  <Footprint replace="">\n    <Square width="%.1f" depth="%.1f"/>\n    <Height>%.1f</Height>\n  </Footprint>\n' % BIG_FOOTPRINT[key]
+	big = BIG_FOOTPRINT.get("%s:%s" % (civ, key)) or BIG_FOOTPRINT.get(key)
+	if big:  # bestas grandes: anel de seleção do tamanho do modelo
+		out += '  <Footprint replace="">\n    <Square width="%.1f" depth="%.1f"/>\n    <Height>%.1f</Height>\n  </Footprint>\n' % big
 	if role == "builder":
 		out += '  <ResourceGatherer disable=""/>\n'
 	if u.get("heal"):
@@ -880,6 +884,7 @@ TURRETS = {
 	"imperial": ("bolt", "bolt", "las_heavy", "lasgun"), "marines": ("bolt", "bolt", "rocket", "cannon"), "orks": ("heavy", "bolt", "rocket", "cannon"),
 	"eldar": ("rifle", "splinter", "pulse_heavy", "pulse"), "dark_eldar": ("rifle", "splinter", "pulse_heavy", "rail"),
 	"chaos": ("bolt", "bolt", "rocket", "cannon"), "necron": ("gauss", "gauss", "gauss", "gauss"), "tau": ("pulse", "pulse", "pulse_heavy", "rail"),
+	"tyranids": ("rifle", "splinter", "rifle", "splinter"),
 }
 
 PARENTS = dict(hq="structures/rome/civil_centre", barracks="structures/rome/barracks", generator="structures/rome/field",
@@ -1215,7 +1220,8 @@ def specials():
 		for args in table.get("specials", []):
 			G["special"](civ, *args)
 	for name, actor, label in (("webway_exit", "structures/eldar/outpost.xml", "Portal da Teia"),
-			("warp_rift", "structures/chaos/warp_gate.xml", "Fenda Disforme")):
+			("warp_rift", "structures/chaos/warp_gate.xml", "Fenda Disforme"),
+			("trygon_exit", "structures/dow/tyranids/fortress.xml", "Túnel do Trygon")):
 		write("simulation/templates/special/dow/%s.xml" % name, XML + HEADER + '''<Entity parent="special/tunnel_exit">
   <Identity>
     <GenericName>%s</GenericName>

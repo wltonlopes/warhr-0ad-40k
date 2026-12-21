@@ -116,6 +116,18 @@ STRUCTURES = {
 	"dl_leman_russ": ("imperial", 15.0, 0.0, "vehicle", "leman_russ"),            # Leman Russ (carro de combate)
 	"dl_basilisk": ("imperial", 15.5, 0.0, "vehicle", "basilisk"),                # Basilisk (artilharia Earthshaker)
 	"dl_thunderbolt": ("imperial", 16.0, 0.0, "vehicle", "thunderbolt"),          # Thunderbolt (caça)
+	# Tirânidas: dois GLBs com cinco prédios cada (refs/structures/tyranids/
+	# TYRANID_01.glb e TYRANID_02.glb, separados por tools/models/glb_split.py).
+	"hive_spire": ("tyranids", 36.0, 0.5),          # Agulha da Colmeia (QG)
+	"gaunt_hive": ("tyranids", 30.0, 0.4),          # Colmeia de Ninhada Gaunt (caserna)
+	"reclamation_pool": ("tyranids", 17.0, 0.3),    # Poço de Reclamação (gerador)
+	"magma_vent": ("tyranids", 18.0, 0.3),          # Fenda de Magma (termogerador)
+	"brood_womb": ("tyranids", 26.0, 0.4),          # Útero de Xenótipos (armaria / pesquisa)
+	"carnifex_chamber": ("tyranids", 30.0, 0.4),    # Câmara dos Carnifex (monstros)
+	"brood_spire": ("tyranids", 20.0, 0.3),         # Agulha Tyranicus (estrutura de nível)
+	"capillary_tower": ("tyranids", 10.0, 0.3),     # Torre Capilar (defesa)
+	"spore_chimney": ("tyranids", 12.0, 0.3),       # Chaminé de Esporos (posto de escuta)
+	"trygon_warren": ("tyranids", 26.0, 0.4),       # Toca do Trygon (fortaleza)
 }
 
 
@@ -456,6 +468,23 @@ def split_gun(o, frac, part):
 	return [round(c, 3) for c in pivot]
 
 
+def fix_inside_out(o):
+	"""Malha do avesso (a maior parte da área virada para o centro, como a
+	Colmeia de Ninhada depois do recalc_face_normals): inverte todas as faces. O jogo desenha
+	só a frente, então do avesso o prédio aparece oco/transparente."""
+	cen = Vector([sum(v.co[k] for v in o.data.vertices) / len(o.data.vertices) for k in range(3)])
+	out = total = 0.0
+	for p in o.data.polygons:
+		total += p.area
+		if p.normal.dot(p.center - cen) > 0:
+			out += p.area
+	if total and out / total < 0.4:
+		for p in o.data.polygons:
+			p.flip()
+		o.data.update()
+		print("  malha do avesso (%.0f%% da área para fora): faces invertidas" % (100 * out / total), flush=True)
+
+
 def build(name, folder, part=None):
 	entry = STRUCTURES[name]
 	civ, size, sink = entry[:3]
@@ -493,6 +522,7 @@ def build(name, folder, part=None):
 		out += suffix
 	o.name = out
 	shade_hard_surface(o)
+	fix_inside_out(o)  # o recalc_face_normals erra em malhas abertas (Colmeia de Ninhada)
 	# Textura: PNG ao lado das outras do mod; o material aponta para ela.
 	tex_rel = "%s/%s/%s.png" % (cat, civ, tex_name)
 	tex_abs = os.path.join(MOD, "art/textures/skins", tex_rel)

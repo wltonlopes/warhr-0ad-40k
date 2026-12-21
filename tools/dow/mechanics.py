@@ -175,6 +175,10 @@ UNIT = {
 		"devilfish": [drones("units/tau/gun_drone", 1, 2)],
 		"harbinger": [drones("units/tau/gun_drone", 2, 4)],
 	},
+	# Tirânidas: Genestealers e Raveners se escondem; os Guerreiros sinápticos farejam.
+	"tyranids": {
+		"genestealer": [INFILTRATE], "ravener": [INFILTRATE], "warrior": [detector(40)], "hero_prime": [detector(40)],
+	},
 }
 
 AIR_DEFENSE = """  <AirDefense>
@@ -197,7 +201,7 @@ AIR_DEFENSE = """  <AirDefense>
 STRUCT_DETECTOR = {"hq": 60, "turret": 45, "banner": 40, "listening_post": 50}
 HERO_DETECTOR = 40
 
-STRUCT = {fam: "turret" for fam in ("imperial", "marines", "eldar", "dark_eldar", "chaos", "necron", "tau")}
+STRUCT = {fam: "turret" for fam in ("imperial", "marines", "eldar", "dark_eldar", "chaos", "necron", "tau", "tyranids")}
 STRUCT["orks"] = "banner"
 
 AIR_DEFENSE_NOTE = " Defesa antiaérea: pode abater bombardeiros e projéteis de bombardeio orbital inimigos num raio de 90 m."

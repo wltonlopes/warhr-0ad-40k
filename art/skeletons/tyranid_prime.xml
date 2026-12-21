@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tyranid_prime). -->
+<skeletons>
+  <standard_skeleton title="tyranid_prime" id="tyranid_prime">
+    <bone name="tyranid_prime_root">
+      <bone name="tyranid_prime_body">
+        <bone name="tyranid_prime_head">
+        </bone>
+        <bone name="tyranid_prime_tail1">
+          <bone name="tyranid_prime_tail2">
+          </bone>
+        </bone>
+        <bone name="tyranid_prime_thigh_R">
+          <bone name="tyranid_prime_shin_R">
+          </bone>
+        </bone>
+        <bone name="tyranid_prime_arm_R">
+        </bone>
+        <bone name="tyranid_prime_thigh_L">
+          <bone name="tyranid_prime_shin_L">
+          </bone>
+        </bone>
+        <bone name="tyranid_prime_arm_L">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tyranid_prime" target="tyranid_prime">
+    <identifier>
+      <root>tyranid_prime_root</root>
+    </identifier>
+    <bone name="tyranid_prime_root">
+      <target>tyranid_prime_root</target>
+      <bone name="tyranid_prime_body">
+        <target>tyranid_prime_body</target>
+        <bone name="tyranid_prime_head">
+          <target>tyranid_prime_head</target>
+        </bone>
+        <bone name="tyranid_prime_tail1">
+          <target>tyranid_prime_tail1</target>
+          <bone name="tyranid_prime_tail2">
+            <target>tyranid_prime_tail2</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_prime_thigh_R">
+          <target>tyranid_prime_thigh_R</target>
+          <bone name="tyranid_prime_shin_R">
+            <target>tyranid_prime_shin_R</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_prime_arm_R">
+          <target>tyranid_prime_arm_R</target>
+        </bone>
+        <bone name="tyranid_prime_thigh_L">
+          <target>tyranid_prime_thigh_L</target>
+          <bone name="tyranid_prime_shin_L">
+            <target>tyranid_prime_shin_L</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_prime_arm_L">
+          <target>tyranid_prime_arm_L</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

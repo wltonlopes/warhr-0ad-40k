@@ -1,0 +1,111 @@
+{
+	"Code": "tyranids",
+	"Culture": "w40k",
+	"Name": "Tirânidas",
+	"Region": "Xenos",
+	"Emblem": "session/portraits/emblems/emblem_tyranids.png",
+	"History": "A Grande Devoradora: frotas-colmeia vindas de fora da galáxia, ligadas pela Mente de Colmeia. Ninhadas sem fim avançam sob a sombra disforme, e as estruturas brotam da biomassa como órgãos vivos.",
+	"Music": [
+		{
+			"File": "w40k/Rites.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Crypto.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Mechanolith.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Lightless_Dawn.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Black_Vortex.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "Mente de Colmeia",
+			"History": "",
+			"Description": "Ninhadas baratas e numerosas, pagas em Requisição e biomassa (Energia); os Guerreiros sinápticos farejam os infiltrados."
+		},
+		{
+			"Name": "Biomassa",
+			"History": "",
+			"Description": "As estruturas brotam sozinhas da terra (devagar); o Gaunt Operário as faz crescer mais rápido."
+		},
+		{
+			"Name": "Corpos Vivos",
+			"History": "",
+			"Description": "Os Guerreiros e o Primo regeneram a carne ferida."
+		}
+	],
+	"WallSets": [],
+	"StartEntities": [
+		{
+			"Template": "structures/tyranids/hq"
+		},
+		{
+			"Template": "units/tyranids/builder"
+		},
+		{
+			"Template": "units/tyranids/squad_termagants"
+		}
+	],
+	"AINames": [
+		"Frota-Colmeia Leviatã",
+		"Frota-Colmeia Kraken",
+		"Frota-Colmeia Behemoth",
+		"Frota-Colmeia Gorgon",
+		"Frota-Colmeia Jormungandr"
+	],
+	"SkirmishReplacements": {
+		"skirmish/structures/default_civil_centre": "structures/tyranids/hq",
+		"skirmish/units/default_support_female_citizen": "units/tyranids/builder",
+		"skirmish/units/default_support_civilian": "",
+		"skirmish/units/default_infantry_melee_b": "units/tyranids/squad_termagants",
+		"skirmish/units/default_infantry_ranged_b": "",
+		"skirmish/units/default_cavalry": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/structures/default_house_10": "",
+		"skirmish/structures/default_house_5": "",
+		"skirmish/structures/default_corral": "",
+		"skirmish/structures/default_fortress": "",
+		"skirmish/structures/default_market": "",
+		"skirmish/structures/default_temple": "",
+		"skirmish/structures/default_wall_gate": "",
+		"skirmish/structures/default_wall_long": "",
+		"skirmish/structures/default_wall_medium": "",
+		"skirmish/structures/default_wall_short": "",
+		"skirmish/structures/default_wall_tower": "",
+		"skirmish/structures/default_wonder": "",
+		"skirmish/structures/default_farmstead": "",
+		"skirmish/structures/default_storehouse": "",
+		"skirmish/structures/default_dock": "",
+		"skirmish/structures/default_barracks": "structures/tyranids/barracks",
+		"skirmish/structures/default_field": "structures/tyranids/generator",
+		"skirmish/structures/default_forge": "structures/tyranids/armory",
+		"skirmish/structures/default_stable": "structures/tyranids/stable",
+		"skirmish/structures/default_arsenal": "structures/tyranids/arsenal",
+		"skirmish/structures/default_range": "",
+		"skirmish/structures/default_sentry_tower": "structures/tyranids/turret",
+		"skirmish/structures/default_defense_tower": "structures/tyranids/turret",
+		"skirmish/structures/default_outpost": "",
+		"skirmish/units/special_starting_unit": ""
+	},
+	"SelectableInGameSetup": true
+}

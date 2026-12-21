@@ -995,6 +995,81 @@ FACTIONS["tau"] = dict(
 	tint=None,
 )
 
+# ======================================================================= #
+# Tirânidas: o básico inicial. Modelos do usuário (Tripo): as cinco criaturas
+# de refs/vehicles/tyranids/TYRANID_BASIC UNITS.glb, separadas e pintadas por
+# tools/models/tyranid_units.py e rigadas por tools/fps/rig/rig_creature.py
+# (tyranid_*); os dez prédios de TYRANID_01/02.glb (tools/models/glb_split.py
+# e tripo_structures.py). Retratos pintados do 40k_wars (tyranids/rNcM.png).
+FACTIONS["tyranids"] = dict(
+	name="Tirânidas", group="Xenos", emblem="tyranids.png", kit="chaos", mode="build", color=(120, 40, 140),
+	history="A Grande Devoradora: frotas-colmeia vindas de fora da galáxia, ligadas pela Mente de Colmeia. Ninhadas sem fim avançam sob a sombra disforme, e as estruturas brotam da biomassa como órgãos vivos.",
+	bonuses=[("Mente de Colmeia", "Ninhadas baratas e numerosas, pagas em Requisição e biomassa (Energia); os Guerreiros sinápticos farejam os infiltrados."),
+		("Biomassa", "As estruturas brotam sozinhas da terra (devagar); o Gaunt Operário as faz crescer mais rápido."),
+		("Corpos Vivos", "Os Guerreiros e o Primo regeneram a carne ferida.")],
+	ai=["Frota-Colmeia Leviatã", "Frota-Colmeia Kraken", "Frota-Colmeia Behemoth", "Frota-Colmeia Gorgon", "Frota-Colmeia Jormungandr"],
+	units=dict(
+		worker=U("Gaunt Operário", "units/tyranids/worker.xml", "units/tyranids/tyranid_worker.png", 220, A_LIGHT, 12.0, None,
+			M("Garras", 1000, Hack=8), regen=0.5, desc="Bioforma operária: faz a biomassa brotar e crescer em estruturas da colmeia."),
+		termagant=U("Termagante", "units/tyranids/termagant.xml", "tyranids/r0c0.png", 120, A_LIGHT, 11.0,
+			R("Perfurador de carne", 55, 1100, ammo="rifle", snd="splinter", Pierce=12), M("Garras", 1000, Hack=6),
+			desc="Atirador frágil e barato: o perfurador de carne dispara larvas-broca."),
+		hormagaunt=U("Hormagante", "units/tyranids/hormagaunt.xml", "tyranids/r0c1.png", 135, A_LIGHT, 14.0, None,
+			M("Garras-foice", 700, Hack=14, Pierce=2), desc="Corpo a corpo muito rápido: salta sobre o inimigo com as glândulas adrenais."),
+		genestealer=U("Genestealer", "units/tyranids/genestealer.xml", "tyranids/r0c3.png", 260, A_MED, 13.5, None,
+			M("Garras dilacerantes", 800, Hack=26, Pierce=10), desc="Especialista em combate fechado: infiltra-se parado e rasga qualquer armadura."),
+		warrior=U("Guerreiro Tirânida", "units/tyranids/warrior.xml", "tyranids/r1c0.png", 700, (8, 10, 5), 9.5,
+			R("Devorador", 60, 1000, ammo="rifle", snd="splinter", Pierce=14), M("Foices ósseas", 1100, rng=5, Hack=34, Pierce=8), regen=1.0,
+			desc="Linha de frente versátil e resistente: nó sináptico que fareja os infiltrados."),
+		ravener=U("Ravener", "units/tyranids/ravener.xml", "tyranids/r1c1.png", 560, (6, 8, 5), 13.0, None,
+			M("Foices e garras", 900, rng=5, Hack=36, Pierce=8), desc="Assalto de alto dano: escava por baixo da terra e surge entre o inimigo."),
+		prime=U("Primo Tirânida", "units/tyranids/prime.xml", "units/tyranids/tyranid_prime.png", 1700, (10, 14, 8), 10.0,
+			R("Devorador", 70, 800, ammo="rifle", snd="splinter", Pierce=20),
+			M("Foices de osso", 1000, rng=5.5, splash=(3, {"Hack": 25}), Hack=60, Pierce=14), regen=2.0,
+			desc="Herói: o maior dos Guerreiros, voz da Mente de Colmeia no campo de batalha."),
+	),
+	squads=dict(
+		squad_termagants=S("Ninhada de Termagantes", "Atiradores frágeis para desgastar à distância. Cresce até doze.",
+			[("termagant", 12)], 6, (150, 40), (12, 4), at="hq", profile="skirmisher", spacing=6.0),
+		squad_hormagaunts=S("Ninhada de Hormagantes", "Infantaria de corpo a corpo muito rápida. Cresce até doze.",
+			[("hormagaunt", 12)], 6, (160, 50), (13, 5), profile="assault", spacing=6.0),
+		squad_genestealers=S("Genestealers", "Especialistas em combate fechado; infiltram-se quando parados. Cresce até seis.",
+			[("genestealer", 6)], 3, (240, 110), (45, 22), profile="assault", spacing=6.5),
+		squad_warriors=S("Guerreiros Tirânidas", "Linha de frente sináptica: devoradores e foices ósseas. Cresce até três.",
+			[("warrior", 3)], 2, (280, 200), (110, 80), at="stable", tier=2, profile="defense", spacing=9.0),
+		squad_raveners=S("Raveners", "Serpentes de assalto que surgem do chão no meio do inimigo. Cresce até três.",
+			[("ravener", 3)], 2, (260, 180), (100, 70), at="stable", tier=2, profile="assault", spacing=9.0),
+	),
+	vehicles=dict(),
+	heroes=dict(prime=dict(cost=(260, 160), at="hq", tier=1)),
+	relic=dict(),
+	builder="worker",
+	autobuild=0.5,
+	powers=dict(barracks=[("tunnel", 140, "special/dow/trygon_exit", "Emboscada da Colmeia",
+		"Um túnel de Trygon se abre no ponto escolhido e dele brota uma ninhada.", ["squad_hormagaunts", "squad_genestealers"])],
+		fortress=[("tunnel", 180, "special/dow/trygon_exit", "Túnel do Trygon",
+		"A Toca do Trygon cava até o ponto escolhido: Raveners e Guerreiros surgem do chão.", ["squad_raveners", "squad_warriors"])]),
+	names=dict(hq="Agulha da Colmeia", barracks="Colmeia de Ninhada", generator="Poço de Reclamação", thermo="Fenda de Magma",
+		armory="Útero de Xenótipos", stable="Câmara de Bioformas", arsenal="Agulha Tyranicus", turret="Torre Capilar",
+		at_turret="Torre Capilar", fortress="Toca do Trygon", aerodrome="Agulha de Esporos", listening_post="Chaminé de Esporos",
+		mine="Minas de Esporos"),
+	roles=["hq", "barracks", "generator", "thermo", "armory", "stable", "arsenal", "turret", "fortress"],
+	structures=dict(hq="tyranids_hive_spire", barracks="tyranids_gaunt_hive", generator="tyranids_reclamation_pool",
+		thermo="tyranids_magma_vent", armory="tyranids_brood_womb", stable="tyranids_carnifex_chamber", arsenal="tyranids_brood_spire",
+		turret="tyranids_capillary_tower", fortress="tyranids_trygon_warren", listening_post="tyranids_spore_chimney"),
+	tooltips=dict(
+		hq="Agulha da Colmeia: o coração da colmeia. Faz brotar o Gaunt Operário, a Ninhada de Termagantes e o Primo Tirânida; pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.",
+		barracks="Colmeia de Ninhada: choca as ninhadas de Termagantes, Hormagantes e os Genestealers. Abre a Emboscada da Colmeia.",
+		generator="Poço de Reclamação: digere a biomassa em 1 de Energia por segundo. Limite de 4, mais 2 por Agulha da Colmeia.",
+		thermo="Fenda de Magma: suga o calor do planeta, 3 de Energia por segundo. Limite de 2.",
+		armory="Útero de Xenótipos: gesta novas bioformas. Exigido pelo Nível 2.",
+		stable="Câmara de Bioformas (Nível 2): choca os Guerreiros Tirânidas e os Raveners.",
+		arsenal="Agulha Tyranicus: estrutura de nível, exigida pelo Nível 3.",
+		turret="Torre Capilar: dispara espinhos ácidos na infantaria que chega perto.",
+		fortress="Toca do Trygon (Nível 3): cava túneis até o inimigo (Túnel do Trygon)."),
+	tint=None,
+)
+
 # Vozes (tools/audio/gen_voices.py): unidade -> voz; "_" é a voz das outras
 # unidades da facção e "vehicles" a dos veículos com torre e aeronaves.
 # "{phenotype}" na voz: cada soldado sorteia masculino ou feminino.
@@ -1017,9 +1092,12 @@ VOICES = {
 	"tau": dict(_="tau_{phenotype}", drone="drone", combat_drone="drone", kroot="kroot", krootox="kroot", knarloc="kroot", vespid="vespid", commander="tau_suit", crisis="tau_suit",
 		battlesuit="tau_suit", walker_tank="tau_suit", shaso="tau_suit", attack_drone="drone", devilfish="tau_suit", skyray="tau_suit",
 		harbinger="drone", hammerhead="tau_suit", vehicles="tau_suit"),
+	# Tirânidas: o zumbido de inseto dos Vespid nas ninhadas, o escaravelho no
+	# operário e o rugido de demônio nas bioformas grandes.
+	"tyranids": dict(_="vespid", worker="scarab", warrior="daemon", ravener="daemon", prime="daemon", genestealer="flayed"),
 }
 
-ORDER = ["imperial", "marines", "orks", "eldar", "dark_eldar", "chaos", "necron", "tau"]
+ORDER = ["imperial", "marines", "orks", "eldar", "dark_eldar", "chaos", "necron", "tau", "tyranids"]
 
 # Capítulos dos Space Marines (subfacções; tools/dow/chapters.py): civs
 # marines_<capítulo> logo depois dos Ultramarines.

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Câmara de Bioformas (stable) -->
+<Entity parent="structures/rome/stable">
+  <Cost>
+    <BuildTime>60</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>100</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="31.0" depth="25.2"/>
+    <Height>11.1</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="29.0" depth="23.2"/>
+  </Obstruction>
+  <Health>
+    <Max>2800</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.5</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>tyranids</Civ>
+    <GenericName>Câmara de Bioformas</GenericName>
+    <SpecificName>Tirânidas</SpecificName>
+    <Tooltip>Câmara de Bioformas (Nível 2): choca os Guerreiros Tirânidas e os Raveners.</Tooltip>
+    <Icon>structures/tyranids/tyranids_carnifex_chamber.png</Icon>
+    <Classes datatype="tokens">DowStable</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/tyranids/squad_warriors
+      units/tyranids/squad_raveners
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>10</Bonus>
+  </Population>
+  <StatusBars>
+    <HeightOffset>14.1</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/tyranids/stable.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
+  </VisualActor>
+</Entity>

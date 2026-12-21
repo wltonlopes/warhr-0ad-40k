@@ -424,7 +424,8 @@ def civ_techs(civ):
 	if civ.startswith("chaos"):
 		legion = civ[len("chaos_"):] or "black_legion"
 		return "chaos", CSM_GENERAL + CSM_LEGION[legion]
-	return civ, {"imperial": IMPERIAL, "orks": ORKS, "eldar": ELDAR, "dark_eldar": DARK_ELDAR, "necron": NECRON, "tau": TAU}[civ]
+	# Tirânidas (o básico inicial): só as fases no QG, por enquanto.
+	return civ, {"imperial": IMPERIAL, "orks": ORKS, "eldar": ELDAR, "dark_eldar": DARK_ELDAR, "necron": NECRON, "tau": TAU}.get(civ, [])
 
 
 CIVS = ["imperial", "marines", "marines_salamanders", "marines_blood_angels", "marines_dark_angels", "marines_space_wolves",

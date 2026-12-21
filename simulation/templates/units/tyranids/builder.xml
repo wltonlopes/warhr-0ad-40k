@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Gaunt Operário: Bioforma operária: faz a biomassa brotar e crescer em estruturas da colmeia. -->
+<Entity parent="template_unit_support_civilian">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Garras</AttackName>
+      <Damage>
+        <Hack>8</Hack>
+      </Damage>
+      <MaxRange>4.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>15</BuildTime>
+    <Resources replace="">
+      <requisition>60</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Builder>
+    <Rate>1.0</Rate>
+    <Entities datatype="tokens" replace="">
+      structures/tyranids/hq
+      structures/tyranids/barracks
+      structures/tyranids/generator
+      structures/tyranids/thermo
+      structures/tyranids/armory
+      structures/tyranids/stable
+      structures/tyranids/arsenal
+      structures/tyranids/turret
+      structures/tyranids/fortress
+    </Entities>
+  </Builder>
+  <TrainingRestrictions>
+    <Category>Worker</Category>
+  </TrainingRestrictions>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>220</Max>
+    <RegenRate>0.5</RegenRate>
+  </Health>
+  <Identity>
+    <Civ>tyranids</Civ>
+    <GenericName>Gaunt Operário</GenericName>
+    <SpecificName>Tirânidas</SpecificName>
+    <Tooltip>Bioforma operária: faz a biomassa brotar e crescer em estruturas da colmeia.</Tooltip>
+    <Icon>units/tyranids/tyranid_worker.png</Icon>
+    <Classes datatype="tokens">Worker DowBuilder</Classes>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>3</Hack>
+        <Pierce>4</Pierce>
+        <Crush>2</Crush>
+        <Fire>2</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/scarab/select.xml</select>
+      <order_walk>voice/w40k/scarab/walk.xml</order_walk>
+      <order_garrison>voice/w40k/scarab/walk.xml</order_garrison>
+      <order_attack>voice/w40k/scarab/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/scarab/attack.xml</order_attack_move>
+      <order_build>voice/w40k/scarab/build.xml</order_build>
+      <order_repair>voice/w40k/scarab/build.xml</order_repair>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>12.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <ResourceGatherer disable=""/>
+  <Veterancy/>
+  <VisualActor>
+    <Actor>units/tyranids/worker.xml</Actor>
+  </VisualActor>
+</Entity>

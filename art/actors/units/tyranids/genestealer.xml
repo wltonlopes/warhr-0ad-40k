@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Genestealer: garras compridas, corpo curvado (modelo Tripo do usuário, TYRANID_BASIC UNITS.glb; separado e pintado por tools/models/tyranid_units.py).
+     Esqueleto próprio e animações: tools/fps/rig/rig_creature.py tyranid_genestealer.
+     Velocidade do andar = duração do ciclo x 100 / avanço por ciclo (4 x altura do quadril x seno do balanço), para os pés não deslizarem. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>skeletal/tyranids/tyranid_genestealer.dae</mesh>
+			<textures>
+				<texture file="skeletal/tyranids/tyranid_genestealer.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle">
+			<animations>
+				<animation file="creature/tyranid_genestealer/idle.dae" name="Idle" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="Walk">
+			<animations>
+				<animation file="creature/tyranid_genestealer/walk.dae" name="Walk" speed="15"/>
+			</animations>
+		</variant>
+		<variant name="Run">
+			<animations>
+				<animation file="creature/tyranid_genestealer/walk.dae" name="Run" speed="15"/>
+			</animations>
+		</variant>
+		<variant name="attack_melee">
+			<animations>
+				<animation event="0.5" file="creature/tyranid_genestealer/attack.dae" name="attack_melee" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="death">
+			<animations>
+				<animation file="creature/tyranid_genestealer/death.dae" name="Death" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

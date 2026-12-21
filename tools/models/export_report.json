@@ -4922,6 +4922,196 @@
 		"tris": 2954,
 		"tris_original": 2954
 	},
+	"tyranids_brood_spire": {
+		"ao": "structural/tyranids/ao/brood_spire.png",
+		"max": [
+			10.0,
+			8.828,
+			17.079
+		],
+		"mesh": "structural/tyranids/brood_spire.dae",
+		"min": [
+			-10.0,
+			-8.828,
+			-0.3
+		],
+		"norm": "structural/tyranids/brood_spire_norm.png",
+		"spec": "structural/tyranids/brood_spire_spec.png",
+		"texture": "structural/tyranids/brood_spire.png",
+		"tris": 2759,
+		"tris_original": 2759
+	},
+	"tyranids_brood_womb": {
+		"ao": "structural/tyranids/ao/brood_womb.png",
+		"max": [
+			13.0,
+			10.019,
+			10.634
+		],
+		"mesh": "structural/tyranids/brood_womb.dae",
+		"min": [
+			-13.0,
+			-10.019,
+			-0.4
+		],
+		"norm": "structural/tyranids/brood_womb_norm.png",
+		"spec": "structural/tyranids/brood_womb_spec.png",
+		"texture": "structural/tyranids/brood_womb.png",
+		"tris": 3602,
+		"tris_original": 3602
+	},
+	"tyranids_capillary_tower": {
+		"ao": "structural/tyranids/ao/capillary_tower.png",
+		"max": [
+			5.0,
+			4.153,
+			11.225
+		],
+		"mesh": "structural/tyranids/capillary_tower.dae",
+		"min": [
+			-5.0,
+			-4.153,
+			-0.3
+		],
+		"norm": "structural/tyranids/capillary_tower_norm.png",
+		"spec": "structural/tyranids/capillary_tower_spec.png",
+		"texture": "structural/tyranids/capillary_tower.png",
+		"tris": 3953,
+		"tris_original": 3953
+	},
+	"tyranids_carnifex_chamber": {
+		"ao": "structural/tyranids/ao/carnifex_chamber.png",
+		"max": [
+			15.0,
+			12.122,
+			10.743
+		],
+		"mesh": "structural/tyranids/carnifex_chamber.dae",
+		"min": [
+			-15.0,
+			-12.122,
+			-0.4
+		],
+		"norm": "structural/tyranids/carnifex_chamber_norm.png",
+		"spec": "structural/tyranids/carnifex_chamber_spec.png",
+		"texture": "structural/tyranids/carnifex_chamber.png",
+		"tris": 3280,
+		"tris_original": 3280
+	},
+	"tyranids_gaunt_hive": {
+		"ao": "structural/tyranids/ao/gaunt_hive.png",
+		"max": [
+			15.0,
+			10.345,
+			8.451
+		],
+		"mesh": "structural/tyranids/gaunt_hive.dae",
+		"min": [
+			-15.0,
+			-10.345,
+			-0.4
+		],
+		"norm": "structural/tyranids/gaunt_hive_norm.png",
+		"spec": "structural/tyranids/gaunt_hive_spec.png",
+		"texture": "structural/tyranids/gaunt_hive.png",
+		"tris": 3986,
+		"tris_original": 3986
+	},
+	"tyranids_hive_spire": {
+		"ao": "structural/tyranids/ao/hive_spire.png",
+		"max": [
+			18.0,
+			14.451,
+			18.261
+		],
+		"mesh": "structural/tyranids/hive_spire.dae",
+		"min": [
+			-18.0,
+			-14.451,
+			-0.5
+		],
+		"norm": "structural/tyranids/hive_spire_norm.png",
+		"spec": "structural/tyranids/hive_spire_spec.png",
+		"texture": "structural/tyranids/hive_spire.png",
+		"tris": 7735,
+		"tris_original": 7735
+	},
+	"tyranids_magma_vent": {
+		"ao": "structural/tyranids/ao/magma_vent.png",
+		"max": [
+			9.0,
+			7.359,
+			8.757
+		],
+		"mesh": "structural/tyranids/magma_vent.dae",
+		"min": [
+			-9.0,
+			-7.359,
+			-0.3
+		],
+		"norm": "structural/tyranids/magma_vent_norm.png",
+		"spec": "structural/tyranids/magma_vent_spec.png",
+		"texture": "structural/tyranids/magma_vent.png",
+		"tris": 2280,
+		"tris_original": 2280
+	},
+	"tyranids_reclamation_pool": {
+		"ao": "structural/tyranids/ao/reclamation_pool.png",
+		"max": [
+			8.5,
+			8.414,
+			3.928
+		],
+		"mesh": "structural/tyranids/reclamation_pool.dae",
+		"min": [
+			-8.5,
+			-8.414,
+			-0.3
+		],
+		"norm": "structural/tyranids/reclamation_pool_norm.png",
+		"spec": "structural/tyranids/reclamation_pool_spec.png",
+		"texture": "structural/tyranids/reclamation_pool.png",
+		"tris": 2735,
+		"tris_original": 2735
+	},
+	"tyranids_spore_chimney": {
+		"ao": "structural/tyranids/ao/spore_chimney.png",
+		"max": [
+			5.654,
+			6.0,
+			11.123
+		],
+		"mesh": "structural/tyranids/spore_chimney.dae",
+		"min": [
+			-5.654,
+			-6.0,
+			-0.3
+		],
+		"norm": "structural/tyranids/spore_chimney_norm.png",
+		"spec": "structural/tyranids/spore_chimney_spec.png",
+		"texture": "structural/tyranids/spore_chimney.png",
+		"tris": 2076,
+		"tris_original": 2076
+	},
+	"tyranids_trygon_warren": {
+		"ao": "structural/tyranids/ao/trygon_warren.png",
+		"max": [
+			13.0,
+			11.039,
+			9.35
+		],
+		"mesh": "structural/tyranids/trygon_warren.dae",
+		"min": [
+			-13.0,
+			-11.039,
+			-0.4
+		],
+		"norm": "structural/tyranids/trygon_warren_norm.png",
+		"spec": "structural/tyranids/trygon_warren_spec.png",
+		"texture": "structural/tyranids/trygon_warren.png",
+		"tris": 4902,
+		"tris_original": 4902
+	},
 	"valkyrie": {
 		"max": [
 			12.645,

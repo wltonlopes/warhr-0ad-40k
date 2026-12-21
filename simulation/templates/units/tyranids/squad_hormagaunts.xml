@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Ninhada de Hormagantes -->
+<Entity parent="dow_squad|units/tyranids/hormagaunt">
+  <Cost>
+    <Population>13</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>160</requisition>
+      <energy>50</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>6.0</Spacing>
+    <MemberTemplates>units/tyranids/member_hormagaunt:11</MemberTemplates>
+    <InitialMembers>5</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/tyranids/member_hormagaunt</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Ninhada de Hormagantes</GenericName>
+    <SpecificName>Tirânidas</SpecificName>
+    <Tooltip>Infantaria de corpo a corpo muito rápida. Cresce até doze. Começa com 6, cresce até 12: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>w40k/tyranids/r0c1.png</Icon>
+    <SelectionGroupName/>
+    <Requirements disable=""/>
+  </Identity>
+</Entity>

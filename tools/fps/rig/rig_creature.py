@@ -595,6 +595,7 @@ def build(name, cfg):
 		act, frames = make_action(arm, name, anim_name, spec, cfg)
 		scene.frame_start, scene.frame_end = 0, frames
 		export_dae(os.path.join(MOD, "art", "animation", "creature", name, anim_name + ".dae"), [arm, char], anim=True)
+		dump_poses(name, anim_name, arm, char, frames)
 		log("   animação %s: %d quadros" % (anim_name, frames))
 	lo, hi = em.bounds([char])
 	return {"min": [round(c, 3) for c in lo], "max": [round(c, 3) for c in hi]}
@@ -819,6 +820,178 @@ CREATURES["tau_knarloc"] = {
 		((0.0, 0.76, 0.0), (1.0, 1.0, 0.62), "tail2"), ((0.0, 0.58, 0.0), (1.0, 0.76, 0.6), "tail1")],
 	"anims": _knarloc_anims(),
 }
+
+
+# ------------------------------------------------------------ Tirânidas
+# Unidades básicas (refs/vehicles/tyranids/TYRANID_BASIC UNITS.glb, separadas
+# e pintadas por tools/models/tyranid_units.py). Frente em +Z no GLB, que o
+# importador de OBJ já põe em -Y. Bípedes de pernas digitígradas (joelho para
+# trás), foices nos ombros, cauda; o Ravener é serpente da cintura para baixo.
+def _tyr_biped_anims(swing=24, lift=0.1, frames=22, bob=0.05, gun=False, build=False):
+	keys = []
+	for side, ph in (("R", 0.0), ("L", 0.5)):
+		keys += [("thigh_" + side, "rot", "x", swing, ph, "sin"), ("thigh_" + side, "move", "z", lift, ph - 0.25, "lift"),
+			("shin_" + side, "rot", "x", swing * 0.9, ph - 0.25, "lift")]
+	sway = [("tail1", "rot", "z", 9, 0.0, "sin"), ("tail2", "rot", "z", 14, -0.15, "sin")]
+	if gun:
+		arms = [("gun", "rot", "x", 3, 0.0, "sin2")]
+	else:
+		# as foices balançam contra as pernas (a direita com a perna esquerda)
+		arms = [("arm_R", "rot", "x", 12, 0.5, "sin"), ("arm_L", "rot", "x", 12, 0.0, "sin")]
+	walk = {"frames": frames, "loop": True, "keys": keys + sway + arms + [("body", "move", "z", bob, 0.0, "pos2"),
+		("body", "rot", "y", 3, 0.0, "sin"), ("head", "rot", "x", -5, 0.0, "sin2")]}
+	idle = {"frames": 90, "loop": True, "keys": [("body", "move", "z", bob * 0.3, 0.0, "sin"), ("head", "rot", "z", 12, 0.0, "sin"),
+		("head", "rot", "x", 5, 0.3, "sin"), ("tail1", "rot", "z", 7, 0.1, "sin"), ("tail2", "rot", "z", 11, 0.0, "sin")]
+		+ ([("gun", "rot", "x", 3, 0.2, "sin")] if gun else [("arm_R", "rot", "x", 6, 0.0, "sin"), ("arm_L", "rot", "x", 6, 0.35, "sin")])}
+	# Golpe: as duas foices sobem e descem, o corpo dá o bote para a frente.
+	attack = {"frames": 20, "loop": False, "keys": [("body", "move", "y", -0.25, 0.0, "pulse"), ("head", "rot", "x", -12, 0.0, "pulse"),
+		("tail1", "rot", "x", -10, 0.0, "pulse")]
+		+ ([("gun", "rot", "x", -35, 0.0, "pulse")] if gun else [("arm_R", "rot", "x", -75, 0.0, "pulse"), ("arm_L", "rot", "x", -75, 0.0, "pulse")])}
+	# Queda de lado: gira em volta do chão; as pernas dobram.
+	death = {"frames": 36, "loop": False, "keys": [("root", "rot", "y", 85, 0.0, "ramp"), ("root", "move", "z", 0.25, 0.0, "pulse"),
+		("thigh_R", "rot", "x", -35, 0.0, "ramp"), ("thigh_L", "rot", "x", -20, 0.0, "ramp"), ("head", "rot", "x", 20, 0.0, "ramp"),
+		("tail2", "rot", "z", 30, 0.0, "ramp")]
+		+ ([("gun", "rot", "x", 30, 0.0, "ramp")] if gun else [("arm_R", "rot", "x", 30, 0.0, "ramp"), ("arm_L", "rot", "x", -20, 0.0, "ramp")])}
+	out = {"idle": idle, "walk": walk, "attack": attack, "death": death}
+	if gun:
+		# Tiro do perfurador de carne: coice curto da arma e do corpo.
+		out["shoot"] = {"frames": 16, "loop": False, "keys": [("gun", "rot", "x", -6, 0.0, "pulse"), ("gun", "move", "y", 0.12, 0.0, "pulse"),
+			("body", "move", "y", 0.06, 0.0, "pulse")]}
+	if build:
+		# Operário: as foices batem alternadas na biomassa, o corpo curvado acompanha.
+		out["build"] = {"frames": 24, "loop": True, "keys": [("arm_R", "rot", "x", -40, 0.0, "sin"), ("arm_L", "rot", "x", -40, 0.5, "sin"),
+			("body", "rot", "x", 6, 0.0, "sin2"), ("head", "rot", "x", 8, 0.25, "sin2")]}
+	return out
+
+
+def _tyr_biped(src, height, hip, chest, head, snout, leg_x, knee, ankle, tail, tip, parts, arm=None, gun=None, blend=0.06, **anim):
+	# (src: pasta do modelo em refs/vehicles/tyranids/)
+	"""Esqueleto de bípede tirânida em frações da caixa (lado direito em x 0;
+	o esquerdo é o espelho). hip, chest, head, snout, knee, ankle, tail, tip: (y, z);
+	arm: ((x, y, z) do ombro, (x, y, z) da ponta da foice); gun: (cabeça, cauda)."""
+	bones = [("root", None, (0.5, hip[0], 0.0), (0.5, hip[0] + 0.1, 0.0)),
+		("body", "root", (0.5,) + hip, (0.5,) + chest),
+		("head", "body", (0.5,) + head, (0.5,) + snout),
+		("tail1", "body", (0.5,) + tail, (0.5, (tail[0] + tip[0]) / 2, (tail[1] + tip[1]) / 2)),
+		("tail2", "tail1", (0.5, (tail[0] + tip[0]) / 2, (tail[1] + tip[1]) / 2), (0.5,) + tip)]
+	for side, mx in (("R", lambda x: x), ("L", lambda x: 1.0 - x)):
+		bones += [("thigh_" + side, "body", (mx(leg_x), hip[0], hip[1] - 0.03), (mx(leg_x),) + knee),
+			("shin_" + side, "thigh_" + side, (mx(leg_x),) + knee, (mx(leg_x),) + ankle)]
+		if arm:
+			(sx, sy, sz), (tx, ty, tz) = arm
+			bones.append(("arm_" + side, "body", (mx(sx), sy, sz), (mx(tx), ty, tz)))
+	if gun:
+		bones.append(("gun", "body", gun[0], gun[1]))
+	# caixas do lado direito ganham o espelho do lado esquerdo
+	full = []
+	for a, b, bone in parts:
+		full.append((a, b, bone))
+		if bone.endswith("_R"):
+			full.append(((1.0 - b[0], a[1], a[2]), (1.0 - a[0], b[1], b[2]), bone[:-2] + "_L"))
+	return {"civ": "tyranids", "src": "tyranids/%s/tripo_convert_%s.obj" % (src, src), "tex_file": "tyranids/%s/%s_basecolor.png" % (src, src),
+		"height": height, "blend": blend, "move_scale": height / 2.0, "bones": bones, "parts": full,
+		"anims": _tyr_biped_anims(gun=bool(gun), **anim)}
+
+
+# Hormagaunt: corpo a corpo rápido, duas foices grandes.
+CREATURES["tyranid_hormagaunt"] = _tyr_biped("hormagaunt", 3.8, hip=(0.7, 0.5), chest=(0.5, 0.76), head=(0.5, 0.8), snout=(0.15, 0.88),
+	leg_x=0.33, knee=(0.77, 0.28), ankle=(0.62, 0.03), tail=(0.78, 0.42), tip=(1.0, 0.0),
+	arm=((0.22, 0.5, 0.74), (0.04, 0.2, 0.3)),
+	parts=[((0.3, 0.0, 0.79), (0.7, 0.56, 1.0), "head"), ((0.0, 0.0, 0.2), (0.3, 0.62, 0.84), "arm_R"),
+		((0.12, 0.38, 0.0), (0.46, 0.82, 0.28), "shin_R"), ((0.14, 0.5, 0.28), (0.46, 0.84, 0.56), "thigh_R"),
+		((0.35, 0.86, 0.0), (0.65, 1.0, 0.3), "tail2"), ((0.4, 0.74, 0.06), (0.6, 0.88, 0.48), "tail1")],
+	swing=26, frames=18)
+# Gaunt Operário (o construtor): o mesmo Hormagaunt, menor, com a animação de obra.
+CREATURES["tyranid_worker"] = dict(CREATURES["tyranid_hormagaunt"], height=2.7, move_scale=2.7 / 2.0,
+	anims=_tyr_biped_anims(swing=26, frames=18, build=True))
+# Termagant: atirador, o perfurador de carne nas duas mãos (a arma e os braços são um osso).
+CREATURES["tyranid_termagant"] = _tyr_biped("termagant", 3.6, hip=(0.66, 0.48), chest=(0.55, 0.74), head=(0.55, 0.8), snout=(0.25, 0.86),
+	leg_x=0.3, knee=(0.73, 0.26), ankle=(0.64, 0.03), tail=(0.75, 0.4), tip=(1.0, 0.0),
+	gun=((0.5, 0.55, 0.7), (0.5, 0.05, 0.56)),
+	parts=[((0.3, 0.0, 0.78), (0.7, 0.58, 1.0), "head"), ((0.0, 0.0, 0.42), (1.0, 0.5, 0.77), "gun"),
+		((0.1, 0.4, 0.0), (0.46, 0.82, 0.26), "shin_R"), ((0.12, 0.5, 0.26), (0.46, 0.8, 0.52), "thigh_R"),
+		((0.35, 0.86, 0.0), (0.65, 1.0, 0.25), "tail2"), ((0.4, 0.72, 0.05), (0.6, 0.86, 0.45), "tail1")],
+	swing=22, frames=20)
+# Guerreiro: o dobro do tamanho, foices longas até o chão.
+CREATURES["tyranid_warrior"] = _tyr_biped("warrior", 7.2, hip=(0.62, 0.46), chest=(0.55, 0.72), head=(0.55, 0.76), snout=(0.1, 0.8),
+	leg_x=0.34, knee=(0.72, 0.24), ankle=(0.6, 0.03), tail=(0.72, 0.3), tip=(1.0, 0.02),
+	arm=((0.22, 0.42, 0.7), (0.05, 0.12, 0.1)),
+	parts=[((0.3, 0.0, 0.76), (0.7, 0.62, 1.0), "head"), ((0.0, 0.0, 0.45), (0.3, 0.6, 0.84), "arm_R"), ((0.0, 0.0, 0.0), (0.3, 0.3, 0.45), "arm_R"),
+		((0.0, 0.0, 0.0), (0.21, 0.6, 0.45), "arm_R"),
+		((0.2, 0.3, 0.0), (0.47, 0.8, 0.24), "shin_R"), ((0.22, 0.42, 0.24), (0.47, 0.78, 0.5), "thigh_R"),
+		((0.35, 0.84, 0.0), (0.65, 1.0, 0.2), "tail2"), ((0.38, 0.7, 0.0), (0.62, 0.84, 0.36), "tail1")],
+	swing=20, frames=26, bob=0.08)
+# Primo Tirânida (o herói): o Guerreiro, maior.
+CREATURES["tyranid_prime"] = dict(CREATURES["tyranid_warrior"], height=8.8, move_scale=4.4)
+# Genestealer: quatro braços de garras compridas, corpo curvado para a frente.
+CREATURES["tyranid_genestealer"] = _tyr_biped("genestealer", 4.4, hip=(0.86, 0.52), chest=(0.55, 0.82), head=(0.5, 0.82), snout=(0.07, 0.75),
+	leg_x=0.33, knee=(0.92, 0.28), ankle=(0.85, 0.04), tail=(0.95, 0.55), tip=(1.0, 0.5),
+	arm=((0.22, 0.5, 0.72), (0.05, 0.08, 0.25)),
+	parts=[((0.3, 0.0, 0.64), (0.7, 0.52, 1.0), "head"), ((0.0, 0.0, 0.18), (0.31, 0.7, 0.86), "arm_R"),
+		((0.12, 0.5, 0.0), (0.46, 1.0, 0.25), "shin_R"), ((0.16, 0.6, 0.25), (0.46, 1.0, 0.56), "thigh_R")],
+	swing=26, frames=18)
+
+
+def _ravener_anims():
+	sway = [("spine1", "rot", "z", 7, 0.0, "sin"), ("spine2", "rot", "z", -9, 0.15, "sin"), ("chest", "rot", "z", 6, 0.3, "sin"),
+		("head", "rot", "z", -6, 0.4, "sin"), ("tail", "rot", "z", 18, -0.2, "sin"), ("body", "rot", "z", 5, 0.0, "sin")]
+	walk = {"frames": 24, "loop": True, "keys": sway + [("body", "move", "z", 0.06, 0.0, "pos2"), ("spine2", "rot", "x", 5, 0.0, "sin2"),
+		("arm_R", "rot", "x", 10, 0.0, "sin"), ("arm_L", "rot", "x", 10, 0.5, "sin")]}
+	idle = {"frames": 90, "loop": True, "keys": [("spine1", "rot", "x", 3, 0.0, "sin"), ("spine2", "rot", "z", 6, 0.2, "sin"),
+		("head", "rot", "z", 12, 0.0, "sin"), ("tail", "rot", "z", 10, 0.1, "sin"), ("arm_R", "rot", "x", 6, 0.0, "sin"),
+		("arm_L", "rot", "x", 6, 0.4, "sin")]}
+	attack = {"frames": 20, "loop": False, "keys": [("spine1", "rot", "x", 10, 0.0, "pulse"), ("spine2", "rot", "x", 15, 0.0, "pulse"),
+		("arm_R", "rot", "x", -75, 0.0, "pulse"), ("arm_L", "rot", "x", -75, 0.0, "pulse"), ("head", "rot", "x", -10, 0.0, "pulse")]}
+	death = {"frames": 40, "loop": False, "keys": [("spine1", "rot", "x", 55, 0.0, "ramp"), ("spine2", "rot", "x", 25, 0.0, "ramp"),
+		("chest", "rot", "y", 25, 0.0, "ramp"), ("arm_R", "rot", "x", 30, 0.0, "ramp"), ("arm_L", "rot", "x", 20, 0.0, "ramp"),
+		("tail", "rot", "z", 15, 0.0, "ramp")]}
+	return {"idle": idle, "walk": walk, "attack": attack, "death": death}
+
+
+# Ravener: tronco de guerreiro sobre a cauda de serpente enrolada no chão.
+_RV = [("root", None, (0.5, 0.55, 0.0), (0.5, 0.65, 0.0)), ("body", "root", (0.5, 0.6, 0.02), (0.5, 0.6, 0.14)),
+	("spine1", "body", (0.5, 0.6, 0.14), (0.5, 0.62, 0.42)), ("spine2", "spine1", (0.5, 0.62, 0.42), (0.5, 0.55, 0.66)),
+	("chest", "spine2", (0.5, 0.55, 0.66), (0.5, 0.42, 0.82)), ("head", "chest", (0.5, 0.45, 0.82), (0.5, 0.15, 0.86)),
+	("arm_R", "chest", (0.3, 0.45, 0.78), (0.04, 0.2, 0.55)), ("arm_L", "chest", (0.7, 0.45, 0.78), (0.96, 0.2, 0.55)),
+	("tail", "body", (0.5, 0.8, 0.05), (0.5, 1.0, 0.12))]
+CREATURES["tyranid_ravener"] = {
+	"civ": "tyranids", "src": "tyranids/ravener/tripo_convert_ravener.obj", "tex_file": "tyranids/ravener/ravener_basecolor.png",
+	"height": 6.4, "blend": 0.06, "move_scale": 3.2, "bones": _RV,
+	"parts": [((0.3, 0.0, 0.76), (0.7, 0.62, 1.0), "head"), ((0.0, 0.0, 0.45), (0.31, 0.7, 1.0), "arm_R"),
+		((0.69, 0.0, 0.45), (1.0, 0.7, 1.0), "arm_L"), ((0.0, 0.0, 0.62), (1.0, 1.0, 1.0), "chest"),
+		((0.0, 0.0, 0.4), (1.0, 1.0, 0.62), "spine2"), ((0.0, 0.0, 0.15), (1.0, 1.0, 0.4), "spine1"),
+		((0.0, 0.8, 0.0), (1.0, 1.0, 0.15), "tail")],
+	"anims": _ravener_anims(),
+}
+
+
+def dump_poses(name, anim_name, arm, char, frames):
+	"""RIG_DUMP=<pasta>: grava a malha deformada em 4 quadros da animação
+	(<pasta>/<nome>/<anim>_<quadro>.obj, com os UVs) para conferir a deformação."""
+	out = os.environ.get("RIG_DUMP")
+	if not out:
+		return
+	folder = os.path.join(out, name)
+	os.makedirs(folder, exist_ok=True)
+	scene = bpy.context.scene
+	for k in range(4):
+		f = int(round(k * frames / 4))
+		scene.frame_set(f)
+		dg = bpy.context.evaluated_depsgraph_get()
+		me = char.evaluated_get(dg).to_mesh()
+		uvl = me.uv_layers.active.data
+		with open(os.path.join(folder, "%s_%02d.obj" % (anim_name, k)), "w") as fh:
+			for v in me.vertices:
+				fh.write("v %.5f %.5f %.5f\n" % (v.co.x, v.co.z, -v.co.y))
+			n = 0
+			for p in me.polygons:
+				ids = []
+				for li in p.loop_indices:
+					fh.write("vt %.5f %.5f\n" % tuple(uvl[li].uv))
+					n += 1
+					ids.append("%d/%d" % (me.loops[li].vertex_index + 1, n))
+				fh.write("f %s\n" % " ".join(ids))
+		char.evaluated_get(dg).to_mesh_clear()
 
 
 def main():

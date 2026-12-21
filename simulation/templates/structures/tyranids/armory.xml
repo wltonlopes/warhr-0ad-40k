@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Útero de Xenótipos (armory) -->
+<Entity parent="structures/rome/forge">
+  <Cost>
+    <BuildTime>45</BuildTime>
+    <Resources replace="">
+      <requisition>200</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="27.0" depth="21.0"/>
+    <Height>11.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="25.0" depth="19.0"/>
+  </Obstruction>
+  <Health>
+    <Max>2000</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.5</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>tyranids</Civ>
+    <GenericName>Útero de Xenótipos</GenericName>
+    <SpecificName>Tirânidas</SpecificName>
+    <Tooltip>Útero de Xenótipos: gesta novas bioformas. Exigido pelo Nível 2.</Tooltip>
+    <Icon>structures/tyranids/tyranids_brood_womb.png</Icon>
+    <Classes datatype="tokens">DowArmory DowArmory</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <Trainer disable=""/>
+  <StatusBars>
+    <HeightOffset>14.0</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/tyranids/armory.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_5x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

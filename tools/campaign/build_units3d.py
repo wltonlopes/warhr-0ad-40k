@@ -98,12 +98,14 @@ OVERRIDE = {
 	"trukk": ("orks", "wartrak"), "warbikers": ("orks", "wartrak"), "deffkoptas": ("orks", "wartrak"),
 	"tankbustas": ("orks", "tankbusta"), "meganobz": ("orks", "meganob"), "killa_kans": ("orks", "killa_kan"),
 	"deff_dread": ("orks", "killa_kan"), "gorkanaut": ("orks", "squigoth"), "stompa": ("orks", "squigoth"),
-	# Tiranídeos (sem modelo próprio: mutantes, horrores e bestas)
-	"termagants": ("chaos", "horror"), "gargoyles": ("chaos", "horror"), "zoanthropes": ("chaos", "horror"),
-	"hormagaunts": ("necron", "flayed"), "genestealers": ("chaos", "possessed"), "warriors": ("chaos", "possessed"),
-	"lictor": ("chaos", "possessed"), "hive_guard": ("chaos", "possessed"), "tyrant_guard": ("chaos", "possessed"),
-	"raveners": ("necron", "skorpekh"), "carnifex": ("chaos", "bloodthirster"), "haruspex": ("chaos", "bloodthirster"),
-	"mawloc": ("chaos", "bloodthirster"), "tervigon": ("chaos", "bloodthirster"),
+	# Tirânidas: as cinco criaturas do mod (tools/models/tyranid_units.py); as
+	# bioformas que ainda não têm modelo usam a mais parecida, e os monstros
+	# grandes o Primo Tirânida.
+	"termagants": ("tyranids", "termagant"), "gargoyles": ("tyranids", "termagant"), "zoanthropes": ("tyranids", "warrior"),
+	"hormagaunts": ("tyranids", "hormagaunt"), "genestealers": ("tyranids", "genestealer"), "warriors": ("tyranids", "warrior"),
+	"lictor": ("tyranids", "genestealer"), "hive_guard": ("tyranids", "warrior"), "tyrant_guard": ("tyranids", "warrior"),
+	"raveners": ("tyranids", "ravener"), "carnifex": ("tyranids", "hero_prime"), "haruspex": ("tyranids", "hero_prime"),
+	"mawloc": ("tyranids", "hero_prime"), "tervigon": ("tyranids", "hero_prime"),
 	# Caos e legiões
 	"chaos_rhino": ("chaos", "chaos_rhino"), "we_rhino": ("chaos", "chaos_rhino"), "dg_rhino": ("chaos", "chaos_rhino"),
 	"ts_rhino": ("chaos", "chaos_rhino"), "ec_rhino": ("chaos", "chaos_rhino"), "predator": ("chaos", "chaos_predator"),
@@ -132,7 +134,7 @@ FACTIONS = {
 	"imperial": ("imperial", {}), "krieg": ("imperial", {}), "vraks": ("imperial", {}),
 	"mechanicus": ("imperial", {}), "sororitas": ("imperial", {}),
 	"orks": ("orks", {}), "eldar": ("eldar", {}), "necrons": ("necron", {}), "tau": ("tau", {}),
-	"drukhari": ("dark_eldar", {}), "tyranids": ("chaos", {}), "chaos": ("chaos", {}),
+	"drukhari": ("dark_eldar", {}), "tyranids": ("tyranids", {}), "chaos": ("chaos", {}),
 	"world_eaters": ("chaos_world_eaters", {"chaos": "chaos_world_eaters"}),
 	"death_guard": ("chaos_death_guard", {"chaos": "chaos_death_guard"}),
 	"thousand_sons": ("chaos_thousand_sons", {"chaos": "chaos_thousand_sons"}),
@@ -148,11 +150,11 @@ GROUP_DIRS = {"lamenters": {"marines": "marines_blood_angels"}}
 # General e reforço da cápsula/teleporte de cada facção (família, chave).
 GENERAL = {"imperial": ("imperial", "hero_commissar"), "orks": ("orks", "hero_warboss"),
 	"eldar": ("eldar", "hero_farseer"), "necron": ("necron", "hero_lord"), "tau": ("tau", "hero_commander"),
-	"dark_eldar": ("dark_eldar", "hero_archon"), "chaos": ("chaos", "hero_lord"), "marines": ("marines", "hero_captain")}
+	"dark_eldar": ("dark_eldar", "hero_archon"), "chaos": ("chaos", "hero_lord"), "marines": ("marines", "hero_captain"), "tyranids": ("tyranids", "hero_prime")}
 POD = {"imperial": ("imperial", "cadian"), "orks": ("orks", "boy"), "eldar": ("eldar", "avenger"),
 	"necron": ("necron", "warrior"), "tau": ("tau", "fire_warrior"), "dark_eldar": ("dark_eldar", "kabalite"),
-	"chaos": ("chaos", "chaos_marine"), "marines": ("marines", "tactical")}
-FACTION_SPECIAL = {"tyranids": {"general": ("chaos", "hero_daemon_prince"), "pod": ("chaos", "horror")},
+	"chaos": ("chaos", "chaos_marine"), "marines": ("marines", "tactical"), "tyranids": ("tyranids", "hormagaunt")}
+FACTION_SPECIAL = {"tyranids": {"general": ("tyranids", "hero_prime"), "pod": ("tyranids", "hormagaunt")},
 	"krieg": {"pod": ("imperial", "krieg")}, "sororitas": {"pod": ("marines", "sister")},
 	"mechanicus": {"pod": ("imperial", "kasrkin")}, "grey_knights": {"pod": ("marines", "terminator")}}
 

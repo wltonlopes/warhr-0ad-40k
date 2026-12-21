@@ -1800,5 +1800,70 @@
 		"color": "255 180 60",
 		"hero": "dow/civs/hero_tau.png",
 		"card": "dow/civs/card_tau.png"
+	},
+	{
+		"civ": "tyranids",
+		"name": "Tirânidas",
+		"group": "Xenos",
+		"emblem": "dow/emblems/tyranids.png",
+		"history": "A Grande Devoradora: frotas-colmeia vindas de fora da galáxia, ligadas pela Mente de Colmeia. Ninhadas sem fim avançam sob a sombra disforme, e as estruturas brotam da biomassa como órgãos vivos.",
+		"bonuses": [
+			{
+				"name": "Mente de Colmeia",
+				"desc": "Ninhadas baratas e numerosas, pagas em Requisição e biomassa (Energia); os Guerreiros sinápticos farejam os infiltrados."
+			},
+			{
+				"name": "Biomassa",
+				"desc": "As estruturas brotam sozinhas da terra (devagar); o Gaunt Operário as faz crescer mais rápido."
+			},
+			{
+				"name": "Corpos Vivos",
+				"desc": "Os Guerreiros e o Primo regeneram a carne ferida."
+			}
+		],
+		"builder": "Gaunt Operário",
+		"mode": "build",
+		"squads": [
+			"Ninhada de Termagantes",
+			"Ninhada de Hormagantes",
+			"Genestealers",
+			"Guerreiros Tirânidas",
+			"Raveners"
+		],
+		"roster": [
+			{
+				"name": "Ninhada de Termagantes",
+				"icon": "w40k/tyranids/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Ninhada de Hormagantes",
+				"icon": "w40k/tyranids/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Genestealers",
+				"icon": "w40k/tyranids/r0c3.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Guerreiros Tirânidas",
+				"icon": "w40k/tyranids/r1c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Raveners",
+				"icon": "w40k/tyranids/r1c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Primo Tirânida",
+				"icon": "units/tyranids/tyranid_prime.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "222 93 255",
+		"hero": "dow/civs/hero_tyranids.png",
+		"card": "dow/civs/card_tyranids.png"
 	}
 ]

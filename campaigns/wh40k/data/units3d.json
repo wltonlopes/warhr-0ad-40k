@@ -275,68 +275,68 @@
 			"count": 1
 		},
 		"termagants": {
-			"template": "units/chaos/horror",
+			"template": "units/tyranids/termagant",
 			"count": 10,
-			"squad": "units/chaos/squad_horrors"
+			"squad": "units/tyranids/squad_termagants"
 		},
 		"hormagaunts": {
-			"template": "units/necron/flayed",
+			"template": "units/tyranids/hormagaunt",
 			"count": 10,
-			"squad": "units/necron/squad_flayed"
+			"squad": "units/tyranids/squad_hormagaunts"
 		},
 		"gargoyles": {
-			"template": "units/chaos/horror",
+			"template": "units/tyranids/termagant",
 			"count": 10,
-			"squad": "units/chaos/squad_horrors"
+			"squad": "units/tyranids/squad_termagants"
 		},
 		"genestealers": {
-			"template": "units/chaos/possessed",
+			"template": "units/tyranids/genestealer",
 			"count": 6,
-			"squad": "units/chaos/squad_possessed"
+			"squad": "units/tyranids/squad_genestealers"
 		},
 		"warriors": {
-			"template": "units/chaos/possessed",
+			"template": "units/tyranids/warrior",
 			"count": 3,
-			"squad": "units/chaos/squad_possessed"
+			"squad": "units/tyranids/squad_warriors"
 		},
 		"raveners": {
-			"template": "units/necron/skorpekh",
+			"template": "units/tyranids/ravener",
 			"count": 3,
-			"squad": "units/necron/squad_skorpekh"
+			"squad": "units/tyranids/squad_raveners"
 		},
 		"lictor": {
-			"template": "units/chaos/possessed",
+			"template": "units/tyranids/genestealer",
 			"count": 1
 		},
 		"zoanthropes": {
-			"template": "units/chaos/horror",
+			"template": "units/tyranids/warrior",
 			"count": 3,
-			"squad": "units/chaos/squad_horrors"
+			"squad": "units/tyranids/squad_warriors"
 		},
 		"hive_guard": {
-			"template": "units/chaos/possessed",
+			"template": "units/tyranids/warrior",
 			"count": 3,
-			"squad": "units/chaos/squad_possessed"
+			"squad": "units/tyranids/squad_warriors"
 		},
 		"tyrant_guard": {
-			"template": "units/chaos/possessed",
+			"template": "units/tyranids/warrior",
 			"count": 3,
-			"squad": "units/chaos/squad_possessed"
+			"squad": "units/tyranids/squad_warriors"
 		},
 		"carnifex": {
-			"template": "units/chaos/bloodthirster",
+			"template": "units/tyranids/hero_prime",
 			"count": 1
 		},
 		"haruspex": {
-			"template": "units/chaos/bloodthirster",
+			"template": "units/tyranids/hero_prime",
 			"count": 1
 		},
 		"mawloc": {
-			"template": "units/chaos/bloodthirster",
+			"template": "units/tyranids/hero_prime",
 			"count": 1
 		},
 		"tervigon": {
-			"template": "units/chaos/bloodthirster",
+			"template": "units/tyranids/hero_prime",
 			"count": 1
 		},
 		"cultists": {
@@ -1586,9 +1586,9 @@
 		},
 		"tyranids": {
 			"race": "tyranids",
-			"civ": "chaos",
-			"general": "units/chaos/hero_daemon_prince",
-			"pod": "units/chaos/horror"
+			"civ": "tyranids",
+			"general": "units/tyranids/hero_prime",
+			"pod": "units/tyranids/hormagaunt"
 		},
 		"chaos": {
 			"race": "chaos",

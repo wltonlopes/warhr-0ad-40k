@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tyranid_warrior). -->
+<skeletons>
+  <standard_skeleton title="tyranid_warrior" id="tyranid_warrior">
+    <bone name="tyranid_warrior_root">
+      <bone name="tyranid_warrior_body">
+        <bone name="tyranid_warrior_head">
+        </bone>
+        <bone name="tyranid_warrior_tail1">
+          <bone name="tyranid_warrior_tail2">
+          </bone>
+        </bone>
+        <bone name="tyranid_warrior_thigh_R">
+          <bone name="tyranid_warrior_shin_R">
+          </bone>
+        </bone>
+        <bone name="tyranid_warrior_arm_R">
+        </bone>
+        <bone name="tyranid_warrior_thigh_L">
+          <bone name="tyranid_warrior_shin_L">
+          </bone>
+        </bone>
+        <bone name="tyranid_warrior_arm_L">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tyranid_warrior" target="tyranid_warrior">
+    <identifier>
+      <root>tyranid_warrior_root</root>
+    </identifier>
+    <bone name="tyranid_warrior_root">
+      <target>tyranid_warrior_root</target>
+      <bone name="tyranid_warrior_body">
+        <target>tyranid_warrior_body</target>
+        <bone name="tyranid_warrior_head">
+          <target>tyranid_warrior_head</target>
+        </bone>
+        <bone name="tyranid_warrior_tail1">
+          <target>tyranid_warrior_tail1</target>
+          <bone name="tyranid_warrior_tail2">
+            <target>tyranid_warrior_tail2</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_warrior_thigh_R">
+          <target>tyranid_warrior_thigh_R</target>
+          <bone name="tyranid_warrior_shin_R">
+            <target>tyranid_warrior_shin_R</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_warrior_arm_R">
+          <target>tyranid_warrior_arm_R</target>
+        </bone>
+        <bone name="tyranid_warrior_thigh_L">
+          <target>tyranid_warrior_thigh_L</target>
+          <bone name="tyranid_warrior_shin_L">
+            <target>tyranid_warrior_shin_L</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_warrior_arm_L">
+          <target>tyranid_warrior_arm_L</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

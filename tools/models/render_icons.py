@@ -27,7 +27,9 @@ if os.path.isfile(RIG_REPORT):
 		REPORT.setdefault(_k, _v)
 # Criaturas de tools/fps/rig/rig_creature.py (esqueleto próprio): retrato do
 # corpo inteiro, como os veículos, sem a pose de bípede.
-CREATURES = {"ork_squigoth": "orks", "chaos_defiler": "chaos", "imperial_sentinel_walker": "imperial", "tau_krootox": "tau", "tau_knarloc": "tau"}
+CREATURES = {"ork_squigoth": "orks", "chaos_defiler": "chaos", "imperial_sentinel_walker": "imperial", "tau_krootox": "tau", "tau_knarloc": "tau",
+	"tyranid_worker": "tyranids", "tyranid_prime": "tyranids", "tyranid_termagant": "tyranids", "tyranid_hormagaunt": "tyranids",
+	"tyranid_genestealer": "tyranids", "tyranid_warrior": "tyranids", "tyranid_ravener": "tyranids"}
 for _k, _civ in CREATURES.items():
 	REPORT.setdefault(_k, {"mesh": "skeletal/%s/%s.dae" % (_civ, _k), "texture": "skeletal/%s/%s.png" % (_civ, _k), "whole": True})
 # Warp Beast dos Dark Eldar: o Bio-Dragão do mars_wars (modelo Tripo do

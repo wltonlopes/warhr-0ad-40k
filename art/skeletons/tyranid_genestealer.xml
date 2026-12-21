@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tyranid_genestealer). -->
+<skeletons>
+  <standard_skeleton title="tyranid_genestealer" id="tyranid_genestealer">
+    <bone name="tyranid_genestealer_root">
+      <bone name="tyranid_genestealer_body">
+        <bone name="tyranid_genestealer_head">
+        </bone>
+        <bone name="tyranid_genestealer_tail1">
+          <bone name="tyranid_genestealer_tail2">
+          </bone>
+        </bone>
+        <bone name="tyranid_genestealer_thigh_R">
+          <bone name="tyranid_genestealer_shin_R">
+          </bone>
+        </bone>
+        <bone name="tyranid_genestealer_arm_R">
+        </bone>
+        <bone name="tyranid_genestealer_thigh_L">
+          <bone name="tyranid_genestealer_shin_L">
+          </bone>
+        </bone>
+        <bone name="tyranid_genestealer_arm_L">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tyranid_genestealer" target="tyranid_genestealer">
+    <identifier>
+      <root>tyranid_genestealer_root</root>
+    </identifier>
+    <bone name="tyranid_genestealer_root">
+      <target>tyranid_genestealer_root</target>
+      <bone name="tyranid_genestealer_body">
+        <target>tyranid_genestealer_body</target>
+        <bone name="tyranid_genestealer_head">
+          <target>tyranid_genestealer_head</target>
+        </bone>
+        <bone name="tyranid_genestealer_tail1">
+          <target>tyranid_genestealer_tail1</target>
+          <bone name="tyranid_genestealer_tail2">
+            <target>tyranid_genestealer_tail2</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_genestealer_thigh_R">
+          <target>tyranid_genestealer_thigh_R</target>
+          <bone name="tyranid_genestealer_shin_R">
+            <target>tyranid_genestealer_shin_R</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_genestealer_arm_R">
+          <target>tyranid_genestealer_arm_R</target>
+        </bone>
+        <bone name="tyranid_genestealer_thigh_L">
+          <target>tyranid_genestealer_thigh_L</target>
+          <bone name="tyranid_genestealer_shin_L">
+            <target>tyranid_genestealer_shin_L</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_genestealer_arm_L">
+          <target>tyranid_genestealer_arm_L</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

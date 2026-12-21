@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tyranid_ravener). -->
+<skeletons>
+  <standard_skeleton title="tyranid_ravener" id="tyranid_ravener">
+    <bone name="tyranid_ravener_root">
+      <bone name="tyranid_ravener_body">
+        <bone name="tyranid_ravener_spine1">
+          <bone name="tyranid_ravener_spine2">
+            <bone name="tyranid_ravener_chest">
+              <bone name="tyranid_ravener_head">
+              </bone>
+              <bone name="tyranid_ravener_arm_R">
+              </bone>
+              <bone name="tyranid_ravener_arm_L">
+              </bone>
+            </bone>
+          </bone>
+        </bone>
+        <bone name="tyranid_ravener_tail">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tyranid_ravener" target="tyranid_ravener">
+    <identifier>
+      <root>tyranid_ravener_root</root>
+    </identifier>
+    <bone name="tyranid_ravener_root">
+      <target>tyranid_ravener_root</target>
+      <bone name="tyranid_ravener_body">
+        <target>tyranid_ravener_body</target>
+        <bone name="tyranid_ravener_spine1">
+          <target>tyranid_ravener_spine1</target>
+          <bone name="tyranid_ravener_spine2">
+            <target>tyranid_ravener_spine2</target>
+            <bone name="tyranid_ravener_chest">
+              <target>tyranid_ravener_chest</target>
+              <bone name="tyranid_ravener_head">
+                <target>tyranid_ravener_head</target>
+              </bone>
+              <bone name="tyranid_ravener_arm_R">
+                <target>tyranid_ravener_arm_R</target>
+              </bone>
+              <bone name="tyranid_ravener_arm_L">
+                <target>tyranid_ravener_arm_L</target>
+              </bone>
+            </bone>
+          </bone>
+        </bone>
+        <bone name="tyranid_ravener_tail">
+          <target>tyranid_ravener_tail</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

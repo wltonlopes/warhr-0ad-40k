@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Primo Tirânida (herói): o Guerreiro, maior (modelo Tripo do usuário, TYRANID_BASIC UNITS.glb; separado e pintado por tools/models/tyranid_units.py).
+     Esqueleto próprio e animações: tools/fps/rig/rig_creature.py tyranid_prime.
+     Velocidade do andar = duração do ciclo x 100 / avanço por ciclo (4 x altura do quadril x seno do balanço), para os pés não deslizarem. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>skeletal/tyranids/tyranid_prime.dae</mesh>
+			<textures>
+				<texture file="skeletal/tyranids/tyranid_prime.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle">
+			<animations>
+				<animation file="creature/tyranid_prime/idle.dae" name="Idle" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="Walk">
+			<animations>
+				<animation file="creature/tyranid_prime/walk.dae" name="Walk" speed="16"/>
+			</animations>
+		</variant>
+		<variant name="Run">
+			<animations>
+				<animation file="creature/tyranid_prime/walk.dae" name="Run" speed="16"/>
+			</animations>
+		</variant>
+		<variant name="attack_melee">
+			<animations>
+				<animation event="0.5" file="creature/tyranid_prime/attack.dae" name="attack_melee" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="attack_ranged">
+			<animations>
+				<animation event="0.3" load="0.8" file="creature/tyranid_prime/attack.dae" name="attack_ranged" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="death">
+			<animations>
+				<animation file="creature/tyranid_prime/death.dae" name="Death" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

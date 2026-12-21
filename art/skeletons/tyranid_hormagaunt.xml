@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tyranid_hormagaunt). -->
+<skeletons>
+  <standard_skeleton title="tyranid_hormagaunt" id="tyranid_hormagaunt">
+    <bone name="tyranid_hormagaunt_root">
+      <bone name="tyranid_hormagaunt_body">
+        <bone name="tyranid_hormagaunt_head">
+        </bone>
+        <bone name="tyranid_hormagaunt_tail1">
+          <bone name="tyranid_hormagaunt_tail2">
+          </bone>
+        </bone>
+        <bone name="tyranid_hormagaunt_thigh_R">
+          <bone name="tyranid_hormagaunt_shin_R">
+          </bone>
+        </bone>
+        <bone name="tyranid_hormagaunt_arm_R">
+        </bone>
+        <bone name="tyranid_hormagaunt_thigh_L">
+          <bone name="tyranid_hormagaunt_shin_L">
+          </bone>
+        </bone>
+        <bone name="tyranid_hormagaunt_arm_L">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tyranid_hormagaunt" target="tyranid_hormagaunt">
+    <identifier>
+      <root>tyranid_hormagaunt_root</root>
+    </identifier>
+    <bone name="tyranid_hormagaunt_root">
+      <target>tyranid_hormagaunt_root</target>
+      <bone name="tyranid_hormagaunt_body">
+        <target>tyranid_hormagaunt_body</target>
+        <bone name="tyranid_hormagaunt_head">
+          <target>tyranid_hormagaunt_head</target>
+        </bone>
+        <bone name="tyranid_hormagaunt_tail1">
+          <target>tyranid_hormagaunt_tail1</target>
+          <bone name="tyranid_hormagaunt_tail2">
+            <target>tyranid_hormagaunt_tail2</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_hormagaunt_thigh_R">
+          <target>tyranid_hormagaunt_thigh_R</target>
+          <bone name="tyranid_hormagaunt_shin_R">
+            <target>tyranid_hormagaunt_shin_R</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_hormagaunt_arm_R">
+          <target>tyranid_hormagaunt_arm_R</target>
+        </bone>
+        <bone name="tyranid_hormagaunt_thigh_L">
+          <target>tyranid_hormagaunt_thigh_L</target>
+          <bone name="tyranid_hormagaunt_shin_L">
+            <target>tyranid_hormagaunt_shin_L</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_hormagaunt_arm_L">
+          <target>tyranid_hormagaunt_arm_L</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

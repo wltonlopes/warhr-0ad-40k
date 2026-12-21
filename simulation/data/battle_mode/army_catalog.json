@@ -1242,6 +1242,38 @@
 				"Cost": 260,
 				"Max": 4
 			}
+		],
+		"tyranids": [
+			{
+				"Template": "units/tyranids/squad_termagants",
+				"Category": "infantry",
+				"Cost": 110,
+				"Max": 8
+			},
+			{
+				"Template": "units/tyranids/squad_hormagaunts",
+				"Category": "infantry",
+				"Cost": 113,
+				"Max": 8
+			},
+			{
+				"Template": "units/tyranids/squad_genestealers",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 8
+			},
+			{
+				"Template": "units/tyranids/squad_warriors",
+				"Category": "infantry",
+				"Cost": 153,
+				"Max": 8
+			},
+			{
+				"Template": "units/tyranids/squad_raveners",
+				"Category": "infantry",
+				"Cost": 146,
+				"Max": 8
+			}
 		]
 	}
 }

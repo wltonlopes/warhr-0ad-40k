@@ -82,6 +82,7 @@ Mundo-Tumba e Fenda Disforme.
 | Imperium | Guarda Imperial (`imperial`), Space Marines (`marines`) | construídas |
 | Xenos | Orks (`orks`), Tau (`tau`) | construídas |
 | Xenos | Necrons (`necron`) | construídas, mais depressa |
+| Xenos | Tirânidas (`tyranids`) | construídas (brotam sozinhas, devagar) |
 | Xenos | Eldar (`eldar`), Eldar Sombrios (`dark_eldar`) | invocadas |
 | Caos | Caos (`chaos`) | invocadas |
 
@@ -273,6 +274,34 @@ python3 tools/gui/make_menu_textures.py <imagem.png>                     # fundo
 - `tools/civs/civ_imperial.py`, `civ_necron.py`, `civ_tau.py`: unidades, estruturas,
   custos, ataques e poderes de cada civ.
 
+### Tirânidas (o básico inicial)
+
+Modelos do usuário feitos no Tripo3D, guardados em `refs/` (fora do git):
+
+- Prédios: `refs/structures/tyranids/TYRANID_01.glb` e `TYRANID_02.glb`
+  (cinco em cada, empilhados), separados por `tools/models/glb_split.py` e
+  importados por `tools/models/tripo_structures.py` (entradas `tyranids`).
+- Unidades: `refs/vehicles/tyranids/TYRANID_BASIC UNITS.glb` (Termagante,
+  Hormagante, Guerreiro, Ravener e Genestealer numa malha só, sem UV nem
+  textura). `tools/models/tyranid_units.py` separa, cria os UVs e pinta a
+  textura como na folha `TYRANID_UNITS.png` (pele de osso, carapaça roxa em
+  placas, cor do jogador no brilho das placas); `tools/fps/rig/rig_creature.py`
+  (`tyranid_*`) faz o esqueleto e as animações (andar digitígrado, golpe das
+  foices, tiro, obra do Operário, morte; o Ravener serpenteia). O Gaunt
+  Operário e o Primo Tirânida são o Hormagante e o Guerreiro em outra escala.
+- Arte do seletor: `tools/models/tyranid_keyart.py` (Blender 2.80).
+
+```sh
+python3 tools/models/glb_split.py refs/structures/tyranids/TYRANID_01.glb refs/structures/tyranids \
+  trygon_warren carnifex_chamber brood_womb brood_spire gaunt_hive
+python3 tools/models/glb_split.py refs/structures/tyranids/TYRANID_02.glb refs/structures/tyranids \
+  capillary_tower magma_vent reclamation_pool spore_chimney hive_spire
+blender -b --python tools/models/tripo_structures.py -- refs/structures/tyranids hive_spire gaunt_hive ...
+python3 tools/models/tyranid_units.py "refs/vehicles/tyranids/TYRANID_BASIC UNITS.glb" refs/vehicles/tyranids
+blender -b --python tools/fps/rig/rig_creature.py -- refs/vehicles tyranid_hormagaunt   # e os outros tyranid_*
+RIG_DUMP=<pasta> blender -b --python tools/fps/rig/rig_creature.py -- refs/vehicles tyranid_warrior  # poses em .obj para conferir
+```
+
 ## Testes
 
 ```sh
@@ -296,6 +325,9 @@ python3 tools/animation/psa_pose.py <malha.dae> <animação> 0.4 <saída.obj> --
 - Guerreiro e Imortal Necron usam o modelo do Lorde (é o único Necron de
   infantaria em `refs/`).
 - Veículos e prédios não têm áreas na cor do jogador (como no modern_wars).
+- Tirânidas: só o básico (cinco ninhadas, Operário e Primo, dez prédios); sem
+  tecnologias próprias no Útero de Xenótipos, sem veículos/monstros e sem
+  unidade suprema. Na campanha, as bioformas sem modelo usam a mais parecida.
 - Tau: o Técnico (trabalhador) usa o corpo do Guerreiro do Fogo; a XV8 é
   malha parada (desliza, como o Monólito).
 - Equilíbrio: nas partidas de teste sobra Energia (milhares no fim) e a

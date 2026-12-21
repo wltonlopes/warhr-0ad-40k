@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Agulha Tyranicus (arsenal) -->
+<Entity parent="structures/rome/arsenal">
+  <Cost>
+    <BuildTime>60</BuildTime>
+    <Resources replace="">
+      <requisition>300</requisition>
+      <energy>150</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="21.0" depth="18.7"/>
+    <Height>17.4</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="19.0" depth="16.7"/>
+  </Obstruction>
+  <Health>
+    <Max>2600</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.5</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>tyranids</Civ>
+    <GenericName>Agulha Tyranicus</GenericName>
+    <SpecificName>Tirânidas</SpecificName>
+    <Tooltip>Agulha Tyranicus: estrutura de nível, exigida pelo Nível 3.</Tooltip>
+    <Icon>structures/tyranids/tyranids_brood_spire.png</Icon>
+    <Classes datatype="tokens">DowTierBuilding DowArsenal</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <Trainer disable=""/>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <StatusBars>
+    <HeightOffset>20.4</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/tyranids/arsenal.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_4x4.xml</FoundationActor>
+  </VisualActor>
+</Entity>
