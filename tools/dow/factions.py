@@ -1144,6 +1144,9 @@ LEGIONS.derive(FACTIONS, VOICES, ORDER)
 # Badab: facção própria do Tirano (tools/dow/badab.py), sobre as tabelas dos Space Marines.
 import badab as BADAB  # noqa: E402
 BADAB.derive(FACTIONS, VOICES, ORDER)
+# Vraks: facção própria do Arqui-Diácono Xaphan (tools/dow/vraks.py), sobre as tabelas da Guarda Imperial.
+import vraks as VRAKS  # noqa: E402
+VRAKS.derive(FACTIONS, VOICES, ORDER)
 SUBFACTIONS = {CHAPTERS.BASE: CHAPTERS, LEGIONS.BASE: LEGIONS}
 
 

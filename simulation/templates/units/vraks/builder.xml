@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Tecnossacerdote Renegado: Servo do Mechanicus Sombrio: ergue as obras de Vraks a partir dos contêineres dos depósitos e repara os veículos. -->
+<Entity parent="template_unit_support_civilian">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Pistola</AttackName>
+      <Damage>
+        <Pierce>6</Pierce>
+      </Damage>
+      <MaxRange>40</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/las_bolt.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/las_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>300</Speed>
+        <Spread>1.6</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>1</Population>
+    <BuildTime>15</BuildTime>
+    <Resources replace="">
+      <requisition>60</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Builder>
+    <Rate>1.0</Rate>
+    <Entities datatype="tokens" replace="">
+      structures/vraks/hq
+      structures/vraks/barracks
+      structures/vraks/generator
+      structures/vraks/armory
+      structures/vraks/stable
+      structures/vraks/arsenal
+      structures/vraks/turret
+      structures/vraks/trench
+    </Entities>
+  </Builder>
+  <TrainingRestrictions>
+    <Category>Worker</Category>
+  </TrainingRestrictions>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>240</Max>
+  </Health>
+  <Identity>
+    <Civ>vraks</Civ>
+    <GenericName>Tecnossacerdote Renegado</GenericName>
+    <SpecificName>Vraks</SpecificName>
+    <Phenotype datatype="tokens">male female</Phenotype>
+    <Tooltip>Servo do Mechanicus Sombrio: ergue as obras de Vraks a partir dos contêineres dos depósitos e repara os veículos.</Tooltip>
+    <Icon>w40k/vraks/r1c3.png</Icon>
+    <Classes datatype="tokens">Worker DowBuilder</Classes>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>6</Hack>
+        <Pierce>8</Pierce>
+        <Crush>4</Crush>
+        <Fire>4</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/guard_{phenotype}/select.xml</select>
+      <order_walk>voice/w40k/guard_{phenotype}/walk.xml</order_walk>
+      <order_garrison>voice/w40k/guard_{phenotype}/walk.xml</order_garrison>
+      <order_attack>voice/w40k/guard_{phenotype}/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/guard_{phenotype}/attack.xml</order_attack_move>
+      <order_build>voice/w40k/guard_{phenotype}/build.xml</order_build>
+      <order_repair>voice/w40k/guard_{phenotype}/build.xml</order_repair>
+      <attack_ranged>attack/weapon/w40k/lasgun.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>9.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <ResourceGatherer disable=""/>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <VisualActor>
+    <Actor>units/w40k/imperial/techpriest.xml</Actor>
+  </VisualActor>
+</Entity>

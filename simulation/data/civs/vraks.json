@@ -1,0 +1,109 @@
+{
+	"Code": "vraks",
+	"Culture": "w40k",
+	"Name": "Vraks",
+	"Region": "Caos",
+	"Emblem": "session/portraits/emblems/emblem_vraks.png",
+	"History": "O mundo-arsenal de Vraks Prime: a cidadela, as fortificações e os depósitos de armas de um setor inteiro. O Arqui-Diácono Xaphan prega a heresia, a Milícia e os Discípulos se levantam contra Terra e a Guarda é chamada para um cerco de dezessete anos. Quando as defesas cedem, os Red Corsairs e os servos de Khorne chegam, e os sacrifícios de Xaphan abrem a Disformidade sobre Vraks.",
+	"Music": [
+		{
+			"File": "w40k/Unholy_Knight.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Darkest_Child.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Gathering_Darkness.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Black_Vortex.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Volatile_Reaction.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "A Cidadela de Vraks",
+			"History": "",
+			"Description": "Bastiões e depósitos de um mundo-arsenal: as estruturas têm +20% de vida e os blindados custam 15% menos."
+		},
+		{
+			"Name": "Os Discípulos de Xaphan",
+			"History": "",
+			"Description": "O QG prega a heresia: bandos de cultistas baratos ao lado da Milícia Renegada, que cresce até dez."
+		},
+		{
+			"Name": "A Profanação",
+			"History": "",
+			"Description": "No Nível 3 a Milícia vira traidora (+15% de dano), chegam os Red Corsairs, os Berserkers e Zhufor de Khorne, e An'ggrath, o Desatado, pode ser invocado. Começa o Favor de Khorne: os abates trazem as bênçãos, Khorne primeiro."
+		}
+	],
+	"WallSets": [],
+	"StartEntities": [
+		{
+			"Template": "structures/vraks/hq"
+		},
+		{
+			"Template": "units/vraks/builder"
+		},
+		{
+			"Template": "units/vraks/squad_disciples"
+		}
+	],
+	"AINames": [
+		"Milícia de Vraks",
+		"Discípulos de Xaphan",
+		"Renegados de Vraks"
+	],
+	"SkirmishReplacements": {
+		"skirmish/structures/default_civil_centre": "structures/vraks/hq",
+		"skirmish/units/default_support_female_citizen": "units/vraks/builder",
+		"skirmish/units/default_support_civilian": "",
+		"skirmish/units/default_infantry_melee_b": "units/vraks/squad_disciples",
+		"skirmish/units/default_infantry_ranged_b": "",
+		"skirmish/units/default_cavalry": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/structures/default_house_10": "",
+		"skirmish/structures/default_house_5": "",
+		"skirmish/structures/default_corral": "",
+		"skirmish/structures/default_fortress": "",
+		"skirmish/structures/default_market": "",
+		"skirmish/structures/default_temple": "",
+		"skirmish/structures/default_wall_gate": "",
+		"skirmish/structures/default_wall_long": "",
+		"skirmish/structures/default_wall_medium": "",
+		"skirmish/structures/default_wall_short": "",
+		"skirmish/structures/default_wall_tower": "",
+		"skirmish/structures/default_wonder": "",
+		"skirmish/structures/default_farmstead": "",
+		"skirmish/structures/default_storehouse": "",
+		"skirmish/structures/default_dock": "",
+		"skirmish/structures/default_barracks": "structures/vraks/barracks",
+		"skirmish/structures/default_field": "structures/vraks/generator",
+		"skirmish/structures/default_forge": "structures/vraks/armory",
+		"skirmish/structures/default_stable": "structures/vraks/stable",
+		"skirmish/structures/default_arsenal": "structures/vraks/arsenal",
+		"skirmish/structures/default_range": "",
+		"skirmish/structures/default_sentry_tower": "structures/vraks/turret",
+		"skirmish/structures/default_defense_tower": "structures/vraks/turret",
+		"skirmish/structures/default_outpost": "",
+		"skirmish/units/special_starting_unit": ""
+	},
+	"SelectableInGameSetup": true
+}

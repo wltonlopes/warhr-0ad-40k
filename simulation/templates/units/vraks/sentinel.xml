@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Sentinela -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Multilaser</AttackName>
+      <Damage>
+        <Pierce>12</Pierce>
+        <Crush>2</Crush>
+      </Damage>
+      <MaxRange>75</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>350</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/las_bolt_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/las_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>340</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>3</Population>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>160</requisition>
+      <energy>60</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>1100</Max>
+  </Health>
+  <Identity>
+    <Civ>vraks</Civ>
+    <GenericName>Sentinela</GenericName>
+    <SpecificName>Vraks</SpecificName>
+    <Icon>units/imperial/imperial_sentinel_walker.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>18</Hack>
+        <Pierce>20</Pierce>
+        <Crush>8</Crush>
+        <Fire>8</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/guard_crew/select.xml</select>
+      <order_walk>voice/w40k/guard_crew/walk.xml</order_walk>
+      <order_garrison>voice/w40k/guard_crew/walk.xml</order_garrison>
+      <order_attack>voice/w40k/guard_crew/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/guard_crew/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/multilaser.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>9.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="6.0" depth="7.0"/>
+    <Height>15.0</Height>
+  </Footprint>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
+  <Detector>
+    <Range>50</Range>
+  </Detector>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <VisualActor>
+    <Actor>units/imperial/sentinel_walker.xml</Actor>
+  </VisualActor>
+</Entity>

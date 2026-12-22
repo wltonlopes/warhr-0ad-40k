@@ -514,6 +514,14 @@ def gen_units(civ, f):
 	if f.get("turret_vehicles"):
 		G["vehicles"](civ, {k: G["IMPERIAL"]["vehicles"][k] for k in f["turret_vehicles"]})
 		G["aircraft"](civ, {k: G["IMPERIAL"]["aircraft"][k] for k in f.get("aircraft", [])})
+		if F.base(civ) != civ:
+			# Facção derivada (Vraks, tools/dow/vraks.py): malha e textura são as da família.
+			folder = os.path.join(MOD, "art/actors/vehicle", civ)
+			for fname in sorted(os.listdir(folder)):
+				text = open(os.path.join(folder, fname), encoding="utf-8").read()
+				fixed = re.sub(r'(<mesh>|file=")vehicle/%s/' % civ, r"\1vehicle/%s/" % F.base(civ), text)
+				if fixed != text:
+					write("art/actors/vehicle/%s/%s" % (civ, fname), fixed)
 		for k in f["turret_vehicles"] + f.get("aircraft", []):
 			add_voice(base + k, F.VOICES[civ].get("vehicles", F.VOICES[civ]["_"]))
 			trains.setdefault(f.get("vehicle_at", {}).get(k, "stable"), []).append(base + k)
@@ -1308,6 +1316,8 @@ def main():
 	F.LEGIONS.assets(write)
 	# Badab: Astral Claws, Guarda Secessionista e Red Corsairs (tools/dow/badab.py).
 	F.BADAB.assets(write)
+	# Vraks: a Milícia Renegada (tools/dow/vraks.py).
+	F.VRAKS.assets(write)
 	# Decalque de solo dos Tirânidas e dos Necrons (tools/dow/creep.py).
 	creep.assets(write)
 	ritual_fx.summon_fx(write)

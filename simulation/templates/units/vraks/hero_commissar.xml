@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Pregador de Xaphan: Herói: prega a heresia do Arqui-Diácono e mantém os pelotões em pé à sua volta. -->
+<Entity parent="template_unit_hero_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Pistola bolter</AttackName>
+      <Damage>
+        <Pierce>18</Pierce>
+      </Damage>
+      <MaxRange>45</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>900</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>260</Speed>
+        <Spread>1.6</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Espada-serra</AttackName>
+      <Damage>
+        <Hack>40</Hack>
+        <Pierce>8</Pierce>
+      </Damage>
+      <MaxRange>4.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>900</RepeatTime>
+    </Melee>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Cost>
+    <Population>3</Population>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>50</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>900</Max>
+  </Health>
+  <Identity>
+    <Civ>vraks</Civ>
+    <GenericName>Pregador de Xaphan</GenericName>
+    <SpecificName>Vraks</SpecificName>
+    <Tooltip>Herói: prega a heresia do Arqui-Diácono e mantém os pelotões em pé à sua volta.</Tooltip>
+    <Icon>w40k/vraks/r1c0.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>6</Hack>
+        <Pierce>8</Pierce>
+        <Crush>4</Crush>
+        <Fire>4</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/commissar/select.xml</select>
+      <order_walk>voice/w40k/commissar/walk.xml</order_walk>
+      <order_garrison>voice/w40k/commissar/walk.xml</order_garrison>
+      <order_attack>voice/w40k/commissar/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/commissar/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/machine_gun.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>10.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <ExperienceTrainer>
+    <Range>35</Range>
+    <Amount>5</Amount>
+    <Interval>2000</Interval>
+  </ExperienceTrainer>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Abilities>
+    <List datatype="tokens">summary_execution for_the_emperor</List>
+  </Abilities>
+  <VisualActor>
+    <Actor>units/w40k/imperial/commissar.xml</Actor>
+  </VisualActor>
+</Entity>

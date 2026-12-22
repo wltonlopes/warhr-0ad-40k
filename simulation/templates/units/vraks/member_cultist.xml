@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reforço de esquadrão: Discípulo de Xaphan (comprado com o esquadrão selecionado). -->
+<Entity parent="dow_member|units/vraks/cultist">
+  <Cost>
+    <Population>0</Population>
+    <BuildTime>8</BuildTime>
+    <Resources replace="">
+      <requisition>16</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <GenericName>Discípulo de Xaphan</GenericName>
+    <Tooltip>Reforço: mais um soldado para o esquadrão selecionado.</Tooltip>
+    <SelectionGroupName>units/vraks/squad_disciples</SelectionGroupName>
+  </Identity>
+</Entity>

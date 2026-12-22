@@ -425,6 +425,9 @@ def civ_techs(civ):
 	if civ == "badab":
 		# Badab (tools/dow/badab.py): as gerais dos Space Marines e as do Tirano.
 		return "marines", SM_GENERAL + SM_CHAPTER["astral_claws"]
+	if civ == "vraks":
+		# Vraks (tools/dow/vraks.py): as da Guarda Imperial.
+		return "imperial", IMPERIAL
 	if civ.startswith("marines"):
 		chapter = civ[len("marines_"):] or "ultramarines"
 		return "marines", SM_GENERAL + SM_CHAPTER[chapter]
@@ -436,7 +439,7 @@ def civ_techs(civ):
 
 
 CIVS = ["imperial", "marines", "marines_salamanders", "marines_blood_angels", "marines_dark_angels", "marines_space_wolves",
-	"marines_imperial_fists", "marines_black_templars", "badab", "orks", "eldar", "dark_eldar", "chaos", "chaos_death_guard",
+	"marines_imperial_fists", "marines_black_templars", "badab", "vraks", "orks", "eldar", "dark_eldar", "chaos", "chaos_death_guard",
 	"chaos_world_eaters", "chaos_thousand_sons", "chaos_emperors_children", "chaos_word_bearers", "necron", "tau"]
 
 

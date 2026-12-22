@@ -1764,6 +1764,99 @@
 		"card": "dow/civs/card_badab.png"
 	},
 	{
+		"civ": "vraks",
+		"name": "Vraks",
+		"group": "Caos",
+		"emblem": "dow/emblems/vraks.png",
+		"history": "O mundo-arsenal de Vraks Prime: a cidadela, as fortificações e os depósitos de armas de um setor inteiro. O Arqui-Diácono Xaphan prega a heresia, a Milícia e os Discípulos se levantam contra Terra e a Guarda é chamada para um cerco de dezessete anos. Quando as defesas cedem, os Red Corsairs e os servos de Khorne chegam, e os sacrifícios de Xaphan abrem a Disformidade sobre Vraks.",
+		"bonuses": [
+			{
+				"name": "A Cidadela de Vraks",
+				"desc": "Bastiões e depósitos de um mundo-arsenal: as estruturas têm +20% de vida e os blindados custam 15% menos."
+			},
+			{
+				"name": "Os Discípulos de Xaphan",
+				"desc": "O QG prega a heresia: bandos de cultistas baratos ao lado da Milícia Renegada, que cresce até dez."
+			},
+			{
+				"name": "A Profanação",
+				"desc": "No Nível 3 a Milícia vira traidora (+15% de dano), chegam os Red Corsairs, os Berserkers e Zhufor de Khorne, e An'ggrath, o Desatado, pode ser invocado. Começa o Favor de Khorne: os abates trazem as bênçãos, Khorne primeiro."
+			}
+		],
+		"builder": "Tecnossacerdote Renegado",
+		"mode": "build",
+		"squads": [
+			"Milícia Renegada de Vraks",
+			"Guarda da Cidadela",
+			"Ogryns Renegados",
+			"Discípulos de Xaphan",
+			"Red Corsairs de Huron",
+			"Berserkers de Zhufor"
+		],
+		"artParent": "imperial",
+		"leader": "Arqui-Diácono Xaphan",
+		"roster": [
+			{
+				"name": "Milícia Renegada de Vraks",
+				"icon": "w40k/vraks/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Guarda da Cidadela",
+				"icon": "w40k/vraks/r1c2.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Ogryns Renegados",
+				"icon": "w40k/astra_inf/r3c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Discípulos de Xaphan",
+				"icon": "w40k/vraks/r2c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Red Corsairs de Huron",
+				"icon": "w40k/vraks/r2c3.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Berserkers de Zhufor",
+				"icon": "w40k/khorne/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Sentinela",
+				"icon": "units/imperial/imperial_sentinel_walker.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Armadura Pesada",
+				"icon": "w40k/astra_veh/r2c2.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Pregador de Xaphan",
+				"icon": "w40k/vraks/r1c0.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Arqui-Diácono Xaphan",
+				"icon": "w40k/vraks/r2c0.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Zhufor, o Carniceiro",
+				"icon": "units/chaos/chaos_lord_t.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "255 96 81",
+		"hero": "dow/civs/hero_vraks.png",
+		"card": "dow/civs/card_vraks.png"
+	},
+	{
 		"civ": "necron",
 		"name": "Necrons",
 		"group": "Xenos",

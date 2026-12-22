@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Quartel da Milícia (barracks) -->
+<Entity parent="structures/rome/barracks">
+  <Cost>
+    <BuildTime>45</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="29.0" depth="14.0"/>
+    <Height>8.8</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="27.0" depth="12.0"/>
+  </Obstruction>
+  <Health>
+    <Max>2500</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>vraks</Civ>
+    <GenericName>Quartel da Milícia</GenericName>
+    <SpecificName>Vraks</SpecificName>
+    <Tooltip>Quartel da Milícia: treina a Milícia Renegada, os Discípulos, os Ogryns, o Pregador de Xaphan e, no Nível 3, os Red Corsairs, os Berserkers e Zhufor.</Tooltip>
+    <Icon>structures/imperial/imperial_military_barracks.png</Icon>
+    <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      w40k_ig_mass_recruitment
+      w40k_ig_military_transport
+      w40k_ig_reserves
+      w40k_ig_infantry_doctrine
+    </Technologies>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/vraks/squad_guardsmen
+      units/vraks/squad_kasrkin
+      units/vraks/squad_ogryn
+      units/vraks/squad_disciples
+      units/vraks/squad_corsairs
+      units/vraks/squad_zhufor
+      units/vraks/hero_commissar
+      units/vraks/hero_lord
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <StatusBars>
+    <HeightOffset>11.8</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/vraks/barracks.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Arsenal da Cidadela (arsenal) -->
+<Entity parent="structures/rome/arsenal">
+  <Cost>
+    <BuildTime>60</BuildTime>
+    <Resources replace="">
+      <requisition>300</requisition>
+      <energy>150</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="33.0" depth="29.1"/>
+    <Height>18.6</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="31.0" depth="27.1"/>
+  </Obstruction>
+  <Health>
+    <Max>2600</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>vraks</Civ>
+    <GenericName>Arsenal da Cidadela</GenericName>
+    <SpecificName>Vraks</SpecificName>
+    <Tooltip>Arsenal da Cidadela (Nível 2): os depósitos do mundo-arsenal; treina o Leman Russ e a Armadura Pesada. Exigido pelo Nível 3; nele os sacrifícios invocam An'ggrath, o Desatado. Libera o Bombardeio Orbital, a Patrulha de Thunderbolts e o Bombardeio do Marauder.</Tooltip>
+    <Icon>structures/imperial/imperial_mars_partner_command.png</Icon>
+    <Classes datatype="tokens">DowTierBuilding DowArsenal</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      w40k_ig_artillery_batteries
+      w40k_ig_rocket_artillery
+      w40k_ig_indirect_fire
+      w40k_ig_he_shells
+      w40k_ig_trenches
+      w40k_ig_obstacles
+      w40k_ig_bunkers
+      w40k_ig_reinforced_fortifications
+      w40k_ig_anti_air
+      w40k_ig_artillery_doctrine
+    </Technologies>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/vraks/heavy_knight
+      units/vraks/bloodthirster
+      units/vraks/vehicle_leman_russ
+      units/vraks/vehicle_basilisk
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <AirSupportProvider>
+    <orbital_laser>
+      <Cooldown>240</Cooldown>
+      <Template>special/orbital_laser</Template>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Name>Bombardeio Orbital</Name>
+      <Tooltip>Uma nave da frota imperial dispara sua lança contra o ponto escolhido.</Tooltip>
+    </orbital_laser>
+    <special_1>
+      <Cooldown>150</Cooldown>
+      <Template>special/dow/powers/vraks_thunderbolt</Template>
+      <Mission>air_patrol</Mission>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Icon>special/vraks_thunderbolt.png</Icon>
+      <Name>Patrulha de Thunderbolts</Name>
+      <Tooltip>Dois caças Thunderbolt decolam do Comando Padrão Marte, circulam sobre o ponto escolhido por 45 s abatendo aeronaves e metralhando veículos e tropas com autocanhões, e voltam para pousar.</Tooltip>
+    </special_1>
+    <special_2>
+      <Cooldown>240</Cooldown>
+      <Template>special/dow/powers/vraks_marauder</Template>
+      <Mission>strategic_bomber</Mission>
+      <BombCount>22</BombCount>
+      <BombingLength>110</BombingLength>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Icon>special/vraks_marauder.png</Icon>
+      <Name>Bombardeio do Marauder</Name>
+      <Tooltip>Um bombardeiro pesado Marauder cruza o campo devagar e despeja um tapete longo de bombas: arrasa infantaria em massa e bases. Fere também quem for seu.</Tooltip>
+    </special_2>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>21.6</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/vraks/arsenal.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
+  </VisualActor>
+</Entity>

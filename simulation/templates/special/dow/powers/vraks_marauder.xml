@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Vraks: Um bombardeiro pesado Marauder cruza o campo devagar e despeja um tapete longo de bombas: arrasa infantaria em massa e bases. Fere também quem for seu. -->
+<Entity parent="special/strategic_bomber">
+  <Identity>
+    <Civ>vraks</Civ>
+  </Identity>
+  <StrategicBomber>
+    <Speed>38</Speed>
+    <FlightAltitude>34</FlightAltitude>
+    <Bomb>
+      <Damage replace="">
+        <Crush>120</Crush>
+        <Fire>40</Fire>
+      </Damage>
+      <Radius>9</Radius>
+      <ActorName>props/units/weapons/frag_grenade.xml</ActorName>
+      <ImpactActorName>props/units/explosions/large_explosion.xml</ImpactActorName>
+    </Bomb>
+  </StrategicBomber>
+  <VisualActor>
+    <Actor>vehicle/imperial/marauder.xml</Actor>
+  </VisualActor>
+</Entity>

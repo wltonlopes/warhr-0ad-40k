@@ -210,6 +210,8 @@ UNIT = {
 		"devilfish": [drones("units/tau/gun_drone", 1, 2)],
 		"harbinger": [drones("units/tau/gun_drone", 2, 4)],
 	},
+	# Vraks (tools/dow/vraks.py): as da Guarda Imperial e An'ggrath.
+	"vraks": {"bloodthirster": [trample(True)]},
 	# Tirânidas: Genestealers e Raveners se escondem; os Guerreiros sinápticos farejam.
 	"tyranids": {
 		"genestealer": [INFILTRATE], "ravener": [INFILTRATE], "warrior": [detector(40)], "hero_prime": [detector(40)],
@@ -447,12 +449,17 @@ def apply(write):
 	count = 0
 	for civ in F.ORDER:
 		fam = F.base(civ)
-		for name, blocks in UNIT.get(fam, {}).items():
+		table = dict(UNIT.get(fam, {}), **(UNIT.get(civ, {}) if civ != fam else {}))
+		for name, blocks in table.items():
 			rel = "simulation/templates/units/%s/%s.xml" % (civ, name)
 			path = os.path.join(MOD, rel)
 			if not os.path.exists(path):
-				print("mechanics: falta", rel)
+				# Facções derivadas (Vraks) não têm todas as unidades da família.
+				if civ == fam:
+					print("mechanics: falta", rel)
 				continue
+			# Reforços da Valkyrie: os esquadrões da própria civ.
+			blocks = [b.replace("units/%s/squad_" % fam, "units/%s/squad_" % civ) for b in blocks]
 			write(rel, inject(open(path, encoding="utf-8").read(), blocks))
 			count += 1
 		role = STRUCT.get(fam)
@@ -533,6 +540,9 @@ def faction_data(civ):
 	if civ == F.BADAB.CIV:
 		# Badab: a Queda (Red Corsairs), o Favor do Caos Indiviso e os rituais.
 		return F.BADAB.faction_data(FACTION["chaos"]["Favor"])
+	if civ == F.VRAKS.CIV:
+		# Vraks: a Cidadela, a Profanação e o Favor de Khorne.
+		return F.VRAKS.faction_data(FACTION["chaos"]["Favor"])
 	data = FACTION.get(F.base(civ))
 	if not data or "Favor" not in data or not (f.get("god") or f.get("favor_rate", 1.0) != 1.0):
 		return data

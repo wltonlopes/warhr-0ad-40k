@@ -22,7 +22,7 @@
 var DowFx = {
 	"Family": function(civ)
 	{
-		const families = { "chaos": ["chaos"], "dark_eldar": ["dark_eldar"], "imperium": ["imperial", "marines", "badab"] };
+		const families = { "chaos": ["chaos"], "dark_eldar": ["dark_eldar"], "imperium": ["imperial", "marines", "badab", "vraks"] };
 		for (const family in families)
 			if (families[family].some(name => civ == name || civ.startsWith(name + "_")))
 				return family;

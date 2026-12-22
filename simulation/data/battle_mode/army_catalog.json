@@ -1193,6 +1193,56 @@
 				"Max": 4
 			}
 		],
+		"vraks": [
+			{
+				"Template": "units/vraks/squad_guardsmen",
+				"Category": "infantry",
+				"Cost": 120,
+				"Max": 8
+			},
+			{
+				"Template": "units/vraks/squad_kasrkin",
+				"Category": "infantry",
+				"Cost": 173,
+				"Max": 8
+			},
+			{
+				"Template": "units/vraks/squad_ogryn",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			},
+			{
+				"Template": "units/vraks/squad_disciples",
+				"Category": "infantry",
+				"Cost": 110,
+				"Max": 8
+			},
+			{
+				"Template": "units/vraks/squad_corsairs",
+				"Category": "infantry",
+				"Cost": 166,
+				"Max": 8
+			},
+			{
+				"Template": "units/vraks/squad_zhufor",
+				"Category": "infantry",
+				"Cost": 186,
+				"Max": 8
+			},
+			{
+				"Template": "units/vraks/sentinel",
+				"Category": "armor",
+				"Cost": 173,
+				"Max": 4
+			},
+			{
+				"Template": "units/vraks/heavy_knight",
+				"Category": "armor",
+				"Cost": 260,
+				"Max": 4
+			}
+		],
 		"necron": [
 			{
 				"Template": "units/necron/squad_warriors",

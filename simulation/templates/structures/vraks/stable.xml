@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Comando Mecanizado (stable) -->
+<Entity parent="structures/rome/stable">
+  <Cost>
+    <BuildTime>60</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>100</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="29.6" depth="31.0"/>
+    <Height>13.6</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="27.6" depth="29.0"/>
+  </Obstruction>
+  <Health>
+    <Max>2800</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>vraks</Civ>
+    <GenericName>Comando Mecanizado</GenericName>
+    <SpecificName>Vraks</SpecificName>
+    <Tooltip>Comando Mecanizado: os blindados leves dos depósitos de Vraks: Sentinela, Chimera e Valkyrie. Poder (Nível 2): Ataque de Precisão da Valkyrie. Poder especial (Nível 2): Ataque de Precisão da Valkyrie.</Tooltip>
+    <Icon>structures/imperial/imperial_mechanical_control.png</Icon>
+    <Classes datatype="tokens">DowStable</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      w40k_ig_chimera
+      w40k_ig_leman_russ
+      w40k_ig_vehicle_armour
+      w40k_ig_engines
+      w40k_ig_targeting
+      w40k_ig_vehicle_maintenance
+      w40k_ig_armoured_doctrine
+    </Technologies>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/vraks/sentinel
+      units/vraks/vehicle_chimera
+      units/vraks/aircraft_valkyrie
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>10</Bonus>
+  </Population>
+  <AirSupportProvider>
+    <special_1>
+      <Cooldown>120</Cooldown>
+      <Template>special/dow/powers/imperial_valkyrie</Template>
+      <Mission>strategic_bomber</Mission>
+      <BombCount>4</BombCount>
+      <BombingLength>14</BombingLength>
+      <RequiredTechnology>phase_town</RequiredTechnology>
+      <Icon>special/vraks_valkyrie.png</Icon>
+      <Name>Ataque de Precisão da Valkyrie</Name>
+      <Tooltip>Uma Valkyrie vem da direção do Comando Mecanizado e dispara uma salva curta de foguetes pesados exatamente sobre o alvo: ótimo contra blindados e estruturas isoladas.</Tooltip>
+    </special_1>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>16.6</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/vraks/stable.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
+  </VisualActor>
+</Entity>

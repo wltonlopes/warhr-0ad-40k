@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Leman Russ: carro de combate principal. Lento, muito resistente; a torre (canhão de batalha) atira. -->
+<Entity parent="template_unit_vehicle_landvehicle">
+  <Attack disable=""/>
+  <Cost>
+    <Population>4</Population>
+    <BuildTime>50</BuildTime>
+    <Resources replace="">
+      <requisition>180</requisition>
+      <energy>520</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="9.2" depth="15.0"/>
+    <Height>6.3</Height>
+    <MaxSpawnDistance>10</MaxSpawnDistance>
+  </Footprint>
+  <Health>
+    <Max>1400</Max>
+  </Health>
+  <Identity>
+    <Civ>vraks</Civ>
+    <GenericName>Carro de Combate</GenericName>
+    <SpecificName>Leman Russ</SpecificName>
+    <Tooltip>Carro de combate (fase 2): canhão de batalha com explosão em área, forte contra veículos e estruturas. Lento e muito resistente.</Tooltip>
+    <Icon>units/vraks/leman_russ.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage>
+        <Hack op="add">8</Hack>
+        <Pierce op="add">11</Pierce>
+        <Crush op="add">8</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <TurretHolder>
+    <TurretPoints>
+      <Turret>
+        <!-- X = lado, Y = altura, Z = frente: "mount" de tools/models/export_report.json
+             (X = -x, Y = z, Z = -y). -->
+        <X>-0.11</X>
+        <Y>4.68</Y>
+        <Z>1.85</Z>
+        <Template>units/vraks/vehicle_leman_russ_turret</Template>
+        <Angle>180.00</Angle>
+        <Ejectable>false</Ejectable>
+      </Turret>
+    </TurretPoints>
+  </TurretHolder>
+  <UnitMotion>
+    <WalkSpeed>9</WalkSpeed>
+  </UnitMotion>
+  <VehicleSound>
+    <MoveSound>actor/vehicle/engine_tracked.xml</MoveSound>
+    <Interval>1450</Interval>
+  </VehicleSound>
+  <VehicleSeparation>
+    <Radius>6.0</Radius>
+  </VehicleSeparation>
+  <TrackMarks>
+    <Template>special/tracks/track_tracked</Template>
+    <Offset>3.69</Offset>
+    <Spacing>2.6</Spacing>
+    <Lifetime>10</Lifetime>
+  </TrackMarks>
+  <Trample>
+    <Radius>5.0</Radius>
+    <FrontOnly>true</FrontOnly>
+    <MinSpeedRatio>0.75</MinSpeedRatio>
+    <Interval>300</Interval>
+    <Cooldown>1500</Cooldown>
+    <Damage>
+      <Hack>15</Hack>
+      <Crush>35</Crush>
+    </Damage>
+    <Classes datatype="tokens">Infantry</Classes>
+    <RestrictedClasses datatype="tokens">Structure Vehicle Aircraft</RestrictedClasses>
+    <Knockback>5</Knockback>
+  </Trample>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <VisualActor>
+    <Actor>vehicle/vraks/leman_russ.xml</Actor>
+  </VisualActor>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/guard_crew/select.xml</select>
+      <order_walk>voice/w40k/guard_crew/walk.xml</order_walk>
+      <order_garrison>voice/w40k/guard_crew/walk.xml</order_garrison>
+      <order_attack>voice/w40k/guard_crew/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/guard_crew/attack.xml</order_attack_move>
+    </SoundGroups>
+  </Sound>
+</Entity>

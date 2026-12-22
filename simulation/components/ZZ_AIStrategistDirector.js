@@ -35,7 +35,9 @@
 		// Legiões do Caos (tools/dow/legions.py).
 		"chaos_death_guard", "chaos_world_eaters", "chaos_thousand_sons", "chaos_emperors_children", "chaos_word_bearers",
 		// Badab, a facção do Tirano (tools/dow/badab.py).
-		"badab"];
+		"badab",
+		// Vraks, a facção de Xaphan (tools/dow/vraks.py).
+		"vraks"];
 
 	/**
 	 * Ordem de construção: [template, quantidade]. Vale a primeira linha

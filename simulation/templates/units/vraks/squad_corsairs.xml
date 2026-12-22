@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Red Corsairs de Huron -->
+<Entity parent="dow_squad|units/vraks/chaos_marine">
+  <Cost>
+    <Population>9</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>320</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/vraks/member_chaos_marine:5 units/vraks/member_havoc:2</MemberTemplates>
+    <InitialMembers>3</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/vraks/member_chaos_marine units/vraks/member_havoc</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Red Corsairs de Huron</GenericName>
+    <SpecificName>Vraks</SpecificName>
+    <Tooltip>Nível 3: os renegados de Huron Blackheart desembarcam para reforçar Vraks; o Havoc leva o lança-mísseis. Começa com 4, cresce até 8: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>w40k/vraks/r2c3.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <BattalionTactics>
+    <XpRate>1.5</XpRate>
+    <VeteranBonus>1.5</VeteranBonus>
+    <Upgrades datatype="tokens">ig_sergeant ig_junior_commissar ig_hotshot ig_sniper_scopes ig_carapace ig_medipack</Upgrades>
+  </BattalionTactics>
+</Entity>

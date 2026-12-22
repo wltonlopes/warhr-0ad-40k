@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reforço de esquadrão: Guarda da Cidadela (comprado com o esquadrão selecionado). -->
+<Entity parent="dow_member|units/vraks/kasrkin">
+  <Cost>
+    <Population>0</Population>
+    <BuildTime>8</BuildTime>
+    <Resources replace="">
+      <requisition>50</requisition>
+      <energy>12</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <GenericName>Guarda da Cidadela</GenericName>
+    <Tooltip>Reforço: mais um soldado para o esquadrão selecionado.</Tooltip>
+    <SelectionGroupName>units/vraks/squad_kasrkin</SelectionGroupName>
+  </Identity>
+</Entity>

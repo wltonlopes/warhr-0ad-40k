@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Gerador de Plasma (generator) -->
+<Entity parent="structures/rome/field">
+  <Cost>
+    <BuildTime>30</BuildTime>
+    <Resources replace="">
+      <requisition>80</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="17.0" depth="11.7"/>
+    <Height>5.9</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="15.0" depth="9.7"/>
+  </Obstruction>
+  <Health>
+    <Max>900</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+    <Category>Field</Category>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>vraks</Civ>
+    <GenericName>Gerador de Plasma</GenericName>
+    <SpecificName>Vraks</SpecificName>
+    <Tooltip>Gerador de Plasma: 1,5 de Energia por segundo (a Guarda não tem gerador avançado). Limite de 4, mais 2 por Quartel-General.</Tooltip>
+    <Icon>structures/imperial/imperial_reator_level_01.png</Icon>
+    <Classes datatype="tokens">DowGenerator</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <ResourceSupply disable=""/>
+  <ResourceTrickle>
+    <Rates>
+      <energy>1.5</energy>
+    </Rates>
+    <Interval>1000</Interval>
+  </ResourceTrickle>
+  <StatusBars>
+    <HeightOffset>8.9</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/vraks/generator.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_3x3.xml</FoundationActor>
+  </VisualActor>
+</Entity>

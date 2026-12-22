@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Controle Tático (armory) -->
+<Entity parent="structures/rome/forge">
+  <Cost>
+    <BuildTime>45</BuildTime>
+    <Resources replace="">
+      <requisition>200</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="27.0" depth="20.8"/>
+    <Height>16.1</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="25.0" depth="18.8"/>
+  </Obstruction>
+  <Health>
+    <Max>2000</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>vraks</Civ>
+    <GenericName>Controle Tático</GenericName>
+    <SpecificName>Vraks</SpecificName>
+    <Tooltip>Controle Tático: arma e treina a infantaria avançada; pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Bombardeio de Artilharia.</Tooltip>
+    <Icon>structures/imperial/imperial_tatical_control.png</Icon>
+    <Classes datatype="tokens">DowArmory DowArmory</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      w40k_ig_lasguns
+      w40k_ig_improved_lasguns
+      w40k_ig_heavy_las
+      w40k_ig_grenades
+      w40k_ig_flak_armour
+      w40k_ig_recon
+      w40k_ig_discipline
+      w40k_ig_commissariat
+      w40k_ig_forced_march
+      w40k_ig_carrying_capacity
+    </Technologies>
+  </Researcher>
+  <Trainer disable=""/>
+  <AirSupportProvider>
+    <special_1>
+      <Cooldown>150</Cooldown>
+      <Template>special/dow/powers/imperial_artillery</Template>
+      <Mission>orbital_saturation</Mission>
+      <RequiredTechnology>phase_town</RequiredTechnology>
+      <Icon>special/vraks_artillery.png</Icon>
+      <Name>Bombardeio de Artilharia</Name>
+      <Tooltip>O Controle Tático manda as coordenadas para as baterias Basilisk fora do mapa: uma barragem de obuses cai em arco sobre a área. Fere também quem for seu.</Tooltip>
+    </special_1>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>19.1</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/vraks/armory.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_5x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

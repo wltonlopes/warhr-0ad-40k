@@ -102,7 +102,10 @@ FactionMechanics.prototype.Notify = function(playerID, message, parameters)
 {
 	if (!message)
 		return;
-	const text = message.replace(/%\((\w+)\)s/g, (all, key) => parameters && key in parameters ? parameters[key] : all);
+	// O aviso vira notificação de tempo, que passa por sprintf na interface:
+	// o "%" solto ("+20% de dano") precisa ser "%%".
+	const text = message.replace(/%\((\w+)\)s/g, (all, key) => parameters && key in parameters ? parameters[key] : all)
+		.replace(/%/g, "%%");
 	Engine.QueryInterface(SYSTEM_ENTITY, IID_GuiInterface).PushNotification({
 		"type": "text",
 		"players": [playerID],

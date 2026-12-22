@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Chimera: transporte blindado sobre lagartas. Leva um pelotão; a torre de multilaser atira. -->
+<Entity parent="template_unit_vehicle_landvehicle">
+  <Attack disable=""/>
+  <Cost>
+    <Population>3</Population>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>140</requisition>
+      <energy>300</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="13.9" depth="19.3"/>
+    <Height>8.1</Height>
+    <MaxSpawnDistance>10</MaxSpawnDistance>
+  </Footprint>
+  <GarrisonHolder>
+    <Max>8</Max>
+    <EjectHealth>0</EjectHealth>
+    <EjectClassesOnDestroy datatype="tokens">Infantry Support</EjectClassesOnDestroy>
+    <List datatype="tokens">Infantry Support</List>
+    <BuffHeal>0</BuffHeal>
+    <LoadingRange>10</LoadingRange>
+  </GarrisonHolder>
+  <Health>
+    <Max>800</Max>
+  </Health>
+  <Identity>
+    <Civ>vraks</Civ>
+    <GenericName>Transporte Blindado</GenericName>
+    <SpecificName>Chimera</SpecificName>
+    <Tooltip>Transporte blindado: leva até 8 soldados. Torre de multilaser contra infantaria e veículos leves.</Tooltip>
+    <Icon>units/vraks/chimera.png</Icon>
+  </Identity>
+  <TurretHolder>
+    <TurretPoints>
+      <Turret>
+        <!-- X = lado, Y = altura, Z = frente: "mount" de tools/models/export_report.json
+             (X = -x, Y = z, Z = -y). -->
+        <X>1.48</X>
+        <Y>7.56</Y>
+        <Z>2.13</Z>
+        <Template>units/vraks/vehicle_chimera_turret</Template>
+        <Angle>180.00</Angle>
+        <Ejectable>false</Ejectable>
+      </Turret>
+    </TurretPoints>
+  </TurretHolder>
+  <UnitMotion>
+    <WalkSpeed>13</WalkSpeed>
+  </UnitMotion>
+  <VehicleSound>
+    <MoveSound>actor/vehicle/engine_tracked.xml</MoveSound>
+    <Interval>1450</Interval>
+  </VehicleSound>
+  <VehicleSeparation>
+    <Radius>9.1</Radius>
+  </VehicleSeparation>
+  <TrackMarks>
+    <Template>special/tracks/track_tracked</Template>
+    <Offset>5.93</Offset>
+    <Spacing>2.6</Spacing>
+    <Lifetime>10</Lifetime>
+  </TrackMarks>
+  <Trample>
+    <Radius>5.0</Radius>
+    <FrontOnly>true</FrontOnly>
+    <MinSpeedRatio>0.75</MinSpeedRatio>
+    <Interval>300</Interval>
+    <Cooldown>1500</Cooldown>
+    <Damage>
+      <Hack>15</Hack>
+      <Crush>35</Crush>
+    </Damage>
+    <Classes datatype="tokens">Infantry</Classes>
+    <RestrictedClasses datatype="tokens">Structure Vehicle Aircraft</RestrictedClasses>
+    <Knockback>5</Knockback>
+  </Trample>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <VisualActor>
+    <Actor>vehicle/vraks/chimera.xml</Actor>
+  </VisualActor>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/guard_crew/select.xml</select>
+      <order_walk>voice/w40k/guard_crew/walk.xml</order_walk>
+      <order_garrison>voice/w40k/guard_crew/walk.xml</order_garrison>
+      <order_attack>voice/w40k/guard_crew/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/guard_crew/attack.xml</order_attack_move>
+    </SoundGroups>
+  </Sound>
+</Entity>

@@ -110,6 +110,10 @@ BANNER_ART = {"imperial": (508, 18, 864, 204), "marines": (1366, 18, 1750, 204),
 
 def banner_art(civ):
 	f = F.FACTIONS[civ]
+	if f.get("banner"):
+		# Arte própria (Vraks, tools/dow/vraks.py): (imagem, recorte).
+		path, box = f["banner"]
+		return Image.open(os.path.join(MOD, path)).convert("RGB").crop(box)
 	if f.get("parent"):
 		# Capítulo ou Legião: a arte da facção-mãe nas cores dela.
 		art = banner_art(f["parent"])

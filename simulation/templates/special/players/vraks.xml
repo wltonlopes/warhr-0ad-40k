@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Vraks: sem casas; Requisição dos pontos estratégicos e do QG, Energia dos geradores. -->
+<Entity parent="template_player">
+  <EntityLimits>
+    <Limits>
+      <Worker>4</Worker>
+      <Field>4</Field>
+      <Reactor>2</Reactor>
+      <Relic>1</Relic>
+      <Drone>6</Drone>
+    </Limits>
+    <LimitChangers>
+      <Field>
+        <CivCentre>2</CivCentre>
+      </Field>
+    </LimitChangers>
+  </EntityLimits>
+  <Player>
+    <BarterMultiplier>
+      <Buy>
+        <requisition>1.0</requisition>
+        <energy>1.0</energy>
+      </Buy>
+      <Sell>
+        <requisition>1.0</requisition>
+        <energy>1.0</energy>
+      </Sell>
+    </BarterMultiplier>
+  </Player>
+  <Identity>
+    <Civ>vraks</Civ>
+    <GenericName>Vraks</GenericName>
+    <History>O mundo-arsenal de Vraks Prime: a cidadela, as fortificações e os depósitos de armas de um setor inteiro. O Arqui-Diácono Xaphan prega a heresia, a Milícia e os Discípulos se levantam contra Terra e a Guarda é chamada para um cerco de dezessete anos. Quando as defesas cedem, os Red Corsairs e os servos de Khorne chegam, e os sacrifícios de Xaphan abrem a Disformidade sobre Vraks.</History>
+    <Icon>emblems/emblem_vraks.png</Icon>
+  </Identity>
+</Entity>
