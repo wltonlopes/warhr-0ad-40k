@@ -4,7 +4,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/rt/imperial_sentinel/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/imperial_sentinel/walker/relax.xml">
 			<mesh>skeletal/imperial/imperial_sentinel.dae</mesh>
 			<textures>
 				<texture file="skeletal/imperial/imperial_sentinel.png" name="baseTex"/>
@@ -13,23 +13,16 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rt/imperial_sentinel/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/rt/imperial_sentinel/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/imperial_sentinel/walker/ready.xml" name="ready"/>
 		<variant file="biped/rt/imperial_sentinel/attack_capture.xml"/>
-		<variant file="biped/rt/imperial_sentinel/build.xml"/>
-		<variant file="biped/rt/imperial_sentinel/death_infantry.xml"/>
-		<variant file="biped/rt/imperial_sentinel/jump_infantry.xml"/>
+		<variant file="biped/rt/imperial_sentinel/walker/death.xml"/>
 	</group>
 	<group>
 		<variant frequency="1" name="fps_visible"/>
 		<variant frequency="0" name="fps_hidden">
 			<mesh>skeletal/fps_hidden/imperial_imperial_sentinel_hidden.dae</mesh>
 			<props>
-				<prop actor="" attachpoint="ammo"/>
-				<prop actor="" attachpoint="shield"/>
-				<prop actor="" attachpoint="shield_arm"/>
 				<prop actor="" attachpoint="weapon_R"/>
-				<prop actor="" attachpoint="weapon_bow"/>
 			</props>
 		</variant>
 	</group>

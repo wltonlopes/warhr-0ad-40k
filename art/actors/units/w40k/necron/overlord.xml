@@ -4,10 +4,10 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/rt/necron_overlord_t/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/necron_overlord_t/bonesinger/relax.xml">
 			<mesh>skeletal/necron/necron_overlord_t.dae</mesh>
 			<props>
-				<prop actor="props/units/weapons/tripo_necron_staff_of_light.xml" attachpoint="weapon_R"/>
+				<prop actor="props/units/weapons/tripo_necron_staff_of_light_standing.xml" attachpoint="weapon_R"/>
 			</props>
 			<textures>
 				<texture file="skeletal/necron/necron_overlord_t.png" name="baseTex"/>
@@ -16,8 +16,7 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rt/necron_overlord_t/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/rt/necron_overlord_t/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/necron_overlord_t/bonesinger/ready.xml" name="ready"/>
 		<variant file="biped/rt/necron_overlord_t/attack_capture.xml"/>
 		<variant file="biped/rt/necron_overlord_t/build.xml"/>
 		<variant file="biped/rt/necron_overlord_t/death_infantry.xml"/>

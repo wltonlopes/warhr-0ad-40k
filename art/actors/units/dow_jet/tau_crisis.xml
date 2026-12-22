@@ -5,7 +5,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/rt/tau_crisis_t/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/tau_crisis_t/walker/relax.xml">
 			<mesh>skeletal/tau/tau_crisis_t.dae</mesh>
 			<textures>
 				<texture file="skeletal/tau/tau_crisis_t.png" name="baseTex"/>
@@ -14,11 +14,9 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rt/tau_crisis_t/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/rt/tau_crisis_t/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/tau_crisis_t/walker/ready.xml" name="ready"/>
 		<variant file="biped/rt/tau_crisis_t/attack_capture.xml"/>
-		<variant file="biped/rt/tau_crisis_t/build.xml"/>
-		<variant file="biped/rt/tau_crisis_t/death_infantry.xml"/>
+		<variant file="biped/rt/tau_crisis_t/walker/death.xml"/>
 		<variant file="biped/rt/tau_crisis_t/jump_infantry.xml"/>
 	</group>
 	<!-- Voo (JetPack.js: seleções "flying"/"ground" e "jet_takeoff"/"jet_landing"/"jet_steady"). -->

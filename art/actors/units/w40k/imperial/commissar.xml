@@ -4,10 +4,11 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/rt/imperial_commissar/sword_2h/relax.xml">
+		<variant file="biped/rt/imperial_commissar/axe_pistol/relax.xml">
 			<mesh>skeletal/imperial/imperial_commissar.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/tripo_imperial_power_sword.xml" attachpoint="weapon_R"/>
+				<prop actor="props/units/weapons/tripo_imperial_laspistol.xml" attachpoint="weapon_L"/>
 			</props>
 			<textures>
 				<texture file="skeletal/imperial/imperial_commissar.png" name="baseTex"/>
@@ -16,7 +17,7 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rt/imperial_commissar/sword_2h/ready.xml" name="ready"/>
+		<variant file="biped/rt/imperial_commissar/axe_pistol/ready.xml" name="ready"/>
 		<variant file="biped/rt/imperial_commissar/attack_capture.xml"/>
 		<variant file="biped/rt/imperial_commissar/build.xml"/>
 		<variant file="biped/rt/imperial_commissar/death_infantry.xml"/>

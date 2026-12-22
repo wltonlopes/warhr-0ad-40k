@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Traje Crisis XV8 (xv8-crisis-battlesuits.zip do usuário, traje 0 da cena; tools/fps/rig/rig_infantry.py tau_crisis_t). Peças rígidas: cada uma vai inteira com um osso (pernas inteiras nas coxas). Armas nos antebraços (sem prop); esqueleto e animações de fuzil do Exterminador (1,4). -->
+<!-- Traje Crisis XV8 (xv8-crisis-battlesuits.zip do usuário, traje 0 da cena; tools/fps/rig/rig_infantry.py tau_crisis_t). Peças rígidas: cada uma vai inteira com um osso (pernas inteiras nas coxas). Armas nos antebraços (sem prop); esqueleto e animações de fuzil do Exterminador (1,4). 
+     Animações de andador (biped/walker, tools/animation/gen_biped_anims.py): braços retos, passo pesado. -->
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/rt/tau_crisis_t/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/tau_crisis_t/walker/relax.xml">
 			<mesh>skeletal/tau/tau_crisis_t.dae</mesh>
 			<textures>
 				<texture file="skeletal/tau/tau_crisis_t.png" name="baseTex"/>
@@ -12,11 +13,9 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rt/tau_crisis_t/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/rt/tau_crisis_t/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/tau_crisis_t/walker/ready.xml" name="ready"/>
 		<variant file="biped/rt/tau_crisis_t/attack_capture.xml"/>
-		<variant file="biped/rt/tau_crisis_t/build.xml"/>
-		<variant file="biped/rt/tau_crisis_t/death_infantry.xml"/>
+		<variant file="biped/rt/tau_crisis_t/walker/death.xml"/>
 		<variant file="biped/rt/tau_crisis_t/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>

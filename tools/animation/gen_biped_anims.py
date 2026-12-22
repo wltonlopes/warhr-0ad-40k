@@ -394,6 +394,89 @@ def tau_kneel_idle(p, t):
 	tau_hold(p, 0.55, sway=s)
 
 
+# ----------------------------------------------------------------- andadores
+# Dreadnought, Brutamontes, Killa Kan, Sentinela, trajes de batalha: máquinas
+# com braços que são suportes de arma. As animações de fuzil da infantaria
+# dobram o cotovelo e juntam as mãos na arma, e a malha rígida rasga; a
+# corrida de soldado não combina com uma máquina de toneladas. Aqui os braços
+# ficam quase retos, apontados para a frente, o tronco gira pouco, o corpo
+# afunda a cada pisada e não há corrida (Run é o mesmo passo, mais rápido).
+WALKER_R, WALKER_L = (-0.22, -0.42, 0.82), (0.22, -0.42, 0.82)
+
+
+def walker_arms(p, kick_r=0.0, kick_l=0.0, sway=0.0, lift=0.0):
+	p.arm("R", np.array(WALKER_R) + (0, 0.04 * sway + lift + 0.1 * kick_r, -0.22 * kick_r), (-1, -1, -0.2))
+	p.arm("L", np.array(WALKER_L) + (0, -0.04 * sway + lift + 0.1 * kick_l, -0.22 * kick_l), (1, -1, -0.2))
+
+
+def walker_idle(p, t):
+	s = math.sin(2 * math.pi * t)
+	p.twist(deg_yaw=4 * s, deg_bow=3, head=2)
+	walker_arms(p, sway=s)
+
+
+def walker_walk(p, t):
+	# duas pisadas por ciclo: o corpo afunda no impacto e o tronco balança
+	step = abs(math.sin(2 * math.pi * t))
+	p.move(N["hip"], (0, -0.07 * (1 - step), 0))
+	s = math.sin(2 * math.pi * t)
+	p.twist(deg_yaw=5 * s, deg_bow=5, deg_roll=3 * s, head=3)
+	walker_arms(p, sway=s)
+
+
+def walker_shoot(p, t):
+	# rajada das duas armas, alternando, com coice no braço e no tronco
+	kr = smooth(0.2, 0.25, t) * (1 - smooth(0.27, 0.5, t))
+	kl = smooth(0.45, 0.5, t) * (1 - smooth(0.52, 0.75, t))
+	p.twist(deg_yaw=3 * (kl - kr), deg_bow=4 - 3 * max(kr, kl), head=2)
+	walker_arms(p, kr, kl, lift=0.08)
+
+
+def walker_punch(p, t):
+	# punho de combate: o braço direito recua, o tronco gira e o soco vai à
+	# frente e para baixo (t = 0,5); o esquerdo continua apontado
+	back = smooth(0.0, 0.35, t) * (1 - smooth(0.4, 0.5, t))
+	hit = smooth(0.4, 0.5, t) * (1 - smooth(0.7, 1.0, t))
+	p.twist(deg_yaw=-22 * back + 26 * hit, deg_bow=3 + 12 * hit, head=2)
+	r = lerp(lerp(WALKER_R, (-0.45, -0.1, 0.1), back), (-0.05, -0.55, 1.0), hit)
+	p.arm("R", r, (-1, -1, -0.2))
+	p.arm("L", WALKER_L, (1, -1, -0.2))
+
+
+def walker_death(p, t):
+	# tomba para a frente sobre os joelhos: o quadril afunda e o corpo gira
+	# em volta dos pés; os braços caem
+	fall = smooth(0.0, 0.7, t)
+	walker_arms(p, lift=-0.3 * fall)
+	p.twist(deg_bow=5 + 25 * fall, head=10 * fall)
+	hip = N["hip"]
+	p.move(hip, (0, -0.45 * fall, 0))
+	pivot = p.P[hip].copy()
+	pivot[1] = 0
+	p.rotate(hip, rot_axis((1, 0, 0), -float(lerp(0, 55, smooth(0.25, 0.9, t)))), pivot)
+
+
+def walker_main(promo):
+	"""Estilo biped/walker/{relax,ready,death}.xml."""
+	spear = "biped/infantry/spearman/"
+	i = make("walker_idle", spear + "idle_relax.dae", 80, walker_idle)
+	w = make("walker_walk", spear + "walk_relax.dae", 0, walker_walk)
+	sh = make("walker_shoot", spear + "idle_relax.dae", 40, walker_shoot)
+	pu = make("walker_punch", spear + "idle_relax.dae", 36, walker_punch)
+	de = make("walker_death", spear + "idle_relax.dae", 40, walker_death)
+	rows = [A("Idle", i, 30, 1), A("Idle", i, 34, 2), A("Walk", w, 24, 3), A("Walk", w, 25, 4), A("Run", w, 16, 5), A("Run", w, 17, 6),
+		A("attack_ranged", sh, 150, 1, event="0.25", load="0.6"), A("attack_melee", pu, 100, 1, event="0.5")] + promo
+	for stance in ("relax", "ready"):
+		variant("biped/walker/%s.xml" % stance, stance, rows,
+			"Andador (Dreadnought, Killa Kan, Sentinela, trajes): braços retos como suportes de arma, passo pesado sem corrida, rajada alternada e punho de combate.")
+	# como biped/death_infantry.xml: herda biped/base_death_infantry.xml
+	variant("biped/walker/death.xml", "death", [A("Death", de, 60, 1)],
+		"Andador destruído: tomba para a frente sobre os joelhos.")
+	path = os.path.join(MOD, "art", "variants", "biped", "walker", "death.xml")
+	text = open(path, encoding="utf-8").read().replace('<variant name="death">', '<variant file="biped/base_death_infantry.xml">')
+	open(path, "w", encoding="utf-8").write(text)
+
+
 # ----------------------------------------------------------------- voo
 # Unidades que voam (simulation/components/JetPack.js): no ar, as pernas
 # pendem um pouco para trás, o corpo inclina para a frente e balança devagar
@@ -547,6 +630,7 @@ def main():
 
 	tau_main(promo)
 	jet_main(promo)
+	walker_main(promo)
 
 
 def tau_main(promo):

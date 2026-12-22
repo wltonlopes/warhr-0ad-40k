@@ -150,7 +150,7 @@ FACTIONS["imperial"] = dict(
 	extra_builds=["trench"],  # trincheira (pesquisa ig_trenches)
 	history="O Astra Militarum: bilhões de soldados, regimentos de mundos inteiros e blindados aos milhares. Cádia e Krieg mandam os seus melhores para a linha.",
 	bonuses=[("Pelotões Numerosos", "Esquadrões baratos que crescem até dez guardas."),
-		("A Frota Imperial", "Cápsulas de desembarque e o Bombardeio Orbital."),
+		("A Frota Imperial", "Bombardeio Orbital, caças e bombardeiros; os reforços descem da Valkyrie do Lord General."),
 		("Padrões STC", "Cada obra recebe do espaço um contêiner STC com o núcleo de dados; os Tecnossacerdotes a erguem a partir dele.")],
 	ai=["Regimento de Cádia", "Death Korps de Krieg", "Catachan", "Valhalla", "Mordian", "Tallarn"],
 	units=dict(
@@ -225,9 +225,9 @@ FACTIONS["imperial"] = dict(
 			tip="Um bombardeiro pesado Marauder cruza o campo devagar e despeja um tapete longo de bombas: arrasa infantaria em massa e bases. Fere também quem for seu."),
 	],
 	builder="engineer",
-	powers=dict(barracks=[("drop_pod", 150, "special/imperial/drop_pod", "Cápsula de Desembarque",
-		"Uma cápsula cai no ponto escolhido, esmaga quem estiver embaixo e libera um pelotão.", ["squad_guardsmen", "squad_krieg"])],
-		armory=[("special_1", 150, "special/dow/powers/imperial_artillery", "Bombardeio de Artilharia",
+	# Sem cápsula de desembarque: os reforços da Guarda chegam só pela Valkyrie
+	# do Lord General ("Chamar Reforços", units/imperial/hero_lord_general).
+	powers=dict(armory=[("special_1", 150, "special/dow/powers/imperial_artillery", "Bombardeio de Artilharia",
 		"O Controle Tático manda as coordenadas para as baterias Basilisk fora do mapa: uma barragem de obuses cai em arco sobre a área. Fere também quem for seu.",
 		None, "orbital_saturation", "artillery")],
 		# Valkyrie: ataque de precisão (poucos foguetes fortes num trecho curto);
@@ -252,7 +252,7 @@ FACTIONS["imperial"] = dict(
 	energy=1.5,
 	tooltips=dict(
 		hq="Comando de Campo: o centro da base. Treina o Tecnossacerdote e pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.",
-		barracks="Treina os pelotões de infantaria (Guardas de Cádia, Granadeiros de Krieg, Ogryns) e o Comissário. Chama a Cápsula de Desembarque.",
+		barracks="Treina os pelotões de infantaria (Guardas de Cádia, Granadeiros de Krieg, Ogryns) e o Comissário.",
 		armory="Controle Tático: arma e treina a infantaria avançada; pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2.",
 		generator="Gerador de Plasma: 1,5 de Energia por segundo (a Guarda não tem gerador avançado). Limite de 4, mais 2 por Quartel-General.",
 		turret="Torre de Bólter Pesado: a única defesa fixa da Guarda; barata, segura a infantaria. Contra blindados, use os Leman Russ e os lança-granadas.",

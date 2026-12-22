@@ -2,12 +2,11 @@
 <!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
 <!-- Mech pesado com lançador de mísseis e canhão nos ombros (refs/tripo_convert_89d1087d-*.zip).
      Malha com o esqueleto bípede do jogo: tools/models/rig_infantry.py.
-     Animações na escala da malha: tools/animation/scale_anims.py, grupo mech_heavy.
-     Animações de fuzil do mars_wars (biped/assault_rifle). -->
+     Animações de andador (biped/walker, tools/animation/gen_biped_anims.py). -->
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/rt/imperial_heavy_mech/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/imperial_heavy_mech/walker/relax.xml">
 			<mesh>skeletal/imperial/imperial_heavy_mech.dae</mesh>
 			<textures>
 				<texture file="skeletal/imperial/imperial_heavy_mech.png" name="baseTex"/>
@@ -16,12 +15,9 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rt/imperial_heavy_mech/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/rt/imperial_heavy_mech/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/imperial_heavy_mech/walker/ready.xml" name="ready"/>
 		<variant file="biped/rt/imperial_heavy_mech/attack_capture.xml"/>
-		<variant file="biped/rt/imperial_heavy_mech/build.xml"/>
-		<variant file="biped/rt/imperial_heavy_mech/death_infantry.xml"/>
-		<variant file="biped/rt/imperial_heavy_mech/jump_infantry.xml"/>
+		<variant file="biped/rt/imperial_heavy_mech/walker/death.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

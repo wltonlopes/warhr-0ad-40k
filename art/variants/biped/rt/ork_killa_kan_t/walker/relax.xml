@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/walker/relax.xml, malha ork_killa_kan_t): não edite à mão. -->
+<variant name="relax">
+  <animations>
+    <animation file="biped/rt/ork_killa_kan_t/w40k/walker_idle.dae" name="Idle" id="idle1" speed="30" />
+    <animation file="biped/rt/ork_killa_kan_t/w40k/walker_idle.dae" name="Idle" id="idle2" speed="34" />
+    <animation file="biped/rt/ork_killa_kan_t/w40k/walker_walk.dae" name="Walk" id="walk3" speed="15" />
+    <animation file="biped/rt/ork_killa_kan_t/w40k/walker_walk.dae" name="Walk" id="walk4" speed="15.6" />
+    <animation file="biped/rt/ork_killa_kan_t/w40k/walker_walk.dae" name="Run" id="run5" speed="10" />
+    <animation file="biped/rt/ork_killa_kan_t/w40k/walker_walk.dae" name="Run" id="run6" speed="10.6" />
+    <animation file="biped/rt/ork_killa_kan_t/w40k/walker_shoot.dae" name="attack_ranged" id="attack_ranged1" event="0.25" load="0.6" speed="150" />
+    <animation file="biped/rt/ork_killa_kan_t/w40k/walker_punch.dae" name="attack_melee" id="attack_melee1" event="0.5" speed="100" />
+    <animation file="biped/rt/ork_killa_kan_t/infantry/promotion.dae" name="promotion" speed="80" />
+  </animations>
+</variant>

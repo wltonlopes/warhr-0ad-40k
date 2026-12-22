@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cajado de luz (Necrons): arma do usuário (Tripo3D, refs/fps/armas.zip), tools/fps/rig/tripo_weapons.py.
+     Em pé (tools/fps/rig/stand_prop.py): ponta para +Z, origem na empunhadura; prop_shoot e prop_projectile na ponta. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/tripo/necron_staff_of_light_standing.dae</mesh>
+			<textures>
+				<texture file="props/tripo/armas.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

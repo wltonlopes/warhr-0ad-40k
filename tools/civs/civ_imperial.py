@@ -75,18 +75,15 @@ IMPERIAL = {
 		"barracks": dict(
 			model="imperial_barracks", parent="structures/rome/barracks", cost=(300, 0, 120),
 			generic="Comando de Infantaria", specific="Comando de Infantaria",
-			comment="Quartel: treina os pelotões, repõe os soldados perdidos e chama cápsulas de desembarque.",
-			tooltip="Treina os pelotões de infantaria e repõe os soldados perdidos por perto. Poder: Cápsula de Desembarque (um pelotão cai do céu no ponto escolhido).",
+			comment="Quartel: treina os pelotões, repõe os soldados perdidos (sem cápsulas: os reforços vêm pela Valkyrie do Lord General).",
+			tooltip="Treina os pelotões de infantaria e repõe os soldados perdidos por perto.",
 			identity='    <Classes datatype="tokens">BattalionResupplyPoint BattalionBarracks</Classes>\n',
 			extra='''  <Researcher>
     <Technologies datatype="tokens" replace="">
       barracks_batch_training
     </Technologies>
   </Researcher>
-''' + trainer([_u("battalion_infantry_guardsman"), _u("battalion_infantry_grenadier")]) + population(20) + powers(
-				power("drop_pod", 150, "special/imperial/drop_pod", "Cápsula de Desembarque",
-					"Uma cápsula de desembarque cai no ponto escolhido, esmaga quem estiver embaixo e libera um pelotão.",
-					battalions=[_u("battalion_infantry_guardsman"), _u("battalion_infantry_grenadier")]))),
+''' + trainer([_u("battalion_infantry_guardsman"), _u("battalion_infantry_grenadier")]) + population(20)),
 		"stable": dict(
 			model="imperial_stable", parent="structures/rome/stable", cost=(250, 0, 100),
 			generic="Comando Mecanizado", specific="Comando Mecanizado",
@@ -242,7 +239,7 @@ IMPERIAL = {
 			{"Name": "Só na Morte Termina o Dever", "History": "Os regimentos de Krieg lutam até o último homem.",
 				"Description": "Pelotões de infantaria baratos e numerosos, repostos sem custo de população perto do Comando de Infantaria."},
 			{"Name": "A Frota Imperial", "History": "Naves da Marinha Imperial dão apoio da órbita.",
-				"Description": "Poderes especiais: Cápsula de Desembarque (um pelotão cai do céu) e Bombardeio Orbital (fase 3)."},
+				"Description": "Poderes especiais: Bombardeio Orbital (fase 3); os reforços descem da Valkyrie do Lord General."},
 		],
 		start=[{"Template": "structures/imperial/civil_centre"}, {"Template": "units/imperial/support_worker", "Count": 4},
 			{"Template": "units/imperial/battalion_infantry_guardsman", "Count": 2}, {"Template": "units/imperial/vehicle_chimera"}],

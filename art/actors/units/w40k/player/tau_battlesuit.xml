@@ -4,7 +4,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/rt/tau_battlesuit/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/tau_battlesuit/walker/relax.xml">
 			<mesh>skeletal/tau/tau_battlesuit.dae</mesh>
 			<textures>
 				<texture file="skeletal/tau/tau_battlesuit.png" name="baseTex"/>
@@ -13,10 +13,9 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rt/tau_battlesuit/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/rt/tau_battlesuit/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/tau_battlesuit/walker/ready.xml" name="ready"/>
+		<variant file="biped/rt/tau_battlesuit/walker/death.xml"/>
 		<variant file="biped/rt/tau_battlesuit/attack_capture.xml"/>
-		<variant file="biped/rt/tau_battlesuit/build.xml"/>
 		<variant name="Death">
 			<animations>
 				<animation file="biped/dreadnought/infantry/death_a.dae" name="Death" id="death1" speed="60"/>
@@ -35,11 +34,7 @@
 		<variant frequency="0" name="fps_hidden">
 			<mesh>skeletal/fps_hidden/tau_tau_battlesuit_hidden.dae</mesh>
 			<props>
-				<prop actor="" attachpoint="ammo"/>
-				<prop actor="" attachpoint="shield"/>
-				<prop actor="" attachpoint="shield_arm"/>
 				<prop actor="" attachpoint="weapon_R"/>
-				<prop actor="" attachpoint="weapon_bow"/>
 			</props>
 		</variant>
 	</group>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/axe_pistol/ready.xml, malha ork_boy_t): não edite à mão. -->
+<variant name="ready">
+  <animations>
+    <animation file="biped/rt/ork_boy_t/infantry/swordsman/idle_ready_shieldarm_01.dae" name="Idle" id="idle1" speed="100" />
+    <animation file="biped/rt/ork_boy_t/infantry/swordsman/idle_ready_shieldarm_02.dae" name="Idle" id="idle2" speed="100" />
+    <animation file="biped/rt/ork_boy_t/infantry/swordsman/jog_ready_shieldarm_aimL.dae" name="Walk" id="walk3" speed="11.8" />
+    <animation file="biped/rt/ork_boy_t/infantry/swordsman/jog_ready_shieldarm_aimL.dae" name="Walk" id="walk4" speed="12.9" />
+    <animation file="biped/rt/ork_boy_t/infantry/swordsman/run_ready_shieldarm_aimL.dae" name="Run" id="run5" speed="9.4" />
+    <animation file="biped/rt/ork_boy_t/infantry/swordsman/run_ready_shieldarm_aimL.dae" name="Run" id="run6" speed="10.5" />
+    <animation event="0.5" file="biped/rt/ork_boy_t/infantry/axe/attack_melee_shield_01.dae" name="attack_melee" id="attack1" speed="100" />
+    <animation event="0.5" file="biped/rt/ork_boy_t/infantry/axe/attack_melee_shieldarm_01.dae" name="attack_melee" id="attack2" speed="100" />
+    <animation event="0.5" file="biped/rt/ork_boy_t/infantry/swordsman/attack_melee_shieldarm_01.dae" name="attack_melee" id="attack3" speed="100" />
+    <animation event="0.5" file="biped/rt/ork_boy_t/infantry/swordsman/attack_melee_shieldarm_02.dae" name="attack_melee" id="attack4" speed="100" />
+    <animation event="0.5" file="biped/rt/ork_boy_t/infantry/swordsman/attack_melee_shieldarm_03.dae" name="attack_melee" id="attack5" speed="100" />
+    <animation file="biped/rt/ork_boy_t/infantry/promotion.dae" name="promotion" speed="80" />
+  </animations>
+</variant>

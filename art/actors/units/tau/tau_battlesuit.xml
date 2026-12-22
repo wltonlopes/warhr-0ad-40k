@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Armadura de batalha Tau (3d_units/tau, modelo Tripo): 2 vezes o corpo do jogo.
      Malha com o esqueleto bípede do jogo: tools/art/rig_tau.py.
-     Animações na escala da malha: as do grupo "dreadnought" do warhr (tools/animation/scale_anims.py). -->
+     Animações na escala da malha: as do grupo "dreadnought" do warhr (tools/animation/scale_anims.py). 
+     Animações de andador (biped/walker, tools/animation/gen_biped_anims.py): braços retos, passo pesado. -->
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/rt/tau_battlesuit/assault_rifle/relax_1.xml">
+		<variant file="biped/rt/tau_battlesuit/walker/relax.xml">
 			<mesh>skeletal/tau/tau_battlesuit.dae</mesh>
 			<textures>
 				<texture file="skeletal/tau/tau_battlesuit.png" name="baseTex"/>
@@ -14,10 +15,9 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rt/tau_battlesuit/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/rt/tau_battlesuit/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/tau_battlesuit/walker/ready.xml" name="ready"/>
+		<variant file="biped/rt/tau_battlesuit/walker/death.xml"/>
 		<variant file="biped/rt/tau_battlesuit/attack_capture.xml"/>
-		<variant file="biped/rt/tau_battlesuit/build.xml"/>
 		<!-- Morte sem sangue: fumaça e fogo (a animação é a da infantaria). -->
 		<variant name="Death">
 			<animations>

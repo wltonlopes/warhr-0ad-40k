@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/gen_biped_anims.py: mude lá e rode de novo.
+     Andador destruído: tomba para a frente sobre os joelhos. -->
+<variant file="biped/base_death_infantry.xml">
+  <animations>
+    <animation file="biped/w40k/walker_death.dae" name="Death" id="death1" speed="60"/>
+  </animations>
+</variant>

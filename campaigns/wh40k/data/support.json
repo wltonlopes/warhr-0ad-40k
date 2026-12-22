@@ -2,15 +2,6 @@
 	"Description": "Apoio na batalha 2D, estilo 'killstreak': cada poder enche com as baixas (homens) que o exército causa e, cheio, pode ser lançado num ponto do campo; depois volta a zero. type: drop_pod (reforço cai do céu), strategic_bomber (passagem de bombardeiros em linha), orbital_laser (lança em fases, atinge todos), orbital_saturation (salva sobre uma área, atinge todos). requires: 'orbit' = frota própria na órbita do planeta e sem frota inimiga; 'air' = aeronave no exército; '' = sempre. airDiscount: baixas a menos quando o exército tem aeronave.",
 	"imperial": [
 		{
-			"id": "drop_pod",
-			"type": "drop_pod",
-			"name": "Cápsula de Desembarque",
-			"kills": 8,
-			"requires": "orbit",
-			"icon": "imperial/r4c5.png",
-			"desc": "Um pelotão cai da órbita no ponto escolhido, esmagando quem estiver embaixo."
-		},
-		{
 			"id": "marauder",
 			"type": "strategic_bomber",
 			"name": "Bombardeio de Marauders",

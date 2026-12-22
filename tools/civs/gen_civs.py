@@ -242,8 +242,10 @@ STYLES = {
 			("Walk", "biped/infantry/spearman/walk_relax.dae", 30), ("Walk", "biped/infantry/spearman/walk_relax.dae", 29),
 			("Run", "biped/infantry/swordsman/run_relax_2h.dae", 8), ("Run", "biped/infantry/swordsman/run_relax_2h.dae", 9)],
 		"ready": [("Idle", "biped/infantry/swordsman/idle_ready_2h.dae", 100), ("Idle", "biped/infantry/swordsman/idle_ready_2h.dae", 90),
-			("Walk", "biped/infantry/swordsman/walk_ready_2h.dae", 30), ("Run", "biped/infantry/swordsman/run_ready_2h.dae", 8),
-			("Run", "biped/infantry/swordsman/run_ready_2h.dae", 9)],
+			# a corrida "ready" do jogo (run_ready_2h) leva a espada acima da cabeça, as
+			# mãos longe do corpo: a baixa combina mais com espada-serra, choppa e lâmina
+			("Walk", "biped/infantry/swordsman/walk_ready_2h.dae", 30), ("Run", "biped/infantry/swordsman/run_relax_2h.dae", 8),
+			("Run", "biped/infantry/swordsman/run_relax_2h.dae", 9)],
 		"attack": ["biped/infantry/swordsman/attack_melee_2h_01.dae", "biped/infantry/swordsman/attack_melee_2h_02.dae",
 			"biped/infantry/swordsman/attack_melee_2h_03.dae"],
 	},
@@ -328,6 +330,15 @@ def infantry_actor(civ, name, model, comment, stance="crouched_1", weapon=None, 
 	if weapon:
 		props = '\t\t\t<props>\n\t\t\t\t<prop actor="%s" attachpoint="weapon_R"/>\n\t\t\t</props>\n' % weapon
 	text = INFANTRY_ACTOR % (HEADER, comment, stance, civ, model, props, civ, model)
+	if style == "walker":
+		# andador: conjunto próprio de tools/animation/gen_biped_anims.py (braços
+		# retos como suportes de arma, passo pesado, queda para a frente); sem
+		# grupo escalado: retarget_actors.py ajusta à malha
+		anims = None
+		text = text.replace('biped/death_infantry.xml', 'biped/walker/death.xml')
+		text = text.replace('\t\t<variant file="biped/build.xml"/>\n', "").replace('\t\t<variant file="biped/jump_infantry.xml"/>\n', "")
+		text = text.replace("Animações de fuzil do mars_wars (biped/assault_rifle).",
+			"Animações de andador (biped/walker, tools/animation/gen_biped_anims.py).")
 	if style != "rifle":
 		text = text.replace('file="biped/assault_rifle/%s.xml"' % stance, 'file="biped/%s/relax.xml"' % style)
 		text = text.replace('file="biped/assault_rifle/ready_1.xml"', 'file="biped/%s/ready.xml"' % style)
@@ -466,11 +477,11 @@ ART_UNITS = {
 		"Space Marine MK7 de assalto, com a espada-serra."),
 	"cataphractii_terminator": ("marines", "cataphractii_terminator", "marines_bolter", "terminator",
 		"Exterminador Cataphractii dos Red Hunters (refs/red-hunters-cataphractii-terminator.zip) com bolter."),
-	"dreadnought": ("marines", "dreadnought", None, "dreadnought",
+	"dreadnought": ("marines", "dreadnought", None, "walker",
 		"Dreadnought (refs/dreadnouth.zip): caminhante; o sarcófago e as armas vão inteiros com o quadril."),
-	"imperial_battle_mech": ("imperial", "imperial_battle_mech", None, "mech",
+	"imperial_battle_mech": ("imperial", "imperial_battle_mech", None, "walker",
 		"Mech de batalha bípede (refs/tripo_convert_84259097-*.zip)."),
-	"imperial_heavy_mech": ("imperial", "imperial_heavy_mech", None, "mech_heavy",
+	"imperial_heavy_mech": ("imperial", "imperial_heavy_mech", None, "walker",
 		"Mech pesado com lançador de mísseis e canhão nos ombros (refs/tripo_convert_89d1087d-*.zip)."),
 	"dark_eldar_warrior": ("dark_eldar", "dark_eldar_warrior", "dark_eldar_splinter_rifle", None,
 		"Guerreiro dos Eldar Sombrios com rifle estilhaçador (refs/58-runtime-warrior-de.rar)."),
@@ -532,7 +543,7 @@ def art_only_actors():
 			continue
 		group, style = None, "rifle"
 		for part in (anims or "").split("/"):
-			if part in STYLES:
+			if part in STYLES or part == "walker":
 				style = part
 			elif part:
 				group = part

@@ -6,10 +6,11 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/rt/marines_marine_t/sword_2h/relax.xml">
+		<variant file="biped/rt/marines_marine_t/axe_pistol/relax.xml">
 			<mesh>skeletal/marines/marines_marine_t.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/tripo_marines_chainsword.xml" attachpoint="weapon_R"/>
+				<prop actor="props/units/weapons/tripo_marines_bolt_pistol.xml" attachpoint="weapon_L"/>
 			</props>
 			<textures>
 				<texture file="chapters/salamanders/marines_marine_t.png" name="baseTex"/>
@@ -18,7 +19,7 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rt/marines_marine_t/sword_2h/ready.xml" name="ready"/>
+		<variant file="biped/rt/marines_marine_t/axe_pistol/ready.xml" name="ready"/>
 		<variant file="biped/rt/marines_marine_t/attack_capture.xml"/>
 		<variant file="biped/rt/marines_marine_t/build.xml"/>
 		<variant file="biped/rt/marines_marine_t/death_infantry.xml"/>
