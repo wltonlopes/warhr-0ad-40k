@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cajado-relicário do Arqui-Diácono Xaphan (ponto weapon_R): tools/models/vraks_xaphan.py. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/vraks/vraks_xaphan_staff.dae</mesh>
+			<textures>
+				<texture file="props/vraks/vraks_xaphan_staff.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

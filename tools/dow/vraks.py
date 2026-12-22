@@ -19,10 +19,12 @@ com:
 Lido por tools/dow/factions.py (derive), tools/dow/gen_dow.py (assets) e
 tools/dow/mechanics.py (faction_data).
 """
+import colorsys
 import copy
 import os
 import re
 
+import numpy as np
 from PIL import Image
 
 import badab as BADAB
@@ -61,6 +63,42 @@ FALL = {
 	"cadian": "units/w40k/chaos/militia.xml",
 	"cadian_gl": "units/w40k/chaos/militia.xml",
 }
+# Arqui-Diácono Xaphan: modelo próprio. A malha do Comissário com a túnica
+# carmim e a estola de pergaminho (xaphan_texture), a mitra com o halo de
+# espinhos e o cajado-relicário (tools/models/vraks_xaphan.py), e as
+# animações de psíquico (as do Feiticeiro do Caos).
+XAPHAN = "units/vraks/xaphan.xml"
+XAPHAN_SRC = "skeletal/imperial/imperial_commissar.png"
+XAPHAN_TEX = "vraks/xaphan.png"
+XAPHAN_ACTOR = """<?xml version="1.0" encoding="utf-8"?>
+<!-- Vraks: o Arqui-Diácono Xaphan (tools/dow/vraks.py). Malha e animações do
+     Comissário, túnica carmim (textura de xaphan_texture), mitra com o halo de
+     espinhos e cajado-relicário (tools/models/vraks_xaphan.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/imperial_commissar/psyker/relax.xml">
+			<mesh>skeletal/imperial/imperial_commissar.dae</mesh>
+			<props>
+				<prop actor="props/units/vraks/vraks_xaphan_mitre.xml" attachpoint="helmet"/>
+				<prop actor="props/units/vraks/vraks_xaphan_staff.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="%s" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/imperial_commissar/psyker/ready.xml" name="ready"/>
+		<variant file="biped/rt/imperial_commissar/attack_capture.xml"/>
+		<variant file="biped/rt/imperial_commissar/build.xml"/>
+		<variant file="biped/rt/imperial_commissar/death_infantry.xml"/>
+		<variant file="biped/rt/imperial_commissar/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>
+""" % XAPHAN_TEX
 # Sem os Krieg (vieram sitiar Vraks) nem o Cavaleiro Imperial (no lugar dele, An'ggrath).
 DROP_UNITS = ("krieg", "krieg_flamer", "krieg_rider", "knight")
 DROP_SQUADS = ("squad_krieg", "squad_krieg_riders")
@@ -115,7 +153,7 @@ def derive(FACTIONS, VOICES, ORDER):
 	u["ogryn"].update(name="Ogryn Renegado")
 	u["commissar"].update(name="Pregador de Xaphan", portrait=P + "r1c0.png",
 		desc="Herói: prega a heresia do Arqui-Diácono e mantém os pelotões em pé à sua volta.")
-	u["lord_general"].update(name=LEADER, portrait=P + "r2c0.png",
+	u["lord_general"].update(name=LEADER, portrait=P + "r2c0.png", model=XAPHAN,
 		desc="Herói de comando: o profeta da heresia de Vraks inspira os pelotões em volta. Com o Operador Vox (pesquisa Sistemas Vox) chama uma Valkyrie que solta um esquadrão de paraquedas onde ele mandar.")
 	# Os Discípulos de Xaphan e os renegados que chegam no Nível 3.
 	for key in ("cultist", "chaos_marine", "havoc", "berserker", "lord", "bloodthirster"):
@@ -204,6 +242,25 @@ def _actor(write, model, out, swaps, note):
 	write("art/actors/" + out, text)
 
 
+def xaphan_texture(img):
+	"""Túnica do Arqui-Diácono a partir do Comissário: o sobretudo preto
+	(escuro e pouco saturado) vira carmim e o forro vermelho vira a estola de
+	pergaminho; ouro, pele e metal ficam."""
+	a = np.asarray(img.convert("RGB"), np.float32) / 255
+	mx, mn = a.max(2), a.min(2)
+	sat = (mx - mn) / np.maximum(mx, 1e-4)
+	lum = a @ np.array((0.299, 0.587, 0.114), np.float32)
+	hue = np.vectorize(lambda r, g, b: colorsys.rgb_to_hsv(r, g, b)[0])(a[..., 0], a[..., 1], a[..., 2])
+	red = np.clip((sat - 0.35) / 0.15, 0, 1) * ((hue < 0.03) | (hue > 0.95)) * np.clip((0.5 - lum) / 0.1, 0, 1)
+	coat = np.clip((0.32 - sat) / 0.12, 0, 1) * np.clip((0.42 - lum) / 0.12, 0, 1)
+	red, coat = BADAB._blur(red, 1.5), BADAB._blur(coat, 1.5)
+	crimson = np.array((0.46, 0.07, 0.06), np.float32) * (0.3 + 2.2 * lum[..., None])
+	parchment = np.clip(np.array((0.86, 0.70, 0.46), np.float32) * (0.55 + 1.3 * lum[..., None]), 0, 1)
+	a = a * (1 - coat[..., None]) + crimson * coat[..., None]
+	a = a * (1 - red[..., None]) + parchment * red[..., None]
+	return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
+
+
 def assets(write):
 	"""Texturas e actors da Milícia Renegada."""
 	swaps = {rel: "vraks/" + os.path.basename(rel) for rel in RECOLOR}
@@ -211,3 +268,5 @@ def assets(write):
 		_texture(rel, swaps[rel], lambda im: BADAB.recolor_guard(im, *MILITIA_COLORS))
 	for model in MODELS:
 		_actor(write, model, vraks_model(model), swaps, "Milícia Renegada de Vraks")
+	_texture(XAPHAN_SRC, XAPHAN_TEX, xaphan_texture)
+	write("art/actors/" + XAPHAN, XAPHAN_ACTOR)

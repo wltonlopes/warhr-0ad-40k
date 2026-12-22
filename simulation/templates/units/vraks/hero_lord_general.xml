@@ -119,6 +119,6 @@
     <Range>40</Range>
   </Detector>
   <VisualActor>
-    <Actor>units/imperial/lord_general.xml</Actor>
+    <Actor>units/vraks/xaphan.xml</Actor>
   </VisualActor>
 </Entity>

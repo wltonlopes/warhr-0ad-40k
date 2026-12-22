@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mitra e halo de espinhos do Arqui-Diácono Xaphan (ponto helmet): tools/models/vraks_xaphan.py. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/vraks/vraks_xaphan_mitre.dae</mesh>
+			<textures>
+				<texture file="props/vraks/vraks_xaphan_mitre.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>
