@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/creep.py (gen_dow.py): mude lá e rode de novo. -->
+<!-- Decalque de solo (circuitos da tumba) com 32 m de diâmetro em volta de uma estrutura. -->
+<actor version="1">
+  <group>
+    <variant>
+      <decal angle="0" depth="32" offsetx="0" offsetz="0" width="32"/>
+      <textures>
+        <texture file="props/dow_creep/necron_32.png" name="baseTex"/>
+        <texture file="props/dow_creep/flat_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>terrain_norm_spec.xml</material>
+</actor>

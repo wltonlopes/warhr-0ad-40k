@@ -38,6 +38,7 @@ import factions as F  # noqa: E402
 import struct_fx  # noqa: E402
 import techs as tech_table  # noqa: E402  (techs() abaixo são as fases)
 import ritual_fx  # noqa: E402
+import creep  # noqa: E402
 import laser_fx  # noqa: E402
 import flight_fx  # noqa: E402
 import gen_powers  # noqa: E402
@@ -1307,6 +1308,8 @@ def main():
 	F.LEGIONS.assets(write)
 	# Badab: Astral Claws, Guarda Secessionista e Red Corsairs (tools/dow/badab.py).
 	F.BADAB.assets(write)
+	# Decalque de solo dos Tirânidas e dos Necrons (tools/dow/creep.py).
+	creep.assets(write)
 	ritual_fx.summon_fx(write)
 	laser_fx.assets(write)
 	for civ in F.ORDER:

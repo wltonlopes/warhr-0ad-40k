@@ -17,6 +17,7 @@ import json
 import os
 
 import abilities as AB
+import creep as CREEP
 import factions as F
 
 MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -339,8 +340,32 @@ FACTION = {
 			"Chance": 0.22, "Delay": 9, "Health": 0.35,
 			"Classes": ["Infantry"], "ExcludeClasses": ["Hero", "Worker", "Drone"],
 			"Effect": "particle/green_orbital_laser_sparks.xml",
-			"Message": "Protocolos de reanimação: os guerreiros necrons se levantam de novo."
-		}
+			"Message": "Protocolos de reanimação: os guerreiros necrons se levantam de novo.",
+			# Em cima dos circuitos da tumba (tools/dow/creep.py): mais chance, mais rápido.
+			"CreepChance": 0.45, "CreepDelay": 6
+		},
+		# Circuitos da tumba em volta das estruturas: crescem com o império.
+		"Creep": CREEP.config("necron", Base=4, PerLevel=1.4, MaxExtra=22, PhaseLevels=3,
+			Own={"affects": ["Unit"], "modifications": [
+				{"value": "UnitMotion/WalkSpeed", "multiply": 1.15},
+				{"value": "Resistance/Entity/Damage/Hack", "add": 1},
+				{"value": "Resistance/Entity/Damage/Pierce", "add": 1}]},
+			GrowMessage="Os circuitos da tumba se estendem: %(radius)s m em volta das estruturas (reanimação mais forte, +15% de velocidade e +1 de armadura em cima deles).")
+	},
+	"tyranids": {
+		"Name": "Tirânidas",
+		# Só a biomassa reconstitui os organismos caídos (Chance 0 fora dela).
+		"Reanimation": {
+			"Chance": 0, "CreepChance": 0.3, "Delay": 10, "CreepDelay": 10, "Health": 0.5,
+			"Classes": ["Infantry"], "ExcludeClasses": ["Hero", "Worker", "Drone"],
+			"Message": "A biomassa reconstitui os organismos caídos."
+		},
+		"Creep": CREEP.config("tyranids", Base=6, PerLevel=1.6, MaxExtra=24, PhaseLevels=3,
+			Own={"affects": ["Unit"], "modifications": [
+				{"value": "UnitMotion/WalkSpeed", "multiply": 1.2},
+				{"value": "Health/RegenRate", "add": 2}]},
+			Foe={"affects": ["Unit"], "modifications": [{"value": "UnitMotion/WalkSpeed", "multiply": 0.88}]},
+			GrowMessage="A biomassa se espalha: %(radius)s m em volta das estruturas (+20% de velocidade, regeneração e renascimento em cima dela; os inimigos ficam mais lentos).")
 	},
 }
 

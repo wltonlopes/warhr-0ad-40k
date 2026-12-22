@@ -13,6 +13,52 @@
 			"Drone"
 		],
 		"Effect": "particle/green_orbital_laser_sparks.xml",
-		"Message": "Protocolos de reanimação: os guerreiros necrons se levantam de novo."
+		"Message": "Protocolos de reanimação: os guerreiros necrons se levantam de novo.",
+		"CreepChance": 0.45,
+		"CreepDelay": 6
+	},
+	"Creep": {
+		"Sizes": [
+			16,
+			24,
+			32,
+			40,
+			48,
+			56,
+			64
+		],
+		"Actor": "props/dow/creep/necron_%d.xml",
+		"Classes": [
+			"Structure"
+		],
+		"ExcludeClasses": [],
+		"UnitClasses": [
+			"Unit"
+		],
+		"Interval": 1000,
+		"Base": 4,
+		"PerLevel": 1.4,
+		"MaxExtra": 22,
+		"PhaseLevels": 3,
+		"Own": {
+			"affects": [
+				"Unit"
+			],
+			"modifications": [
+				{
+					"value": "UnitMotion/WalkSpeed",
+					"multiply": 1.15
+				},
+				{
+					"value": "Resistance/Entity/Damage/Hack",
+					"add": 1
+				},
+				{
+					"value": "Resistance/Entity/Damage/Pierce",
+					"add": 1
+				}
+			]
+		},
+		"GrowMessage": "Os circuitos da tumba se estendem: %(radius)s m em volta das estruturas (reanimação mais forte, +15% de velocidade e +1 de armadura em cima deles)."
 	}
 }

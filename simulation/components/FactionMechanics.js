@@ -18,6 +18,11 @@
  *   actor de cada tipo de Astartes passa a ser o dos Red Corsairs
  *   (VisualActor/Actor) e eles ganham dano. As entidades não são trocadas.
  * - Favor com "RequiresTech": só acumula depois dessa tecnologia.
+ * - Decalque de solo (Tirânidas: biomassa; Necrons: circuitos da tumba;
+ *   tools/dow/creep.py): cada estrutura pronta projeta o decalque num raio
+ *   que cresce com o número de estruturas e com as fases. Quem está em cima
+ *   recebe "Own" (do dono) ou "Foe" (inimigos); mortes em cima usam a chance
+ *   de reanimação CreepChance.
  * - Rituais (Badab): cada prédio das classes "Classes" soma
  *   "PointsPerBuilding" de favor por atualização e mostra o vórtice do Caos
  *   ("Effect") enquanto o favor está ativo.
@@ -44,6 +49,9 @@ FactionMechanics.prototype.Init = function()
 	this.fall = {};
 	// Vórtices dos rituais: { prédio: efeito }
 	this.ritualFx = {};
+	// Decalque por jogador: { sources: { prédio: {x, z, r, size, fx} }, own: {ent}, foe: {ent}, notified }
+	this.creep = {};
+	this.creepElapsed = 0;
 	// Reanimações pendentes: { time, template, owner, x, z, angle, leader, health }
 	this.reanimations = [];
 	// Contadores por jogador (testes e interface): { reanimated, looted }.
@@ -139,6 +147,8 @@ FactionMechanics.prototype.Initialise = function()
 			this.favor[playerID] = { "value": 0, "blessings": 0, "lastKills": this.GetKills(playerID), "ritual": 0 };
 		if (data.Fall)
 			this.fall[playerID] = { "done": false };
+		if (data.Creep)
+			this.creep[playerID] = { "sources": {}, "own": {}, "foe": {}, "notified": -1 };
 	}
 };
 
@@ -148,6 +158,14 @@ FactionMechanics.prototype.OnUpdate = function(msg)
 		this.Initialise();
 
 	this.UpdateReanimations();
+
+	this.creepElapsed += msg.turnLength * 1000;
+	if (this.creepElapsed >= 1000)
+	{
+		this.creepElapsed = 0;
+		for (const playerID in this.creep)
+			this.UpdateCreep(+playerID);
+	}
 
 	this.elapsed += msg.turnLength * 1000;
 	if (this.elapsed < this.TickInterval)
@@ -168,6 +186,138 @@ FactionMechanics.prototype.HasTech = function(playerID, tech)
 	const cmpTechnologyManager = QueryPlayerIDInterface(playerID, IID_TechnologyManager);
 	return !!cmpTechnologyManager && (cmpTechnologyManager.IsTechnologyResearched(tech) ||
 		cmpTechnologyManager.IsTechnologyResearched(tech + "_generic"));
+};
+
+// ------------------------------------------------ Decalque de solo (Tirânidas, Necrons)
+
+/** Metade do lado maior da planta da estrutura (m). */
+FactionMechanics.prototype.FootprintRadius = function(ent)
+{
+	const shape = Engine.QueryInterface(ent, IID_Footprint)?.GetShape();
+	if (!shape)
+		return 4;
+	return shape.type == "circle" ? shape.radius : Math.max(shape.width, shape.depth) / 2;
+};
+
+FactionMechanics.prototype.UpdateCreep = function(playerID)
+{
+	const state = this.creep[playerID];
+	const config = this.GetData(playerID)?.Creep;
+	if (!state || !config)
+		return;
+	const cmpRangeManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager);
+	const active = this.IsActive(playerID);
+	const buildings = !active ? [] : cmpRangeManager.GetEntitiesByPlayer(playerID).filter(ent => {
+		if (Engine.QueryInterface(ent, IID_Foundation))
+			return false;
+		const cmpIdentity = Engine.QueryInterface(ent, IID_Identity);
+		if (!cmpIdentity || !config.Classes.some(cls => cmpIdentity.HasClass(cls)) ||
+			config.ExcludeClasses.some(cls => cmpIdentity.HasClass(cls)))
+			return false;
+		return !!Engine.QueryInterface(ent, IID_Position)?.IsInWorld();
+	});
+
+	// O império cresce: estruturas prontas e fases.
+	const phase = this.HasTech(playerID, "phase_city") ? 2 : this.HasTech(playerID, "phase_town") ? 1 : 0;
+	const level = buildings.length + config.PhaseLevels * phase;
+	const extra = Math.min(config.MaxExtra, config.Base + config.PerLevel * level);
+	if (state.notified < 0)
+		state.notified = extra;
+	else if (extra >= state.notified + 4 || (extra >= config.MaxExtra && state.notified < config.MaxExtra))
+	{
+		state.notified = extra;
+		this.Notify(playerID, config.GrowMessage, { "radius": Math.round(extra) });
+	}
+
+	const keep = {};
+	for (const ent of buildings)
+	{
+		const wanted = 2 * (this.FootprintRadius(ent) + extra);
+		const size = config.Sizes.find(d => d >= wanted) || config.Sizes[config.Sizes.length - 1];
+		let src = state.sources[ent];
+		if (src && src.size == size && Engine.QueryInterface(src.fx, IID_Position))
+		{
+			keep[ent] = src;
+			continue;
+		}
+		if (src)
+			Engine.DestroyEntity(src.fx);
+		const pos = Engine.QueryInterface(ent, IID_Position).GetPosition2D();
+		const fx = Engine.AddLocalEntity("actor|" + config.Actor.replace("%d", size));
+		Engine.QueryInterface(fx, IID_Position)?.JumpTo(pos.x, pos.y);
+		keep[ent] = { "x": pos.x, "z": pos.y, "r": size / 2, "size": size, "fx": fx };
+	}
+	for (const ent in state.sources)
+		if (!keep[ent])
+			Engine.DestroyEntity(state.sources[ent].fx);
+	state.sources = keep;
+
+	// Quem pisa no decalque: os do dono (Own) e os inimigos (Foe).
+	const enemies = [];
+	if (config.Foe)
+	{
+		const numPlayers = Engine.QueryInterface(SYSTEM_ENTITY, IID_PlayerManager).GetNumPlayers();
+		for (let other = 1; other < numPlayers; ++other)
+			if (other != playerID && QueryPlayerIDInterface(playerID, IID_Diplomacy)?.IsEnemy(other))
+				enemies.push(other);
+	}
+	const own = {};
+	const foe = {};
+	for (const ent in keep)
+	{
+		const src = keep[ent];
+		if (config.Own)
+			for (const unit of cmpRangeManager.ExecuteQueryAroundPos(new Vector2D(src.x, src.z), 0, src.r, [playerID], IID_UnitMotion, false))
+				own[unit] = true;
+		if (enemies.length)
+			for (const unit of cmpRangeManager.ExecuteQueryAroundPos(new Vector2D(src.x, src.z), 0, src.r, enemies, IID_UnitMotion, false))
+				foe[unit] = true;
+	}
+	this.SetCreepModifiers("faction_creep_own_" + playerID, config.Own, config.UnitClasses, state.own, own);
+	this.SetCreepModifiers("faction_creep_foe_" + playerID, config.Foe, config.UnitClasses, state.foe, foe);
+	state.own = own;
+	state.foe = foe;
+};
+
+/** Põe os modificadores em quem entrou no decalque e tira de quem saiu. */
+FactionMechanics.prototype.SetCreepModifiers = function(name, group, classes, before, now)
+{
+	if (!group)
+		return;
+	const cmpModifiersManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_ModifiersManager);
+	for (const ent in before)
+		if (!now[ent] && Engine.QueryInterface(+ent, IID_Identity))
+			cmpModifiersManager.RemoveAllModifiers(name, +ent);
+	const derived = DeriveModificationsFromTech({ "affects": group.affects, "modifications": group.modifications });
+	for (const ent in now)
+	{
+		if (before[ent])
+			continue;
+		const cmpIdentity = Engine.QueryInterface(+ent, IID_Identity);
+		if (!cmpIdentity || !classes.some(cls => cmpIdentity.HasClass(cls)))
+		{
+			delete now[ent];
+			continue;
+		}
+		cmpModifiersManager.AddModifiers(name, derived, +ent);
+	}
+};
+
+/** O ponto está em cima do decalque do jogador? */
+FactionMechanics.prototype.IsOnCreep = function(playerID, position)
+{
+	const state = this.creep[playerID];
+	if (!state)
+		return false;
+	for (const ent in state.sources)
+	{
+		const src = state.sources[ent];
+		const dx = position.x - src.x;
+		const dz = position.y - src.z;
+		if (dx * dx + dz * dz <= src.r * src.r)
+			return true;
+	}
+	return false;
 };
 
 // ------------------------------------------------ A Queda (Badab)
@@ -434,16 +584,20 @@ FactionMechanics.prototype.TryReanimate = function(msg, cmpIdentity, cmpPosition
 	const cmpHealth = Engine.QueryInterface(msg.entity, IID_Health);
 	if (!cmpHealth || cmpHealth.GetHitpoints() > 0)
 		return;
-	if (randFloat(0, 1) >= config.Chance)
+	const position = cmpPosition.GetPosition2D();
+	// Em cima do decalque do dono (biomassa, circuitos): CreepChance e CreepDelay.
+	const onCreep = config.CreepChance !== undefined && this.IsOnCreep(msg.from, position);
+	const chance = onCreep ? config.CreepChance : config.Chance;
+	const delay = onCreep && config.CreepDelay !== undefined ? config.CreepDelay : config.Delay;
+	if (randFloat(0, 1) >= chance)
 		return;
 
 	const template = Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager).GetCurrentTemplateName(msg.entity);
 	if (!template)
 		return;
-	const position = cmpPosition.GetPosition2D();
 	const cmpMember = Engine.QueryInterface(msg.entity, IID_BattalionMember);
 	this.reanimations.push({
-		"time": Engine.QueryInterface(SYSTEM_ENTITY, IID_Timer).GetTime() + config.Delay * 1000,
+		"time": Engine.QueryInterface(SYSTEM_ENTITY, IID_Timer).GetTime() + delay * 1000,
 		"template": template,
 		"owner": msg.from,
 		"x": position.x,

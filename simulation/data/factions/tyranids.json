@@ -1,0 +1,70 @@
+{
+	"Name": "Tirânidas",
+	"Reanimation": {
+		"Chance": 0,
+		"CreepChance": 0.3,
+		"Delay": 10,
+		"CreepDelay": 10,
+		"Health": 0.5,
+		"Classes": [
+			"Infantry"
+		],
+		"ExcludeClasses": [
+			"Hero",
+			"Worker",
+			"Drone"
+		],
+		"Message": "A biomassa reconstitui os organismos caídos."
+	},
+	"Creep": {
+		"Sizes": [
+			16,
+			24,
+			32,
+			40,
+			48,
+			56,
+			64
+		],
+		"Actor": "props/dow/creep/tyranids_%d.xml",
+		"Classes": [
+			"Structure"
+		],
+		"ExcludeClasses": [],
+		"UnitClasses": [
+			"Unit"
+		],
+		"Interval": 1000,
+		"Base": 6,
+		"PerLevel": 1.6,
+		"MaxExtra": 24,
+		"PhaseLevels": 3,
+		"Own": {
+			"affects": [
+				"Unit"
+			],
+			"modifications": [
+				{
+					"value": "UnitMotion/WalkSpeed",
+					"multiply": 1.2
+				},
+				{
+					"value": "Health/RegenRate",
+					"add": 2
+				}
+			]
+		},
+		"Foe": {
+			"affects": [
+				"Unit"
+			],
+			"modifications": [
+				{
+					"value": "UnitMotion/WalkSpeed",
+					"multiply": 0.88
+				}
+			]
+		},
+		"GrowMessage": "A biomassa se espalha: %(radius)s m em volta das estruturas (+20% de velocidade, regeneração e renascimento em cima dela; os inimigos ficam mais lentos)."
+	}
+}
