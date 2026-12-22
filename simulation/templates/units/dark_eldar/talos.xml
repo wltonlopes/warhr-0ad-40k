@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Talos: Máquina de Dor do Hemónculo: carne costurada em carapaça roxa. Corta com as garras de foice e se refaz sozinha. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Canhão de estilhaços</AttackName>
+      <Damage>
+        <Pierce>12</Pierce>
+        <Poison>4</Poison>
+      </Damage>
+      <MaxRange>60</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>700</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_rifle.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>260</Speed>
+        <Spread>2.4</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Garras de foice e macro-escalpelos</AttackName>
+      <Damage>
+        <Hack>70</Hack>
+        <Pierce>15</Pierce>
+        <Poison>10</Poison>
+      </Damage>
+      <MaxRange>7</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1500</RepeatTime>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>4</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Hack>25</Hack>
+        </Damage>
+      </Splash>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Population>5</Population>
+    <BuildTime>45</BuildTime>
+    <Resources replace="">
+      <requisition>380</requisition>
+      <energy>220</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>2600</Max>
+    <RegenRate>4.0</RegenRate>
+  </Health>
+  <Identity>
+    <Civ>dark_eldar</Civ>
+    <GenericName>Talos</GenericName>
+    <SpecificName>Eldar Sombrios</SpecificName>
+    <Phenotype datatype="tokens">male female</Phenotype>
+    <Tooltip>Máquina de Dor do Hemónculo: carne costurada em carapaça roxa. Corta com as garras de foice e se refaz sozinha.</Tooltip>
+    <Icon>units/dark_eldar/de_talos.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>14</Hack>
+        <Pierce>12</Pierce>
+        <Crush>10</Crush>
+        <Fire>10</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/dark_eldar_{phenotype}/select.xml</select>
+      <order_walk>voice/w40k/dark_eldar_{phenotype}/walk.xml</order_walk>
+      <order_garrison>voice/w40k/dark_eldar_{phenotype}/walk.xml</order_garrison>
+      <order_attack>voice/w40k/dark_eldar_{phenotype}/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/dark_eldar_{phenotype}/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/splinter.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>9.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="6.0" depth="5.0"/>
+    <Height>8.0</Height>
+  </Footprint>
+  <Veterancy/>
+  <VisualActor>
+    <Actor>units/dark_eldar/talos.xml</Actor>
+  </VisualActor>
+</Entity>

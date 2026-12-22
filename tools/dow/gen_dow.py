@@ -250,7 +250,7 @@ BIG_FOOTPRINT = {"krootox": (6.0, 8.5, 7.6), "knarloc": (4.5, 11.0, 6.0), "senti
 # Bestas e máquinas das Legiões do Caos (tools/dow/legion_units.py).
 BIG_FOOTPRINT.update(F.LEGION_UNITS.FOOTPRINT)
 BIG_FOOTPRINT.update(F.DRUKHARI_VEHICLES.FOOTPRINT)
-CREATURES |= F.LEGION_UNITS.ORGANIC
+CREATURES |= F.LEGION_UNITS.ORGANIC | F.DRUKHARI_VEHICLES.ORGANIC
 
 
 def unit_template(civ, key, u, f, role="soldier"):

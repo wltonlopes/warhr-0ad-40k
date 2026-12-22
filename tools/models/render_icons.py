@@ -34,7 +34,8 @@ CREATURES = {"ork_squigoth": "orks", "chaos_defiler": "chaos", "imperial_sentine
 	"tyranid_spore_mine": "tyranids",
 	# Legiões do Caos (lote 2026-12-22)
 	"we_invocatus": "chaos", "ts_mutalith": "chaos", "dg_bloat_drone": "chaos", "dg_crawler": "chaos",
-	"de_raider": "dark_eldar", "de_ravager": "dark_eldar", "de_raven": "dark_eldar"}
+	"de_raider": "dark_eldar", "de_ravager": "dark_eldar", "de_raven": "dark_eldar",
+	"de_reaver": "dark_eldar", "de_talos": "dark_eldar"}
 for _k, _civ in CREATURES.items():
 	REPORT.setdefault(_k, {"mesh": "skeletal/%s/%s.dae" % (_civ, _k), "texture": "skeletal/%s/%s.png" % (_civ, _k), "whole": True})
 # Warp Beast dos Dark Eldar: o Bio-Dragão do mars_wars (modelo Tripo do

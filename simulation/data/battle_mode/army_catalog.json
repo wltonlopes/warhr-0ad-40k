@@ -693,9 +693,21 @@
 				"Max": 8
 			},
 			{
+				"Template": "units/dark_eldar/squad_reavers",
+				"Category": "infantry",
+				"Cost": 153,
+				"Max": 8
+			},
+			{
 				"Template": "units/dark_eldar/warp_beast",
 				"Category": "armor",
 				"Cost": 253,
+				"Max": 4
+			},
+			{
+				"Template": "units/dark_eldar/talos",
+				"Category": "armor",
+				"Cost": 246,
 				"Max": 4
 			},
 			{

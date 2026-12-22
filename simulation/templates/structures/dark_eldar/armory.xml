@@ -30,7 +30,7 @@
     <Civ>dark_eldar</Civ>
     <GenericName>Laboratório do Hemónculo</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
-    <Tooltip>Laboratório do Hemónculo: tanques de carne e de venenos; treina o Hemónculo e pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Véu da Escuridão.</Tooltip>
+    <Tooltip>Laboratório do Hemónculo: tanques de carne e de venenos; treina o Hemónculo e o Talos (Máquina de Dor) e pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Véu da Escuridão.</Tooltip>
     <Icon>structures/dark_eldar/dark_eldar_haemonculus_lab.png</Icon>
     <Classes datatype="tokens">DowArmory DowSummoned DowArmory</Classes>
     <Requirements disable=""/>
@@ -45,6 +45,7 @@
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">
+      units/dark_eldar/talos
       units/dark_eldar/hero_haemonculus
     </Entities>
   </Trainer>

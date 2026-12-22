@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (de_reaver). -->
+<skeletons>
+  <standard_skeleton title="de_reaver" id="de_reaver">
+    <bone name="de_reaver_root">
+      <bone name="de_reaver_body">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="de_reaver" target="de_reaver">
+    <identifier>
+      <root>de_reaver_root</root>
+    </identifier>
+    <bone name="de_reaver_root">
+      <target>de_reaver_root</target>
+      <bone name="de_reaver_body">
+        <target>de_reaver_body</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

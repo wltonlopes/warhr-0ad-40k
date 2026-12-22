@@ -980,7 +980,8 @@
 			"Guerreiros da Cabala",
 			"Culto das Bruxas",
 			"Flageladores",
-			"Templo dos Íncubos"
+			"Templo dos Íncubos",
+			"Reavers"
 		],
 		"roster": [
 			{
@@ -1004,18 +1005,23 @@
 				"kind": "Esquadrão"
 			},
 			{
+				"name": "Reavers",
+				"icon": "units/dark_eldar/de_reaver.png",
+				"kind": "Esquadrão"
+			},
+			{
 				"name": "Warp Beast",
 				"icon": "units/dark_eldar/dark_eldar_warp_beast.png",
 				"kind": "Veículo"
 			},
 			{
-				"name": "Raider",
-				"icon": "units/dark_eldar/de_raider.png",
+				"name": "Talos",
+				"icon": "units/dark_eldar/de_talos.png",
 				"kind": "Veículo"
 			},
 			{
-				"name": "Ravager",
-				"icon": "units/dark_eldar/de_ravager.png",
+				"name": "Raider",
+				"icon": "units/dark_eldar/de_raider.png",
 				"kind": "Veículo"
 			},
 			{

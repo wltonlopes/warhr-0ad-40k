@@ -1214,6 +1214,59 @@ CREATURES["de_ravager"] = _skiff("de_ravager", 14.0, 2.5, 5, 0.2, 7000)
 CREATURES["de_raven"] = _skiff("de_raven", 15.0, 9.0, 10, 0.4, 6000)
 
 
+# Reaver Jetbike e Talos (modelados em tools/models/drukhari_engines.py, com
+# a textura de paleta .png em vez do .jpg dos kits).
+def _engine_src(piece):
+	return dict(src="dl_legion/%s/%s.obj" % (piece, piece), tex_file="dl_legion/%s/%s_basecolor.png" % (piece, piece))
+
+
+# Reaver: a moto a jato voa baixo, deita para a frente na corrida e passa
+# rasgando com as lâminas (avança e balança de lado).
+def _reaver_anims():
+	anims = _hover_anims(lean=12, bob=0.08)
+	anims["walk"]["frames"] = 24
+	anims["walk"]["keys"] = anims["walk"]["keys"] + [("body", "rot", "y", 4, 0.0, "sin")]
+	anims["attack"] = {"frames": 20, "loop": False, "keys": [("body", "move", "y", -0.8, 0.0, "pulse"), ("body", "rot", "y", 22, 0.1, "pulse"),
+		("body", "rot", "x", -8, 0.0, "pulse")]}
+	anims["shoot"] = {"frames": 20, "loop": False, "keys": [("body", "move", "y", 0.15, 0.0, "pulse"), ("body", "rot", "x", 3, 0.0, "pulse")]}
+	return anims
+
+
+CREATURES["de_reaver"] = dict(_engine_src("de_reaver"), civ="dark_eldar", length=6.0, lift=1.2, tris=4000,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.3), (0.5, 0.5, 0.7))],
+	parts=[], anims=_reaver_anims())
+
+
+# Talos: a Máquina de Dor anda pesada nas duas pernas curtas, balança as
+# garras de foice e corta com as duas de cima para baixo. Caixa do modelo:
+# ombros em x 0,24/0,76 e z 0,72; quadris em x 0,38/0,62 e z 0,4.
+TALOS_LEGS = [("leg_R", 0.0), ("leg_L", 0.5)]
+
+
+def _talos_anims():
+	walk = _xgait(TALOS_LEGS, 22, 0.25, 30, bob=0.1, extra=[("arm_R", "rot", "x", 10, 0.5, "sin"), ("arm_L", "rot", "x", 10, 0.0, "sin"),
+		("body", "rot", "y", 3, 0.0, "sin")])
+	idle = {"frames": 90, "loop": True, "keys": [("body", "move", "z", 0.05, 0.0, "sin"), ("arm_R", "rot", "x", 6, 0.0, "sin"),
+		("arm_L", "rot", "x", 6, 0.35, "sin"), ("body", "rot", "z", 4, 0.2, "sin")]}
+	attack = {"frames": 24, "loop": False, "keys": [("arm_R", "rot", "x", -55, 0.0, "pulse"), ("arm_L", "rot", "x", -55, 0.12, "pulse"),
+		("body", "rot", "x", 10, 0.05, "pulse"), ("body", "move", "y", -0.4, 0.05, "pulse")]}
+	# Canhão de estilhaços dos ferrões: o corpo dá o tranco para trás.
+	shoot = {"frames": 20, "loop": False, "keys": [("body", "rot", "x", -5, 0.0, "pulse"), ("body", "move", "y", 0.2, 0.0, "pulse")]}
+	death = {"frames": 50, "loop": False, "keys": [("body", "rot", "x", 70, 0.0, "ramp"), ("body", "move", "z", -0.6, 0.0, "ramp"),
+		("arm_R", "rot", "y", -30, 0.0, "ramp"), ("arm_L", "rot", "y", 30, 0.0, "ramp"), ("leg_R", "rot", "x", -40, 0.0, "ramp"),
+		("leg_L", "rot", "x", -25, 0.0, "ramp")]}
+	return {"idle": idle, "walk": walk, "attack": attack, "shoot": shoot, "death": death}
+
+
+CREATURES["de_talos"] = dict(_engine_src("de_talos"), civ="dark_eldar", height=8.0, move_scale=3.2, blend=0.06, tris=4000,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.6, 0.4), (0.5, 0.6, 0.75)),
+		("arm_R", "body", (0.24, 0.6, 0.72), (0.1, 0.2, 0.3)), ("arm_L", "body", (0.76, 0.6, 0.72), (0.9, 0.2, 0.3)),
+		("leg_R", "body", (0.38, 0.65, 0.4), (0.34, 0.65, 0.0)), ("leg_L", "body", (0.62, 0.65, 0.4), (0.66, 0.65, 0.0))],
+	parts=[((0.0, 0.0, 0.0), (0.26, 1.0, 1.0), "arm_R"), ((0.74, 0.0, 0.0), (1.0, 1.0, 1.0), "arm_L"),
+		((0.26, 0.0, 0.0), (0.5, 1.0, 0.3), "leg_R"), ((0.5, 0.0, 0.0), (0.74, 1.0, 0.3), "leg_L")],
+	anims=_talos_anims())
+
+
 def main():
 	for name, cfg in CREATURES.items():
 		if ONLY and name not in ONLY:

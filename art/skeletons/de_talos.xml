@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (de_talos). -->
+<skeletons>
+  <standard_skeleton title="de_talos" id="de_talos">
+    <bone name="de_talos_root">
+      <bone name="de_talos_body">
+        <bone name="de_talos_arm_R">
+        </bone>
+        <bone name="de_talos_arm_L">
+        </bone>
+        <bone name="de_talos_leg_R">
+        </bone>
+        <bone name="de_talos_leg_L">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="de_talos" target="de_talos">
+    <identifier>
+      <root>de_talos_root</root>
+    </identifier>
+    <bone name="de_talos_root">
+      <target>de_talos_root</target>
+      <bone name="de_talos_body">
+        <target>de_talos_body</target>
+        <bone name="de_talos_arm_R">
+          <target>de_talos_arm_R</target>
+        </bone>
+        <bone name="de_talos_arm_L">
+          <target>de_talos_arm_L</target>
+        </bone>
+        <bone name="de_talos_leg_R">
+          <target>de_talos_leg_R</target>
+        </bone>
+        <bone name="de_talos_leg_L">
+          <target>de_talos_leg_L</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>
