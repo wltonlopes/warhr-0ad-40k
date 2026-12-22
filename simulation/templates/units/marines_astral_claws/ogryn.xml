@@ -90,6 +90,6 @@
   </Vision>
   <Veterancy/>
   <VisualActor>
-    <Actor>units/w40k/imperial/ogryn.xml</Actor>
+    <Actor>units/chapters/astral_claws/ogryn.xml</Actor>
   </VisualActor>
 </Entity>

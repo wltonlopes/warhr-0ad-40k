@@ -119,6 +119,41 @@ def recolor(img, color):
 recolor_art = recolor  # arte do seletor: a mesma troca do azul
 
 
+def _smooth(x, a, b):
+	return np.clip((x - a) / (b - a), 0, 1)
+
+
+def _blur(m, r):
+	from PIL import ImageFilter
+	im = Image.fromarray((np.clip(m, 0, 1) * 255).astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(r))
+	return np.asarray(im).astype(np.float32) / 255.0
+
+
+def recolor_guard(img, plate, cloth):
+	"""Uniforme da Guarda de Cádia nas cores de uma força secessionista: as
+	placas verde-oliva (matiz ~45-60°) viram plate e o tecido cáqui (~30-45°)
+	vira cloth, com o sombreado da luminância; a pele (avermelhada e saturada,
+	matiz abaixo de ~28°) fica como está. Máscaras desfocadas para o ruído de
+	matiz da textura não virar granulado."""
+	rgba = img.convert("RGBA")
+	arr = np.asarray(rgba).astype(np.float32) / 255.0
+	hsv = np.asarray(rgba.convert("RGB").convert("HSV")).astype(np.float32) / 255.0
+	h, s, v = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+	a = arr[..., :3]
+	lum = a @ np.array([0.299, 0.587, 0.114], np.float32)
+	skin = _blur((1 - _smooth(h, 25, 31)) * _smooth(s, 0.24, 0.34) * _smooth(v, 0.22, 0.34), 1.5)
+	w = _blur(_smooth(s, 0.06, 0.14) * (1 - _smooth(h, 75, 95)) * _smooth(h, 8, 16), 1.5) * (1 - skin)
+	t = _blur(_smooth(h, 40, 50), 3.0)  # 0 = cáqui (tecido), 1 = oliva (placas)
+	out = a.copy()
+	for m, col, top in ((w * (1 - t), cloth, 1.6), (w * t, plate, 1.25)):
+		ref = float(np.percentile(lum[m > 0.5], 65)) if (m > 0.5).any() else 0.4
+		k = np.clip(lum / max(ref, 1e-3), 0, top)
+		new = np.clip(np.array(col, np.float32)[None, None] / 255.0 * k[..., None], 0, 1)
+		out = out * (1 - m[..., None]) + new * m[..., None]
+	arr[..., :3] = out
+	return Image.fromarray((arr * 255).astype(np.uint8), "RGBA")
+
+
 # ------------------------------------------------------------ facções
 # Actors dos Ultramarines com a textura azul (o lança-mísseis usa o tático;
 # o Tecnomarine tem actor próprio, com a construção pela animação de promoção).
@@ -205,6 +240,13 @@ def _black_templars(f):
 # Guarda Secessionista de Badab: os soldados da Guarda Imperial que seguiram o
 # Tirano (mesmos modelos, atributos e vozes da Guarda; ver derive).
 BADAB_GUARD = ("cadian", "cadian_gl", "ogryn")
+# Uniforme próprio da Guarda Secessionista (recolor_guard): placas em aço
+# azulado e tecido azul-noite. Texturas em skins/chapters/astral_claws/ e
+# actors em units/chapters/astral_claws/ (gravados por assets).
+GUARD_COLORS = dict(astral_claws=((150, 158, 174), (40, 46, 68)))
+GUARD_RECOLOR = ["skeletal/imperial/imperial_cadian_m.png", "skeletal/imperial/imperial_cadian_f.png",
+	"skeletal/imperial/imperial_ogryn.png"]
+GUARD_MODELS = ["units/w40k/imperial/cadian.xml", "units/w40k/imperial/ogryn.xml"]
 
 
 def _squad(name, desc, members, start, cost, reinforce, tier=1, profile="assault"):
@@ -225,6 +267,8 @@ def _astral_claws(f, imperial=None):
 	for key in BADAB_GUARD:
 		u = copy.deepcopy(imperial["units"][key])
 		u["name"] = names[key]
+		if u["model"] in GUARD_MODELS:
+			u["model"] = "units/chapters/astral_claws/%s" % os.path.basename(u["model"])
 		f["units"][key] = u
 	f["units"]["cadian"]["desc"] = "Guarda do Setor de Badab que jurou lealdade ao Tirano: fuzil laser e baioneta."
 	f["squads"]["squad_secessionists"] = _squad("Guarda Secessionista de Badab",
@@ -305,5 +349,24 @@ def assets(write):
 				text = text.replace('file="%s"' % rel, 'file="%s"' % chapter_texture(ch, rel))
 			text = re.sub(r"(<actor version)", "<!-- %s: cores do capítulo (tools/dow/chapters.py). -->\n\\1" % c["name"], text, 1)
 			write("art/actors/" + chapter_model(ch, model), text)
+		if ch in GUARD_COLORS:
+			_guard_assets(ch, c, write)
 		if not c["emblem"]:
 			_emblem(ch, c)
+
+
+def _guard_assets(ch, c, write):
+	"""Texturas e actors da Guarda Secessionista do capítulo (GUARD_COLORS)."""
+	plate, cloth = GUARD_COLORS[ch]
+	for rel in GUARD_RECOLOR:
+		dst = os.path.join(MOD, "art/textures/skins", chapter_texture(ch, rel))
+		src = os.path.join(MOD, "art/textures/skins", rel)
+		if not os.path.isfile(dst) or os.path.getmtime(dst) < os.path.getmtime(src) or os.path.getmtime(dst) < os.path.getmtime(__file__):
+			os.makedirs(os.path.dirname(dst), exist_ok=True)
+			recolor_guard(Image.open(src), plate, cloth).save(dst, optimize=True)
+	for model in GUARD_MODELS:
+		text = open(os.path.join(MOD, "art/actors", model), encoding="utf-8").read()
+		for rel in GUARD_RECOLOR:
+			text = text.replace('file="%s"' % rel, 'file="%s"' % chapter_texture(ch, rel))
+		text = re.sub(r"(<actor version)", "<!-- %s: Guarda Secessionista (tools/dow/chapters.py, recolor_guard). -->\n\\1" % c["name"], text, 1)
+		write("art/actors/units/chapters/%s/%s" % (ch, os.path.basename(model)), text)

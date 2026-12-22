@@ -86,6 +86,6 @@
   </Vision>
   <Veterancy/>
   <VisualActor>
-    <Actor>units/w40k/imperial/cadian.xml</Actor>
+    <Actor>units/chapters/astral_claws/cadian.xml</Actor>
   </VisualActor>
 </Entity>
