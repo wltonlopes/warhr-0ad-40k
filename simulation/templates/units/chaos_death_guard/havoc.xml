@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Havoc -->
+<!-- Plague Marine (lança-pragas) -->
 <Entity parent="template_unit_champion_infantry_archer">
   <Attack replace="">
     <Ranged>
-      <AttackName>Lança-mísseis</AttackName>
+      <AttackName>Lança-pragas pesado</AttackName>
       <Damage>
         <Pierce>45</Pierce>
         <Crush>30</Crush>
+        <Poison>15</Poison>
       </Damage>
       <MaxRange>95</MaxRange>
       <MinRange>6</MinRange>
@@ -59,9 +60,9 @@
   </Health>
   <Identity>
     <Civ>chaos_death_guard</Civ>
-    <GenericName>Havoc</GenericName>
+    <GenericName>Plague Marine (lança-pragas)</GenericName>
     <SpecificName>Death Guard</SpecificName>
-    <Icon>w40k/chaos/r0c2.png</Icon>
+    <Icon>units/chaos/dg_plague_marine_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>
@@ -95,6 +96,6 @@
   </Vision>
   <Veterancy/>
   <VisualActor>
-    <Actor>units/legions/death_guard/havoc.xml</Actor>
+    <Actor>units/legions/death_guard/plague_marine_launcher.xml</Actor>
   </VisualActor>
 </Entity>

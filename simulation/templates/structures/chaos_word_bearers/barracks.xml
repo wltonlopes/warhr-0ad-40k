@@ -49,6 +49,9 @@
       units/chaos_word_bearers/squad_possessed
       units/chaos_word_bearers/squad_horrors
       units/chaos_word_bearers/squad_obliterators
+      units/chaos_word_bearers/squad_accursed
+      units/chaos_word_bearers/squad_commune
+      units/chaos_word_bearers/squad_gal_vorbak
       units/chaos_word_bearers/hero_sorcerer
     </Entities>
   </Trainer>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Deathshroud -->
+<Entity parent="dow_squad|units/chaos_death_guard/deathshroud">
+  <Cost>
+    <Population>4</Population>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>560</requisition>
+      <energy>280</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/chaos_death_guard/member_deathshroud:2</MemberTemplates>
+    <InitialMembers>1</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/chaos_death_guard/member_deathshroud</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Deathshroud</GenericName>
+    <SpecificName>Death Guard</SpecificName>
+    <Tooltip>A guarda de Mortarion: três exterminadores com a foice Manreaper. Começa com 2, cresce até 3: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/chaos/dg_deathshroud_t.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <BattalionTactics>
+    <Upgrades datatype="tokens">cs_champion cs_bolters cs_chain_axes cs_icon</Upgrades>
+  </BattalionTactics>
+</Entity>

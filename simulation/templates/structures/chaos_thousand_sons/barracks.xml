@@ -43,10 +43,11 @@
       units/chaos_thousand_sons/squad_cultists
       units/chaos_thousand_sons/squad_militia
       units/chaos_thousand_sons/squad_marines
-      units/chaos_thousand_sons/squad_berserkers
       units/chaos_thousand_sons/squad_possessed
       units/chaos_thousand_sons/squad_horrors
       units/chaos_thousand_sons/squad_obliterators
+      units/chaos_thousand_sons/squad_sekhetar
+      units/chaos_thousand_sons/squad_scarab_occult
       units/chaos_thousand_sons/hero_sorcerer
     </Entities>
   </Trainer>

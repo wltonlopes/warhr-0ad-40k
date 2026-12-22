@@ -25,7 +25,7 @@
     <GenericName>Possuídos</GenericName>
     <SpecificName>Word Bearers</SpecificName>
     <Tooltip>Fuzileiros tomados por demônios: garras, tentáculos e regeneração. Começa com 3, cresce até 5: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
-    <Icon>units/chaos/chaos_possessed_t.png</Icon>
+    <Icon>units/chaos/wb_possessed_t.png</Icon>
     <SelectionGroupName/>
     <Requirements disable=""/>
   </Identity>

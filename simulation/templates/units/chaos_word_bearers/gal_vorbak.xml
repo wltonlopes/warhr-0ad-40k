@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Gal Vorbak: Os primeiros possuídos, filhos de sangue de Lorgar: o demônio e o fuzileiro viraram um só. -->
+<Entity parent="template_unit_champion_infantry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Garras demoníacas</AttackName>
+      <Damage>
+        <Hack>65</Hack>
+        <Pierce>12</Pierce>
+      </Damage>
+      <MaxRange>4.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>850</RepeatTime>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>3</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Hack>15</Hack>
+        </Damage>
+      </Splash>
+    </Melee>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>1000</Max>
+    <RegenRate>3</RegenRate>
+  </Health>
+  <Identity>
+    <Civ>chaos_word_bearers</Civ>
+    <GenericName>Gal Vorbak</GenericName>
+    <SpecificName>Word Bearers</SpecificName>
+    <Tooltip>Os primeiros possuídos, filhos de sangue de Lorgar: o demônio e o fuzileiro viraram um só.</Tooltip>
+    <Icon>units/chaos/wb_gal_vorbak_t.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>20</Hack>
+        <Pierce>22</Pierce>
+        <Crush>14</Crush>
+        <Fire>14</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/chaos/select.xml</select>
+      <order_walk>voice/w40k/chaos/walk.xml</order_walk>
+      <order_garrison>voice/w40k/chaos/walk.xml</order_garrison>
+      <order_attack>voice/w40k/chaos/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/chaos/attack.xml</order_attack_move>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>12.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <Veterancy/>
+  <VisualActor>
+    <Actor>units/legions/word_bearers/gal_vorbak.xml</Actor>
+  </VisualActor>
+</Entity>

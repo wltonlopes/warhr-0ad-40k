@@ -793,27 +793,27 @@
 				"Max": 8
 			},
 			{
-				"Template": "units/chaos_death_guard/squad_berserkers",
-				"Category": "infantry",
-				"Cost": 186,
-				"Max": 8
-			},
-			{
 				"Template": "units/chaos_death_guard/squad_possessed",
 				"Category": "infantry",
 				"Cost": 200,
 				"Max": 8
 			},
 			{
-				"Template": "units/chaos_death_guard/squad_horrors",
-				"Category": "infantry",
-				"Cost": 140,
-				"Max": 8
-			},
-			{
 				"Template": "units/chaos_death_guard/squad_obliterators",
 				"Category": "infantry",
 				"Cost": 266,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_death_guard/squad_blightlords",
+				"Category": "infantry",
+				"Cost": 260,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_death_guard/squad_deathshroud",
+				"Category": "infantry",
+				"Cost": 246,
 				"Max": 8
 			},
 			{
@@ -838,6 +838,18 @@
 				"Template": "units/chaos_death_guard/defiler",
 				"Category": "armor",
 				"Cost": 266,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos_death_guard/bloat_drone",
+				"Category": "armor",
+				"Cost": 220,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos_death_guard/plagueburst_crawler",
+				"Category": "armor",
+				"Cost": 273,
 				"Max": 4
 			}
 		],
@@ -873,15 +885,15 @@
 				"Max": 8
 			},
 			{
-				"Template": "units/chaos_world_eaters/squad_horrors",
-				"Category": "infantry",
-				"Cost": 140,
-				"Max": 8
-			},
-			{
 				"Template": "units/chaos_world_eaters/squad_obliterators",
 				"Category": "infantry",
 				"Cost": 266,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_world_eaters/squad_eightbound",
+				"Category": "infantry",
+				"Cost": 246,
 				"Max": 8
 			},
 			{
@@ -929,12 +941,6 @@
 				"Max": 8
 			},
 			{
-				"Template": "units/chaos_thousand_sons/squad_berserkers",
-				"Category": "infantry",
-				"Cost": 186,
-				"Max": 8
-			},
-			{
 				"Template": "units/chaos_thousand_sons/squad_possessed",
 				"Category": "infantry",
 				"Cost": 200,
@@ -950,6 +956,18 @@
 				"Template": "units/chaos_thousand_sons/squad_obliterators",
 				"Category": "infantry",
 				"Cost": 266,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_thousand_sons/squad_sekhetar",
+				"Category": "infantry",
+				"Cost": 180,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_thousand_sons/squad_scarab_occult",
+				"Category": "infantry",
+				"Cost": 260,
 				"Max": 8
 			},
 			{
@@ -974,6 +992,12 @@
 				"Template": "units/chaos_thousand_sons/defiler",
 				"Category": "armor",
 				"Cost": 266,
+				"Max": 4
+			},
+			{
+				"Template": "units/chaos_thousand_sons/mutalith",
+				"Category": "armor",
+				"Cost": 260,
 				"Max": 4
 			}
 		],
@@ -1086,6 +1110,24 @@
 				"Template": "units/chaos_word_bearers/squad_obliterators",
 				"Category": "infantry",
 				"Cost": 266,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_word_bearers/squad_accursed",
+				"Category": "infantry",
+				"Cost": 146,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_word_bearers/squad_commune",
+				"Category": "infantry",
+				"Cost": 120,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_word_bearers/squad_gal_vorbak",
+				"Category": "infantry",
+				"Cost": 260,
 				"Max": 8
 			},
 			{

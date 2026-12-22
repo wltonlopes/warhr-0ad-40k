@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Foetid Bloat-drone: rotores e lança-pragas (tools/dow/legion_units.py; malha de tools/fps/rig/rig_creature.py dg_bloat_drone). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>skeletal/chaos/dg_bloat_drone.dae</mesh>
+			<textures>
+				<texture file="skeletal/chaos/dg_bloat_drone.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle">
+			<animations>
+				<animation file="creature/dg_bloat_drone/idle.dae" name="Idle" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="Walk">
+			<animations>
+				<animation file="creature/dg_bloat_drone/walk.dae" name="Walk" speed="10"/>
+			</animations>
+		</variant>
+		<variant name="Run">
+			<animations>
+				<animation file="creature/dg_bloat_drone/walk.dae" name="Run" speed="13"/>
+			</animations>
+		</variant>
+		<variant name="attack_ranged">
+			<animations>
+				<animation event="0.4" load="0.8" file="creature/dg_bloat_drone/attack.dae" name="attack_ranged" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/muzzleflash_1.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="death">
+			<animations>
+				<animation file="creature/dg_bloat_drone/death.dae" name="Death" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

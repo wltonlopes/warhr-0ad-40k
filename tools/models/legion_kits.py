@@ -1,0 +1,162 @@
+"""Kits das Legiões do Caos (triverse.ai, 2026-12-22): GLB da raiz do mod com
+várias peças empilhadas na vertical -> uma pasta por peça, no formato dos OBJ
+do Tripo que tools/fps/rig/rig_infantry.py e rig_creature.py leem
+(<trabalho>/dl_legion/<peça>/<peça>.obj e <peça>_basecolor.jpg; Y para cima,
+frente em +Z, que o importador de OBJ põe em -Y).
+
+  - descomprime a malha (KHR_draco_mesh_compression: precisa do DracoPy) e a
+    textura webp (EXT_texture_webp);
+  - separa os pedaços soltos e junta os que se sobrepõem na altura (até GAP
+    de folga); as peças vão de baixo para cima, como em KITS;
+  - as peças dividem o atlas do kit (UVs entrelaçados): cada uma leva a
+    textura inteira, no máximo 1024 x 1024.
+
+Uso (na pasta do mod; numpy, Pillow e DracoPy no PYTHONPATH):
+  python3 tools/models/legion_kits.py <trabalho>
+Depois, no Blender 2.80 do snap (tools/fps/rig/run_280.py adapta o rig_infantry.py):
+  env -u PYTHONPATH blender -b --python tools/fps/rig/run_280.py -- <trabalho> dg_plague_marine_t ...
+e tools/fps/rig/rig_creature.py para we_invocatus, ts_mutalith, dg_bloat_drone e dg_crawler.
+"""
+import io
+import json
+import os
+import struct
+import sys
+
+import numpy as np
+from PIL import Image
+
+MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+GAP = 0.03
+TEX = 1024
+# GLB da raiz: peças de baixo para cima (a peça avulsa é uma lista de um).
+KITS = {
+	"armored_demon_warrior.glb": ["dg_poxwalker", "dg_plague_marine"],
+	"steampunk_drone_tank.glb": ["dg_crawler", "dg_bloat_drone"],
+	"sci-fi_armored_soldier.glb": ["dg_blightlord"],
+	"space_marine.glb": ["dg_deathshroud"],
+	"chaos_space_marine.glb": ["we_invocatus", "we_jakhal", "we_eightbound", "we_berzerker"],
+	"warhammer_character_models(1).glb": ["wb_dark_commune", "wb_cultist", "wb_gal_vorbak", "wb_possessed", "wb_dark_apostle"],
+	"armor_set.glb": ["ts_sekhetar", "ts_mutalith", "ts_infernal_master"],
+	"egyptian_armor.glb": ["ts_exalted_sorcerer", "ts_scarab_occult", "ts_rubric"],
+}
+
+COMPONENT = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
+WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
+
+
+def read_glb(path):
+	"""(posições, UVs do glTF, triângulos, textura PIL) da primeira malha do GLB."""
+	data = open(path, "rb").read()
+	size = struct.unpack("<I", data[12:16])[0]
+	doc = json.loads(data[20:20 + size])
+	at = 20 + size
+	buf = data[at + 8:at + 8 + struct.unpack("<I", data[at:at + 4])[0]]
+
+	def view(index):
+		bv = doc["bufferViews"][index]
+		return buf[bv.get("byteOffset", 0):bv.get("byteOffset", 0) + bv["byteLength"]]
+
+	def accessor(index):
+		a = doc["accessors"][index]
+		bv = doc["bufferViews"][a["bufferView"]]
+		n, dt = WIDTH[a["type"]], COMPONENT[a["componentType"]]
+		return np.frombuffer(buf, dt, a["count"] * n, bv.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(a["count"], n)
+
+	prim = doc["meshes"][0]["primitives"][0]
+	draco = prim.get("extensions", {}).get("KHR_draco_mesh_compression")
+	if draco:
+		import DracoPy
+		mesh = DracoPy.decode(view(draco["bufferView"]))
+		pos, uv, tris = np.asarray(mesh.points, float), np.asarray(mesh.tex_coord, float), np.asarray(mesh.faces).reshape(-1, 3)
+	else:
+		pos = accessor(prim["attributes"]["POSITION"]).astype(float)
+		uv = accessor(prim["attributes"]["TEXCOORD_0"]).astype(float)
+		tris = accessor(prim["indices"]).reshape(-1, 3)
+	node = doc["nodes"][0]
+	if "matrix" in node:
+		m = np.array(node["matrix"]).reshape(4, 4).T
+		pos = (np.c_[pos, np.ones(len(pos))] @ m.T)[:, :3]
+	tex = doc["textures"][doc["materials"][prim["material"]]["pbrMetallicRoughness"]["baseColorTexture"]["index"]]
+	src = tex["source"] if "source" in tex else tex["extensions"]["EXT_texture_webp"]["source"]
+	img = Image.open(io.BytesIO(view(doc["images"][src]["bufferView"]))).convert("RGB")
+	return pos, uv, np.asarray(tris, int), img
+
+
+def components(n, tris):
+	"""Rótulo do pedaço conexo de cada vértice (união-busca pelos triângulos)."""
+	parent = np.arange(n)
+
+	def find(a):
+		while parent[a] != a:
+			parent[a] = parent[parent[a]]
+			a = parent[a]
+		return a
+	for a, b, c in tris:
+		ra = find(a)
+		parent[find(b)] = ra
+		parent[find(c)] = ra
+	return np.array([find(i) for i in range(n)])
+
+
+def split(pos, uv, tris, img, out, names, gap=GAP):
+	"""Peças de baixo para cima: pedaços soltos juntados por faixa de altura (Y)."""
+	if len(names) == 1:
+		label, bands = np.zeros(len(pos), int), [[0, 0, [0]]]
+	else:
+		# o glTF repete os vértices nas costuras: solda por posição
+		_, weld = np.unique(np.round(pos / 1e-5).astype(np.int64), axis=0, return_inverse=True)
+		weld = weld.ravel()
+		label = components(weld.max() + 1, weld[tris])[weld]
+		pieces = sorted([pos[label == l, 1].min(), pos[label == l, 1].max(), [l]] for l in np.unique(label))
+		bands = []
+		for b in pieces:
+			if bands and b[0] < bands[-1][1] - gap:
+				bands[-1][1] = max(bands[-1][1], b[1])
+				bands[-1][2] += b[2]
+			else:
+				bands.append(b)
+		if len(bands) != len(names):
+			# lascas (faixas pequenas) entram na faixa grande mais perto
+			count = lambda b: sum(int((label == l).sum()) for l in b[2])
+			big = [b for b in bands if count(b) > 500]
+			for b in bands:
+				if b not in big:
+					c = (b[0] + b[1]) / 2
+					min(big, key=lambda g: 0 if g[0] <= c <= g[1] else min(abs(c - g[0]), abs(c - g[1])))[2].extend(b[2])
+			bands = big
+	if len(bands) != len(names):
+		sys.exit("%d faixas para %d peças: %s" % (len(bands), len(names), names))
+	side = min(TEX, max(img.size))
+	tex = img.resize((side, side), Image.LANCZOS)
+	for name, band in zip(names, bands):
+		face = np.isin(label, band[2])[tris[:, 0]]
+		t = tris[face]
+		used = np.unique(t)
+		remap = -np.ones(len(pos), int)
+		remap[used] = np.arange(len(used))
+		folder = os.path.join(out, name)
+		os.makedirs(folder, exist_ok=True)
+		tex.save(os.path.join(folder, name + "_basecolor.jpg"), quality=95)
+		with open(os.path.join(folder, name + ".mtl"), "w") as f:
+			f.write("newmtl m\nmap_Kd %s_basecolor.jpg\n" % name)
+		with open(os.path.join(folder, name + ".obj"), "w") as f:
+			f.write("mtllib %s.mtl\nusemtl m\n" % name)
+			f.writelines("v %.6f %.6f %.6f\n" % tuple(v) for v in pos[used])
+			# UV do OBJ: v de baixo para cima (o glTF conta de cima)
+			f.writelines("vt %.6f %.6f\n" % (u, 1 - v) for u, v in uv[used])
+			f.writelines("f %d/%d %d/%d %d/%d\n" % (a, a, b, b, c, c) for a, b, c in remap[t] + 1)
+		print("  %-20s %6d triângulos, altura %.3f a %.3f" % (name, len(t), pos[used, 1].min(), pos[used, 1].max()))
+
+
+def main():
+	out = os.path.join(sys.argv[1], "dl_legion")
+	for glb, names in KITS.items():
+		print(glb)
+		# Na raiz do mod (onde o usuário deixou) ou em refs/legions/ (pacotes de origem, fora do Git).
+		path = next(p for p in (os.path.join(MOD, glb), os.path.join(MOD, "refs", "legions", glb)) if os.path.isfile(p))
+		split(*read_glb(path), out, names)
+
+
+if __name__ == "__main__":
+	main()

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Gal Vorbak -->
+<Entity parent="dow_squad|units/chaos_word_bearers/gal_vorbak">
+  <Cost>
+    <Population>5</Population>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>600</requisition>
+      <energy>280</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/chaos_word_bearers/member_gal_vorbak:3</MemberTemplates>
+    <InitialMembers>1</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/chaos_word_bearers/member_gal_vorbak</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Gal Vorbak</GenericName>
+    <SpecificName>Word Bearers</SpecificName>
+    <Tooltip>Os primeiros possuídos de Lorgar: garras demoníacas e regeneração. Começa com 2, cresce até 4: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/chaos/wb_gal_vorbak_t.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <BattalionTactics>
+    <Upgrades datatype="tokens">cs_champion cs_bolters cs_chain_axes cs_icon</Upgrades>
+  </BattalionTactics>
+</Entity>

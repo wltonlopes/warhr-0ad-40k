@@ -43,10 +43,9 @@
       units/chaos_death_guard/squad_cultists
       units/chaos_death_guard/squad_militia
       units/chaos_death_guard/squad_marines
-      units/chaos_death_guard/squad_berserkers
       units/chaos_death_guard/squad_possessed
-      units/chaos_death_guard/squad_horrors
       units/chaos_death_guard/squad_obliterators
+      units/chaos_death_guard/squad_blightlords
       units/chaos_death_guard/hero_sorcerer
     </Entities>
   </Trainer>

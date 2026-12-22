@@ -42,6 +42,7 @@
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">
+      units/chaos_death_guard/squad_deathshroud
       units/chaos_death_guard/hero_daemon_prince
     </Entities>
   </Trainer>

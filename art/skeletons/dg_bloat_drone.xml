@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (dg_bloat_drone). -->
+<skeletons>
+  <standard_skeleton title="dg_bloat_drone" id="dg_bloat_drone">
+    <bone name="dg_bloat_drone_root">
+      <bone name="dg_bloat_drone_body">
+        <bone name="dg_bloat_drone_rotor_R">
+        </bone>
+        <bone name="dg_bloat_drone_rotor_L">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="dg_bloat_drone" target="dg_bloat_drone">
+    <identifier>
+      <root>dg_bloat_drone_root</root>
+    </identifier>
+    <bone name="dg_bloat_drone_root">
+      <target>dg_bloat_drone_root</target>
+      <bone name="dg_bloat_drone_body">
+        <target>dg_bloat_drone_body</target>
+        <bone name="dg_bloat_drone_rotor_R">
+          <target>dg_bloat_drone_rotor_R</target>
+        </bone>
+        <bone name="dg_bloat_drone_rotor_L">
+          <target>dg_bloat_drone_rotor_L</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

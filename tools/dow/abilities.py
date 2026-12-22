@@ -166,7 +166,9 @@ UNIT_ABILITIES = {
 		"hero_avatar": ["khaine_awakened", "wailing_doom"], "squad_spiders": ["warp_jump"]},
 	"dark_eldar": {"hero_archon": ["shadow_field", "power_from_pain"], "hero_haemonculus": ["pain_tokens", "fear"]},
 	"chaos": {"hero_lord": ["mark_of_chaos", "daemon_weapon"], "hero_sorcerer": ["warp_bolt", "warptime"],
-		"hero_daemon_prince": ["unholy_might", "terrifying_roar"]},
+		"hero_daemon_prince": ["unholy_might", "terrifying_roar"],
+		# Lord Invocatus no Juggernaut (World Eaters, tools/dow/legion_units.py).
+		"hero_invocatus": ["mark_of_chaos", "terrifying_roar"]},
 	"necron": {"hero_lord": ["resurrection_orb", "nightmare_shroud"]},
 	"tau": {"hero_commander": ["coordinated_fire", "markerlight"]},
 }

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Lord Invocatus: Herói: o arauto de Angron no Juggernaut de bronze de Khorne, atropela o que estiver na frente. -->
+<Entity parent="template_unit_hero_infantry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Machado de Khorne e chifres do Juggernaut</AttackName>
+      <Damage>
+        <Hack>119</Hack>
+        <Crush>44</Crush>
+      </Damage>
+      <MaxRange>5.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1200</RepeatTime>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>4</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Crush>31</Crush>
+        </Damage>
+        <Knockback>
+          <Distance>4.7</Distance>
+          <Chance>70</Chance>
+        </Knockback>
+      </Splash>
+    </Melee>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Cost>
+    <Population>3</Population>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>400</requisition>
+      <energy>160</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>3200</Max>
+  </Health>
+  <Identity>
+    <Civ>chaos_world_eaters</Civ>
+    <GenericName>Lord Invocatus</GenericName>
+    <SpecificName>World Eaters</SpecificName>
+    <Tooltip>Herói: o arauto de Angron no Juggernaut de bronze de Khorne, atropela o que estiver na frente.</Tooltip>
+    <Icon>units/chaos/we_invocatus.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>20</Hack>
+        <Pierce>22</Pierce>
+        <Crush>14</Crush>
+        <Fire>14</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/chaos/select.xml</select>
+      <order_walk>voice/w40k/chaos/walk.xml</order_walk>
+      <order_garrison>voice/w40k/chaos/walk.xml</order_garrison>
+      <order_attack>voice/w40k/chaos/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/chaos/attack.xml</order_attack_move>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>13.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="5.0" depth="9.0"/>
+    <Height>9.0</Height>
+  </Footprint>
+  <Veterancy/>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Abilities>
+    <List datatype="tokens">mark_of_chaos terrifying_roar</List>
+  </Abilities>
+  <VisualActor>
+    <Actor>units/legions/world_eaters/invocatus.xml</Actor>
+  </VisualActor>
+</Entity>

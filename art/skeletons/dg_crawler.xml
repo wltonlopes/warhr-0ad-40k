@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (dg_crawler). -->
+<skeletons>
+  <standard_skeleton title="dg_crawler" id="dg_crawler">
+    <bone name="dg_crawler_root">
+      <bone name="dg_crawler_body">
+        <bone name="dg_crawler_mortar">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="dg_crawler" target="dg_crawler">
+    <identifier>
+      <root>dg_crawler_root</root>
+    </identifier>
+    <bone name="dg_crawler_root">
+      <target>dg_crawler_root</target>
+      <bone name="dg_crawler_body">
+        <target>dg_crawler_body</target>
+        <bone name="dg_crawler_mortar">
+          <target>dg_crawler_mortar</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

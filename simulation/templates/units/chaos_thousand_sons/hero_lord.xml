@@ -1,28 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Senhor do Caos: Herói: campeão dos Deuses Sombrios. Corre atirando com a pistola bolt e chega no machado demoníaco. -->
+<!-- Mestre Infernal: Herói: mestre dos demônios de Tzeentch. Fogo da disformidade de longe, o cajado de perto. -->
 <Entity parent="template_unit_hero_infantry_archer">
   <Attack replace="">
     <Ranged>
-      <AttackName>Pistola bolt</AttackName>
+      <AttackName>Fogo de Tzeentch</AttackName>
       <Damage>
-        <Pierce>16</Pierce>
-        <Crush>4</Crush>
+        <Fire>35</Fire>
+        <Crush>10</Crush>
       </Damage>
-      <MaxRange>40</MaxRange>
+      <MaxRange>50</MaxRange>
       <MinRange>0</MinRange>
       <PrepareTime>300</PrepareTime>
-      <RepeatTime>1000</RepeatTime>
+      <RepeatTime>1500</RepeatTime>
       <Projectile>
-        <ActorName>props/units/weapons/ammo/tracer_heavy.xml</ActorName>
-        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ActorName>props/units/weapons/ammo/pulse_bolt_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/pulse_impact.xml</ImpactActorName>
         <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
-        <Speed>260</Speed>
-        <Spread>1.6</Spread>
+        <Speed>360</Speed>
+        <Spread>1.0</Spread>
         <Gravity>9.81</Gravity>
         <FriendlyFire>false</FriendlyFire>
         <LaunchPoint y="2.2"/>
       </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>4</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Fire>12</Fire>
+        </Damage>
+      </Splash>
       <PreferredClasses datatype="tokens">Human</PreferredClasses>
     </Ranged>
     <Melee>
@@ -58,10 +66,10 @@
   </Health>
   <Identity>
     <Civ>chaos_thousand_sons</Civ>
-    <GenericName>Senhor do Caos</GenericName>
+    <GenericName>Mestre Infernal</GenericName>
     <SpecificName>Thousand Sons</SpecificName>
-    <Tooltip>Herói: campeão dos Deuses Sombrios. Corre atirando com a pistola bolt e chega no machado demoníaco.</Tooltip>
-    <Icon>units/chaos/chaos_lord_t.png</Icon>
+    <Tooltip>Herói: mestre dos demônios de Tzeentch. Fogo da disformidade de longe, o cajado de perto.</Tooltip>
+    <Icon>units/chaos/ts_infernal_master_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>
@@ -82,7 +90,7 @@
       <order_garrison>voice/w40k/chaos/walk.xml</order_garrison>
       <order_attack>voice/w40k/chaos/attack.xml</order_attack>
       <order_attack_move>voice/w40k/chaos/attack.xml</order_attack_move>
-      <attack_ranged>attack/weapon/machine_gun.xml</attack_ranged>
+      <attack_ranged>attack/weapon/w40k/railgun.xml</attack_ranged>
       <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
     </SoundGroups>
   </Sound>
@@ -90,10 +98,6 @@
     <WalkSpeed>10.0</WalkSpeed>
     <RunMultiplier>1.6</RunMultiplier>
   </UnitMotion>
-  <ChargeFire>
-    <RepeatTime>1000</RepeatTime>
-    <MinRange>8</MinRange>
-  </ChargeFire>
   <Vision>
     <Range>80</Range>
   </Vision>
@@ -105,6 +109,6 @@
     <List datatype="tokens">mark_of_chaos daemon_weapon</List>
   </Abilities>
   <VisualActor>
-    <Actor>units/w40k/chaos/lord.xml</Actor>
+    <Actor>units/legions/thousand_sons/infernal_master.xml</Actor>
   </VisualActor>
 </Entity>

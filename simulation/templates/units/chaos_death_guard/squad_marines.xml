@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Esquadrão: Fuzileiros do Caos -->
+<!-- Esquadrão: Plague Marines -->
 <Entity parent="dow_squad|units/chaos_death_guard/chaos_marine">
   <Cost>
     <Population>9</Population>
@@ -22,10 +22,10 @@
     <Entities datatype="tokens" replace="">units/chaos_death_guard/member_chaos_marine units/chaos_death_guard/member_havoc</Entities>
   </Trainer>
   <Identity>
-    <GenericName>Fuzileiros do Caos</GenericName>
+    <GenericName>Plague Marines</GenericName>
     <SpecificName>Death Guard</SpecificName>
-    <Tooltip>Fuzileiros da Guarda da Morte: inchados de pestilência, lentos e quase impossíveis de derrubar. Começa com 4, cresce até 8: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
-    <Icon>w40k/chaos/r0c1.png</Icon>
+    <Tooltip>Os filhos de Mortarion: inchados de pestilência, lentos e quase impossíveis de derrubar. Um leva o lança-pragas pesado. Começa com 4, cresce até 8: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/chaos/dg_plague_marine_t.png</Icon>
     <SelectionGroupName/>
     <Requirements disable=""/>
   </Identity>

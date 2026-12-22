@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Plagueburst Crawler: Tanque de esteiras da Death Guard: o morteiro de praga cobre a área de pestilência. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Morteiro Plagueburst</AttackName>
+      <Damage>
+        <Pierce>30</Pierce>
+        <Crush>70</Crush>
+        <Poison>20</Poison>
+      </Damage>
+      <MaxRange>110</MaxRange>
+      <MinRange>12</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>4500</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_cannon.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/cannon_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>220</Speed>
+        <Spread>1.2</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>7</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Crush>30</Crush>
+          <Poison>20</Poison>
+        </Damage>
+        <Knockback>
+          <Distance>7.0</Distance>
+          <Chance>70</Chance>
+        </Knockback>
+      </Splash>
+      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>7</Population>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>460</requisition>
+      <energy>360</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>3000</Max>
+  </Health>
+  <Identity>
+    <Civ>chaos_death_guard</Civ>
+    <GenericName>Plagueburst Crawler</GenericName>
+    <SpecificName>Death Guard</SpecificName>
+    <Tooltip>Tanque de esteiras da Death Guard: o morteiro de praga cobre a área de pestilência.</Tooltip>
+    <Icon>units/chaos/dg_crawler.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Tank</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>30</Hack>
+        <Pierce>30</Pierce>
+        <Crush>14</Crush>
+        <Fire>14</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/chaos/select.xml</select>
+      <order_walk>voice/w40k/chaos/walk.xml</order_walk>
+      <order_garrison>voice/w40k/chaos/walk.xml</order_garrison>
+      <order_attack>voice/w40k/chaos/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/chaos/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/cannon_heavy.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>7.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="9.0" depth="11.0"/>
+    <Height>8.6</Height>
+  </Footprint>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
+  <Veterancy/>
+  <Decay>
+    <SinkingAnim>false</SinkingAnim>
+    <DelayTime>1.5</DelayTime>
+    <SinkRate>0.4</SinkRate>
+    <SinkAccel>1.2</SinkAccel>
+  </Decay>
+  <VisualActor>
+    <Actor>units/legions/death_guard/plagueburst_crawler.xml</Actor>
+  </VisualActor>
+</Entity>

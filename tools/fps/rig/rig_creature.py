@@ -1093,6 +1093,113 @@ def dump_poses(name, anim_name, arm, char, frames):
 		char.evaluated_get(dg).to_mesh_clear()
 
 
+
+# ------------------------------------------------------------ Legiões do Caos
+# Kits triverse.ai de 2026-12-22 (peças em dl_legion/, tools/models/legion_kits.py).
+# Frente em +Z no GLB, que o importador de OBJ põe em -Y.
+def _legion_src(piece):
+	return dict(src="dl_legion/%s/%s.obj" % (piece, piece), tex_file="dl_legion/%s/%s_basecolor.jpg" % (piece, piece))
+
+
+# Lord Invocatus (World Eaters) no Juggernaut de Khorne: a besta de bronze anda
+# nas quatro patas, a cabeça dá chifradas e o cavaleiro balança o machado.
+JUGGER_LEGS = [("leg_FR", 0.0), ("leg_BL", 0.0), ("leg_FL", 0.5), ("leg_BR", 0.5)]
+
+
+def _juggernaut_anims():
+	walk = _xgait(JUGGER_LEGS, 20, 0.3, 30, bob=0.12, extra=[("head", "rot", "x", 5, 0.1, "sin2"), ("rider", "rot", "x", 4, 0.6, "sin2"),
+		("body", "rot", "y", 2, 0.0, "sin")])
+	idle = {"frames": 90, "loop": True, "keys": [("body", "move", "z", 0.05, 0.0, "sin"), ("head", "rot", "z", 7, 0.0, "sin"),
+		("rider", "rot", "z", 5, 0.4, "sin")]}
+	attack = {"frames": 26, "loop": False, "keys": [("head", "rot", "x", -25, 0.0, "pulse"), ("body", "move", "y", -0.6, 0.0, "pulse"),
+		("rider", "rot", "x", -14, 0.1, "pulse"), ("rider", "rot", "z", 18, 0.15, "pulse")]}
+	death = {"frames": 50, "loop": False, "keys": [("body", "rot", "y", 75, 0.0, "ramp"), ("body", "move", "z", 0.5, 0.0, "pulse"),
+		("rider", "rot", "y", 35, 0.0, "ramp"), ("head", "rot", "x", 20, 0.0, "ramp")]}
+	return {"idle": idle, "walk": walk, "attack": attack, "death": death}
+
+
+_JG = []
+for side, x0, x1, xh in (("R", 0.0, 0.42, 0.25), ("L", 0.58, 1.0, 0.75)):
+	for row, y0, y1, yc in (("F", 0.12, 0.5, 0.33), ("B", 0.55, 0.95, 0.75)):
+		_JG.append(("leg_%s%s" % (row, side), "body", (xh, yc, 0.42), (xh, yc, 0.0), (x0, y0, 0.0), (x1, y1, 0.36)))
+CREATURES["we_invocatus"] = dict(_legion_src("we_invocatus"), civ="chaos", tris=7000, height=9.0, move_scale=2.2, blend=0.07,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.6, 0.45), (0.5, 0.3, 0.55)),
+		("head", "body", (0.5, 0.2, 0.5), (0.5, 0.0, 0.45)), ("rider", "body", (0.5, 0.5, 0.66), (0.5, 0.5, 1.0))]
+		+ [(n, p, h, t) for n, p, h, t, _, _ in _JG],
+	# cavaleiro (acima de 0,66 no meio), cabeça na frente, depois as patas
+	parts=[((0.2, 0.25, 0.66), (0.8, 0.8, 1.0), "rider"), ((0.2, 0.0, 0.3), (0.8, 0.16, 0.66), "head")]
+		+ [(a, b, n) for n, _, _, _, a, b in _JG],
+	anims=_juggernaut_anims())
+
+# Mutalith Vortex Beast (Thousand Sons): besta de Tzeentch de chifres
+# enormes, anda nas quatro patas com garras e dá o bote com o bico.
+MUTALITH_LEGS = [("leg_FR", 0.0), ("leg_BL", 0.0), ("leg_FL", 0.5), ("leg_BR", 0.5)]
+_MT = []
+for side, x0, x1, xh in (("R", 0.0, 0.4, 0.22), ("L", 0.6, 1.0, 0.78)):
+	for row, y0, y1, yc in (("F", 0.05, 0.42, 0.25), ("B", 0.45, 0.85, 0.65)):
+		_MT.append(("leg_%s%s" % (row, side), "body", (xh, yc, 0.4), (xh, yc, 0.0), (x0, y0, 0.0), (x1, y1, 0.34)))
+
+
+def _mutalith_anims():
+	walk = _xgait(MUTALITH_LEGS, 22, 0.35, 32, bob=0.1, extra=[("head", "rot", "x", 5, 0.1, "sin2"), ("body", "rot", "y", 3, 0.0, "sin")])
+	idle = {"frames": 100, "loop": True, "keys": [("body", "move", "z", 0.06, 0.0, "sin"), ("head", "rot", "z", 10, 0.0, "sin"),
+		("head", "rot", "x", 5, 0.3, "sin")]}
+	attack = {"frames": 24, "loop": False, "keys": [("head", "rot", "x", 28, 0.0, "pulse"), ("body", "move", "y", -0.6, 0.0, "pulse"),
+		("leg_FR", "rot", "x", -40, 0.05, "pulse"), ("leg_FL", "rot", "x", -30, 0.15, "pulse")]}
+	# Feitiço do vórtice: a besta empina e abre os chifres para a Disformidade.
+	shoot = {"frames": 30, "loop": False, "keys": [("body", "rot", "x", -10, 0.0, "pulse"), ("head", "rot", "x", -18, 0.0, "pulse")]}
+	death = {"frames": 50, "loop": False, "keys": [("body", "rot", "y", 80, 0.0, "ramp"), ("body", "move", "z", 0.4, 0.0, "pulse"),
+		("head", "rot", "x", 25, 0.0, "ramp")] + [(b, "rot", "x", 30, 0.0, "ramp") for b, _ in MUTALITH_LEGS]}
+	return {"idle": idle, "walk": walk, "attack": attack, "shoot": shoot, "death": death}
+
+
+CREATURES["ts_mutalith"] = dict(_legion_src("ts_mutalith"), civ="chaos", tris=7000, length=10.0, move_scale=2.0, blend=0.07,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.55, 0.4), (0.5, 0.3, 0.55)),
+		("head", "body", (0.5, 0.18, 0.45), (0.5, 0.0, 0.4))]
+		+ [(n, p, h, t) for n, p, h, t, _, _ in _MT],
+	parts=[((0.25, 0.0, 0.3), (0.75, 0.14, 0.7), "head")] + [(a, b, n) for n, _, _, _, a, b in _MT],
+	anims=_mutalith_anims())
+
+
+# Foetid Bloat-drone (Death Guard): máquina-demônio inchada que flutua sob
+# dois rotores (giram sempre) e cospe o lança-pragas.
+def _drone_anims():
+	anims = _hover_anims(lean=7, bob=0.25)
+	spin = [("rotor_R", "rot", "z", 360, 0.0, "ramp"), ("rotor_L", "rot", "z", -360, 0.0, "ramp")]
+	for k in ("idle", "walk", "attack"):
+		anims[k]["keys"] = anims[k]["keys"] + spin
+	anims["idle"]["frames"] = anims["walk"]["frames"] = 24
+	anims["attack"]["frames"] = 24
+	return anims
+
+
+CREATURES["dg_bloat_drone"] = dict(_legion_src("dg_bloat_drone"), civ="chaos", tris=5000, height=6.0, lift=3.0,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.3), (0.5, 0.5, 0.7)),
+		("rotor_R", "body", (0.2, 0.5, 0.92), (0.2, 0.5, 1.0)), ("rotor_L", "body", (0.8, 0.5, 0.92), (0.8, 0.5, 1.0))],
+	parts=[((0.0, 0.0, 0.88), (0.38, 1.0, 1.0), "rotor_R"), ((0.62, 0.0, 0.88), (1.0, 1.0, 1.0), "rotor_L")],
+	anims=_drone_anims())
+
+
+# Plagueburst Crawler (Death Guard): tanque de esteiras com o morteiro de
+# praga em cima; anda sacudindo e dá o coice do morteiro.
+def _crawler_anims():
+	idle = {"frames": 90, "loop": True, "keys": [("body", "move", "z", 0.03, 0.0, "sin")]}
+	walk = {"frames": 24, "loop": True, "keys": [("body", "move", "z", 0.06, 0.0, "sin2"), ("body", "rot", "x", 1.2, 0.0, "sin"),
+		("body", "rot", "y", 0.8, 0.25, "sin")]}
+	attack = {"frames": 24, "loop": False, "keys": [("mortar", "move", "y", 0.6, 0.0, "pulse"), ("mortar", "rot", "x", 6, 0.0, "pulse"),
+		("body", "rot", "x", -2, 0.05, "pulse")]}
+	death = {"frames": 40, "loop": False, "keys": [("body", "move", "z", -1.2, 0.0, "ramp"), ("body", "rot", "y", 10, 0.0, "ramp"),
+		("mortar", "rot", "x", 25, 0.0, "ramp")]}
+	return {"idle": idle, "walk": walk, "attack": attack, "death": death}
+
+
+CREATURES["dg_crawler"] = dict(_legion_src("dg_crawler"), civ="chaos", tris=7000, length=12.0,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.2), (0.5, 0.5, 0.6)),
+		("mortar", "body", (0.5, 0.55, 0.62), (0.5, 0.2, 0.95))],
+	parts=[((0.3, 0.0, 0.62), (0.7, 0.62, 1.0), "mortar")],
+	anims=_crawler_anims())
+
+
 def main():
 	for name, cfg in CREATURES.items():
 		if ONLY and name not in ONLY:

@@ -127,7 +127,8 @@ def build():
 
 
 def palette_png(path):
-	w, h = 8 * len(KEYS), 8
+	# Largura em potência de dois (o jogo recusa 40 x 8); cada faixa fica na mesma fração da largura.
+	w, h = 1 << (8 * len(KEYS) - 1).bit_length(), 8
 	img = bpy.data.images.new(NAME, w, h)
 	px = []
 	for _y in range(h):

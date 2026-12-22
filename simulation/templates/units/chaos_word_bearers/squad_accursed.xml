@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Cultistas Malditos -->
+<Entity parent="dow_squad|units/chaos_word_bearers/accursed">
+  <Cost>
+    <Population>9</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>260</requisition>
+      <energy>60</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/chaos_word_bearers/member_accursed:7</MemberTemplates>
+    <InitialMembers>3</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/chaos_word_bearers/member_accursed</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Cultistas Malditos</GenericName>
+    <SpecificName>Word Bearers</SpecificName>
+    <Tooltip>Fiéis deformados pelos dons do Caos: corpo a corpo e regeneração. Cresce até oito. Começa com 4, cresce até 8: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/chaos/wb_cultist_t.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <BattalionTactics>
+    <Upgrades datatype="tokens">cs_champion cs_bolters cs_chain_axes cs_icon</Upgrades>
+  </BattalionTactics>
+</Entity>

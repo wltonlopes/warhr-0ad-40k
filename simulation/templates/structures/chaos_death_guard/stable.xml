@@ -46,6 +46,8 @@
       units/chaos_death_guard/helbrute
       units/chaos_death_guard/chaos_predator
       units/chaos_death_guard/defiler
+      units/chaos_death_guard/bloat_drone
+      units/chaos_death_guard/plagueburst_crawler
     </Entities>
   </Trainer>
   <Population>

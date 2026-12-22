@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Reforço de esquadrão: Cultista (comprado com o esquadrão selecionado). -->
+<!-- Reforço de esquadrão: Jakhal (comprado com o esquadrão selecionado). -->
 <Entity parent="dow_member|units/chaos_world_eaters/cultist">
   <Cost>
     <Population>0</Population>
@@ -11,7 +11,7 @@
     </Resources>
   </Cost>
   <Identity>
-    <GenericName>Cultista</GenericName>
+    <GenericName>Jakhal</GenericName>
     <Tooltip>Reforço: mais um soldado para o esquadrão selecionado.</Tooltip>
     <SelectionGroupName>units/chaos_world_eaters/squad_cultists</SelectionGroupName>
   </Identity>

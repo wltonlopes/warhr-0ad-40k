@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (ts_mutalith). -->
+<skeletons>
+  <standard_skeleton title="ts_mutalith" id="ts_mutalith">
+    <bone name="ts_mutalith_root">
+      <bone name="ts_mutalith_body">
+        <bone name="ts_mutalith_head">
+        </bone>
+        <bone name="ts_mutalith_leg_FR">
+        </bone>
+        <bone name="ts_mutalith_leg_BR">
+        </bone>
+        <bone name="ts_mutalith_leg_FL">
+        </bone>
+        <bone name="ts_mutalith_leg_BL">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="ts_mutalith" target="ts_mutalith">
+    <identifier>
+      <root>ts_mutalith_root</root>
+    </identifier>
+    <bone name="ts_mutalith_root">
+      <target>ts_mutalith_root</target>
+      <bone name="ts_mutalith_body">
+        <target>ts_mutalith_body</target>
+        <bone name="ts_mutalith_head">
+          <target>ts_mutalith_head</target>
+        </bone>
+        <bone name="ts_mutalith_leg_FR">
+          <target>ts_mutalith_leg_FR</target>
+        </bone>
+        <bone name="ts_mutalith_leg_BR">
+          <target>ts_mutalith_leg_BR</target>
+        </bone>
+        <bone name="ts_mutalith_leg_FL">
+          <target>ts_mutalith_leg_FL</target>
+        </bone>
+        <bone name="ts_mutalith_leg_BL">
+          <target>ts_mutalith_leg_BL</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

@@ -46,6 +46,7 @@
       units/chaos_thousand_sons/helbrute
       units/chaos_thousand_sons/chaos_predator
       units/chaos_thousand_sons/defiler
+      units/chaos_thousand_sons/mutalith
     </Entities>
   </Trainer>
   <Population>

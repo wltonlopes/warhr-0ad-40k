@@ -1140,6 +1140,9 @@ CHAPTERS.derive(FACTIONS, VOICES, ORDER)
 # Legiões do Caos (tools/dow/legions.py): civs chaos_<legião> logo depois da
 # Legião Negra (a civ "chaos").
 import legions as LEGIONS  # noqa: E402
+# Unidades próprias das Legiões (tools/dow/legion_units.py) usam U, S, V, M, R e as armaduras daqui.
+import legion_units as LEGION_UNITS  # noqa: E402
+LEGION_UNITS.setup(_sys.modules[__name__])
 LEGIONS.derive(FACTIONS, VOICES, ORDER)
 # Badab: facção própria do Tirano (tools/dow/badab.py), sobre as tabelas dos Space Marines.
 import badab as BADAB  # noqa: E402

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/brute/ready.xml, malha dg_poxwalker_t): não edite à mão. -->
+<variant name="ready">
+  <animations>
+    <animation file="biped/rt/dg_poxwalker_t/citizen/idle_relax_m_d.dae" name="Idle" id="idle1" speed="100" />
+    <animation file="biped/rt/dg_poxwalker_t/citizen/idle_relax_m_e.dae" name="Idle" id="idle2" speed="100" />
+    <animation file="biped/rt/dg_poxwalker_t/citizen/walk_relax_m_aggresive.dae" name="Walk" id="walk3" speed="30" />
+    <animation file="biped/rt/dg_poxwalker_t/citizen/run.dae" name="Run" id="run4" speed="5" />
+    <animation event="0.5" file="biped/rt/dg_poxwalker_t/infantry/knife/attack_melee_knife_a.dae" name="attack_melee" id="attack1" speed="100" />
+    <animation event="0.5" file="biped/rt/dg_poxwalker_t/infantry/knife/attack_melee_knife_b.dae" name="attack_melee" id="attack2" speed="100" />
+    <animation event="0.5" file="biped/rt/dg_poxwalker_t/infantry/knife/attack_melee_knife_c.dae" name="attack_melee" id="attack3" speed="100" />
+    <animation file="biped/rt/dg_poxwalker_t/infantry/promotion.dae" name="promotion" speed="80" />
+  </animations>
+</variant>

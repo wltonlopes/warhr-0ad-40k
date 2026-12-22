@@ -53,7 +53,7 @@
     <GenericName>Berserker de Khorne</GenericName>
     <SpecificName>World Eaters</SpecificName>
     <Tooltip>Corre atirando com a pistola bolt e chega no machado-serra.</Tooltip>
-    <Icon>w40k/khorne/r0c1.png</Icon>
+    <Icon>units/chaos/we_berzerker_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>
@@ -91,6 +91,6 @@
   </Vision>
   <Veterancy/>
   <VisualActor>
-    <Actor>units/legions/world_eaters/berserker.xml</Actor>
+    <Actor>units/legions/world_eaters/berzerker.xml</Actor>
   </VisualActor>
 </Entity>

@@ -25,7 +25,7 @@
     <GenericName>Berserkers de Khorne</GenericName>
     <SpecificName>World Eaters</SpecificName>
     <Tooltip>Sangue para o Deus do Sangue! Começa com 3, cresce até 8: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
-    <Icon>w40k/khorne/r0c1.png</Icon>
+    <Icon>units/chaos/we_berzerker_t.png</Icon>
     <SelectionGroupName/>
     <Requirements disable=""/>
   </Identity>

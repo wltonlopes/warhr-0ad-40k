@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Senhor do Caos: Herói: campeão dos Deuses Sombrios. Corre atirando com a pistola bolt e chega no machado demoníaco. -->
+<!-- Apóstolo Negro: Herói: sacerdote de Lorgar. Pistola bolt de longe, o crozius maldito de perto; a Palavra inflama os fiéis. -->
 <Entity parent="template_unit_hero_infantry_archer">
   <Attack replace="">
     <Ranged>
@@ -26,7 +26,7 @@
       <PreferredClasses datatype="tokens">Human</PreferredClasses>
     </Ranged>
     <Melee>
-      <AttackName>Machado demoníaco</AttackName>
+      <AttackName>Crozius maldito</AttackName>
       <Damage>
         <Hack>90</Hack>
         <Crush>20</Crush>
@@ -58,10 +58,10 @@
   </Health>
   <Identity>
     <Civ>chaos_word_bearers</Civ>
-    <GenericName>Senhor do Caos</GenericName>
+    <GenericName>Apóstolo Negro</GenericName>
     <SpecificName>Word Bearers</SpecificName>
-    <Tooltip>Herói: campeão dos Deuses Sombrios. Corre atirando com a pistola bolt e chega no machado demoníaco.</Tooltip>
-    <Icon>units/chaos/chaos_lord_t.png</Icon>
+    <Tooltip>Herói: sacerdote de Lorgar. Pistola bolt de longe, o crozius maldito de perto; a Palavra inflama os fiéis.</Tooltip>
+    <Icon>units/chaos/wb_dark_apostle_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>
@@ -105,6 +105,6 @@
     <List datatype="tokens">mark_of_chaos daemon_weapon</List>
   </Abilities>
   <VisualActor>
-    <Actor>units/w40k/chaos/lord.xml</Actor>
+    <Actor>units/legions/word_bearers/dark_apostle.xml</Actor>
   </VisualActor>
 </Entity>

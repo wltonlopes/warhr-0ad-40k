@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Feiticeiro do Caos: Herói: sacerdote sombrio. Raios da disformidade de longe, cajado de força de perto. -->
+<!-- Feiticeiro Exaltado: Herói: feiticeiro de Prospero à frente dos Rubric. Raios da disformidade de longe, cajado de força de perto. -->
 <Entity parent="template_unit_hero_infantry_archer">
   <Attack replace="">
     <Ranged>
@@ -66,10 +66,10 @@
   </Health>
   <Identity>
     <Civ>chaos_thousand_sons</Civ>
-    <GenericName>Feiticeiro do Caos</GenericName>
+    <GenericName>Feiticeiro Exaltado</GenericName>
     <SpecificName>Thousand Sons</SpecificName>
-    <Tooltip>Herói: sacerdote sombrio. Raios da disformidade de longe, cajado de força de perto.</Tooltip>
-    <Icon>units/chaos/chaos_sorcerer_t.png</Icon>
+    <Tooltip>Herói: feiticeiro de Prospero à frente dos Rubric. Raios da disformidade de longe, cajado de força de perto.</Tooltip>
+    <Icon>units/chaos/ts_exalted_sorcerer_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>
@@ -109,6 +109,6 @@
     <List datatype="tokens">warp_bolt warptime</List>
   </Abilities>
   <VisualActor>
-    <Actor>units/w40k/chaos/sorcerer.xml</Actor>
+    <Actor>units/legions/thousand_sons/exalted_sorcerer.xml</Actor>
   </VisualActor>
 </Entity>

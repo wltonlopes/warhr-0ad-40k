@@ -222,14 +222,14 @@ def palette_png(name, path):
 
 
 ACTOR = '''<?xml version="1.0" encoding="utf-8"?>
-<!-- %s: tools/models/vraks_xaphan.py. -->
+<!-- %s: tools/models/%s. -->
 <actor version="1">
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
-			<mesh>props/vraks/%s.dae</mesh>
+			<mesh>props/%s/%s.dae</mesh>
 			<textures>
-				<texture file="props/vraks/%s.png" name="baseTex"/>
+				<texture file="props/%s/%s.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>
@@ -238,7 +238,8 @@ ACTOR = '''<?xml version="1.0" encoding="utf-8"?>
 '''
 
 
-def export(name, bm, note):
+def export(name, bm, note, folder="vraks", script="vraks_xaphan.py"):
+	"""Grava a peça em art/meshes/props/<folder>/ (textura e actor ao lado)."""
 	bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 	mesh = bpy.data.meshes.new(name)
 	bm.to_mesh(mesh)
@@ -246,19 +247,19 @@ def export(name, bm, note):
 	o = bpy.data.objects.new(name, mesh)
 	bpy.context.scene.collection.objects.link(o)
 	o.data.materials.append(bpy.data.materials.new(name))
-	png = os.path.join(MOD, "art/textures/skins/props/vraks", name + ".png")
+	png = os.path.join(MOD, "art/textures/skins/props", folder, name + ".png")
 	os.makedirs(os.path.dirname(png), exist_ok=True)
 	palette_png(name, png)
-	dae = os.path.join(MOD, "art/meshes/props/vraks", name + ".dae")
+	dae = os.path.join(MOD, "art/meshes/props", folder, name + ".dae")
 	os.makedirs(os.path.dirname(dae), exist_ok=True)
 	for other in bpy.context.scene.objects:
 		other.select_set(False)
 	o.select_set(True)
 	bpy.context.view_layer.objects.active = o
 	bpy.ops.wm.collada_export(filepath=dae, selected=True, apply_modifiers=True, triangulate=True)
-	actor = os.path.join(MOD, "art/actors/props/units/vraks", name + ".xml")
+	actor = os.path.join(MOD, "art/actors/props/units", folder, name + ".xml")
 	os.makedirs(os.path.dirname(actor), exist_ok=True)
-	open(actor, "w", encoding="utf-8").write(ACTOR % (note, name, name))
+	open(actor, "w", encoding="utf-8").write(ACTOR % (note, script, folder, name, folder, name))
 	print("@@", name, len(o.data.polygons), "faces ->", dae)
 
 
@@ -268,4 +269,6 @@ def main():
 	export("vraks_xaphan_staff", staff(), "Cajado-relicário do Arqui-Diácono Xaphan (ponto weapon_R)")
 
 
-main()
+# Só quando rodado direto (tools/models/legion_weapons.py importa as funções daqui).
+if __name__ == "__main__":
+	main()

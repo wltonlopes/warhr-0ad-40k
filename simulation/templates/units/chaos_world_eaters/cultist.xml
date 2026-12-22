@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Cultista -->
-<Entity parent="template_unit_champion_infantry_archer">
+<!-- Jakhal: Escravo de guerra com os Pregos do Açougueiro: corre atirando e chega na espada-serra. -->
+<Entity parent="template_unit_champion_infantry_swordsman">
   <Attack replace="">
     <Ranged>
-      <AttackName>Fuzil laser</AttackName>
+      <AttackName>Pistola laser</AttackName>
       <Damage>
-        <Pierce>8</Pierce>
+        <Pierce>6</Pierce>
       </Damage>
-      <MaxRange>60</MaxRange>
+      <MaxRange>30</MaxRange>
       <MinRange>0</MinRange>
       <PrepareTime>300</PrepareTime>
-      <RepeatTime>1300</RepeatTime>
+      <RepeatTime>1100</RepeatTime>
       <Projectile>
         <ActorName>props/units/weapons/ammo/las_bolt.xml</ActorName>
         <ImpactActorName>props/units/weapons/ammo/las_impact.xml</ImpactActorName>
@@ -25,9 +25,10 @@
       <PreferredClasses datatype="tokens">Human</PreferredClasses>
     </Ranged>
     <Melee>
-      <AttackName>Faca</AttackName>
+      <AttackName>Espada-serra</AttackName>
       <Damage>
-        <Hack>10</Hack>
+        <Hack>20</Hack>
+        <Pierce>5</Pierce>
       </Damage>
       <MaxRange>4.5</MaxRange>
       <PrepareTime>500</PrepareTime>
@@ -44,13 +45,14 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>100</Max>
+    <Max>130</Max>
   </Health>
   <Identity>
     <Civ>chaos_world_eaters</Civ>
-    <GenericName>Cultista</GenericName>
+    <GenericName>Jakhal</GenericName>
     <SpecificName>World Eaters</SpecificName>
-    <Icon>units/chaos/chaos_warrior_t.png</Icon>
+    <Tooltip>Escravo de guerra com os Pregos do Açougueiro: corre atirando e chega na espada-serra.</Tooltip>
+    <Icon>units/chaos/we_jakhal_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>
@@ -76,14 +78,18 @@
     </SoundGroups>
   </Sound>
   <UnitMotion>
-    <WalkSpeed>10.0</WalkSpeed>
+    <WalkSpeed>11.5</WalkSpeed>
     <RunMultiplier>1.6</RunMultiplier>
   </UnitMotion>
+  <ChargeFire>
+    <RepeatTime>1100</RepeatTime>
+    <MinRange>8</MinRange>
+  </ChargeFire>
   <Vision>
     <Range>80</Range>
   </Vision>
   <Veterancy/>
   <VisualActor>
-    <Actor>units/w40k/chaos/cultist.xml</Actor>
+    <Actor>units/legions/world_eaters/jakhal.xml</Actor>
   </VisualActor>
 </Entity>

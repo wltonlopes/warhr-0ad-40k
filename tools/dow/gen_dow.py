@@ -247,6 +247,9 @@ BIG_FOOTPRINT = {"krootox": (6.0, 8.5, 7.6), "knarloc": (4.5, 11.0, 6.0), "senti
 	"tyranids:warrior": (5.5, 5.0, 7.2), "tyranids:ravener": (5.0, 4.5, 6.4), "tyranids:prime": (6.5, 6.0, 8.8),
 	"tyranids:ripper": (2.2, 2.6, 1.1), "tyranids:spore_mine": (1.8, 1.8, 3.5), "tyranids:lictor": (4.8, 4.2, 7.8),
 	"tyranids:carnifex": (8.0, 7.5, 8.6), "tyranids:swarmlord": (7.0, 6.5, 10.5)}
+# Bestas e máquinas das Legiões do Caos (tools/dow/legion_units.py).
+BIG_FOOTPRINT.update(F.LEGION_UNITS.FOOTPRINT)
+CREATURES |= F.LEGION_UNITS.ORGANIC
 
 
 def unit_template(civ, key, u, f, role="soldier"):

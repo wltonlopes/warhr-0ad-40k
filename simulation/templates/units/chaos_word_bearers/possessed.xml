@@ -32,7 +32,7 @@
     <GenericName>Possuído</GenericName>
     <SpecificName>Word Bearers</SpecificName>
     <Tooltip>Fuzileiro tomado por um demônio: rápido e brutal no corpo a corpo.</Tooltip>
-    <Icon>units/chaos/chaos_possessed_t.png</Icon>
+    <Icon>units/chaos/wb_possessed_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>
@@ -67,6 +67,6 @@
   </Detector>
   <Veterancy/>
   <VisualActor>
-    <Actor>units/legions/word_bearers/possessed.xml</Actor>
+    <Actor>units/legions/word_bearers/word_possessed.xml</Actor>
   </VisualActor>
 </Entity>

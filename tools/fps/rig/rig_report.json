@@ -319,6 +319,70 @@
 		"tris": 5000,
 		"tris_original": 5000
 	},
+	"dg_blightlord_t": {
+		"max": [
+			5.052,
+			1.902,
+			6.889
+		],
+		"mesh": "skeletal/chaos/dg_blightlord_t.dae",
+		"min": [
+			-5.052,
+			-1.231,
+			0.0
+		],
+		"texture": "skeletal/chaos/dg_blightlord_t.png",
+		"tris": 5000,
+		"tris_original": 49928
+	},
+	"dg_deathshroud_t": {
+		"max": [
+			5.101,
+			1.641,
+			6.747
+		],
+		"mesh": "skeletal/chaos/dg_deathshroud_t.dae",
+		"min": [
+			-5.101,
+			-1.43,
+			0.0
+		],
+		"texture": "skeletal/chaos/dg_deathshroud_t.png",
+		"tris": 5000,
+		"tris_original": 49846
+	},
+	"dg_plague_marine_t": {
+		"max": [
+			4.683,
+			1.674,
+			6.486
+		],
+		"mesh": "skeletal/chaos/dg_plague_marine_t.dae",
+		"min": [
+			-4.683,
+			-1.366,
+			0.0
+		],
+		"texture": "skeletal/chaos/dg_plague_marine_t.png",
+		"tris": 4991,
+		"tris_original": 36402
+	},
+	"dg_poxwalker_t": {
+		"max": [
+			2.521,
+			0.461,
+			4.095
+		],
+		"mesh": "skeletal/chaos/dg_poxwalker_t.dae",
+		"min": [
+			-2.521,
+			-0.496,
+			0.0
+		],
+		"texture": "skeletal/chaos/dg_plague_marine_t.png",
+		"tris": 4997,
+		"tris_original": 13394
+	},
 	"eldar_aspect_warrior": {
 		"max": [
 			1.344,
@@ -1022,5 +1086,213 @@
 		"texture": "skeletal/tau/tau_vespid.png",
 		"tris": 10166,
 		"tris_original": 10170
+	},
+	"ts_exalted_sorcerer_t": {
+		"max": [
+			4.048,
+			2.425,
+			7.02
+		],
+		"mesh": "skeletal/chaos/ts_exalted_sorcerer_t.dae",
+		"min": [
+			-4.048,
+			-1.38,
+			0.0
+		],
+		"texture": "skeletal/chaos/ts_rubric_t.png",
+		"tris": 5000,
+		"tris_original": 16810
+	},
+	"ts_infernal_master_t": {
+		"max": [
+			4.128,
+			2.482,
+			6.63
+		],
+		"mesh": "skeletal/chaos/ts_infernal_master_t.dae",
+		"min": [
+			-4.128,
+			-1.287,
+			0.0
+		],
+		"texture": "skeletal/chaos/ts_infernal_master_t.png",
+		"tris": 5000,
+		"tris_original": 18168
+	},
+	"ts_rubric_t": {
+		"max": [
+			3.896,
+			1.415,
+			6.562
+		],
+		"mesh": "skeletal/chaos/ts_rubric_t.dae",
+		"min": [
+			-3.896,
+			-1.153,
+			0.0
+		],
+		"texture": "skeletal/chaos/ts_rubric_t.png",
+		"tris": 4950,
+		"tris_original": 13984
+	},
+	"ts_scarab_occult_t": {
+		"max": [
+			5.233,
+			1.937,
+			7.437
+		],
+		"mesh": "skeletal/chaos/ts_scarab_occult_t.dae",
+		"min": [
+			-5.233,
+			-1.49,
+			0.0
+		],
+		"texture": "skeletal/chaos/ts_rubric_t.png",
+		"tris": 4958,
+		"tris_original": 18928
+	},
+	"ts_sekhetar_t": {
+		"max": [
+			2.974,
+			0.782,
+			5.471
+		],
+		"mesh": "skeletal/chaos/ts_sekhetar_t.dae",
+		"min": [
+			-2.974,
+			-0.825,
+			0.0
+		],
+		"texture": "skeletal/chaos/ts_infernal_master_t.png",
+		"tris": 4989,
+		"tris_original": 11580
+	},
+	"wb_cultist_t": {
+		"max": [
+			2.52,
+			1.003,
+			4.052
+		],
+		"mesh": "skeletal/chaos/wb_cultist_t.dae",
+		"min": [
+			-2.52,
+			-0.603,
+			0.0
+		],
+		"texture": "skeletal/chaos/wb_dark_apostle_t.png",
+		"tris": 4982,
+		"tris_original": 8290
+	},
+	"wb_dark_apostle_t": {
+		"max": [
+			4.058,
+			1.792,
+			6.486
+		],
+		"mesh": "skeletal/chaos/wb_dark_apostle_t.dae",
+		"min": [
+			-4.058,
+			-1.096,
+			0.0
+		],
+		"texture": "skeletal/chaos/wb_dark_apostle_t.png",
+		"tris": 5000,
+		"tris_original": 13224
+	},
+	"wb_dark_commune_t": {
+		"max": [
+			2.583,
+			0.879,
+			4.052
+		],
+		"mesh": "skeletal/chaos/wb_dark_commune_t.dae",
+		"min": [
+			-2.583,
+			-0.721,
+			0.0
+		],
+		"texture": "skeletal/chaos/wb_dark_apostle_t.png",
+		"tris": 5000,
+		"tris_original": 10018
+	},
+	"wb_gal_vorbak_t": {
+		"max": [
+			4.198,
+			1.356,
+			6.695
+		],
+		"mesh": "skeletal/chaos/wb_gal_vorbak_t.dae",
+		"min": [
+			-4.198,
+			-1.024,
+			0.0
+		],
+		"texture": "skeletal/chaos/wb_gal_vorbak_t.png",
+		"tris": 5000,
+		"tris_original": 6544
+	},
+	"wb_possessed_t": {
+		"max": [
+			5.294,
+			2.159,
+			6.844
+		],
+		"mesh": "skeletal/chaos/wb_possessed_t.dae",
+		"min": [
+			-5.294,
+			-1.54,
+			0.0
+		],
+		"texture": "skeletal/chaos/wb_possessed_t.png",
+		"tris": 5000,
+		"tris_original": 11868
+	},
+	"we_berzerker_t": {
+		"max": [
+			4.964,
+			2.494,
+			6.416
+		],
+		"mesh": "skeletal/chaos/we_berzerker_t.dae",
+		"min": [
+			-4.964,
+			-1.372,
+			0.0
+		],
+		"texture": "skeletal/chaos/we_berzerker_t.png",
+		"tris": 5000,
+		"tris_original": 10134
+	},
+	"we_eightbound_t": {
+		"max": [
+			5.517,
+			2.295,
+			7.272
+		],
+		"mesh": "skeletal/chaos/we_eightbound_t.dae",
+		"min": [
+			-5.517,
+			-1.667,
+			0.0
+		],
+		"texture": "skeletal/chaos/we_berzerker_t.png",
+		"tris": 4972,
+		"tris_original": 14536
+	},
+	"we_jakhal_t": {
+		"max": [
+			2.923,
+			0.915,
+			4.052
+		],
+		"mesh": "skeletal/chaos/we_jakhal_t.dae",
+		"min": [
+			-2.923,
+			-0.869,
+			0.0
+		],
+		"texture": "skeletal/chaos/we_berzerker_t.png",
+		"tris": 4987,
+		"tris_original": 6602
 	}
 }

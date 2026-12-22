@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Reforço de esquadrão: Havoc (comprado com o esquadrão selecionado). -->
+<!-- Reforço de esquadrão: Rubric Marine (lança-mísseis) (comprado com o esquadrão selecionado). -->
 <Entity parent="dow_member|units/chaos_thousand_sons/havoc">
   <Cost>
     <Population>0</Population>
@@ -11,7 +11,7 @@
     </Resources>
   </Cost>
   <Identity>
-    <GenericName>Havoc</GenericName>
+    <GenericName>Rubric Marine (lança-mísseis)</GenericName>
     <Tooltip>Reforço: mais um soldado para o esquadrão selecionado. Arma especial.</Tooltip>
     <SelectionGroupName>units/chaos_thousand_sons/squad_marines</SelectionGroupName>
   </Identity>

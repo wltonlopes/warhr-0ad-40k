@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/attack_capture.xml, malha ts_exalted_sorcerer_t): não edite à mão. -->
+<variant name="attack_capture">
+  <animations>
+    <animation file="biped/rt/ts_exalted_sorcerer_t/infantry/capturing_a.dae" name="attack_capture" speed="100" />
+  </animations>
+</variant>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mestre Infernal: cajado (tools/dow/legion_units.py; malha de tools/fps/rig/rig_infantry.py ts_infernal_master_t). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/ts_infernal_master_t/psyker/relax.xml">
+			<mesh>skeletal/chaos/ts_infernal_master_t.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_chaos_staff.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/chaos/ts_infernal_master_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/ts_infernal_master_t/psyker/ready.xml" name="ready"/>
+		<variant file="biped/rt/ts_infernal_master_t/attack_capture.xml"/>
+		<variant file="biped/rt/ts_infernal_master_t/build.xml"/>
+		<variant file="biped/rt/ts_infernal_master_t/death_infantry.xml"/>
+		<variant file="biped/rt/ts_infernal_master_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

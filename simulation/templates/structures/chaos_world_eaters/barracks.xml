@@ -45,9 +45,9 @@
       units/chaos_world_eaters/squad_marines
       units/chaos_world_eaters/squad_berserkers
       units/chaos_world_eaters/squad_possessed
-      units/chaos_world_eaters/squad_horrors
       units/chaos_world_eaters/squad_obliterators
-      units/chaos_world_eaters/hero_sorcerer
+      units/chaos_world_eaters/squad_eightbound
+      units/chaos_world_eaters/hero_invocatus
     </Entities>
   </Trainer>
   <Population>

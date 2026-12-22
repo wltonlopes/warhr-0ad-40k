@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (we_invocatus). -->
+<skeletons>
+  <standard_skeleton title="we_invocatus" id="we_invocatus">
+    <bone name="we_invocatus_root">
+      <bone name="we_invocatus_body">
+        <bone name="we_invocatus_head">
+        </bone>
+        <bone name="we_invocatus_rider">
+        </bone>
+        <bone name="we_invocatus_leg_FR">
+        </bone>
+        <bone name="we_invocatus_leg_BR">
+        </bone>
+        <bone name="we_invocatus_leg_FL">
+        </bone>
+        <bone name="we_invocatus_leg_BL">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="we_invocatus" target="we_invocatus">
+    <identifier>
+      <root>we_invocatus_root</root>
+    </identifier>
+    <bone name="we_invocatus_root">
+      <target>we_invocatus_root</target>
+      <bone name="we_invocatus_body">
+        <target>we_invocatus_body</target>
+        <bone name="we_invocatus_head">
+          <target>we_invocatus_head</target>
+        </bone>
+        <bone name="we_invocatus_rider">
+          <target>we_invocatus_rider</target>
+        </bone>
+        <bone name="we_invocatus_leg_FR">
+          <target>we_invocatus_leg_FR</target>
+        </bone>
+        <bone name="we_invocatus_leg_BR">
+          <target>we_invocatus_leg_BR</target>
+        </bone>
+        <bone name="we_invocatus_leg_FL">
+          <target>we_invocatus_leg_FL</target>
+        </bone>
+        <bone name="we_invocatus_leg_BL">
+          <target>we_invocatus_leg_BL</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

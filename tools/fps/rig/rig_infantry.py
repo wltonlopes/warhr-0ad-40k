@@ -257,6 +257,37 @@ INFANTRY["chaos_marine_t"] = dict(_TPOSE, civ="chaos",
 INFANTRY["chaos_berzerker_t"] = dict(_TPOSE, civ="chaos",
 	src="dl_csm_berzeker/tripo_convert_329434a7-0a7b-440e-8e11-215fb1f57c96.obj",
 	tex_file="dl_csm_berzeker/chao_spacemarine_bezerer_basecolor.jpg", height=1.5, anim_scale=1.5, top=0.88, widen=True, arm_weights=True)
+# Legiões do Caos (lote 2026-12-22, kits triverse.ai da raiz do mod; peças
+# separadas por tools/models/legion_kits.py em dl_legion/<peça>/): pose T,
+# armas nos props. Altura relativa ao guarda como as unidades parecidas.
+def _legion(piece, height, top=0.92, **kw):
+	big = height > 1.2
+	return dict(_TPOSE, civ="chaos", tris=5000, src="dl_legion/%s/%s.obj" % (piece, piece),
+		tex_file="dl_legion/%s/%s_basecolor.jpg" % (piece, piece), height=height, top=top,
+		**dict(dict(anim_scale=height, widen=True, arm_weights=True) if big else {}, **kw))
+# Death Guard: Plague Marine (chifres e barriga inchada), Poxwalker (zumbi
+# nu de chifres), Blightlord (Exterminador de bronze) e Deathshroud (capuz e manto).
+INFANTRY["dg_plague_marine_t"] = _legion("dg_plague_marine", 1.55, 0.92)
+INFANTRY["dg_poxwalker_t"] = _legion("dg_poxwalker", 1.0, 0.94)
+INFANTRY["dg_blightlord_t"] = _legion("dg_blightlord", 1.7, 0.95)
+INFANTRY["dg_deathshroud_t"] = _legion("dg_deathshroud", 1.7, 0.97, split_legs=0)
+# World Eaters: Berzerker de Khorne, Eightbound (garras-serra), Jakhal (humano com machado).
+INFANTRY["we_berzerker_t"] = _legion("we_berzerker", 1.5, 0.9)
+INFANTRY["we_eightbound_t"] = _legion("we_eightbound", 1.7, 0.9)
+INFANTRY["we_jakhal_t"] = _legion("we_jakhal", 1.0, 0.95)
+# Word Bearers: Apóstolo Negro (túnica), Possuído, Gal Vorbak, Cultista Maldito e Comunhão Negra.
+INFANTRY["wb_dark_apostle_t"] = _legion("wb_dark_apostle", 1.55, 0.92, split_legs=0)
+INFANTRY["wb_possessed_t"] = _legion("wb_possessed", 1.6, 0.9)
+INFANTRY["wb_gal_vorbak_t"] = _legion("wb_gal_vorbak", 1.6, 0.92)
+INFANTRY["wb_cultist_t"] = _legion("wb_cultist", 1.0, 0.95)
+INFANTRY["wb_dark_commune_t"] = _legion("wb_dark_commune", 1.0, 0.95, split_legs=0)
+# Thousand Sons: Rubric Marine, Scarab Occult (Exterminador), Feiticeiro
+# Exaltado (túnica), Mestre Infernal (manto e chifres) e o autômato Sekhetar.
+INFANTRY["ts_rubric_t"] = _legion("ts_rubric", 1.5, 0.88)
+INFANTRY["ts_scarab_occult_t"] = _legion("ts_scarab_occult", 1.7, 0.88)
+INFANTRY["ts_exalted_sorcerer_t"] = _legion("ts_exalted_sorcerer", 1.55, 0.85, split_legs=0)
+INFANTRY["ts_infernal_master_t"] = _legion("ts_infernal_master", 1.55, 0.9, split_legs=0)
+INFANTRY["ts_sekhetar_t"] = _legion("ts_sekhetar", 1.35, 0.95)
 # Fuzileiro Espacial (Ultramarine, pose T, tabardo na frente): o novo
 # soldado dos Astartes. ~2,7 m: 1,5 vez o guarda.
 INFANTRY["marines_marine_t"] = dict(_TPOSE, civ="marines",

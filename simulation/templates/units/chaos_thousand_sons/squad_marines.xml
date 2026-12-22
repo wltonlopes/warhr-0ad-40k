@@ -25,7 +25,7 @@
     <GenericName>Rubric Marines</GenericName>
     <SpecificName>Thousand Sons</SpecificName>
     <Tooltip>Autômatos arcanos: só pó dentro da armadura selada, disparando bolters inferno. O Havoc leva o lança-mísseis. Começa com 4, cresce até 8: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
-    <Icon>w40k/chaos/r0c1.png</Icon>
+    <Icon>units/chaos/ts_rubric_t.png</Icon>
     <SelectionGroupName/>
     <Requirements disable=""/>
   </Identity>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Foice Manreaper da Deathshroud (ponto weapon_R): tools/models/legion_weapons.py. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/legions/legion_manreaper.dae</mesh>
+			<textures>
+				<texture file="props/legions/legion_manreaper.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

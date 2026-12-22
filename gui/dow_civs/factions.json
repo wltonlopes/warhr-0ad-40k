@@ -1152,13 +1152,13 @@
 		"builder": "Herege",
 		"mode": "summon",
 		"squads": [
-			"Bando de Cultistas",
+			"Horda de Poxwalkers",
 			"Milícia Caótica",
-			"Fuzileiros do Caos",
-			"Berserkers de Khorne",
+			"Plague Marines",
 			"Possuídos",
-			"Horrores Rosados",
-			"Obliteradores"
+			"Obliteradores",
+			"Exterminadores Blightlord",
+			"Deathshroud"
 		],
 		"parent": "chaos",
 		"chapter": "Death Guard",
@@ -1168,8 +1168,8 @@
 		"leaderLabel": "Líder",
 		"roster": [
 			{
-				"name": "Bando de Cultistas",
-				"icon": "units/chaos/chaos_warrior_t.png",
+				"name": "Horda de Poxwalkers",
+				"icon": "units/chaos/dg_poxwalker_t.png",
 				"kind": "Esquadrão"
 			},
 			{
@@ -1178,13 +1178,8 @@
 				"kind": "Esquadrão"
 			},
 			{
-				"name": "Fuzileiros do Caos",
-				"icon": "w40k/chaos/r0c1.png",
-				"kind": "Esquadrão"
-			},
-			{
-				"name": "Berserkers de Khorne",
-				"icon": "w40k/khorne/r0c1.png",
+				"name": "Plague Marines",
+				"icon": "units/chaos/dg_plague_marine_t.png",
 				"kind": "Esquadrão"
 			},
 			{
@@ -1193,13 +1188,18 @@
 				"kind": "Esquadrão"
 			},
 			{
-				"name": "Horrores Rosados",
-				"icon": "units/chaos/chaos_horror_t.png",
+				"name": "Obliteradores",
+				"icon": "units/chaos/chaos_obliterator_t.png",
 				"kind": "Esquadrão"
 			},
 			{
-				"name": "Obliteradores",
-				"icon": "units/chaos/chaos_obliterator_t.png",
+				"name": "Exterminadores Blightlord",
+				"icon": "units/chaos/dg_blightlord_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Deathshroud",
+				"icon": "units/chaos/dg_deathshroud_t.png",
 				"kind": "Esquadrão"
 			},
 			{
@@ -1256,13 +1256,13 @@
 		"builder": "Herege",
 		"mode": "summon",
 		"squads": [
-			"Bando de Cultistas",
+			"Matilha de Jakhals",
 			"Milícia Caótica",
 			"Fuzileiros do Caos",
 			"Berserkers de Khorne",
 			"Possuídos",
-			"Horrores Rosados",
-			"Obliteradores"
+			"Obliteradores",
+			"Eightbound"
 		],
 		"parent": "chaos",
 		"chapter": "World Eaters",
@@ -1272,8 +1272,8 @@
 		"leaderLabel": "Líder",
 		"roster": [
 			{
-				"name": "Bando de Cultistas",
-				"icon": "units/chaos/chaos_warrior_t.png",
+				"name": "Matilha de Jakhals",
+				"icon": "units/chaos/we_jakhal_t.png",
 				"kind": "Esquadrão"
 			},
 			{
@@ -1288,7 +1288,7 @@
 			},
 			{
 				"name": "Berserkers de Khorne",
-				"icon": "w40k/khorne/r0c1.png",
+				"icon": "units/chaos/we_berzerker_t.png",
 				"kind": "Esquadrão"
 			},
 			{
@@ -1297,13 +1297,13 @@
 				"kind": "Esquadrão"
 			},
 			{
-				"name": "Horrores Rosados",
-				"icon": "units/chaos/chaos_horror_t.png",
+				"name": "Obliteradores",
+				"icon": "units/chaos/chaos_obliterator_t.png",
 				"kind": "Esquadrão"
 			},
 			{
-				"name": "Obliteradores",
-				"icon": "units/chaos/chaos_obliterator_t.png",
+				"name": "Eightbound",
+				"icon": "units/chaos/we_eightbound_t.png",
 				"kind": "Esquadrão"
 			},
 			{
@@ -1327,13 +1327,13 @@
 				"kind": "Herói"
 			},
 			{
-				"name": "Feiticeiro do Caos",
-				"icon": "units/chaos/chaos_sorcerer_t.png",
+				"name": "Príncipe-Demônio",
+				"icon": "units/chaos/chaos_daemon_prince_t.png",
 				"kind": "Herói"
 			},
 			{
-				"name": "Príncipe-Demônio",
-				"icon": "units/chaos/chaos_daemon_prince_t.png",
+				"name": "Lord Invocatus",
+				"icon": "units/chaos/we_invocatus.png",
 				"kind": "Herói"
 			}
 		],
@@ -1363,10 +1363,11 @@
 			"Bando de Cultistas",
 			"Milícia Caótica",
 			"Rubric Marines",
-			"Berserkers de Khorne",
 			"Possuídos",
 			"Horrores Rosados",
-			"Obliteradores"
+			"Obliteradores",
+			"Autômatos Sekhetar",
+			"Exterminadores Scarab Occult"
 		],
 		"parent": "chaos",
 		"chapter": "Thousand Sons",
@@ -1387,12 +1388,7 @@
 			},
 			{
 				"name": "Rubric Marines",
-				"icon": "w40k/chaos/r0c1.png",
-				"kind": "Esquadrão"
-			},
-			{
-				"name": "Berserkers de Khorne",
-				"icon": "w40k/khorne/r0c1.png",
+				"icon": "units/chaos/ts_rubric_t.png",
 				"kind": "Esquadrão"
 			},
 			{
@@ -1411,6 +1407,16 @@
 				"kind": "Esquadrão"
 			},
 			{
+				"name": "Autômatos Sekhetar",
+				"icon": "units/chaos/ts_sekhetar_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Exterminadores Scarab Occult",
+				"icon": "units/chaos/ts_scarab_occult_t.png",
+				"kind": "Esquadrão"
+			},
+			{
 				"name": "Rhino do Caos",
 				"icon": "units/chaos/chaos_rhino.png",
 				"kind": "Veículo"
@@ -1426,13 +1432,13 @@
 				"kind": "Veículo"
 			},
 			{
-				"name": "Senhor do Caos",
-				"icon": "units/chaos/chaos_lord_t.png",
+				"name": "Mestre Infernal",
+				"icon": "units/chaos/ts_infernal_master_t.png",
 				"kind": "Herói"
 			},
 			{
-				"name": "Feiticeiro do Caos",
-				"icon": "units/chaos/chaos_sorcerer_t.png",
+				"name": "Feiticeiro Exaltado",
+				"icon": "units/chaos/ts_exalted_sorcerer_t.png",
 				"kind": "Herói"
 			},
 			{
@@ -1574,7 +1580,10 @@
 			"Berserkers de Khorne",
 			"Possuídos",
 			"Horrores Rosados",
-			"Obliteradores"
+			"Obliteradores",
+			"Cultistas Malditos",
+			"Comunhão Negra",
+			"Gal Vorbak"
 		],
 		"parent": "chaos",
 		"chapter": "Word Bearers",
@@ -1605,7 +1614,7 @@
 			},
 			{
 				"name": "Possuídos",
-				"icon": "units/chaos/chaos_possessed_t.png",
+				"icon": "units/chaos/wb_possessed_t.png",
 				"kind": "Esquadrão"
 			},
 			{
@@ -1616,6 +1625,21 @@
 			{
 				"name": "Obliteradores",
 				"icon": "units/chaos/chaos_obliterator_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Cultistas Malditos",
+				"icon": "units/chaos/wb_cultist_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Comunhão Negra",
+				"icon": "units/chaos/wb_dark_commune_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Gal Vorbak",
+				"icon": "units/chaos/wb_gal_vorbak_t.png",
 				"kind": "Esquadrão"
 			},
 			{
@@ -1634,8 +1658,8 @@
 				"kind": "Veículo"
 			},
 			{
-				"name": "Senhor do Caos",
-				"icon": "units/chaos/chaos_lord_t.png",
+				"name": "Apóstolo Negro",
+				"icon": "units/chaos/wb_dark_apostle_t.png",
 				"kind": "Herói"
 			},
 			{

@@ -53,7 +53,7 @@
     <Civ>chaos_thousand_sons</Civ>
     <GenericName>Rubric Marine</GenericName>
     <SpecificName>Thousand Sons</SpecificName>
-    <Icon>w40k/chaos/r0c1.png</Icon>
+    <Icon>units/chaos/ts_rubric_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>
@@ -87,6 +87,6 @@
   </Vision>
   <Veterancy/>
   <VisualActor>
-    <Actor>units/legions/thousand_sons/chaos_marine.xml</Actor>
+    <Actor>units/legions/thousand_sons/rubric.xml</Actor>
   </VisualActor>
 </Entity>

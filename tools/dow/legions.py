@@ -23,6 +23,8 @@ import re
 import numpy as np
 from PIL import Image
 
+import legion_units as UNITS
+
 MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 W40K = os.path.normpath(os.path.join(MOD, "..", "40k_wars"))
 
@@ -161,7 +163,8 @@ def _death_guard(f):
 	u = f["units"]["chaos_marine"]
 	u["ranged"]["name"] = "Bolter de praga"
 	u["ranged"]["dmg"] = dict(u["ranged"]["dmg"], Poison=10)
-	f["squads"]["squad_marines"]["desc"] = "Fuzileiros da Guarda da Morte: inchados de pestilência, lentos e quase impossíveis de derrubar."
+	f["squads"]["squad_marines"]["desc"] = ("Os filhos de Mortarion: inchados de pestilência, lentos e quase impossíveis de derrubar. "
+		"Um leva o lança-pragas pesado.")
 
 
 def _world_eaters(f):
@@ -231,6 +234,8 @@ def derive(FACTIONS, VOICES, ORDER):
 				f["units"].pop(m, None)
 		for u in f["units"].values():
 			u["model"] = chapter_model(lg, u["model"])
+		# Unidades próprias (modelos do lote de 2026-12-22, tools/dow/legion_units.py).
+		UNITS.apply(lg, f)
 		DOCTRINE[lg](f)
 		FACTIONS[civ] = f
 		VOICES[civ] = dict(VOICES[BASE])
@@ -277,3 +282,4 @@ def assets(write):
 			write("art/actors/" + chapter_model(lg, model), text)
 		if not c["emblem"]:
 			_emblem(lg, c)
+	UNITS.assets(write)

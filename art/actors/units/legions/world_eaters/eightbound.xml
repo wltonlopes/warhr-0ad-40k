@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Eightbound: oito demônios presos na armadura, garras-serra (tools/dow/legion_units.py; malha de tools/fps/rig/rig_infantry.py we_eightbound_t). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/we_eightbound_t/brute/relax.xml">
+			<mesh>skeletal/chaos/we_eightbound_t.dae</mesh>
+			<textures>
+				<texture file="skeletal/chaos/we_berzerker_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/we_eightbound_t/brute/ready.xml" name="ready"/>
+		<variant file="biped/rt/we_eightbound_t/attack_capture.xml"/>
+		<variant file="biped/rt/we_eightbound_t/build.xml"/>
+		<variant file="biped/rt/we_eightbound_t/death_infantry.xml"/>
+		<variant file="biped/rt/we_eightbound_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>
