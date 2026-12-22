@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reator Avançado (thermo) -->
+<Entity parent="structures/rome/field">
+  <Cost>
+    <BuildTime>48</BuildTime>
+    <Resources replace="">
+      <requisition>200</requisition>
+      <energy>100</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="19.0" depth="18.3"/>
+    <Height>11.1</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="17.0" depth="16.3"/>
+  </Obstruction>
+  <Health>
+    <Max>1600</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>1.6</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+    <Category>Reactor</Category>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>marines_astral_claws</Civ>
+    <GenericName>Reator Avançado</GenericName>
+    <SpecificName>Badab: Astral Claws</SpecificName>
+    <Tooltip>Gerador avançado: 3 de Energia por segundo. Limite de 2.</Tooltip>
+    <Icon>structures/marines/marines_reator_level2.png</Icon>
+    <Classes datatype="tokens">DowSummoned DowThermo</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <ResourceSupply disable=""/>
+  <ResourceTrickle>
+    <Rates>
+      <energy>3.0</energy>
+    </Rates>
+    <Interval>1000</Interval>
+  </ResourceTrickle>
+  <StatusBars>
+    <HeightOffset>14.1</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/marines_astral_claws/thermo.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_4x4.xml</FoundationActor>
+  </VisualActor>
+</Entity>

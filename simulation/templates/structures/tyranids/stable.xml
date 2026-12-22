@@ -30,7 +30,7 @@
     <Civ>tyranids</Civ>
     <GenericName>Câmara de Bioformas</GenericName>
     <SpecificName>Tirânidas</SpecificName>
-    <Tooltip>Câmara de Bioformas (Nível 2): choca os Guerreiros Tirânidas e os Raveners.</Tooltip>
+    <Tooltip>Câmara de Bioformas (Nível 2): choca os Guerreiros Tirânidas, os Raveners, o Lictor e o Carnifex (Nível 3).</Tooltip>
     <Icon>structures/tyranids/tyranids_carnifex_chamber.png</Icon>
     <Classes datatype="tokens">DowStable</Classes>
     <Requirements disable=""/>
@@ -42,6 +42,8 @@
     <Entities datatype="tokens" replace="">
       units/tyranids/squad_warriors
       units/tyranids/squad_raveners
+      units/tyranids/squad_lictors
+      units/tyranids/carnifex
     </Entities>
   </Trainer>
   <Population>

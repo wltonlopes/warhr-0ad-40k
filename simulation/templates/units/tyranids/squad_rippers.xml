@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Enxame de Rippers -->
+<Entity parent="dow_squad|units/tyranids/ripper">
+  <Cost>
+    <Population>17</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>90</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/tyranids/member_ripper:15</MemberTemplates>
+    <InitialMembers>7</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/tyranids/member_ripper</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Enxame de Rippers</GenericName>
+    <SpecificName>Tirânidas</SpecificName>
+    <Tooltip>Enxame barato para capturar pontos e atrapalhar o inimigo. Cresce até dezesseis. Começa com 8, cresce até 16: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/tyranids/tyranid_ripper.png</Icon>
+    <SelectionGroupName/>
+    <Requirements disable=""/>
+  </Identity>
+</Entity>

@@ -30,7 +30,7 @@
     <Civ>tyranids</Civ>
     <GenericName>Colmeia de Ninhada</GenericName>
     <SpecificName>Tirânidas</SpecificName>
-    <Tooltip>Colmeia de Ninhada: choca as ninhadas de Termagantes, Hormagantes e os Genestealers. Abre a Emboscada da Colmeia.</Tooltip>
+    <Tooltip>Colmeia de Ninhada: choca as ninhadas de Termagantes, Hormagantes, os Genestealers e as Minas de Esporos. Abre a Emboscada da Colmeia.</Tooltip>
     <Icon>structures/tyranids/tyranids_gaunt_hive.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
     <Requirements disable=""/>
@@ -43,6 +43,8 @@
       units/tyranids/squad_termagants
       units/tyranids/squad_hormagaunts
       units/tyranids/squad_genestealers
+      units/tyranids/squad_rippers
+      units/tyranids/squad_spore_mines
     </Entities>
   </Trainer>
   <Population>

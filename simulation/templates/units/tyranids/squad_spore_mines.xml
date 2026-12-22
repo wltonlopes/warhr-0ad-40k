@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Minas de Esporos -->
+<Entity parent="dow_squad|units/tyranids/spore_mine">
+  <Cost>
+    <Population>7</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>80</requisition>
+      <energy>60</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>4.0</Spacing>
+    <MemberTemplates>units/tyranids/member_spore_mine:5</MemberTemplates>
+    <InitialMembers>2</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/tyranids/member_spore_mine</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Minas de Esporos</GenericName>
+    <SpecificName>Tirânidas</SpecificName>
+    <Tooltip>Bolsas de ácido que flutuam até o inimigo e estouram. Cresce até seis. Começa com 3, cresce até 6: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/tyranids/tyranid_spore_mine.png</Icon>
+    <SelectionGroupName/>
+    <Requirements disable=""/>
+  </Identity>
+</Entity>

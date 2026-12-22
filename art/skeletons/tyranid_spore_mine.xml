@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tyranid_spore_mine). -->
+<skeletons>
+  <standard_skeleton title="tyranid_spore_mine" id="tyranid_spore_mine">
+    <bone name="tyranid_spore_mine_root">
+      <bone name="tyranid_spore_mine_body">
+        <bone name="tyranid_spore_mine_stalk">
+        </bone>
+        <bone name="tyranid_spore_mine_tendril">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tyranid_spore_mine" target="tyranid_spore_mine">
+    <identifier>
+      <root>tyranid_spore_mine_root</root>
+    </identifier>
+    <bone name="tyranid_spore_mine_root">
+      <target>tyranid_spore_mine_root</target>
+      <bone name="tyranid_spore_mine_body">
+        <target>tyranid_spore_mine_body</target>
+        <bone name="tyranid_spore_mine_stalk">
+          <target>tyranid_spore_mine_stalk</target>
+        </bone>
+        <bone name="tyranid_spore_mine_tendril">
+          <target>tyranid_spore_mine_tendril</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

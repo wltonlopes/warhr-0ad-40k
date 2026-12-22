@@ -543,6 +543,86 @@
 				"Max": 4
 			}
 		],
+		"marines_astral_claws": [
+			{
+				"Template": "units/marines_astral_claws/squad_tactical",
+				"Category": "infantry",
+				"Cost": 190,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_astral_claws/squad_assault",
+				"Category": "infantry",
+				"Cost": 213,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_astral_claws/squad_scouts",
+				"Category": "infantry",
+				"Cost": 126,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_astral_claws/squad_terminator",
+				"Category": "infantry",
+				"Cost": 333,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_astral_claws/squad_sisters",
+				"Category": "infantry",
+				"Cost": 133,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_astral_claws/squad_seraphim",
+				"Category": "infantry",
+				"Cost": 146,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_astral_claws/squad_secessionists",
+				"Category": "infantry",
+				"Cost": 116,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_astral_claws/squad_tyrant_ogryns",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			},
+			{
+				"Template": "units/marines_astral_claws/servo_skull_solo",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_astral_claws/land_speeder",
+				"Category": "armor",
+				"Cost": 180,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_astral_claws/dreadnought",
+				"Category": "armor",
+				"Cost": 260,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_astral_claws/predator",
+				"Category": "armor",
+				"Cost": 273,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_astral_claws/land_raider",
+				"Category": "armor",
+				"Cost": 333,
+				"Max": 4
+			}
+		],
 		"orks": [
 			{
 				"Template": "units/orks/squad_boyz",
@@ -1273,6 +1353,30 @@
 				"Category": "infantry",
 				"Cost": 146,
 				"Max": 8
+			},
+			{
+				"Template": "units/tyranids/squad_rippers",
+				"Category": "infantry",
+				"Cost": 90,
+				"Max": 8
+			},
+			{
+				"Template": "units/tyranids/squad_spore_mines",
+				"Category": "infantry",
+				"Cost": 86,
+				"Max": 8
+			},
+			{
+				"Template": "units/tyranids/squad_lictors",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 8
+			},
+			{
+				"Template": "units/tyranids/carnifex",
+				"Category": "armor",
+				"Cost": 280,
+				"Max": 4
 			}
 		]
 	}

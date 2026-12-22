@@ -71,6 +71,13 @@ CHAPTERS = {
 		history="A Cruzada Eterna dos filhos de Dorn: zelotes em preto e branco que lutam de perto, em esquadras enormes, sem nunca recuar.",
 		bonuses=[("Cruzada Eterna", "Esquadras táticas e de assalto crescem dois soldados a mais."),
 			("Zelo", "Corpo a corpo com 20% mais dano.")]),
+	# Badab: os Astral Claws do Tirano, Lufgt Huron, que se separaram do
+	# Imperium na Guerra de Badab, com a Guarda Secessionista (Legião do Tirano).
+	"astral_claws": dict(name="Badab: Astral Claws", color=(132, 140, 156), ring=(226, 182, 40), emblem=None,
+		primarch="Lufgt Huron, o Tirano de Badab",
+		history="Os Astral Claws de Lufgt Huron, o Tirano de Badab: guardiões da Fenda de Maelstrom que se recusaram a pagar o dízimo genético e romperam com Terra. Astartes rebeldes à frente da Guarda Secessionista do Setor de Badab.",
+		bonuses=[("A Legião do Tirano", "A Capela-Quartel treina a Guarda Secessionista de Badab: pelotões baratos de até dez guardas, com lança-granadas, e os Ogryns no Nível 2."),
+			("Dízimo Retido", "Sem pagar o dízimo a Terra, as esquadras táticas e de assalto custam 15% menos, e Huron, o Tirano, inspira os esquadrões como Capitão.")]),
 }
 ORDER = list(CHAPTERS)
 
@@ -195,8 +202,40 @@ def _black_templars(f):
 	_melee(f, 1.2)
 
 
+# Guarda Secessionista de Badab: os soldados da Guarda Imperial que seguiram o
+# Tirano (mesmos modelos, atributos e vozes da Guarda; ver derive).
+BADAB_GUARD = ("cadian", "cadian_gl", "ogryn")
+
+
+def _squad(name, desc, members, start, cost, reinforce, tier=1, profile="assault"):
+	"""O mesmo dicionário de factions.S (aqui sem importar factions, que importa este módulo)."""
+	return dict(name=name, desc=desc, members=members, start=start, cost=cost, reinforce=reinforce, at="barracks", tier=tier,
+		time=25, profile=profile, leader=members[0][0], hq_only=False, spacing=None)
+
+
+def _astral_claws(f, imperial=None):
+	for key in ("squad_tactical", "squad_assault"):
+		s = f["squads"][key]
+		s["cost"] = tuple(int(round(c * 0.85 / 5.0)) * 5 for c in s["cost"])
+	f["units"]["captain"].update(name="Lufgt Huron, o Tirano de Badab",
+		desc="Herói: o Tirano de Badab, Mestre dos Astral Claws. Inspira os esquadrões por perto, Astartes e Guarda Secessionista.")
+	if imperial is None:
+		return
+	names = dict(cadian="Guarda Secessionista", cadian_gl="Secessionista com Lança-granadas", ogryn="Ogryn do Tirano")
+	for key in BADAB_GUARD:
+		u = copy.deepcopy(imperial["units"][key])
+		u["name"] = names[key]
+		f["units"][key] = u
+	f["units"]["cadian"]["desc"] = "Guarda do Setor de Badab que jurou lealdade ao Tirano: fuzil laser e baioneta."
+	f["squads"]["squad_secessionists"] = _squad("Guarda Secessionista de Badab",
+		"A Legião do Tirano: guardas dos mundos de Badab que seguiram Huron. Baratos, crescem até dez; o lança-granadas é a arma especial.",
+		[("cadian", 8), ("cadian_gl", 2)], 5, (170, 0), (20, 0), profile="assault")
+	f["squads"]["squad_tyrant_ogryns"] = _squad("Ogryns do Tirano", "Ab-humanos enormes a serviço de Badab: armas ripper e coronhadas que derrubam.",
+		[("ogryn", 4)], 2, (300, 80), (110, 25), tier=2, profile="defense")
+
+
 DOCTRINE = dict(salamanders=_salamanders, blood_angels=_blood_angels, dark_angels=_dark_angels, space_wolves=_space_wolves,
-	imperial_fists=_imperial_fists, black_templars=_black_templars)
+	imperial_fists=_imperial_fists, black_templars=_black_templars, astral_claws=_astral_claws)
 
 EMBLEMS = "art/textures/ui/dow/chapter_emblems"
 
@@ -215,9 +254,14 @@ def derive(FACTIONS, VOICES, ORDER):
 			primarch=c["primarch"], color=c["color"])
 		for u in f["units"].values():
 			u["model"] = chapter_model(ch, u["model"])
-		DOCTRINE[ch](f)
+		if ch == "astral_claws":
+			_astral_claws(f, FACTIONS.get("imperial"))
+		else:
+			DOCTRINE[ch](f)
 		FACTIONS[civ] = f
 		VOICES[civ] = dict(VOICES["marines"])
+		if ch == "astral_claws":
+			VOICES[civ].update({k: VOICES["imperial"].get(k, VOICES["imperial"]["_"]) for k in BADAB_GUARD})
 		ORDER.insert(at + i, civ)
 
 

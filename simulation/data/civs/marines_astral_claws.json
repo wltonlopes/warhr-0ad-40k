@@ -1,0 +1,102 @@
+{
+	"Code": "marines_astral_claws",
+	"Culture": "w40k",
+	"Name": "Badab: Astral Claws",
+	"Region": "Imperium",
+	"Emblem": "session/portraits/emblems/emblem_marines_astral_claws.png",
+	"History": "Os Astral Claws de Lufgt Huron, o Tirano de Badab: guardiões da Fenda de Maelstrom que se recusaram a pagar o dízimo genético e romperam com Terra. Astartes rebeldes à frente da Guarda Secessionista do Setor de Badab.",
+	"Music": [
+		{
+			"File": "w40k/Crusade.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Gregorian_Chant.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Five_Armies.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Clash_Defiant.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "A Legião do Tirano",
+			"History": "",
+			"Description": "A Capela-Quartel treina a Guarda Secessionista de Badab: pelotões baratos de até dez guardas, com lança-granadas, e os Ogryns no Nível 2."
+		},
+		{
+			"Name": "Dízimo Retido",
+			"History": "",
+			"Description": "Sem pagar o dízimo a Terra, as esquadras táticas e de assalto custam 15% menos, e Huron, o Tirano, inspira os esquadrões como Capitão."
+		}
+	],
+	"WallSets": [],
+	"StartEntities": [
+		{
+			"Template": "structures/marines_astral_claws/hq"
+		},
+		{
+			"Template": "units/marines_astral_claws/builder"
+		},
+		{
+			"Template": "units/marines_astral_claws/squad_tactical"
+		}
+	],
+	"AINames": [
+		"Badab: Astral Claws"
+	],
+	"SkirmishReplacements": {
+		"skirmish/structures/default_civil_centre": "structures/marines_astral_claws/hq",
+		"skirmish/units/default_support_female_citizen": "units/marines_astral_claws/builder",
+		"skirmish/units/default_support_civilian": "",
+		"skirmish/units/default_infantry_melee_b": "units/marines_astral_claws/squad_tactical",
+		"skirmish/units/default_infantry_ranged_b": "",
+		"skirmish/units/default_cavalry": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/structures/default_house_10": "",
+		"skirmish/structures/default_house_5": "",
+		"skirmish/structures/default_corral": "",
+		"skirmish/structures/default_fortress": "",
+		"skirmish/structures/default_market": "",
+		"skirmish/structures/default_temple": "",
+		"skirmish/structures/default_wall_gate": "",
+		"skirmish/structures/default_wall_long": "",
+		"skirmish/structures/default_wall_medium": "",
+		"skirmish/structures/default_wall_short": "",
+		"skirmish/structures/default_wall_tower": "",
+		"skirmish/structures/default_wonder": "",
+		"skirmish/structures/default_farmstead": "",
+		"skirmish/structures/default_storehouse": "",
+		"skirmish/structures/default_dock": "",
+		"skirmish/structures/default_barracks": "structures/marines_astral_claws/barracks",
+		"skirmish/structures/default_field": "structures/marines_astral_claws/generator",
+		"skirmish/structures/default_forge": "structures/marines_astral_claws/armory",
+		"skirmish/structures/default_stable": "structures/marines_astral_claws/stable",
+		"skirmish/structures/default_arsenal": "structures/marines_astral_claws/arsenal",
+		"skirmish/structures/default_range": "",
+		"skirmish/structures/default_sentry_tower": "structures/marines_astral_claws/turret",
+		"skirmish/structures/default_defense_tower": "structures/marines_astral_claws/turret",
+		"skirmish/structures/default_outpost": "",
+		"skirmish/units/special_starting_unit": ""
+	},
+	"SelectableInGameSetup": true
+}

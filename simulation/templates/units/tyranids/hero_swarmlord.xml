@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Senhor do Enxame: Herói supremo: o maior dos Tiranos, mente tática da frota-colmeia; quatro espadas ósseas e sinapse avançada. -->
+<Entity parent="template_unit_hero_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Raio psíquico</AttackName>
+      <Damage>
+        <Fire>40</Fire>
+        <Pierce>20</Pierce>
+      </Damage>
+      <MaxRange>60</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>1500</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_rifle.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>260</Speed>
+        <Spread>2.4</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>3</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Fire>20</Fire>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Quatro espadas ósseas</AttackName>
+      <Damage>
+        <Hack>110</Hack>
+        <Pierce>30</Pierce>
+      </Damage>
+      <MaxRange>6.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>900</RepeatTime>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>4</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Hack>40</Hack>
+        </Damage>
+      </Splash>
+    </Melee>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Cost>
+    <Population>3</Population>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>600</requisition>
+      <energy>320</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>3800</Max>
+    <RegenRate>4.0</RegenRate>
+  </Health>
+  <Identity>
+    <Civ>tyranids</Civ>
+    <GenericName>Senhor do Enxame</GenericName>
+    <SpecificName>Tirânidas</SpecificName>
+    <Tooltip>Herói supremo: o maior dos Tiranos, mente tática da frota-colmeia; quatro espadas ósseas e sinapse avançada.</Tooltip>
+    <Icon>units/tyranids/tyranid_swarmlord.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>14</Hack>
+        <Pierce>16</Pierce>
+        <Crush>10</Crush>
+        <Fire>10</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/vespid/select.xml</select>
+      <order_walk>voice/w40k/vespid/walk.xml</order_walk>
+      <order_garrison>voice/w40k/vespid/walk.xml</order_garrison>
+      <order_attack>voice/w40k/vespid/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/vespid/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/splinter.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>9.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="7.0" depth="6.5"/>
+    <Height>10.5</Height>
+  </Footprint>
+  <Detector>
+    <Range>50</Range>
+  </Detector>
+  <Veterancy/>
+  <VisualActor>
+    <Actor>units/tyranids/swarmlord.xml</Actor>
+  </VisualActor>
+</Entity>

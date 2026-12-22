@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Fuzileiro de Assalto -->
+<Entity parent="template_unit_champion_infantry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Espada-serra</AttackName>
+      <Damage>
+        <Hack>58</Hack>
+        <Pierce>10</Pierce>
+      </Damage>
+      <MaxRange>4.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>900</RepeatTime>
+    </Melee>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>600</Max>
+  </Health>
+  <Identity>
+    <Civ>marines_astral_claws</Civ>
+    <GenericName>Fuzileiro de Assalto</GenericName>
+    <SpecificName>Badab: Astral Claws</SpecificName>
+    <Icon>w40k/ultramarines/r0c1.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>14</Hack>
+        <Pierce>16</Pierce>
+        <Crush>10</Crush>
+        <Fire>10</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/marine/select.xml</select>
+      <order_walk>voice/w40k/marine/walk.xml</order_walk>
+      <order_garrison>voice/w40k/marine/walk.xml</order_garrison>
+      <order_attack>voice/w40k/marine/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/marine/attack.xml</order_attack_move>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>13.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <JetPack>
+    <FlightHeight>5</FlightHeight>
+    <ClimbRate>8</ClimbRate>
+    <Fuel>25</Fuel>
+    <Refuel>2.5</Refuel>
+    <MinTakeOff>0.3</MinTakeOff>
+    <SpeedMultiplier>1.45</SpeedMultiplier>
+    <VisionMultiplier>1.2</VisionMultiplier>
+    <ArmourPenalty>2</ArmourPenalty>
+    <BlockMultiplier>0.5</BlockMultiplier>
+    <LandDelay>500</LandDelay>
+    <GroundMelee/>
+  </JetPack>
+  <Veterancy/>
+  <VisualActor>
+    <Actor>units/dow_jet/marines_astral_claws_assault.xml</Actor>
+  </VisualActor>
+</Entity>

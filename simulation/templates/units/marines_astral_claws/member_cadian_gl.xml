@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reforço de esquadrão: Secessionista com Lança-granadas (comprado com o esquadrão selecionado). -->
+<Entity parent="dow_member|units/marines_astral_claws/cadian_gl">
+  <Cost>
+    <Population>0</Population>
+    <BuildTime>14</BuildTime>
+    <Resources replace="">
+      <requisition>40</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <GenericName>Secessionista com Lança-granadas</GenericName>
+    <Tooltip>Reforço: mais um soldado para o esquadrão selecionado. Arma especial.</Tooltip>
+    <SelectionGroupName>units/marines_astral_claws/squad_secessionists</SelectionGroupName>
+  </Identity>
+</Entity>

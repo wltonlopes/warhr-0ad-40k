@@ -96,21 +96,27 @@ def parse_actor(rel):
 	return out
 
 
-def variant_anims(files):
-	"""{nome: [(arquivo, nome do variant)]} das variantes."""
+def variant_anims(files, actor=None):
+	"""{nome: [(arquivo, nome do variant)]} das variantes (e das animações
+	escritas no próprio ator, como nas criaturas de rig_creature.py)."""
 	anims = {}
 	seen = set()
+	roots = []
+	if actor:
+		data = read_art("actors/" + actor)
+		if data is not None:
+			roots.append((ET.fromstring(data), os.path.basename(actor)))
 	for f in files:
 		data = read_art("variants/" + f)
-		if data is None:
-			continue
-		root = ET.fromstring(data)
+		if data is not None:
+			roots.append((ET.fromstring(data), os.path.basename(f)))
+	for root, label in roots:
 		for a in root.iter("animation"):
 			key = (a.get("name"), a.get("file"))
 			if key in seen or not a.get("file"):
 				continue
 			seen.add(key)
-			anims.setdefault(a.get("name"), []).append((a.get("file"), root.get("name") or os.path.basename(f)))
+			anims.setdefault(a.get("name"), []).append((a.get("file"), root.get("name") or label))
 	return anims
 
 
@@ -176,7 +182,7 @@ class Unit:
 		self.m = pp.pmd_of(path)
 		self.tex = a["tex"]
 		self.props = [p for p in prop_meshes(a["props"]) if p[0] in self.m["props"]]
-		self.anims = variant_anims(a["variants"])
+		self.anims = variant_anims(a["variants"], actor)
 		if mesh:
 			# animações originais (sem o retarget da malha): biped/rt/<malha>/x -> biped/x
 			self.tex = None
@@ -298,8 +304,9 @@ def draw(unit, anim, frac, size, yaw=35, scale=None, marks=True):
 		n /= np.linalg.norm(n, axis=1)[:, None] + 1e-12
 		light = 0.45 + 0.55 * np.abs(n @ L)
 		raster(img, zb, P2, Q[:, 2], faces, uv, tex, light, (0.85, 0.75, 0.3) if tex is None else None)
-	if marks:
-		bi = bone_index()
+	bi = bone_index()
+	# marcas das mãos: só no esqueleto bípede (as criaturas têm o seu)
+	if marks and len(anim_m) == len(bi):
 		for name, col in (("hand_L", (0.2, 0.6, 1.0)), ("hand_R", (1.0, 0.3, 0.3))):
 			p = anim_m[bi[name]][:3, 3] @ M.T
 			x, y = int(-(p[0] - cx) * s + size / 2), int(size * 0.92 - (p[1] - lift) * s)

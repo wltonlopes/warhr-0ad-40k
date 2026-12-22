@@ -12,7 +12,7 @@
 			},
 			{
 				"name": "A Frota Imperial",
-				"desc": "Cápsulas de desembarque e o Bombardeio Orbital."
+				"desc": "Bombardeio Orbital, caças e bombardeiros; os reforços descem da Valkyrie do Lord General."
 			},
 			{
 				"name": "Padrões STC",
@@ -768,6 +768,116 @@
 		"color": "238 238 255",
 		"hero": "dow/civs/hero_marines_black_templars.png",
 		"card": "dow/civs/card_marines_black_templars.png"
+	},
+	{
+		"civ": "marines_astral_claws",
+		"name": "Badab: Astral Claws",
+		"group": "Imperium",
+		"emblem": "dow/emblems/marines_astral_claws.png",
+		"history": "Os Astral Claws de Lufgt Huron, o Tirano de Badab: guardiões da Fenda de Maelstrom que se recusaram a pagar o dízimo genético e romperam com Terra. Astartes rebeldes à frente da Guarda Secessionista do Setor de Badab.",
+		"bonuses": [
+			{
+				"name": "A Legião do Tirano",
+				"desc": "A Capela-Quartel treina a Guarda Secessionista de Badab: pelotões baratos de até dez guardas, com lança-granadas, e os Ogryns no Nível 2."
+			},
+			{
+				"name": "Dízimo Retido",
+				"desc": "Sem pagar o dízimo a Terra, as esquadras táticas e de assalto custam 15% menos, e Huron, o Tirano, inspira os esquadrões como Capitão."
+			}
+		],
+		"builder": "Tecnomarine",
+		"mode": "orbital",
+		"squads": [
+			"Esquadra Tática",
+			"Esquadra de Assalto",
+			"Esquadra de Escoteiros",
+			"Exterminadores",
+			"Irmãs de Batalha",
+			"Serafins",
+			"Guarda Secessionista de Badab",
+			"Ogryns do Tirano"
+		],
+		"parent": "marines",
+		"chapter": "Badab: Astral Claws",
+		"primarch": "Lufgt Huron, o Tirano de Badab",
+		"family": "Space Marines",
+		"subLabel": "CAPÍTULO",
+		"leaderLabel": "Primarca",
+		"roster": [
+			{
+				"name": "Esquadra Tática",
+				"icon": "w40k/ultramarines/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Esquadra de Assalto",
+				"icon": "w40k/ultramarines/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Esquadra de Escoteiros",
+				"icon": "units/marines/marines_scout_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Exterminadores",
+				"icon": "w40k/imperium/terminator.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Irmãs de Batalha",
+				"icon": "units/marines/marines_sister_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Serafins",
+				"icon": "units/marines/marines_seraphim_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Guarda Secessionista de Badab",
+				"icon": "w40k/astra_inf/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Ogryns do Tirano",
+				"icon": "w40k/astra_inf/r3c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Crânio Servidor",
+				"icon": "units/drones/servo_skull.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Land Speeder",
+				"icon": "units/marines/land_speeder.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Dreadnought",
+				"icon": "units/marines/marines_dreadnought_t.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Lufgt Huron, o Tirano de Badab",
+				"icon": "w40k/ultramarines/r2c3.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Capelão",
+				"icon": "units/marines/marines_chaplain_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Bibliotecário",
+				"icon": "units/marines/marines_librarian_t.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "219 231 255",
+		"hero": "dow/civs/hero_marines_astral_claws.png",
+		"card": "dow/civs/card_marines_astral_claws.png"
 	},
 	{
 		"civ": "orks",
@@ -1833,7 +1943,10 @@
 			"Ninhada de Hormagantes",
 			"Genestealers",
 			"Guerreiros Tirânidas",
-			"Raveners"
+			"Raveners",
+			"Enxame de Rippers",
+			"Minas de Esporos",
+			"Lictor"
 		],
 		"roster": [
 			{
@@ -1862,8 +1975,33 @@
 				"kind": "Esquadrão"
 			},
 			{
+				"name": "Enxame de Rippers",
+				"icon": "units/tyranids/tyranid_ripper.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Minas de Esporos",
+				"icon": "units/tyranids/tyranid_spore_mine.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Lictor",
+				"icon": "units/tyranids/tyranid_lictor.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Carnifex",
+				"icon": "units/tyranids/tyranid_carnifex.png",
+				"kind": "Veículo"
+			},
+			{
 				"name": "Primo Tirânida",
 				"icon": "units/tyranids/tyranid_prime.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Senhor do Enxame",
+				"icon": "units/tyranids/tyranid_swarmlord.png",
 				"kind": "Herói"
 			}
 		],

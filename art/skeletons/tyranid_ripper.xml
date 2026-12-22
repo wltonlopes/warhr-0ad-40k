@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tyranid_ripper). -->
+<skeletons>
+  <standard_skeleton title="tyranid_ripper" id="tyranid_ripper">
+    <bone name="tyranid_ripper_root">
+      <bone name="tyranid_ripper_body">
+        <bone name="tyranid_ripper_head">
+        </bone>
+        <bone name="tyranid_ripper_tail">
+        </bone>
+        <bone name="tyranid_ripper_leg_FR">
+        </bone>
+        <bone name="tyranid_ripper_leg_MR">
+        </bone>
+        <bone name="tyranid_ripper_leg_BR">
+        </bone>
+        <bone name="tyranid_ripper_leg_FL">
+        </bone>
+        <bone name="tyranid_ripper_leg_ML">
+        </bone>
+        <bone name="tyranid_ripper_leg_BL">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tyranid_ripper" target="tyranid_ripper">
+    <identifier>
+      <root>tyranid_ripper_root</root>
+    </identifier>
+    <bone name="tyranid_ripper_root">
+      <target>tyranid_ripper_root</target>
+      <bone name="tyranid_ripper_body">
+        <target>tyranid_ripper_body</target>
+        <bone name="tyranid_ripper_head">
+          <target>tyranid_ripper_head</target>
+        </bone>
+        <bone name="tyranid_ripper_tail">
+          <target>tyranid_ripper_tail</target>
+        </bone>
+        <bone name="tyranid_ripper_leg_FR">
+          <target>tyranid_ripper_leg_FR</target>
+        </bone>
+        <bone name="tyranid_ripper_leg_MR">
+          <target>tyranid_ripper_leg_MR</target>
+        </bone>
+        <bone name="tyranid_ripper_leg_BR">
+          <target>tyranid_ripper_leg_BR</target>
+        </bone>
+        <bone name="tyranid_ripper_leg_FL">
+          <target>tyranid_ripper_leg_FL</target>
+        </bone>
+        <bone name="tyranid_ripper_leg_ML">
+          <target>tyranid_ripper_leg_ML</target>
+        </bone>
+        <bone name="tyranid_ripper_leg_BL">
+          <target>tyranid_ripper_leg_BL</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

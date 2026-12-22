@@ -30,7 +30,7 @@
     <Civ>tyranids</Civ>
     <GenericName>Toca do Trygon</GenericName>
     <SpecificName>Tirânidas</SpecificName>
-    <Tooltip>Toca do Trygon (Nível 3): cava túneis até o inimigo (Túnel do Trygon).</Tooltip>
+    <Tooltip>Toca do Trygon (Nível 3): cava túneis até o inimigo (Túnel do Trygon) e desperta o Senhor do Enxame.</Tooltip>
     <Icon>structures/tyranids/tyranids_trygon_warren.png</Icon>
     <Classes datatype="tokens">DowFortress</Classes>
     <Requirements>
@@ -85,6 +85,7 @@
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">
+      units/tyranids/hero_swarmlord
     </Entities>
   </Trainer>
   <Population>

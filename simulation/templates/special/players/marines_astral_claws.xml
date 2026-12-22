@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Badab: Astral Claws: sem casas; Requisição dos pontos estratégicos e do QG, Energia dos geradores. -->
+<Entity parent="template_player">
+  <EntityLimits>
+    <Limits>
+      <Worker>4</Worker>
+      <Field>4</Field>
+      <Reactor>2</Reactor>
+      <Relic>1</Relic>
+      <Drone>6</Drone>
+    </Limits>
+    <LimitChangers>
+      <Field>
+        <CivCentre>2</CivCentre>
+      </Field>
+    </LimitChangers>
+  </EntityLimits>
+  <Player>
+    <BarterMultiplier>
+      <Buy>
+        <requisition>1.0</requisition>
+        <energy>1.0</energy>
+      </Buy>
+      <Sell>
+        <requisition>1.0</requisition>
+        <energy>1.0</energy>
+      </Sell>
+    </BarterMultiplier>
+  </Player>
+  <Identity>
+    <Civ>marines_astral_claws</Civ>
+    <GenericName>Badab: Astral Claws</GenericName>
+    <History>Os Astral Claws de Lufgt Huron, o Tirano de Badab: guardiões da Fenda de Maelstrom que se recusaram a pagar o dízimo genético e romperam com Terra. Astartes rebeldes à frente da Guarda Secessionista do Setor de Badab.</History>
+    <Icon>emblems/emblem_marines_astral_claws.png</Icon>
+  </Identity>
+</Entity>

@@ -291,7 +291,7 @@ python3 tools/gui/make_menu_textures.py <imagem.png>                     # fundo
 - `tools/civs/civ_imperial.py`, `civ_necron.py`, `civ_tau.py`: unidades, estruturas,
   custos, ataques e poderes de cada civ.
 
-### Tirânidas (o básico inicial)
+### Tirânidas
 
 Modelos do usuário feitos no Tripo3D, guardados em `refs/` (fora do git):
 
@@ -306,6 +306,17 @@ Modelos do usuário feitos no Tripo3D, guardados em `refs/` (fora do git):
   (`tyranid_*`) faz o esqueleto e as animações (andar digitígrado, golpe das
   foices, tiro, obra do Operário, morte; o Ravener serpenteia). O Gaunt
   Operário e o Primo Tirânida são o Hormagante e o Guerreiro em outra escala.
+- Bioformas novas: `refs/vehicles/tyranids/tyranid_unit_02.glb` (Mina de
+  Esporos e Ripper) e `tyranid_untis_03.glb` (Senhor do Enxame, Carnifex e
+  Lictor), já texturizados pelo Tripo e empilhados na altura;
+  `tools/models/tyranid_split.py` separa cada criatura com os UVs e a textura
+  do GLB, e `rig_creature.py` faz o esqueleto e as animações (o Lictor e o
+  Senhor do Enxame têm dois pares de braços; os pesados rolam o corpo ao
+  andar; o Ripper anda com seis patas; a Mina flutua). Na facção: Enxame de
+  Rippers (Agulha da Colmeia), Minas de Esporos (Colmeia de Ninhada; estouram
+  no primeiro golpe com dano em área, `simulation/components/ZZ_SporeMine.js`),
+  Lictor infiltrado (Câmara de Bioformas, Nível 2), Carnifex (Câmara de
+  Bioformas, Nível 3) e o herói Senhor do Enxame (Toca do Trygon, Nível 3).
 - Arte do seletor: `tools/models/tyranid_keyart.py` (Blender 2.80).
 
 ```sh
@@ -317,6 +328,10 @@ blender -b --python tools/models/tripo_structures.py -- refs/structures/tyranids
 python3 tools/models/tyranid_units.py "refs/vehicles/tyranids/TYRANID_BASIC UNITS.glb" refs/vehicles/tyranids
 blender -b --python tools/fps/rig/rig_creature.py -- refs/vehicles tyranid_hormagaunt   # e os outros tyranid_*
 RIG_DUMP=<pasta> blender -b --python tools/fps/rig/rig_creature.py -- refs/vehicles tyranid_warrior  # poses em .obj para conferir
+python3 tools/models/tyranid_split.py refs/vehicles/tyranids/tyranid_unit_02.glb refs/vehicles/tyranids spore_mine ripper
+python3 tools/models/tyranid_split.py refs/vehicles/tyranids/tyranid_untis_03.glb refs/vehicles/tyranids swarmlord carnifex lictor
+blender -b --python tools/fps/rig/rig_creature.py -- refs/vehicles tyranid_lictor tyranid_carnifex tyranid_swarmlord tyranid_ripper tyranid_spore_mine
+blender -b --python tools/models/render_icons.py -- tyranid_lictor tyranid_carnifex tyranid_swarmlord tyranid_ripper tyranid_spore_mine
 ```
 
 ## Testes
@@ -342,9 +357,9 @@ python3 tools/animation/psa_pose.py <malha.dae> <animação> 0.4 <saída.obj> --
 - Guerreiro e Imortal Necron usam o modelo do Lorde (é o único Necron de
   infantaria em `refs/`).
 - Veículos e prédios não têm áreas na cor do jogador (como no modern_wars).
-- Tirânidas: só o básico (cinco ninhadas, Operário e Primo, dez prédios); sem
-  tecnologias próprias no Útero de Xenótipos, sem veículos/monstros e sem
-  unidade suprema. Na campanha, as bioformas sem modelo usam a mais parecida.
+- Tirânidas: ainda sem tecnologias próprias no Útero de Xenótipos; o
+  Zoantropo, o Venom Brood e a Guarda do Tirano da folha de referência ainda
+  não têm modelo. Na campanha, as bioformas sem modelo usam a mais parecida.
 - Tau: o Técnico (trabalhador) usa o corpo do Guerreiro do Fogo; a XV8 é
   malha parada (desliza, como o Monólito).
 - Equilíbrio: nas partidas de teste sobra Energia (milhares no fim) e a

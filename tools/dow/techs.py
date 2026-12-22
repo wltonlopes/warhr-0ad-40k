@@ -146,6 +146,10 @@ SM_CHAPTER = {
 			[(INF, "mdmg", 1.2), (INF, "speed", 1.05)]),
 	],
 }
+# Badab (Astral Claws do Tirano): as fortalezas da Fenda de Maelstrom e a tomada
+# do setor. Reaproveitam tecnologias de outros capítulos (cada ícone do atlas
+# é usado uma vez só; civ_techs_by_slug junta as repetidas).
+SM_CHAPTER["astral_claws"] = [SM_CHAPTER["imperial_fists"][0], SM_CHAPTER["ultramarines"][0]]
 
 # --------------------------------------------------------------------- Caos
 CSM_GENERAL = [
@@ -429,7 +433,7 @@ def civ_techs(civ):
 
 
 CIVS = ["imperial", "marines", "marines_salamanders", "marines_blood_angels", "marines_dark_angels", "marines_space_wolves",
-	"marines_imperial_fists", "marines_black_templars", "orks", "eldar", "dark_eldar", "chaos", "chaos_death_guard",
+	"marines_imperial_fists", "marines_black_templars", "marines_astral_claws", "orks", "eldar", "dark_eldar", "chaos", "chaos_death_guard",
 	"chaos_world_eaters", "chaos_thousand_sons", "chaos_emperors_children", "chaos_word_bearers", "necron", "tau"]
 
 
@@ -509,8 +513,9 @@ def tech_json(atlas, t):
 
 
 def civ_techs_by_slug(atlas):
-	return {"marines": SM_GENERAL + [t for v in SM_CHAPTER.values() for t in v],
+	techs = {"marines": SM_GENERAL + [t for v in SM_CHAPTER.values() for t in v],
 		"chaos": CSM_GENERAL + [t for v in CSM_LEGION.values() for t in v]}.get(atlas) or civ_techs(atlas)[1]
+	return list({t["slug"]: t for t in techs}.values())
 
 
 def research_lists(civ):

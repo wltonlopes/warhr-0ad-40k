@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tyranid_swarmlord). -->
+<skeletons>
+  <standard_skeleton title="tyranid_swarmlord" id="tyranid_swarmlord">
+    <bone name="tyranid_swarmlord_root">
+      <bone name="tyranid_swarmlord_body">
+        <bone name="tyranid_swarmlord_head">
+        </bone>
+        <bone name="tyranid_swarmlord_tail1">
+          <bone name="tyranid_swarmlord_tail2">
+          </bone>
+        </bone>
+        <bone name="tyranid_swarmlord_thigh_R">
+          <bone name="tyranid_swarmlord_shin_R">
+          </bone>
+        </bone>
+        <bone name="tyranid_swarmlord_arm_R">
+        </bone>
+        <bone name="tyranid_swarmlord_claw_R">
+        </bone>
+        <bone name="tyranid_swarmlord_thigh_L">
+          <bone name="tyranid_swarmlord_shin_L">
+          </bone>
+        </bone>
+        <bone name="tyranid_swarmlord_arm_L">
+        </bone>
+        <bone name="tyranid_swarmlord_claw_L">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tyranid_swarmlord" target="tyranid_swarmlord">
+    <identifier>
+      <root>tyranid_swarmlord_root</root>
+    </identifier>
+    <bone name="tyranid_swarmlord_root">
+      <target>tyranid_swarmlord_root</target>
+      <bone name="tyranid_swarmlord_body">
+        <target>tyranid_swarmlord_body</target>
+        <bone name="tyranid_swarmlord_head">
+          <target>tyranid_swarmlord_head</target>
+        </bone>
+        <bone name="tyranid_swarmlord_tail1">
+          <target>tyranid_swarmlord_tail1</target>
+          <bone name="tyranid_swarmlord_tail2">
+            <target>tyranid_swarmlord_tail2</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_swarmlord_thigh_R">
+          <target>tyranid_swarmlord_thigh_R</target>
+          <bone name="tyranid_swarmlord_shin_R">
+            <target>tyranid_swarmlord_shin_R</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_swarmlord_arm_R">
+          <target>tyranid_swarmlord_arm_R</target>
+        </bone>
+        <bone name="tyranid_swarmlord_claw_R">
+          <target>tyranid_swarmlord_claw_R</target>
+        </bone>
+        <bone name="tyranid_swarmlord_thigh_L">
+          <target>tyranid_swarmlord_thigh_L</target>
+          <bone name="tyranid_swarmlord_shin_L">
+            <target>tyranid_swarmlord_shin_L</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_swarmlord_arm_L">
+          <target>tyranid_swarmlord_arm_L</target>
+        </bone>
+        <bone name="tyranid_swarmlord_claw_L">
+          <target>tyranid_swarmlord_claw_L</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

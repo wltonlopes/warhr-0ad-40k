@@ -31,7 +31,7 @@
 	AIStrategist.prototype.DIRECTED_CIVS = ["imperial", "marines", "orks", "eldar", "dark_eldar", "chaos", "necron", "tau", "tyranids",
 		// Capítulos dos Space Marines (tools/dow/chapters.py).
 		"marines_salamanders", "marines_blood_angels", "marines_dark_angels", "marines_space_wolves", "marines_imperial_fists",
-		"marines_black_templars",
+		"marines_black_templars", "marines_astral_claws",
 		// Legiões do Caos (tools/dow/legions.py).
 		"chaos_death_guard", "chaos_world_eaters", "chaos_thousand_sons", "chaos_emperors_children", "chaos_word_bearers"];
 

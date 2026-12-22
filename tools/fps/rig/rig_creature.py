@@ -827,7 +827,7 @@ CREATURES["tau_knarloc"] = {
 # e pintadas por tools/models/tyranid_units.py). Frente em +Z no GLB, que o
 # importador de OBJ já põe em -Y. Bípedes de pernas digitígradas (joelho para
 # trás), foices nos ombros, cauda; o Ravener é serpente da cintura para baixo.
-def _tyr_biped_anims(swing=24, lift=0.1, frames=22, bob=0.05, gun=False, build=False):
+def _tyr_biped_anims(swing=24, lift=0.1, frames=22, bob=0.05, gun=False, build=False, claw=False, heavy=False):
 	keys = []
 	for side, ph in (("R", 0.0), ("L", 0.5)):
 		keys += [("thigh_" + side, "rot", "x", swing, ph, "sin"), ("thigh_" + side, "move", "z", lift, ph - 0.25, "lift"),
@@ -838,20 +838,28 @@ def _tyr_biped_anims(swing=24, lift=0.1, frames=22, bob=0.05, gun=False, build=F
 	else:
 		# as foices balançam contra as pernas (a direita com a perna esquerda)
 		arms = [("arm_R", "rot", "x", 12, 0.5, "sin"), ("arm_L", "rot", "x", 12, 0.0, "sin")]
-	walk = {"frames": frames, "loop": True, "keys": keys + sway + arms + [("body", "move", "z", bob, 0.0, "pos2"),
+	if claw:
+		# segundo par de braços (garras de baixo): balança ao contrário das foices
+		arms += [("claw_R", "rot", "x", 9, 0.0, "sin"), ("claw_L", "rot", "x", 9, 0.5, "sin")]
+	# Pesados (Carnifex, Senhor do Enxame): o corpo rola de um lado para o outro a cada passo.
+	heavy_keys = [("body", "rot", "y", 5, 0.0, "sin"), ("body", "rot", "x", 3, 0.0, "sin2")] if heavy else []
+	walk = {"frames": frames, "loop": True, "keys": keys + sway + arms + heavy_keys + [("body", "move", "z", bob, 0.0, "pos2"),
 		("body", "rot", "y", 3, 0.0, "sin"), ("head", "rot", "x", -5, 0.0, "sin2")]}
 	idle = {"frames": 90, "loop": True, "keys": [("body", "move", "z", bob * 0.3, 0.0, "sin"), ("head", "rot", "z", 12, 0.0, "sin"),
 		("head", "rot", "x", 5, 0.3, "sin"), ("tail1", "rot", "z", 7, 0.1, "sin"), ("tail2", "rot", "z", 11, 0.0, "sin")]
-		+ ([("gun", "rot", "x", 3, 0.2, "sin")] if gun else [("arm_R", "rot", "x", 6, 0.0, "sin"), ("arm_L", "rot", "x", 6, 0.35, "sin")])}
+		+ ([("gun", "rot", "x", 3, 0.2, "sin")] if gun else [("arm_R", "rot", "x", 6, 0.0, "sin"), ("arm_L", "rot", "x", 6, 0.35, "sin")])
+		+ ([("claw_R", "rot", "x", 5, 0.2, "sin"), ("claw_L", "rot", "x", 5, 0.55, "sin")] if claw else [])}
 	# Golpe: as duas foices sobem e descem, o corpo dá o bote para a frente.
 	attack = {"frames": 20, "loop": False, "keys": [("body", "move", "y", -0.25, 0.0, "pulse"), ("head", "rot", "x", -12, 0.0, "pulse"),
 		("tail1", "rot", "x", -10, 0.0, "pulse")]
-		+ ([("gun", "rot", "x", -35, 0.0, "pulse")] if gun else [("arm_R", "rot", "x", -75, 0.0, "pulse"), ("arm_L", "rot", "x", -75, 0.0, "pulse")])}
+		+ ([("gun", "rot", "x", -35, 0.0, "pulse")] if gun else [("arm_R", "rot", "x", -75, 0.0, "pulse"), ("arm_L", "rot", "x", -75, 0.0, "pulse")])
+		+ ([("claw_R", "rot", "x", -50, 0.0, "pulse"), ("claw_L", "rot", "x", -50, 0.0, "pulse")] if claw else [])}
 	# Queda de lado: gira em volta do chão; as pernas dobram.
 	death = {"frames": 36, "loop": False, "keys": [("root", "rot", "y", 85, 0.0, "ramp"), ("root", "move", "z", 0.25, 0.0, "pulse"),
 		("thigh_R", "rot", "x", -35, 0.0, "ramp"), ("thigh_L", "rot", "x", -20, 0.0, "ramp"), ("head", "rot", "x", 20, 0.0, "ramp"),
 		("tail2", "rot", "z", 30, 0.0, "ramp")]
-		+ ([("gun", "rot", "x", 30, 0.0, "ramp")] if gun else [("arm_R", "rot", "x", 30, 0.0, "ramp"), ("arm_L", "rot", "x", -20, 0.0, "ramp")])}
+		+ ([("gun", "rot", "x", 30, 0.0, "ramp")] if gun else [("arm_R", "rot", "x", 30, 0.0, "ramp"), ("arm_L", "rot", "x", -20, 0.0, "ramp")])
+		+ ([("claw_R", "rot", "x", 25, 0.0, "ramp"), ("claw_L", "rot", "x", -15, 0.0, "ramp")] if claw else [])}
 	out = {"idle": idle, "walk": walk, "attack": attack, "death": death}
 	if gun:
 		# Tiro do perfurador de carne: coice curto da arma e do corpo.
@@ -864,22 +872,28 @@ def _tyr_biped_anims(swing=24, lift=0.1, frames=22, bob=0.05, gun=False, build=F
 	return out
 
 
-def _tyr_biped(src, height, hip, chest, head, snout, leg_x, knee, ankle, tail, tip, parts, arm=None, gun=None, blend=0.06, **anim):
+def _tyr_biped(src, height, hip, chest, head, snout, leg_x, knee, ankle, tail, tip, parts, arm=None, gun=None, blend=0.06,
+		claw=None, cx=0.5, **anim):
 	# (src: pasta do modelo em refs/vehicles/tyranids/)
 	"""Esqueleto de bípede tirânida em frações da caixa (lado direito em x 0;
 	o esquerdo é o espelho). hip, chest, head, snout, knee, ankle, tail, tip: (y, z);
-	arm: ((x, y, z) do ombro, (x, y, z) da ponta da foice); gun: (cabeça, cauda)."""
-	bones = [("root", None, (0.5, hip[0], 0.0), (0.5, hip[0] + 0.1, 0.0)),
-		("body", "root", (0.5,) + hip, (0.5,) + chest),
-		("head", "body", (0.5,) + head, (0.5,) + snout),
-		("tail1", "body", (0.5,) + tail, (0.5, (tail[0] + tip[0]) / 2, (tail[1] + tip[1]) / 2)),
-		("tail2", "tail1", (0.5, (tail[0] + tip[0]) / 2, (tail[1] + tip[1]) / 2), (0.5,) + tip)]
-	for side, mx in (("R", lambda x: x), ("L", lambda x: 1.0 - x)):
+	arm: ((x, y, z) do ombro, (x, y, z) da ponta da foice); claw: o mesmo para o
+	segundo par de braços (ossos claw_R/claw_L); gun: (cabeça, cauda);
+	cx: x do meio do corpo (o lado esquerdo é o espelho em volta dele)."""
+	bones = [("root", None, (cx, hip[0], 0.0), (cx, hip[0] + 0.1, 0.0)),
+		("body", "root", (cx,) + hip, (cx,) + chest),
+		("head", "body", (cx,) + head, (cx,) + snout),
+		("tail1", "body", (cx,) + tail, (cx, (tail[0] + tip[0]) / 2, (tail[1] + tip[1]) / 2)),
+		("tail2", "tail1", (cx, (tail[0] + tip[0]) / 2, (tail[1] + tip[1]) / 2), (cx,) + tip)]
+	for side, mx in (("R", lambda x: x), ("L", lambda x: 2 * cx - x)):
 		bones += [("thigh_" + side, "body", (mx(leg_x), hip[0], hip[1] - 0.03), (mx(leg_x),) + knee),
 			("shin_" + side, "thigh_" + side, (mx(leg_x),) + knee, (mx(leg_x),) + ankle)]
 		if arm:
 			(sx, sy, sz), (tx, ty, tz) = arm
 			bones.append(("arm_" + side, "body", (mx(sx), sy, sz), (mx(tx), ty, tz)))
+		if claw:
+			(sx, sy, sz), (tx, ty, tz) = claw
+			bones.append(("claw_" + side, "body", (mx(sx), sy, sz), (mx(tx), ty, tz)))
 	if gun:
 		bones.append(("gun", "body", gun[0], gun[1]))
 	# caixas do lado direito ganham o espelho do lado esquerdo
@@ -887,10 +901,10 @@ def _tyr_biped(src, height, hip, chest, head, snout, leg_x, knee, ankle, tail, t
 	for a, b, bone in parts:
 		full.append((a, b, bone))
 		if bone.endswith("_R"):
-			full.append(((1.0 - b[0], a[1], a[2]), (1.0 - a[0], b[1], b[2]), bone[:-2] + "_L"))
+			full.append(((2 * cx - b[0], a[1], a[2]), (2 * cx - a[0], b[1], b[2]), bone[:-2] + "_L"))
 	return {"civ": "tyranids", "src": "tyranids/%s/tripo_convert_%s.obj" % (src, src), "tex_file": "tyranids/%s/%s_basecolor.png" % (src, src),
 		"height": height, "blend": blend, "move_scale": height / 2.0, "bones": bones, "parts": full,
-		"anims": _tyr_biped_anims(gun=bool(gun), **anim)}
+		"anims": _tyr_biped_anims(gun=bool(gun), claw=bool(claw), **anim)}
 
 
 # Hormagaunt: corpo a corpo rápido, duas foices grandes.
@@ -931,6 +945,91 @@ CREATURES["tyranid_genestealer"] = _tyr_biped("genestealer", 4.4, hip=(0.86, 0.5
 		((0.12, 0.5, 0.0), (0.46, 1.0, 0.25), "shin_R"), ((0.16, 0.6, 0.25), (0.46, 1.0, 0.56), "thigh_R")],
 	swing=26, frames=18)
 
+
+# --- Bioformas novas (refs/vehicles/tyranids/tyranid_untis_03.glb e
+# tyranid_unit_02.glb: Tripo já texturizado, separados por
+# tools/models/tyranid_split.py). Frente em +Z no GLB, como as básicas.
+# Lictor: caçador alto, foices enormes nos ombros e garras de baixo (o par de
+# baixo segura a presa); cauda fina até o chão.
+CREATURES["tyranid_lictor"] = dict(_tyr_biped("lictor", 7.8, hip=(0.44, 0.45), chest=(0.45, 0.68), head=(0.45, 0.74), snout=(0.12, 0.78),
+	leg_x=0.39, knee=(0.32, 0.24), ankle=(0.5, 0.02), tail=(0.55, 0.4), tip=(0.8, 0.03),
+	arm=((0.3, 0.45, 0.78), (0.02, 0.06, 0.52)), claw=((0.34, 0.42, 0.62), (0.29, 0.1, 0.22)),
+	parts=[((0.35, 0.0, 0.68), (0.65, 0.95, 1.0), "head"),
+		((0.2, 0.0, 0.14), (0.37, 0.36, 0.48), "claw_R"), ((0.26, 0.0, 0.46), (0.36, 0.55, 0.66), "claw_R"),
+		((0.0, 0.0, 0.45), (0.31, 0.8, 0.98), "arm_R"),
+		((0.3, 0.2, 0.0), (0.46, 1.0, 0.22), "shin_R"), ((0.3, 0.2, 0.22), (0.46, 0.7, 0.46), "thigh_R"),
+		((0.46, 0.7, 0.0), (0.54, 1.0, 0.2), "tail2"), ((0.46, 0.5, 0.2), (0.54, 0.75, 0.42), "tail1")],
+	swing=22, frames=24, bob=0.06), pivot=(0.5, 0.45))
+# Carnifex: monstro pesado e curvado, cabeça baixa na frente, foices de osso
+# compridas até o chão, pernas grossas.
+CREATURES["tyranid_carnifex"] = dict(_tyr_biped("carnifex", 8.6, hip=(0.66, 0.42), chest=(0.45, 0.66), head=(0.4, 0.52), snout=(0.05, 0.45),
+	leg_x=0.33, knee=(0.62, 0.3), ankle=(0.68, 0.02), tail=(0.86, 0.32), tip=(1.0, 0.12),
+	arm=((0.22, 0.45, 0.7), (0.04, 0.08, 0.06)),
+	parts=[((0.38, 0.0, 0.25), (0.62, 0.45, 0.7), "head"),
+		((0.0, 0.0, 0.0), (0.19, 0.75, 0.9), "arm_R"), ((0.12, 0.25, 0.45), (0.3, 0.62, 0.82), "arm_R"),
+		((0.19, 0.45, 0.0), (0.46, 0.9, 0.27), "shin_R"), ((0.2, 0.45, 0.27), (0.46, 0.85, 0.5), "thigh_R"),
+		((0.36, 0.88, 0.0), (0.68, 1.0, 0.42), "tail2")],
+	swing=16, frames=30, bob=0.1, heavy=True), pivot=(0.5, 0.62))
+# Senhor do Enxame (herói): o maior dos Tiranos, quatro espadas ósseas (as
+# foices de cima e as lâminas de baixo), coroa de espinhos e a cauda enrolada
+# no chão à frente. O corpo fica no fundo da caixa e um pouco à direita (a
+# cauda puxa a caixa): cx 0.465 e pivô nos pés. Os pés ficam acima do fundo da
+# caixa (a cauda vai até o chão): "lift" os põe no chão.
+CREATURES["tyranid_swarmlord"] = dict(_tyr_biped("swarmlord", 12.0, hip=(0.72, 0.42), chest=(0.66, 0.7), head=(0.66, 0.86), snout=(0.5, 0.9),
+	leg_x=0.35, knee=(0.68, 0.28), ankle=(0.78, 0.13), tail=(0.78, 0.36), tip=(0.4, 0.02), cx=0.465,
+	arm=((0.3, 0.62, 0.78), (0.03, 0.5, 0.6)), claw=((0.33, 0.62, 0.68), (0.06, 0.55, 0.22)),
+	parts=[((0.31, 0.4, 0.84), (0.62, 0.9, 1.0), "head"),
+		((0.0, 0.35, 0.6), (0.27, 0.82, 0.86), "arm_R"),
+		((0.0, 0.35, 0.15), (0.24, 0.82, 0.6), "claw_R"), ((0.2, 0.4, 0.42), (0.31, 0.78, 0.6), "claw_R"),
+		((0.27, 0.6, 0.1), (0.43, 0.93, 0.3), "shin_R"), ((0.27, 0.6, 0.3), (0.43, 0.9, 0.46), "thigh_R"),
+		((0.0, 0.0, 0.0), (1.0, 0.6, 0.12), "tail2"), ((0.2, 0.55, 0.0), (0.75, 1.0, 0.1), "tail2")],
+	swing=14, frames=32, bob=0.08, heavy=True), pivot=(0.465, 0.75), lift=-0.13 * 12.0, blend=0.05)
+
+
+def _ripper_anims():
+	walk = gait(RIPPER_LEGS, 26, 20, 12, bob=0.03)
+	walk["keys"] += [("tail", "rot", "z", 14, 0.0, "sin"), ("head", "rot", "z", 5, 0.25, "sin")]
+	idle = {"frames": 60, "loop": True, "keys": [("body", "move", "z", 0.02, 0.0, "sin"), ("head", "rot", "z", 10, 0.0, "sin"),
+		("tail", "rot", "z", 12, 0.2, "sin"), ("leg_FR", "rot", "x", 8, 0.0, "sin"), ("leg_FL", "rot", "x", 8, 0.5, "sin")]}
+	# Mordida: o corpo dá o bote, as patas da frente agarram.
+	attack = {"frames": 14, "loop": False, "keys": [("body", "move", "y", -0.3, 0.0, "pulse"), ("head", "rot", "x", -18, 0.0, "pulse"),
+		("leg_FR", "rot", "x", -35, 0.0, "pulse"), ("leg_FL", "rot", "x", -35, 0.0, "pulse"), ("tail", "rot", "x", 15, 0.0, "pulse")]}
+	death = {"frames": 26, "loop": False, "keys": [("body", "rot", "y", 170, 0.0, "ramp"), ("body", "move", "z", 0.3, 0.0, "pulse")]
+		+ [(b, "rot", "out", 45, 0.0, "ramp") for b, _ in RIPPER_LEGS]}
+	return {"idle": idle, "walk": walk, "attack": attack, "death": death}
+
+
+# Enxame de Rippers: o vermezinho de seis patas (as da frente são garras
+# compridas que vão adiante), carapaça roxa em placas e cauda.
+RIPPER_LEGS = [("leg_FR", 0.0), ("leg_ML", 0.0), ("leg_BR", 0.0), ("leg_FL", 0.5), ("leg_MR", 0.5), ("leg_BL", 0.5)]
+_RP = []
+for side, mx in (("R", lambda x: x), ("L", lambda x: 1.0 - x)):
+	for row, head, tip, a, b in (("F", (0.36, 0.3, 0.45), (0.1, 0.0, 0.15), (0.0, 0.0, 0.0), (0.38, 0.3, 0.6)),
+			("M", (0.38, 0.38, 0.4), (0.05, 0.36, 0.0), (0.0, 0.3, 0.0), (0.37, 0.43, 0.5)),
+			("B", (0.4, 0.5, 0.4), (0.15, 0.56, 0.0), (0.0, 0.43, 0.0), (0.39, 0.66, 0.5))):
+		ax, bx = sorted((mx(a[0]), mx(b[0])))
+		_RP.append(("leg_%s%s" % (row, side), (mx(head[0]),) + head[1:], (mx(tip[0]),) + tip[1:], (ax, a[1], a[2]), (bx, b[1], b[2])))
+CREATURES["tyranid_ripper"] = {
+	"civ": "tyranids", "src": "tyranids/ripper/tripo_convert_ripper.obj", "tex_file": "tyranids/ripper/ripper_basecolor.png",
+	"length": 2.6, "blend": 0.05, "move_scale": 1.0,
+	"bones": [("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.55, 0.35), (0.5, 0.35, 0.6)),
+		("head", "body", (0.5, 0.35, 0.55), (0.5, 0.05, 0.45)), ("tail", "body", (0.5, 0.72, 0.35), (0.5, 1.0, 0.1))]
+		+ [(n, "body", h, tp) for n, h, tp, _, _ in _RP],
+	"parts": [((0.38, 0.0, 0.25), (0.62, 0.38, 1.0), "head"), ((0.3, 0.72, 0.0), (0.7, 1.0, 0.6), "tail")]
+		+ [(a, b, n) for n, _, _, a, b in _RP],
+	"anims": _ripper_anims(),
+}
+
+# Mina de Esporos: bolsa flutuante cheia de ácido, talo em cima e tentáculos
+# pendurados embaixo; sobe e desce no ar e estoura no inimigo (ZZ_SporeMine.js).
+CREATURES["tyranid_spore_mine"] = {
+	"civ": "tyranids", "src": "tyranids/spore_mine/tripo_convert_spore_mine.obj", "tex_file": "tyranids/spore_mine/spore_mine_basecolor.png",
+	"height": 2.6, "lift": 0.9, "blend": 0.05, "move_scale": 1.0,
+	"bones": [("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.35), (0.5, 0.5, 0.75)),
+		("stalk", "body", (0.5, 0.45, 0.75), (0.45, 0.25, 1.0)), ("tendril", "body", (0.5, 0.5, 0.35), (0.5, 0.5, 0.0))],
+	"parts": [((0.3, 0.0, 0.78), (0.7, 1.0, 1.0), "stalk"), ((0.15, 0.0, 0.0), (0.85, 1.0, 0.33), "tendril")],
+	"anims": _hover_anims(lean=6, bob=0.22, tail=["tendril"]),
+}
 
 def _ravener_anims():
 	sway = [("spine1", "rot", "z", 7, 0.0, "sin"), ("spine2", "rot", "z", -9, 0.15, "sin"), ("chest", "rot", "z", 6, 0.3, "sin"),

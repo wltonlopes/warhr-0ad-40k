@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mina de Esporos: bolsa flutuante que estoura no inimigo (ZZ_SporeMine.js).
+     Modelo Tripo do usuário (tyranid_unit_02.glb), separado por tools/models/tyranid_split.py.
+     Esqueleto próprio e animações: tools/fps/rig/rig_creature.py tyranid_spore_mine.
+     Velocidade do andar = duração do ciclo x 100 / avanço por ciclo, para os pés não deslizarem. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>skeletal/tyranids/tyranid_spore_mine.dae</mesh>
+			<textures>
+				<texture file="skeletal/tyranids/tyranid_spore_mine.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle">
+			<animations>
+				<animation file="creature/tyranid_spore_mine/idle.dae" name="Idle" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="Walk">
+			<animations>
+				<animation file="creature/tyranid_spore_mine/walk.dae" name="Walk" speed="30"/>
+			</animations>
+		</variant>
+		<variant name="Run">
+			<animations>
+				<animation file="creature/tyranid_spore_mine/walk.dae" name="Run" speed="30"/>
+			</animations>
+		</variant>
+		<variant name="attack_melee">
+			<animations>
+				<animation event="0.5" file="creature/tyranid_spore_mine/attack.dae" name="attack_melee" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="death">
+			<animations>
+				<animation file="creature/tyranid_spore_mine/death.dae" name="Death" speed="160"/>
+			</animations>
+			<props>
+				<prop actor="particle/explosion_dust_shockwaveA.xml" attachpoint="root"/>
+				<prop actor="particle/explosion_dustA.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

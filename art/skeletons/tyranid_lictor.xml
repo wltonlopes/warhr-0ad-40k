@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tyranid_lictor). -->
+<skeletons>
+  <standard_skeleton title="tyranid_lictor" id="tyranid_lictor">
+    <bone name="tyranid_lictor_root">
+      <bone name="tyranid_lictor_body">
+        <bone name="tyranid_lictor_head">
+        </bone>
+        <bone name="tyranid_lictor_tail1">
+          <bone name="tyranid_lictor_tail2">
+          </bone>
+        </bone>
+        <bone name="tyranid_lictor_thigh_R">
+          <bone name="tyranid_lictor_shin_R">
+          </bone>
+        </bone>
+        <bone name="tyranid_lictor_arm_R">
+        </bone>
+        <bone name="tyranid_lictor_claw_R">
+        </bone>
+        <bone name="tyranid_lictor_thigh_L">
+          <bone name="tyranid_lictor_shin_L">
+          </bone>
+        </bone>
+        <bone name="tyranid_lictor_arm_L">
+        </bone>
+        <bone name="tyranid_lictor_claw_L">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tyranid_lictor" target="tyranid_lictor">
+    <identifier>
+      <root>tyranid_lictor_root</root>
+    </identifier>
+    <bone name="tyranid_lictor_root">
+      <target>tyranid_lictor_root</target>
+      <bone name="tyranid_lictor_body">
+        <target>tyranid_lictor_body</target>
+        <bone name="tyranid_lictor_head">
+          <target>tyranid_lictor_head</target>
+        </bone>
+        <bone name="tyranid_lictor_tail1">
+          <target>tyranid_lictor_tail1</target>
+          <bone name="tyranid_lictor_tail2">
+            <target>tyranid_lictor_tail2</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_lictor_thigh_R">
+          <target>tyranid_lictor_thigh_R</target>
+          <bone name="tyranid_lictor_shin_R">
+            <target>tyranid_lictor_shin_R</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_lictor_arm_R">
+          <target>tyranid_lictor_arm_R</target>
+        </bone>
+        <bone name="tyranid_lictor_claw_R">
+          <target>tyranid_lictor_claw_R</target>
+        </bone>
+        <bone name="tyranid_lictor_thigh_L">
+          <target>tyranid_lictor_thigh_L</target>
+          <bone name="tyranid_lictor_shin_L">
+            <target>tyranid_lictor_shin_L</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_lictor_arm_L">
+          <target>tyranid_lictor_arm_L</target>
+        </bone>
+        <bone name="tyranid_lictor_claw_L">
+          <target>tyranid_lictor_claw_L</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

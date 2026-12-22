@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tyranid_carnifex). -->
+<skeletons>
+  <standard_skeleton title="tyranid_carnifex" id="tyranid_carnifex">
+    <bone name="tyranid_carnifex_root">
+      <bone name="tyranid_carnifex_body">
+        <bone name="tyranid_carnifex_head">
+        </bone>
+        <bone name="tyranid_carnifex_tail1">
+          <bone name="tyranid_carnifex_tail2">
+          </bone>
+        </bone>
+        <bone name="tyranid_carnifex_thigh_R">
+          <bone name="tyranid_carnifex_shin_R">
+          </bone>
+        </bone>
+        <bone name="tyranid_carnifex_arm_R">
+        </bone>
+        <bone name="tyranid_carnifex_thigh_L">
+          <bone name="tyranid_carnifex_shin_L">
+          </bone>
+        </bone>
+        <bone name="tyranid_carnifex_arm_L">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tyranid_carnifex" target="tyranid_carnifex">
+    <identifier>
+      <root>tyranid_carnifex_root</root>
+    </identifier>
+    <bone name="tyranid_carnifex_root">
+      <target>tyranid_carnifex_root</target>
+      <bone name="tyranid_carnifex_body">
+        <target>tyranid_carnifex_body</target>
+        <bone name="tyranid_carnifex_head">
+          <target>tyranid_carnifex_head</target>
+        </bone>
+        <bone name="tyranid_carnifex_tail1">
+          <target>tyranid_carnifex_tail1</target>
+          <bone name="tyranid_carnifex_tail2">
+            <target>tyranid_carnifex_tail2</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_carnifex_thigh_R">
+          <target>tyranid_carnifex_thigh_R</target>
+          <bone name="tyranid_carnifex_shin_R">
+            <target>tyranid_carnifex_shin_R</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_carnifex_arm_R">
+          <target>tyranid_carnifex_arm_R</target>
+        </bone>
+        <bone name="tyranid_carnifex_thigh_L">
+          <target>tyranid_carnifex_thigh_L</target>
+          <bone name="tyranid_carnifex_shin_L">
+            <target>tyranid_carnifex_shin_L</target>
+          </bone>
+        </bone>
+        <bone name="tyranid_carnifex_arm_L">
+          <target>tyranid_carnifex_arm_L</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

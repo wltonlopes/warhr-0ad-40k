@@ -100,6 +100,21 @@ INFILTRATE = """  <Camouflage>
 """
 
 
+# Mina de Esporos: estoura ao morrer (golpe ou abatida), com ácido e
+# estilhaços em volta; no primeiro golpe ela se mata (ZZ_SporeMine.js).
+SPORE_BURST = """  <DeathDamage>
+    <Shape>Circular</Shape>
+    <Range>6</Range>
+    <FriendlyFire>false</FriendlyFire>
+    <Damage>
+      <Hack>25</Hack>
+      <Pierce>35</Pierce>
+      <Poison>20</Poison>
+    </Damage>
+  </DeathDamage>
+"""
+
+
 def detector(rng):
 	return "  <Detector>\n    <Range>%s</Range>\n  </Detector>\n" % rng
 
@@ -197,6 +212,8 @@ UNIT = {
 	# Tirânidas: Genestealers e Raveners se escondem; os Guerreiros sinápticos farejam.
 	"tyranids": {
 		"genestealer": [INFILTRATE], "ravener": [INFILTRATE], "warrior": [detector(40)], "hero_prime": [detector(40)],
+		"lictor": [INFILTRATE, detector(40)], "carnifex": [trample(True)], "hero_swarmlord": [detector(50)],
+		"spore_mine": [SPORE_BURST],
 	},
 }
 

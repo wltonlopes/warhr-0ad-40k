@@ -305,7 +305,7 @@
 			"squad": "units/tyranids/squad_raveners"
 		},
 		"lictor": {
-			"template": "units/tyranids/genestealer",
+			"template": "units/tyranids/lictor",
 			"count": 1
 		},
 		"zoanthropes": {
@@ -324,19 +324,19 @@
 			"squad": "units/tyranids/squad_warriors"
 		},
 		"carnifex": {
-			"template": "units/tyranids/hero_prime",
+			"template": "units/tyranids/carnifex",
 			"count": 1
 		},
 		"haruspex": {
-			"template": "units/tyranids/hero_prime",
+			"template": "units/tyranids/carnifex",
 			"count": 1
 		},
 		"mawloc": {
-			"template": "units/tyranids/hero_prime",
+			"template": "units/tyranids/carnifex",
 			"count": 1
 		},
 		"tervigon": {
-			"template": "units/tyranids/hero_prime",
+			"template": "units/tyranids/carnifex",
 			"count": 1
 		},
 		"cultists": {
@@ -1587,7 +1587,7 @@
 		"tyranids": {
 			"race": "tyranids",
 			"civ": "tyranids",
-			"general": "units/tyranids/hero_prime",
+			"general": "units/tyranids/hero_swarmlord",
 			"pod": "units/tyranids/hormagaunt"
 		},
 		"chaos": {

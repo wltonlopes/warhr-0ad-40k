@@ -30,7 +30,7 @@
     <Civ>tyranids</Civ>
     <GenericName>Agulha da Colmeia</GenericName>
     <SpecificName>Tirânidas</SpecificName>
-    <Tooltip>Agulha da Colmeia: o coração da colmeia. Faz brotar o Gaunt Operário, a Ninhada de Termagantes e o Primo Tirânida; pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
+    <Tooltip>Agulha da Colmeia: o coração da colmeia. Faz brotar o Gaunt Operário, a Ninhada de Termagantes, o Enxame de Rippers e o Primo Tirânida; pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
     <Icon>structures/tyranids/tyranids_hive_spire.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowHq</Classes>
     <Requirements disable=""/>
@@ -53,6 +53,7 @@
     <Entities datatype="tokens" replace="">
       units/tyranids/builder
       units/tyranids/squad_termagants
+      units/tyranids/squad_rippers
       units/tyranids/hero_prime
     </Entities>
   </Trainer>

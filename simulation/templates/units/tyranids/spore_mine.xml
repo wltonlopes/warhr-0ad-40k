@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Mina de Esporos: Bolsa flutuante de ácido: flutua até o inimigo e estoura, ferindo todos em volta (inclusive guarnições apertadas). -->
+<Entity parent="template_unit_champion_infantry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Estouro</AttackName>
+      <Damage>
+        <Hack>20</Hack>
+        <Pierce>20</Pierce>
+      </Damage>
+      <MaxRange>3.0</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+    </Melee>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>40</Max>
+  </Health>
+  <Identity>
+    <Civ>tyranids</Civ>
+    <GenericName>Mina de Esporos</GenericName>
+    <SpecificName>Tirânidas</SpecificName>
+    <Tooltip>Bolsa flutuante de ácido: flutua até o inimigo e estoura, ferindo todos em volta (inclusive guarnições apertadas).</Tooltip>
+    <Icon>units/tyranids/tyranid_spore_mine.png</Icon>
+    <Classes datatype="tokens">SporeMine</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>2</Hack>
+        <Pierce>3</Pierce>
+        <Crush>1</Crush>
+        <Fire>1</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/vespid/select.xml</select>
+      <order_walk>voice/w40k/vespid/walk.xml</order_walk>
+      <order_garrison>voice/w40k/vespid/walk.xml</order_garrison>
+      <order_attack>voice/w40k/vespid/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/vespid/attack.xml</order_attack_move>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>6.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="1.8" depth="1.8"/>
+    <Height>3.5</Height>
+  </Footprint>
+  <DeathDamage>
+    <Shape>Circular</Shape>
+    <Range>6</Range>
+    <FriendlyFire>false</FriendlyFire>
+    <Damage>
+      <Hack>25</Hack>
+      <Pierce>35</Pierce>
+      <Poison>20</Poison>
+    </Damage>
+  </DeathDamage>
+  <Veterancy/>
+  <VisualActor>
+    <Actor>units/tyranids/spore_mine.xml</Actor>
+  </VisualActor>
+</Entity>
