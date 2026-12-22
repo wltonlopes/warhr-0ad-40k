@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (de_ravager). -->
+<skeletons>
+  <standard_skeleton title="de_ravager" id="de_ravager">
+    <bone name="de_ravager_root">
+      <bone name="de_ravager_body">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="de_ravager" target="de_ravager">
+    <identifier>
+      <root>de_ravager_root</root>
+    </identifier>
+    <bone name="de_ravager_root">
+      <target>de_ravager_root</target>
+      <bone name="de_ravager_body">
+        <target>de_ravager_body</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

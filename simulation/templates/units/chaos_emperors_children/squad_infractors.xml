@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Infractors -->
+<Entity parent="dow_squad|units/chaos_emperors_children/infractor">
+  <Cost>
+    <Population>7</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>360</requisition>
+      <energy>90</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/chaos_emperors_children/member_infractor:5</MemberTemplates>
+    <InitialMembers>2</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/chaos_emperors_children/member_infractor</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Infractors</GenericName>
+    <SpecificName>Emperor's Children</SpecificName>
+    <Tooltip>Duelistas velozes com espada e pistola bolt: atiram correndo até o corpo a corpo. Começa com 3, cresce até 6: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/chaos/ec_infractor_t.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <BattalionTactics>
+    <Upgrades datatype="tokens">cs_champion cs_bolters cs_chain_axes cs_icon</Upgrades>
+  </BattalionTactics>
+</Entity>

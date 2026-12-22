@@ -249,6 +249,7 @@ BIG_FOOTPRINT = {"krootox": (6.0, 8.5, 7.6), "knarloc": (4.5, 11.0, 6.0), "senti
 	"tyranids:carnifex": (8.0, 7.5, 8.6), "tyranids:swarmlord": (7.0, 6.5, 10.5)}
 # Bestas e máquinas das Legiões do Caos (tools/dow/legion_units.py).
 BIG_FOOTPRINT.update(F.LEGION_UNITS.FOOTPRINT)
+BIG_FOOTPRINT.update(F.DRUKHARI_VEHICLES.FOOTPRINT)
 CREATURES |= F.LEGION_UNITS.ORGANIC
 
 
@@ -1317,6 +1318,7 @@ def main():
 	F.CHAPTERS.assets(write)
 	# Legiões do Caos: o mesmo (tools/dow/legions.py).
 	F.LEGIONS.assets(write)
+	F.DRUKHARI_VEHICLES.assets(write)
 	# Badab: Astral Claws, Guarda Secessionista e Red Corsairs (tools/dow/badab.py).
 	F.BADAB.assets(write)
 	# Vraks: a Milícia Renegada (tools/dow/vraks.py).

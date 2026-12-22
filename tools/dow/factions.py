@@ -1144,6 +1144,10 @@ import legions as LEGIONS  # noqa: E402
 import legion_units as LEGION_UNITS  # noqa: E402
 LEGION_UNITS.setup(_sys.modules[__name__])
 LEGIONS.derive(FACTIONS, VOICES, ORDER)
+# Veículos antigravitacionais dos Dark Eldar (tools/dow/drukhari_vehicles.py).
+import drukhari_vehicles as DRUKHARI_VEHICLES  # noqa: E402
+DRUKHARI_VEHICLES.setup(_sys.modules[__name__])
+DRUKHARI_VEHICLES.apply(FACTIONS["dark_eldar"])
 # Badab: facção própria do Tirano (tools/dow/badab.py), sobre as tabelas dos Space Marines.
 import badab as BADAB  # noqa: E402
 BADAB.derive(FACTIONS, VOICES, ORDER)

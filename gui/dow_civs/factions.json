@@ -1009,6 +1009,16 @@
 				"kind": "Veículo"
 			},
 			{
+				"name": "Raider",
+				"icon": "units/dark_eldar/de_raider.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Ravager",
+				"icon": "units/dark_eldar/de_ravager.png",
+				"kind": "Veículo"
+			},
+			{
 				"name": "Arconte",
 				"icon": "units/dark_eldar/dark_eldar_archon_t.png",
 				"kind": "Herói"
@@ -1472,11 +1482,11 @@
 		"squads": [
 			"Bando de Cultistas",
 			"Milícia Caótica",
-			"Fuzileiros do Caos",
-			"Berserkers de Khorne",
+			"Tormentors",
 			"Possuídos",
-			"Horrores Rosados",
-			"Obliteradores"
+			"Obliteradores",
+			"Infractors",
+			"Flawless Blades"
 		],
 		"parent": "chaos",
 		"chapter": "Emperor's Children",
@@ -1496,13 +1506,8 @@
 				"kind": "Esquadrão"
 			},
 			{
-				"name": "Fuzileiros do Caos",
-				"icon": "w40k/chaos/r0c1.png",
-				"kind": "Esquadrão"
-			},
-			{
-				"name": "Berserkers de Khorne",
-				"icon": "w40k/khorne/r0c1.png",
+				"name": "Tormentors",
+				"icon": "units/chaos/ec_tormentor_t.png",
 				"kind": "Esquadrão"
 			},
 			{
@@ -1511,13 +1516,18 @@
 				"kind": "Esquadrão"
 			},
 			{
-				"name": "Horrores Rosados",
-				"icon": "units/chaos/chaos_horror_t.png",
+				"name": "Obliteradores",
+				"icon": "units/chaos/chaos_obliterator_t.png",
 				"kind": "Esquadrão"
 			},
 			{
-				"name": "Obliteradores",
-				"icon": "units/chaos/chaos_obliterator_t.png",
+				"name": "Infractors",
+				"icon": "units/chaos/ec_infractor_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Flawless Blades",
+				"icon": "units/chaos/ec_flawless_blade_t.png",
 				"kind": "Esquadrão"
 			},
 			{

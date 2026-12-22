@@ -43,10 +43,10 @@
       units/chaos_emperors_children/squad_cultists
       units/chaos_emperors_children/squad_militia
       units/chaos_emperors_children/squad_marines
-      units/chaos_emperors_children/squad_berserkers
       units/chaos_emperors_children/squad_possessed
-      units/chaos_emperors_children/squad_horrors
       units/chaos_emperors_children/squad_obliterators
+      units/chaos_emperors_children/squad_infractors
+      units/chaos_emperors_children/squad_flawless_blades
       units/chaos_emperors_children/hero_sorcerer
     </Entities>
   </Trainer>

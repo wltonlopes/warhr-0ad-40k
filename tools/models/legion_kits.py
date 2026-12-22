@@ -39,6 +39,11 @@ KITS = {
 	"warhammer_character_models(1).glb": ["wb_dark_commune", "wb_cultist", "wb_gal_vorbak", "wb_possessed", "wb_dark_apostle"],
 	"armor_set.glb": ["ts_sekhetar", "ts_mutalith", "ts_infernal_master"],
 	"egyptian_armor.glb": ["ts_exalted_sorcerer", "ts_scarab_occult", "ts_rubric"],
+	# Emperor's Children (2026-12-22, segundo lote)
+	"filhosdoimperador.glb": ["ec_flawless_blade", "ec_infractor", "ec_tormentor", "ec_noise_marine"],
+	# Veículos dos Dark Eldar (mesmo formato; tools/fps/rig/rig_creature.py de_*)
+	"dark_eldar_raider.glb": ["de_raider"],
+	"space_fighter.glb": ["de_ravager", "de_raven"],
 }
 
 COMPONENT = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}

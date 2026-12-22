@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Fuzileiro do Caos -->
+<!-- Tormentor -->
 <Entity parent="template_unit_champion_infantry_archer">
   <Attack replace="">
     <Ranged>
@@ -50,9 +50,9 @@
   </Health>
   <Identity>
     <Civ>chaos_emperors_children</Civ>
-    <GenericName>Fuzileiro do Caos</GenericName>
+    <GenericName>Tormentor</GenericName>
     <SpecificName>Emperor's Children</SpecificName>
-    <Icon>w40k/chaos/r0c1.png</Icon>
+    <Icon>units/chaos/ec_tormentor_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>
@@ -86,6 +86,6 @@
   </Vision>
   <Veterancy/>
   <VisualActor>
-    <Actor>units/legions/emperors_children/chaos_marine.xml</Actor>
+    <Actor>units/legions/emperors_children/tormentor.xml</Actor>
   </VisualActor>
 </Entity>

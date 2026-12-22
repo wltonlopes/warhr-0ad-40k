@@ -19,10 +19,13 @@ tools/fps/rig/rig_creature.py, retratos por tools/models/render_icons.py):
                      Mutalith Vortex Beast.
 
 Saem as esquadras dos deuses rivais (RIVALS): Berserkers de Khorne da Death
-Guard e dos Thousand Sons, Horrores de Tzeentch da Death Guard e dos World Eaters.
+Guard, dos Thousand Sons e dos Emperor's Children, Horrores de Tzeentch da Death
+Guard, dos World Eaters e dos Emperor's Children.
 
-Emperor's Children e a Legião Negra ainda não têm modelos próprios (atlas
-sem malha): ficam com as unidades de hoje.
+  Emperor's Children Tormentors no lugar dos fuzileiros, o Noise Marine com o
+                     Blastmaster (modelo próprio), Infractors e Flawless Blades.
+
+A Legião Negra é a civ "chaos" (a base): fica com as unidades de sempre.
 
 Os actors ficam em art/actors/units/legions/<legião>/ (gravados por assets(),
 chamado por legions.assets); as variantes biped/<estilo>/ viram as da malha
@@ -43,7 +46,9 @@ SKEL = "skeletal/chaos/"
 # Peças do mesmo kit com o mesmo atlas: uma textura só (a da primeira peça).
 SHARED_TEXTURE = {"ts_exalted_sorcerer_t": "ts_rubric_t", "ts_scarab_occult_t": "ts_rubric_t", "dg_poxwalker_t": "dg_plague_marine_t",
 	"wb_cultist_t": "wb_dark_apostle_t", "wb_dark_commune_t": "wb_dark_apostle_t", "ts_mutalith": "ts_infernal_master_t",
-	"ts_sekhetar_t": "ts_infernal_master_t", "we_eightbound_t": "we_berzerker_t", "we_jakhal_t": "we_berzerker_t"}
+	"ts_sekhetar_t": "ts_infernal_master_t", "we_eightbound_t": "we_berzerker_t", "we_jakhal_t": "we_berzerker_t",
+	"ec_tormentor_t": "ec_noise_marine_t", "ec_infractor_t": "ec_noise_marine_t", "ec_flawless_blade_t": "ec_noise_marine_t",
+	"de_raven": "de_ravager"}
 ACTORS = "units/legions/%s/%s.xml"
 WEAPONS = "props/units/weapons/"
 
@@ -68,14 +73,14 @@ def _biped(mesh, style, props, note, melee_rifle=False):
 		ready, extra)
 
 
-def _creature(mesh, note, walk_speed=8, run_speed=11, melee=True, shoot=None, death_fx="particle/destruction_dust_small.xml"):
+def _creature(mesh, note, walk_speed=8, run_speed=11, melee=True, shoot=None, death_fx="particle/destruction_dust_small.xml", skel=SKEL):
 	"""Actor de criatura/máquina de tools/fps/rig/rig_creature.py (animações próprias)."""
 	anim = "creature/%s/" % mesh
 	out = ('<?xml version="1.0" encoding="utf-8"?>\n<!-- %s (tools/dow/legion_units.py; malha de tools/fps/rig/rig_creature.py %s). -->\n'
 		'<actor version="1">\n\t<castshadow/>\n\t<group>\n\t\t<variant frequency="1" name="Base">\n\t\t\t<mesh>%s%s.dae</mesh>\n'
 		'\t\t\t<textures>\n\t\t\t\t<texture file="%s%s.png" name="baseTex"/>\n\t\t\t</textures>\n\t\t</variant>\n\t</group>\n\t<group>\n'
 		'\t\t<variant frequency="1" name="Idle">\n\t\t\t<animations>\n\t\t\t\t<animation file="%sidle.dae" name="Idle" speed="100"/>\n'
-		'\t\t\t</animations>\n\t\t</variant>\n') % (note, mesh, SKEL, mesh, SKEL, SHARED_TEXTURE.get(mesh, mesh), anim)
+		'\t\t\t</animations>\n\t\t</variant>\n') % (note, mesh, skel, mesh, skel, SHARED_TEXTURE.get(mesh, mesh), anim)
 	out += ('\t\t<variant name="Walk">\n\t\t\t<animations>\n\t\t\t\t<animation file="%swalk.dae" name="Walk" speed="%d"/>\n\t\t\t</animations>\n\t\t</variant>\n'
 		'\t\t<variant name="Run">\n\t\t\t<animations>\n\t\t\t\t<animation file="%swalk.dae" name="Run" speed="%d"/>\n\t\t\t</animations>\n\t\t</variant>\n') % (
 		anim, walk_speed, anim, run_speed)
@@ -133,6 +138,14 @@ ACTOR_TEXT = {
 		"sekhetar": _biped("ts_sekhetar_t", "assault_rifle", BOLTER, "Autômato Sekhetar: bolter inferno", True),
 		"scarab_occult": _biped("ts_scarab_occult_t", "assault_rifle", BOLTER, "Exterminador Scarab Occult: bolter combinado inferno", True),
 		"mutalith": _creature("ts_mutalith", "Mutalith Vortex Beast", walk_speed=8, run_speed=11, shoot="shoot"),
+	},
+	"emperors_children": {
+		"tormentor": _biped("ec_tormentor_t", "assault_rifle", BOLTER, "Tormentor dos Emperor's Children: bolter", True),
+		"noise_marine": _biped("ec_noise_marine_t", "assault_rifle", LAUNCHER, "Noise Marine: o Blastmaster sônico", True),
+		"infractor": _biped("ec_infractor_t", "axe_pistol", [("tripo_imperial_power_sword", "weapon_R"), ("tripo_marines_bolt_pistol", "weapon_L")],
+			"Infractor: espada de duelo e pistola bolt"),
+		"flawless_blade": _biped("ec_flawless_blade_t", "axe_pistol", [("tripo_eldar_power_sword", "weapon_R")],
+			"Flawless Blade: o sabre dos duelistas perfeitos"),
 	},
 }
 
@@ -252,7 +265,27 @@ def _thousand_sons(f):
 	f["vehicles"]["mutalith"] = H.V("mutalith", (420, 320), tier=3, pop=6)
 
 
-APPLY = dict(death_guard=_death_guard, world_eaters=_world_eaters, word_bearers=_word_bearers, thousand_sons=_thousand_sons)
+def _emperors_children(f):
+	U, M, R, S = H.U, H.M, H.R, H.S
+	u = f["units"]
+	u["chaos_marine"].update(name="Tormentor", model=actor("emperors_children", "tormentor"), portrait=portrait("ec_tormentor_t"))
+	# O Havoc já virou Noise Marine com o Blastmaster na doutrina (legions._emperors_children).
+	u["havoc"].update(model=actor("emperors_children", "noise_marine"), portrait=portrait("ec_noise_marine_t"))
+	f["squads"]["squad_marines"]["name"] = "Tormentors"
+	u["infractor"] = U("Infractor", actor("emperors_children", "infractor"), portrait("ec_infractor_t"), 460, H.A_MARINE, 12.5,
+		R("Pistola bolt", 35, 1000, ammo="bolt", snd="bolt", Pierce=14, Crush=4), M("Espada de duelo", 700, Hack=40, Pierce=10),
+		desc="Duelista veloz dos Filhos do Imperador: atira correndo e chega na espada.", charge=(1000, 8))
+	u["flawless_blade"] = U("Flawless Blade", actor("emperors_children", "flawless_blade"), portrait("ec_flawless_blade_t"), 900, H.A_TERM, 12.0, None,
+		M("Sabre perfeito", 600, splash=(3, {"Hack": 15}), Hack=55, Pierce=15),
+		desc="A elite de Fulgrim: duelistas que buscam a perfeição em cada golpe, rápidos e letais.")
+	f["squads"]["squad_infractors"] = S("Infractors", "Duelistas velozes com espada e pistola bolt: atiram correndo até o corpo a corpo.",
+		[("infractor", 6)], 3, (360, 90), (80, 20), tier=2)
+	f["squads"]["squad_flawless_blades"] = S("Flawless Blades", "A elite de Fulgrim: três duelistas perfeitos com sabres.",
+		[("flawless_blade", 3)], 2, (520, 240), (200, 90), tier=3, time=35)
+
+
+APPLY = dict(death_guard=_death_guard, world_eaters=_world_eaters, word_bearers=_word_bearers, thousand_sons=_thousand_sons,
+	emperors_children=_emperors_children)
 # Bestas e máquinas novas: anel de seleção do tamanho do modelo (gen_dow.BIG_FOOTPRINT).
 FOOTPRINT = {"invocatus": (5.0, 9.0, 9.0), "mutalith": (7.0, 9.0, 7.8), "plagueburst_crawler": (9.0, 11.0, 8.6), "bloat_drone": (6.0, 5.0, 9.0)}
 # Orgânicas (sem conserto de veículo): gen_dow.CREATURES.
@@ -262,7 +295,7 @@ ORGANIC = {"mutalith"}
 # Esquadras dos deuses rivais que saem da Legião (Berserkers de Khorne,
 # Horrores de Tzeentch); os Word Bearers, do Caos Indiviso, ficam com tudo.
 RIVALS = {"death_guard": ["squad_berserkers", "squad_horrors"], "world_eaters": ["squad_horrors"],
-	"thousand_sons": ["squad_berserkers"]}
+	"thousand_sons": ["squad_berserkers"], "emperors_children": ["squad_berserkers", "squad_horrors"]}
 
 
 def apply(lg, f):

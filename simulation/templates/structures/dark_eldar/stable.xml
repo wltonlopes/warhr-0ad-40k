@@ -30,7 +30,7 @@
     <Civ>dark_eldar</Civ>
     <GenericName>Forja Sombria</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
-    <Tooltip>Forja Sombria: os guindastes de Commorragh montam as feras e máquinas de guerra; treina a Warp Beast.</Tooltip>
+    <Tooltip>Forja Sombria: os guindastes de Commorragh montam as feras e máquinas de guerra: Raider (transporte), Warp Beast, Ravager e a nave Raven.</Tooltip>
     <Icon>structures/dark_eldar/dark_eldar_dark_foundry.png</Icon>
     <Classes datatype="tokens">DowSummoned DowStable</Classes>
     <Requirements disable=""/>
@@ -46,6 +46,9 @@
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/dark_eldar/warp_beast
+      units/dark_eldar/raider
+      units/dark_eldar/ravager
+      units/dark_eldar/raven
     </Entities>
   </Trainer>
   <Population>

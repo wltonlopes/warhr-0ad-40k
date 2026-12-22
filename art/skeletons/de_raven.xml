@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (de_raven). -->
+<skeletons>
+  <standard_skeleton title="de_raven" id="de_raven">
+    <bone name="de_raven_root">
+      <bone name="de_raven_body">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="de_raven" target="de_raven">
+    <identifier>
+      <root>de_raven_root</root>
+    </identifier>
+    <bone name="de_raven_root">
+      <target>de_raven_root</target>
+      <bone name="de_raven_body">
+        <target>de_raven_body</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

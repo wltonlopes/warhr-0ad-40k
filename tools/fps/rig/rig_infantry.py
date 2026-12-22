@@ -288,6 +288,12 @@ INFANTRY["ts_scarab_occult_t"] = _legion("ts_scarab_occult", 1.7, 0.88)
 INFANTRY["ts_exalted_sorcerer_t"] = _legion("ts_exalted_sorcerer", 1.55, 0.85, split_legs=0)
 INFANTRY["ts_infernal_master_t"] = _legion("ts_infernal_master", 1.55, 0.9, split_legs=0)
 INFANTRY["ts_sekhetar_t"] = _legion("ts_sekhetar", 1.35, 0.95)
+# Emperor's Children: Noise Marine (elmo de chifres-alto-falantes), Tormentor,
+# Infractor e Flawless Blade (crista e tabardo).
+INFANTRY["ec_noise_marine_t"] = _legion("ec_noise_marine", 1.55, 0.92)
+INFANTRY["ec_tormentor_t"] = _legion("ec_tormentor", 1.5, 0.93)
+INFANTRY["ec_infractor_t"] = _legion("ec_infractor", 1.5, 0.93)
+INFANTRY["ec_flawless_blade_t"] = _legion("ec_flawless_blade", 1.55, 0.88, split_legs=0)
 # Fuzileiro Espacial (Ultramarine, pose T, tabardo na frente): o novo
 # soldado dos Astartes. ~2,7 m: 1,5 vez o guarda.
 INFANTRY["marines_marine_t"] = dict(_TPOSE, civ="marines",

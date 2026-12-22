@@ -60,7 +60,7 @@
     <Civ>chaos_emperors_children</Civ>
     <GenericName>Noise Marine</GenericName>
     <SpecificName>Emperor's Children</SpecificName>
-    <Icon>w40k/chaos/r0c2.png</Icon>
+    <Icon>units/chaos/ec_noise_marine_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>
@@ -94,6 +94,6 @@
   </Vision>
   <Veterancy/>
   <VisualActor>
-    <Actor>units/legions/emperors_children/havoc.xml</Actor>
+    <Actor>units/legions/emperors_children/noise_marine.xml</Actor>
   </VisualActor>
 </Entity>

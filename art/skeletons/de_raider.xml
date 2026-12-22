@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (de_raider). -->
+<skeletons>
+  <standard_skeleton title="de_raider" id="de_raider">
+    <bone name="de_raider_root">
+      <bone name="de_raider_body">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="de_raider" target="de_raider">
+    <identifier>
+      <root>de_raider_root</root>
+    </identifier>
+    <bone name="de_raider_root">
+      <target>de_raider_root</target>
+      <bone name="de_raider_body">
+        <target>de_raider_body</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

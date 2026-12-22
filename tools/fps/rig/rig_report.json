@@ -383,6 +383,70 @@
 		"tris": 4997,
 		"tris_original": 13394
 	},
+	"ec_flawless_blade_t": {
+		"max": [
+			3.753,
+			1.106,
+			6.781
+		],
+		"mesh": "skeletal/chaos/ec_flawless_blade_t.dae",
+		"min": [
+			-3.753,
+			-1.079,
+			0.0
+		],
+		"texture": "skeletal/chaos/ec_noise_marine_t.png",
+		"tris": 5000,
+		"tris_original": 12630
+	},
+	"ec_infractor_t": {
+		"max": [
+			4.164,
+			1.692,
+			6.209
+		],
+		"mesh": "skeletal/chaos/ec_infractor_t.dae",
+		"min": [
+			-4.164,
+			-1.157,
+			0.0
+		],
+		"texture": "skeletal/chaos/ec_noise_marine_t.png",
+		"tris": 5000,
+		"tris_original": 9498
+	},
+	"ec_noise_marine_t": {
+		"max": [
+			4.193,
+			1.648,
+			6.486
+		],
+		"mesh": "skeletal/chaos/ec_noise_marine_t.dae",
+		"min": [
+			-4.193,
+			-1.397,
+			0.0
+		],
+		"texture": "skeletal/chaos/ec_noise_marine_t.png",
+		"tris": 4990,
+		"tris_original": 17436
+	},
+	"ec_tormentor_t": {
+		"max": [
+			4.021,
+			1.707,
+			6.209
+		],
+		"mesh": "skeletal/chaos/ec_tormentor_t.dae",
+		"min": [
+			-4.021,
+			-1.201,
+			0.0
+		],
+		"texture": "skeletal/chaos/ec_noise_marine_t.png",
+		"tris": 5000,
+		"tris_original": 10382
+	},
 	"eldar_aspect_warrior": {
 		"max": [
 			1.344,

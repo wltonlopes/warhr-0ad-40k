@@ -1200,6 +1200,20 @@ CREATURES["dg_crawler"] = dict(_legion_src("dg_crawler"), civ="chaos", tris=7000
 	anims=_crawler_anims())
 
 
+# Veículos antigravitacionais dos Dark Eldar (2026-12-22): Raider (transporte
+# com a tripulação a bordo), Ravager (plataforma de lanças escuras) e a nave
+# Raven. Flutuam (lift), inclinam ao andar; frente em -Y como os outros.
+def _skiff(piece, length, lift, lean, bob, tris):
+	return dict(_legion_src(piece), civ="dark_eldar", length=length, lift=lift, tris=tris,
+		bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.3), (0.5, 0.5, 0.7))],
+		parts=[], anims=_hover_anims(lean=lean, bob=bob))
+
+
+CREATURES["de_raider"] = _skiff("de_raider", 14.0, 2.5, 5, 0.2, 7000)
+CREATURES["de_ravager"] = _skiff("de_ravager", 14.0, 2.5, 5, 0.2, 7000)
+CREATURES["de_raven"] = _skiff("de_raven", 15.0, 9.0, 10, 0.4, 6000)
+
+
 def main():
 	for name, cfg in CREATURES.items():
 		if ONLY and name not in ONLY:

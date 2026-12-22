@@ -697,6 +697,24 @@
 				"Category": "armor",
 				"Cost": 253,
 				"Max": 4
+			},
+			{
+				"Template": "units/dark_eldar/raider",
+				"Category": "armor",
+				"Cost": 200,
+				"Max": 4
+			},
+			{
+				"Template": "units/dark_eldar/ravager",
+				"Category": "armor",
+				"Cost": 240,
+				"Max": 4
+			},
+			{
+				"Template": "units/dark_eldar/raven",
+				"Category": "armor",
+				"Cost": 260,
+				"Max": 4
 			}
 		],
 		"chaos": [
@@ -1021,27 +1039,27 @@
 				"Max": 8
 			},
 			{
-				"Template": "units/chaos_emperors_children/squad_berserkers",
-				"Category": "infantry",
-				"Cost": 186,
-				"Max": 8
-			},
-			{
 				"Template": "units/chaos_emperors_children/squad_possessed",
 				"Category": "infantry",
 				"Cost": 200,
 				"Max": 8
 			},
 			{
-				"Template": "units/chaos_emperors_children/squad_horrors",
-				"Category": "infantry",
-				"Cost": 140,
-				"Max": 8
-			},
-			{
 				"Template": "units/chaos_emperors_children/squad_obliterators",
 				"Category": "infantry",
 				"Cost": 266,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_emperors_children/squad_infractors",
+				"Category": "infantry",
+				"Cost": 180,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_emperors_children/squad_flawless_blades",
+				"Category": "infantry",
+				"Cost": 233,
 				"Max": 8
 			},
 			{
