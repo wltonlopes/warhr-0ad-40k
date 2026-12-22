@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Seeker de Slaanesh: Daemonette montada na Seeker, a besta mais rápida do Caos: caça os atiradores e os que fogem. -->
+<Entity parent="template_unit_champion_cavalry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Garras e língua</AttackName>
+      <Damage>
+        <Hack>30</Hack>
+        <Pierce>8</Pierce>
+      </Damage>
+      <MaxRange>5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>800</RepeatTime>
+    </Melee>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>380</Max>
+    <RegenRate>1</RegenRate>
+  </Health>
+  <Identity>
+    <Civ>chaos_emperors_children</Civ>
+    <GenericName>Seeker de Slaanesh</GenericName>
+    <SpecificName>Emperor's Children</SpecificName>
+    <Tooltip>Daemonette montada na Seeker, a besta mais rápida do Caos: caça os atiradores e os que fogem.</Tooltip>
+    <Icon>units/chaos/ec_seeker.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>3</Hack>
+        <Pierce>4</Pierce>
+        <Crush>2</Crush>
+        <Fire>2</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/daemon/select.xml</select>
+      <order_walk>voice/w40k/daemon/walk.xml</order_walk>
+      <order_garrison>voice/w40k/daemon/walk.xml</order_garrison>
+      <order_attack>voice/w40k/daemon/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/daemon/attack.xml</order_attack_move>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>21.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="3.5" depth="7.0"/>
+    <Height>6.8</Height>
+  </Footprint>
+  <Veterancy/>
+  <VisualActor>
+    <Actor>units/legions/emperors_children/seeker.xml</Actor>
+  </VisualActor>
+</Entity>

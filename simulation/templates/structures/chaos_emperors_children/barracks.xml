@@ -47,6 +47,8 @@
       units/chaos_emperors_children/squad_obliterators
       units/chaos_emperors_children/squad_infractors
       units/chaos_emperors_children/squad_flawless_blades
+      units/chaos_emperors_children/squad_daemonettes
+      units/chaos_emperors_children/squad_seekers
       units/chaos_emperors_children/hero_sorcerer
     </Entities>
   </Trainer>

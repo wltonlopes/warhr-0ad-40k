@@ -383,6 +383,22 @@
 		"tris": 4997,
 		"tris_original": 13394
 	},
+	"ec_daemonette_t": {
+		"max": [
+			1.655,
+			0.938,
+			5.031
+		],
+		"mesh": "skeletal/chaos/ec_daemonette_t.dae",
+		"min": [
+			-1.655,
+			-0.532,
+			0.0
+		],
+		"texture": "skeletal/chaos/ec_daemonette_t.png",
+		"tris": 5000,
+		"tris_original": 50000
+	},
 	"ec_flawless_blade_t": {
 		"max": [
 			3.753,

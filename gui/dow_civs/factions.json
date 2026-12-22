@@ -1492,7 +1492,9 @@
 			"Possuídos",
 			"Obliteradores",
 			"Infractors",
-			"Flawless Blades"
+			"Flawless Blades",
+			"Daemonettes",
+			"Seekers de Slaanesh"
 		],
 		"parent": "chaos",
 		"chapter": "Emperor's Children",
@@ -1534,6 +1536,16 @@
 			{
 				"name": "Flawless Blades",
 				"icon": "units/chaos/ec_flawless_blade_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Daemonettes",
+				"icon": "units/chaos/ec_daemonette_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Seekers de Slaanesh",
+				"icon": "units/chaos/ec_seeker.png",
 				"kind": "Esquadrão"
 			},
 			{

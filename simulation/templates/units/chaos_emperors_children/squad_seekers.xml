@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Seekers de Slaanesh -->
+<Entity parent="dow_squad|units/chaos_emperors_children/seeker">
+  <Cost>
+    <Population>6</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>340</requisition>
+      <energy>100</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>7.0</Spacing>
+    <MemberTemplates>units/chaos_emperors_children/member_seeker:4</MemberTemplates>
+    <InitialMembers>2</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/chaos_emperors_children/member_seeker</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Seekers de Slaanesh</GenericName>
+    <SpecificName>Emperor's Children</SpecificName>
+    <Tooltip>Daemonettes montadas nas Seekers: cavalaria demoníaca veloz. Cresce até cinco. Começa com 3, cresce até 5: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/chaos/ec_seeker.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <BattalionTactics>
+    <Upgrades datatype="tokens">cs_champion cs_bolters cs_chain_axes cs_icon</Upgrades>
+  </BattalionTactics>
+</Entity>

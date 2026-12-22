@@ -1,10 +1,8 @@
-"""Reaver Jetbike e Talos dos Dark Eldar (tools/dow/drukhari_vehicles.py):
-modelados aqui, sem arquivo de origem, pelo atlas "Atlas Ortofráfico das
-Unidades Drukhari" (vistas de frente, lado e costas).
+"""Talos dos Dark Eldar (tools/dow/drukhari_vehicles.py): modelado aqui, sem
+arquivo de origem, pelo atlas "Atlas Ortofráfico das Unidades Drukhari"
+(vistas de frente, lado e costas). A Reaver Jetbike usa o jetbike.glb do
+usuário (tools/models/legion_kits.py).
 
-  - de_reaver: moto a jato de casco roxo e bico de lâmina, lâminas de osso
-    curvas por baixo e nas asas, turbina com o brilho ciano atrás e o piloto
-    de elmo com crista, deitado sobre o guidão.
   - de_talos: a Máquina de Dor do Hemónculo: carapaça roxa com espinhos de
     osso, braços de carne com as garras de foice, pernas curtas e grossas,
     máscara de osso na frente e os frascos de veneno verde nas costas.
@@ -151,57 +149,6 @@ def ring(rx, rz, cz, n=10, cx=0.0, keel=1.0):
 	return pts
 
 
-# ------------------------------------------------------------ Reaver Jetbike
-def reaver():
-	k = Kit()
-	# Casco: bico de lâmina na frente (-Y), turbina atrás (+Y).
-	k.loft_y([(-1.75, ring(0.02, 0.02, 0.62)), (-1.35, ring(0.10, 0.07, 0.62, keel=1.6)),
-		(-0.7, ring(0.24, 0.15, 0.66, keel=1.8)), (0.0, ring(0.30, 0.20, 0.70, keel=1.8)),
-		(0.6, ring(0.28, 0.21, 0.72, keel=1.5)), (1.0, ring(0.23, 0.21, 0.72))], "purple")
-	k.loft_y([(-1.1, ring(0.05, 0.05, 0.80)), (-0.75, ring(0.16, 0.08, 0.84)), (-0.45, ring(0.12, 0.05, 0.88))], "purple_light")
-	# Turbina e o brilho ciano.
-	k.limb((0, 0.95, 0.72), (0, 1.45, 0.72), 0.24, 0.2, "steel", seg=12)
-	k.limb((0, 1.45, 0.72), (0, 1.5, 0.72), 0.17, 0.15, "cyan", seg=12)
-	k.limb((0, 1.0, 0.72), (0, 1.12, 0.72), 0.27, 0.27, "brass", seg=12)
-	# Quilha de osso: a grande lâmina curva debaixo do casco, ponta para a frente.
-	k.plate([(-1.55, 0.25), (-1.1, 0.45), (-0.2, 0.55), (0.7, 0.55), (0.9, 0.42), (0.2, 0.36), (-0.6, 0.28), (-1.2, 0.18)],
-		0.05, "bone", axis="x")
-	# Leme: barbatana alta atrás, de roxo, com a borda de osso.
-	k.plate([(0.55, 0.9), (1.5, 1.45), (1.65, 1.5), (1.3, 1.05), (1.1, 0.85)], 0.05, "purple_dark", axis="x")
-	k.plate([(1.5, 1.45), (1.9, 1.62), (1.65, 1.5)], 0.06, "bone", axis="x")
-
-	def side(s):
-		# Asas-lâmina laterais, curvas para trás, e a lâmina de baixo (bladevane).
-		k.plate([(0.25 * s, -0.3), (0.95 * s, 0.35), (1.15 * s, 0.85), (0.85 * s, 0.45), (0.25 * s, 0.25)], 0.04, "bone", axis="z", at=0.66)
-		k.plate([(0.24 * s, -0.25), (0.6 * s, 0.1), (0.24 * s, 0.15)], 0.05, "purple_dark", axis="z", at=0.69)
-		k.chain([(0.22 * s, -0.55, 0.55), (0.38 * s, -0.8, 0.32), (0.42 * s, -1.25, 0.22), (0.38 * s, -1.6, 0.3)],
-			[0.06, 0.05, 0.035, 0.005], "bone", seg=5)
-		k.chain([(0.2 * s, 0.6, 0.6), (0.36 * s, 0.85, 0.42), (0.45 * s, 1.35, 0.35), (0.48 * s, 1.7, 0.48)],
-			[0.05, 0.045, 0.03, 0.005], "bone_dark", seg=5)
-		# Guidão e estribo.
-		k.limb((0.08 * s, -0.55, 0.9), (0.3 * s, -0.5, 0.95), 0.025, 0.025, "steel", seg=5)
-		k.limb((0.22 * s, 0.1, 0.62), (0.34 * s, 0.35, 0.62), 0.04, 0.04, "steel", seg=5)
-		# Piloto: braço ao guidão, coxa e canela dobradas no estribo.
-		k.limb((0.2 * s, -0.05, 1.27), (0.27 * s, -0.3, 1.08), 0.065, 0.055, "purple_dark")
-		k.limb((0.27 * s, -0.3, 1.08), (0.28 * s, -0.5, 0.96), 0.05, 0.045, "black")
-		k.ellipsoid((0.28 * s, -0.53, 0.95), (0.05, 0.05, 0.045), "black", seg=6, rings=5)
-		k.ellipsoid((0.2 * s, -0.02, 1.3), (0.1, 0.11, 0.08), "purple_light", seg=8, rings=6)
-		k.limb((0.14 * s, 0.35, 0.98), (0.28 * s, 0.05, 0.86), 0.085, 0.07, "purple_dark")
-		k.limb((0.28 * s, 0.05, 0.86), (0.31 * s, 0.38, 0.66), 0.065, 0.05, "black")
-		k.ellipsoid((0.31 * s, 0.43, 0.64), (0.05, 0.1, 0.04), "black", seg=6, rings=5)
-		# Lâminas do ombro (as ombreiras pontudas).
-		k.chain([(0.22 * s, 0.05, 1.36), (0.3 * s, 0.15, 1.48), (0.34 * s, 0.3, 1.56)], [0.035, 0.02, 0.003], "bone", seg=4)
-
-	k.mirror(side)
-	# Tronco deitado para a frente, cintura e elmo com a crista.
-	k.ellipsoid((0, 0.12, 1.18), (0.19, 0.3, 0.17), "purple_dark", rot=(28, 0, 0))
-	k.ellipsoid((0, 0.32, 1.0), (0.17, 0.14, 0.12), "black")
-	k.ellipsoid((0, -0.22, 1.36), (0.1, 0.13, 0.12), "purple", seg=10, rings=7)
-	k.ellipsoid((0, -0.32, 1.33), (0.07, 0.05, 0.06), "skin", seg=8, rings=6)
-	k.plate([(-0.25, 1.42), (0.05, 1.62), (0.3, 1.6), (0.0, 1.47)], 0.03, "bone", axis="x")
-	return k
-
-
 # ------------------------------------------------------------------- Talos
 def talos():
 	k = Kit()
@@ -321,7 +268,7 @@ def write_obj(k, path):
 
 def main():
 	work = sys.argv[sys.argv.index("--") + 1]
-	for name, build in (("de_reaver", reaver), ("de_talos", talos)):
+	for name, build in (("de_talos", talos),):
 		folder = os.path.join(work, "dl_legion", name)
 		os.makedirs(folder, exist_ok=True)
 		palette_png(os.path.join(folder, name + "_basecolor.png"))

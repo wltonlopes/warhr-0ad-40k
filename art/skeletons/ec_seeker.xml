@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (ec_seeker). -->
+<skeletons>
+  <standard_skeleton title="ec_seeker" id="ec_seeker">
+    <bone name="ec_seeker_root">
+      <bone name="ec_seeker_body">
+        <bone name="ec_seeker_head">
+        </bone>
+        <bone name="ec_seeker_rider">
+        </bone>
+        <bone name="ec_seeker_tail">
+        </bone>
+        <bone name="ec_seeker_leg_FR">
+        </bone>
+        <bone name="ec_seeker_leg_BR">
+        </bone>
+        <bone name="ec_seeker_leg_FL">
+        </bone>
+        <bone name="ec_seeker_leg_BL">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="ec_seeker" target="ec_seeker">
+    <identifier>
+      <root>ec_seeker_root</root>
+    </identifier>
+    <bone name="ec_seeker_root">
+      <target>ec_seeker_root</target>
+      <bone name="ec_seeker_body">
+        <target>ec_seeker_body</target>
+        <bone name="ec_seeker_head">
+          <target>ec_seeker_head</target>
+        </bone>
+        <bone name="ec_seeker_rider">
+          <target>ec_seeker_rider</target>
+        </bone>
+        <bone name="ec_seeker_tail">
+          <target>ec_seeker_tail</target>
+        </bone>
+        <bone name="ec_seeker_leg_FR">
+          <target>ec_seeker_leg_FR</target>
+        </bone>
+        <bone name="ec_seeker_leg_BR">
+          <target>ec_seeker_leg_BR</target>
+        </bone>
+        <bone name="ec_seeker_leg_FL">
+          <target>ec_seeker_leg_FL</target>
+        </bone>
+        <bone name="ec_seeker_leg_BL">
+          <target>ec_seeker_leg_BL</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

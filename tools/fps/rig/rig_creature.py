@@ -1214,14 +1214,15 @@ CREATURES["de_ravager"] = _skiff("de_ravager", 14.0, 2.5, 5, 0.2, 7000)
 CREATURES["de_raven"] = _skiff("de_raven", 15.0, 9.0, 10, 0.4, 6000)
 
 
-# Reaver Jetbike e Talos (modelados em tools/models/drukhari_engines.py, com
-# a textura de paleta .png em vez do .jpg dos kits).
+# Talos (modelado em tools/models/drukhari_engines.py, com a textura de
+# paleta .png em vez do .jpg dos kits).
 def _engine_src(piece):
 	return dict(src="dl_legion/%s/%s.obj" % (piece, piece), tex_file="dl_legion/%s/%s_basecolor.png" % (piece, piece))
 
 
-# Reaver: a moto a jato voa baixo, deita para a frente na corrida e passa
-# rasgando com as lâminas (avança e balança de lado).
+# Reaver Jetbike (jetbike.glb, com o piloto): voa baixo, deita para a frente
+# na corrida e passa rasgando com as lâminas (avança e balança de lado).
+# Escala: o piloto sentado (~0,85 da altura do GLB) no tamanho de um Eldar.
 def _reaver_anims():
 	anims = _hover_anims(lean=12, bob=0.08)
 	anims["walk"]["frames"] = 24
@@ -1232,9 +1233,42 @@ def _reaver_anims():
 	return anims
 
 
-CREATURES["de_reaver"] = dict(_engine_src("de_reaver"), civ="dark_eldar", length=6.0, lift=1.2, tris=4000,
+CREATURES["de_reaver"] = dict(_legion_src("de_reaver"), civ="dark_eldar", length=6.7, lift=0.8, tris=6000,
 	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.3), (0.5, 0.5, 0.7))],
 	parts=[], anims=_reaver_anims())
+
+
+# Seeker de Slaanesh (Emperor's Children, seekers.glb): a montaria esguia de
+# língua comprida corre nas quatro patas com a Daemonette em cima, que golpeia
+# com as garras. Caixa: patas da frente em y 0..0,33, as de trás em 0,55..1,
+# todas abaixo de z 0,42; cabeça baixa na frente; a cavaleira acima de 0,62.
+SEEKER_LEGS = [("leg_FR", 0.0), ("leg_BL", 0.0), ("leg_FL", 0.5), ("leg_BR", 0.5)]
+_SK = []
+for side, x0, x1, xh in (("R", 0.0, 0.5, 0.3), ("L", 0.5, 1.0, 0.7)):
+	for row, y0, y1, yc in (("F", 0.0, 0.33, 0.2), ("B", 0.55, 1.0, 0.72)):
+		_SK.append(("leg_%s%s" % (row, side), "body", (xh, yc, 0.45), (xh, yc, 0.0), (x0, y0, 0.0), (x1, y1, 0.42)))
+
+
+def _seeker_anims():
+	walk = _xgait(SEEKER_LEGS, 30, 0.35, 18, bob=0.15, extra=[("head", "rot", "x", 6, 0.1, "sin2"), ("rider", "rot", "x", 5, 0.6, "sin2"),
+		("tail", "rot", "z", 14, 0.0, "sin")])
+	idle = {"frames": 80, "loop": True, "keys": [("body", "move", "z", 0.04, 0.0, "sin"), ("head", "rot", "z", 10, 0.0, "sin"),
+		("tail", "rot", "z", 12, 0.3, "sin"), ("rider", "rot", "z", 5, 0.5, "sin")]}
+	attack = {"frames": 22, "loop": False, "keys": [("head", "rot", "x", -20, 0.0, "pulse"), ("body", "move", "y", -0.5, 0.0, "pulse"),
+		("rider", "rot", "x", -15, 0.1, "pulse"), ("rider", "rot", "z", 20, 0.15, "pulse")]}
+	death = {"frames": 45, "loop": False, "keys": [("body", "rot", "y", 80, 0.0, "ramp"), ("body", "move", "z", 0.4, 0.0, "pulse"),
+		("rider", "rot", "y", 30, 0.0, "ramp"), ("head", "rot", "x", 25, 0.0, "ramp")] + [(b, "rot", "x", 25, 0.0, "ramp") for b, _ in SEEKER_LEGS]}
+	return {"idle": idle, "walk": walk, "attack": attack, "death": death}
+
+
+CREATURES["ec_seeker"] = dict(_legion_src("ec_seeker"), civ="chaos", tris=6000, height=6.8, move_scale=2.0, blend=0.06,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.6, 0.45), (0.5, 0.3, 0.5)),
+		("head", "body", (0.5, 0.22, 0.5), (0.5, 0.0, 0.45)), ("rider", "body", (0.5, 0.5, 0.62), (0.5, 0.5, 1.0)),
+		("tail", "body", (0.5, 0.88, 0.45), (0.5, 1.0, 0.3))]
+		+ [(n, p, h, t) for n, p, h, t, _, _ in _SK],
+	parts=[((0.38, 0.88, 0.2), (0.62, 1.0, 0.7), "tail"), ((0.0, 0.3, 0.62), (1.0, 0.75, 1.0), "rider"),
+		((0.2, 0.0, 0.42), (0.8, 0.22, 0.65), "head")] + [(a, b, n) for n, _, _, _, a, b in _SK],
+	anims=_seeker_anims())
 
 
 # Talos: a Máquina de Dor anda pesada nas duas pernas curtas, balança as

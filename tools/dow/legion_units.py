@@ -146,6 +146,9 @@ ACTOR_TEXT = {
 			"Infractor: espada de duelo e pistola bolt"),
 		"flawless_blade": _biped("ec_flawless_blade_t", "axe_pistol", [("tripo_eldar_power_sword", "weapon_R")],
 			"Flawless Blade: o sabre dos duelistas perfeitos"),
+		"daemonette": _biped("ec_daemonette_t", "brute", [], "Daemonette de Slaanesh: as garras de caranguejo"),
+		"seeker": _creature("ec_seeker", "Seeker de Slaanesh: a montaria de língua comprida com a Daemonette", walk_speed=16, run_speed=22,
+			death_fx="particle/destruction_dust_small.xml"),
 	},
 }
 
@@ -282,12 +285,25 @@ def _emperors_children(f):
 		[("infractor", 6)], 3, (360, 90), (80, 20), tier=2)
 	f["squads"]["squad_flawless_blades"] = S("Flawless Blades", "A elite de Fulgrim: três duelistas perfeitos com sabres.",
 		[("flawless_blade", 3)], 2, (520, 240), (200, 90), tier=3, time=35)
+	# Demônios de Slaanesh (no lugar dos Horrores de Tzeentch e dos Berserkers de Khorne).
+	u["daemonette"] = U("Daemonette", actor("emperors_children", "daemonette"), portrait("ec_daemonette_t"), 240, H.A_LIGHT, 13.5, None,
+		M("Garras de Slaanesh", 600, Hack=24, Pierce=6), regen=1,
+		desc="Demônio de Slaanesh: rápida e graciosa, corta com as garras de caranguejo antes que o inimigo reaja.")
+	u["seeker"] = U("Seeker de Slaanesh", actor("emperors_children", "seeker"), portrait("ec_seeker"), 380, H.A_LIGHT, 21.0, None,
+		M("Garras e língua", 800, rng=5, Hack=30, Pierce=8), kind="cavalry", regen=1,
+		desc="Daemonette montada na Seeker, a besta mais rápida do Caos: caça os atiradores e os que fogem.")
+	f["squads"]["squad_daemonettes"] = S("Daemonettes", "Demônios de Slaanesh: as garras mais rápidas do Caos. Cresce até oito.",
+		[("daemonette", 8)], 4, (260, 80), (32, 10), tier=1)
+	f["squads"]["squad_seekers"] = S("Seekers de Slaanesh", "Daemonettes montadas nas Seekers: cavalaria demoníaca veloz. Cresce até cinco.",
+		[("seeker", 5)], 3, (340, 100), (85, 25), tier=2)
 
 
 APPLY = dict(death_guard=_death_guard, world_eaters=_world_eaters, word_bearers=_word_bearers, thousand_sons=_thousand_sons,
 	emperors_children=_emperors_children)
 # Bestas e máquinas novas: anel de seleção do tamanho do modelo (gen_dow.BIG_FOOTPRINT).
-FOOTPRINT = {"invocatus": (5.0, 9.0, 9.0), "mutalith": (7.0, 9.0, 7.8), "plagueburst_crawler": (9.0, 11.0, 8.6), "bloat_drone": (6.0, 5.0, 9.0)}
+FOOTPRINT = {"seeker": (3.5, 7.0, 6.8), "invocatus": (5.0, 9.0, 9.0), "mutalith": (7.0, 9.0, 7.8), "plagueburst_crawler": (9.0, 11.0, 8.6), "bloat_drone": (6.0, 5.0, 9.0)}
+# Vozes próprias (tools/audio/gen_voices.py) por cima das da Legião Negra.
+VOICES = {"emperors_children": {"daemonette": "daemon", "seeker": "daemon"}}
 # Orgânicas (sem conserto de veículo): gen_dow.CREATURES.
 ORGANIC = {"mutalith"}
 

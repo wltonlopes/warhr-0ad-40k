@@ -238,7 +238,7 @@ def derive(FACTIONS, VOICES, ORDER):
 		UNITS.apply(lg, f)
 		DOCTRINE[lg](f)
 		FACTIONS[civ] = f
-		VOICES[civ] = dict(VOICES[BASE])
+		VOICES[civ] = dict(VOICES[BASE], **UNITS.VOICES.get(lg, {}))
 		ORDER.insert(at + i, civ)
 
 

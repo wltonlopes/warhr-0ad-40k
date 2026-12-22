@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/brute/relax.xml, malha ec_daemonette_t): não edite à mão. -->
+<variant name="relax">
+  <animations>
+    <animation file="biped/rt/ec_daemonette_t/citizen/idle_relax_m_a.dae" name="Idle" id="idle1" speed="80" />
+    <animation file="biped/rt/ec_daemonette_t/citizen/idle_relax_m_d.dae" name="Idle" id="idle2" speed="80" />
+    <animation file="biped/rt/ec_daemonette_t/citizen/idle_relax_m_e.dae" name="Idle" id="idle3" speed="80" />
+    <animation file="biped/rt/ec_daemonette_t/citizen/walk_relax_m_aggresive.dae" name="Walk" id="walk4" speed="30" />
+    <animation file="biped/rt/ec_daemonette_t/citizen/walk_relax_m_aggresive.dae" name="Walk" id="walk5" speed="31" />
+    <animation file="biped/rt/ec_daemonette_t/citizen/run.dae" name="Run" id="run6" speed="5" />
+    <animation file="biped/rt/ec_daemonette_t/citizen/run.dae" name="Run" id="run7" speed="6" />
+    <animation event="0.5" file="biped/rt/ec_daemonette_t/infantry/knife/attack_melee_knife_a.dae" name="attack_melee" id="attack1" speed="100" />
+    <animation event="0.5" file="biped/rt/ec_daemonette_t/infantry/knife/attack_melee_knife_b.dae" name="attack_melee" id="attack2" speed="100" />
+    <animation event="0.5" file="biped/rt/ec_daemonette_t/infantry/knife/attack_melee_knife_c.dae" name="attack_melee" id="attack3" speed="100" />
+    <animation file="biped/rt/ec_daemonette_t/infantry/promotion.dae" name="promotion" speed="80" />
+  </animations>
+</variant>

@@ -1075,6 +1075,18 @@
 				"Max": 8
 			},
 			{
+				"Template": "units/chaos_emperors_children/squad_daemonettes",
+				"Category": "infantry",
+				"Cost": 146,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_emperors_children/squad_seekers",
+				"Category": "infantry",
+				"Cost": 173,
+				"Max": 8
+			},
+			{
 				"Template": "units/chaos_emperors_children/chaos_rhino",
 				"Category": "armor",
 				"Cost": 186,

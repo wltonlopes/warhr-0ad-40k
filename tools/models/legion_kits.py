@@ -41,9 +41,14 @@ KITS = {
 	"egyptian_armor.glb": ["ts_exalted_sorcerer", "ts_scarab_occult", "ts_rubric"],
 	# Emperor's Children (2026-12-22, segundo lote)
 	"filhosdoimperador.glb": ["ec_flawless_blade", "ec_infractor", "ec_tormentor", "ec_noise_marine"],
+	# Demônios de Slaanesh dos Emperor's Children: Daemonette (bípede) e a
+	# Seeker (a montaria com a Daemonette em cima; rig_creature.py).
+	"demonete_female_demon.glb": ["ec_daemonette"],
+	"seekers.glb": ["ec_seeker"],
 	# Veículos dos Dark Eldar (mesmo formato; tools/fps/rig/rig_creature.py de_*)
 	"dark_eldar_raider.glb": ["de_raider"],
 	"space_fighter.glb": ["de_ravager", "de_raven"],
+	"jetbike.glb": ["de_reaver"],
 }
 
 COMPONENT = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
@@ -157,9 +162,12 @@ def split(pos, uv, tris, img, out, names, gap=GAP):
 def main():
 	out = os.path.join(sys.argv[1], "dl_legion")
 	for glb, names in KITS.items():
-		print(glb)
 		# Na raiz do mod (onde o usuário deixou) ou em refs/legions/ (pacotes de origem, fora do Git).
-		path = next(p for p in (os.path.join(MOD, glb), os.path.join(MOD, "refs", "legions", glb)) if os.path.isfile(p))
+		path = next((p for p in (os.path.join(MOD, glb), os.path.join(MOD, "refs", "legions", glb)) if os.path.isfile(p)), None)
+		if not path:
+			print(glb, "(não está na raiz nem em refs/legions/: as peças já separadas ficam)")
+			continue
+		print(glb)
 		split(*read_glb(path), out, names)
 
 
