@@ -1141,6 +1141,9 @@ CHAPTERS.derive(FACTIONS, VOICES, ORDER)
 # Legião Negra (a civ "chaos").
 import legions as LEGIONS  # noqa: E402
 LEGIONS.derive(FACTIONS, VOICES, ORDER)
+# Badab: facção própria do Tirano (tools/dow/badab.py), sobre as tabelas dos Space Marines.
+import badab as BADAB  # noqa: E402
+BADAB.derive(FACTIONS, VOICES, ORDER)
 SUBFACTIONS = {CHAPTERS.BASE: CHAPTERS, LEGIONS.BASE: LEGIONS}
 
 

@@ -504,8 +504,11 @@ def faction_data(civ):
 	"""Regras globais da civ: as da família (capítulos e Legiões herdam), com o
 	Favor das Legiões do Caos ajustado (tools/dow/legions.py): o deus patrono
 	abençoa primeiro e mais cedo; favor_rate acelera o favor."""
-	data = FACTION.get(F.base(civ))
 	f = F.FACTIONS[civ]
+	if civ == F.BADAB.CIV:
+		# Badab: a Queda (Red Corsairs), o Favor do Caos Indiviso e os rituais.
+		return F.BADAB.faction_data(FACTION["chaos"]["Favor"])
+	data = FACTION.get(F.base(civ))
 	if not data or "Favor" not in data or not (f.get("god") or f.get("favor_rate", 1.0) != 1.0):
 		return data
 	data = json.loads(json.dumps(data))

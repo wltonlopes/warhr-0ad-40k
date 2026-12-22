@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Ogryn (de units/imperial/ogryn.xml) -->
+<!-- Badab: Astral Claws e Guarda Secessionista (tools/dow/badab.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/imperial_ogryn/assault_rifle/relax_1.xml">
+			<mesh>skeletal/imperial/imperial_ogryn.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_imperial_ripper_gun.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="badab/imperial_ogryn.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/imperial_ogryn/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/imperial_ogryn/assault_rifle/attack_melee_rifleman.xml"/>
+		<variant file="biped/rt/imperial_ogryn/attack_capture.xml"/>
+		<variant file="biped/rt/imperial_ogryn/build.xml"/>
+		<variant file="biped/rt/imperial_ogryn/death_infantry.xml"/>
+		<variant file="biped/rt/imperial_ogryn/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

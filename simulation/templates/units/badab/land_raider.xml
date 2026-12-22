@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Land Raider: O tanque mais pesado do Capítulo: canhões laser gêmeos e uma blindagem quase impenetrável. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Canhões laser gêmeos</AttackName>
+      <Damage>
+        <Pierce>75</Pierce>
+        <Crush>62</Crush>
+      </Damage>
+      <MaxRange>95</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>2200</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/las_bolt_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/las_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>340</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>3</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Crush>25</Crush>
+        </Damage>
+        <Knockback>
+          <Distance>3.9</Distance>
+          <Chance>45</Chance>
+        </Knockback>
+      </Splash>
+      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>8</Population>
+    <BuildTime>55</BuildTime>
+    <Resources replace="">
+      <requisition>640</requisition>
+      <energy>480</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>5460</Max>
+  </Health>
+  <Identity>
+    <Civ>badab</Civ>
+    <GenericName>Land Raider</GenericName>
+    <SpecificName>Badab</SpecificName>
+    <Tooltip>O tanque mais pesado do Capítulo: canhões laser gêmeos e uma blindagem quase impenetrável.</Tooltip>
+    <Icon>units/marines/land_raider.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Tank BadabFall_land_raider</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>36</Hack>
+        <Pierce>36</Pierce>
+        <Crush>18</Crush>
+        <Fire>18</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/marine/select.xml</select>
+      <order_walk>voice/w40k/marine/walk.xml</order_walk>
+      <order_garrison>voice/w40k/marine/walk.xml</order_garrison>
+      <order_attack>voice/w40k/marine/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/marine/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/railgun.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>8.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
+  <TrackMarks>
+    <Template>special/tracks/track_tracked</Template>
+    <Offset>5.04</Offset>
+    <Spacing>2.6</Spacing>
+    <Lifetime>10</Lifetime>
+  </TrackMarks>
+  <Trample>
+    <Radius>5.0</Radius>
+    <FrontOnly>true</FrontOnly>
+    <MinSpeedRatio>0.75</MinSpeedRatio>
+    <Interval>300</Interval>
+    <Cooldown>1500</Cooldown>
+    <Damage>
+      <Hack>15</Hack>
+      <Crush>35</Crush>
+    </Damage>
+    <Classes datatype="tokens">Infantry</Classes>
+    <RestrictedClasses datatype="tokens">Structure Vehicle Aircraft</RestrictedClasses>
+    <Knockback>5</Knockback>
+  </Trample>
+  <Veterancy/>
+  <Decay>
+    <SinkingAnim>false</SinkingAnim>
+    <DelayTime>1.5</DelayTime>
+    <SinkRate>0.4</SinkRate>
+    <SinkAccel>1.2</SinkAccel>
+  </Decay>
+  <VisualActor>
+    <Actor>vehicle/badab/land_raider.xml</Actor>
+  </VisualActor>
+</Entity>

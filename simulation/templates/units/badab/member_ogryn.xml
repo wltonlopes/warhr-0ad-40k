@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reforço de esquadrão: Ogryn do Tirano (comprado com o esquadrão selecionado). -->
+<Entity parent="dow_member|units/badab/ogryn">
+  <Cost>
+    <Population>0</Population>
+    <BuildTime>8</BuildTime>
+    <Resources replace="">
+      <requisition>110</requisition>
+      <energy>25</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <GenericName>Ogryn do Tirano</GenericName>
+    <Tooltip>Reforço: mais um soldado para o esquadrão selecionado.</Tooltip>
+    <SelectionGroupName>units/badab/squad_tyrant_ogryns</SelectionGroupName>
+  </Identity>
+</Entity>

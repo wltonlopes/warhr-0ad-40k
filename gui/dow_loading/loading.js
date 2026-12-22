@@ -38,11 +38,11 @@ function playerCiv(data)
 	return undefined;
 }
 
-/** Capítulo dos Space Marines ou Legião do Caos (tools/dow/chapters.py, legions.py): nome e emblema dele, arte e frases da facção-mãe. */
+/** Capítulo dos Space Marines, Legião do Caos (tools/dow/chapters.py, legions.py) ou Badab (badab.py): nome e emblema dele, arte e frases da facção-mãe. */
 function chapterOf(civ)
 {
 	const factions = Engine.ReadJSONFile("gui/dow_civs/factions.json") || [];
-	return factions.find(f => f.civ == civ && f.parent);
+	return factions.find(f => f.civ == civ && (f.parent || f.artParent));
 }
 
 function showArt(civ)
@@ -50,11 +50,12 @@ function showArt(civ)
 	const chapter = chapterOf(civ);
 	if (chapter)
 	{
-		showArt(chapter.parent);
+		// Facção própria sobre a arte de outra (Badab, tools/dow/badab.py): artParent.
+		showArt(chapter.parent || chapter.artParent);
 		if (g_Loading.hasArt)
 		{
 			Engine.GetGUIObjectByName("artEmblem").sprite = "stretched:dow/atlas/banner_" + civ + ".png";
-			Engine.GetGUIObjectByName("artFaction").caption = chapter.family + ": " + chapter.chapter;
+			Engine.GetGUIObjectByName("artFaction").caption = chapter.parent ? chapter.family + ": " + chapter.chapter : chapter.name;
 		}
 		return;
 	}

@@ -13,6 +13,14 @@
  *   Slaanesh).
  * - Protocolos de Reanimação (Necrons): soldados mortos têm chance de se
  *   levantar de novo no mesmo lugar, voltando ao esquadrão se houver vaga.
+ * - A Queda (Badab, tools/dow/badab.py): ao pesquisar a tecnologia "Tech"
+ *   (o Nível 3), os grupos de modificadores são aplicados para sempre: o
+ *   actor de cada tipo de Astartes passa a ser o dos Red Corsairs
+ *   (VisualActor/Actor) e eles ganham dano. As entidades não são trocadas.
+ * - Favor com "RequiresTech": só acumula depois dessa tecnologia.
+ * - Rituais (Badab): cada prédio das classes "Classes" soma
+ *   "PointsPerBuilding" de favor por atualização e mostra o vórtice do Caos
+ *   ("Effect") enquanto o favor está ativo.
  *
  * Os textos já estão em português (translateMessage false).
  */
@@ -30,8 +38,12 @@ FactionMechanics.prototype.Init = function()
 	this.elapsed = 0;
 	// Ímpeto por jogador: { value, level, lastKills, lastKillTime }
 	this.momentum = {};
-	// Favor por jogador: { value, blessings, lastKills }
+	// Favor por jogador: { value, blessings, lastKills, ritual }
 	this.favor = {};
+	// A Queda por jogador: { done }
+	this.fall = {};
+	// Vórtices dos rituais: { prédio: efeito }
+	this.ritualFx = {};
 	// Reanimações pendentes: { time, template, owner, x, z, angle, leader, health }
 	this.reanimations = [];
 	// Contadores por jogador (testes e interface): { reanimated, looted }.
@@ -50,6 +62,8 @@ FactionMechanics.prototype.GetStats = function(playerID)
 	return Object.assign({
 		"momentum": this.GetMomentum(playerID),
 		"favor": this.GetFavor(playerID),
+		"fallen": !!this.fall[playerID]?.done,
+		"rituals": Object.keys(this.ritualFx).filter(ent => QueryOwnerInterface(+ent, IID_Player)?.GetPlayerID() == playerID).length,
 		"pendingReanimations": this.reanimations.filter(r => r.owner == playerID).length
 	}, this.stats[playerID] || {});
 };
@@ -122,7 +136,9 @@ FactionMechanics.prototype.Initialise = function()
 		if (data.Momentum)
 			this.momentum[playerID] = { "value": 0, "level": 0, "lastKills": this.GetKills(playerID), "lastKillTime": 0 };
 		if (data.Favor)
-			this.favor[playerID] = { "value": 0, "blessings": 0, "lastKills": this.GetKills(playerID) };
+			this.favor[playerID] = { "value": 0, "blessings": 0, "lastKills": this.GetKills(playerID), "ritual": 0 };
+		if (data.Fall)
+			this.fall[playerID] = { "done": false };
 	}
 };
 
@@ -140,8 +156,82 @@ FactionMechanics.prototype.OnUpdate = function(msg)
 
 	for (const playerID in this.momentum)
 		this.UpdateMomentum(+playerID);
+	for (const playerID in this.fall)
+		this.UpdateFall(+playerID);
 	for (const playerID in this.favor)
 		this.UpdateFavor(+playerID);
+	this.UpdateRitualEffects();
+};
+
+FactionMechanics.prototype.HasTech = function(playerID, tech)
+{
+	const cmpTechnologyManager = QueryPlayerIDInterface(playerID, IID_TechnologyManager);
+	return !!cmpTechnologyManager && (cmpTechnologyManager.IsTechnologyResearched(tech) ||
+		cmpTechnologyManager.IsTechnologyResearched(tech + "_generic"));
+};
+
+// ------------------------------------------------ A Queda (Badab)
+
+FactionMechanics.prototype.UpdateFall = function(playerID)
+{
+	const state = this.fall[playerID];
+	const config = this.GetData(playerID)?.Fall;
+	if (!state || state.done || !config || !this.HasTech(playerID, config.Tech))
+		return;
+	state.done = true;
+	this.ApplyModifiers("faction_fall", playerID, config.Groups);
+	this.Notify(playerID, config.Message);
+};
+
+// ------------------------------------------------ Rituais (Badab)
+
+/** Prédios prontos do jogador que fazem os rituais. */
+FactionMechanics.prototype.GetRitualBuildings = function(playerID, config)
+{
+	const cmpRangeManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager);
+	return cmpRangeManager.GetEntitiesByPlayer(playerID).filter(ent => {
+		if (Engine.QueryInterface(ent, IID_Foundation))
+			return false;
+		const cmpIdentity = Engine.QueryInterface(ent, IID_Identity);
+		return cmpIdentity && config.Classes.some(cls => cmpIdentity.HasClass(cls));
+	});
+};
+
+/** Vórtice do Caos sobre cada prédio ritual dos jogadores com o favor ativo. */
+FactionMechanics.prototype.UpdateRitualEffects = function()
+{
+	const wanted = {};
+	for (const playerID in this.favor)
+	{
+		const data = this.GetData(+playerID);
+		if (!data?.Rituals?.Effect || !this.FavorActive(+playerID, data.Favor))
+			continue;
+		for (const ent of this.GetRitualBuildings(+playerID, data.Rituals))
+			wanted[ent] = data.Rituals.Effect;
+	}
+	for (const ent in this.ritualFx)
+		if (!wanted[ent])
+		{
+			Engine.DestroyEntity(this.ritualFx[ent]);
+			delete this.ritualFx[ent];
+		}
+	for (const ent in wanted)
+	{
+		if (this.ritualFx[ent])
+			continue;
+		const cmpPosition = Engine.QueryInterface(+ent, IID_Position);
+		if (!cmpPosition || !cmpPosition.IsInWorld())
+			continue;
+		const fx = Engine.AddEntity(wanted[ent]);
+		const pos = cmpPosition.GetPosition2D();
+		Engine.QueryInterface(fx, IID_Position)?.JumpTo(pos.x, pos.y);
+		this.ritualFx[ent] = fx;
+	}
+};
+
+FactionMechanics.prototype.FavorActive = function(playerID, config)
+{
+	return !!config && (!config.RequiresTech || this.HasTech(playerID, config.RequiresTech));
 };
 
 /** Valor (em recursos) de tudo que o jogador já destruiu do inimigo. */
@@ -226,8 +316,21 @@ FactionMechanics.prototype.UpdateFavor = function(playerID)
 		return;
 
 	const kills = this.GetKills(playerID);
+	if (!this.FavorActive(playerID, config))
+	{
+		// Antes da tecnologia (a Queda de Badab) os abates não contam.
+		state.lastKills = kills;
+		return;
+	}
 	state.value += Math.max(0, kills - state.lastKills) / config.ValuePerPoint;
 	state.lastKills = kills;
+	const rituals = this.GetData(playerID).Rituals;
+	if (rituals)
+	{
+		const points = this.GetRitualBuildings(playerID, rituals).length * rituals.PointsPerBuilding;
+		state.value += points;
+		state.ritual += points;
+	}
 
 	const blessings = config.Blessings;
 	if (state.blessings >= blessings.length)
@@ -246,7 +349,7 @@ FactionMechanics.prototype.UpdateFavor = function(playerID)
 FactionMechanics.prototype.GetFavor = function(playerID)
 {
 	const state = this.favor[playerID];
-	return state ? { "value": state.value, "blessings": state.blessings } : undefined;
+	return state ? { "value": state.value, "blessings": state.blessings, "ritual": state.ritual } : undefined;
 };
 
 // ------------------------------------------------ Mortes: saque e reanimação

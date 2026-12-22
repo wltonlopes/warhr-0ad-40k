@@ -1,0 +1,312 @@
+{
+	"Name": "Badab",
+	"Fall": {
+		"Tech": "phase_city",
+		"Groups": [
+			{
+				"affects": [
+					"BadabFall_tactical"
+				],
+				"modifications": [
+					{
+						"value": "VisualActor/Actor",
+						"replace": "units/badab/corsairs/chaos_marine.xml"
+					}
+				]
+			},
+			{
+				"affects": [
+					"BadabFall_tactical_missile"
+				],
+				"modifications": [
+					{
+						"value": "VisualActor/Actor",
+						"replace": "units/badab/corsairs/havoc.xml"
+					}
+				]
+			},
+			{
+				"affects": [
+					"BadabFall_tactical_flamer"
+				],
+				"modifications": [
+					{
+						"value": "VisualActor/Actor",
+						"replace": "units/badab/corsairs/flamer.xml"
+					}
+				]
+			},
+			{
+				"affects": [
+					"BadabFall_assault"
+				],
+				"modifications": [
+					{
+						"value": "VisualActor/Actor",
+						"replace": "units/badab/corsairs/assault.xml"
+					}
+				]
+			},
+			{
+				"affects": [
+					"BadabFall_techmarine"
+				],
+				"modifications": [
+					{
+						"value": "VisualActor/Actor",
+						"replace": "units/badab/corsairs/techmarine.xml"
+					}
+				]
+			},
+			{
+				"affects": [
+					"BadabFall_terminator"
+				],
+				"modifications": [
+					{
+						"value": "VisualActor/Actor",
+						"replace": "units/badab/corsairs/chaos_terminator.xml"
+					}
+				]
+			},
+			{
+				"affects": [
+					"BadabFall_captain"
+				],
+				"modifications": [
+					{
+						"value": "VisualActor/Actor",
+						"replace": "units/badab/corsairs/lord.xml"
+					}
+				]
+			},
+			{
+				"affects": [
+					"BadabFall_dreadnought"
+				],
+				"modifications": [
+					{
+						"value": "VisualActor/Actor",
+						"replace": "units/badab/corsairs/helbrute.xml"
+					}
+				]
+			},
+			{
+				"affects": [
+					"BadabFall_predator"
+				],
+				"modifications": [
+					{
+						"value": "VisualActor/Actor",
+						"replace": "vehicle/badab/corsairs/chaos_predator.xml"
+					}
+				]
+			},
+			{
+				"affects": [
+					"BadabFall_land_speeder"
+				],
+				"modifications": [
+					{
+						"value": "VisualActor/Actor",
+						"replace": "vehicle/badab/corsairs/land_speeder.xml"
+					}
+				]
+			},
+			{
+				"affects": [
+					"BadabFall_land_raider"
+				],
+				"modifications": [
+					{
+						"value": "VisualActor/Actor",
+						"replace": "vehicle/badab/corsairs/land_raider.xml"
+					}
+				]
+			},
+			{
+				"affects": [
+					"BadabFall_tactical",
+					"BadabFall_tactical_missile",
+					"BadabFall_tactical_flamer",
+					"BadabFall_assault",
+					"BadabFall_techmarine",
+					"BadabFall_terminator",
+					"BadabFall_captain",
+					"BadabFall_dreadnought",
+					"BadabFall_predator",
+					"BadabFall_land_speeder",
+					"BadabFall_land_raider"
+				],
+				"modifications": [
+					{
+						"value": "Attack/Melee/Damage/Hack",
+						"multiply": 1.15
+					},
+					{
+						"value": "Attack/Melee/Damage/Pierce",
+						"multiply": 1.15
+					},
+					{
+						"value": "Attack/Melee/Damage/Crush",
+						"multiply": 1.15
+					},
+					{
+						"value": "Attack/Melee/Damage/Fire",
+						"multiply": 1.15
+					},
+					{
+						"value": "Attack/Ranged/Damage/Hack",
+						"multiply": 1.15
+					},
+					{
+						"value": "Attack/Ranged/Damage/Pierce",
+						"multiply": 1.15
+					},
+					{
+						"value": "Attack/Ranged/Damage/Crush",
+						"multiply": 1.15
+					},
+					{
+						"value": "Attack/Ranged/Damage/Fire",
+						"multiply": 1.15
+					}
+				]
+			}
+		],
+		"Message": "A Queda de Badab! Os Astral Claws renegam o Imperador e renascem como Red Corsairs; Huron agora é Huron Blackheart. Os rituais do Caos Indiviso começam."
+	},
+	"Favor": {
+		"ValuePerPoint": 30,
+		"Threshold": 45,
+		"Growth": 0.8,
+		"Blessings": [
+			{
+				"God": "khorne",
+				"Message": "Caos Indiviso: Khorne está satisfeito! Sangue para o Deus do Sangue: +20% de dano corpo a corpo.",
+				"Groups": [
+					{
+						"affects": [
+							"Soldier",
+							"Hero",
+							"Vehicle"
+						],
+						"modifications": [
+							{
+								"value": "Attack/Melee/Damage/Hack",
+								"multiply": 1.2
+							},
+							{
+								"value": "Attack/Melee/Damage/Pierce",
+								"multiply": 1.2
+							},
+							{
+								"value": "Attack/Melee/Damage/Crush",
+								"multiply": 1.2
+							},
+							{
+								"value": "Attack/Melee/Damage/Fire",
+								"multiply": 1.2
+							}
+						]
+					}
+				]
+			},
+			{
+				"God": "nurgle",
+				"Message": "Caos Indiviso: Nurgle abençoa seus filhos: +15% de vida e regeneração.",
+				"Groups": [
+					{
+						"affects": [
+							"Soldier",
+							"Hero",
+							"Vehicle"
+						],
+						"modifications": [
+							{
+								"value": "Health/Max",
+								"multiply": 1.15
+							},
+							{
+								"value": "Health/RegenRate",
+								"add": 0.5
+							}
+						]
+					}
+				]
+			},
+			{
+				"God": "tzeentch",
+				"Message": "Caos Indiviso: Tzeentch tece o destino: +15% de dano à distância e +10% de visão.",
+				"Groups": [
+					{
+						"affects": [
+							"Soldier",
+							"Hero",
+							"Vehicle"
+						],
+						"modifications": [
+							{
+								"value": "Attack/Ranged/Damage/Hack",
+								"multiply": 1.15
+							},
+							{
+								"value": "Attack/Ranged/Damage/Pierce",
+								"multiply": 1.15
+							},
+							{
+								"value": "Attack/Ranged/Damage/Crush",
+								"multiply": 1.15
+							},
+							{
+								"value": "Attack/Ranged/Damage/Fire",
+								"multiply": 1.15
+							},
+							{
+								"value": "Vision/Range",
+								"multiply": 1.1
+							}
+						]
+					}
+				]
+			},
+			{
+				"God": "slaanesh",
+				"Message": "Caos Indiviso: Slaanesh sorri: +12% de velocidade e ataques 10% mais rápidos.",
+				"Groups": [
+					{
+						"affects": [
+							"Soldier",
+							"Hero",
+							"Vehicle"
+						],
+						"modifications": [
+							{
+								"value": "UnitMotion/WalkSpeed",
+								"multiply": 1.12
+							},
+							{
+								"value": "Attack/Melee/RepeatTime",
+								"multiply": 0.9
+							},
+							{
+								"value": "Attack/Ranged/RepeatTime",
+								"multiply": 0.9
+							}
+						]
+					}
+				]
+			}
+		],
+		"RequiresTech": "phase_city"
+	},
+	"Rituals": {
+		"Classes": [
+			"DowHq",
+			"DowArsenal",
+			"DowFortress"
+		],
+		"PointsPerBuilding": 0.5,
+		"Effect": "special/dow/summon_fx_chaos"
+	}
+}

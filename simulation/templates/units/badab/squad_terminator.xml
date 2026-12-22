@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Exterminadores -->
+<Entity parent="dow_squad|units/badab/terminator">
+  <Cost>
+    <Population>6</Population>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>820</requisition>
+      <energy>420</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>defense</Role>
+    <Columns>4</Columns>
+    <Spacing>3.0</Spacing>
+    <MemberTemplates>units/badab/member_terminator:4</MemberTemplates>
+    <InitialMembers>2</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/badab/member_terminator</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Exterminadores</GenericName>
+    <SpecificName>Badab</SpecificName>
+    <Tooltip>A Primeira Companhia em armadura tática dreadnought: quase indestrutíveis. Começa com 3, cresce até 5: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>w40k/imperium/terminator.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <BattalionTactics>
+    <Upgrades datatype="tokens">sm_veteran_sergeant sm_kraken sm_chainswords sm_auspex sm_purity_seals</Upgrades>
+    <CasualtyResolve>
+      <Morale>8</Morale>
+      <Armor>1</Armor>
+      <MaxStacks>4</MaxStacks>
+    </CasualtyResolve>
+  </BattalionTactics>
+</Entity>

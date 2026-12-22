@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Brutamontes Infernal (de units/marines/dreadnought.xml) -->
+<!-- Badab: Red Corsairs, depois da Queda (Nível 3) (tools/dow/badab.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/dreadnought/walker/relax.xml">
+			<mesh>skeletal/marines/dreadnought.dae</mesh>
+			<textures>
+				<texture file="badab/corsairs/chaos_helbrute.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/dreadnought/walker/ready.xml" name="ready"/>
+		<variant file="biped/rt/dreadnought/attack_capture.xml"/>
+		<variant file="biped/rt/dreadnought/walker/death.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

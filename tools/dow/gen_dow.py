@@ -264,7 +264,8 @@ def unit_template(civ, key, u, f, role="soldier"):
 		attack += CAPTURE
 	classes = u["classes"].split() if u.get("classes") else []
 	if kind in ("walker", "vehicle", "hover"):
-		classes = ["-Human", "-Organic", "Vehicle", "Mechanical", "Walker" if kind == "walker" else "Tank"]
+		# As classes próprias da unidade (BadabFall_..., tools/dow/badab.py) ficam.
+		classes = ["-Human", "-Organic", "Vehicle", "Mechanical", "Walker" if kind == "walker" else "Tank"] + classes
 	if civ in ("necron",):
 		classes.append("Necron")
 	agile = F.base(civ) in AGILE_FAMILIES
@@ -1259,6 +1260,10 @@ def grid_data():
 			"history": f["history"], "bonuses": [{"name": n, "desc": d} for n, d in f["bonuses"]],
 			"builder": f["units"][f["builder"]]["name"], "mode": f["mode"],
 			"squads": [s["name"] for s in f["squads"].values()]})
+		if f.get("art_parent"):
+			# Facção própria sobre as tabelas de outra (Badab, tools/dow/badab.py):
+			# a tela de carregamento usa a arte dela.
+			out[-1].update(artParent=f["art_parent"], leader=f.get("primarch"))
 		if f.get("chapter"):
 			# Capítulos dos Space Marines (tools/dow/chapters.py) e Legiões do Caos
 			# (tools/dow/legions.py): só a civ de origem aparece na grade; a
@@ -1300,6 +1305,8 @@ def main():
 	F.CHAPTERS.assets(write)
 	# Legiões do Caos: o mesmo (tools/dow/legions.py).
 	F.LEGIONS.assets(write)
+	# Badab: Astral Claws, Guarda Secessionista e Red Corsairs (tools/dow/badab.py).
+	F.BADAB.assets(write)
 	ritual_fx.summon_fx(write)
 	laser_fx.assets(write)
 	for civ in F.ORDER:

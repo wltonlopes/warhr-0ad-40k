@@ -770,116 +770,6 @@
 		"card": "dow/civs/card_marines_black_templars.png"
 	},
 	{
-		"civ": "marines_astral_claws",
-		"name": "Badab: Astral Claws",
-		"group": "Imperium",
-		"emblem": "dow/emblems/marines_astral_claws.png",
-		"history": "Os Astral Claws de Lufgt Huron, o Tirano de Badab: guardiões da Fenda de Maelstrom que se recusaram a pagar o dízimo genético e romperam com Terra. Astartes rebeldes à frente da Guarda Secessionista do Setor de Badab.",
-		"bonuses": [
-			{
-				"name": "A Legião do Tirano",
-				"desc": "A Capela-Quartel treina a Guarda Secessionista de Badab: pelotões baratos de até dez guardas, com lança-granadas, e os Ogryns no Nível 2."
-			},
-			{
-				"name": "Dízimo Retido",
-				"desc": "Sem pagar o dízimo a Terra, as esquadras táticas e de assalto custam 15% menos, e Huron, o Tirano, inspira os esquadrões como Capitão."
-			}
-		],
-		"builder": "Tecnomarine",
-		"mode": "orbital",
-		"squads": [
-			"Esquadra Tática",
-			"Esquadra de Assalto",
-			"Esquadra de Escoteiros",
-			"Exterminadores",
-			"Irmãs de Batalha",
-			"Serafins",
-			"Guarda Secessionista de Badab",
-			"Ogryns do Tirano"
-		],
-		"parent": "marines",
-		"chapter": "Badab: Astral Claws",
-		"primarch": "Lufgt Huron, o Tirano de Badab",
-		"family": "Space Marines",
-		"subLabel": "CAPÍTULO",
-		"leaderLabel": "Primarca",
-		"roster": [
-			{
-				"name": "Esquadra Tática",
-				"icon": "w40k/ultramarines/r0c0.png",
-				"kind": "Esquadrão"
-			},
-			{
-				"name": "Esquadra de Assalto",
-				"icon": "w40k/ultramarines/r0c1.png",
-				"kind": "Esquadrão"
-			},
-			{
-				"name": "Esquadra de Escoteiros",
-				"icon": "units/marines/marines_scout_t.png",
-				"kind": "Esquadrão"
-			},
-			{
-				"name": "Exterminadores",
-				"icon": "w40k/imperium/terminator.png",
-				"kind": "Esquadrão"
-			},
-			{
-				"name": "Irmãs de Batalha",
-				"icon": "units/marines/marines_sister_t.png",
-				"kind": "Esquadrão"
-			},
-			{
-				"name": "Serafins",
-				"icon": "units/marines/marines_seraphim_t.png",
-				"kind": "Esquadrão"
-			},
-			{
-				"name": "Guarda Secessionista de Badab",
-				"icon": "w40k/astra_inf/r0c0.png",
-				"kind": "Esquadrão"
-			},
-			{
-				"name": "Ogryns do Tirano",
-				"icon": "w40k/astra_inf/r3c0.png",
-				"kind": "Esquadrão"
-			},
-			{
-				"name": "Crânio Servidor",
-				"icon": "units/drones/servo_skull.png",
-				"kind": "Veículo"
-			},
-			{
-				"name": "Land Speeder",
-				"icon": "units/marines/land_speeder.png",
-				"kind": "Veículo"
-			},
-			{
-				"name": "Dreadnought",
-				"icon": "units/marines/marines_dreadnought_t.png",
-				"kind": "Veículo"
-			},
-			{
-				"name": "Lufgt Huron, o Tirano de Badab",
-				"icon": "w40k/ultramarines/r2c3.png",
-				"kind": "Herói"
-			},
-			{
-				"name": "Capelão",
-				"icon": "units/marines/marines_chaplain_t.png",
-				"kind": "Herói"
-			},
-			{
-				"name": "Bibliotecário",
-				"icon": "units/marines/marines_librarian_t.png",
-				"kind": "Herói"
-			}
-		],
-		"color": "219 231 255",
-		"hero": "dow/civs/hero_marines_astral_claws.png",
-		"card": "dow/civs/card_marines_astral_claws.png"
-	},
-	{
 		"civ": "orks",
 		"name": "Orks",
 		"group": "Xenos",
@@ -1762,6 +1652,116 @@
 		"color": "255 73 85",
 		"hero": "dow/civs/hero_chaos_word_bearers.png",
 		"card": "dow/civs/card_chaos_word_bearers.png"
+	},
+	{
+		"civ": "badab",
+		"name": "Badab",
+		"group": "Caos",
+		"emblem": "dow/emblems/badab.png",
+		"history": "Os Astral Claws de Lufgt Huron, o Tirano de Badab: guardiões da Fenda de Maelstrom que se recusaram a pagar o dízimo genético e romperam com Terra, à frente da Guarda Secessionista do setor. Derrotados na Guerra de Badab, fogem para o Maelstrom e renascem como os Red Corsairs, piratas a serviço do Caos Indiviso.",
+		"bonuses": [
+			{
+				"name": "A Legião do Tirano",
+				"desc": "A Capela-Quartel treina a Guarda Secessionista de Badab: pelotões baratos de até dez guardas, com lança-granadas, e os Ogryns no Nível 2."
+			},
+			{
+				"name": "Dízimo Retido",
+				"desc": "Sem pagar o dízimo a Terra, as esquadras táticas e de assalto custam 15% menos."
+			},
+			{
+				"name": "A Queda: Red Corsairs",
+				"desc": "No Nível 3 os Astral Claws viram Red Corsairs (+15% de dano) e Huron vira Huron Blackheart. Começa o Favor do Caos Indiviso: abates e os rituais da Fortaleza, do Relé Orbital e do Artefato Sagrado dão pontos, e cada limiar traz a bênção de um deus."
+			}
+		],
+		"builder": "Tecnomarine",
+		"mode": "orbital",
+		"squads": [
+			"Esquadra Tática",
+			"Esquadra de Assalto",
+			"Esquadra de Escoteiros",
+			"Exterminadores",
+			"Irmãs de Batalha",
+			"Serafins",
+			"Guarda Secessionista de Badab",
+			"Ogryns do Tirano"
+		],
+		"artParent": "marines",
+		"leader": "Lufgt Huron, o Tirano de Badab",
+		"roster": [
+			{
+				"name": "Esquadra Tática",
+				"icon": "w40k/ultramarines/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Esquadra de Assalto",
+				"icon": "w40k/ultramarines/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Esquadra de Escoteiros",
+				"icon": "units/marines/marines_scout_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Exterminadores",
+				"icon": "w40k/imperium/terminator.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Irmãs de Batalha",
+				"icon": "units/marines/marines_sister_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Serafins",
+				"icon": "units/marines/marines_seraphim_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Guarda Secessionista de Badab",
+				"icon": "w40k/astra_inf/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Ogryns do Tirano",
+				"icon": "w40k/astra_inf/r3c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Crânio Servidor",
+				"icon": "units/drones/servo_skull.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Land Speeder",
+				"icon": "units/marines/land_speeder.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Dreadnought",
+				"icon": "units/marines/marines_dreadnought_t.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Lufgt Huron, o Tirano de Badab",
+				"icon": "w40k/ultramarines/r2c3.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Capelão",
+				"icon": "units/marines/marines_chaplain_t.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Bibliotecário",
+				"icon": "units/marines/marines_librarian_t.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "219 231 255",
+		"hero": "dow/civs/hero_badab.png",
+		"card": "dow/civs/card_badab.png"
 	},
 	{
 		"civ": "necron",

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
+<!-- Dreadnought (de units/tripo/marines/dreadnought.xml) -->
+<!-- Badab: Astral Claws e Guarda Secessionista (tools/dow/badab.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/marines_dreadnought_t/walker/relax.xml">
+			<mesh>skeletal/marines/marines_dreadnought_t.dae</mesh>
+			<textures>
+				<texture file="badab/marines_dreadnought_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/marines_dreadnought_t/walker/ready.xml" name="ready"/>
+		<variant file="biped/rt/marines_dreadnought_t/attack_capture.xml"/>
+		<variant file="biped/rt/marines_dreadnought_t/walker/death.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

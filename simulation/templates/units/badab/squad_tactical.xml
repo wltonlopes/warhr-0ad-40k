@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Esquadra Tática -->
+<Entity parent="dow_squad|units/badab/tactical">
+  <Cost>
+    <Population>10</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>390</requisition>
+      <energy>35</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/badab/member_tactical:5 units/badab/member_tactical_flamer:1 units/badab/member_tactical_missile:1 units/badab/member_servo_skull:1</MemberTemplates>
+    <InitialMembers>4</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/badab/member_tactical units/badab/member_tactical_flamer units/badab/member_tactical_missile units/badab/member_servo_skull</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Esquadra Tática</GenericName>
+    <SpecificName>Badab</SpecificName>
+    <Tooltip>Fuzileiros com bolter. Cresce até oito fuzileiros; lança-chamas e lança-mísseis são as armas especiais. Um crânio servidor pode ser comprado como reforço. No Nível 3 viram Red Corsairs. Começa com 5, cresce até 9: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>w40k/ultramarines/r0c0.png</Icon>
+    <SelectionGroupName/>
+    <Requirements disable=""/>
+  </Identity>
+  <BattalionTactics>
+    <Upgrades datatype="tokens">sm_veteran_sergeant sm_kraken sm_chainswords sm_auspex sm_purity_seals</Upgrades>
+    <CasualtyResolve>
+      <Morale>8</Morale>
+      <Armor>1</Armor>
+      <MaxStacks>4</MaxStacks>
+    </CasualtyResolve>
+  </BattalionTactics>
+</Entity>

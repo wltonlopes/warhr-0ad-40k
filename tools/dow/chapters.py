@@ -71,13 +71,6 @@ CHAPTERS = {
 		history="A Cruzada Eterna dos filhos de Dorn: zelotes em preto e branco que lutam de perto, em esquadras enormes, sem nunca recuar.",
 		bonuses=[("Cruzada Eterna", "Esquadras táticas e de assalto crescem dois soldados a mais."),
 			("Zelo", "Corpo a corpo com 20% mais dano.")]),
-	# Badab: os Astral Claws do Tirano, Lufgt Huron, que se separaram do
-	# Imperium na Guerra de Badab, com a Guarda Secessionista (Legião do Tirano).
-	"astral_claws": dict(name="Badab: Astral Claws", color=(132, 140, 156), ring=(226, 182, 40), emblem=None,
-		primarch="Lufgt Huron, o Tirano de Badab",
-		history="Os Astral Claws de Lufgt Huron, o Tirano de Badab: guardiões da Fenda de Maelstrom que se recusaram a pagar o dízimo genético e romperam com Terra. Astartes rebeldes à frente da Guarda Secessionista do Setor de Badab.",
-		bonuses=[("A Legião do Tirano", "A Capela-Quartel treina a Guarda Secessionista de Badab: pelotões baratos de até dez guardas, com lança-granadas, e os Ogryns no Nível 2."),
-			("Dízimo Retido", "Sem pagar o dízimo a Terra, as esquadras táticas e de assalto custam 15% menos, e Huron, o Tirano, inspira os esquadrões como Capitão.")]),
 }
 ORDER = list(CHAPTERS)
 
@@ -117,41 +110,6 @@ def recolor(img, color):
 
 
 recolor_art = recolor  # arte do seletor: a mesma troca do azul
-
-
-def _smooth(x, a, b):
-	return np.clip((x - a) / (b - a), 0, 1)
-
-
-def _blur(m, r):
-	from PIL import ImageFilter
-	im = Image.fromarray((np.clip(m, 0, 1) * 255).astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(r))
-	return np.asarray(im).astype(np.float32) / 255.0
-
-
-def recolor_guard(img, plate, cloth):
-	"""Uniforme da Guarda de Cádia nas cores de uma força secessionista: as
-	placas verde-oliva (matiz ~45-60°) viram plate e o tecido cáqui (~30-45°)
-	vira cloth, com o sombreado da luminância; a pele (avermelhada e saturada,
-	matiz abaixo de ~28°) fica como está. Máscaras desfocadas para o ruído de
-	matiz da textura não virar granulado."""
-	rgba = img.convert("RGBA")
-	arr = np.asarray(rgba).astype(np.float32) / 255.0
-	hsv = np.asarray(rgba.convert("RGB").convert("HSV")).astype(np.float32) / 255.0
-	h, s, v = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
-	a = arr[..., :3]
-	lum = a @ np.array([0.299, 0.587, 0.114], np.float32)
-	skin = _blur((1 - _smooth(h, 25, 31)) * _smooth(s, 0.24, 0.34) * _smooth(v, 0.22, 0.34), 1.5)
-	w = _blur(_smooth(s, 0.06, 0.14) * (1 - _smooth(h, 75, 95)) * _smooth(h, 8, 16), 1.5) * (1 - skin)
-	t = _blur(_smooth(h, 40, 50), 3.0)  # 0 = cáqui (tecido), 1 = oliva (placas)
-	out = a.copy()
-	for m, col, top in ((w * (1 - t), cloth, 1.6), (w * t, plate, 1.25)):
-		ref = float(np.percentile(lum[m > 0.5], 65)) if (m > 0.5).any() else 0.4
-		k = np.clip(lum / max(ref, 1e-3), 0, top)
-		new = np.clip(np.array(col, np.float32)[None, None] / 255.0 * k[..., None], 0, 1)
-		out = out * (1 - m[..., None]) + new * m[..., None]
-	arr[..., :3] = out
-	return Image.fromarray((arr * 255).astype(np.uint8), "RGBA")
 
 
 # ------------------------------------------------------------ facções
@@ -237,49 +195,8 @@ def _black_templars(f):
 	_melee(f, 1.2)
 
 
-# Guarda Secessionista de Badab: os soldados da Guarda Imperial que seguiram o
-# Tirano (mesmos modelos, atributos e vozes da Guarda; ver derive).
-BADAB_GUARD = ("cadian", "cadian_gl", "ogryn")
-# Uniforme próprio da Guarda Secessionista (recolor_guard): placas em aço
-# azulado e tecido azul-noite. Texturas em skins/chapters/astral_claws/ e
-# actors em units/chapters/astral_claws/ (gravados por assets).
-GUARD_COLORS = dict(astral_claws=((150, 158, 174), (40, 46, 68)))
-GUARD_RECOLOR = ["skeletal/imperial/imperial_cadian_m.png", "skeletal/imperial/imperial_cadian_f.png",
-	"skeletal/imperial/imperial_ogryn.png"]
-GUARD_MODELS = ["units/w40k/imperial/cadian.xml", "units/w40k/imperial/ogryn.xml"]
-
-
-def _squad(name, desc, members, start, cost, reinforce, tier=1, profile="assault"):
-	"""O mesmo dicionário de factions.S (aqui sem importar factions, que importa este módulo)."""
-	return dict(name=name, desc=desc, members=members, start=start, cost=cost, reinforce=reinforce, at="barracks", tier=tier,
-		time=25, profile=profile, leader=members[0][0], hq_only=False, spacing=None)
-
-
-def _astral_claws(f, imperial=None):
-	for key in ("squad_tactical", "squad_assault"):
-		s = f["squads"][key]
-		s["cost"] = tuple(int(round(c * 0.85 / 5.0)) * 5 for c in s["cost"])
-	f["units"]["captain"].update(name="Lufgt Huron, o Tirano de Badab",
-		desc="Herói: o Tirano de Badab, Mestre dos Astral Claws. Inspira os esquadrões por perto, Astartes e Guarda Secessionista.")
-	if imperial is None:
-		return
-	names = dict(cadian="Guarda Secessionista", cadian_gl="Secessionista com Lança-granadas", ogryn="Ogryn do Tirano")
-	for key in BADAB_GUARD:
-		u = copy.deepcopy(imperial["units"][key])
-		u["name"] = names[key]
-		if u["model"] in GUARD_MODELS:
-			u["model"] = "units/chapters/astral_claws/%s" % os.path.basename(u["model"])
-		f["units"][key] = u
-	f["units"]["cadian"]["desc"] = "Guarda do Setor de Badab que jurou lealdade ao Tirano: fuzil laser e baioneta."
-	f["squads"]["squad_secessionists"] = _squad("Guarda Secessionista de Badab",
-		"A Legião do Tirano: guardas dos mundos de Badab que seguiram Huron. Baratos, crescem até dez; o lança-granadas é a arma especial.",
-		[("cadian", 8), ("cadian_gl", 2)], 5, (170, 0), (20, 0), profile="assault")
-	f["squads"]["squad_tyrant_ogryns"] = _squad("Ogryns do Tirano", "Ab-humanos enormes a serviço de Badab: armas ripper e coronhadas que derrubam.",
-		[("ogryn", 4)], 2, (300, 80), (110, 25), tier=2, profile="defense")
-
-
 DOCTRINE = dict(salamanders=_salamanders, blood_angels=_blood_angels, dark_angels=_dark_angels, space_wolves=_space_wolves,
-	imperial_fists=_imperial_fists, black_templars=_black_templars, astral_claws=_astral_claws)
+	imperial_fists=_imperial_fists, black_templars=_black_templars)
 
 EMBLEMS = "art/textures/ui/dow/chapter_emblems"
 
@@ -298,14 +215,9 @@ def derive(FACTIONS, VOICES, ORDER):
 			primarch=c["primarch"], color=c["color"])
 		for u in f["units"].values():
 			u["model"] = chapter_model(ch, u["model"])
-		if ch == "astral_claws":
-			_astral_claws(f, FACTIONS.get("imperial"))
-		else:
-			DOCTRINE[ch](f)
+		DOCTRINE[ch](f)
 		FACTIONS[civ] = f
 		VOICES[civ] = dict(VOICES["marines"])
-		if ch == "astral_claws":
-			VOICES[civ].update({k: VOICES["imperial"].get(k, VOICES["imperial"]["_"]) for k in BADAB_GUARD})
 		ORDER.insert(at + i, civ)
 
 
@@ -349,24 +261,5 @@ def assets(write):
 				text = text.replace('file="%s"' % rel, 'file="%s"' % chapter_texture(ch, rel))
 			text = re.sub(r"(<actor version)", "<!-- %s: cores do capítulo (tools/dow/chapters.py). -->\n\\1" % c["name"], text, 1)
 			write("art/actors/" + chapter_model(ch, model), text)
-		if ch in GUARD_COLORS:
-			_guard_assets(ch, c, write)
 		if not c["emblem"]:
 			_emblem(ch, c)
-
-
-def _guard_assets(ch, c, write):
-	"""Texturas e actors da Guarda Secessionista do capítulo (GUARD_COLORS)."""
-	plate, cloth = GUARD_COLORS[ch]
-	for rel in GUARD_RECOLOR:
-		dst = os.path.join(MOD, "art/textures/skins", chapter_texture(ch, rel))
-		src = os.path.join(MOD, "art/textures/skins", rel)
-		if not os.path.isfile(dst) or os.path.getmtime(dst) < os.path.getmtime(src) or os.path.getmtime(dst) < os.path.getmtime(__file__):
-			os.makedirs(os.path.dirname(dst), exist_ok=True)
-			recolor_guard(Image.open(src), plate, cloth).save(dst, optimize=True)
-	for model in GUARD_MODELS:
-		text = open(os.path.join(MOD, "art/actors", model), encoding="utf-8").read()
-		for rel in GUARD_RECOLOR:
-			text = text.replace('file="%s"' % rel, 'file="%s"' % chapter_texture(ch, rel))
-		text = re.sub(r"(<actor version)", "<!-- %s: Guarda Secessionista (tools/dow/chapters.py, recolor_guard). -->\n\\1" % c["name"], text, 1)
-		write("art/actors/units/chapters/%s/%s" % (ch, os.path.basename(model)), text)

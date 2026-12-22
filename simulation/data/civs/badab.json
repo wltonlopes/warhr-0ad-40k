@@ -1,0 +1,109 @@
+{
+	"Code": "badab",
+	"Culture": "w40k",
+	"Name": "Badab",
+	"Region": "Caos",
+	"Emblem": "session/portraits/emblems/emblem_badab.png",
+	"History": "Os Astral Claws de Lufgt Huron, o Tirano de Badab: guardiões da Fenda de Maelstrom que se recusaram a pagar o dízimo genético e romperam com Terra, à frente da Guarda Secessionista do setor. Derrotados na Guerra de Badab, fogem para o Maelstrom e renascem como os Red Corsairs, piratas a serviço do Caos Indiviso.",
+	"Music": [
+		{
+			"File": "w40k/Unholy_Knight.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Darkest_Child.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Gathering_Darkness.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Black_Vortex.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Volatile_Reaction.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "A Legião do Tirano",
+			"History": "",
+			"Description": "A Capela-Quartel treina a Guarda Secessionista de Badab: pelotões baratos de até dez guardas, com lança-granadas, e os Ogryns no Nível 2."
+		},
+		{
+			"Name": "Dízimo Retido",
+			"History": "",
+			"Description": "Sem pagar o dízimo a Terra, as esquadras táticas e de assalto custam 15% menos."
+		},
+		{
+			"Name": "A Queda: Red Corsairs",
+			"History": "",
+			"Description": "No Nível 3 os Astral Claws viram Red Corsairs (+15% de dano) e Huron vira Huron Blackheart. Começa o Favor do Caos Indiviso: abates e os rituais da Fortaleza, do Relé Orbital e do Artefato Sagrado dão pontos, e cada limiar traz a bênção de um deus."
+		}
+	],
+	"WallSets": [],
+	"StartEntities": [
+		{
+			"Template": "structures/badab/hq"
+		},
+		{
+			"Template": "units/badab/builder"
+		},
+		{
+			"Template": "units/badab/squad_tactical"
+		}
+	],
+	"AINames": [
+		"Astral Claws",
+		"Red Corsairs",
+		"Tirano de Badab"
+	],
+	"SkirmishReplacements": {
+		"skirmish/structures/default_civil_centre": "structures/badab/hq",
+		"skirmish/units/default_support_female_citizen": "units/badab/builder",
+		"skirmish/units/default_support_civilian": "",
+		"skirmish/units/default_infantry_melee_b": "units/badab/squad_tactical",
+		"skirmish/units/default_infantry_ranged_b": "",
+		"skirmish/units/default_cavalry": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/structures/default_house_10": "",
+		"skirmish/structures/default_house_5": "",
+		"skirmish/structures/default_corral": "",
+		"skirmish/structures/default_fortress": "",
+		"skirmish/structures/default_market": "",
+		"skirmish/structures/default_temple": "",
+		"skirmish/structures/default_wall_gate": "",
+		"skirmish/structures/default_wall_long": "",
+		"skirmish/structures/default_wall_medium": "",
+		"skirmish/structures/default_wall_short": "",
+		"skirmish/structures/default_wall_tower": "",
+		"skirmish/structures/default_wonder": "",
+		"skirmish/structures/default_farmstead": "",
+		"skirmish/structures/default_storehouse": "",
+		"skirmish/structures/default_dock": "",
+		"skirmish/structures/default_barracks": "structures/badab/barracks",
+		"skirmish/structures/default_field": "structures/badab/generator",
+		"skirmish/structures/default_forge": "structures/badab/armory",
+		"skirmish/structures/default_stable": "structures/badab/stable",
+		"skirmish/structures/default_arsenal": "structures/badab/arsenal",
+		"skirmish/structures/default_range": "",
+		"skirmish/structures/default_sentry_tower": "structures/badab/turret",
+		"skirmish/structures/default_defense_tower": "structures/badab/turret",
+		"skirmish/structures/default_outpost": "",
+		"skirmish/units/special_starting_unit": ""
+	},
+	"SelectableInGameSetup": true
+}
