@@ -93,6 +93,6 @@
     <Bonus>1.5</Bonus>
   </Veterancy>
   <VisualActor>
-    <Actor>units/w40k/marines/sister.xml</Actor>
+    <Actor>units/sororitas/celestian.xml</Actor>
   </VisualActor>
 </Entity>

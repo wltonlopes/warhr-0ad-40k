@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (sor_immolator). -->
+<skeletons>
+  <standard_skeleton title="sor_immolator" id="sor_immolator">
+    <bone name="sor_immolator_root">
+      <bone name="sor_immolator_body">
+        <bone name="sor_immolator_turret">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="sor_immolator" target="sor_immolator">
+    <identifier>
+      <root>sor_immolator_root</root>
+    </identifier>
+    <bone name="sor_immolator_root">
+      <target>sor_immolator_root</target>
+      <bone name="sor_immolator_body">
+        <target>sor_immolator_body</target>
+        <bone name="sor_immolator_turret">
+          <target>sor_immolator_turret</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

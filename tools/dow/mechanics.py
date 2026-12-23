@@ -173,6 +173,8 @@ UNIT = {
 		"hero_commissar": [trainer(5)],
 		"hero_lord_general": [trainer(6), LORD_GENERAL_VOX],
 		"sentinel": [detector(50)], "krieg_rider": [detector(40)],
+		# Ratlings (tools/dow/kit_units.py) se escondem.
+		"ratling": [INFILTRATE],
 	},
 	"marines": {
 		"land_raider": [trample(False)],
@@ -191,7 +193,7 @@ UNIT = {
 		"hero_autarch": [trainer(5)],
 	},
 	"dark_eldar": {
-		"incubus": [INFILTRATE], "scourge": [detector(40)],
+		"incubus": [INFILTRATE], "scourge": [detector(40)], "mandrake": [INFILTRATE],
 	},
 	"chaos": {
 		"defiler": [trample(True)], "bloodthirster": [trample(True)], "chaos_rhino": [trample(False)],
@@ -209,9 +211,12 @@ UNIT = {
 		# Devilfish: os dois drones de ataque do casco; Harbinger: o porta-drones.
 		"devilfish": [drones("units/tau/gun_drone", 1, 2)],
 		"harbinger": [drones("units/tau/gun_drone", 2, 4)],
+		"riptide": [trample(True)],
 	},
 	# Vraks (tools/dow/vraks.py): as da Guarda Imperial e An'ggrath.
 	"vraks": {"bloodthirster": [trample(True)]},
+	# Adepta Sororitas (tools/dow/sororitas.py): o Immolator atropela.
+	"sororitas": {"immolator": [trample(False)]},
 	# Tirânidas: Genestealers e Raveners se escondem; os Guerreiros sinápticos farejam.
 	"tyranids": {
 		"genestealer": [INFILTRATE], "ravener": [INFILTRATE], "warrior": [detector(40)], "hero_prime": [detector(40)],

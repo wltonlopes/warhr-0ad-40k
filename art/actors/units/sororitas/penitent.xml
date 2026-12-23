@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Penitent Engine: serras e lança-chamas nos braços (tools/dow/legion_units.py; malha de tools/fps/rig/rig_infantry.py sor_penitent_t). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/sor_penitent_t/brute/relax.xml">
+			<mesh>skeletal/sororitas/sor_penitent_t.dae</mesh>
+			<textures>
+				<texture file="skeletal/sororitas/sor_penitent_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/sor_penitent_t/brute/ready.xml" name="ready"/>
+		<variant file="biped/rt/sor_penitent_t/attack_capture.xml"/>
+		<variant file="biped/rt/sor_penitent_t/build.xml"/>
+		<variant file="biped/rt/sor_penitent_t/death_infantry.xml"/>
+		<variant file="biped/rt/sor_penitent_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

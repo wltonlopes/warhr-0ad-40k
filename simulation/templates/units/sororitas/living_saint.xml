@@ -111,17 +111,16 @@
     <HealableClasses datatype="tokens">Organic</HealableClasses>
   </Heal>
   <JetPack>
-    <FlightHeight>5</FlightHeight>
-    <ClimbRate>8</ClimbRate>
-    <Fuel>25</Fuel>
-    <Refuel>2.5</Refuel>
-    <MinTakeOff>0.3</MinTakeOff>
-    <SpeedMultiplier>1.45</SpeedMultiplier>
-    <VisionMultiplier>1.2</VisionMultiplier>
+    <FlightHeight>4.5</FlightHeight>
+    <ClimbRate>5</ClimbRate>
+    <Fuel>60</Fuel>
+    <Refuel>3</Refuel>
+    <MinTakeOff>0.25</MinTakeOff>
+    <SpeedMultiplier>1.3</SpeedMultiplier>
+    <VisionMultiplier>1.3</VisionMultiplier>
     <ArmourPenalty>2</ArmourPenalty>
     <BlockMultiplier>0.5</BlockMultiplier>
-    <LandDelay>500</LandDelay>
-    <GroundMelee/>
+    <LandDelay>1500</LandDelay>
   </JetPack>
   <Veterancy>
     <Bonus>1.5</Bonus>

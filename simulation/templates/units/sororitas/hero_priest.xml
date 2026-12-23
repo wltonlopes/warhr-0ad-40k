@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Pregador do Ministorum: Herói: prega a fé do Imperador na linha de frente; o eviscerador abre caminho no corpo a corpo. -->
+<!-- Missionária do Ministorum: Herói: prega a fé do Imperador na linha de frente, com o cajado-relicário nas costas e a maça na mão. -->
 <Entity parent="template_unit_hero_infantry_archer">
   <Attack replace="">
     <Ranged>
@@ -25,14 +25,18 @@
       <PreferredClasses datatype="tokens">Human</PreferredClasses>
     </Ranged>
     <Melee>
-      <AttackName>Eviscerador</AttackName>
+      <AttackName>Maça sagrada</AttackName>
       <Damage>
-        <Hack>55</Hack>
-        <Crush>15</Crush>
+        <Crush>50</Crush>
+        <Hack>15</Hack>
       </Damage>
       <MaxRange>4.5</MaxRange>
       <PrepareTime>500</PrepareTime>
       <RepeatTime>1100</RepeatTime>
+      <Knockback>
+        <Distance>3.5</Distance>
+        <Chance>35</Chance>
+      </Knockback>
     </Melee>
     <Capture>
       <AttackName>Capturar</AttackName>
@@ -57,9 +61,9 @@
   </Health>
   <Identity>
     <Civ>sororitas</Civ>
-    <GenericName>Pregador do Ministorum</GenericName>
+    <GenericName>Missionária do Ministorum</GenericName>
     <SpecificName>Adepta Sororitas</SpecificName>
-    <Tooltip>Herói: prega a fé do Imperador na linha de frente; o eviscerador abre caminho no corpo a corpo.</Tooltip>
+    <Tooltip>Herói: prega a fé do Imperador na linha de frente, com o cajado-relicário nas costas e a maça na mão.</Tooltip>
     <Icon>w40k/sororitas/r2c3.png</Icon>
     <Requirements disable=""/>
   </Identity>
@@ -76,11 +80,11 @@
   </Resistance>
   <Sound>
     <SoundGroups>
-      <select>voice/w40k/commissar/select.xml</select>
-      <order_walk>voice/w40k/commissar/walk.xml</order_walk>
-      <order_garrison>voice/w40k/commissar/walk.xml</order_garrison>
-      <order_attack>voice/w40k/commissar/attack.xml</order_attack>
-      <order_attack_move>voice/w40k/commissar/attack.xml</order_attack_move>
+      <select>voice/w40k/sister/select.xml</select>
+      <order_walk>voice/w40k/sister/walk.xml</order_walk>
+      <order_garrison>voice/w40k/sister/walk.xml</order_garrison>
+      <order_attack>voice/w40k/sister/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/sister/attack.xml</order_attack_move>
       <attack_ranged>attack/weapon/machine_gun.xml</attack_ranged>
       <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
     </SoundGroups>
@@ -99,6 +103,6 @@
     <Range>40</Range>
   </Detector>
   <VisualActor>
-    <Actor>units/sororitas/priest.xml</Actor>
+    <Actor>units/sororitas/missionary.xml</Actor>
   </VisualActor>
 </Entity>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Mandrakes -->
+<Entity parent="dow_squad|units/dark_eldar/mandrake">
+  <Cost>
+    <Population>7</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>300</requisition>
+      <energy>80</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/dark_eldar/member_mandrake:5</MemberTemplates>
+    <InitialMembers>2</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/dark_eldar/member_mandrake</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Mandrakes</GenericName>
+    <SpecificName>Eldar Sombrios</SpecificName>
+    <Tooltip>Assassinos das sombras: chama da ruína de longe, lâminas de perto. Cresce até seis. Começa com 3, cresce até 6: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/dark_eldar/de_mandrake_t.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <BattalionTactics>
+    <Upgrades datatype="tokens">de_sybarite de_toxins de_combat_drugs de_ghostplate</Upgrades>
+  </BattalionTactics>
+</Entity>

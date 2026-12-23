@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Irmã Repentia: Irmã penitente que busca a morte em batalha: sem armadura, corre para o inimigo com o eviscerador de duas mãos. -->
+<Entity parent="template_unit_champion_infantry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Eviscerador</AttackName>
+      <Damage>
+        <Hack>48</Hack>
+        <Pierce>8</Pierce>
+      </Damage>
+      <MaxRange>4.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>2.5</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Hack>12</Hack>
+        </Damage>
+      </Splash>
+    </Melee>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>220</Max>
+  </Health>
+  <Identity>
+    <Civ>sororitas</Civ>
+    <GenericName>Irmã Repentia</GenericName>
+    <SpecificName>Adepta Sororitas</SpecificName>
+    <Tooltip>Irmã penitente que busca a morte em batalha: sem armadura, corre para o inimigo com o eviscerador de duas mãos.</Tooltip>
+    <Icon>w40k/sororitas/r1c2.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>3</Hack>
+        <Pierce>4</Pierce>
+        <Crush>2</Crush>
+        <Fire>2</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/sister/select.xml</select>
+      <order_walk>voice/w40k/sister/walk.xml</order_walk>
+      <order_garrison>voice/w40k/sister/walk.xml</order_garrison>
+      <order_attack>voice/w40k/sister/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/sister/attack.xml</order_attack_move>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>12.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <VisualActor>
+    <Actor>units/sororitas/repentia.xml</Actor>
+  </VisualActor>
+</Entity>

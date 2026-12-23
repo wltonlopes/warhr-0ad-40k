@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Ratling: Meio-homem de Bakhtor: frágil, mas o melhor atirador da Guarda. Acerta os heróis e os líderes de esquadra de muito longe. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Fuzil de precisão</AttackName>
+      <Damage>
+        <Pierce>45</Pierce>
+      </Damage>
+      <MaxRange>110</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>600</PrepareTime>
+      <RepeatTime>3000</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/las_bolt.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/las_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>300</Speed>
+        <Spread>1.6</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Faca</AttackName>
+      <Damage>
+        <Hack>6</Hack>
+      </Damage>
+      <MaxRange>4.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>900</RepeatTime>
+    </Melee>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>110</Max>
+  </Health>
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Ratling</GenericName>
+    <SpecificName>Guarda Imperial</SpecificName>
+    <Phenotype datatype="tokens">male female</Phenotype>
+    <Tooltip>Meio-homem de Bakhtor: frágil, mas o melhor atirador da Guarda. Acerta os heróis e os líderes de esquadra de muito longe.</Tooltip>
+    <Icon>units/imperial/ig_ratling_t.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>2</Hack>
+        <Pierce>3</Pierce>
+        <Crush>1</Crush>
+        <Fire>1</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/guard_{phenotype}/select.xml</select>
+      <order_walk>voice/w40k/guard_{phenotype}/walk.xml</order_walk>
+      <order_garrison>voice/w40k/guard_{phenotype}/walk.xml</order_garrison>
+      <order_attack>voice/w40k/guard_{phenotype}/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/guard_{phenotype}/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/lasgun.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>10.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>120</Range>
+  </Vision>
+  <Camouflage>
+    <MovingFactor>0.5</MovingFactor>
+    <StillFactor>0.25</StillFactor>
+    <Infiltration/>
+    <RevealTime>3000</RevealTime>
+    <Interval>500</Interval>
+  </Camouflage>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <VisualActor>
+    <Actor>units/imperial/ratling.xml</Actor>
+  </VisualActor>
+</Entity>

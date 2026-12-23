@@ -25,7 +25,7 @@
     <GenericName>Culto das Bruxas</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
     <Tooltip>Gladiadoras das arenas: as mais rápidas no corpo a corpo. Começa com 4, cresce até 8: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
-    <Icon>units/dark_eldar/dark_eldar_wych_t.png</Icon>
+    <Icon>units/dark_eldar/de_wych_t.png</Icon>
     <SelectionGroupName/>
     <Requirements disable=""/>
   </Identity>

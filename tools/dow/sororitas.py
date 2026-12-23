@@ -9,8 +9,13 @@ com:
   - as Irmãs de Batalha e as Serafins (modelos Tripo do usuário que já
     eram o apoio da Eclesiarquia dos Space Marines), com Retribuidoras,
     Celestinas, a Canonisa, o Pregador do Ministorum e a Santa Viva;
-  - o Penitent Engine (o andador da Sentinela), o Immolator (o Chimera) e o
-    Exorcist (o Basilisk);
+  - os modelos do usuário de 2026-12-23 (GLBs triverse.ai: peças de
+    tools/models/legion_kits.py com o AO da malha inteira na cor,
+    tools/models/kit_ao.py; bípedes de tools/fps/rig/rig_infantry.py sor_*_t,
+    veículos de rig_creature.py): Repentia, Celestina, Canonisa, Missionária,
+    o monge servidor (construtor), a Serafim de asas, a Santa Viva, o Penitent
+    Engine, o Immolator e o Exorcist; as Irmãs com o bolter, o lança-chamas e
+    o fuzil de fusão de sororita_weapons.glb (tools/fps/rig/tripo_weapons.py);
   - a Fé Inabalável (doutrina): infantaria com +10% de vida e veículos 10%
     mais baratos.
 
@@ -22,7 +27,7 @@ import os
 
 
 import chapters as CH
-import vraks as VRAKS
+import legion_units as LU
 
 MOD = CH.MOD
 CIV = "sororitas"
@@ -43,22 +48,43 @@ BONUSES = [
 ]
 
 # ------------------------------------------------------------------ arte
-SISTER = "units/w40k/marines/sister.xml"
-SERAPHIM = "units/w40k/marines/seraphim.xml"
-# Pregador do Ministorum: a malha e as animações do Comissário, com a túnica
-# carmim de Xaphan (a mesma textura, vraks.xaphan_texture) e o cajado-relicário, sem a mitra.
-PRIEST = "units/sororitas/priest.xml"
-PRIEST_TEX = VRAKS.XAPHAN_TEX
-PRIEST_ACTOR = VRAKS.XAPHAN_ACTOR.replace(VRAKS.XAPHAN_TEX, PRIEST_TEX).replace(
-	'\t\t\t\t<prop actor="props/units/vraks/vraks_xaphan_mitre.xml" attachpoint="helmet"/>\n', "").replace(
-	"Vraks: o Arqui-Diácono Xaphan (tools/dow/vraks.py)", "Adepta Sororitas: o Pregador do Ministorum (tools/dow/sororitas.py)")
+# Modelos do lote de 2026-12-23: actors em art/actors/units/sororitas/.
+SKEL = "skeletal/sororitas/"
+A = "units/sororitas/%s.xml"
+_SIS = "skeletal/marines/"     # Irmã de Batalha e Retribuidora: a malha que já era a das Irmãs (marines_sister_t)
+ACTOR_TEXT = {
+	"sister": LU._biped("marines_sister_t", "assault_rifle", [("tripo_sororitas_bolter", "weapon_R")],
+		"Irmã de Batalha: o bolter da Ordem", True, skel=_SIS),
+	"sister_flamer": LU._biped("marines_sister_t", "assault_rifle", [("tripo_sororitas_flamer", "weapon_R")],
+		"Irmã de Batalha com o lança-chamas", True, skel=_SIS),
+	"sister_melta": LU._biped("marines_sister_t", "assault_rifle", [("tripo_sororitas_melta", "weapon_R")],
+		"Irmã de Batalha com o fuzil de fusão", True, skel=_SIS),
+	"repentia": LU._biped("sor_repentia_t", "sword_2h", [("chaos_chainaxe", "weapon_R")], "Irmã Repentia: o eviscerador", skel=SKEL),
+	"celestian": LU._biped("sor_celestian_t", "axe_pistol", [("tripo_celestian_mace", "weapon_R"), ("tripo_celestian_shield", "weapon_L")],
+		"Celestina Sacresanta: maça e escudo", skel=SKEL),
+	"canoness": LU._biped("sor_canoness_t", "axe_pistol", [("tripo_imperial_power_sword", "weapon_R"), ("tripo_marines_bolt_pistol", "weapon_L")],
+		"Canonisa: espada de energia e pistola", skel=SKEL),
+	"missionary": LU._biped("sor_missionary_t", "axe_pistol", [("tripo_celestian_mace", "weapon_R"), ("tripo_marines_bolt_pistol", "weapon_L")],
+		"Missionária do Ministorum: maça e pistola bolt", skel=SKEL),
+	"servitor": LU._biped("sor_servitor_t", "brute", [], "Monge servidor da Eclesiarquia: garras e a lanterna (constrói)", skel=SKEL),
+	"seraphim": LU._biped("sor_seraphim_t", "axe_pistol", [("tripo_marines_bolt_pistol", "weapon_R"), ("tripo_marines_bolt_pistol", "weapon_L")],
+		"Serafim: asas, auréola e duas pistolas bolt", skel=SKEL),
+	"living_saint": LU._biped("sor_living_saint_t", "blade_1h", [("tripo_imperial_power_sword", "weapon_R")],
+		"A Santa Viva: asas douradas e a Lâmina Ardente", skel=SKEL),
+	"penitent": LU._biped("sor_penitent_t", "brute", [], "Penitent Engine: serras e lança-chamas nos braços", skel=SKEL),
+	"immolator": LU._creature("sor_immolator", "Immolator: lança-chamas pesados gêmeos na torre gótica", walk_speed=9, run_speed=12,
+		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel=SKEL),
+	"exorcist": LU._creature("sor_exorcist", "Exorcist: o órgão de mísseis", walk_speed=8, run_speed=11,
+		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel=SKEL),
+}
+FOOTPRINT = {"sororitas:immolator": (6.5, 10.5, 9.0), "sororitas:exorcist": (6.5, 11.0, 9.0), "sororitas:penitent": (5.0, 4.5, 7.5)}
 
 # Prédios do usuário (relatório tools/models/export_report.json, "sororitas_<nome>").
 STRUCTURES = dict(hq="sororitas_ecclesiarchal_chapel", barracks="sororitas_sororitas_convent",
 	generator="sororitas_sacred_plasma_generator", thermo="sororitas_thermo_plasma_shrine", armory="sororitas_holy_reliquary",
 	stable="sororitas_manufactorum", arsenal="sororitas_pristine_sanctuary", turret="sororitas_sororitas_turret",
 	fortress="sororitas_living_saint_shrine", listening_post="sororitas_sororitas_listening_post")
-DROP_UNITS = ("cadian", "cadian_gl", "krieg", "krieg_flamer", "krieg_rider", "ogryn", "kasrkin", "commissar", "lord_general",
+DROP_UNITS = ("sentinel", "ratling", "cadian", "cadian_gl", "krieg", "krieg_flamer", "krieg_rider", "ogryn", "kasrkin", "commissar", "lord_general",
 	"knight", "heavy_knight")
 
 
@@ -78,59 +104,70 @@ def derive(F):
 	u = f["units"]
 	for key in DROP_UNITS:
 		u.pop(key, None)
-	u["engineer"].update(name="Tecnossacerdote da Eclesiarquia",
-		desc="Sacerdote do Deus-Máquina a serviço da Ordem: ergue os conventos e santuários a partir dos contêineres STC e repara os veículos.")
-	u["sister"] = dict(copy.deepcopy(marines["sister"]), portrait=P + "r0c2.png",
+	u["engineer"].update(name="Monge Servidor da Eclesiarquia", model=A % "servitor", portrait="units/sororitas/sor_servitor_t.png",
+		desc="Servidor de túnica e garras a serviço da Ordem: ergue os conventos e santuários a partir dos contêineres STC e repara os veículos.")
+	u["sister"] = dict(copy.deepcopy(marines["sister"]), model=A % "sister", portrait=P + "r0c2.png",
 		desc="Irmã de Batalha: armadura energizada, bolter e a fé que não recua.")
-	u["sister_flamer"] = U("Irmã com Lança-chamas", SISTER, P + "r0c0.png", 260, A_MED, 10.0,
+	u["sister_flamer"] = U("Irmã com Lança-chamas", A % "sister_flamer", P + "r0c0.png", 260, A_MED, 10.0,
 		R("Lança-chamas", 26, 700, ammo="flame", snd="flame", splash=(5, {"Fire": 10}), Fire=14),
 		desc="Purga o herege pelo fogo: chamas em leque contra infantaria escondida.")
-	u["sister_melta"] = U("Irmã com Fuzil de Fusão", SISTER, P + "r1c1.png", 260, A_MED, 10.0,
+	u["sister_melta"] = U("Irmã com Fuzil de Fusão", A % "sister_melta", P + "r1c1.png", 260, A_MED, 10.0,
 		R("Fuzil de fusão", 40, 1800, ammo="las_heavy", snd="rail", vs=F.AT, Fire=40, Pierce=30),
 		desc="Fuzil de fusão de curto alcance: derrete blindados e portões.")
-	u["seraphim"] = dict(copy.deepcopy(marines["seraphim"]), portrait=P + "r2c1.png")
-	u["retributor"] = U("Retribuidora", SISTER, P + "r0c3.png", 300, A_MED, 9.0,
+	# Serafim de asas (modelo do usuário): o voo curto vira o das asas.
+	u["seraphim"] = dict(copy.deepcopy(marines["seraphim"]), model=A % "seraphim", portrait=P + "r2c1.png",
+		jet=J("wings", "pistols", (3.0, 0.8, 1.5)), desc="Serafim: as asas da Ordem. Voa curto e atira com as duas pistolas bolt enquanto avança.")
+	u["repentia"] = U("Irmã Repentia", A % "repentia", P + "r1c2.png", 220, F.A_LIGHT, 12.5, None,
+		M("Eviscerador", 1000, splash=(2.5, {"Hack": 12}), Hack=48, Pierce=8), charge=None,
+		desc="Irmã penitente que busca a morte em batalha: sem armadura, corre para o inimigo com o eviscerador de duas mãos.")
+	u["retributor"] = U("Retribuidora", A % "sister", P + "r0c3.png", 300, A_MED, 9.0,
 		R("Bolter pesado", 75, 400, ammo="heavy", snd="bolt", Pierce=14, Crush=4),
 		desc="Esquadra de armas pesadas: bolters pesados que varrem a infantaria de longe.")
-	u["celestian"] = U("Celestina Sacresanta", SISTER, P + "r1c3.png", 420, A_MARINE, 10.0,
+	u["celestian"] = U("Celestina Sacresanta", A % "celestian", P + "r1c3.png", 420, A_MARINE, 10.0,
 		R("Bolter", 65, 800, ammo="bolt", snd="bolt", Pierce=18, Crush=4), M("Maça e escudo", 900, Crush=30, Hack=12),
 		desc="A guarda de honra da Canonisa: escudo, maça e a melhor armadura da Ordem.")
-	u["canoness"] = U(LEADER, SISTER, P + "r1c0.png", 1500, A_MARINE, 10.0,
+	u["canoness"] = U(LEADER, A % "canoness", P + "r1c0.png", 1500, A_MARINE, 10.0,
 		R("Pistola de inferno", 40, 1000, ammo="las_heavy", snd="lasgun", Pierce=22, Fire=10), M("Espada de energia", 900, Hack=55, Pierce=12),
 		desc="Herói de comando: a líder da Ordem inspira as Irmãs à sua volta e corta heróis com a espada de energia.", charge=(900, 6))
-	u["priest"] = U("Pregador do Ministorum", PRIEST, P + "r2c3.png", 900, A_MED, 10.0,
-		R("Pistola bolt", 40, 1000, ammo="bolt", snd="bolt", Pierce=16), M("Eviscerador", 1100, Hack=55, Crush=15),
-		desc="Herói: prega a fé do Imperador na linha de frente; o eviscerador abre caminho no corpo a corpo.")
-	u["living_saint"] = U("A Santa Viva", SERAPHIM, P + "r2c0.png", 4500, A_MARINE, 15.0,
+	u["priest"] = U("Missionária do Ministorum", A % "missionary", P + "r2c3.png", 900, A_MED, 10.0,
+		R("Pistola bolt", 40, 1000, ammo="bolt", snd="bolt", Pierce=16), M("Maça sagrada", 1100, Crush=50, Hack=15),
+		desc="Herói: prega a fé do Imperador na linha de frente, com o cajado-relicário nas costas e a maça na mão.")
+	u["living_saint"] = U("A Santa Viva", A % "living_saint", P + "r2c0.png", 4500, A_MARINE, 15.0,
 		R("Chamas sagradas", 45, 900, ammo="flame", snd="flame", splash=(5, {"Fire": 25}), Fire=40),
-		M("Lâmina Ardente", 800, Hack=110, Fire=40), charge=(800, 6), heal=(18, 12, 2000), jet=J("pack", "sword", (3.0, 0.8, 0.4)),
+		M("Lâmina Ardente", 800, Hack=110, Fire=40), charge=(800, 6), heal=(18, 12, 2000), jet=J("wings", "sword", (3.6, 0.8, 1.8)),
 		desc="A enviada do Imperador: voa sobre as linhas, queima o inimigo com chamas sagradas e cura as Irmãs por perto.")
-	u["penitent"] = U("Penitent Engine", "units/imperial/sentinel_walker.xml", P + "r3c1.png", 1300, A_WALKER, 10.0,
+	u["penitent"] = U("Penitent Engine", A % "penitent", P + "r3c1.png", 1300, A_WALKER, 10.0,
 		R("Lança-chamas gêmeos", 24, 700, ammo="flame", snd="flame", splash=(5, {"Fire": 12}), Fire=16),
 		M("Serras de penitência", 1100, rng=5, Hack=60, Crush=20), kind="walker",
 		desc="Um pecador preso num andador de serras e lança-chamas: corre para o inimigo em busca de redenção.")
+	# Immolator e Exorcist: modelos próprios (antes o Chimera e o Basilisk com outro nome).
+	u["immolator"] = U("Immolator", A % "immolator", P + "r3c3.png", 2200, F.A_TANK, 12.0,
+		R("Lança-chamas pesados gêmeos", 30, 800, ammo="flame", snd="flame", splash=(6, {"Fire": 14}), Fire=22, Pierce=6), kind="vehicle",
+		desc="Transporte da Ordem: leva até oito Irmãs e queima a infantaria com os lança-chamas pesados gêmeos da torre.")
+	u["exorcist"] = U("Exorcist", A % "exorcist", P + "r2c2.png", 2600, F.A_TANK, 8.5,
+		R("Mísseis do órgão Exorcist", 120, 4200, ammo="cannon", snd="cannon", splash=(6, {"Crush": 30, "Fire": 15}), vs=F.AT, minr=14,
+			Pierce=45, Crush=55, Fire=15), kind="vehicle",
+		desc="O órgão de mísseis da Eclesiarquia: salvas de muito longe, fortes contra blindados e prédios.")
 	sq = f["squads"]
 	sq.clear()
 	sq["squad_sisters"] = S("Esquadra de Irmãs de Batalha",
 		"Irmãs com bolter. Cresce até dez; o lança-chamas e o fuzil de fusão são as armas especiais.",
 		[("sister", 8), ("sister_flamer", 1), ("sister_melta", 1)], 5, (300, 20), (45, 5), at="hq", leader="sister")
-	sq["squad_seraphim"] = dict(copy.deepcopy(FACTIONS["marines"]["squads"]["squad_seraphim"]), at="barracks", tier=1)
+	sq["squad_seraphim"] = dict(copy.deepcopy(FACTIONS["marines"]["squads"]["squad_seraphim"]), at="barracks", tier=1,
+		desc="Irmãs com asas e duas pistolas bolt: rápidas, atiram enquanto avançam. Cresce até seis.")
+	sq["squad_repentia"] = S("Irmãs Repentia", "Penitentes com eviscerador e sem armadura: rápidas e letais no corpo a corpo. Cresce até oito.",
+		[("repentia", 8)], 4, (240, 40), (35, 8), tier=1, profile="assault")
 	sq["squad_retributors"] = S("Retribuidoras", "Esquadra de armas pesadas: bolters pesados contra a infantaria. Cresce até seis.",
 		[("retributor", 6)], 3, (300, 80), (60, 15), tier=2, profile="defense")
 	sq["squad_celestians"] = S("Celestinas Sacresantas", "A guarda de honra da Ordem: escudos, maças e bolters. Cresce até seis.",
 		[("celestian", 6)], 3, (420, 120), (80, 20), tier=2, profile="assault")
-	f["vehicles"] = dict(penitent=V("penitent", (180, 80), at="stable", tier=1, pop=3))
-	f["turret_vehicles"] = ["vehicle_chimera", "vehicle_basilisk"]
+	f["vehicles"] = dict(penitent=V("penitent", (180, 80), at="stable", tier=1, pop=3),
+		immolator=V("immolator", (260, 120), at="stable", tier=1, pop=4, time=30, garrison=8),
+		exorcist=V("exorcist", (420, 320), at="arsenal", tier=2, pop=6, time=45))
+	f["turret_vehicles"] = []
 	f["aircraft"] = []
-	f["vehicle_at"] = dict(vehicle_basilisk="arsenal")
-	f["vehicle_names"] = dict(
-		vehicle_chimera=dict(generic="Transporte Lança-chamas", specific="Immolator", icon=P + "r3c3.png",
-			comment="Immolator: o transporte da Ordem; leva uma esquadra e a torre de bolters pesados gêmeos atira.",
-			tooltip="Transporte da Ordem: leva até 8 Irmãs. Torre de bolters pesados gêmeos contra infantaria.",
-			turret_attack=lambda G: G["ranged"]("Bolters pesados gêmeos", 16, 3, 60, 500, "Human", **G["BOLTER"])),
-		vehicle_basilisk=dict(generic="Órgão de Mísseis", specific="Exorcist", icon=P + "r2c2.png",
-			comment="Exorcist: o órgão de mísseis da Eclesiarquia; salvas de longe contra blindados e prédios.",
-			tooltip="Artilharia sagrada (Santuário Imaculado): salvas de mísseis de muito longe, fortes contra veículos e estruturas."))
+	f.pop("vehicle_at", None)
+	f.pop("vehicle_names", None)
 	f["heroes"] = dict(canoness=dict(cost=(400, 120), at="hq", tier=1), priest=dict(cost=(250, 50), at="barracks", tier=1))
 	f["relic"] = dict(living_saint=V("living_saint", (800, 500), at="fortress", tier=3, pop=10, time=80))
 	f["air_strikes"] = []
@@ -146,8 +183,8 @@ def derive(F):
 		thermo="Gerador Termoplasma", armory="Relicário Sagrado", stable="Manufactorum", arsenal="Santuário Imaculado",
 		turret="Torre de Bólter Pesado", fortress="Santuário da Santa Viva", listening_post="Posto de Escuta", mine="Campo Minado")
 	f["tooltips"] = dict(
-		hq="Capela Eclesiárquica: o centro da missão. Treina o Tecnossacerdote, as Irmãs de Batalha e a Canonisa e pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.",
-		barracks="Convento da Adepta Sororitas: treina as Irmãs, as Serafins, o Pregador do Ministorum e, no Nível 2, as Retribuidoras e as Celestinas.",
+		hq="Capela Eclesiárquica: o centro da missão. Treina o Monge Servidor, as Irmãs de Batalha e a Canonisa e pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.",
+		barracks="Convento da Adepta Sororitas: treina as Irmãs, as Serafins, as Repentia, a Missionária do Ministorum e, no Nível 2, as Retribuidoras e as Celestinas.",
 		generator="Gerador de Plasma: 1 de Energia por segundo. Limite de 4, mais 2 por Quartel-General.",
 		thermo="Gerador Termoplasma: o fogo sagrado do planeta, 3 de Energia por segundo. Limite de 2.",
 		armory="Relicário Sagrado: guarda as relíquias da Ordem; pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2.",
@@ -157,8 +194,8 @@ def derive(F):
 		fortress="Santuário da Santa Viva (Nível 2): no Nível 3, chama a Santa Viva.")
 	f["tint"] = None
 	FACTIONS[CIV] = f
-	voices = dict(VOICES["imperial"], _="sister", engineer=VOICES["imperial"]["_"], priest="commissar", penitent="guard_crew",
-		vehicles="guard_crew")
+	voices = dict(VOICES["imperial"], _="sister", engineer=VOICES["imperial"]["_"], priest="sister", penitent="guard_crew",
+		immolator="guard_crew", exorcist="guard_crew", vehicles="guard_crew")
 	VOICES[CIV] = voices
 	ORDER.insert(ORDER.index("imperial") + 1, CIV)
 
@@ -178,5 +215,6 @@ def faction_data():
 
 # ------------------------------------------------------------- arquivos
 def assets(write):
-	"""Actor do Pregador do Ministorum (a textura é a de Xaphan, gravada por vraks.assets)."""
-	write("art/actors/" + PRIEST, PRIEST_ACTOR)
+	"""Actors dos modelos do usuário (units/sororitas/*)."""
+	for name, text in ACTOR_TEXT.items():
+		write("art/actors/" + A % name, text)

@@ -104,6 +104,6 @@
     <Range>40</Range>
   </Detector>
   <VisualActor>
-    <Actor>units/w40k/marines/sister.xml</Actor>
+    <Actor>units/sororitas/canoness.xml</Actor>
   </VisualActor>
 </Entity>

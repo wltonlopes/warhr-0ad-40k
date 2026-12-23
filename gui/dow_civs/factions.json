@@ -26,7 +26,8 @@
 			"Granadeiros de Krieg",
 			"Cavaleiros da Morte de Krieg",
 			"Kasrkin",
-			"Ogryns"
+			"Ogryns",
+			"Atiradores Ratlings"
 		],
 		"roster": [
 			{
@@ -52,6 +53,11 @@
 			{
 				"name": "Ogryns",
 				"icon": "w40k/astra_inf/r3c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Atiradores Ratlings",
+				"icon": "units/imperial/ig_ratling_t.png",
 				"kind": "Esquadrão"
 			},
 			{
@@ -99,11 +105,12 @@
 				"desc": "No Nível 3, o Santuário da Santa Viva chama a enviada do Imperador: voa, cura a fé das Irmãs e derruba heróis."
 			}
 		],
-		"builder": "Tecnossacerdote da Eclesiarquia",
+		"builder": "Monge Servidor da Eclesiarquia",
 		"mode": "build",
 		"squads": [
 			"Esquadra de Irmãs de Batalha",
 			"Serafins",
+			"Irmãs Repentia",
 			"Retribuidoras",
 			"Celestinas Sacresantas"
 		],
@@ -118,6 +125,11 @@
 			{
 				"name": "Serafins",
 				"icon": "w40k/sororitas/r2c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Irmãs Repentia",
+				"icon": "w40k/sororitas/r1c2.png",
 				"kind": "Esquadrão"
 			},
 			{
@@ -136,12 +148,22 @@
 				"kind": "Veículo"
 			},
 			{
+				"name": "Immolator",
+				"icon": "w40k/sororitas/r3c3.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Exorcist",
+				"icon": "w40k/sororitas/r2c2.png",
+				"kind": "Veículo"
+			},
+			{
 				"name": "Canonisa",
 				"icon": "w40k/sororitas/r1c0.png",
 				"kind": "Herói"
 			},
 			{
-				"name": "Pregador do Ministorum",
+				"name": "Missionária do Ministorum",
 				"icon": "w40k/sororitas/r2c3.png",
 				"kind": "Herói"
 			}
@@ -1052,6 +1074,8 @@
 			"Culto das Bruxas",
 			"Flageladores",
 			"Templo dos Íncubos",
+			"Mandrakes",
+			"Hellions",
 			"Reavers"
 		],
 		"roster": [
@@ -1062,7 +1086,7 @@
 			},
 			{
 				"name": "Culto das Bruxas",
-				"icon": "units/dark_eldar/dark_eldar_wych_t.png",
+				"icon": "units/dark_eldar/de_wych_t.png",
 				"kind": "Esquadrão"
 			},
 			{
@@ -1073,6 +1097,16 @@
 			{
 				"name": "Templo dos Íncubos",
 				"icon": "w40k/drukhari/r1c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Mandrakes",
+				"icon": "units/dark_eldar/de_mandrake_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Hellions",
+				"icon": "units/dark_eldar/de_hellion.png",
 				"kind": "Esquadrão"
 			},
 			{

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A Santa Viva: asas douradas e a Lâmina Ardente (tools/dow/legion_units.py; malha de tools/fps/rig/rig_infantry.py sor_living_saint_t). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/sor_living_saint_t/blade_1h/relax.xml">
+			<mesh>skeletal/sororitas/sor_living_saint_t.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_imperial_power_sword.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/sororitas/sor_living_saint_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/sor_living_saint_t/blade_1h/ready.xml" name="ready"/>
+		<variant file="biped/rt/sor_living_saint_t/attack_capture.xml"/>
+		<variant file="biped/rt/sor_living_saint_t/build.xml"/>
+		<variant file="biped/rt/sor_living_saint_t/death_infantry.xml"/>
+		<variant file="biped/rt/sor_living_saint_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

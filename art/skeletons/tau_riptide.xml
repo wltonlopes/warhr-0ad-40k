@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tau_riptide). -->
+<skeletons>
+  <standard_skeleton title="tau_riptide" id="tau_riptide">
+    <bone name="tau_riptide_root">
+      <bone name="tau_riptide_body">
+        <bone name="tau_riptide_arm_R">
+        </bone>
+        <bone name="tau_riptide_arm_L">
+        </bone>
+        <bone name="tau_riptide_leg_R">
+        </bone>
+        <bone name="tau_riptide_leg_L">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tau_riptide" target="tau_riptide">
+    <identifier>
+      <root>tau_riptide_root</root>
+    </identifier>
+    <bone name="tau_riptide_root">
+      <target>tau_riptide_root</target>
+      <bone name="tau_riptide_body">
+        <target>tau_riptide_body</target>
+        <bone name="tau_riptide_arm_R">
+          <target>tau_riptide_arm_R</target>
+        </bone>
+        <bone name="tau_riptide_arm_L">
+          <target>tau_riptide_arm_L</target>
+        </bone>
+        <bone name="tau_riptide_leg_R">
+          <target>tau_riptide_leg_R</target>
+        </bone>
+        <bone name="tau_riptide_leg_L">
+          <target>tau_riptide_leg_L</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

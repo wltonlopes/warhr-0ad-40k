@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mandrake: a lâmina de aço-sombra (tools/dow/legion_units.py; malha de tools/fps/rig/rig_infantry.py de_mandrake_t). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/de_mandrake_t/blade_1h/relax.xml">
+			<mesh>skeletal/dark_eldar/de_mandrake_t.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_eldar_dagger.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/dark_eldar/de_mandrake_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/de_mandrake_t/blade_1h/ready.xml" name="ready"/>
+		<variant file="biped/rt/de_mandrake_t/attack_capture.xml"/>
+		<variant file="biped/rt/de_mandrake_t/build.xml"/>
+		<variant file="biped/rt/de_mandrake_t/death_infantry.xml"/>
+		<variant file="biped/rt/de_mandrake_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

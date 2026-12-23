@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reforço de esquadrão: Irmã Repentia (comprado com o esquadrão selecionado). -->
+<Entity parent="dow_member|units/sororitas/repentia">
+  <Cost>
+    <Population>0</Population>
+    <BuildTime>8</BuildTime>
+    <Resources replace="">
+      <requisition>35</requisition>
+      <energy>8</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <GenericName>Irmã Repentia</GenericName>
+    <Tooltip>Reforço: mais um soldado para o esquadrão selecionado.</Tooltip>
+    <SelectionGroupName>units/sororitas/squad_repentia</SelectionGroupName>
+  </Identity>
+</Entity>

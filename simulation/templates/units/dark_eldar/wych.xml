@@ -3,6 +3,28 @@
 <!-- Bruxa -->
 <Entity parent="template_unit_champion_infantry_swordsman">
   <Attack replace="">
+    <Ranged>
+      <AttackName>Pistola de estilhaços</AttackName>
+      <Damage>
+        <Pierce>6</Pierce>
+        <Poison>3</Poison>
+      </Damage>
+      <MaxRange>30</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_rifle.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>260</Speed>
+        <Spread>2.4</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
     <Melee>
       <AttackName>Lâmina hekatarii</AttackName>
       <Damage>
@@ -30,7 +52,7 @@
     <Civ>dark_eldar</Civ>
     <GenericName>Bruxa</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
-    <Icon>units/dark_eldar/dark_eldar_wych_t.png</Icon>
+    <Icon>units/dark_eldar/de_wych_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>
@@ -51,17 +73,23 @@
       <order_garrison>voice/w40k/wych/walk.xml</order_garrison>
       <order_attack>voice/w40k/wych/attack.xml</order_attack>
       <order_attack_move>voice/w40k/wych/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/splinter.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
     </SoundGroups>
   </Sound>
   <UnitMotion>
     <WalkSpeed>14.0</WalkSpeed>
     <RunMultiplier>1.6</RunMultiplier>
   </UnitMotion>
+  <ChargeFire>
+    <RepeatTime>1000</RepeatTime>
+    <MinRange>8</MinRange>
+  </ChargeFire>
   <Vision>
     <Range>80</Range>
   </Vision>
   <Veterancy/>
   <VisualActor>
-    <Actor>units/w40k/dark_eldar/wych.xml</Actor>
+    <Actor>units/dark_eldar/wych.xml</Actor>
   </VisualActor>
 </Entity>

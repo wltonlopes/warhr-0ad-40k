@@ -53,7 +53,7 @@
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">
-      units/sororitas/vehicle_basilisk
+      units/sororitas/exorcist
     </Entities>
   </Trainer>
   <Population>

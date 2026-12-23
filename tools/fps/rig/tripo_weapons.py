@@ -102,8 +102,31 @@ WEAPONS_EC = {
 	"chaos_blood_axe": ([17], "blade", 9.0, 0.1, "Machado de sangue (Devorador de Sangue, ~6,5 m)", "flip"),
 	"chaos_whip": ([18], "blade", 3.0, 0.1, "Chicote de espinhos (Caos)", "flip"),
 }
+# Folhas do lote de 2026-12-23 (GLBs triverse.ai da raiz do mod, separados por
+# tools/models/legion_kits.py em dl_legion/sheet_<nome>/; grupos de
+# tools/fps/rig/sheet_clusters.py). Armas das Irmãs de Batalha (bolter,
+# lança-chamas, fuzil de fusão), escudo e maça das Celestinas e o fuzil de
+# precisão steampunk dos Ratlings (menor: o prop não cresce com o esqueleto).
+WEAPONS_SOR = {
+	"sororitas_bolter": ([0], "gun", 2.8, 0.3, "Bolter das Irmãs de Batalha"),
+	"sororitas_flamer": ([1], "gun", 2.8, 0.3, "Lança-chamas das Irmãs de Batalha"),
+	"sororitas_melta": ([2], "gun", 2.8, 0.3, "Fuzil de fusão das Irmãs de Batalha"),
+}
+WEAPONS_CEL = {
+	"celestian_shield": ([0], "shield", 1.7, 0.5, "Escudo da Celestina (frente para -Y)"),
+	"celestian_mace": ([2], "blade", 2.4, 0.1, "Maça da Celestina e da Missionária"),
+}
+WEAPONS_STEAM = {
+	"ratling_sniper_rifle": ([5], "gun", 2.6, 0.3, "Fuzil de precisão do Ratling (steampunk)"),
+}
 SHEETS = {
 	"armas": dict(weapons=WEAPONS, clusters=CLUSTERS, texture="armas", zip="armas.zip"),
+	"sororitas": dict(weapons=WEAPONS_SOR, clusters=os.path.join(os.path.dirname(CLUSTERS), "sororitas_clusters.json"),
+		texture="sororitas_weapons", zip="sororita_weapons.glb"),
+	"celestian": dict(weapons=WEAPONS_CEL, clusters=os.path.join(os.path.dirname(CLUSTERS), "celestian_clusters.json"),
+		texture="celestian_weapons", zip="sororitas_lanca.glb"),
+	"steampunk": dict(weapons=WEAPONS_STEAM, clusters=os.path.join(os.path.dirname(CLUSTERS), "steampunk_clusters.json"),
+		texture="steampunk_weapons", zip="steampunk_weapons.glb"),
 	"eldar_chaos": dict(weapons=WEAPONS_EC, clusters=os.path.join(os.path.dirname(CLUSTERS), "eldar_chaos_clusters.json"),
 		texture="eldar_chaos", zip="eldar_chaos_weapons.zip"),
 }
@@ -114,8 +137,11 @@ SHEETS = {
 # linha do olho.
 ZGRIP = {"tau_pulse_rifle": 0.62, "tau_rail_rifle": 0.6, "tau_pulse_carbine": 0.6,
 	"tau_burst_rifle": 0.6, "tau_neutron_blaster": 0.55}
+# Teto de triângulos de um prop (as folhas triverse.ai têm até 15 mil numa arma
+# só; o prop se repete em cada soldado do esquadrão): acima disso, decimado.
+MAX_TRIS = 2500
 # espessura (fração do comprimento) de cada tipo
-DEPTH = {"gun": 0.075, "staff": 0.06, "blade": 0.035}
+DEPTH = {"gun": 0.075, "staff": 0.06, "blade": 0.035, "shield": 1.0}
 # o grupo 8 tem a garra verde (Eldar, no alto, fora de uso) e restos do bolter
 # de assalto (embaixo): "8low" são só os vértices de baixo
 SPLIT8_Z = 0.64
@@ -178,6 +204,13 @@ def place(o, kind, length, grip, zgrip=0.35, flip=False):
 	# a folha tem a mesma espessura para todas as armas: ampliada junto com o
 	# comprimento, a arma pequena vira uma tábua; a espessura vai à parte
 	sd = min(s, DEPTH[kind] * length / max(y1 - y0, 1e-6))
+	if kind == "shield":
+		# Escudo: a face da folha (plano XZ, frente para -Y) fica como está, no
+		# tamanho "length" de altura; origem no meio (a mão segura no centro).
+		s = length / (z1 - z0)
+		m = Matrix.Scale(s, 4) @ Matrix.Translation(-Vector(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)))
+		o.data.transform(m)
+		return Vector((0, 0, 0))
 	if kind == "blade":
 		# empunhadura: altura do meio dos vértices perto do punho
 		gx = x0 + grip * (x1 - x0)
@@ -200,7 +233,7 @@ def export(o, name, kind, muzzle, mat="armas"):
 	for v in bpy.context.scene.objects:
 		v.select_set(False)
 	sel = [o]
-	if kind != "blade":
+	if kind not in ("blade", "shield"):
 		for point in ("prop_projectile", "prop_shoot"):
 			e = bpy.data.objects.new(point, None)
 			bpy.context.scene.collection.objects.link(e)
@@ -254,10 +287,27 @@ def main():
 				verts |= set(clusters[g]["verts"])
 		o = piece(sheet, verts, name)
 		muzzle = place(o, kind, length, grip, ZGRIP.get(name, 0.35), "flip" in opts)
+		tris = sum(len(p.vertices) - 2 for p in o.data.polygons)
+		if tris > MAX_TRIS:
+			dec = o.modifiers.new("decimate", "DECIMATE")
+			dec.ratio = MAX_TRIS / tris
+			dec.use_collapse_triangulate = True
+			bpy.context.view_layer.objects.active = o
+			bpy.ops.object.modifier_apply(modifier=dec.name)
+			log(name, "%d triângulos -> ~%d" % (tris, MAX_TRIS))
+		# Arestas e vértices soltos (sem face) viram <lines> no .dae, que o
+		# conversor do jogo recusa ("mesh is made of triangles").
+		bm = bmesh.new()
+		bm.from_mesh(o.data)
+		loose = [e for e in bm.edges if not e.link_faces]
+		bmesh.ops.delete(bm, geom=loose, context="EDGES")
+		bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_edges], context="VERTS")
+		bm.to_mesh(o.data)
+		bm.free()
 		path = export(o, name, kind, muzzle, cfg["texture"])
 		bb = [tuple(round(f(v.co[k] for v in o.data.vertices), 2) for f in (min, max)) for k in range(3)]
 		bpy.data.objects.remove(o)
-		kinddesc = "Lâmina para +Z, origem no punho." if kind == "blade" else "Cano para -Y, origem na empunhadura; prop_shoot e prop_projectile na ponta."
+		kinddesc = "Escudo de frente para -Y, origem no meio." if kind == "shield" else "Lâmina para +Z, origem no punho." if kind == "blade" else "Cano para -Y, origem na empunhadura; prop_shoot e prop_projectile na ponta."
 		actor = os.path.join(MOD, "art/actors/props/units/weapons/tripo_%s.xml" % name)
 		open(actor, "w", encoding="utf-8").write(ACTOR % (label, cfg["zip"], kinddesc, name, cfg["texture"]))
 		log(name, len(verts), "vértices", bb, "boca", tuple(round(c, 2) for c in muzzle), "->", os.path.relpath(path, MOD))

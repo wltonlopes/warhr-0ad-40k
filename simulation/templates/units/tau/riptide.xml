@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Riptide XV104: O maior traje de batalha dos T'au: canhão de íons pesado contra blindados e esquadras, escudo de energia no outro braço. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Canhão de íons pesado</AttackName>
+      <Damage>
+        <Pierce>55</Pierce>
+        <Fire>20</Fire>
+      </Damage>
+      <MaxRange>70</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>1800</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/pulse_bolt_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/pulse_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>360</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>5</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Pierce>20</Pierce>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Punho do traje</AttackName>
+      <Damage>
+        <Crush>60</Crush>
+      </Damage>
+      <MaxRange>6</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1500</RepeatTime>
+      <Knockback>
+        <Distance>3.5</Distance>
+        <Chance>35</Chance>
+      </Knockback>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Population>8</Population>
+    <BuildTime>55</BuildTime>
+    <Resources replace="">
+      <requisition>520</requisition>
+      <energy>400</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>3600</Max>
+  </Health>
+  <Identity>
+    <Civ>tau</Civ>
+    <GenericName>Riptide XV104</GenericName>
+    <SpecificName>Império Tau</SpecificName>
+    <Phenotype datatype="tokens">male female</Phenotype>
+    <Tooltip>O maior traje de batalha dos T'au: canhão de íons pesado contra blindados e esquadras, escudo de energia no outro braço.</Tooltip>
+    <Icon>units/tau/tau_riptide.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>24</Hack>
+        <Pierce>26</Pierce>
+        <Crush>12</Crush>
+        <Fire>12</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/tau_{phenotype}/select.xml</select>
+      <order_walk>voice/w40k/tau_{phenotype}/walk.xml</order_walk>
+      <order_garrison>voice/w40k/tau_{phenotype}/walk.xml</order_garrison>
+      <order_attack>voice/w40k/tau_{phenotype}/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/tau_{phenotype}/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/railgun.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>9.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="8.0" depth="6.5"/>
+    <Height>10.0</Height>
+  </Footprint>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
+  <Trample>
+    <Radius>2.5</Radius>
+    <MinSpeedRatio>0</MinSpeedRatio>
+    <Interval>500</Interval>
+    <Cooldown>2000</Cooldown>
+    <Damage>
+      <Hack>20</Hack>
+      <Crush>45</Crush>
+    </Damage>
+    <Classes datatype="tokens">Infantry</Classes>
+    <RestrictedClasses datatype="tokens">Structure Vehicle Aircraft Hero</RestrictedClasses>
+    <Knockback>4</Knockback>
+  </Trample>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <Decay>
+    <SinkingAnim>false</SinkingAnim>
+    <DelayTime>1.5</DelayTime>
+    <SinkRate>0.4</SinkRate>
+    <SinkAccel>1.2</SinkAccel>
+  </Decay>
+  <VisualActor>
+    <Actor>units/tau/riptide.xml</Actor>
+  </VisualActor>
+</Entity>

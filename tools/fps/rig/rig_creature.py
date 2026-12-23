@@ -1336,6 +1336,55 @@ CREATURES["nc_triarch_stalker"] = dict(_legion_src("nc_triarch_stalker"), civ="n
 	anims=_stalker_anims())
 
 
+# Lote de 2026-12-23 (peças de tools/models/legion_kits.py com o AO da malha
+# inteira na cor, tools/models/kit_ao.py).
+# Tanques de esteiras das Sororitas: Immolator (torre de lança-chamas gêmeos
+# com o pináculo gótico) e Exorcist (o órgão de mísseis). Andam sacudindo; a
+# arma dá o coice.
+def _gun_tank_anims(gun, kick=0.5, tilt=5):
+	idle = {"frames": 90, "loop": True, "keys": [("body", "move", "z", 0.03, 0.0, "sin"), (gun, "rot", "z", 5, 0.0, "sin")]}
+	walk = {"frames": 24, "loop": True, "keys": [("body", "move", "z", 0.06, 0.0, "sin2"), ("body", "rot", "x", 1.2, 0.0, "sin"),
+		("body", "rot", "y", 0.8, 0.25, "sin")]}
+	attack = {"frames": 24, "loop": False, "keys": [(gun, "move", "y", kick, 0.0, "pulse"), (gun, "rot", "x", tilt, 0.0, "pulse"),
+		("body", "rot", "x", -1.5, 0.05, "pulse")]}
+	death = {"frames": 40, "loop": False, "keys": [("body", "rot", "y", 12, 0.0, "ramp"), ("body", "move", "z", -0.4, 0.0, "ramp"),
+		(gun, "rot", "x", 20, 0.0, "ramp")]}
+	return {"idle": idle, "walk": walk, "attack": attack, "death": death}
+
+
+CREATURES["sor_immolator"] = dict(_legion_src("sor_immolator"), civ="sororitas", tris=7000, smooth=45, tex_max=2048, length=10.5,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.2), (0.5, 0.5, 0.6)),
+		("turret", "body", (0.5, 0.5, 0.62), (0.5, 0.1, 0.85))],
+	parts=[((0.22, 0.0, 0.62), (0.78, 0.75, 1.0), "turret")],
+	anims=_gun_tank_anims("turret"))
+CREATURES["sor_exorcist"] = dict(_legion_src("sor_exorcist"), civ="sororitas", tris=7000, smooth=45, tex_max=2048, length=11.0,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.2), (0.5, 0.5, 0.6)),
+		("organ", "body", (0.5, 0.5, 0.6), (0.5, 0.5, 1.0))],
+	parts=[((0.2, 0.15, 0.6), (0.8, 0.85, 1.0), "organ")],
+	anims=_gun_tank_anims("organ", kick=-0.3, tilt=-4))
+# Raider e Reaver novos (raider.glb com o mastro e a vela; jetbike_darkeldar.glb)
+# e o Hellion na prancha de voo (alien_warrior(1).glb): flutuam baixo; o
+# Hellion se inclina e golpeia com a glaive de lado, como o Reaver.
+CREATURES["de_raider"] = dict(_skiff("de_raider", 13.0, 2.5, 5, 0.2, 7000), smooth=50, tex_max=2048)
+CREATURES["de_reaver"] = dict(CREATURES["de_reaver"], smooth=50)
+CREATURES["de_hellion"] = dict(_legion_src("de_hellion"), civ="dark_eldar", height=4.6, lift=1.0, tris=6000, smooth=50,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.3), (0.5, 0.5, 0.7))],
+	parts=[], anims=_reaver_anims())
+# Tiger Shark dos T'au (tau_heavy_starship.glb): bombardeiro pesado, voa alto.
+CREATURES["tau_tiger_shark"] = dict(_skiff("tau_tiger_shark", 16.0, 9.0, 8, 0.4, 7000), civ="tau", smooth=50, tex_max=2048)
+# Riptide XV104 (tau_av104.glb): traje gigante de braços baixos, canhão de
+# íons no braço direito e o escudo no esquerdo; anda pesado nas duas pernas
+# (as do Talos). Caixa: braços fora de x 0,22..0,78; pernas abaixo de z 0,42.
+CREATURES["tau_riptide"] = dict(_legion_src("tau_riptide"), civ="tau", height=9.5, move_scale=3.4, blend=0.06, tris=8000, smooth=45,
+	tex_max=2048,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.42), (0.5, 0.5, 0.75)),
+		("arm_R", "body", (0.2, 0.5, 0.75), (0.08, 0.3, 0.3)), ("arm_L", "body", (0.8, 0.5, 0.75), (0.92, 0.3, 0.3)),
+		("leg_R", "body", (0.36, 0.5, 0.42), (0.32, 0.5, 0.0)), ("leg_L", "body", (0.64, 0.5, 0.42), (0.68, 0.5, 0.0))],
+	parts=[((0.0, 0.0, 0.0), (0.22, 1.0, 0.82), "arm_R"), ((0.78, 0.0, 0.0), (1.0, 1.0, 0.82), "arm_L"),
+		((0.22, 0.0, 0.0), (0.5, 1.0, 0.42), "leg_R"), ((0.5, 0.0, 0.0), (0.78, 1.0, 0.42), "leg_L")],
+	anims=_talos_anims())
+
+
 def main():
 	for name, cfg in CREATURES.items():
 		if ONLY and name not in ONLY:

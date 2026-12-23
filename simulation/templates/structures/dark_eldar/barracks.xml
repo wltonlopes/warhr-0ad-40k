@@ -30,7 +30,7 @@
     <Civ>dark_eldar</Civ>
     <GenericName>Salão de Sangue</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
-    <Tooltip>Salão de Sangue: treina os cultos e templos: Bruxas, Flageladores e Íncubos.</Tooltip>
+    <Tooltip>Salão de Sangue: treina os cultos e templos: Bruxas, Flageladores e Íncubos; no Nível 2, também os Mandrakes.</Tooltip>
     <Icon>structures/dark_eldar/dark_eldar_hall_of_blood.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowSummoned DowBarracks</Classes>
     <Requirements disable=""/>
@@ -50,6 +50,7 @@
       units/dark_eldar/squad_wyches
       units/dark_eldar/squad_scourges
       units/dark_eldar/squad_incubi
+      units/dark_eldar/squad_mandrakes
     </Entities>
   </Trainer>
   <Population>

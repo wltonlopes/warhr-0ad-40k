@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tau_tiger_shark). -->
+<skeletons>
+  <standard_skeleton title="tau_tiger_shark" id="tau_tiger_shark">
+    <bone name="tau_tiger_shark_root">
+      <bone name="tau_tiger_shark_body">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tau_tiger_shark" target="tau_tiger_shark">
+    <identifier>
+      <root>tau_tiger_shark_root</root>
+    </identifier>
+    <bone name="tau_tiger_shark_root">
+      <target>tau_tiger_shark_root</target>
+      <bone name="tau_tiger_shark_body">
+        <target>tau_tiger_shark_body</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

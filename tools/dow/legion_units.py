@@ -54,7 +54,7 @@ WEAPONS = "props/units/weapons/"
 
 
 # ------------------------------------------------------------- actors
-def _biped(mesh, style, props, note, melee_rifle=False):
+def _biped(mesh, style, props, note, melee_rifle=False, skel=SKEL, build="biped/build.xml"):
 	"""Actor bípede no padrão dos actors do Caos (units/tripo/chaos/*):
 	style = assault_rifle, axe_pistol, psyker ou brute."""
 	relax, ready = ("assault_rifle/relax_1", "assault_rifle/ready_1") if style == "assault_rifle" else (style + "/relax", style + "/ready")
@@ -67,10 +67,10 @@ def _biped(mesh, style, props, note, melee_rifle=False):
 		'<actor version="1">\n\t<castshadow/>\n\t<group>\n\t\t<variant file="biped/%s.xml">\n\t\t\t<mesh>%s%s.dae</mesh>\n%s'
 		'\t\t\t<textures>\n\t\t\t\t<texture file="%s%s.png" name="baseTex"/>\n\t\t\t</textures>\n\t\t</variant>\n\t</group>\n'
 		'\t<group>\n\t\t<variant frequency="1" name="Idle"/>\n\t\t<variant file="biped/%s.xml" name="ready"/>\n%s'
-		'\t\t<variant file="biped/attack_capture.xml"/>\n\t\t<variant file="biped/build.xml"/>\n'
+		'\t\t<variant file="biped/attack_capture.xml"/>\n\t\t<variant file="%s"/>\n'
 		'\t\t<variant file="biped/death_infantry.xml"/>\n\t\t<variant file="biped/jump_infantry.xml"/>\n\t</group>\n'
-		'\t<material>player_trans.xml</material>\n</actor>\n') % (note, mesh, relax, SKEL, mesh, props_xml, SKEL, SHARED_TEXTURE.get(mesh, mesh),
-		ready, extra)
+		'\t<material>player_trans.xml</material>\n</actor>\n') % (note, mesh, relax, skel, mesh, props_xml, skel, SHARED_TEXTURE.get(mesh, mesh),
+		ready, extra, build)
 
 
 def _creature(mesh, note, walk_speed=8, run_speed=11, melee=True, shoot=None, death_fx="particle/destruction_dust_small.xml", skel=SKEL):

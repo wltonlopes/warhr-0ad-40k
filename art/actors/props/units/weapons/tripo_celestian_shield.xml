@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Escudo da Celestina (frente para -Y): arma do usuário (Tripo3D, refs/fps/sororitas_lanca.glb), tools/fps/rig/tripo_weapons.py.
+     Escudo de frente para -Y, origem no meio. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/tripo/celestian_shield.dae</mesh>
+			<textures>
+				<texture file="props/tripo/celestian_weapons.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

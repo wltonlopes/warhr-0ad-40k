@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tecnomarine: o Fuzileiro Espacial (modelo Tripo do usuário em pose T, tools/fps/rig/rig_infantry.py marines_marine_t; ~2,7 m).
+<!-- Tecnomarine: modelo próprio do usuário (tech_marine.glb, 2026-12-23: armadura de Marte e servo-braços; tools/fps/rig/rig_infantry.py sm_techmarine_t; ~2,7 m).
      Constrói com a animação de promoção (biped/techmarine/build.xml, tools/animation/gen_biped_anims.py), sem a marreta. Animações ajustadas à malha: tools/animation/retarget_actors.py. -->
 <!-- Badab: Astral Claws e Guarda Secessionista (tools/dow/badab.py). -->
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/rt/marines_marine_t/assault_rifle/relax_1.xml">
-			<mesh>skeletal/marines/marines_marine_t.dae</mesh>
+		<variant file="biped/rt/sm_techmarine_t/assault_rifle/relax_1.xml">
+			<mesh>skeletal/marines/sm_techmarine_t.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/tripo_marines_bolter.xml" attachpoint="weapon_R"/>
 			</props>
 			<textures>
-				<texture file="badab/marines_marine_t.png" name="baseTex"/>
+				<texture file="skeletal/marines/sm_techmarine_t.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rt/marines_marine_t/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/rt/marines_marine_t/attack_melee_chainsword.xml"/>
-		<variant file="biped/rt/marines_marine_t/attack_capture.xml"/>
-		<variant file="biped/rt/marines_marine_t/techmarine/build.xml"/>
-		<variant file="biped/rt/marines_marine_t/death_infantry.xml"/>
-		<variant file="biped/rt/marines_marine_t/jump_infantry.xml"/>
+		<variant file="biped/rt/sm_techmarine_t/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/sm_techmarine_t/attack_melee_chainsword.xml"/>
+		<variant file="biped/rt/sm_techmarine_t/attack_capture.xml"/>
+		<variant file="biped/rt/sm_techmarine_t/techmarine/build.xml"/>
+		<variant file="biped/rt/sm_techmarine_t/death_infantry.xml"/>
+		<variant file="biped/rt/sm_techmarine_t/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

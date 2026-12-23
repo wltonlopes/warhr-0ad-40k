@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Hellions -->
+<Entity parent="dow_squad|units/dark_eldar/hellion">
+  <Cost>
+    <Population>7</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>300</requisition>
+      <energy>70</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>7.0</Spacing>
+    <MemberTemplates>units/dark_eldar/member_hellion:5</MemberTemplates>
+    <InitialMembers>2</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/dark_eldar/member_hellion</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Hellions</GenericName>
+    <SpecificName>Eldar Sombrios</SpecificName>
+    <Tooltip>Gangues nas pranchas de voo: rápidas, atiram passando e cortam com as glaives. Cresce até seis. Começa com 3, cresce até 6: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/dark_eldar/de_hellion.png</Icon>
+    <SelectionGroupName/>
+    <Requirements disable=""/>
+  </Identity>
+  <BattalionTactics>
+    <Upgrades datatype="tokens">de_sybarite de_toxins de_combat_drugs de_ghostplate</Upgrades>
+  </BattalionTactics>
+</Entity>

@@ -251,6 +251,8 @@ BIG_FOOTPRINT = {"krootox": (6.0, 8.5, 7.6), "knarloc": (4.5, 11.0, 6.0), "senti
 BIG_FOOTPRINT.update(F.LEGION_UNITS.FOOTPRINT)
 BIG_FOOTPRINT.update(F.DRUKHARI_VEHICLES.FOOTPRINT)
 BIG_FOOTPRINT.update(F.NECRON_TOMB.FOOTPRINT)
+BIG_FOOTPRINT.update(F.SORORITAS.FOOTPRINT)
+BIG_FOOTPRINT.update(F.KIT_UNITS.FOOTPRINT)
 CREATURES |= F.LEGION_UNITS.ORGANIC | F.DRUKHARI_VEHICLES.ORGANIC
 
 
@@ -517,8 +519,8 @@ def gen_units(civ, f):
 	trains["hq"].insert(0, base + "builder")
 	# Veículos com torre e aeronave da Guarda (gen_civs.py).
 	if f.get("turret_vehicles"):
-		# vehicle_names: nome, descrição e retrato próprios (Sororitas: o Chimera
-		# vira Immolator e o Basilisk, Exorcist; tools/dow/sororitas.py).
+		# vehicle_names: nome, descrição e retrato próprios de uma civ derivada
+		# (as Sororitas usaram até ganharem o Immolator e o Exorcist próprios).
 		over = f.get("vehicle_names", {})
 		# "turret_attack" ali recebe G (as funções do gen_civs): lambda G: G["ranged"](...).
 		table = {k: dict(G["IMPERIAL"]["vehicles"][k], **{x: ((lambda y=y: y(G)) if x == "turret_attack" else y)
@@ -1343,8 +1345,10 @@ def main():
 	F.BADAB.assets(write)
 	# Vraks: a Milícia Renegada (tools/dow/vraks.py).
 	F.VRAKS.assets(write)
-	# Adepta Sororitas: o Pregador do Ministorum (tools/dow/sororitas.py).
+	# Adepta Sororitas: os actors dos modelos do usuário (tools/dow/sororitas.py).
 	F.SORORITAS.assets(write)
+	# Ratlings, Riptide e Tiger Shark (tools/dow/kit_units.py).
+	F.KIT_UNITS.assets(write)
 	# Decalque de solo dos Tirânidas e dos Necrons (tools/dow/creep.py).
 	creep.assets(write)
 	ritual_fx.summon_fx(write)

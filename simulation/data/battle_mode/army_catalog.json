@@ -55,6 +55,12 @@
 				"Max": 8
 			},
 			{
+				"Template": "units/imperial/squad_ratlings",
+				"Category": "infantry",
+				"Cost": 133,
+				"Max": 8
+			},
+			{
 				"Template": "units/imperial/sentinel",
 				"Category": "armor",
 				"Cost": 173,
@@ -81,6 +87,12 @@
 				"Max": 8
 			},
 			{
+				"Template": "units/sororitas/squad_repentia",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 8
+			},
+			{
 				"Template": "units/sororitas/squad_retributors",
 				"Category": "infantry",
 				"Cost": 160,
@@ -96,6 +108,18 @@
 				"Template": "units/sororitas/penitent",
 				"Category": "armor",
 				"Cost": 180,
+				"Max": 4
+			},
+			{
+				"Template": "units/sororitas/immolator",
+				"Category": "armor",
+				"Cost": 206,
+				"Max": 4
+			},
+			{
+				"Template": "units/sororitas/exorcist",
+				"Category": "armor",
+				"Cost": 260,
 				"Max": 4
 			}
 		],
@@ -722,6 +746,18 @@
 				"Template": "units/dark_eldar/squad_incubi",
 				"Category": "infantry",
 				"Cost": 186,
+				"Max": 8
+			},
+			{
+				"Template": "units/dark_eldar/squad_mandrakes",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			},
+			{
+				"Template": "units/dark_eldar/squad_hellions",
+				"Category": "infantry",
+				"Cost": 160,
 				"Max": 8
 			},
 			{
@@ -1492,6 +1528,18 @@
 				"Template": "units/tau/hammerhead",
 				"Category": "armor",
 				"Cost": 260,
+				"Max": 4
+			},
+			{
+				"Template": "units/tau/riptide",
+				"Category": "armor",
+				"Cost": 293,
+				"Max": 4
+			},
+			{
+				"Template": "units/tau/tiger_shark",
+				"Category": "armor",
+				"Cost": 306,
 				"Max": 4
 			}
 		],

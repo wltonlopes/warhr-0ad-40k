@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/jet/sword.xml, malha sor_living_saint_t): não edite à mão. -->
+<variant name="flying">
+  <animations>
+    <animation file="biped/rt/sor_living_saint_t/w40k/hover_sword.dae" name="Idle" id="idle1" speed="30" />
+    <animation file="biped/rt/sor_living_saint_t/w40k/hover_sword.dae" name="Walk" id="walk2" speed="24" />
+    <animation file="biped/rt/sor_living_saint_t/w40k/hover_sword.dae" name="Run" id="run3" speed="24" />
+  </animations>
+</variant>

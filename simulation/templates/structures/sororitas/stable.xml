@@ -49,7 +49,7 @@
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/sororitas/penitent
-      units/sororitas/vehicle_chimera
+      units/sororitas/immolator
     </Entities>
   </Trainer>
   <Population>

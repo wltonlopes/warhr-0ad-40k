@@ -296,6 +296,46 @@ INFANTRY["ec_infractor_t"] = _legion("ec_infractor", 1.5, 0.93)
 INFANTRY["ec_flawless_blade_t"] = _legion("ec_flawless_blade", 1.55, 0.88, split_legs=0)
 # Daemonette de Slaanesh (demonete_female_demon.glb): garras de caranguejo, crista alta (o topo da cabeça fica abaixo dela).
 INFANTRY["ec_daemonette_t"] = _legion("ec_daemonette", 1.15, 0.88)
+
+
+# Lote de 2026-12-23 (GLBs triverse.ai da raiz do mod, peças de
+# tools/models/legion_kits.py com o AO da malha inteira já na cor por
+# tools/models/kit_ao.py): o mesmo formato das Legiões, em outras civs.
+def _kit(piece, civ, height, top=0.92, tris=5000, **kw):
+	return dict(_legion(piece, height, top, **kw), civ=civ, tris=tris)
+
+
+# Adepta Sororitas. Repentia (cabeça raspada, tanga vermelha), Celestina
+# (elmo de crista, tabardo longo), Canonisa (auréola atrás da cabeça, manto),
+# Missionária (cajado preso nas costas), monge servidor (garras nas mãos,
+# lanterna num poste nas costas: o construtor).
+INFANTRY["sor_repentia_t"] = _kit("sor_repentia", "sororitas", 1.0, 0.97)
+INFANTRY["sor_celestian_t"] = _kit("sor_celestian", "sororitas", 1.05, 0.93, split_legs=0)
+INFANTRY["sor_canoness_t"] = _kit("sor_canoness", "sororitas", 1.1, 0.87, tris=7000, split_legs=0, arm_weights=True)
+INFANTRY["sor_missionary_t"] = _kit("sor_missionary", "sororitas", 1.0, 0.9, tris=6000, split_legs=0, arm_weights=True,
+	rigid=[((0.5, 0.5, 0.75), (1.0, 1.0, 1.0), "chest")])
+INFANTRY["sor_servitor_t"] = _kit("sor_servitor", "sororitas", 1.0, 0.93, split_legs=0, arm_weights=True,
+	rigid=[((0.5, 0.4, 0.8), (0.8, 1.0, 1.0), "chest")])
+# Serafim (asas de penas e auréola) e a Santa Viva (asas douradas): asas atrás
+# dos braços, tão largas quanto eles; mãos e cotovelos medidos na frente
+# (profundidade < 0,42) e tudo atrás vai inteiro com o peito.
+INFANTRY["sor_seraphim_t"] = _kit("sor_seraphim", "sororitas", 1.05, 0.88, split_legs=0,
+	pose={"hand_R": (0.05, 0.2, 0.74), "elbow_R": (0.22, 0.22, 0.745), "hand_L": (0.95, 0.2, 0.74), "elbow_L": (0.78, 0.22, 0.745)},
+	rigid=[((0.0, 0.45, 0.45), (1.0, 1.0, 1.0), "chest")])
+INFANTRY["sor_living_saint_t"] = _kit("sor_living_saint", "sororitas", 1.25, 0.86, tris=8000, split_legs=0, widen=False,
+	pose={"hand_R": (0.01, 0.2, 0.76), "elbow_R": (0.2, 0.22, 0.76), "hand_L": (0.99, 0.2, 0.76), "elbow_L": (0.8, 0.22, 0.76)},
+	rigid=[((0.0, 0.5, 0.4), (1.0, 1.0, 1.0), "chest")])
+# Penitent Engine: o andador do penitente (pose T, flagelos e lança-chamas
+# nos braços), uns 3,6 m: esqueleto e animações na escala 2.
+INFANTRY["sor_penitent_t"] = _kit("sor_penitent", "sororitas", 2.0, 0.95, tris=7000)
+# Dark Eldar: Bruxa (rabo de cavalo alto) e Mandrake (cabelo longo, saia rasgada).
+INFANTRY["de_wych_t"] = _kit("de_wych", "dark_eldar", 1.1, 0.9)
+INFANTRY["de_mandrake_t"] = _kit("de_mandrake", "dark_eldar", 1.15, 0.97, split_legs=0.25)
+# Ratling (Guarda Imperial): o atirador de elite meio-homem, ~0,65 do guarda
+# (o esqueleto encolhe junto, como o do Garoto Ork).
+INFANTRY["ig_ratling_t"] = _kit("ig_ratling", "imperial", 0.65, 1.0, anim_scale=0.65)
+# Tecnomarine (Fuzileiros): servo-braços acima dos ombros (inteiros com o peito).
+INFANTRY["sm_techmarine_t"] = _kit("sm_techmarine", "marines", 1.5, 0.8, tris=7000, rigid=[((0.0, 0.0, 0.8), (1.0, 1.0, 1.0), "chest")])
 # Fuzileiro Espacial (Ultramarine, pose T, tabardo na frente): o novo
 # soldado dos Astartes. ~2,7 m: 1,5 vez o guarda.
 INFANTRY["marines_marine_t"] = dict(_TPOSE, civ="marines",

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (de_hellion). -->
+<skeletons>
+  <standard_skeleton title="de_hellion" id="de_hellion">
+    <bone name="de_hellion_root">
+      <bone name="de_hellion_body">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="de_hellion" target="de_hellion">
+    <identifier>
+      <root>de_hellion_root</root>
+    </identifier>
+    <bone name="de_hellion_root">
+      <target>de_hellion_root</target>
+      <bone name="de_hellion_body">
+        <target>de_hellion_body</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

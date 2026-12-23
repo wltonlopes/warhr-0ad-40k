@@ -30,7 +30,7 @@
     <Civ>sororitas</Civ>
     <GenericName>Capela Eclesiárquica</GenericName>
     <SpecificName>Adepta Sororitas</SpecificName>
-    <Tooltip>Capela Eclesiárquica: o centro da missão. Treina o Tecnossacerdote, as Irmãs de Batalha e a Canonisa e pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
+    <Tooltip>Capela Eclesiárquica: o centro da missão. Treina o Monge Servidor, as Irmãs de Batalha e a Canonisa e pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
     <Icon>structures/sororitas/sororitas_ecclesiarchal_chapel.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowHq</Classes>
     <Requirements disable=""/>

@@ -12,7 +12,7 @@ frente em +Z, que o importador de OBJ põe em -Y).
     textura inteira, no máximo 1024 x 1024.
 
 Uso (na pasta do mod; numpy, Pillow e DracoPy no PYTHONPATH):
-  python3 tools/models/legion_kits.py <trabalho>
+  python3 tools/models/legion_kits.py <trabalho> [peça ...]   (só os kits dessas peças)
 Depois, no Blender 2.80 do snap (tools/fps/rig/run_280.py adapta o rig_infantry.py):
   env -u PYTHONPATH blender -b --python tools/fps/rig/run_280.py -- <trabalho> dg_plague_marine_t ...
 e tools/fps/rig/rig_creature.py para we_invocatus, ts_mutalith, dg_bloat_drone e dg_crawler.
@@ -46,9 +46,11 @@ KITS = {
 	"demonete_female_demon.glb": ["ec_daemonette"],
 	"seekers.glb": ["ec_seeker"],
 	# Veículos dos Dark Eldar (mesmo formato; tools/fps/rig/rig_creature.py de_*)
-	"dark_eldar_raider.glb": ["de_raider"],
+	# Raider e Reaver: os modelos novos de 2026-12-23 (raider.glb e
+	# jetbike_darkeldar.glb) no lugar de dark_eldar_raider.glb e jetbike.glb.
+	"raider.glb": ["de_raider"],
 	"space_fighter.glb": ["de_ravager", "de_raven"],
-	"jetbike.glb": ["de_reaver"],
+	"jetbike_darkeldar.glb": ["de_reaver"],
 	# Necrons (2026-12-22): o Triarch Stalker (rig_creature.py) e os prédios
 	# (pranchas "Dormant Monolith..." e "Forbidden Archive..."), que seguem
 	# para tools/models/tripo_structures.py (uma pasta por prédio).
@@ -62,12 +64,48 @@ KITS = {
 	"church.glb": ["living_saint_shrine", "manufactorum", "ecclesia_nave", "sacred_plasma_generator", "ecclesiarchal_chapel"],
 	"gothic_cathedral.glb": ["pristine_sanctuary", "sororitas_convent", "thermo_plasma_shrine"],
 	"sci_fi_religious_buildings.glb": ["sororitas_turret", "holy_reliquary", "saint_chapel", "relic_forge", "sororitas_listening_post"],
+	# Lote de 2026-12-23 (uma peça por GLB; bípedes pelo rig_infantry.py,
+	# veículos pelo rig_creature.py; o AO da malha inteira entra na cor por
+	# tools/models/kit_ao.py antes do rig).
+	# Adepta Sororitas: Repentia, Celestina, Canonisa, Missionária, monge
+	# servidor (construtor), Serafim (asas e auréola), a Santa Viva, Penitent
+	# Engine, Immolator e Exorcist.
+	"female_warrior.glb": ["sor_repentia"],
+	"sororita_celestian.glb": ["sor_celestian"],
+	"sororitas_canoneles.glb": ["sor_canoness"],
+	"sororitas_missionary.glb": ["sor_missionary"],
+	"sororitas_servittor_monk.glb": ["sor_servitor"],
+	"sororitas_ avegiing angel.glb": ["sor_seraphim"],
+	"living_saint.glb": ["sor_living_saint"],
+	"penitent_engenari.glb": ["sor_penitent"],
+	"imolador.glb": ["sor_immolator"],
+	"sororitas_exosit.glb": ["sor_exorcist"],
+	# Dark Eldar: Bruxa, Mandrake e Hellion (na prancha de voo).
+	"female_wych_darkeldar_02.glb": ["de_wych"],
+	"mandrack.glb": ["de_mandrake"],
+	"alien_warrior(1).glb": ["de_hellion"],
+	# Guarda Imperial, Fuzileiros e T'au.
+	"ratling.glb": ["ig_ratling"],
+	"tech_marine.glb": ["sm_techmarine"],
+	"tau_av104.glb": ["tau_riptide"],
+	"tau_heavy_starship.glb": ["tau_tiger_shark"],
+	# Folhas de armas (props por tools/fps/rig/tripo_weapons.py --sheet=...):
+	# armas das Irmãs, escudo/alabarda/maça das Celestinas e as armas
+	# steampunk (fuzil longo dos Ratlings).
+	"sororita_weapons.glb": ["sheet_sororitas"],
+	"sororitas_lanca.glb": ["sheet_celestian"],
+	"steampunk_weapons.glb": ["sheet_steampunk"],
 }
 
 # Textura maior que TEX (os prédios: o atlas 4096 do kit dividido por 4 ou 5 peças).
 TEX_OF = {"becron_structures.glb": 2048, "necron_strutures01.glb": 2048, "seekers.glb": 2048,
 	# Sororitas: o atlas inteiro (4096), fonte do bake de tools/models/lowpoly_bake.py.
-	"church.glb": 4096, "gothic_cathedral.glb": 4096, "sci_fi_religious_buildings.glb": 4096}
+	"church.glb": 4096, "gothic_cathedral.glb": 4096, "sci_fi_religious_buildings.glb": 4096,
+	# Veículos e figuras grandes do lote de 2026-12-23; as folhas de armas.
+	"living_saint.glb": 2048, "sororitas_canoneles.glb": 2048, "sororitas_missionary.glb": 2048, "tech_marine.glb": 2048,
+	"penitent_engenari.glb": 2048, "imolador.glb": 2048, "sororitas_exosit.glb": 2048,
+	"raider.glb": 2048, "tau_av104.glb": 2048, "tau_heavy_starship.glb": 2048,
+	"sororita_weapons.glb": 2048, "sororitas_lanca.glb": 2048, "steampunk_weapons.glb": 2048}
 
 COMPONENT = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
 WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
@@ -179,9 +217,14 @@ def split(pos, uv, tris, img, out, names, gap=GAP, tex=TEX):
 
 def main():
 	out = os.path.join(sys.argv[1], "dl_legion")
+	only = set(sys.argv[2:])
 	for glb, names in KITS.items():
-		# Na raiz do mod (onde o usuário deixou) ou em refs/legions/ (pacotes de origem, fora do Git).
-		path = next((p for p in (os.path.join(MOD, glb), os.path.join(MOD, "refs", "legions", glb)) if os.path.isfile(p)), None)
+		if only and not only & set(names):
+			continue
+		# Na raiz do mod (onde o usuário deixou), em refs/legions/ (pacotes de
+		# origem, fora do Git) ou nas pastas de LEGION_KITS_DIRS (separadas por ":").
+		dirs = [MOD, os.path.join(MOD, "refs", "legions")] + [d for d in os.environ.get("LEGION_KITS_DIRS", "").split(":") if d]
+		path = next((p for p in (os.path.join(d, glb) for d in dirs) if os.path.isfile(p)), None)
 		if not path:
 			print(glb, "(não está na raiz nem em refs/legions/: as peças já separadas ficam)")
 			continue

@@ -319,6 +319,38 @@
 		"tris": 5000,
 		"tris_original": 5000
 	},
+	"de_mandrake_t": {
+		"max": [
+			2.23,
+			0.499,
+			4.564
+		],
+		"mesh": "skeletal/dark_eldar/de_mandrake_t.dae",
+		"min": [
+			-2.23,
+			-0.358,
+			0.0
+		],
+		"texture": "skeletal/dark_eldar/de_mandrake_t.png",
+		"tris": 5000,
+		"tris_original": 49890
+	},
+	"de_wych_t": {
+		"max": [
+			2.188,
+			0.521,
+			4.705
+		],
+		"mesh": "skeletal/dark_eldar/de_wych_t.dae",
+		"min": [
+			-2.188,
+			-0.419,
+			0.0
+		],
+		"texture": "skeletal/dark_eldar/de_wych_t.png",
+		"tris": 5000,
+		"tris_original": 49996
+	},
 	"dg_blightlord_t": {
 		"max": [
 			5.052,
@@ -654,6 +686,22 @@
 		"texture": "skeletal/eldar/eldar_wraithlord_t.png",
 		"tris": 6868,
 		"tris_original": 6868
+	},
+	"ig_ratling_t": {
+		"max": [
+			1.48,
+			0.498,
+			2.502
+		],
+		"mesh": "skeletal/imperial/ig_ratling_t.dae",
+		"min": [
+			-1.48,
+			-0.494,
+			0.0
+		],
+		"texture": "skeletal/imperial/ig_ratling_t.png",
+		"tris": 5000,
+		"tris_original": 50000
 	},
 	"imperial_cadian_f": {
 		"max": [
@@ -1086,6 +1134,150 @@
 		"texture": "skeletal/orks/ork_warboss_t.png",
 		"tris": 5064,
 		"tris_original": 5080
+	},
+	"sm_techmarine_t": {
+		"max": [
+			3.624,
+			1.513,
+			7.218
+		],
+		"mesh": "skeletal/marines/sm_techmarine_t.dae",
+		"min": [
+			-3.624,
+			-1.269,
+			0.0
+		],
+		"texture": "skeletal/marines/sm_techmarine_t.png",
+		"tris": 6986,
+		"tris_original": 50000
+	},
+	"sor_canoness_t": {
+		"max": [
+			2.215,
+			0.803,
+			4.867
+		],
+		"mesh": "skeletal/sororitas/sor_canoness_t.dae",
+		"min": [
+			-2.215,
+			-0.557,
+			0.0
+		],
+		"texture": "skeletal/sororitas/sor_canoness_t.png",
+		"tris": 7000,
+		"tris_original": 49978
+	},
+	"sor_celestian_t": {
+		"max": [
+			1.904,
+			0.532,
+			4.346
+		],
+		"mesh": "skeletal/sororitas/sor_celestian_t.dae",
+		"min": [
+			-1.904,
+			-0.443,
+			0.0
+		],
+		"texture": "skeletal/sororitas/sor_celestian_t.png",
+		"tris": 5000,
+		"tris_original": 50000
+	},
+	"sor_living_saint_t": {
+		"max": [
+			2.271,
+			1.064,
+			5.595
+		],
+		"mesh": "skeletal/sororitas/sor_living_saint_t.dae",
+		"min": [
+			-2.271,
+			-0.728,
+			0.0
+		],
+		"texture": "skeletal/sororitas/sor_living_saint_t.png",
+		"tris": 8000,
+		"tris_original": 49996
+	},
+	"sor_missionary_t": {
+		"max": [
+			1.907,
+			0.685,
+			4.277
+		],
+		"mesh": "skeletal/sororitas/sor_missionary_t.dae",
+		"min": [
+			-1.907,
+			-0.505,
+			0.0
+		],
+		"texture": "skeletal/sororitas/sor_missionary_t.png",
+		"tris": 6000,
+		"tris_original": 50000
+	},
+	"sor_penitent_t": {
+		"max": [
+			3.87,
+			1.163,
+			8.105
+		],
+		"mesh": "skeletal/sororitas/sor_penitent_t.dae",
+		"min": [
+			-3.87,
+			-1.109,
+			0.0
+		],
+		"texture": "skeletal/sororitas/sor_penitent_t.png",
+		"tris": 7000,
+		"tris_original": 50000
+	},
+	"sor_repentia_t": {
+		"max": [
+			1.995,
+			0.403,
+			3.969
+		],
+		"mesh": "skeletal/sororitas/sor_repentia_t.dae",
+		"min": [
+			-1.995,
+			-0.408,
+			0.0
+		],
+		"texture": "skeletal/sororitas/sor_repentia_t.png",
+		"tris": 4960,
+		"tris_original": 50000
+	},
+	"sor_seraphim_t": {
+		"max": [
+			2.305,
+			0.791,
+			4.593
+		],
+		"mesh": "skeletal/sororitas/sor_seraphim_t.dae",
+		"min": [
+			-2.305,
+			-0.492,
+			0.0
+		],
+		"texture": "skeletal/sororitas/sor_seraphim_t.png",
+		"tris": 5000,
+		"tris_original": 50000
+	},
+	"sor_servitor_t": {
+		"max": [
+			2.786,
+			0.841,
+			4.139
+		],
+		"mesh": "skeletal/sororitas/sor_servitor_t.dae",
+		"min": [
+			-2.786,
+			-0.647,
+			0.0
+		],
+		"texture": "skeletal/sororitas/sor_servitor_t.png",
+		"tris": 5000,
+		"tris_original": 50000
 	},
 	"tau_crisis_t": {
 		"max": [

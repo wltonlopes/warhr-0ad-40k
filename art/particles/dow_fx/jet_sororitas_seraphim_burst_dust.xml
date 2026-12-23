@@ -14,7 +14,7 @@
     <uniform name="velocity.y" min="0.30" max="1.60"/>
     <uniform name="velocity.z" min="-6.00" max="6.00"/>
     <uniform name="velocity.angle" min="-1.00" max="1.00"/>
-    <uniform name="size" min="1.10" max="1.61"/>
+    <uniform name="size" min="1.30" max="1.90"/>
     <constant name="size.growthRate" value="1.80"/>
     <uniform name="color.r" min="0.480" max="0.520"/>
     <uniform name="color.g" min="0.440" max="0.470"/>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reforço de esquadrão: Mandrake (comprado com o esquadrão selecionado). -->
+<Entity parent="dow_member|units/dark_eldar/mandrake">
+  <Cost>
+    <Population>0</Population>
+    <BuildTime>8</BuildTime>
+    <Resources replace="">
+      <requisition>60</requisition>
+      <energy>15</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <GenericName>Mandrake</GenericName>
+    <Tooltip>Reforço: mais um soldado para o esquadrão selecionado.</Tooltip>
+    <SelectionGroupName>units/dark_eldar/squad_mandrakes</SelectionGroupName>
+  </Identity>
+</Entity>

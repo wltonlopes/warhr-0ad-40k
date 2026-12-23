@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Tecnossacerdote da Eclesiarquia: Sacerdote do Deus-Máquina a serviço da Ordem: ergue os conventos e santuários a partir dos contêineres STC e repara os veículos. -->
+<!-- Monge Servidor da Eclesiarquia: Servidor de túnica e garras a serviço da Ordem: ergue os conventos e santuários a partir dos contêineres STC e repara os veículos. -->
 <Entity parent="template_unit_support_civilian">
   <Attack replace="">
     <Ranged>
@@ -58,11 +58,11 @@
   </Health>
   <Identity>
     <Civ>sororitas</Civ>
-    <GenericName>Tecnossacerdote da Eclesiarquia</GenericName>
+    <GenericName>Monge Servidor da Eclesiarquia</GenericName>
     <SpecificName>Adepta Sororitas</SpecificName>
     <Phenotype datatype="tokens">male female</Phenotype>
-    <Tooltip>Sacerdote do Deus-Máquina a serviço da Ordem: ergue os conventos e santuários a partir dos contêineres STC e repara os veículos.</Tooltip>
-    <Icon>w40k/astra_inf/enginseer.png</Icon>
+    <Tooltip>Servidor de túnica e garras a serviço da Ordem: ergue os conventos e santuários a partir dos contêineres STC e repara os veículos.</Tooltip>
+    <Icon>units/sororitas/sor_servitor_t.png</Icon>
     <Classes datatype="tokens">Worker DowBuilder</Classes>
   </Identity>
   <Resistance>
@@ -101,6 +101,6 @@
     <Bonus>1.5</Bonus>
   </Veterancy>
   <VisualActor>
-    <Actor>units/w40k/imperial/techpriest.xml</Actor>
+    <Actor>units/sororitas/servitor.xml</Actor>
   </VisualActor>
 </Entity>

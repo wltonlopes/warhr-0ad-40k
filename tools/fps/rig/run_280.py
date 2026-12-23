@@ -7,6 +7,7 @@ do snap: troca as duas chamadas que mudaram de nome e o resto é igual.
 
 Uso (na pasta do mod; usado nas Legiões do Caos em 2026-12-22):
   env -u PYTHONPATH blender -b --python tools/fps/rig/run_280.py -- <trabalho> [modelo ...]
+  RUN_280_SCRIPT=tripo_weapons.py ... (as folhas de armas, mesmas chamadas)
 """
 import math
 import os
@@ -51,4 +52,6 @@ class _Ops:
 
 if bpy.app.version < (3, 2, 0):
 	bpy.ops = _Ops(bpy.ops)
-runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rig_infantry.py"), run_name="__main__")
+# RUN_280_SCRIPT: outro script da pasta com as mesmas chamadas (tripo_weapons.py).
+runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get("RUN_280_SCRIPT", "rig_infantry.py")),
+	run_name="__main__")

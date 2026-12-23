@@ -30,7 +30,7 @@
     <Civ>sororitas</Civ>
     <GenericName>Convento da Adepta Sororitas</GenericName>
     <SpecificName>Adepta Sororitas</SpecificName>
-    <Tooltip>Convento da Adepta Sororitas: treina as Irmãs, as Serafins, o Pregador do Ministorum e, no Nível 2, as Retribuidoras e as Celestinas.</Tooltip>
+    <Tooltip>Convento da Adepta Sororitas: treina as Irmãs, as Serafins, as Repentia, a Missionária do Ministorum e, no Nível 2, as Retribuidoras e as Celestinas.</Tooltip>
     <Icon>structures/sororitas/sororitas_sororitas_convent.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
     <Requirements disable=""/>
@@ -47,6 +47,7 @@
     <Entities datatype="tokens" replace="">
       units/sororitas/squad_sisters
       units/sororitas/squad_seraphim
+      units/sororitas/squad_repentia
       units/sororitas/squad_retributors
       units/sororitas/squad_celestians
       units/sororitas/hero_priest

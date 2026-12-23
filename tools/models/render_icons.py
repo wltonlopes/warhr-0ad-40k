@@ -36,7 +36,9 @@ CREATURES = {"ork_squigoth": "orks", "chaos_defiler": "chaos", "imperial_sentine
 	"we_invocatus": "chaos", "ts_mutalith": "chaos", "dg_bloat_drone": "chaos", "dg_crawler": "chaos",
 	"de_raider": "dark_eldar", "de_ravager": "dark_eldar", "de_raven": "dark_eldar",
 	"de_reaver": "dark_eldar", "de_talos": "dark_eldar", "ec_seeker": "chaos",
-	"nc_triarch_stalker": "necron"}
+	"nc_triarch_stalker": "necron",
+	# Lote de 2026-12-23
+	"sor_immolator": "sororitas", "sor_exorcist": "sororitas", "de_hellion": "dark_eldar", "tau_riptide": "tau", "tau_tiger_shark": "tau"}
 for _k, _civ in CREATURES.items():
 	REPORT.setdefault(_k, {"mesh": "skeletal/%s/%s.dae" % (_civ, _k), "texture": "skeletal/%s/%s.png" % (_civ, _k), "whole": True})
 # Warp Beast dos Dark Eldar: o Bio-Dragão do mars_wars (modelo Tripo do
@@ -47,6 +49,10 @@ REPORT.setdefault("dark_eldar_warp_beast", {"mesh": "skeletal/swarm_bio_dragon.d
 for _k in ("chaos_daemon_prince_t", "chaos_bloodthirster_t", "chaos_terminator_t") + tuple(k for k in REPORT if k[:3] in ("dg_", "we_", "wb_", "ts_", "ec_")):
 	if _k in REPORT:
 		REPORT[_k] = dict(REPORT[_k], whole=True)
+# Lote de 2026-12-23 (esqueletos ajustados e reescalados): busto na pose de
+# repouso (a pose absoluta da animação deformaria o corpo).
+for _k in [k for k in REPORT if k.endswith("_t") and k[:4] in ("sor_", "de_w", "de_m", "ig_r", "sm_t")]:
+	REPORT[_k] = dict(REPORT[_k], rest=True)
 # Altura do corpo do jogo (guarda): o busto dos maiores sai proporcionalmente mais aberto.
 HUMAN = 4.64
 MOUNTS = {"leman_russ": ["leman_russ_turret"], "chimera": ["chimera_turret"]}
@@ -177,7 +183,7 @@ def main():
 		for turret in MOUNTS.get(name, []):
 			load(turret, REPORT[turret]["mount"])
 		bust = cat == "skeletal" and not entry.get("whole")
-		if bust:
+		if bust and not entry.get("rest"):
 			pose_like_game()
 		path = os.path.join(MOD, "art", "textures", "ui", "session", "portraits", kind, civ, name + ".png")
 		render(name, path, bust)
