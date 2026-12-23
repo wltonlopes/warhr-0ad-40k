@@ -7,9 +7,9 @@
 		<variant frequency="1" name="Base">
 			<mesh>vehicle/tau/barracuda.dae</mesh>
 			<textures>
-				<texture file="vehicle/tau/barracuda.png" name="baseTex"/>
-				<texture file="vehicle/tau/barracuda_norm.png" name="normTex"/>
-				<texture file="vehicle/tau/barracuda_spec.png" name="specTex"/>
+				<texture file="vehicle/tau/hammerhead.png" name="baseTex"/>
+				<texture file="vehicle/tau/hammerhead_norm.png" name="normTex"/>
+				<texture file="vehicle/tau/hammerhead_spec.png" name="specTex"/>
 				<texture file="vehicle/tau/ao/barracuda.png" name="aoTex"/>
 			</textures>
 		</variant>

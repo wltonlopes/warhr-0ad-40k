@@ -57,7 +57,7 @@
       <Template>special/dow/powers/chaos_hell_talon</Template>
       <Mission>air_patrol</Mission>
       <RequiredTechnology>phase_city</RequiredTechnology>
-      <Icon>special/chaos_hell_talon.png</Icon>
+      <Icon>special/chaos_death_guard_hell_talon.png</Icon>
       <Name>Patrulha de Hell Talons</Name>
       <Tooltip>Dois Hell Talons decolam do Fosso Mecânico, circulam sobre o ponto escolhido por 45 s com autocanhões e bombas infernais, e voltam.</Tooltip>
     </special_1>

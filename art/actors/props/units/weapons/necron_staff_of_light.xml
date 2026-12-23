@@ -7,7 +7,7 @@
 		<variant frequency="1" name="Base">
 			<mesh>props/necron/staff_of_light.dae</mesh>
 			<textures>
-				<texture file="props/necron/staff_of_light.png" name="baseTex"/>
+				<texture file="props/necron/gauss_flayer.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>

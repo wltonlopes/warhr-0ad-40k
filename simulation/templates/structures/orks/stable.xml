@@ -60,7 +60,7 @@
       <Template>special/dow/powers/orks_fighta_bommer_strafe</Template>
       <Mission>air_patrol</Mission>
       <RequiredTechnology>phase_city</RequiredTechnology>
-      <Icon>special/orks_fighta_bommer_strafe.png</Icon>
+      <Icon>special/orks_bommerz.png</Icon>
       <Name>Patrulha de Fighta-Bommerz</Name>
       <Tooltip>Dois Fighta-Bommerz decolam da Oficina do Mek, rodam sobre o ponto escolhido por 40 s metralhando com big shootas e rokkits tudo o que se mexe, e voltam (se der).</Tooltip>
     </special_1>

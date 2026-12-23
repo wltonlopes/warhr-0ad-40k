@@ -9,7 +9,7 @@
 		<variant frequency="1" name="Base">
 			<mesh>skeletal/tyranids/tyranid_spore_mine.dae</mesh>
 			<textures>
-				<texture file="skeletal/tyranids/tyranid_spore_mine.png" name="baseTex"/>
+				<texture file="skeletal/tyranids/tyranid_ripper.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>

@@ -49,7 +49,7 @@
       <Template>special/dow/powers/necron_lance</Template>
       <Mission>orbital_laser</Mission>
       <RequiredTechnology>phase_town</RequiredTechnology>
-      <Icon>special/necron_lance.png</Icon>
+      <Icon>special/necron_celestial.png</Icon>
       <Name>Feixe de Transposição</Name>
       <Tooltip>Uma nave tumular em órbita varre o ponto escolhido com um feixe verde que desfaz a matéria.</Tooltip>
     </special_1>

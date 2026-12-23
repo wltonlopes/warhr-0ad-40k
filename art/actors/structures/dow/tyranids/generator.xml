@@ -7,9 +7,9 @@
 		<variant frequency="1" name="Base">
 			<mesh>structural/tyranids/reclamation_pool.dae</mesh>
 			<textures>
-				<texture file="structural/tyranids/reclamation_pool.png" name="baseTex"/>
-				<texture file="structural/tyranids/reclamation_pool_norm.png" name="normTex"/>
-				<texture file="structural/tyranids/reclamation_pool_spec.png" name="specTex"/>
+				<texture file="structural/tyranids/capillary_tower.png" name="baseTex"/>
+				<texture file="structural/tyranids/capillary_tower_norm.png" name="normTex"/>
+				<texture file="structural/tyranids/capillary_tower_spec.png" name="specTex"/>
 				<texture file="structural/tyranids/ao/reclamation_pool.png" name="aoTex"/>
 			</textures>
 		</variant>

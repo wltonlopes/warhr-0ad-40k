@@ -75,7 +75,7 @@
       <Template>special/dow/powers/vraks_thunderbolt</Template>
       <Mission>air_patrol</Mission>
       <RequiredTechnology>phase_city</RequiredTechnology>
-      <Icon>special/vraks_thunderbolt.png</Icon>
+      <Icon>special/imperial_valkyrie.png</Icon>
       <Name>Patrulha de Thunderbolts</Name>
       <Tooltip>Dois caças Thunderbolt decolam do Comando Padrão Marte, circulam sobre o ponto escolhido por 45 s abatendo aeronaves e metralhando veículos e tropas com autocanhões, e voltam para pousar.</Tooltip>
     </special_1>
@@ -86,7 +86,7 @@
       <BombCount>22</BombCount>
       <BombingLength>110</BombingLength>
       <RequiredTechnology>phase_city</RequiredTechnology>
-      <Icon>special/vraks_marauder.png</Icon>
+      <Icon>special/imperial_valkyrie.png</Icon>
       <Name>Bombardeio do Marauder</Name>
       <Tooltip>Um bombardeiro pesado Marauder cruza o campo devagar e despeja um tapete longo de bombas: arrasa infantaria em massa e bases. Fere também quem for seu.</Tooltip>
     </special_2>

@@ -53,7 +53,7 @@
       <Cooldown>230</Cooldown>
       <Template>special/dow/powers/chaos_warp_storm</Template>
       <RequiredTechnology>phase_city</RequiredTechnology>
-      <Icon>special/chaos_word_bearers_warp_storm.png</Icon>
+      <Icon>special/chaos_death_guard_warp_storm.png</Icon>
       <Name>Tempestade Disforme</Name>
       <Tooltip>A Disformidade transborda no ponto escolhido: uma tempestade púrpura vai à deriva, e os raios profanos só atingem os inimigos.</Tooltip>
     </sandstorm>

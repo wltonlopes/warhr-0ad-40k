@@ -6,7 +6,7 @@
 		<variant frequency="1" name="Base">
 			<mesh>props/vraks/vraks_xaphan_staff.dae</mesh>
 			<textures>
-				<texture file="props/vraks/vraks_xaphan_staff.png" name="baseTex"/>
+				<texture file="props/legions/legion_manreaper.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>

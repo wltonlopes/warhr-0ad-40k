@@ -541,3 +541,7 @@ write("simulation/data/w40k/game.json", json.dumps(game, ensure_ascii=False, ind
 write("tools/fps/hidden_meshes.json", json.dumps(sorted(HIDDEN_MESHES), indent=1) + "\n")
 write("tools/fps/portraits.json", json.dumps(portraits, ensure_ascii=False, indent=1) + "\n")
 print(f"ok: {len(D.RACES)} raças, {n_units} unidades, {n_players} avatares, {n_structs} estruturas, {len(HIDDEN_MESHES)} malhas ocultas")
+
+# Texturas idênticas de peças do mesmo kit viram um arquivo só (tools/dedup_textures.py).
+import subprocess, sys  # noqa: E401,E402
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dedup_textures.py"), "--apply"], check=True)

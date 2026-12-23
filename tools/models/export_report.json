@@ -31,10 +31,10 @@
 			-6.878,
 			0.0
 		],
-		"norm": "vehicle/tau/barracuda_norm.png",
+		"norm": "vehicle/tau/hammerhead_norm.png",
 		"props": {},
-		"spec": "vehicle/tau/barracuda_spec.png",
-		"texture": "vehicle/tau/barracuda.png",
+		"spec": "vehicle/tau/hammerhead_spec.png",
+		"texture": "vehicle/tau/hammerhead.png",
 		"tris": 386,
 		"tris_original": 386
 	},
@@ -51,10 +51,10 @@
 			-6.965,
 			0.0
 		],
-		"norm": "vehicle/imperial/basilisk_norm.png",
+		"norm": "vehicle/imperial/leman_russ_norm.png",
 		"props": {},
-		"spec": "vehicle/imperial/basilisk_spec.png",
-		"texture": "vehicle/imperial/basilisk.png",
+		"spec": "vehicle/imperial/leman_russ_spec.png",
+		"texture": "vehicle/imperial/leman_russ.png",
 		"tris": 2794,
 		"tris_original": 2794
 	},
@@ -76,10 +76,10 @@
 			-0.112,
 			4.284
 		],
-		"norm": "vehicle/imperial/basilisk_norm.png",
+		"norm": "vehicle/imperial/leman_russ_norm.png",
 		"props": {},
-		"spec": "vehicle/imperial/basilisk_spec.png",
-		"texture": "vehicle/imperial/basilisk.png",
+		"spec": "vehicle/imperial/leman_russ_spec.png",
+		"texture": "vehicle/imperial/leman_russ.png",
 		"tris": 1264,
 		"tris_original": 1264
 	},
@@ -3997,10 +3997,10 @@
 			-8.0,
 			0.0
 		],
-		"norm": "vehicle/imperial/thunderbolt_norm.png",
+		"norm": "vehicle/imperial/leman_russ_norm.png",
 		"props": {},
-		"spec": "vehicle/imperial/thunderbolt_spec.png",
-		"texture": "vehicle/imperial/thunderbolt.png",
+		"spec": "vehicle/imperial/leman_russ_spec.png",
+		"texture": "vehicle/imperial/leman_russ.png",
 		"tris": 1060,
 		"tris_original": 1060
 	},
@@ -4064,9 +4064,9 @@
 			-10.019,
 			-0.4
 		],
-		"norm": "structural/tyranids/brood_womb_norm.png",
-		"spec": "structural/tyranids/brood_womb_spec.png",
-		"texture": "structural/tyranids/brood_womb.png",
+		"norm": "structural/tyranids/brood_spire_norm.png",
+		"spec": "structural/tyranids/brood_spire_spec.png",
+		"texture": "structural/tyranids/brood_spire.png",
 		"tris": 3602,
 		"tris_original": 3602
 	},
@@ -4102,9 +4102,9 @@
 			-12.122,
 			-0.4
 		],
-		"norm": "structural/tyranids/carnifex_chamber_norm.png",
-		"spec": "structural/tyranids/carnifex_chamber_spec.png",
-		"texture": "structural/tyranids/carnifex_chamber.png",
+		"norm": "structural/tyranids/brood_spire_norm.png",
+		"spec": "structural/tyranids/brood_spire_spec.png",
+		"texture": "structural/tyranids/brood_spire.png",
 		"tris": 3280,
 		"tris_original": 3280
 	},
@@ -4121,9 +4121,9 @@
 			-10.345,
 			-0.4
 		],
-		"norm": "structural/tyranids/gaunt_hive_norm.png",
-		"spec": "structural/tyranids/gaunt_hive_spec.png",
-		"texture": "structural/tyranids/gaunt_hive.png",
+		"norm": "structural/tyranids/brood_spire_norm.png",
+		"spec": "structural/tyranids/brood_spire_spec.png",
+		"texture": "structural/tyranids/brood_spire.png",
 		"tris": 3986,
 		"tris_original": 3986
 	},
@@ -4140,9 +4140,9 @@
 			-14.451,
 			-0.5
 		],
-		"norm": "structural/tyranids/hive_spire_norm.png",
-		"spec": "structural/tyranids/hive_spire_spec.png",
-		"texture": "structural/tyranids/hive_spire.png",
+		"norm": "structural/tyranids/capillary_tower_norm.png",
+		"spec": "structural/tyranids/capillary_tower_spec.png",
+		"texture": "structural/tyranids/capillary_tower.png",
 		"tris": 7735,
 		"tris_original": 7735
 	},
@@ -4159,9 +4159,9 @@
 			-7.359,
 			-0.3
 		],
-		"norm": "structural/tyranids/magma_vent_norm.png",
-		"spec": "structural/tyranids/magma_vent_spec.png",
-		"texture": "structural/tyranids/magma_vent.png",
+		"norm": "structural/tyranids/capillary_tower_norm.png",
+		"spec": "structural/tyranids/capillary_tower_spec.png",
+		"texture": "structural/tyranids/capillary_tower.png",
 		"tris": 2280,
 		"tris_original": 2280
 	},
@@ -4178,9 +4178,9 @@
 			-8.414,
 			-0.3
 		],
-		"norm": "structural/tyranids/reclamation_pool_norm.png",
-		"spec": "structural/tyranids/reclamation_pool_spec.png",
-		"texture": "structural/tyranids/reclamation_pool.png",
+		"norm": "structural/tyranids/capillary_tower_norm.png",
+		"spec": "structural/tyranids/capillary_tower_spec.png",
+		"texture": "structural/tyranids/capillary_tower.png",
 		"tris": 2735,
 		"tris_original": 2735
 	},
@@ -4197,9 +4197,9 @@
 			-6.0,
 			-0.3
 		],
-		"norm": "structural/tyranids/spore_chimney_norm.png",
-		"spec": "structural/tyranids/spore_chimney_spec.png",
-		"texture": "structural/tyranids/spore_chimney.png",
+		"norm": "structural/tyranids/capillary_tower_norm.png",
+		"spec": "structural/tyranids/capillary_tower_spec.png",
+		"texture": "structural/tyranids/capillary_tower.png",
 		"tris": 2076,
 		"tris_original": 2076
 	},
@@ -4216,9 +4216,9 @@
 			-11.039,
 			-0.4
 		],
-		"norm": "structural/tyranids/trygon_warren_norm.png",
-		"spec": "structural/tyranids/trygon_warren_spec.png",
-		"texture": "structural/tyranids/trygon_warren.png",
+		"norm": "structural/tyranids/brood_spire_norm.png",
+		"spec": "structural/tyranids/brood_spire_spec.png",
+		"texture": "structural/tyranids/brood_spire.png",
 		"tris": 4902,
 		"tris_original": 4902
 	},

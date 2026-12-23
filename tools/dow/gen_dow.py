@@ -1360,6 +1360,8 @@ def main():
 	# grid_data() grava gui/dow_civs/factions.json sem a arte do seletor (card,
 	# hero, roster); sem o gen_ui depois, o seletor mostra "ui/undefined".
 	subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen_ui.py")], check=True)
+	# Texturas idênticas de peças do mesmo kit viram um arquivo só (tools/dedup_textures.py).
+	subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dedup_textures.py"), "--apply"], check=True)
 
 
 if __name__ == "__main__":

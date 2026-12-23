@@ -50,7 +50,7 @@
       <Template>special/dow/powers/chaos_hellfire</Template>
       <Mission>orbital_saturation</Mission>
       <RequiredTechnology>phase_town</RequiredTechnology>
-      <Icon>special/chaos_thousand_sons_hellfire.png</Icon>
+      <Icon>special/chaos_death_guard_hellfire.png</Icon>
       <Name>Fogo Infernal da Frota Negra</Name>
       <Tooltip>A Frota Negra em órbita despeja fogo infernal sobre a área: projéteis vermelhos que incendeiam tudo, inclusive os seus.</Tooltip>
     </special_1>

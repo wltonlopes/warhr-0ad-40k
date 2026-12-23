@@ -64,7 +64,7 @@
       <BombCount>4</BombCount>
       <BombingLength>14</BombingLength>
       <RequiredTechnology>phase_town</RequiredTechnology>
-      <Icon>special/vraks_valkyrie.png</Icon>
+      <Icon>special/imperial_valkyrie.png</Icon>
       <Name>Ataque de Precisão da Valkyrie</Name>
       <Tooltip>Uma Valkyrie vem da direção do Comando Mecanizado e dispara uma salva curta de foguetes pesados exatamente sobre o alvo: ótimo contra blindados e estruturas isoladas.</Tooltip>
     </special_1>

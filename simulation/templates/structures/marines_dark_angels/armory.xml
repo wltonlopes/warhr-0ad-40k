@@ -51,7 +51,7 @@
       <Template>special/dow/powers/marines_lance_battery</Template>
       <Mission>orbital_saturation</Mission>
       <RequiredTechnology>phase_town</RequiredTechnology>
-      <Icon>special/marines_dark_angels_lance_battery.png</Icon>
+      <Icon>special/badab_lance_battery.png</Icon>
       <Name>Baterias de Lança</Name>
       <Tooltip>A barca de batalha do Capítulo dispara as baterias de lança: poucos impactos azuis, quase verticais e devastadores sobre a área.</Tooltip>
     </special_1>

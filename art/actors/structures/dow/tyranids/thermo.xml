@@ -7,9 +7,9 @@
 		<variant frequency="1" name="Base">
 			<mesh>structural/tyranids/magma_vent.dae</mesh>
 			<textures>
-				<texture file="structural/tyranids/magma_vent.png" name="baseTex"/>
-				<texture file="structural/tyranids/magma_vent_norm.png" name="normTex"/>
-				<texture file="structural/tyranids/magma_vent_spec.png" name="specTex"/>
+				<texture file="structural/tyranids/capillary_tower.png" name="baseTex"/>
+				<texture file="structural/tyranids/capillary_tower_norm.png" name="normTex"/>
+				<texture file="structural/tyranids/capillary_tower_spec.png" name="specTex"/>
 				<texture file="structural/tyranids/ao/magma_vent.png" name="aoTex"/>
 			</textures>
 		</variant>

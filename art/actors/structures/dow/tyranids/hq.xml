@@ -7,9 +7,9 @@
 		<variant frequency="1" name="Base">
 			<mesh>structural/tyranids/hive_spire.dae</mesh>
 			<textures>
-				<texture file="structural/tyranids/hive_spire.png" name="baseTex"/>
-				<texture file="structural/tyranids/hive_spire_norm.png" name="normTex"/>
-				<texture file="structural/tyranids/hive_spire_spec.png" name="specTex"/>
+				<texture file="structural/tyranids/capillary_tower.png" name="baseTex"/>
+				<texture file="structural/tyranids/capillary_tower_norm.png" name="normTex"/>
+				<texture file="structural/tyranids/capillary_tower_spec.png" name="specTex"/>
 				<texture file="structural/tyranids/ao/hive_spire.png" name="aoTex"/>
 			</textures>
 		</variant>

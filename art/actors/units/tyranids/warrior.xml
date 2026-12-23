@@ -8,7 +8,7 @@
 		<variant frequency="1" name="Base">
 			<mesh>skeletal/tyranids/tyranid_warrior.dae</mesh>
 			<textures>
-				<texture file="skeletal/tyranids/tyranid_warrior.png" name="baseTex"/>
+				<texture file="skeletal/tyranids/tyranid_prime.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>

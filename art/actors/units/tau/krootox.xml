@@ -8,7 +8,7 @@
 		<variant frequency="1" name="Base">
 			<mesh>skeletal/tau/tau_krootox.dae</mesh>
 			<textures>
-				<texture file="skeletal/tau/tau_krootox.png" name="baseTex"/>
+				<texture file="skeletal/tau/tau_knarloc.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>

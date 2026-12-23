@@ -4,7 +4,7 @@
 	<script directory="gui/common/"/>
 	<script file="gui/w40k/w40k.js"/>
 
-	<object type="image" sprite="stretched:w40k/menu_background.png" size="0 0 100% 100%">
+	<object type="image" sprite="stretched:pregame/backgrounds/warhr_battle.png" size="0 0 100% 100%">
 		<action on="Tick">wkTick();</action>
 		<object type="image" sprite="stretched:fps/vignette_dark.png" size="0 0 100% 100%" ghost="true"/>
 		<object type="image" sprite="color: 0 0 0 120" size="0 0 100% 100%" ghost="true"/>

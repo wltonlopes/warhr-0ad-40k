@@ -451,3 +451,7 @@ def main():
 
 
 main()
+
+# Texturas idênticas de peças do mesmo kit viram um arquivo só (tools/dedup_textures.py).
+import subprocess, sys  # noqa: E401,E402
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dedup_textures.py"), "--apply"], check=True)

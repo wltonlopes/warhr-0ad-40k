@@ -7,9 +7,9 @@
 		<variant frequency="1" name="Base">
 			<mesh>structural/tyranids/carnifex_chamber.dae</mesh>
 			<textures>
-				<texture file="structural/tyranids/carnifex_chamber.png" name="baseTex"/>
-				<texture file="structural/tyranids/carnifex_chamber_norm.png" name="normTex"/>
-				<texture file="structural/tyranids/carnifex_chamber_spec.png" name="specTex"/>
+				<texture file="structural/tyranids/brood_spire.png" name="baseTex"/>
+				<texture file="structural/tyranids/brood_spire_norm.png" name="normTex"/>
+				<texture file="structural/tyranids/brood_spire_spec.png" name="specTex"/>
 				<texture file="structural/tyranids/ao/carnifex_chamber.png" name="aoTex"/>
 			</textures>
 		</variant>

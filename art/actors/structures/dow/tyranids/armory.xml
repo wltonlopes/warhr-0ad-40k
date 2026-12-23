@@ -7,9 +7,9 @@
 		<variant frequency="1" name="Base">
 			<mesh>structural/tyranids/brood_womb.dae</mesh>
 			<textures>
-				<texture file="structural/tyranids/brood_womb.png" name="baseTex"/>
-				<texture file="structural/tyranids/brood_womb_norm.png" name="normTex"/>
-				<texture file="structural/tyranids/brood_womb_spec.png" name="specTex"/>
+				<texture file="structural/tyranids/brood_spire.png" name="baseTex"/>
+				<texture file="structural/tyranids/brood_spire_norm.png" name="normTex"/>
+				<texture file="structural/tyranids/brood_spire_spec.png" name="specTex"/>
 				<texture file="structural/tyranids/ao/brood_womb.png" name="aoTex"/>
 			</textures>
 		</variant>

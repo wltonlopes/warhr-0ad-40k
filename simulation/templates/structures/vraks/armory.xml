@@ -56,7 +56,7 @@
       <Template>special/dow/powers/imperial_artillery</Template>
       <Mission>orbital_saturation</Mission>
       <RequiredTechnology>phase_town</RequiredTechnology>
-      <Icon>special/vraks_artillery.png</Icon>
+      <Icon>special/imperial_artillery.png</Icon>
       <Name>Bombardeio de Artilharia</Name>
       <Tooltip>O Controle Tático manda as coordenadas para as baterias Basilisk fora do mapa: uma barragem de obuses cai em arco sobre a área. Fere também quem for seu.</Tooltip>
     </special_1>

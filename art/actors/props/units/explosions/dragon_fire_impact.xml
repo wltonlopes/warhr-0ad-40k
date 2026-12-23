@@ -11,7 +11,7 @@
         <prop actor="particle/dragon_embers_gold.xml" attachpoint="root"/>
       </props>
       <textures>
-        <texture file="props/invisible_carrier.png" name="baseTex"/>
+        <texture file="props/tracer_spec.png" name="baseTex"/>
       </textures>
     </variant>
   </group>
