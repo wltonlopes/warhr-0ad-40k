@@ -54,6 +54,7 @@ TARGET = {
 }
 NORM_SIZE = 1024       # relevo assado (o detalhe da pintura entra junto)
 AO_SIZE = 1024
+SPEC_SIZE = 1024       # brilho dos prédios "direct"
 CAGE = 0.25            # metros: os raios do bake saem até aqui fora da malha baixa
 MARGIN = 8
 
@@ -313,6 +314,12 @@ def build(name, folder, part=None):
 		n = g[..., :3] * 2 - 1
 		n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-6)
 		TS.write_png(os.path.join(skins, rel + "_norm.png"), np.dstack((n * 0.5 + 0.5, np.ones(n.shape[:2]))))
+		# o brilho é suave: 1024 basta (um quarto do arquivo)
+		spec = os.path.join(skins, rel + "_spec.png")
+		img = bpy.data.images.load(spec, check_existing=False)
+		img.colorspace_settings.name = "Non-Color"
+		TS.write_png(spec, resize(arr(img), SPEC_SIZE)[..., :3])
+		bpy.data.images.remove(img)
 	else:
 		combine_normals(geo, detail, os.path.join(skins, rel + "_norm.png"))
 	os.remove(detail)
