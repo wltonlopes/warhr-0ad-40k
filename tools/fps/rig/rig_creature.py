@@ -35,6 +35,7 @@ import os
 import sys
 
 import bpy
+import numpy as np
 from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -561,12 +562,60 @@ def export_dae(path, objs, anim=False):
 	open(path, "w", encoding="utf-8").write(txt)
 
 
+# Faces do avesso ou faltando (decimação dos GLBs triverse.ai, cascos de
+# tanque abertos): a mesma pergunta de tools/models/fix_faces.py, de que lado
+# cada face é VISTA pelas câmeras do jogo. Vista só pelo verso: invertida;
+# vista pelos dois lados: ganha a cópia invertida. Nada é apagado (a torre
+# gira e mostraria o que estava escondido).
+_FF = None
+FACE_SHARE = 0.3
+
+
+def fix_faces(bm, mw):
+	global _FF
+	import bmesh
+	if _FF is None:
+		path = os.path.join(MOD, "tools", "models", "fix_faces.py")
+		src = open(path, encoding="utf-8").read()
+		_FF = {"__file__": path}
+		exec(compile(src[:src.index("\nmain()")], "fix_faces.py", "exec"), _FF)
+	# orientação coerente antes (normais para fora em cada pedaço fechado);
+	# a visibilidade conserta o que sobrar (cascos abertos, placas soltas)
+	bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+	bm.faces.ensure_lookup_table()
+	faces = list(bm.faces)
+	P = np.array([[tuple(mw @ l.vert.co) for l in f.loops] for f in faces])
+	front, back = _FF["visibility"](P)
+	m = _FF["MIN_PIXELS"]
+	# superfícies curvas: na silhueta (vista de raspão) o verso aparece em
+	# poucos pixels; só conta o lado que tiver uma parte boa dos pixels
+	k = FACE_SHARE
+	flip = [faces[i] for i in np.where((back >= m) & (front < k * back))[0]]
+	both = [faces[i] for i in np.where((back >= np.maximum(m, k * front)) & (front >= np.maximum(m, k * back)))[0]]
+	bmesh.ops.reverse_faces(bm, faces=flip)
+	dup = bmesh.ops.duplicate(bm, geom=both)
+	bmesh.ops.reverse_faces(bm, faces=[g for g in dup["geom"] if isinstance(g, bmesh.types.BMFace)])
+	log("   faces: %d invertidas, %d com verso novo (de %d; %d vistas só pela frente)" % (len(flip), len(both), len(faces),
+		int(((front >= m) & (back < m)).sum())))
+
+
 def build(name, cfg):
 	bpy.ops.wm.read_factory_settings(use_empty=True)
 	char = import_model(os.path.join(WORK, cfg["src"]))
 	char.name = name
 	place(char, cfg)
 	before = em.tri_count(char)
+	if cfg.get("faces"):
+		# vértices repetidos nas costuras do UV (cada lado da costura tem o
+		# seu): soldados antes de reduzir, senão a redução rasga a malha ali
+		# e abre frestas; o UV fica nos cantos das faces, não se perde
+		import bmesh
+		bm = bmesh.new()
+		bm.from_mesh(char.data)
+		lo, hi = em.bounds([char])
+		bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-4 * max(hi[i] - lo[i] for i in range(3)))
+		bm.to_mesh(char.data)
+		bm.free()
 	if cfg.get("tris") and before > cfg["tris"]:
 		mod = char.modifiers.new("Decimate", "DECIMATE")
 		mod.ratio = cfg["tris"] / before
@@ -581,6 +630,8 @@ def build(name, cfg):
 	bmesh.ops.delete(bm, geom=[e for e in bm.edges if not e.link_faces], context="EDGES")
 	bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
 	bmesh.ops.triangulate(bm, faces=bm.faces[:])
+	if cfg.get("faces"):
+		fix_faces(bm, char.matrix_world)
 	bm.to_mesh(char.data)
 	bm.free()
 	if cfg.get("smooth"):
@@ -1415,6 +1466,11 @@ CREATURES["am_omnissiah"] = dict(_legion_src("am_omnissiah"), civ="mechanicus", 
 		((0.5, 0.0, 0.0), (1.0, 1.0, 0.46), "leg_L")],
 	anims=_stalker_anims())
 CREATURES["am_aetos"] = dict(_skiff("am_aetos", 10.0, 7.0, 9, 0.4, 6000), civ="mechanicus", smooth=50, tex_max=2048)
+
+
+# Tanques e máquinas das Sororitas e dos Mecânicos: faces do avesso consertadas.
+for _k in ("sor_immolator", "sor_exorcist", "am_leman_russ", "am_hell_stalker", "am_cathedral_tank", "am_omnissiah", "am_aetos"):
+	CREATURES[_k] = dict(CREATURES[_k], faces=True)
 
 
 def main():

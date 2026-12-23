@@ -88,7 +88,7 @@ ACTOR_TEXT = {
 		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel=SKEL),
 }
 FOOTPRINT = {"mechanicus:leman_russ": (6.0, 9.5, 7.0), "mechanicus:hell_stalker": (7.5, 10.0, 7.5), "mechanicus:cathedral_tank": (12.5, 13.0, 12.0),
-	"mechanicus:omnissiah": (5.0, 5.0, 6.0), "mechanicus:aetos": (10.0, 7.0, 13.0), "mechanicus:palatir": (6.0, 4.5, 8.0),
+	"mechanicus:omnissiah": (5.0, 5.0, 6.0), "mechanicus:aetos": (10.0, 7.0, 13.0), "mechanicus:palatir": (11.0, 8.0, 16.0),
 	"mechanicus:kataphron": (4.0, 3.5, 5.0)}
 U_ = "units/mechanicus/am_%s.png"   # retratos de tools/models/render_icons.py
 

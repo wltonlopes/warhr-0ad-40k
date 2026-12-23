@@ -350,7 +350,8 @@ INFANTRY["am_dominus_t"] = _kit("am_dominus", "mechanicus", 1.15, 0.88, tris=700
 # Palatir (o andador-cavaleiro de espada e canhão de plasma nos braços, pose
 # T, estandarte na cintura), feitos como o Penitent Engine.
 INFANTRY["am_kataphron_t"] = _kit("am_kataphron", "mechanicus", 1.7, 0.97, tris=7000)
-INFANTRY["am_palatir_t"] = _kit("am_palatir", "mechanicus", 2.6, 0.95, tris=8000)
+# Palatir: o dobro do primeiro tamanho (pedido de 2026-12-23), ~20 m como um Cavaleiro.
+INFANTRY["am_palatir_t"] = _kit("am_palatir", "mechanicus", 5.2, 0.95, tris=8000)
 # Fuzileiro Espacial (Ultramarine, pose T, tabardo na frente): o novo
 # soldado dos Astartes. ~2,7 m: 1,5 vez o guarda.
 INFANTRY["marines_marine_t"] = dict(_TPOSE, civ="marines",

@@ -157,7 +157,10 @@ DEPTH = {"gun": 0.075, "staff": 0.06, "blade": 0.035, "shield": 1.0}
 # com os Fuzileiros (espada de energia, fuzil longo) ficam como estão.
 GUARD_SIZE = (0.85, 1.3)
 SIZE = {n: GUARD_SIZE for n in ("imperial_lasgun", "imperial_lasgun_cadian", "imperial_laspistol", "imperial_ripper_gun",
-	"ratling_sniper_rifle", "sororitas_bolter", "sororitas_flamer", "sororitas_melta", "celestian_mace")}
+	"ratling_sniper_rifle", "celestian_mace")}
+# As armas das Irmãs têm o perfil alto (cabo e carregador): no tamanho da
+# Guarda ficavam do tamanho do tronco. Bem mais curtas, sem engrossar.
+SIZE.update({n: (0.62, 1.0) for n in ("sororitas_bolter", "sororitas_flamer", "sororitas_melta")})
 # o grupo 8 tem a garra verde (Eldar, no alto, fora de uso) e restos do bolter
 # de assalto (embaixo): "8low" são só os vértices de baixo
 SPLIT8_Z = 0.64

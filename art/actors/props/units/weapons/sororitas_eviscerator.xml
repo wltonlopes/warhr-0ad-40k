@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machado-serra do Caos (Berserker de Khorne): tools/models/chaos_chainaxe.py.
+     Lâmina para +Z, origem no punho. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/chaos/sororitas_eviscerator.dae</mesh>
+			<textures>
+				<texture file="props/chaos/sororitas_eviscerator.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

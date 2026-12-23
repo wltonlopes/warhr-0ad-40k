@@ -49,14 +49,14 @@
 	},
 	"am_palatir_t": {
 		"max": [
-			7.077,
-			2.292,
-			10.536
+			14.154,
+			4.583,
+			21.072
 		],
 		"mesh": "skeletal/mechanicus/am_palatir_t.dae",
 		"min": [
-			-7.077,
-			-3.072,
+			-14.154,
+			-6.145,
 			0.0
 		],
 		"texture": "skeletal/mechanicus/am_palatir_t.png",

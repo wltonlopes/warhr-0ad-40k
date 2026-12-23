@@ -114,8 +114,8 @@
     <Range>100</Range>
   </Vision>
   <Footprint replace="">
-    <Square width="6.0" depth="4.5"/>
-    <Height>8.0</Height>
+    <Square width="11.0" depth="8.0"/>
+    <Height>16.0</Height>
   </Footprint>
   <Repairable>
     <RepairTimeRatio>4.0</RepairTimeRatio>

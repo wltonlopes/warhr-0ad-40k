@@ -59,7 +59,7 @@ ACTOR_TEXT = {
 		"Irmã de Batalha com o lança-chamas", True, skel=_SIS),
 	"sister_melta": LU._biped("marines_sister_t", "assault_rifle", [("tripo_sororitas_melta", "weapon_R")],
 		"Irmã de Batalha com o fuzil de fusão", True, skel=_SIS),
-	"repentia": LU._biped("sor_repentia_t", "sword_2h", [("chaos_chainaxe", "weapon_R")], "Irmã Repentia: o eviscerador", skel=SKEL),
+	"repentia": LU._biped("sor_repentia_t", "sword_2h", [("sororitas_eviscerator", "weapon_R")], "Irmã Repentia: o eviscerador (o machado-serra do Caos na escala humana)", skel=SKEL),
 	"celestian": LU._biped("sor_celestian_t", "axe_pistol", [("tripo_celestian_mace", "weapon_R"), ("tripo_celestian_shield", "weapon_L")],
 		"Celestina Sacresanta: maça e escudo", skel=SKEL),
 	"canoness": LU._biped("sor_canoness_t", "axe_pistol", [("tripo_imperial_power_sword", "weapon_R"), ("tripo_marines_bolt_pistol", "weapon_L")],

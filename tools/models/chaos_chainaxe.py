@@ -14,6 +14,7 @@ Uso (na pasta do mod):  blender -b --python tools/models/chaos_chainaxe.py
 """
 import math
 import os
+import sys
 
 import bmesh
 import bpy
@@ -23,6 +24,11 @@ MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 NAME = "chaos_chainaxe"
 # Para mãos de Astartes (~2,7 m, escala 1,5 do corpo do jogo).
 SCALE = 1.5
+# Outra versão (nome e escala depois de "--"): o eviscerador das Irmãs
+# Repentia, humanas, sai com "-- sororitas_eviscerator 0.75".
+_args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+if _args:
+	NAME, SCALE = _args[0], float(_args[1])
 
 # Paleta (sRGB): faixa -> cor.
 PALETTE = {
@@ -34,6 +40,15 @@ PALETTE = {
 }
 KEYS = list(PALETTE)
 
+
+
+def _cone(bm, seg, r1, r2, depth):
+	"""create_cone dos dois Blenders: radius1/2 nos novos; no 2.80 o parâmetro
+	se chama diameter1/2, mas age como raio."""
+	try:
+		return bmesh.ops.create_cone(bm, cap_ends=True, segments=seg, radius1=r1, radius2=r2, depth=depth)
+	except TypeError:
+		return bmesh.ops.create_cone(bm, cap_ends=True, segments=seg, diameter1=r1, diameter2=r2, depth=depth)
 
 def uv_of(key):
 	i = KEYS.index(key)
@@ -63,13 +78,13 @@ def prism(bm, outline, thick, key):
 
 
 def cylinder(bm, r, z0, z1, key, seg=10):
-	res = bmesh.ops.create_cone(bm, cap_ends=True, segments=seg, radius1=r, radius2=r, depth=z1 - z0)
+	res = _cone(bm, seg, r, r, z1 - z0)
 	bmesh.ops.translate(bm, verts=res["verts"], vec=(0, 0, (z0 + z1) / 2))
 	tag(bm, {f for v in res["verts"] for f in v.link_faces}, key)
 
 
 def cone(bm, r, z0, z1, key, seg=8):
-	res = bmesh.ops.create_cone(bm, cap_ends=True, segments=seg, radius1=r, radius2=0.0, depth=z1 - z0)
+	res = _cone(bm, seg, r, 0.0, z1 - z0)
 	bmesh.ops.translate(bm, verts=res["verts"], vec=(0, 0, (z0 + z1) / 2))
 	tag(bm, {f for v in res["verts"] for f in v.link_faces}, key)
 
@@ -148,9 +163,9 @@ ACTOR = '''<?xml version="1.0" encoding="utf-8"?>
 	<castshadow/>
 	<group>
 		<variant frequency="1" name="Base">
-			<mesh>props/chaos/chaos_chainaxe.dae</mesh>
+			<mesh>props/chaos/%(name)s.dae</mesh>
 			<textures>
-				<texture file="props/chaos/chaos_chainaxe.png" name="baseTex"/>
+				<texture file="props/chaos/%(name)s.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>
@@ -171,7 +186,7 @@ def main():
 	o.select_set(True)
 	bpy.context.view_layer.objects.active = o
 	bpy.ops.wm.collada_export(filepath=dae, selected=True, apply_modifiers=True, triangulate=True)
-	open(os.path.join(MOD, "art/actors/props/units/weapons", NAME + ".xml"), "w", encoding="utf-8").write(ACTOR)
+	open(os.path.join(MOD, "art/actors/props/units/weapons", NAME + ".xml"), "w", encoding="utf-8").write(ACTOR % {"name": NAME})
 	print("@@", NAME, len(o.data.polygons), "faces ->", dae)
 
 
