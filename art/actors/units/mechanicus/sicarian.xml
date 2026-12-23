@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sicariano: lâmina transônica e pistola de rádio (tools/dow/legion_units.py; malha de tools/fps/rig/rig_infantry.py am_skitarii_t). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/am_skitarii_t/axe_pistol/relax.xml">
+			<mesh>skeletal/mechanicus/am_skitarii_t.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_mechanicus_transonic_blade.xml" attachpoint="weapon_R"/>
+				<prop actor="props/units/weapons/tripo_mechanicus_radium_pistol.xml" attachpoint="weapon_L"/>
+			</props>
+			<textures>
+				<texture file="skeletal/mechanicus/am_skitarii_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/am_skitarii_t/axe_pistol/ready.xml" name="ready"/>
+		<variant file="biped/rt/am_skitarii_t/attack_capture.xml"/>
+		<variant file="biped/rt/am_skitarii_t/build.xml"/>
+		<variant file="biped/rt/am_skitarii_t/death_infantry.xml"/>
+		<variant file="biped/rt/am_skitarii_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

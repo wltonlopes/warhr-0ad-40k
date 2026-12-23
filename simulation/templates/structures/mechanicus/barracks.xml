@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Fundição de Guerra Skitarii (barracks) -->
+<Entity parent="structures/rome/barracks">
+  <Cost>
+    <BuildTime>45</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="33.0" depth="30.9"/>
+    <Height>15.8</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="31.0" depth="28.9"/>
+  </Obstruction>
+  <Health>
+    <Max>2500</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>mechanicus</Civ>
+    <GenericName>Fundição de Guerra Skitarii</GenericName>
+    <SpecificName>Adeptus Mechanicus</SpecificName>
+    <Tooltip>Fundição de Guerra Skitarii: treina os Manípulos de Plasma e os Infiltradores Sicarianos.</Tooltip>
+    <Icon>structures/mechanicus/mechanicus_skitarii_war_foundry.png</Icon>
+    <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      w40k_ig_mass_recruitment
+      w40k_ig_military_transport
+      w40k_ig_reserves
+      w40k_ig_infantry_doctrine
+    </Technologies>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/mechanicus/squad_skitarii
+      units/mechanicus/squad_skitarii_plasma
+      units/mechanicus/squad_sicarians
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <StatusBars>
+    <HeightOffset>18.8</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/mechanicus/barracks.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
+  </VisualActor>
+</Entity>

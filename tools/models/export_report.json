@@ -3034,6 +3034,231 @@
 		"tris": 6127,
 		"tris_original": 6579
 	},
+	"mechanicus_cognis_defence_platform": {
+		"ao": "structural/mechanicus/ao/cognis_defence_platform.png",
+		"baked": true,
+		"max": [
+			4.921,
+			5.006,
+			4.661
+		],
+		"mesh": "structural/mechanicus/cognis_defence_platform.dae",
+		"min": [
+			-4.917,
+			-4.278,
+			-0.195
+		],
+		"norm": "structural/mechanicus/cognis_defence_platform_norm.png",
+		"spec": "structural/mechanicus/cognis_defence_platform_spec.png",
+		"texture": "structural/mechanicus/cognis_defence_platform.png",
+		"tris": 5000,
+		"tris_original": 5000
+	},
+	"mechanicus_cognis_defence_platform_gun": {
+		"ao": "structural/mechanicus/ao/cognis_defence_platform_gun.png",
+		"baked": true,
+		"max": [
+			2.892,
+			3.481,
+			1.314
+		],
+		"mesh": "structural/mechanicus/cognis_defence_platform_gun.dae",
+		"min": [
+			-2.221,
+			-4.063,
+			0.0
+		],
+		"mount": [
+			0.03,
+			-0.937,
+			4.66
+		],
+		"norm": "structural/mechanicus/cognis_defence_platform_gun_norm.png",
+		"spec": "structural/mechanicus/cognis_defence_platform_gun_spec.png",
+		"texture": "structural/mechanicus/cognis_defence_platform_gun.png",
+		"tris": 2414,
+		"tris_original": 2414
+	},
+	"mechanicus_cybernetica_control_nexus": {
+		"ao": "structural/mechanicus/ao/cybernetica_control_nexus.png",
+		"baked": true,
+		"max": [
+			13.967,
+			12.991,
+			17.069
+		],
+		"mesh": "structural/mechanicus/cybernetica_control_nexus.dae",
+		"min": [
+			-13.962,
+			-12.991,
+			-0.388
+		],
+		"norm": "structural/mechanicus/cybernetica_control_nexus_norm.png",
+		"spec": "structural/mechanicus/cybernetica_control_nexus_spec.png",
+		"texture": "structural/mechanicus/cybernetica_control_nexus.png",
+		"tris": 11000,
+		"tris_original": 11000
+	},
+	"mechanicus_dominus_forge_temple": {
+		"ao": "structural/mechanicus/ao/dominus_forge_temple.png",
+		"baked": true,
+		"max": [
+			16.782,
+			17.0,
+			26.595
+		],
+		"mesh": "structural/mechanicus/dominus_forge_temple.dae",
+		"min": [
+			-16.8,
+			-16.986,
+			-0.395
+		],
+		"norm": "structural/mechanicus/dominus_forge_temple_norm.png",
+		"spec": "structural/mechanicus/dominus_forge_temple_spec.png",
+		"texture": "structural/mechanicus/dominus_forge_temple.png",
+		"tris": 12000,
+		"tris_original": 12000
+	},
+	"mechanicus_forge_manufactorum": {
+		"ao": "structural/mechanicus/ao/forge_manufactorum.png",
+		"baked": true,
+		"max": [
+			15.008,
+			12.533,
+			17.418
+		],
+		"mesh": "structural/mechanicus/forge_manufactorum.dae",
+		"min": [
+			-15.0,
+			-12.533,
+			-0.397
+		],
+		"norm": "structural/mechanicus/forge_manufactorum_norm.png",
+		"spec": "structural/mechanicus/forge_manufactorum_spec.png",
+		"texture": "structural/mechanicus/forge_manufactorum.png",
+		"tris": 11000,
+		"tris_original": 11000
+	},
+	"mechanicus_mars_plasma_generator": {
+		"ao": "structural/mechanicus/ao/mars_plasma_generator.png",
+		"baked": true,
+		"max": [
+			7.432,
+			8.0,
+			7.941
+		],
+		"mesh": "structural/mechanicus/mars_plasma_generator.dae",
+		"min": [
+			-7.402,
+			-8.0,
+			-0.3
+		],
+		"norm": "structural/mechanicus/mars_plasma_generator_norm.png",
+		"spec": "structural/mechanicus/mars_plasma_generator_spec.png",
+		"texture": "structural/mechanicus/mars_plasma_generator.png",
+		"tris": 8000,
+		"tris_original": 8000
+	},
+	"mechanicus_mechanicus_armoury": {
+		"ao": "structural/mechanicus/ao/mechanicus_armoury.png",
+		"baked": true,
+		"max": [
+			11.162,
+			11.985,
+			14.542
+		],
+		"mesh": "structural/mechanicus/mechanicus_armoury.dae",
+		"min": [
+			-11.183,
+			-11.985,
+			-0.3
+		],
+		"norm": "structural/mechanicus/mechanicus_armoury_norm.png",
+		"spec": "structural/mechanicus/mechanicus_armoury_spec.png",
+		"texture": "structural/mechanicus/mechanicus_armoury.png",
+		"tris": 10000,
+		"tris_original": 10000
+	},
+	"mechanicus_noosphere_relay": {
+		"ao": "structural/mechanicus/ao/noosphere_relay.png",
+		"baked": true,
+		"max": [
+			5.493,
+			4.412,
+			7.8
+		],
+		"mesh": "structural/mechanicus/noosphere_relay.dae",
+		"min": [
+			-5.496,
+			-4.413,
+			-0.194
+		],
+		"norm": "structural/mechanicus/noosphere_relay_norm.png",
+		"spec": "structural/mechanicus/noosphere_relay_spec.png",
+		"texture": "structural/mechanicus/noosphere_relay.png",
+		"tris": 8000,
+		"tris_original": 8000
+	},
+	"mechanicus_skitarii_war_foundry": {
+		"ao": "structural/mechanicus/ao/skitarii_war_foundry.png",
+		"baked": true,
+		"max": [
+			16.0,
+			14.963,
+			15.429
+		],
+		"mesh": "structural/mechanicus/skitarii_war_foundry.dae",
+		"min": [
+			-16.0,
+			-14.953,
+			-0.403
+		],
+		"norm": "structural/mechanicus/skitarii_war_foundry_norm.png",
+		"spec": "structural/mechanicus/skitarii_war_foundry_spec.png",
+		"texture": "structural/mechanicus/skitarii_war_foundry.png",
+		"tris": 11000,
+		"tris_original": 11000
+	},
+	"mechanicus_thermic_plasma_reactor": {
+		"ao": "structural/mechanicus/ao/thermic_plasma_reactor.png",
+		"baked": true,
+		"max": [
+			8.129,
+			9.496,
+			11.372
+		],
+		"mesh": "structural/mechanicus/thermic_plasma_reactor.dae",
+		"min": [
+			-8.121,
+			-9.5,
+			-0.299
+		],
+		"norm": "structural/mechanicus/thermic_plasma_reactor_norm.png",
+		"spec": "structural/mechanicus/thermic_plasma_reactor_spec.png",
+		"texture": "structural/mechanicus/thermic_plasma_reactor.png",
+		"tris": 10000,
+		"tris_original": 10000
+	},
+	"mechanicus_void_shield_generator": {
+		"ao": "structural/mechanicus/ao/void_shield_generator.png",
+		"baked": true,
+		"max": [
+			11.027,
+			12.0,
+			15.322
+		],
+		"mesh": "structural/mechanicus/void_shield_generator.dae",
+		"min": [
+			-11.011,
+			-11.997,
+			-0.3
+		],
+		"norm": "structural/mechanicus/void_shield_generator_norm.png",
+		"spec": "structural/mechanicus/void_shield_generator_spec.png",
+		"texture": "structural/mechanicus/void_shield_generator.png",
+		"tris": 12000,
+		"tris_original": 12000
+	},
 	"monolith": {
 		"max": [
 			12.6,

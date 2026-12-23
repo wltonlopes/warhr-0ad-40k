@@ -1347,6 +1347,8 @@ def main():
 	F.VRAKS.assets(write)
 	# Adepta Sororitas: os actors dos modelos do usuário (tools/dow/sororitas.py).
 	F.SORORITAS.assets(write)
+	# Adeptus Mechanicus: os actors das figuras do usuário (tools/dow/mechanicus.py).
+	F.MECHANICUS.assets(write)
 	# Ratlings, Riptide e Tiger Shark (tools/dow/kit_units.py).
 	F.KIT_UNITS.assets(write)
 	# Decalque de solo dos Tirânidas e dos Necrons (tools/dow/creep.py).

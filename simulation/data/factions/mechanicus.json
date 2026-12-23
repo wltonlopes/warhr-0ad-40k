@@ -1,0 +1,31 @@
+{
+	"Name": "Adeptus Mechanicus",
+	"Doctrine": [
+		{
+			"affects": [
+				"Structure"
+			],
+			"modifications": [
+				{
+					"value": "Health/Max",
+					"multiply": 1.15
+				}
+			]
+		},
+		{
+			"affects": [
+				"Vehicle"
+			],
+			"modifications": [
+				{
+					"value": "Cost/Resources/requisition",
+					"multiply": 0.9
+				},
+				{
+					"value": "Cost/Resources/energy",
+					"multiply": 0.9
+				}
+			]
+		}
+	]
+}

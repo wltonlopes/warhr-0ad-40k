@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Templo-Forja do Dominus (hq) -->
+<Entity parent="structures/rome/civil_centre">
+  <Cost>
+    <BuildTime>150</BuildTime>
+    <Resources replace="">
+      <requisition>1200</requisition>
+      <energy>400</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="34.6" depth="35.0"/>
+    <Height>27.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="32.6" depth="33.0"/>
+  </Obstruction>
+  <Health>
+    <Max>5000</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>mechanicus</Civ>
+    <GenericName>Templo-Forja do Dominus</GenericName>
+    <SpecificName>Adeptus Mechanicus</SpecificName>
+    <Tooltip>Templo-Forja do Dominus: o coração da forja. Treina o Enginseer, as Coortes Skitarii e o Dominus e pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
+    <Icon>structures/mechanicus/mechanicus_dominus_forge_temple.png</Icon>
+    <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowHq</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <ResourceTrickle>
+    <Rates>
+      <requisition>2.0</requisition>
+    </Rates>
+    <Interval>1000</Interval>
+  </ResourceTrickle>
+  <ResourceDropsite disable=""/>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      phase_town_{civ}
+      phase_city_{civ}
+      unlock_shared_los
+      w40k_ig_vox
+      w40k_ig_command_post
+      w40k_ig_tactical_planning
+      w40k_ig_supply_chain
+      w40k_ig_military_production
+      w40k_ig_defensive_doctrine
+    </Technologies>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/mechanicus/builder
+      units/mechanicus/squad_skitarii
+      units/mechanicus/hero_dominus
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>40</Bonus>
+  </Population>
+  <StatusBars>
+    <HeightOffset>30.0</HeightOffset>
+  </StatusBars>
+  <Detector>
+    <Range>60</Range>
+  </Detector>
+  <VisualActor>
+    <Actor>structures/dow/mechanicus/hq.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_7x7.xml</FoundationActor>
+  </VisualActor>
+</Entity>

@@ -173,6 +173,61 @@
 		"card": "dow/civs/card_sororitas.png"
 	},
 	{
+		"civ": "mechanicus",
+		"name": "Adeptus Mechanicus",
+		"group": "Imperium",
+		"emblem": "dow/emblems/mechanicus.png",
+		"history": "O Culto da Máquina de Marte: tecno-sacerdotes que veneram o Omnissiah e guardam o segredo de toda a tecnologia do Imperium. Suas legiões Skitarii, mais máquina que homem, marcham com fuzis galvânicos e calibres de plasma; o Enginseer ergue as forjas e desperta os espíritos das máquinas, e o Dominus conduz a guerra com a fé fria do cálculo.",
+		"bonuses": [
+			{
+				"name": "Bênção do Omnissiah",
+				"desc": "Os espíritos das máquinas protegem a forja: prédios com +15% de vida e veículos 10% mais baratos."
+			},
+			{
+				"name": "Legiões Skitarii",
+				"desc": "Cada Coorte Skitarii leva um calibre de plasma; os Sicarianos se infiltram e caçam com a lâmina transônica."
+			},
+			{
+				"name": "Noosfera",
+				"desc": "O Retransmissor da Noosfera liga a forja: os Enginseers erguem e reparam prédios e máquinas."
+			}
+		],
+		"builder": "Enginseer",
+		"mode": "build",
+		"squads": [
+			"Coorte Skitarii Ranger",
+			"Manípulo de Plasma Skitarii",
+			"Infiltradores Sicarianos"
+		],
+		"artParent": "imperial",
+		"leader": "Tecno-Sacerdote Dominus",
+		"roster": [
+			{
+				"name": "Coorte Skitarii Ranger",
+				"icon": "w40k/mechanicus/r0c0.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Manípulo de Plasma Skitarii",
+				"icon": "w40k/mechanicus/r0c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Infiltradores Sicarianos",
+				"icon": "w40k/mechanicus/r0c3.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Tecno-Sacerdote Dominus",
+				"icon": "w40k/mechanicus/r2c0.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "255 91 69",
+		"hero": "dow/civs/hero_mechanicus.png",
+		"card": "dow/civs/card_mechanicus.png"
+	},
+	{
 		"civ": "marines",
 		"name": "Space Marines",
 		"group": "Imperium",

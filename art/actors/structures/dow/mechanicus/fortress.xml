@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Gerador de Escudo de Vácuo -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>structural/mechanicus/void_shield_generator.dae</mesh>
+			<textures>
+				<texture file="structural/mechanicus/void_shield_generator.png" name="baseTex"/>
+				<texture file="structural/mechanicus/void_shield_generator_norm.png" name="normTex"/>
+				<texture file="structural/mechanicus/void_shield_generator_spec.png" name="specTex"/>
+				<texture file="structural/mechanicus/ao/void_shield_generator.png" name="aoTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="alive"/>
+		<variant name="death">
+			<props>
+				<prop actor="particle/destruction_smoke_med.xml" attachpoint="root"/>
+				<prop actor="particle/destruction_dust_med.xml" attachpoint="root"/>
+				<prop actor="particle/exp_big.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans_ao_parallax_spec.xml</material>
+</actor>

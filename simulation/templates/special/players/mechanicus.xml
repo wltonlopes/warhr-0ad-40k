@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Adeptus Mechanicus: sem casas; Requisição dos pontos estratégicos e do QG, Energia dos geradores. -->
+<Entity parent="template_player">
+  <EntityLimits>
+    <Limits>
+      <Worker>4</Worker>
+      <Field>4</Field>
+      <Reactor>2</Reactor>
+      <Relic>1</Relic>
+      <Drone>6</Drone>
+    </Limits>
+    <LimitChangers>
+      <Field>
+        <CivCentre>2</CivCentre>
+      </Field>
+    </LimitChangers>
+  </EntityLimits>
+  <Player>
+    <BarterMultiplier>
+      <Buy>
+        <requisition>1.0</requisition>
+        <energy>1.0</energy>
+      </Buy>
+      <Sell>
+        <requisition>1.0</requisition>
+        <energy>1.0</energy>
+      </Sell>
+    </BarterMultiplier>
+  </Player>
+  <Identity>
+    <Civ>mechanicus</Civ>
+    <GenericName>Adeptus Mechanicus</GenericName>
+    <History>O Culto da Máquina de Marte: tecno-sacerdotes que veneram o Omnissiah e guardam o segredo de toda a tecnologia do Imperium. Suas legiões Skitarii, mais máquina que homem, marcham com fuzis galvânicos e calibres de plasma; o Enginseer ergue as forjas e desperta os espíritos das máquinas, e o Dominus conduz a guerra com a fé fria do cálculo.</History>
+    <Icon>emblems/emblem_mechanicus.png</Icon>
+  </Identity>
+</Entity>

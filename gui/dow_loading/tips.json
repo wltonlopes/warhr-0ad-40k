@@ -25,6 +25,7 @@
 		"necron": { "name": "Necrons", "motto": "Legiões de metal que não morrem" },
 		"tau": { "name": "Império Tau", "motto": "Pelo Bem Maior" },
 		"sororitas": { "name": "Adepta Sororitas", "motto": "Fé, fogo e a fúria do Imperador" },
+		"mechanicus": { "name": "Adeptus Mechanicus", "motto": "O conhecimento é poder: guarde-o bem" },
 		"vraks": { "name": "Vraks", "motto": "A heresia do Arqui-Diácono Xaphan" },
 		"badab": { "name": "Badab", "motto": "A secessão do Tirano de Badab" }
 	},

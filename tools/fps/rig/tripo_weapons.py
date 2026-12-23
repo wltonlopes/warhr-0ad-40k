@@ -118,6 +118,15 @@ WEAPONS_CEL = {
 }
 WEAPONS_STEAM = {
 	"ratling_sniper_rifle": ([5], "gun", 2.6, 0.3, "Fuzil de precisão do Ratling (steampunk)"),
+	# Adeptus Mechanicus: o mesmo fuzil longo vira o galvânico dos Skitarii
+	# (maior), o fuzil de plasma azul o calibre de plasma, a lâmina curva a
+	# transônica dos Sicarianos e as três pistolas as de arco, rádio e volkite.
+	"mechanicus_galvanic_rifle": ([5], "gun", 2.9, 0.3, "Fuzil galvânico dos Skitarii"),
+	"mechanicus_plasma_caliver": ([3], "gun", 2.9, 0.3, "Calibre de plasma dos Skitarii"),
+	"mechanicus_transonic_blade": ([1], "blade", 2.6, 0.12, "Lâmina transônica (Sicarianos e o Dominus)"),
+	"mechanicus_arc_pistol": ([0], "gun", 1.7, 0.3, "Pistola de arco (Mechanicus)"),
+	"mechanicus_radium_pistol": ([2], "gun", 1.7, 0.3, "Pistola de rádio (Mechanicus)"),
+	"mechanicus_volkite_pistol": ([4], "gun", 1.8, 0.3, "Pistola volkite (Dominus)"),
 }
 SHEETS = {
 	"armas": dict(weapons=WEAPONS, clusters=CLUSTERS, texture="armas", zip="armas.zip"),

@@ -39,7 +39,9 @@
 		// Vraks, a facção de Xaphan (tools/dow/vraks.py).
 		"vraks",
 		// Adepta Sororitas (tools/dow/sororitas.py).
-		"sororitas"];
+		"sororitas",
+		// Adeptus Mechanicus (tools/dow/mechanicus.py).
+		"mechanicus"];
 
 	/**
 	 * Ordem de construção: [template, quantidade]. Vale a primeira linha

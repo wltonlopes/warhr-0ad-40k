@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Gerador de Plasma (generator) -->
+<Entity parent="structures/rome/field">
+  <Cost>
+    <BuildTime>30</BuildTime>
+    <Resources replace="">
+      <requisition>80</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="15.8" depth="17.0"/>
+    <Height>8.2</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="13.8" depth="15.0"/>
+  </Obstruction>
+  <Health>
+    <Max>900</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+    <Category>Field</Category>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>mechanicus</Civ>
+    <GenericName>Gerador de Plasma</GenericName>
+    <SpecificName>Adeptus Mechanicus</SpecificName>
+    <Tooltip>Gerador de Plasma: 1 de Energia por segundo. Limite de 4, mais 2 por Quartel-General.</Tooltip>
+    <Icon>structures/mechanicus/mechanicus_mars_plasma_generator.png</Icon>
+    <Classes datatype="tokens">DowGenerator</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <ResourceSupply disable=""/>
+  <ResourceTrickle>
+    <Rates>
+      <energy>1.0</energy>
+    </Rates>
+    <Interval>1000</Interval>
+  </ResourceTrickle>
+  <StatusBars>
+    <HeightOffset>11.2</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/mechanicus/generator.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_3x3.xml</FoundationActor>
+  </VisualActor>
+</Entity>

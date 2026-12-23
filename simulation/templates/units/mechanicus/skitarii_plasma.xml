@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Skitarii com Calibre de Plasma: Arma especial da coorte: rajadas de plasma que furam armaduras pesadas e veículos leves. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Calibre de plasma</AttackName>
+      <Damage>
+        <Fire>24</Fire>
+        <Pierce>26</Pierce>
+      </Damage>
+      <MaxRange>34</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>1600</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/las_bolt_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/las_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>340</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
+    </Ranged>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>200</Max>
+  </Health>
+  <Identity>
+    <Civ>mechanicus</Civ>
+    <GenericName>Skitarii com Calibre de Plasma</GenericName>
+    <SpecificName>Adeptus Mechanicus</SpecificName>
+    <Phenotype datatype="tokens">male female</Phenotype>
+    <Tooltip>Arma especial da coorte: rajadas de plasma que furam armaduras pesadas e veículos leves.</Tooltip>
+    <Icon>w40k/mechanicus/r0c1.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>6</Hack>
+        <Pierce>8</Pierce>
+        <Crush>4</Crush>
+        <Fire>4</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/guard_{phenotype}/select.xml</select>
+      <order_walk>voice/w40k/guard_{phenotype}/walk.xml</order_walk>
+      <order_garrison>voice/w40k/guard_{phenotype}/walk.xml</order_garrison>
+      <order_attack>voice/w40k/guard_{phenotype}/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/guard_{phenotype}/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/railgun.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>9.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <VisualActor>
+    <Actor>units/mechanicus/skitarii_plasma.xml</Actor>
+  </VisualActor>
+</Entity>

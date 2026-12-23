@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Tecno-Sacerdote Dominus: Herói de comando: senhor da forja, conserta as máquinas e os Skitarii por perto e queima o inimigo com a pistola volkite. -->
+<Entity parent="template_unit_hero_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Pistola volkite</AttackName>
+      <Damage>
+        <Fire>26</Fire>
+        <Pierce>12</Pierce>
+      </Damage>
+      <MaxRange>45</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/las_bolt_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/las_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>340</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>2.5</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Fire>10</Fire>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Lâmina transônica</AttackName>
+      <Damage>
+        <Hack>45</Hack>
+        <Pierce>15</Pierce>
+      </Damage>
+      <MaxRange>4.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+    </Melee>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Cost>
+    <Population>3</Population>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>400</requisition>
+      <energy>150</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>1500</Max>
+  </Health>
+  <Identity>
+    <Civ>mechanicus</Civ>
+    <GenericName>Tecno-Sacerdote Dominus</GenericName>
+    <SpecificName>Adeptus Mechanicus</SpecificName>
+    <Phenotype datatype="tokens">male female</Phenotype>
+    <Tooltip>Herói de comando: senhor da forja, conserta as máquinas e os Skitarii por perto e queima o inimigo com a pistola volkite.</Tooltip>
+    <Icon>w40k/mechanicus/r2c0.png</Icon>
+    <Classes datatype="tokens">Healer</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>12</Hack>
+        <Pierce>14</Pierce>
+        <Crush>8</Crush>
+        <Fire>8</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/guard_{phenotype}/select.xml</select>
+      <order_walk>voice/w40k/guard_{phenotype}/walk.xml</order_walk>
+      <order_garrison>voice/w40k/guard_{phenotype}/walk.xml</order_garrison>
+      <order_attack>voice/w40k/guard_{phenotype}/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/guard_{phenotype}/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/railgun.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>9.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <Heal>
+    <Range>14</Range>
+    <Health>10</Health>
+    <Interval>2500</Interval>
+    <UnhealableClasses datatype="tokens">Mechanical</UnhealableClasses>
+    <HealableClasses datatype="tokens">Organic</HealableClasses>
+  </Heal>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <VisualActor>
+    <Actor>units/mechanicus/dominus.xml</Actor>
+  </VisualActor>
+</Entity>

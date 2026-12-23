@@ -1,4 +1,52 @@
 {
+	"am_dominus_t": {
+		"max": [
+			3.445,
+			1.097,
+			5.031
+		],
+		"mesh": "skeletal/mechanicus/am_dominus_t.dae",
+		"min": [
+			-3.445,
+			-1.058,
+			0.0
+		],
+		"texture": "skeletal/mechanicus/am_dominus_t.png",
+		"tris": 7000,
+		"tris_original": 17814
+	},
+	"am_enginseer_t": {
+		"max": [
+			3.025,
+			1.041,
+			4.491
+		],
+		"mesh": "skeletal/mechanicus/am_enginseer_t.dae",
+		"min": [
+			-3.025,
+			-1.052,
+			0.0
+		],
+		"texture": "skeletal/mechanicus/am_enginseer_t.png",
+		"tris": 6000,
+		"tris_original": 20306
+	},
+	"am_skitarii_t": {
+		"max": [
+			2.644,
+			0.858,
+			4.184
+		],
+		"mesh": "skeletal/mechanicus/am_skitarii_t.dae",
+		"min": [
+			-2.644,
+			-0.566,
+			0.0
+		],
+		"texture": "skeletal/mechanicus/am_skitarii_t.png",
+		"tris": 4972,
+		"tris_original": 11880
+	},
 	"chaos_berzerker_t": {
 		"max": [
 			3.429,

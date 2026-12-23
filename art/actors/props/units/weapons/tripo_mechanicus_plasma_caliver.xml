@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Calibre de plasma dos Skitarii: arma do usuário (Tripo3D, refs/fps/steampunk_weapons.glb), tools/fps/rig/tripo_weapons.py.
+     Cano para -Y, origem na empunhadura; prop_shoot e prop_projectile na ponta. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/tripo/mechanicus_plasma_caliver.dae</mesh>
+			<textures>
+				<texture file="props/tripo/steampunk_weapons.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

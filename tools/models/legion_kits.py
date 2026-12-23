@@ -107,6 +107,15 @@ KITS = {
 	"sororita_weapons.glb": ["sheet_sororitas"],
 	"sororitas_lanca.glb": ["sheet_celestian"],
 	"steampunk_weapons.glb": ["sheet_steampunk"],
+	# Adeptus Mechanicus (2026-12-23, pranchas mechanico_01..04.png): três
+	# prédios por GLB, de baixo para cima (o de cima da prancha é o último);
+	# malha baixa e bake por tools/models/lowpoly_bake.py (modo "repack").
+	"mechanic_01.glb": ["cult_mechanicus_sanctum", "skitarii_war_foundry", "dominus_forge_temple"],
+	"mechanic_02.glb": ["mechanicus_armoury", "cybernetica_control_nexus", "forge_manufactorum"],
+	"mechanic_03.glb": ["thermic_plasma_reactor", "mars_plasma_generator", "archaeotech_archive"],
+	"mechanic_04.glb": ["void_shield_generator", "cognis_defence_platform", "noosphere_relay"],
+	# As três figuras de manto: Skitarii, Enginseer e o Dominus (de baixo para cima).
+	"scifi_robed_figure.glb": ["am_skitarii", "am_enginseer", "am_dominus"],
 }
 
 # Textura maior que TEX (os prédios: o atlas 4096 do kit dividido por 4 ou 5 peças).
@@ -121,7 +130,11 @@ TEX_OF = {"becron_structures.glb": 2048, "necron_strutures01.glb": 2048, "seeker
 	# Prédios novos das Sororitas: a textura inteira, fonte do bake.
 	"sororitas_chapel.glb": 2048, "sororitas_convent.glb": 2048, "manufacurum.glb": 2048,
 	"sororitas_plasma_reator.glb": 2048, "thermal_plasma_reator.glb": 2048, "holy_relicary.glb": 2048,
-	"pristine_santuary.glb": 2048, "shirine_saint_living.glb": 2048, "sororitas_listerning_post.glb": 2048}
+	"pristine_santuary.glb": 2048, "shirine_saint_living.glb": 2048, "sororitas_listerning_post.glb": 2048,
+	# Adeptus Mechanicus: o atlas inteiro (4096) dos prédios, fonte do bake;
+	# as figuras dividem um atlas 4096, cada uma fica com ele em 2048.
+	"mechanic_01.glb": 4096, "mechanic_02.glb": 4096, "mechanic_03.glb": 4096, "mechanic_04.glb": 4096,
+	"scifi_robed_figure.glb": 2048}
 
 COMPONENT = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
 WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}

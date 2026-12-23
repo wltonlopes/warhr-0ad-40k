@@ -45,6 +45,15 @@ TARGET = {
 	"pristine_sanctuary": (15000, 2048, "direct"), "holy_reliquary": (12000, 2048, "direct"),
 	"sacred_plasma_generator": (9000, 2048, "direct"), "thermo_plasma_shrine": (9000, 2048, "direct"),
 	"sororitas_listening_post": (7000, 2048, "direct"),
+	# Adeptus Mechanicus (2026-12-23, três prédios por atlas 4096): "repack"
+	# decima como o "direct", mas reempacota só as ilhas de UV do prédio numa
+	# textura própria e assa a cor do atlas nela (ilhas inteiras, sem picotar).
+	"dominus_forge_temple": (12000, 2048, "repack"), "skitarii_war_foundry": (11000, 2048, "repack"),
+	"forge_manufactorum": (11000, 2048, "repack"), "cybernetica_control_nexus": (11000, 2048, "repack"),
+	"mechanicus_armoury": (10000, 2048, "repack"), "void_shield_generator": (12000, 2048, "repack"),
+	"thermic_plasma_reactor": (10000, 2048, "repack"), "mars_plasma_generator": (8000, 2048, "repack"),
+	"noosphere_relay": (8000, 1024, "repack"), "cognis_defence_platform": (5000, 1024, "repack"),
+	"cognis_defence_platform_gun": (4000, 1024, "repack"),
 	"sororitas_turret": (1500, 1024), "sororitas_turret_gun": (1000, 512),
 	# Necrons (peças de becron_structures.glb e necron_strutures01.glb)
 	"dormant_monolith": (4500, 2048), "greater_summoning_core": (4500, 2048), "forbidden_archive": (4000, 2048),
@@ -156,6 +165,20 @@ def make_low_direct(high, target):
 	for p in low.data.polygons:
 		p.use_smooth = True
 	return low
+
+
+def pack_islands(o):
+	"""As ilhas de UV do modelo (só as deste prédio) reempacotadas no quadrado
+	inteiro, na mesma proporção entre si: a cor é assada do atlas para elas."""
+	bpy.ops.object.select_all(action="DESELECT")
+	o.select_set(True)
+	bpy.context.view_layer.objects.active = o
+	bpy.context.scene.tool_settings.use_uv_select_sync = True
+	bpy.ops.object.mode_set(mode="EDIT")
+	bpy.ops.mesh.select_all(action="SELECT")
+	bpy.ops.uv.select_all(action="SELECT")
+	bpy.ops.uv.pack_islands(rotate=True, margin=0.004)
+	bpy.ops.object.mode_set(mode="OBJECT")
 
 
 def unwrap(o):
@@ -281,9 +304,12 @@ def build(name, folder, part=None):
 	import glob
 	tex_img = bpy.data.images.load(glob.glob(os.path.join(folder, "*basecolor*"))[0])
 	direct = mode == ["direct"]
-	low = make_low_direct(high, target) if direct else make_low(high, target, size)
+	repack = mode == ["repack"]
+	low = make_low_direct(high, target) if direct or repack else make_low(high, target, size)
 	TS.fix_inside_out(low)
-	if not direct:
+	if repack:
+		pack_islands(low)
+	elif not direct:
 		unwrap(low)
 	skins = os.path.join(MOD, "art/textures/skins")
 	rel = "structural/%s/%s" % (civ, out)

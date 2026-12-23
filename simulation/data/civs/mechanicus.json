@@ -1,0 +1,112 @@
+{
+	"Code": "mechanicus",
+	"Culture": "w40k",
+	"Name": "Adeptus Mechanicus",
+	"Region": "Imperium",
+	"Emblem": "session/portraits/emblems/emblem_mechanicus.png",
+	"History": "O Culto da Máquina de Marte: tecno-sacerdotes que veneram o Omnissiah e guardam o segredo de toda a tecnologia do Imperium. Suas legiões Skitarii, mais máquina que homem, marcham com fuzis galvânicos e calibres de plasma; o Enginseer ergue as forjas e desperta os espíritos das máquinas, e o Dominus conduz a guerra com a fé fria do cálculo.",
+	"Music": [
+		{
+			"File": "w40k/Crusade.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Gregorian_Chant.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Five_Armies.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Clash_Defiant.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "Bênção do Omnissiah",
+			"History": "",
+			"Description": "Os espíritos das máquinas protegem a forja: prédios com +15% de vida e veículos 10% mais baratos."
+		},
+		{
+			"Name": "Legiões Skitarii",
+			"History": "",
+			"Description": "Cada Coorte Skitarii leva um calibre de plasma; os Sicarianos se infiltram e caçam com a lâmina transônica."
+		},
+		{
+			"Name": "Noosfera",
+			"History": "",
+			"Description": "O Retransmissor da Noosfera liga a forja: os Enginseers erguem e reparam prédios e máquinas."
+		}
+	],
+	"WallSets": [],
+	"StartEntities": [
+		{
+			"Template": "structures/mechanicus/hq"
+		},
+		{
+			"Template": "units/mechanicus/builder"
+		},
+		{
+			"Template": "units/mechanicus/squad_skitarii"
+		}
+	],
+	"AINames": [
+		"Forja de Marte",
+		"Forja de Metalica",
+		"Forja de Ryza",
+		"Forja de Lucius",
+		"Forja de Graia",
+		"Forja de Stygies VIII"
+	],
+	"SkirmishReplacements": {
+		"skirmish/structures/default_civil_centre": "structures/mechanicus/hq",
+		"skirmish/units/default_support_female_citizen": "units/mechanicus/builder",
+		"skirmish/units/default_support_civilian": "",
+		"skirmish/units/default_infantry_melee_b": "units/mechanicus/squad_skitarii",
+		"skirmish/units/default_infantry_ranged_b": "",
+		"skirmish/units/default_cavalry": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/structures/default_house_10": "",
+		"skirmish/structures/default_house_5": "",
+		"skirmish/structures/default_corral": "",
+		"skirmish/structures/default_fortress": "",
+		"skirmish/structures/default_market": "",
+		"skirmish/structures/default_temple": "",
+		"skirmish/structures/default_wall_gate": "",
+		"skirmish/structures/default_wall_long": "",
+		"skirmish/structures/default_wall_medium": "",
+		"skirmish/structures/default_wall_short": "",
+		"skirmish/structures/default_wall_tower": "",
+		"skirmish/structures/default_wonder": "",
+		"skirmish/structures/default_farmstead": "",
+		"skirmish/structures/default_storehouse": "",
+		"skirmish/structures/default_dock": "",
+		"skirmish/structures/default_barracks": "structures/mechanicus/barracks",
+		"skirmish/structures/default_field": "structures/mechanicus/generator",
+		"skirmish/structures/default_forge": "structures/mechanicus/armory",
+		"skirmish/structures/default_stable": "structures/mechanicus/stable",
+		"skirmish/structures/default_arsenal": "structures/mechanicus/arsenal",
+		"skirmish/structures/default_range": "",
+		"skirmish/structures/default_sentry_tower": "structures/mechanicus/turret",
+		"skirmish/structures/default_defense_tower": "structures/mechanicus/turret",
+		"skirmish/structures/default_outpost": "",
+		"skirmish/units/special_starting_unit": ""
+	},
+	"SelectableInGameSetup": true
+}

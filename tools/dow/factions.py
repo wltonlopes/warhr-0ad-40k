@@ -1160,6 +1160,9 @@ VRAKS.derive(FACTIONS, VOICES, ORDER)
 # Adepta Sororitas: facção própria das Irmãs de Batalha (tools/dow/sororitas.py), sobre as tabelas da Guarda Imperial.
 import sororitas as SORORITAS  # noqa: E402
 SORORITAS.derive(_sys.modules[__name__])
+# Adeptus Mechanicus: os Mecânicos de Marte (tools/dow/mechanicus.py), sobre as tabelas da Guarda Imperial.
+import mechanicus as MECHANICUS  # noqa: E402
+MECHANICUS.derive(_sys.modules[__name__])
 # Ratlings, Riptide e Tiger Shark (tools/dow/kit_units.py): depois das derivadas.
 import kit_units as KIT_UNITS  # noqa: E402
 KIT_UNITS.setup(_sys.modules[__name__])

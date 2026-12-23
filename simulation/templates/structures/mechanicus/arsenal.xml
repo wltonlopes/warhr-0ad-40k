@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Nexo de Controle Cybernetica (arsenal) -->
+<Entity parent="structures/rome/arsenal">
+  <Cost>
+    <BuildTime>60</BuildTime>
+    <Resources replace="">
+      <requisition>300</requisition>
+      <energy>150</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="28.9" depth="27.0"/>
+    <Height>17.5</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="26.9" depth="25.0"/>
+  </Obstruction>
+  <Health>
+    <Max>2600</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>mechanicus</Civ>
+    <GenericName>Nexo de Controle Cybernetica</GenericName>
+    <SpecificName>Adeptus Mechanicus</SpecificName>
+    <Tooltip>Nexo de Controle Cybernetica (Nível 2): comanda os autômatos de guerra. Exigido pelo Nível 3; libera o Bombardeio Orbital.</Tooltip>
+    <Icon>structures/mechanicus/mechanicus_cybernetica_control_nexus.png</Icon>
+    <Classes datatype="tokens">DowTierBuilding DowArsenal</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      w40k_ig_artillery_batteries
+      w40k_ig_rocket_artillery
+      w40k_ig_indirect_fire
+      w40k_ig_he_shells
+      w40k_ig_trenches
+      w40k_ig_obstacles
+      w40k_ig_bunkers
+      w40k_ig_reinforced_fortifications
+      w40k_ig_anti_air
+      w40k_ig_artillery_doctrine
+    </Technologies>
+  </Researcher>
+  <Trainer disable=""/>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <AirSupportProvider>
+    <orbital_laser>
+      <Cooldown>240</Cooldown>
+      <Template>special/orbital_laser</Template>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Name>Bombardeio Orbital</Name>
+      <Tooltip>Uma nave da frota imperial dispara sua lança contra o ponto escolhido.</Tooltip>
+    </orbital_laser>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>20.5</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/mechanicus/arsenal.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
+  </VisualActor>
+</Entity>

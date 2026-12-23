@@ -217,6 +217,8 @@ UNIT = {
 	"vraks": {"bloodthirster": [trample(True)]},
 	# Adepta Sororitas (tools/dow/sororitas.py): o Immolator atropela.
 	"sororitas": {"immolator": [trample(False)]},
+	# Adeptus Mechanicus (tools/dow/mechanicus.py): os Sicarianos se infiltram.
+	"mechanicus": {"sicarian": [INFILTRATE]},
 	# Tirânidas: Genestealers e Raveners se escondem; os Guerreiros sinápticos farejam.
 	"tyranids": {
 		"genestealer": [INFILTRATE], "ravener": [INFILTRATE], "warrior": [detector(40)], "hero_prime": [detector(40)],
@@ -551,6 +553,9 @@ def faction_data(civ):
 	if civ == F.SORORITAS.CIV:
 		# Adepta Sororitas: a Fé Inabalável.
 		return F.SORORITAS.faction_data()
+	if civ == F.MECHANICUS.CIV:
+		# Adeptus Mechanicus: a Bênção do Omnissiah.
+		return F.MECHANICUS.faction_data()
 	data = FACTION.get(F.base(civ))
 	if not data or "Favor" not in data or not (f.get("god") or f.get("favor_rate", 1.0) != 1.0):
 		return data

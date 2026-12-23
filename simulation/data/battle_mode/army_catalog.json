@@ -123,6 +123,26 @@
 				"Max": 4
 			}
 		],
+		"mechanicus": [
+			{
+				"Template": "units/mechanicus/squad_skitarii",
+				"Category": "infantry",
+				"Cost": 143,
+				"Max": 8
+			},
+			{
+				"Template": "units/mechanicus/squad_skitarii_plasma",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 8
+			},
+			{
+				"Template": "units/mechanicus/squad_sicarians",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			}
+		],
 		"marines": [
 			{
 				"Template": "units/marines/squad_tactical",

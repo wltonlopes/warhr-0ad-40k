@@ -336,6 +336,16 @@ INFANTRY["de_mandrake_t"] = _kit("de_mandrake", "dark_eldar", 1.15, 0.97, split_
 INFANTRY["ig_ratling_t"] = _kit("ig_ratling", "imperial", 0.65, 1.0, anim_scale=0.65)
 # Tecnomarine (Fuzileiros): servo-braços acima dos ombros (inteiros com o peito).
 INFANTRY["sm_techmarine_t"] = _kit("sm_techmarine", "marines", 1.5, 0.8, tris=7000, rigid=[((0.0, 0.0, 0.8), (1.0, 1.0, 1.0), "chest")])
+# Adeptus Mechanicus (scifi_robed_figure.glb): Skitarii (armadura magra,
+# antena acima do capuz), Enginseer (manto, braço servo nas costas: o
+# construtor) e o Tecno-Sacerdote Dominus (manto longo, machado preso nas
+# costas acima da cabeça). Mantos: pernas sem separar; o que vai nas costas
+# segue inteiro com o peito.
+INFANTRY["am_skitarii_t"] = _kit("am_skitarii", "mechanicus", 1.0, 0.92)
+INFANTRY["am_enginseer_t"] = _kit("am_enginseer", "mechanicus", 1.05, 0.9, tris=6000, split_legs=0, arm_weights=True,
+	rigid=[((0.0, 0.5, 0.6), (1.0, 1.0, 1.0), "chest")])
+INFANTRY["am_dominus_t"] = _kit("am_dominus", "mechanicus", 1.15, 0.88, tris=7000, split_legs=0, arm_weights=True,
+	rigid=[((0.0, 0.5, 0.5), (1.0, 1.0, 1.0), "chest")])
 # Fuzileiro Espacial (Ultramarine, pose T, tabardo na frente): o novo
 # soldado dos Astartes. ~2,7 m: 1,5 vez o guarda.
 INFANTRY["marines_marine_t"] = dict(_TPOSE, civ="marines",

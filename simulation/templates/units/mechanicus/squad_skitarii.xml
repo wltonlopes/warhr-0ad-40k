@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Coorte Skitarii Ranger -->
+<Entity parent="dow_squad|units/mechanicus/skitarii">
+  <Cost>
+    <Population>11</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>20</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/mechanicus/member_skitarii:8 units/mechanicus/member_skitarii_plasma:1</MemberTemplates>
+    <InitialMembers>4</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/mechanicus/member_skitarii units/mechanicus/member_skitarii_plasma</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Coorte Skitarii Ranger</GenericName>
+    <SpecificName>Adeptus Mechanicus</SpecificName>
+    <Tooltip>Skitarii com fuzil galvânico. Cresce até dez; o calibre de plasma é a arma especial. Começa com 5, cresce até 10: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>w40k/mechanicus/r0c0.png</Icon>
+    <SelectionGroupName/>
+    <Requirements disable=""/>
+  </Identity>
+  <BattalionTactics>
+    <XpRate>1.5</XpRate>
+    <VeteranBonus>1.5</VeteranBonus>
+    <Upgrades datatype="tokens">ig_sergeant ig_junior_commissar ig_hotshot ig_sniper_scopes ig_carapace ig_medipack</Upgrades>
+  </BattalionTactics>
+</Entity>

@@ -154,6 +154,18 @@ STRUCTURES = {
 	"living_saint_shrine": ("sororitas", 26.0, 0.4),       # Santuário da Santa Viva (fortaleza)
 	"sororitas_listening_post": ("sororitas", 10.0, 0.2),  # Posto de Escuta
 	"sororitas_turret": ("sororitas", 9.0, 0.2),           # Torre de Bólter Pesado (o canhão gira: GUNS)
+	# Adeptus Mechanicus (pranchas mechanico_01..04.png; mechanic_01..04.glb,
+	# peças de tools/models/legion_kits.py, malha baixa de lowpoly_bake.py).
+	"dominus_forge_temple": ("mechanicus", 34.0, 0.4),     # Templo-Forja do Dominus (QG)
+	"skitarii_war_foundry": ("mechanicus", 32.0, 0.4),     # Fundição de Guerra Skitarii (caserna)
+	"forge_manufactorum": ("mechanicus", 30.0, 0.4),       # Manufactorum (veículos)
+	"cybernetica_control_nexus": ("mechanicus", 28.0, 0.4),  # Nexo de Controle Cybernetica (nível 2)
+	"mechanicus_armoury": ("mechanicus", 24.0, 0.3),       # Arsenal do Mechanicus (pesquisa)
+	"mars_plasma_generator": ("mechanicus", 16.0, 0.3),    # Gerador de Plasma
+	"thermic_plasma_reactor": ("mechanicus", 19.0, 0.3),   # Reator Termoplasma
+	"noosphere_relay": ("mechanicus", 11.0, 0.2),          # Retransmissor da Noosfera (posto de escuta)
+	"cognis_defence_platform": ("mechanicus", 10.0, 0.2),  # Plataforma de Defesa Cognis (o canhão gira: GUNS)
+	"void_shield_generator": ("mechanicus", 24.0, 0.3),    # Gerador de Escudo de Vácuo (fortaleza)
 	# Hive City, moradias (refs/props/hive/hive_housing/PREDIOS DA HIVECITY.glb,
 	# separado por tools/models/glb_split.py; no GLB, de baixo para cima, a
 	# ordem inversa da prancha). Peças do mapa: art/meshes/props/hive/.
@@ -440,6 +452,7 @@ GUNS = {
 	"heavy_botter_tower": 0.45,
 	"gauss_turret": 0.46,
 	"sororitas_turret": 0.5,
+	"cognis_defence_platform": 0.78,
 	# Veículos: torre no topo, só dentro da caixa da planta (x0, x1, y0, y1 em
 	# frações; y 0 = frente), para não levar junto o motor ou as aletas mais
 	# altas que o anel da torre. A malha sai como "<nome>_turret" (gen_civs.py).
