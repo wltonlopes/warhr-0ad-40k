@@ -346,6 +346,11 @@ INFANTRY["am_enginseer_t"] = _kit("am_enginseer", "mechanicus", 1.05, 0.9, tris=
 	rigid=[((0.0, 0.5, 0.6), (1.0, 1.0, 1.0), "chest")])
 INFANTRY["am_dominus_t"] = _kit("am_dominus", "mechanicus", 1.15, 0.88, tris=7000, split_legs=0, arm_weights=True,
 	rigid=[((0.0, 0.5, 0.5), (1.0, 1.0, 1.0), "chest")])
+# Segundo lote: o Kataphron (servidor de batalha pesado, pose T, punhos) e o
+# Palatir (o andador-cavaleiro de espada e canhão de plasma nos braços, pose
+# T, estandarte na cintura), feitos como o Penitent Engine.
+INFANTRY["am_kataphron_t"] = _kit("am_kataphron", "mechanicus", 1.7, 0.97, tris=7000)
+INFANTRY["am_palatir_t"] = _kit("am_palatir", "mechanicus", 2.6, 0.95, tris=8000)
 # Fuzileiro Espacial (Ultramarine, pose T, tabardo na frente): o novo
 # soldado dos Astartes. ~2,7 m: 1,5 vez o guarda.
 INFANTRY["marines_marine_t"] = dict(_TPOSE, civ="marines",

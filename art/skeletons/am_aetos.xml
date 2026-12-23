@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (am_aetos). -->
+<skeletons>
+  <standard_skeleton title="am_aetos" id="am_aetos">
+    <bone name="am_aetos_root">
+      <bone name="am_aetos_body">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="am_aetos" target="am_aetos">
+    <identifier>
+      <root>am_aetos_root</root>
+    </identifier>
+    <bone name="am_aetos_root">
+      <target>am_aetos_root</target>
+      <bone name="am_aetos_body">
+        <target>am_aetos_body</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Guerreiro do Omnissiah: Andador sagrado do Culto da Máquina: as pernas longas cruzam o campo e o autocanhão fura veículos leves. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Autocanhão</AttackName>
+      <Damage>
+        <Pierce>28</Pierce>
+        <Crush>10</Crush>
+      </Damage>
+      <MaxRange>60</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>900</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>280</Speed>
+        <Spread>2.2</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>2</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Crush>8</Crush>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>4</Population>
+    <BuildTime>35</BuildTime>
+    <Resources replace="">
+      <requisition>300</requisition>
+      <energy>160</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>1500</Max>
+  </Health>
+  <Identity>
+    <Civ>mechanicus</Civ>
+    <GenericName>Guerreiro do Omnissiah</GenericName>
+    <SpecificName>Adeptus Mechanicus</SpecificName>
+    <Tooltip>Andador sagrado do Culto da Máquina: as pernas longas cruzam o campo e o autocanhão fura veículos leves.</Tooltip>
+    <Icon>w40k/mechanicus/r3c1.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>18</Hack>
+        <Pierce>20</Pierce>
+        <Crush>8</Crush>
+        <Fire>8</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/guard_crew/select.xml</select>
+      <order_walk>voice/w40k/guard_crew/walk.xml</order_walk>
+      <order_garrison>voice/w40k/guard_crew/walk.xml</order_garrison>
+      <order_attack>voice/w40k/guard_crew/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/guard_crew/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/cannon_heavy.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>10.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="5.0" depth="5.0"/>
+    <Height>6.0</Height>
+  </Footprint>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <Decay>
+    <SinkingAnim>false</SinkingAnim>
+    <DelayTime>1.5</DelayTime>
+    <SinkRate>0.4</SinkRate>
+    <SinkAccel>1.2</SinkAccel>
+  </Decay>
+  <VisualActor>
+    <Actor>units/mechanicus/omnissiah.xml</Actor>
+  </VisualActor>
+</Entity>

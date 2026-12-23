@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (am_leman_russ). -->
+<skeletons>
+  <standard_skeleton title="am_leman_russ" id="am_leman_russ">
+    <bone name="am_leman_russ_root">
+      <bone name="am_leman_russ_body">
+        <bone name="am_leman_russ_turret">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="am_leman_russ" target="am_leman_russ">
+    <identifier>
+      <root>am_leman_russ_root</root>
+    </identifier>
+    <bone name="am_leman_russ_root">
+      <target>am_leman_russ_root</target>
+      <bone name="am_leman_russ_body">
+        <target>am_leman_russ_body</target>
+        <bone name="am_leman_russ_turret">
+          <target>am_leman_russ_turret</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

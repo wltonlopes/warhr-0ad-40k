@@ -141,6 +141,42 @@
 				"Category": "infantry",
 				"Cost": 160,
 				"Max": 8
+			},
+			{
+				"Template": "units/mechanicus/hell_stalker",
+				"Category": "armor",
+				"Cost": 213,
+				"Max": 4
+			},
+			{
+				"Template": "units/mechanicus/leman_russ",
+				"Category": "armor",
+				"Cost": 253,
+				"Max": 4
+			},
+			{
+				"Template": "units/mechanicus/aetos",
+				"Category": "armor",
+				"Cost": 246,
+				"Max": 4
+			},
+			{
+				"Template": "units/mechanicus/omnissiah",
+				"Category": "armor",
+				"Cost": 220,
+				"Max": 4
+			},
+			{
+				"Template": "units/mechanicus/kataphron",
+				"Category": "armor",
+				"Cost": 233,
+				"Max": 4
+			},
+			{
+				"Template": "units/mechanicus/palatir",
+				"Category": "armor",
+				"Cost": 353,
+				"Max": 4
 			}
 		],
 		"marines": [

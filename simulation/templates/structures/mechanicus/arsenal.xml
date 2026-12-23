@@ -30,7 +30,7 @@
     <Civ>mechanicus</Civ>
     <GenericName>Nexo de Controle Cybernetica</GenericName>
     <SpecificName>Adeptus Mechanicus</SpecificName>
-    <Tooltip>Nexo de Controle Cybernetica (Nível 2): comanda os autômatos de guerra (chegam nos próximos lotes). Exigido pelo Nível 3; libera o Bombardeio Orbital.</Tooltip>
+    <Tooltip>Nexo de Controle Cybernetica (Nível 2): comanda os autômatos de guerra: o Robô Kataphron e, no Nível 3, o Palatir. Exigido pelo Nível 3; libera o Bombardeio Orbital.</Tooltip>
     <Icon>structures/mechanicus/mechanicus_cybernetica_control_nexus.png</Icon>
     <Classes datatype="tokens">DowTierBuilding DowArsenal</Classes>
     <Requirements>
@@ -40,7 +40,12 @@
   <Researcher>
     <Technologies datatype="tokens" replace=""/>
   </Researcher>
-  <Trainer disable=""/>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/mechanicus/kataphron
+      units/mechanicus/palatir
+    </Entities>
+  </Trainer>
   <Population>
     <Bonus>20</Bonus>
   </Population>

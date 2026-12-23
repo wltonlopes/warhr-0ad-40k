@@ -30,7 +30,7 @@
     <Civ>mechanicus</Civ>
     <GenericName>Santuário do Culto Mechanicus</GenericName>
     <SpecificName>Adeptus Mechanicus</SpecificName>
-    <Tooltip>Santuário do Culto Mechanicus: o templo do Omnissiah. Treina os Infiltradores Sicarianos e os fiéis do Culto da Máquina.</Tooltip>
+    <Tooltip>Santuário do Culto Mechanicus: o templo do Omnissiah. Treina os Infiltradores Sicarianos e, no Nível 2, o Guerreiro do Omnissiah.</Tooltip>
     <Icon>structures/mechanicus/mechanicus_cult_mechanicus_sanctum.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowAuxiliary</Classes>
     <Requirements disable=""/>
@@ -41,6 +41,7 @@
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/mechanicus/squad_sicarians
+      units/mechanicus/omnissiah
     </Entities>
   </Trainer>
   <Population>

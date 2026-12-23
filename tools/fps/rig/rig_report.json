@@ -31,6 +31,38 @@
 		"tris": 6000,
 		"tris_original": 20306
 	},
+	"am_kataphron_t": {
+		"max": [
+			4.254,
+			1.679,
+			6.747
+		],
+		"mesh": "skeletal/mechanicus/am_kataphron_t.dae",
+		"min": [
+			-4.254,
+			-1.435,
+			0.0
+		],
+		"texture": "skeletal/mechanicus/am_kataphron_t.png",
+		"tris": 6986,
+		"tris_original": 50000
+	},
+	"am_palatir_t": {
+		"max": [
+			7.077,
+			2.292,
+			10.536
+		],
+		"mesh": "skeletal/mechanicus/am_palatir_t.dae",
+		"min": [
+			-7.077,
+			-3.072,
+			0.0
+		],
+		"texture": "skeletal/mechanicus/am_palatir_t.png",
+		"tris": 7978,
+		"tris_original": 50000
+	},
 	"am_skitarii_t": {
 		"max": [
 			2.644,

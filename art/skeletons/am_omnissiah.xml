@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (am_omnissiah). -->
+<skeletons>
+  <standard_skeleton title="am_omnissiah" id="am_omnissiah">
+    <bone name="am_omnissiah_root">
+      <bone name="am_omnissiah_body">
+        <bone name="am_omnissiah_gun">
+        </bone>
+        <bone name="am_omnissiah_leg_R">
+        </bone>
+        <bone name="am_omnissiah_leg_L">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="am_omnissiah" target="am_omnissiah">
+    <identifier>
+      <root>am_omnissiah_root</root>
+    </identifier>
+    <bone name="am_omnissiah_root">
+      <target>am_omnissiah_root</target>
+      <bone name="am_omnissiah_body">
+        <target>am_omnissiah_body</target>
+        <bone name="am_omnissiah_gun">
+          <target>am_omnissiah_gun</target>
+        </bone>
+        <bone name="am_omnissiah_leg_R">
+          <target>am_omnissiah_leg_R</target>
+        </bone>
+        <bone name="am_omnissiah_leg_L">
+          <target>am_omnissiah_leg_L</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

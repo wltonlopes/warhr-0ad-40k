@@ -38,7 +38,9 @@ CREATURES = {"ork_squigoth": "orks", "chaos_defiler": "chaos", "imperial_sentine
 	"de_reaver": "dark_eldar", "de_talos": "dark_eldar", "ec_seeker": "chaos",
 	"nc_triarch_stalker": "necron",
 	# Lote de 2026-12-23
-	"sor_immolator": "sororitas", "sor_exorcist": "sororitas", "de_hellion": "dark_eldar", "tau_riptide": "tau", "tau_tiger_shark": "tau"}
+	"sor_immolator": "sororitas", "sor_exorcist": "sororitas", "de_hellion": "dark_eldar", "tau_riptide": "tau", "tau_tiger_shark": "tau",
+	"am_leman_russ": "mechanicus", "am_hell_stalker": "mechanicus", "am_cathedral_tank": "mechanicus", "am_omnissiah": "mechanicus",
+	"am_aetos": "mechanicus"}
 for _k, _civ in CREATURES.items():
 	REPORT.setdefault(_k, {"mesh": "skeletal/%s/%s.dae" % (_civ, _k), "texture": "skeletal/%s/%s.png" % (_civ, _k), "whole": True})
 # Warp Beast dos Dark Eldar: o Bio-Dragão do mars_wars (modelo Tripo do
@@ -46,7 +48,8 @@ for _k, _civ in CREATURES.items():
 REPORT.setdefault("dark_eldar_warp_beast", {"mesh": "skeletal/swarm_bio_dragon.dae", "texture": "skeletal/swarm/bio_dragon.png",
 	"whole": True, "civ": "dark_eldar"})
 # Demônios alados (as asas tapam o busto) e o Exterminador do Caos: retrato do corpo inteiro.
-for _k in ("chaos_daemon_prince_t", "chaos_bloodthirster_t", "chaos_terminator_t") + tuple(k for k in REPORT if k[:3] in ("dg_", "we_", "wb_", "ts_", "ec_")):
+# Os robôs dos Mecânicos (Palatir, Kataphron) também: braços abertos e a coroa alta.
+for _k in ("chaos_daemon_prince_t", "chaos_bloodthirster_t", "chaos_terminator_t", "am_palatir_t", "am_kataphron_t") + tuple(k for k in REPORT if k[:3] in ("dg_", "we_", "wb_", "ts_", "ec_")):
 	if _k in REPORT:
 		REPORT[_k] = dict(REPORT[_k], whole=True)
 # Lote de 2026-12-23 (esqueletos ajustados e reescalados): busto na pose de

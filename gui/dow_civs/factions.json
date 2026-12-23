@@ -218,6 +218,21 @@
 				"kind": "Esquadrão"
 			},
 			{
+				"name": "Hell Stalker",
+				"icon": "units/mechanicus/am_hell_stalker.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Leman Russ da Forja",
+				"icon": "units/mechanicus/am_leman_russ.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Aetos",
+				"icon": "units/mechanicus/am_aetos.png",
+				"kind": "Veículo"
+			},
+			{
 				"name": "Tecno-Sacerdote Dominus",
 				"icon": "w40k/mechanicus/r2c0.png",
 				"kind": "Herói"

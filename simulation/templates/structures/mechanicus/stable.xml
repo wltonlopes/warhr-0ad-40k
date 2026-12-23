@@ -30,7 +30,7 @@
     <Civ>mechanicus</Civ>
     <GenericName>Manufactorum</GenericName>
     <SpecificName>Adeptus Mechanicus</SpecificName>
-    <Tooltip>Manufactorum: a linha de montagem dos veículos da forja (chegam nos próximos lotes).</Tooltip>
+    <Tooltip>Manufactorum: a linha de montagem da forja. Monta o Hell Stalker e, no Nível 2, o Leman Russ da Forja e a nave Aetos.</Tooltip>
     <Icon>structures/mechanicus/mechanicus_forge_manufactorum.png</Icon>
     <Classes datatype="tokens">DowStable</Classes>
     <Requirements disable=""/>
@@ -48,6 +48,9 @@
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">
+      units/mechanicus/hell_stalker
+      units/mechanicus/leman_russ
+      units/mechanicus/aetos
     </Entities>
   </Trainer>
   <Population>

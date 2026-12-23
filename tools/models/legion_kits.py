@@ -116,6 +116,14 @@ KITS = {
 	"mechanic_04.glb": ["void_shield_generator", "cognis_defence_platform", "noosphere_relay"],
 	# As três figuras de manto: Skitarii, Enginseer e o Dominus (de baixo para cima).
 	"scifi_robed_figure.glb": ["am_skitarii", "am_enginseer", "am_dominus"],
+	# Segundo lote dos Mecânicos (2026-12-23): veículos, robôs e guerreiros.
+	"aetos_drone.glb": ["am_aetos"],
+	"warriors_omnisaia.glb": ["am_omnissiah"],
+	"palatir.glb": ["am_palatir"],
+	"mechanicos_cataphct.glb": ["am_kataphron"],
+	"mechanico_lemon_russ.glb": ["am_leman_russ"],
+	"hell_stalker.glb": ["am_hell_stalker"],
+	"cathedral_tank.glb": ["am_cathedral_tank"],
 }
 
 # Textura maior que TEX (os prédios: o atlas 4096 do kit dividido por 4 ou 5 peças).
@@ -134,7 +142,9 @@ TEX_OF = {"becron_structures.glb": 2048, "necron_strutures01.glb": 2048, "seeker
 	# Adeptus Mechanicus: o atlas inteiro (4096) dos prédios, fonte do bake;
 	# as figuras dividem um atlas 4096, cada uma fica com ele em 2048.
 	"mechanic_01.glb": 4096, "mechanic_02.glb": 4096, "mechanic_03.glb": 4096, "mechanic_04.glb": 4096,
-	"scifi_robed_figure.glb": 2048}
+	"scifi_robed_figure.glb": 2048,
+	"aetos_drone.glb": 2048, "warriors_omnisaia.glb": 2048, "palatir.glb": 2048, "mechanicos_cataphct.glb": 2048,
+	"mechanico_lemon_russ.glb": 2048, "hell_stalker.glb": 2048, "cathedral_tank.glb": 2048}
 
 COMPONENT = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
 WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}

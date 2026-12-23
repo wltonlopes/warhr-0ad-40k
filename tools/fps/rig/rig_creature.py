@@ -1385,6 +1385,38 @@ CREATURES["tau_riptide"] = dict(_legion_src("tau_riptide"), civ="tau", height=9.
 	anims=_talos_anims())
 
 
+# Adeptus Mechanicus, segundo lote (2026-12-23, GLBs triverse.ai do usuário):
+# Leman Russ da forja (torre e canhão: caixa x 0,25..0,75 acima do casco em
+# z 0,53), Hell Stalker (transporte com a lâmina de trator; a torreta pequena
+# no alto) e o Cathedral Tank (a catedral sobre esteiras: os pináculos do alto
+# dão o coice). Andador do Omnissiah: duas pernas abaixo de z 0,47 e o canhão
+# no braço direito (x < 0,27). Aetos: a nave de ataque, voa alto.
+CREATURES["am_leman_russ"] = dict(_legion_src("am_leman_russ"), civ="mechanicus", tris=7000, smooth=45, tex_max=2048, length=9.5,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.2), (0.5, 0.5, 0.5)),
+		("turret", "body", (0.5, 0.6, 0.55), (0.5, 0.0, 0.62))],
+	parts=[((0.25, 0.0, 0.53), (0.75, 0.86, 1.0), "turret")],
+	anims=_gun_tank_anims("turret", kick=0.6, tilt=5))
+CREATURES["am_hell_stalker"] = dict(_legion_src("am_hell_stalker"), civ="mechanicus", tris=7000, smooth=45, tex_max=2048, length=10.0,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.2), (0.5, 0.5, 0.6)),
+		("turret", "body", (0.5, 0.42, 0.7), (0.5, 0.25, 0.78))],
+	parts=[((0.36, 0.25, 0.68), (0.64, 0.56, 1.0), "turret")],
+	anims=_gun_tank_anims("turret", kick=0.3, tilt=4))
+CREATURES["am_cathedral_tank"] = dict(_legion_src("am_cathedral_tank"), civ="mechanicus", tris=9000, smooth=45, tex_max=2048, length=13.0,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.2), (0.5, 0.5, 0.6)),
+		("spire", "body", (0.5, 0.5, 0.72), (0.5, 0.5, 1.0))],
+	parts=[((0.3, 0.15, 0.74), (0.7, 0.85, 1.0), "spire")],
+	anims=_gun_tank_anims("spire", kick=-0.15, tilt=-2))
+CREATURES["am_omnissiah"] = dict(_legion_src("am_omnissiah"), civ="mechanicus", tris=7000, smooth=45, tex_max=2048, height=6.0,
+	move_scale=1.8, blend=0.05,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.48), (0.5, 0.5, 0.8)),
+		("gun", "body", (0.24, 0.5, 0.6), (0.1, 0.0, 0.6)),
+		("leg_R", "body", (0.32, 0.5, 0.47), (0.2, 0.5, 0.0)), ("leg_L", "body", (0.68, 0.5, 0.47), (0.8, 0.5, 0.0))],
+	parts=[((0.0, 0.0, 0.47), (0.27, 0.62, 0.72), "gun"), ((0.0, 0.0, 0.0), (0.5, 1.0, 0.46), "leg_R"),
+		((0.5, 0.0, 0.0), (1.0, 1.0, 0.46), "leg_L")],
+	anims=_stalker_anims())
+CREATURES["am_aetos"] = dict(_skiff("am_aetos", 10.0, 7.0, 9, 0.4, 6000), civ="mechanicus", smooth=50, tex_max=2048)
+
+
 def main():
 	for name, cfg in CREATURES.items():
 		if ONLY and name not in ONLY:
