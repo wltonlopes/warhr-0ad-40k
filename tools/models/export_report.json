@@ -3615,216 +3615,227 @@
 	},
 	"sororitas_ecclesiarchal_chapel": {
 		"ao": "structural/sororitas/ao/ecclesiarchal_chapel.png",
+		"baked": true,
 		"max": [
-			17.0,
-			11.1,
-			30.823
+			16.994,
+			11.115,
+			30.811
 		],
 		"mesh": "structural/sororitas/ecclesiarchal_chapel.dae",
 		"min": [
-			-17.0,
-			-11.1,
-			-0.4
+			-16.982,
+			-11.152,
+			-0.441
 		],
-		"norm": "structural/sororitas/sororitas_church_norm.png",
-		"spec": "structural/sororitas/sororitas_church_spec.png",
-		"texture": "structural/sororitas/sororitas_church.png",
-		"tris": 12000,
+		"norm": "structural/sororitas/ecclesiarchal_chapel_norm.png",
+		"spec": "structural/sororitas/ecclesiarchal_chapel_spec.png",
+		"texture": "structural/sororitas/ecclesiarchal_chapel.png",
+		"tris": 4492,
 		"tris_original": 12000
 	},
 	"sororitas_holy_reliquary": {
 		"ao": "structural/sororitas/ao/holy_reliquary.png",
+		"baked": true,
 		"max": [
-			11.0,
-			8.75,
-			17.016
+			10.993,
+			8.749,
+			17.241
 		],
 		"mesh": "structural/sororitas/holy_reliquary.dae",
 		"min": [
-			-11.0,
-			-8.75,
-			-0.3
+			-10.989,
+			-8.73,
+			-0.298
 		],
-		"norm": "structural/sororitas/sororitas_relig_norm.png",
-		"spec": "structural/sororitas/sororitas_relig_spec.png",
-		"texture": "structural/sororitas/sororitas_relig.png",
-		"tris": 11999,
+		"norm": "structural/sororitas/holy_reliquary_norm.png",
+		"spec": "structural/sororitas/holy_reliquary_spec.png",
+		"texture": "structural/sororitas/holy_reliquary.png",
+		"tris": 2899,
 		"tris_original": 11999
 	},
 	"sororitas_living_saint_shrine": {
 		"ao": "structural/sororitas/ao/living_saint_shrine.png",
+		"baked": true,
 		"max": [
-			13.0,
-			9.067,
-			24.033
+			13.004,
+			9.072,
+			23.972
 		],
 		"mesh": "structural/sororitas/living_saint_shrine.dae",
 		"min": [
-			-13.0,
-			-9.067,
-			-0.4
+			-12.999,
+			-9.075,
+			-0.396
 		],
-		"norm": "structural/sororitas/sororitas_church_norm.png",
-		"spec": "structural/sororitas/sororitas_church_spec.png",
-		"texture": "structural/sororitas/sororitas_church.png",
-		"tris": 12000,
+		"norm": "structural/sororitas/living_saint_shrine_norm.png",
+		"spec": "structural/sororitas/living_saint_shrine_spec.png",
+		"texture": "structural/sororitas/living_saint_shrine.png",
+		"tris": 3965,
 		"tris_original": 12000
 	},
 	"sororitas_manufactorum": {
 		"ao": "structural/sororitas/ao/manufactorum.png",
+		"baked": true,
 		"max": [
-			14.0,
-			9.253,
-			21.186
+			13.991,
+			9.275,
+			21.089
 		],
 		"mesh": "structural/sororitas/manufactorum.dae",
 		"min": [
-			-14.0,
-			-9.253,
-			-0.4
+			-14.003,
+			-9.273,
+			-0.441
 		],
-		"norm": "structural/sororitas/sororitas_church_norm.png",
-		"spec": "structural/sororitas/sororitas_church_spec.png",
-		"texture": "structural/sororitas/sororitas_church.png",
-		"tris": 12000,
+		"norm": "structural/sororitas/manufactorum_norm.png",
+		"spec": "structural/sororitas/manufactorum_spec.png",
+		"texture": "structural/sororitas/manufactorum.png",
+		"tris": 3996,
 		"tris_original": 12000
 	},
 	"sororitas_pristine_sanctuary": {
 		"ao": "structural/sororitas/ao/pristine_sanctuary.png",
+		"baked": true,
 		"max": [
-			13.0,
-			11.946,
-			15.744
+			12.972,
+			12.002,
+			15.467
 		],
 		"mesh": "structural/sororitas/pristine_sanctuary.dae",
 		"min": [
-			-13.0,
-			-11.946,
-			-0.4
+			-12.923,
+			-12.024,
+			-0.405
 		],
-		"norm": "structural/sororitas/sororitas_gothic_norm.png",
-		"spec": "structural/sororitas/sororitas_gothic_spec.png",
-		"texture": "structural/sororitas/sororitas_gothic.png",
-		"tris": 12000,
+		"norm": "structural/sororitas/pristine_sanctuary_norm.png",
+		"spec": "structural/sororitas/pristine_sanctuary_spec.png",
+		"texture": "structural/sororitas/pristine_sanctuary.png",
+		"tris": 3722,
 		"tris_original": 12000
 	},
 	"sororitas_sacred_plasma_generator": {
 		"ao": "structural/sororitas/ao/sacred_plasma_generator.png",
+		"baked": true,
 		"max": [
-			8.0,
-			7.241,
-			13.658
+			7.964,
+			7.239,
+			13.641
 		],
 		"mesh": "structural/sororitas/sacred_plasma_generator.dae",
 		"min": [
-			-8.0,
-			-7.241,
-			-0.3
+			-7.982,
+			-7.237,
+			-0.301
 		],
-		"norm": "structural/sororitas/sororitas_church_norm.png",
-		"spec": "structural/sororitas/sororitas_church_spec.png",
-		"texture": "structural/sororitas/sororitas_church.png",
-		"tris": 12000,
+		"norm": "structural/sororitas/sacred_plasma_generator_norm.png",
+		"spec": "structural/sororitas/sacred_plasma_generator_spec.png",
+		"texture": "structural/sororitas/sacred_plasma_generator.png",
+		"tris": 2992,
 		"tris_original": 12000
 	},
 	"sororitas_sororitas_convent": {
 		"ao": "structural/sororitas/ao/sororitas_convent.png",
+		"baked": true,
 		"max": [
-			16.0,
-			14.512,
-			18.293
+			15.985,
+			14.469,
+			18.087
 		],
 		"mesh": "structural/sororitas/sororitas_convent.dae",
 		"min": [
-			-16.0,
-			-14.512,
-			-0.4
+			-15.983,
+			-14.5,
+			-0.399
 		],
-		"norm": "structural/sororitas/sororitas_gothic_norm.png",
-		"spec": "structural/sororitas/sororitas_gothic_spec.png",
-		"texture": "structural/sororitas/sororitas_gothic.png",
-		"tris": 12000,
+		"norm": "structural/sororitas/sororitas_convent_norm.png",
+		"spec": "structural/sororitas/sororitas_convent_spec.png",
+		"texture": "structural/sororitas/sororitas_convent.png",
+		"tris": 4343,
 		"tris_original": 12000
 	},
 	"sororitas_sororitas_listening_post": {
 		"ao": "structural/sororitas/ao/sororitas_listening_post.png",
+		"baked": true,
 		"max": [
-			5.0,
-			4.518,
-			9.624
+			5.005,
+			4.517,
+			9.598
 		],
 		"mesh": "structural/sororitas/sororitas_listening_post.dae",
 		"min": [
-			-5.0,
-			-4.518,
-			-0.2
+			-5.028,
+			-4.513,
+			-0.187
 		],
-		"norm": "structural/sororitas/sororitas_relig_norm.png",
-		"spec": "structural/sororitas/sororitas_relig_spec.png",
-		"texture": "structural/sororitas/sororitas_relig.png",
-		"tris": 11999,
+		"norm": "structural/sororitas/sororitas_listening_post_norm.png",
+		"spec": "structural/sororitas/sororitas_listening_post_spec.png",
+		"texture": "structural/sororitas/sororitas_listening_post.png",
+		"tris": 1998,
 		"tris_original": 11999
 	},
 	"sororitas_sororitas_turret": {
 		"ao": "structural/sororitas/ao/sororitas_turret.png",
+		"baked": true,
 		"max": [
-			4.5,
-			4.363,
-			3.628
+			4.519,
+			4.36,
+			3.616
 		],
 		"mesh": "structural/sororitas/sororitas_turret.dae",
 		"min": [
-			-4.5,
-			-4.363,
-			-0.2
+			-4.527,
+			-4.373,
+			-0.199
 		],
-		"norm": "structural/sororitas/sororitas_relig_norm.png",
-		"spec": "structural/sororitas/sororitas_relig_spec.png",
-		"texture": "structural/sororitas/sororitas_relig.png",
-		"tris": 6831,
+		"norm": "structural/sororitas/sororitas_turret_norm.png",
+		"spec": "structural/sororitas/sororitas_turret_spec.png",
+		"texture": "structural/sororitas/sororitas_turret.png",
+		"tris": 1500,
 		"tris_original": 6831
 	},
 	"sororitas_sororitas_turret_gun": {
 		"ao": "structural/sororitas/ao/sororitas_turret_gun.png",
+		"baked": true,
 		"max": [
-			3.165,
-			2.782,
-			3.611
+			3.173,
+			2.798,
+			3.605
 		],
 		"mesh": "structural/sororitas/sororitas_turret_gun.dae",
 		"min": [
-			-2.983,
-			-3.538,
-			0.0
+			-3.006,
+			-3.568,
+			-0.001
 		],
 		"mount": [
-			-0.014,
-			0.009,
-			3.611
+			-0.013,
+			-0.006,
+			3.613
 		],
-		"norm": "structural/sororitas/sororitas_relig_norm.png",
-		"spec": "structural/sororitas/sororitas_relig_spec.png",
-		"texture": "structural/sororitas/sororitas_relig.png",
-		"tris": 5427,
+		"norm": "structural/sororitas/sororitas_turret_gun_norm.png",
+		"spec": "structural/sororitas/sororitas_turret_gun_spec.png",
+		"texture": "structural/sororitas/sororitas_turret_gun.png",
+		"tris": 998,
 		"tris_original": 5427
 	},
 	"sororitas_thermo_plasma_shrine": {
 		"ao": "structural/sororitas/ao/thermo_plasma_shrine.png",
+		"baked": true,
 		"max": [
-			9.5,
-			7.495,
-			9.406
+			9.487,
+			7.497,
+			9.338
 		],
 		"mesh": "structural/sororitas/thermo_plasma_shrine.dae",
 		"min": [
-			-9.5,
-			-7.495,
-			-0.3
+			-9.509,
+			-7.461,
+			-0.299
 		],
-		"norm": "structural/sororitas/sororitas_gothic_norm.png",
-		"spec": "structural/sororitas/sororitas_gothic_spec.png",
-		"texture": "structural/sororitas/sororitas_gothic.png",
-		"tris": 12000,
+		"norm": "structural/sororitas/thermo_plasma_shrine_norm.png",
+		"spec": "structural/sororitas/thermo_plasma_shrine_spec.png",
+		"texture": "structural/sororitas/thermo_plasma_shrine.png",
+		"tris": 2985,
 		"tris_original": 12000
 	},
 	"splinter_rifle": {

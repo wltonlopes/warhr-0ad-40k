@@ -142,6 +142,8 @@ STRUCTURES = {
 	"trygon_warren": ("tyranids", 26.0, 0.4),       # Toca do Trygon (fortaleza)
 	# Adepta Sororitas (church.glb, gothic_cathedral.glb e
 	# sci_fi_religious_buildings.glb, 2026-12-22; tools/models/legion_kits.py).
+	# Saem de tools/models/lowpoly_bake.py (malha baixa com cor, relevo e AO
+	# assados da original), que lê tamanho e afundamento daqui.
 	"ecclesiarchal_chapel": ("sororitas", 34.0, 0.4),      # Capela Eclesiárquica (QG)
 	"sororitas_convent": ("sororitas", 32.0, 0.4),         # Convento da Adepta Sororitas (caserna)
 	"manufactorum": ("sororitas", 28.0, 0.4),              # Manufactorum (veículos)
@@ -174,9 +176,6 @@ SHARED_TEX.update({n: "necron_tomb_02" for n in ("greater_summoning_core", "forb
 
 # Teto de triângulos por facção (decimação): os prédios triverse.ai vêm com até
 # 17 mil, e o AO por raios do 2.80 (mesh_ao) cresce com o quadrado disso.
-SHARED_TEX.update({n: "sororitas_church" for n in ("living_saint_shrine", "manufactorum", "sacred_plasma_generator", "ecclesiarchal_chapel")})
-SHARED_TEX.update({n: "sororitas_gothic" for n in ("pristine_sanctuary", "sororitas_convent", "thermo_plasma_shrine")})
-SHARED_TEX.update({n: "sororitas_relig" for n in ("sororitas_turret", "holy_reliquary", "sororitas_listening_post")})
 TRIS_CAP = {"necron": 12000, "sororitas": 12000}
 # Especular por facção: a pedra clara e pouco saturada das Sororitas passava
 # por metal (brilho de bronze ao sol).

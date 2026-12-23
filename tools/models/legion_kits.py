@@ -66,7 +66,8 @@ KITS = {
 
 # Textura maior que TEX (os prédios: o atlas 4096 do kit dividido por 4 ou 5 peças).
 TEX_OF = {"becron_structures.glb": 2048, "necron_strutures01.glb": 2048, "seekers.glb": 2048,
-	"church.glb": 2048, "gothic_cathedral.glb": 2048, "sci_fi_religious_buildings.glb": 2048}
+	# Sororitas: o atlas inteiro (4096), fonte do bake de tools/models/lowpoly_bake.py.
+	"church.glb": 4096, "gothic_cathedral.glb": 4096, "sci_fi_religious_buildings.glb": 4096}
 
 COMPONENT = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
 WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}

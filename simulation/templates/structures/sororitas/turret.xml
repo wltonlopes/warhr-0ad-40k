@@ -44,7 +44,7 @@
         <!-- X = lado, Y = altura, Z = frente: "mount" do relatório (X = -x, Y = z, Z = -y). -->
         <X>0.01</X>
         <Y>3.61</Y>
-        <Z>-0.01</Z>
+        <Z>0.01</Z>
         <Template>structures/sororitas/turret_gun</Template>
         <Angle>0</Angle>
         <Ejectable>false</Ejectable>

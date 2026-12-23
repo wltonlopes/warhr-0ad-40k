@@ -56,6 +56,10 @@ function showArt(civ)
 		{
 			Engine.GetGUIObjectByName("artEmblem").sprite = "stretched:dow/atlas/banner_" + civ + ".png";
 			Engine.GetGUIObjectByName("artFaction").caption = chapter.parent ? chapter.family + ": " + chapter.chapter : chapter.name;
+			// Lema próprio (tips.json), senão o da facção-mãe.
+			const own = g_Loading.data.factions[civ];
+			if (own && own.motto)
+				Engine.GetGUIObjectByName("artCaption").caption = own.motto;
 		}
 		return;
 	}

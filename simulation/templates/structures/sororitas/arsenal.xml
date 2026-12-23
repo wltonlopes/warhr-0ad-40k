@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="27.0" depth="24.9"/>
-    <Height>16.1</Height>
+    <Square width="26.9" depth="25.0"/>
+    <Height>15.9</Height>
   </Footprint>
   <Obstruction>
-    <Static width="25.0" depth="22.9"/>
+    <Static width="24.9" depth="23.0"/>
   </Obstruction>
   <Health>
     <Max>2600</Max>
@@ -69,7 +69,7 @@
     </orbital_laser>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>19.1</HeightOffset>
+    <HeightOffset>18.9</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/sororitas/arsenal.xml</Actor>

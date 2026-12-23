@@ -11,7 +11,7 @@
   </Cost>
   <Footprint replace="">
     <Square width="23.0" depth="18.5"/>
-    <Height>17.3</Height>
+    <Height>17.5</Height>
   </Footprint>
   <Obstruction>
     <Static width="21.0" depth="16.5"/>
@@ -62,7 +62,7 @@
     </special_1>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>20.3</HeightOffset>
+    <HeightOffset>20.5</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/sororitas/armory.xml</Actor>

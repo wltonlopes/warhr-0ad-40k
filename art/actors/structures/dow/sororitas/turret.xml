@@ -7,9 +7,9 @@
 		<variant frequency="1" name="Base">
 			<mesh>structural/sororitas/sororitas_turret.dae</mesh>
 			<textures>
-				<texture file="structural/sororitas/sororitas_relig.png" name="baseTex"/>
-				<texture file="structural/sororitas/sororitas_relig_norm.png" name="normTex"/>
-				<texture file="structural/sororitas/sororitas_relig_spec.png" name="specTex"/>
+				<texture file="structural/sororitas/sororitas_turret.png" name="baseTex"/>
+				<texture file="structural/sororitas/sororitas_turret_norm.png" name="normTex"/>
+				<texture file="structural/sororitas/sororitas_turret_spec.png" name="specTex"/>
 				<texture file="structural/sororitas/ao/sororitas_turret.png" name="aoTex"/>
 			</textures>
 		</variant>

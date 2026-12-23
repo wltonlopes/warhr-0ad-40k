@@ -7,9 +7,9 @@
 		<variant frequency="1" name="Base">
 			<mesh>structural/sororitas/pristine_sanctuary.dae</mesh>
 			<textures>
-				<texture file="structural/sororitas/sororitas_gothic.png" name="baseTex"/>
-				<texture file="structural/sororitas/sororitas_gothic_norm.png" name="normTex"/>
-				<texture file="structural/sororitas/sororitas_gothic_spec.png" name="specTex"/>
+				<texture file="structural/sororitas/pristine_sanctuary.png" name="baseTex"/>
+				<texture file="structural/sororitas/pristine_sanctuary_norm.png" name="normTex"/>
+				<texture file="structural/sororitas/pristine_sanctuary_spec.png" name="specTex"/>
 				<texture file="structural/sororitas/ao/pristine_sanctuary.png" name="aoTex"/>
 			</textures>
 		</variant>

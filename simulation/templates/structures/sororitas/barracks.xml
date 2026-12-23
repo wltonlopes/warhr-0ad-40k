@@ -11,7 +11,7 @@
   </Cost>
   <Footprint replace="">
     <Square width="33.0" depth="30.0"/>
-    <Height>18.7</Height>
+    <Height>18.5</Height>
   </Footprint>
   <Obstruction>
     <Static width="31.0" depth="28.0"/>
@@ -56,7 +56,7 @@
     <Bonus>20</Bonus>
   </Population>
   <StatusBars>
-    <HeightOffset>21.7</HeightOffset>
+    <HeightOffset>21.5</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/sororitas/barracks.xml</Actor>

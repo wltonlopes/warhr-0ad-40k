@@ -23,7 +23,10 @@
 		"dark_eldar": { "name": "Eldar Sombrios", "motto": "Piratas de Commorragh" },
 		"chaos": { "name": "Caos", "motto": "Servos dos Deuses Sombrios" },
 		"necron": { "name": "Necrons", "motto": "Legiões de metal que não morrem" },
-		"tau": { "name": "Império Tau", "motto": "Pelo Bem Maior" }
+		"tau": { "name": "Império Tau", "motto": "Pelo Bem Maior" },
+		"sororitas": { "name": "Adepta Sororitas", "motto": "Fé, fogo e a fúria do Imperador" },
+		"vraks": { "name": "Vraks", "motto": "A heresia do Arqui-Diácono Xaphan" },
+		"badab": { "name": "Badab", "motto": "A secessão do Tirano de Badab" }
 	},
 	"tips": [
 		{ "icon": "people", "title": "Esquadrões crescem em campo", "text": "Os soldados lutam em esquadrões. Selecione o esquadrão e compre reforços em qualquer lugar do mapa: não é preciso voltar à base. Armas especiais ocupam vagas próprias e custam o dobro." },
