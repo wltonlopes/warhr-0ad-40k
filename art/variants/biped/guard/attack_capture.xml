@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/gen_biped_anims.py: mude lá e rode de novo.
+     Guarda Imperial capturando: em posição de sentido, batendo continência até a captura terminar. -->
+<variant name="attack_capture">
+  <animations>
+    <animation file="biped/w40k/guard_salute.dae" name="attack_capture" speed="100"/>
+  </animations>
+</variant>

@@ -603,6 +603,32 @@ def mech_robots_main(promo):
 				note + "; parado e andando com os braços esticados ao lado do corpo.")
 
 
+# ----------------------------------------------------------------- Guarda
+# Guarda Imperial capturando um ponto: em posição de sentido, batendo
+# continência até a captura terminar (attack_capture corre em laço). A mão
+# direita vai à testa (o fuzil, preso a ela, fica de pé junto ao ombro, cano
+# para cima e um pouco para trás); o braço esquerdo fica esticado ao lado do
+# corpo e o queixo erguido.
+SALUTE_BROW = (0.3, 0.52, 0.3)    # mão na testa, a partir do ombro direito
+
+
+def guard_salute(p, t):
+	s = math.sin(2 * math.pi * t)
+	p.twist(deg_bow=-3 + 0.6 * s, head=-6)
+	p.arm("R", np.array(SALUTE_BROW) + (0, 0.01 * s, 0), (-1, -0.1, 0.35))
+	p.weapon((-0.3, 1, -0.5), (-0.8, 0, 0.6))
+	p.arm("L", hang("L", 0.0, out=0.12) * 1.15, (0.3, 0, -1))
+
+
+def guard_main():
+	"""Variante biped/guard/attack_capture.xml: a continência da Guarda
+	(tools/animation/retarget_actors.py troca a captura dos actors da Guarda
+	por esta)."""
+	sal = make("guard_salute", "biped/infantry/spearman/idle_relax.dae", 60, guard_salute)
+	variant("biped/guard/attack_capture.xml", "attack_capture", [A("attack_capture", sal, 100)],
+		"Guarda Imperial capturando: em posição de sentido, batendo continência até a captura terminar.")
+
+
 # ----------------------------------------------------------------- voo
 # Unidades que voam (simulation/components/JetPack.js): no ar, as pernas
 # pendem um pouco para trás, o corpo inclina para a frente e balança devagar
@@ -758,6 +784,7 @@ def main():
 	jet_main(promo)
 	walker_main(promo)
 	mech_robots_main(promo)
+	guard_main()
 
 
 def tau_main(promo):

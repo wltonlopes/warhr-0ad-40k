@@ -18,7 +18,12 @@
 		<variant frequency="1" name="Idle"/>
 		<variant file="biped/rt/imperial_ogryn/assault_rifle/ready_1.xml" name="ready"/>
 		<variant file="biped/rt/imperial_ogryn/assault_rifle/attack_melee_rifleman.xml"/>
-		<variant file="biped/rt/imperial_ogryn/attack_capture.xml"/>
+		<variant file="biped/rt/imperial_ogryn/guard/attack_capture.xml">
+			<props>
+				<prop actor="" attachpoint="weapon_R"/>
+				<prop actor="props/units/weapons/tripo_imperial_ripper_gun.xml" attachpoint="sheath_L"/>
+			</props>
+		</variant>
 		<variant file="biped/rt/imperial_ogryn/build.xml"/>
 		<variant file="biped/rt/imperial_ogryn/death_infantry.xml"/>
 		<variant file="biped/rt/imperial_ogryn/jump_infantry.xml"/>

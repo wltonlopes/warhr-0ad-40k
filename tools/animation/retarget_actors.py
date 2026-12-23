@@ -428,6 +428,29 @@ def target_name(mesh, rel):
 
 # Corpo largo: a caminhada do lanceiro com escudo ergue o braço contra o
 # elmo e as ombreiras; vai a do fuzil (mars_wars), de tronco de frente.
+# Guarda Imperial: captura batendo continência (gen_biped_anims.guard_main),
+# no lugar da captura genérica; actors relativos a art/actors.
+GUARD_SALUTE = ("units/w40k/imperial/guardsman.xml", "units/w40k/imperial/grenadier.xml",
+	"units/w40k/imperial/cadian.xml", "units/w40k/imperial/kasrkin.xml", "units/w40k/imperial/ogryn.xml",
+	"units/w40k/imperial/commissar.xml", "units/imperial/ratling.xml", "units/imperial/lord_general.xml")
+CAPTURE = "biped/attack_capture.xml"
+
+
+
+def sling(text, capture):
+	"""Na continência a mão direita vai à testa: a arma dela fica pendurada
+	no quadril esquerdo (prop-sheath_L, a tiracolo) enquanto a captura dura
+	(nas costas, prop-back, ela atravessaria os ombros)."""
+	m = re.search(r'<prop actor="([^"]+)" attachpoint="weapon_R"/>', text)
+	if not m:
+		return text
+	# a variante já expandida (rodada anterior) volta à forma curta antes
+	text = re.sub(r'<variant file="%s">.*?</variant>' % re.escape(capture), '<variant file="%s"/>' % capture, text, flags=re.S)
+	return text.replace('<variant file="%s"/>' % capture,
+		'<variant file="%s">\n\t\t\t<props>\n\t\t\t\t<prop actor="" attachpoint="weapon_R"/>\n'
+		'\t\t\t\t<prop actor="%s" attachpoint="sheath_L"/>\n\t\t\t</props>\n\t\t</variant>' % (capture, m.group(1)))
+
+
 WALK_SWAP = {"biped/infantry/spearman/walk_relax_shield.dae": "biped/assault_rifle/relax/walk_1.dae"}
 
 
@@ -525,17 +548,22 @@ def main():
 		chest = chests.get(mesh_rel) if heavy else None
 		done = done_variants.setdefault(mesh, set())
 		w = written.setdefault(mesh, set())
+		salute = os.path.relpath(path, os.path.join(MOD, "art", "actors")) in GUARD_SALUTE
 
 		def swap(m):
 			rel = m.group(2)
 			if not rel.startswith("biped/"):
 				return m.group(0)
 			original = original_of(rel)
+			if original == CAPTURE and salute:
+				original = "biped/guard/attack_capture.xml"
 			if not sa.has_animations(original):
 				return m.group(0)
 			convert_variant(mesh, bind, ratio, original, done, w, bulk, chest)
 			return m.group(1) + target_name(mesh, original) + m.group(3)
 		new = re.sub(r'(<variant[^>]*file=")([^"]+)(")', swap, text)
+		if salute:
+			new = sling(new, target_name(mesh, "biped/guard/attack_capture.xml"))
 		if new != text:
 			open(path, "w", encoding="utf-8").write(new)
 			changed += 1

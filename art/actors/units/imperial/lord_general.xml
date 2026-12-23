@@ -18,7 +18,12 @@
 	<group>
 		<variant frequency="1" name="Idle"/>
 		<variant file="biped/rt/imperial_commissar/sword_2h/ready.xml" name="ready"/>
-		<variant file="biped/rt/imperial_commissar/attack_capture.xml"/>
+		<variant file="biped/rt/imperial_commissar/guard/attack_capture.xml">
+			<props>
+				<prop actor="" attachpoint="weapon_R"/>
+				<prop actor="props/units/weapons/tripo_imperial_power_sword.xml" attachpoint="sheath_L"/>
+			</props>
+		</variant>
 		<variant file="biped/rt/imperial_commissar/build.xml"/>
 		<variant file="biped/rt/imperial_commissar/death_infantry.xml"/>
 		<variant file="biped/rt/imperial_commissar/jump_infantry.xml"/>
