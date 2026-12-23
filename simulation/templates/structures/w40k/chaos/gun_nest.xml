@@ -59,8 +59,8 @@
   <Capturable disable=""/>
   <Decay disable=""/>
   <Footprint>
-    <Square width="11.0" depth="11.0"/>
-    <Height>13.4</Height>
+    <Square width="8.7" depth="9.5"/>
+    <Height>2.7</Height>
   </Footprint>
   <Identity>
     <Civ>w40k_chaos</Civ>
@@ -69,10 +69,10 @@
     <Icon>fps/emblems/chaos.png</Icon>
   </Identity>
   <Obstruction>
-    <Static width="10.0" depth="10.0"/>
+    <Static width="7.7" depth="8.5"/>
   </Obstruction>
   <Repairable disable=""/>
   <VisualActor>
-    <Actor>structures/chaos/at_position.xml</Actor>
+    <Actor>structures/dow/chaos/turret.xml</Actor>
   </VisualActor>
 </Entity>

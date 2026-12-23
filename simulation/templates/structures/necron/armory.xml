@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="17.0" depth="16.9"/>
-    <Height>18.2</Height>
+    <Square width="27.0" depth="13.3"/>
+    <Height>10.9</Height>
   </Footprint>
   <Obstruction>
-    <Static width="15.0" depth="14.9"/>
+    <Static width="25.0" depth="11.3"/>
   </Obstruction>
   <Health>
     <Max>2000</Max>
@@ -31,7 +31,7 @@
     <GenericName>Arquivo Proibido</GenericName>
     <SpecificName>Necrons</SpecificName>
     <Tooltip>Arquivo Proibido: guarda os artefatos da dinastia; pesquisa melhorias de armas e corpos. Exigido pelo Nível 2. Poder especial (Nível 2): Feixe de Transposição.</Tooltip>
-    <Icon>structures/necron/necron_forge.png</Icon>
+    <Icon>structures/necron/necron_forbidden_archive.png</Icon>
     <Classes datatype="tokens">DowArmory DowArmory</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -55,10 +55,10 @@
     </special_1>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>21.2</HeightOffset>
+    <HeightOffset>13.9</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/necron/armory.xml</Actor>
-    <FoundationActor>props/structures/decals/dirt_3x3.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_5x5.xml</FoundationActor>
   </VisualActor>
 </Entity>

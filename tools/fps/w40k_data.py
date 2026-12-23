@@ -699,6 +699,11 @@ STRUCTURE_ACTORS = {
     "forge": "forge", "fortress": "fortress", "reactor": "reactor",
 }
 STRUCTURE_FALLBACK = {"fortress": "civil_centre", "reactor": "arsenal"}
+# Prédios próprios de cada facção (tools/dow/gen_dow.py grava o actor
+# structures/dow/<raça>/<papel>.xml): tipo da missão -> papel do modo DoW.
+# Os kits antigos (structures/<estilo>/...) só entram se a raça não tiver o papel.
+DOW_ROLE = {"bunker": ["turret", "banner"], "gun_nest": ["at_turret", "turret", "armory"], "sentry": ["listening_post", "turret"],
+    "comms": ["armory", "listening_post"], "forge": ["stable", "barracks"], "fortress": ["hq"], "reactor": ["generator"]}
 STRUCTURE_STATS = {   # vida, classes, ataque
     "bunker": (2200, "Defensive Tower", ranged("Metralhadora", {"Pierce": 9}, 70, 400, TR_HEAVY, 260, 2.5, 5)),
     "gun_nest": (1500, "Defensive Tower", ranged("Canhão", {"Pierce": 25, "Crush": 40}, 90, 4000, TR_CANNON, 200, 2, 4, IMP_CANNON,
@@ -726,10 +731,11 @@ STRUCTURE_NAMES = {
               "forge": "Forja Demoníaca", "fortress": "Fortaleza Negra", "reactor": "Reator Corrompido"},
 }
 # Ruínas (cenário neutro): mundo imperial devastado.
-RUINS = {
-    "ruin_barracks": ("structures/imperial/barracks.xml", "Ruína de Quartel"),
-    "ruin_storehouse": ("structures/imperial/storehouse.xml", "Ruína de Armazém"),
-    "ruin_hall": ("structures/imperial/civil_centre.xml", "Ruína de Arcologia"),
+RUINS = {   # os prédios da Guarda Imperial (tools/models/tripo_structures.py)
+    "ruin_barracks": ("structures/dow/imperial/barracks.xml", "Ruína de Quartel"),
+    "ruin_storehouse": ("structures/dow/imperial/armory.xml", "Ruína de Armazém"),
+    "ruin_hall": ("structures/dow/imperial/hq.xml", "Ruína de Arcologia"),
+    "monument": ("structures/imperial/helmet_monument.xml", "Monumento Imperial"),
 }
 
 # Grito de guerra de cada raça (textos das missões: {cry}).

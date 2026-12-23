@@ -59,8 +59,8 @@
   <Capturable disable=""/>
   <Decay disable=""/>
   <Footprint>
-    <Square width="11.0" depth="8.9"/>
-    <Height>6.6</Height>
+    <Square width="10.0" depth="9.2"/>
+    <Height>2.7</Height>
   </Footprint>
   <Identity>
     <Civ>w40k_marines</Civ>
@@ -69,10 +69,10 @@
     <Icon>fps/emblems/marines.png</Icon>
   </Identity>
   <Obstruction>
-    <Static width="10.0" depth="7.9"/>
+    <Static width="9.0" depth="8.2"/>
   </Obstruction>
   <Repairable disable=""/>
   <VisualActor>
-    <Actor>structures/imperial/at_position.xml</Actor>
+    <Actor>structures/dow/marines/turret.xml</Actor>
   </VisualActor>
 </Entity>

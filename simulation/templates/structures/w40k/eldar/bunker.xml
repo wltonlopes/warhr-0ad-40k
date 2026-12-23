@@ -48,8 +48,8 @@
   <Capturable disable=""/>
   <Decay disable=""/>
   <Footprint>
-    <Square width="4.0" depth="11.0"/>
-    <Height>11.6</Height>
+    <Square width="11.0" depth="7.7"/>
+    <Height>3.2</Height>
   </Footprint>
   <Identity>
     <Civ>w40k_eldar</Civ>
@@ -58,10 +58,10 @@
     <Icon>fps/emblems/eldar.png</Icon>
   </Identity>
   <Obstruction>
-    <Static width="3.0" depth="10.0"/>
+    <Static width="10.0" depth="6.7"/>
   </Obstruction>
   <Repairable disable=""/>
   <VisualActor>
-    <Actor>structures/eldar/defense_tower.xml</Actor>
+    <Actor>structures/dow/eldar/turret.xml</Actor>
   </VisualActor>
 </Entity>

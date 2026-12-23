@@ -1148,6 +1148,9 @@ LEGIONS.derive(FACTIONS, VOICES, ORDER)
 import drukhari_vehicles as DRUKHARI_VEHICLES  # noqa: E402
 DRUKHARI_VEHICLES.setup(_sys.modules[__name__])
 DRUKHARI_VEHICLES.apply(FACTIONS["dark_eldar"])
+import necron_tomb as NECRON_TOMB  # noqa: E402
+NECRON_TOMB.setup(_sys.modules[__name__])
+NECRON_TOMB.apply(FACTIONS["necron"])
 # Badab: facção própria do Tirano (tools/dow/badab.py), sobre as tabelas dos Space Marines.
 import badab as BADAB  # noqa: E402
 BADAB.derive(FACTIONS, VOICES, ORDER)

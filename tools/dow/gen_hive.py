@@ -289,7 +289,7 @@ def catalog():
 		names.update(lst)
 	for n in sorted(names):
 		if n.startswith("gaia/"):
-			key = {"gaia/w40k/imperial_reactor": "imperial_reactor", "gaia/w40k/imperial_generator": "imperial_field"}[n]
+			key = {"gaia/w40k/imperial_reactor": "marines_reator_level2", "gaia/w40k/imperial_generator": "imperial_reator_level_01"}[n]
 			w, d, _ = box(key)
 			out[n] = [round(w, 2), round(d, 2)]
 		else:

@@ -19,8 +19,8 @@
   <Capturable disable=""/>
   <Decay disable=""/>
   <Footprint>
-    <Square width="27.0" depth="23.5"/>
-    <Height>18.8</Height>
+    <Square width="17.0" depth="13.5"/>
+    <Height>8.2</Height>
   </Footprint>
   <Identity>
     <Civ>w40k_necron</Civ>
@@ -29,10 +29,10 @@
     <Icon>fps/emblems/necron.png</Icon>
   </Identity>
   <Obstruction>
-    <Static width="26.0" depth="22.5"/>
+    <Static width="16.0" depth="12.5"/>
   </Obstruction>
   <Repairable disable=""/>
   <VisualActor>
-    <Actor>structures/necron/arsenal.xml</Actor>
+    <Actor>structures/dow/necron/generator.xml</Actor>
   </VisualActor>
 </Entity>

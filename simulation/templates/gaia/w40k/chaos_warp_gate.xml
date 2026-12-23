@@ -2,8 +2,8 @@
 <!-- Gerado por tools/dow/gen_maps.py -->
 <Entity parent="template_gaia">
   <Footprint>
-    <Square width="22.0" depth="4.0"/>
-    <Height>15.7</Height>
+    <Square width="24.0" depth="14.5"/>
+    <Height>11.5</Height>
   </Footprint>
   <Identity>
     <GenericName>Fenda disforme</GenericName>
@@ -13,9 +13,9 @@
     <Color r="130" g="40" b="40"/>
   </Minimap>
   <Obstruction>
-    <Static width="21.0" depth="3.0"/>
+    <Static width="23.0" depth="13.5"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/chaos/warp_gate.xml</Actor>
+    <Actor>structures/dow/chaos/fortress.xml</Actor>
   </VisualActor>
 </Entity>

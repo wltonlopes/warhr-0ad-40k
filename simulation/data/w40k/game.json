@@ -1284,12 +1284,12 @@
 				"reactor": "Gerador"
 			},
 			"structureRadius": {
-				"bunker": 16,
+				"bunker": 12,
 				"gun_nest": 12,
-				"sentry": 12,
-				"comms": 20,
+				"sentry": 16,
+				"comms": 24,
 				"forge": 24,
-				"fortress": 28,
+				"fortress": 32,
 				"reactor": 16
 			},
 			"roleNames": {
@@ -1543,11 +1543,11 @@
 				"reactor": "Gerador"
 			},
 			"structureRadius": {
-				"bunker": 16,
+				"bunker": 12,
 				"gun_nest": 12,
-				"sentry": 12,
-				"comms": 20,
-				"forge": 24,
+				"sentry": 16,
+				"comms": 24,
+				"forge": 28,
 				"fortress": 28,
 				"reactor": 16
 			},
@@ -1803,12 +1803,12 @@
 				"reactor": "Gerador de Plasma"
 			},
 			"structureRadius": {
-				"bunker": 16,
-				"gun_nest": 12,
-				"sentry": 12,
-				"comms": 12,
-				"forge": 16,
-				"fortress": 32,
+				"bunker": 20,
+				"gun_nest": 20,
+				"sentry": 16,
+				"comms": 16,
+				"forge": 24,
+				"fortress": 28,
 				"reactor": 16
 			},
 			"roleNames": {
@@ -2039,12 +2039,12 @@
 			},
 			"structureRadius": {
 				"bunker": 12,
-				"gun_nest": 12,
+				"gun_nest": 16,
 				"sentry": 12,
-				"comms": 16,
-				"forge": 16,
-				"fortress": 32,
-				"reactor": 24
+				"comms": 20,
+				"forge": 24,
+				"fortress": 28,
+				"reactor": 16
 			},
 			"roleNames": {
 				"line": "Guerreiro Necron",
@@ -2271,11 +2271,11 @@
 			"structureRadius": {
 				"bunker": 16,
 				"gun_nest": 12,
-				"sentry": 12,
-				"comms": 16,
-				"forge": 20,
-				"fortress": 20,
-				"reactor": 20
+				"sentry": 24,
+				"comms": 20,
+				"forge": 24,
+				"fortress": 28,
+				"reactor": 16
 			},
 			"roleNames": {
 				"line": "Guerreiro Kabalita",
@@ -2559,10 +2559,10 @@
 				"bunker": 12,
 				"gun_nest": 12,
 				"sentry": 12,
-				"comms": 16,
+				"comms": 24,
 				"forge": 24,
 				"fortress": 28,
-				"reactor": 20
+				"reactor": 16
 			},
 			"roleNames": {
 				"line": "Cultista",
@@ -2829,11 +2829,11 @@
 			"structureRadius": {
 				"bunker": 12,
 				"gun_nest": 12,
-				"sentry": 12,
+				"sentry": 16,
 				"comms": 16,
 				"forge": 24,
-				"fortress": 20,
-				"reactor": 8
+				"fortress": 28,
+				"reactor": 16
 			},
 			"roleNames": {
 				"line": "Guardião",
@@ -3088,11 +3088,11 @@
 				"reactor": "Gerador Barulhento"
 			},
 			"structureRadius": {
-				"bunker": 16,
-				"gun_nest": 12,
-				"sentry": 12,
+				"bunker": 12,
+				"gun_nest": 20,
+				"sentry": 16,
 				"comms": 20,
-				"forge": 24,
+				"forge": 20,
 				"fortress": 28,
 				"reactor": 16
 			},

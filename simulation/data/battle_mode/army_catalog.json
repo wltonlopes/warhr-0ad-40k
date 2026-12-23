@@ -1363,6 +1363,12 @@
 				"Category": "armor",
 				"Cost": 200,
 				"Max": 4
+			},
+			{
+				"Template": "units/necron/triarch_stalker",
+				"Category": "armor",
+				"Cost": 246,
+				"Max": 4
 			}
 		],
 		"tau": [

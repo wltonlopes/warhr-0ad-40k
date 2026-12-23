@@ -8,6 +8,9 @@
 			<mesh>vehicle/imperial/leman_russ.dae</mesh>
 			<textures>
 				<texture file="vehicle/imperial/leman_russ.png" name="baseTex"/>
+				<texture file="vehicle/imperial/leman_russ_norm.png" name="normTex"/>
+				<texture file="vehicle/imperial/leman_russ_spec.png" name="specTex"/>
+				<texture file="vehicle/imperial/ao/leman_russ.png" name="aoTex"/>
 			</textures>
 		</variant>
 	</group>
@@ -16,14 +19,12 @@
 		<variant name="Walk">
 			<props>
 				<prop actor="vehicle/imperial/leman_russ_turret.xml" attachpoint="root"/>
-				<prop actor="particle/dust_cav.xml" attachpoint="w_01"/>
-				<prop actor="particle/dust_cav.xml" attachpoint="w_02"/>
+				<prop actor="particle/dust_cav.xml" attachpoint="root"/>
 			</props>
 		</variant>
 		<variant name="Run">
 			<props>
-				<prop actor="particle/dust_cav.xml" attachpoint="w_01"/>
-				<prop actor="particle/dust_cav.xml" attachpoint="w_02"/>
+				<prop actor="particle/dust_cav.xml" attachpoint="root"/>
 			</props>
 		</variant>
 		<variant name="death">
@@ -34,5 +35,5 @@
 			</props>
 		</variant>
 	</group>
-	<material>player_trans.xml</material>
+	<material>player_trans_ao_parallax_spec.xml</material>
 </actor>

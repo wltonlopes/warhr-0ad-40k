@@ -19,8 +19,8 @@
   <Capturable disable=""/>
   <Decay disable=""/>
   <Footprint>
-    <Square width="16.9" depth="19.0"/>
-    <Height>31.7</Height>
+    <Square width="23.0" depth="14.8"/>
+    <Height>10.1</Height>
   </Footprint>
   <Identity>
     <Civ>w40k_orks</Civ>
@@ -29,10 +29,10 @@
     <Icon>fps/emblems/orks.png</Icon>
   </Identity>
   <Obstruction>
-    <Static width="15.9" depth="18.0"/>
+    <Static width="22.0" depth="13.8"/>
   </Obstruction>
   <Repairable disable=""/>
   <VisualActor>
-    <Actor>structures/imperial/comms_centre.xml</Actor>
+    <Actor>structures/dow/orks/armory.xml</Actor>
   </VisualActor>
 </Entity>

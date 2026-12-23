@@ -19,8 +19,8 @@
   <Capturable disable=""/>
   <Decay disable=""/>
   <Footprint>
-    <Square width="16.9" depth="19.0"/>
-    <Height>31.7</Height>
+    <Square width="28.5" depth="17.5"/>
+    <Height>10.5</Height>
   </Footprint>
   <Identity>
     <Civ>w40k_marines</Civ>
@@ -29,10 +29,10 @@
     <Icon>fps/emblems/marines.png</Icon>
   </Identity>
   <Obstruction>
-    <Static width="15.9" depth="18.0"/>
+    <Static width="27.5" depth="16.5"/>
   </Obstruction>
   <Repairable disable=""/>
   <VisualActor>
-    <Actor>structures/imperial/comms_centre.xml</Actor>
+    <Actor>structures/dow/marines/armory.xml</Actor>
   </VisualActor>
 </Entity>

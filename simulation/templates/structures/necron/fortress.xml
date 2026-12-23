@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="27.0" depth="23.5"/>
-    <Height>18.8</Height>
+    <Square width="31.0" depth="18.7"/>
+    <Height>14.8</Height>
   </Footprint>
   <Obstruction>
-    <Static width="25.0" depth="21.5"/>
+    <Static width="29.0" depth="16.7"/>
   </Obstruction>
   <Health>
     <Max>6000</Max>
@@ -31,7 +31,7 @@
     <GenericName>Cripta da Restauração</GenericName>
     <SpecificName>Necrons</SpecificName>
     <Tooltip>Cripta da Restauração (Nível 3): desperta o Monólito, a fortaleza voadora, ou o Dragão do Vácuo, fragmento de um C'tan.</Tooltip>
-    <Icon>structures/necron/necron_arsenal.png</Icon>
+    <Icon>structures/necron/necron_greater_summoning_core.png</Icon>
     <Classes datatype="tokens">DowFortress</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_city</Techs>
@@ -93,10 +93,10 @@
     <Bonus>30</Bonus>
   </Population>
   <StatusBars>
-    <HeightOffset>21.8</HeightOffset>
+    <HeightOffset>17.8</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/necron/fortress.xml</Actor>
-    <FoundationActor>props/structures/decals/dirt_5x5.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
   </VisualActor>
 </Entity>

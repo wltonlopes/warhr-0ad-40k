@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="27.0" depth="23.5"/>
-    <Height>18.8</Height>
+    <Square width="23.0" depth="19.9"/>
+    <Height>14.2</Height>
   </Footprint>
   <Obstruction>
-    <Static width="25.0" depth="21.5"/>
+    <Static width="21.0" depth="17.9"/>
   </Obstruction>
   <Health>
     <Max>2600</Max>
@@ -31,7 +31,7 @@
     <GenericName>Núcleo de Energia</GenericName>
     <SpecificName>Necrons</SpecificName>
     <Tooltip>Núcleo de Energia: alimenta as armas mais poderosas. Exigido pelo Nível 3; libera a Tempestade Celestial.</Tooltip>
-    <Icon>structures/necron/necron_arsenal.png</Icon>
+    <Icon>structures/necron/necron_energy_core.png</Icon>
     <Classes datatype="tokens">DowTierBuilding DowArsenal</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
@@ -55,10 +55,10 @@
     </orbital_saturation>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>21.8</HeightOffset>
+    <HeightOffset>17.2</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/necron/arsenal.xml</Actor>
-    <FoundationActor>props/structures/decals/dirt_5x5.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_4x4.xml</FoundationActor>
   </VisualActor>
 </Entity>

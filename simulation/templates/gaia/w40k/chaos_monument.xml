@@ -2,8 +2,8 @@
 <!-- Gerado por tools/dow/gen_maps.py -->
 <Entity parent="template_gaia">
   <Footprint>
-    <Square width="16.0" depth="11.1"/>
-    <Height>12.8</Height>
+    <Square width="24.0" depth="23.8"/>
+    <Height>6.0</Height>
   </Footprint>
   <Identity>
     <GenericName>Altar profano</GenericName>
@@ -13,9 +13,9 @@
     <Color r="130" g="40" b="40"/>
   </Minimap>
   <Obstruction>
-    <Static width="15.0" depth="10.1"/>
+    <Static width="23.0" depth="22.8"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/chaos/monument.xml</Actor>
+    <Actor>structures/dow/chaos/arsenal.xml</Actor>
   </VisualActor>
 </Entity>

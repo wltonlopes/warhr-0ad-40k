@@ -48,8 +48,8 @@
   <Capturable disable=""/>
   <Decay disable=""/>
   <Footprint>
-    <Square width="4.0" depth="7.0"/>
-    <Height>12.9</Height>
+    <Square width="14.0" depth="11.9"/>
+    <Height>14.2</Height>
   </Footprint>
   <Identity>
     <Civ>w40k_eldar</Civ>
@@ -58,10 +58,10 @@
     <Icon>fps/emblems/eldar.png</Icon>
   </Identity>
   <Obstruction>
-    <Static width="3.0" depth="6.0"/>
+    <Static width="13.0" depth="10.9"/>
   </Obstruction>
   <Repairable disable=""/>
   <VisualActor>
-    <Actor>structures/eldar/sentry_tower.xml</Actor>
+    <Actor>structures/dow/eldar/listening_post.xml</Actor>
   </VisualActor>
 </Entity>

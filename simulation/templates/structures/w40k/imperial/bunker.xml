@@ -48,8 +48,8 @@
   <Capturable disable=""/>
   <Decay disable=""/>
   <Footprint>
-    <Square width="17.0" depth="14.0"/>
-    <Height>5.5</Height>
+    <Square width="10.0" depth="9.9"/>
+    <Height>3.0</Height>
   </Footprint>
   <Identity>
     <Civ>w40k_imperial</Civ>
@@ -58,10 +58,10 @@
     <Icon>fps/emblems/imperial.png</Icon>
   </Identity>
   <Obstruction>
-    <Static width="16.0" depth="13.0"/>
+    <Static width="9.0" depth="8.9"/>
   </Obstruction>
   <Repairable disable=""/>
   <VisualActor>
-    <Actor>structures/imperial/defense_tower.xml</Actor>
+    <Actor>structures/dow/imperial/turret.xml</Actor>
   </VisualActor>
 </Entity>

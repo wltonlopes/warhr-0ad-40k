@@ -19,8 +19,8 @@
   <Capturable disable=""/>
   <Decay disable=""/>
   <Footprint>
-    <Square width="19.0" depth="19.0"/>
-    <Height>19.3</Height>
+    <Square width="18.0" depth="15.2"/>
+    <Height>7.9</Height>
   </Footprint>
   <Identity>
     <Civ>w40k_dark_eldar</Civ>
@@ -29,10 +29,10 @@
     <Icon>fps/emblems/dark_eldar.png</Icon>
   </Identity>
   <Obstruction>
-    <Static width="18.0" depth="18.0"/>
+    <Static width="17.0" depth="14.2"/>
   </Obstruction>
   <Repairable disable=""/>
   <VisualActor>
-    <Actor>structures/dark_eldar/reactor.xml</Actor>
+    <Actor>structures/dow/dark_eldar/generator.xml</Actor>
   </VisualActor>
 </Entity>

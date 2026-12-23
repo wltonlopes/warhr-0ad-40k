@@ -19,8 +19,8 @@
   <Capturable disable=""/>
   <Decay disable=""/>
   <Footprint>
-    <Square width="15.0" depth="14.5"/>
-    <Height>22.9</Height>
+    <Square width="29.0" depth="20.8"/>
+    <Height>9.4</Height>
   </Footprint>
   <Identity>
     <Civ>w40k_tau</Civ>
@@ -29,10 +29,10 @@
     <Icon>fps/emblems/tau.png</Icon>
   </Identity>
   <Obstruction>
-    <Static width="14.0" depth="13.5"/>
+    <Static width="28.0" depth="19.8"/>
   </Obstruction>
   <Repairable disable=""/>
   <VisualActor>
-    <Actor>structures/tau/forge.xml</Actor>
+    <Actor>structures/dow/tau/stable.xml</Actor>
   </VisualActor>
 </Entity>

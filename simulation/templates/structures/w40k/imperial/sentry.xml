@@ -48,8 +48,8 @@
   <Capturable disable=""/>
   <Decay disable=""/>
   <Footprint>
-    <Square width="11.0" depth="8.7"/>
-    <Height>6.0</Height>
+    <Square width="13.9" depth="14.0"/>
+    <Height>14.8</Height>
   </Footprint>
   <Identity>
     <Civ>w40k_imperial</Civ>
@@ -58,10 +58,10 @@
     <Icon>fps/emblems/imperial.png</Icon>
   </Identity>
   <Obstruction>
-    <Static width="10.0" depth="7.7"/>
+    <Static width="12.9" depth="13.0"/>
   </Obstruction>
   <Repairable disable=""/>
   <VisualActor>
-    <Actor>structures/imperial/sentry_tower.xml</Actor>
+    <Actor>structures/dow/imperial/listening_post.xml</Actor>
   </VisualActor>
 </Entity>

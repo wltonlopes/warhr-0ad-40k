@@ -2,8 +2,8 @@
 <!-- Gerado por tools/dow/gen_maps.py -->
 <Entity parent="template_gaia">
   <Footprint>
-    <Square width="13.0" depth="21.0"/>
-    <Height>6.5</Height>
+    <Square width="9.2" depth="15.0"/>
+    <Height>6.3</Height>
   </Footprint>
   <Identity>
     <GenericName>Carcaça de Leman Russ</GenericName>
@@ -13,7 +13,7 @@
     <Color r="90" g="85" b="75"/>
   </Minimap>
   <Obstruction>
-    <Static width="12.0" depth="20.0"/>
+    <Static width="8.2" depth="14.0"/>
   </Obstruction>
   <VisualActor>
     <Actor>vehicle/imperial/leman_russ.xml</Actor>

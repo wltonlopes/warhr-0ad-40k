@@ -48,8 +48,8 @@
   <Capturable disable=""/>
   <Decay disable=""/>
   <Footprint>
-    <Square width="9.0" depth="9.0"/>
-    <Height>16.6</Height>
+    <Square width="10.0" depth="9.9"/>
+    <Height>11.7</Height>
   </Footprint>
   <Identity>
     <Civ>w40k_necron</Civ>
@@ -58,10 +58,10 @@
     <Icon>fps/emblems/necron.png</Icon>
   </Identity>
   <Obstruction>
-    <Static width="8.0" depth="8.0"/>
+    <Static width="9.0" depth="8.9"/>
   </Obstruction>
   <Repairable disable=""/>
   <VisualActor>
-    <Actor>structures/necron/sentry_tower.xml</Actor>
+    <Actor>structures/dow/necron/listening_post.xml</Actor>
   </VisualActor>
 </Entity>

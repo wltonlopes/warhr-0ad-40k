@@ -47,16 +47,18 @@ DECOR = {
 	"wreck_valkyrie": ("vehicle/imperial/valkyrie.xml", "valkyrie", "Valkyrie abatida", (90, 85, 75)),
 	"cathedral": ("structures/imperial/cathedral.xml", "imperial_cathedral", "Catedral em ruínas", (120, 110, 95)),
 	"cathedral_colossal": ("structures/imperial/cathedral_colossal.xml", "imperial_cathedral_colossal", "Basílica colossal", (120, 110, 95)),
-	"imperial_reactor": ("structures/imperial/reactor.xml", "imperial_reactor", "Reator abandonado", (100, 100, 90)),
-	"imperial_generator": ("structures/imperial/field.xml", "imperial_field", "Gerador abandonado", (100, 100, 90)),
-	"chaos_monument": ("structures/chaos/monument.xml", "chaos_monument", "Altar profano", (130, 40, 40)),
-	"chaos_warp_gate": ("structures/chaos/warp_gate.xml", "chaos_warp_gate", "Fenda disforme", (130, 40, 40)),
-	"necron_obelisk": ("structures/necron/outpost.xml", "necron_outpost", "Obelisco necron", (60, 130, 80)),
-	"necron_pylon": ("structures/necron/sentry_tower.xml", "necron_sentry_tower", "Pilar de gauss adormecido", (60, 130, 80)),
-	"necron_tomb": ("structures/necron/comms_centre.xml", "necron_comms_centre", "Entrada de tumba", (60, 130, 80)),
-	"monolith_dormant": ("vehicle/necron/monolith.xml", "monolith", "Monólito adormecido", (60, 130, 80)),
-	"eldar_spire": ("structures/eldar/outpost.xml", "eldar_outpost", "Agulha de osso-espectral", (90, 120, 160)),
-	"eldar_ruin": ("structures/eldar/comms_centre.xml", "eldar_comms_centre", "Santuário eldar em ruínas", (90, 120, 160)),
+	# Ruínas das facções: os prédios próprios de cada uma (factions.py
+	# structures=; actor de tools/dow/gen_dow.py), no lugar dos kits antigos.
+	"imperial_reactor": ("structures/dow/marines/thermo.xml", "marines_reator_level2", "Reator abandonado", (100, 100, 90)),
+	"imperial_generator": ("structures/dow/imperial/generator.xml", "imperial_reator_level_01", "Gerador abandonado", (100, 100, 90)),
+	"chaos_monument": ("structures/dow/chaos/arsenal.xml", "chaos_sacrificial_cicle", "Altar profano", (130, 40, 40)),
+	"chaos_warp_gate": ("structures/dow/chaos/fortress.xml", "chaos_daemon_pit_portal", "Fenda disforme", (130, 40, 40)),
+	"necron_obelisk": ("structures/dow/necron/listening_post.xml", "necron_obelisk", "Obelisco necron", (60, 130, 80)),
+	"necron_pylon": ("structures/dow/necron/arsenal.xml", "necron_energy_core", "Núcleo de energia adormecido", (60, 130, 80)),
+	"necron_tomb": ("structures/dow/necron/barracks.xml", "necron_summoning_core", "Entrada de tumba", (60, 130, 80)),
+	"monolith_dormant": ("structures/dow/necron/hq.xml", "necron_dormant_monolith", "Monólito adormecido", (60, 130, 80)),
+	"eldar_spire": ("structures/dow/eldar/listening_post.xml", "eldar_listening_shirine", "Agulha de osso-espectral", (90, 120, 160)),
+	"eldar_ruin": ("structures/dow/eldar/armory.xml", "eldar_soul_shrine", "Santuário eldar em ruínas", (90, 120, 160)),
 }
 
 

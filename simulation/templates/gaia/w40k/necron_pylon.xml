@@ -2,20 +2,20 @@
 <!-- Gerado por tools/dow/gen_maps.py -->
 <Entity parent="template_gaia">
   <Footprint>
-    <Square width="8.0" depth="8.0"/>
-    <Height>16.6</Height>
+    <Square width="22.0" depth="18.9"/>
+    <Height>14.2</Height>
   </Footprint>
   <Identity>
-    <GenericName>Pilar de gauss adormecido</GenericName>
+    <GenericName>Núcleo de energia adormecido</GenericName>
     <Icon>gaia/geology_stone.png</Icon>
   </Identity>
   <Minimap>
     <Color r="60" g="130" b="80"/>
   </Minimap>
   <Obstruction>
-    <Static width="7.0" depth="7.0"/>
+    <Static width="21.0" depth="17.9"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/necron/sentry_tower.xml</Actor>
+    <Actor>structures/dow/necron/arsenal.xml</Actor>
   </VisualActor>
 </Entity>

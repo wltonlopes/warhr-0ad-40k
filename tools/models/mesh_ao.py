@@ -51,7 +51,68 @@ def hemisphere(n):
 
 
 def corner_ao(pos, nor, distance, ground=True, rays=RAYS):
-	"""Fração de raios livres por canto (n_tris, 3)."""
+	"""Fração de raios livres por canto (n_tris, 3). Dentro do Blender usa a
+	BVH em C do mathutils (minutos viram segundos); fora dele, numpy puro."""
+	try:
+		from mathutils.bvhtree import BVHTree  # noqa: F401
+	except ImportError:
+		return corner_ao_numpy(pos, nor, distance, ground, rays)
+	return corner_ao_bvh(pos, nor, distance, ground, rays)
+
+
+def corner_ao_bvh(pos, nor, distance, ground=True, rays=RAYS):
+	"""Mesmos raios do corner_ao_numpy, contra uma BVH (mathutils.bvhtree, os
+	dois lados das faces contam, como o det absoluto do Möller-Trumbore), e
+	cada canto repetido (mesma posição e normal em triângulos vizinhos) uma vez só."""
+	from mathutils import Vector
+	from mathutils.bvhtree import BVHTree
+	T = len(pos)
+	tree = BVHTree.FromPolygons([tuple(v) for v in pos.reshape(-1, 3)], [(3 * t, 3 * t + 1, 3 * t + 2) for t in range(T)], all_triangles=True)
+	org = pos.reshape(-1, 3)
+	n = nor.reshape(-1, 3)
+	n = n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+	key = np.round(np.hstack((org / max(distance * 1e-4, 1e-6), n * 1e3))).astype(np.int64)
+	uniq, back = np.unique(key, axis=0, return_index=False, return_inverse=True)
+	back = back.ravel()
+	first = np.zeros(len(uniq), np.int64)
+	first[back[::-1]] = np.arange(len(back))[::-1]
+	H = hemisphere(rays)
+	eps = distance * 1e-3
+	free_u = np.zeros(len(uniq))
+	for k, c in enumerate(first):
+		z = n[c]
+		t = np.array((1.0, 0, 0)) if abs(z[0]) < 0.9 else np.array((0, 1.0, 0))
+		x = np.cross(t, z); x /= np.linalg.norm(x); y = np.cross(z, x)
+		ang = (c * 2.399963) % (2 * np.pi)
+		x, y = x * np.cos(ang) + y * np.sin(ang), -x * np.sin(ang) + y * np.cos(ang)
+		d = H[:, :1] * x + H[:, 1:2] * y + H[:, 2:] * z
+		o = org[c] + z * eps
+		ov = Vector(o)
+		blocked = 0
+		for r in range(rays):
+			dr = d[r]
+			if ground and dr[2] < -1e-6 and 0 < -o[2] / dr[2] < distance:
+				blocked += 1
+				continue
+			dv = Vector(dr)
+			# a BVH devolve só o acerto mais perto: um acerto rente (a própria
+			# face, abaixo de eps) não conta, e o raio segue dali em diante
+			start, left, travelled = ov, distance, 0.0
+			for _ in range(4):
+				hit = tree.ray_cast(start, dv, left)
+				if hit[0] is None:
+					break
+				if travelled + hit[3] > eps:
+					blocked += 1
+					break
+				step = hit[3] + eps
+				start, left, travelled = start + dv * step, left - step, travelled + step
+		free_u[k] = 1 - blocked / rays
+	return free_u[back].reshape(-1, 3)
+
+
+def corner_ao_numpy(pos, nor, distance, ground=True, rays=RAYS):
+	"""Fração de raios livres por canto (n_tris, 3), em numpy (sem o Blender)."""
 	tris = pos  # (T, 3, 3)
 	v0, e1, e2 = tris[:, 0], tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0]
 	org = pos.reshape(-1, 3)

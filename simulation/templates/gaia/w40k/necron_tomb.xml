@@ -2,8 +2,8 @@
 <!-- Gerado por tools/dow/gen_maps.py -->
 <Entity parent="template_gaia">
   <Footprint>
-    <Square width="14.0" depth="13.8"/>
-    <Height>25.8</Height>
+    <Square width="28.0" depth="22.3"/>
+    <Height>11.8</Height>
   </Footprint>
   <Identity>
     <GenericName>Entrada de tumba</GenericName>
@@ -13,9 +13,9 @@
     <Color r="60" g="130" b="80"/>
   </Minimap>
   <Obstruction>
-    <Static width="13.0" depth="12.8"/>
+    <Static width="27.0" depth="21.3"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/necron/comms_centre.xml</Actor>
+    <Actor>structures/dow/necron/barracks.xml</Actor>
   </VisualActor>
 </Entity>

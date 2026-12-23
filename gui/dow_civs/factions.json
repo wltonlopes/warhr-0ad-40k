@@ -1964,6 +1964,11 @@
 				"kind": "Veículo"
 			},
 			{
+				"name": "Triarch Stalker",
+				"icon": "units/necron/nc_triarch_stalker.png",
+				"kind": "Veículo"
+			},
+			{
 				"name": "Senhor Necron",
 				"icon": "w40k/necrons/r1c3.png",
 				"kind": "Herói"

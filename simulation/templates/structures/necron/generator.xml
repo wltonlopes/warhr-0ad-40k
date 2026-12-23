@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="17.0" depth="16.9"/>
-    <Height>12.9</Height>
+    <Square width="17.0" depth="13.5"/>
+    <Height>8.2</Height>
   </Footprint>
   <Obstruction>
-    <Static width="15.0" depth="14.9"/>
+    <Static width="15.0" depth="11.5"/>
   </Obstruction>
   <Health>
     <Max>900</Max>
@@ -32,7 +32,7 @@
     <GenericName>Gerador de Plasma</GenericName>
     <SpecificName>Necrons</SpecificName>
     <Tooltip>Gerador de Plasma: 1 de Energia por segundo. Limite de 4, mais 2 por Monólito.</Tooltip>
-    <Icon>structures/necron/necron_field.png</Icon>
+    <Icon>structures/necron/necron_plasma_generator.png</Icon>
     <Classes datatype="tokens">DowGenerator</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -44,7 +44,7 @@
     <Interval>1000</Interval>
   </ResourceTrickle>
   <StatusBars>
-    <HeightOffset>15.9</HeightOffset>
+    <HeightOffset>11.2</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/necron/generator.xml</Actor>

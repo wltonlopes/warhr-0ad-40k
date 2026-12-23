@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Triarch Stalker: Andador da Guarda Triarca: caminha sobre as pernas bifurcadas e derrete blindados com o raio térmico; o piloto marca os alvos. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Raio térmico</AttackName>
+      <Damage>
+        <Pierce>60</Pierce>
+        <Fire>25</Fire>
+      </Damage>
+      <MaxRange>75</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>2400</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/gauss_bolt_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/gauss_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>320</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>3</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Fire>15</Fire>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>5</Population>
+    <BuildTime>45</BuildTime>
+    <Resources replace="">
+      <requisition>380</requisition>
+      <energy>240</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>2000</Max>
+    <RegenRate>1.0</RegenRate>
+  </Health>
+  <Identity>
+    <Civ>necron</Civ>
+    <GenericName>Triarch Stalker</GenericName>
+    <SpecificName>Necrons</SpecificName>
+    <Tooltip>Andador da Guarda Triarca: caminha sobre as pernas bifurcadas e derrete blindados com o raio térmico; o piloto marca os alvos.</Tooltip>
+    <Icon>units/necron/nc_triarch_stalker.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker Necron</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>18</Hack>
+        <Pierce>20</Pierce>
+        <Crush>8</Crush>
+        <Fire>8</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/necron/select.xml</select>
+      <order_walk>voice/w40k/necron/walk.xml</order_walk>
+      <order_garrison>voice/w40k/necron/walk.xml</order_garrison>
+      <order_attack>voice/w40k/necron/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/necron/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/gauss.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>10.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>120</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="6.0" depth="7.0"/>
+    <Height>11.0</Height>
+  </Footprint>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
+  <Veterancy/>
+  <Decay>
+    <SinkingAnim>false</SinkingAnim>
+    <DelayTime>1.5</DelayTime>
+    <SinkRate>0.4</SinkRate>
+    <SinkAccel>1.2</SinkAccel>
+  </Decay>
+  <VisualActor>
+    <Actor>units/necron/triarch_stalker.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -118,6 +118,18 @@ STRUCTURES = {
 	"dl_thunderbolt": ("imperial", 16.0, 0.0, "vehicle", "thunderbolt"),          # Thunderbolt (caça)
 	# Tirânidas: dois GLBs com cinco prédios cada (refs/structures/tyranids/
 	# TYRANID_01.glb e TYRANID_02.glb, separados por tools/models/glb_split.py).
+	# Necrons (becron_structures.glb e necron_strutures01.glb, 2026-12-22;
+	# peças separadas por tools/models/legion_kits.py em <trabalho>/dl_legion/).
+	"dormant_monolith": ("necron", 36.0, 0.4),          # Monólito Adormecido (QG)
+	"summoning_core": ("necron", 28.0, 0.4),            # Núcleo de Invocação (caserna)
+	"greater_summoning_core": ("necron", 30.0, 0.4),    # Núcleo de Invocação Maior (tropas fortes e veículos)
+	"plasma_generator": ("necron", 16.0, 0.3),          # Gerador de Plasma
+	"thermo_plasma": ("necron", 18.0, 0.3),             # Gerador Termoplasma
+	"forbidden_archive": ("necron", 26.0, 0.3),         # Arquivo Proibido (armaria / pesquisa)
+	"energy_core": ("necron", 22.0, 0.3),               # Núcleo de Energia (estrutura de nível)
+	"gauss_turret": ("necron", 9.0, 0.2),               # Torre Gauss (o canhão gira: GUNS)
+	"obelisk": ("necron", 9.0, 0.2),                    # Obelisco (posto de escuta)
+	"gauss_pylon": ("necron", 11.0, 0.2),               # Pilone de Lança Gauss (a Torre Gauss inteira; pasta ligada a gauss_turret/)
 	"hive_spire": ("tyranids", 36.0, 0.5),          # Agulha da Colmeia (QG)
 	"gaunt_hive": ("tyranids", 30.0, 0.4),          # Colmeia de Ninhada Gaunt (caserna)
 	"reclamation_pool": ("tyranids", 17.0, 0.3),    # Poço de Reclamação (gerador)
@@ -143,6 +155,15 @@ STRUCTURES = {
 # (projeção inteligente) e textura procedural pintada pela posição e pela
 # normal (tools/models/hive_retexture.py). Valor: altura do andar em metros
 # (a grade de janelas segue os andares da prancha do usuário).
+# Prédios do mesmo kit triverse.ai: UVs entrelaçados no atlas do kit, uma
+# textura só (e o normal e o especular dela) para todas as peças.
+SHARED_TEX = {n: "necron_tomb_01" for n in ("dormant_monolith", "summoning_core", "plasma_generator", "thermo_plasma", "obelisk")}
+SHARED_TEX.update({n: "necron_tomb_02" for n in ("greater_summoning_core", "forbidden_archive", "energy_core", "gauss_turret", "gauss_pylon")})
+
+# Teto de triângulos por facção (decimação): os prédios triverse.ai vêm com até
+# 17 mil, e o AO por raios do 2.80 (mesh_ao) cresce com o quadrado disso.
+TRIS_CAP = {"necron": 12000}
+
 RETEXTURE = {
 	"hive_stepped_complex": 3.3,
 	"hive_hab_tower": 4.6,
@@ -400,6 +421,7 @@ GUNS = {
 	"chaos_bolter_tower": 0.53,
 	"heavy_bolter_turret": 0.516,
 	"heavy_botter_tower": 0.45,
+	"gauss_turret": 0.46,
 	# Veículos: torre no topo, só dentro da caixa da planta (x0, x1, y0, y1 em
 	# frações; y 0 = frente), para não levar junto o motor ou as aletas mais
 	# altas que o anel da torre. A malha sai como "<nome>_turret" (gen_civs.py).
@@ -542,6 +564,11 @@ def build(name, folder, part=None):
 	bpy.context.view_layer.objects.active = o
 	o.select_set(True)
 	bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+	tris = sum(len(p.vertices) - 2 for p in o.data.polygons)
+	if tris > TRIS_CAP.get(civ, tris):
+		dec = o.modifiers.new("decimate", "DECIMATE")
+		dec.ratio = TRIS_CAP[civ] / tris
+		bpy.ops.object.modifier_apply(modifier=dec.name)
 	pts = [v.co for v in o.data.vertices]
 	lo = Vector([min(p[k] for p in pts) for k in range(3)])
 	hi = Vector([max(p[k] for p in pts) for k in range(3)])
@@ -554,7 +581,7 @@ def build(name, folder, part=None):
 	if name in GUNS:
 		part = part or "base"
 		mount = split_gun(o, GUNS[name], part)
-	tex_name = out
+	tex_name = SHARED_TEX.get(name, out)
 	suffix = "_turret" if cat == "vehicle" else "_gun"
 	if part == "gun":
 		out += suffix
@@ -572,12 +599,16 @@ def build(name, folder, part=None):
 	scene.render.image_settings.file_format = "PNG"
 	scene.render.image_settings.color_mode = "RGB"
 	scene.view_settings.view_transform = "Standard"
-	img.save_render(tex_abs, scene=scene)
+	# SHARED_TEX_KEEP=1: a textura do kit já gravada por outra peça fica como
+	# está (várias peças do mesmo kit em paralelo não regravam o mesmo arquivo).
+	keep = name in SHARED_TEX and os.environ.get("SHARED_TEX_KEEP") and os.path.isfile(tex_abs)
+	if not keep:
+		img.save_render(tex_abs, scene=scene)
 	img.filepath = tex_abs  # o .dae aponta para a cópia do mod, não para a pasta de trabalho
 	stem = tex_rel[:-4]
 	maps = {"norm": stem + "_norm.png", "spec": stem + "_spec.png", "ao": "%s/%s/ao/%s.png" % (cat, civ, out)}
 	skins = os.path.join(MOD, "art/textures/skins")
-	if name not in RETEXTURE:
+	if name not in RETEXTURE and not keep:
 		surface_maps(tex_abs, os.path.join(skins, maps["norm"]), os.path.join(skins, maps["spec"]))
 	bake_ao(o, size, os.path.join(skins, maps["ao"]), ground=name not in AIRCRAFT and part != "gun")
 	weighted_normals(o)

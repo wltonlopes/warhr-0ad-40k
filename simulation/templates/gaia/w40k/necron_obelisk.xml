@@ -2,8 +2,8 @@
 <!-- Gerado por tools/dow/gen_maps.py -->
 <Entity parent="template_gaia">
   <Footprint>
-    <Square width="4.5" depth="4.5"/>
-    <Height>27.1</Height>
+    <Square width="9.0" depth="8.9"/>
+    <Height>11.7</Height>
   </Footprint>
   <Identity>
     <GenericName>Obelisco necron</GenericName>
@@ -13,9 +13,9 @@
     <Color r="60" g="130" b="80"/>
   </Minimap>
   <Obstruction>
-    <Static width="3.5" depth="3.5"/>
+    <Static width="8.0" depth="7.9"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/necron/outpost.xml</Actor>
+    <Actor>structures/dow/necron/listening_post.xml</Actor>
   </VisualActor>
 </Entity>

@@ -2,8 +2,8 @@
 <!-- Gerado por tools/dow/gen_maps.py -->
 <Entity parent="template_gaia">
   <Footprint>
-    <Square width="4.5" depth="3.5"/>
-    <Height>10.1</Height>
+    <Square width="13.0" depth="10.9"/>
+    <Height>14.2</Height>
   </Footprint>
   <Identity>
     <GenericName>Agulha de osso-espectral</GenericName>
@@ -13,9 +13,9 @@
     <Color r="90" g="120" b="160"/>
   </Minimap>
   <Obstruction>
-    <Static width="3.5" depth="2.5"/>
+    <Static width="12.0" depth="9.9"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/eldar/outpost.xml</Actor>
+    <Actor>structures/dow/eldar/listening_post.xml</Actor>
   </VisualActor>
 </Entity>

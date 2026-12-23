@@ -313,7 +313,7 @@ def texture(char, cfg, name):
 	out = os.path.join(MOD, "art", "textures", "skins", "skeletal", cfg["civ"], name + ".png")
 	os.makedirs(os.path.dirname(out), exist_ok=True)
 	src = bpy.data.images.load(os.path.join(WORK, cfg.get("tile") or cfg["tex_file"]))
-	side = min(1024, 1 << (max(src.size) - 1).bit_length())
+	side = min(cfg.get("tex_max", 1024), 1 << (max(src.size) - 1).bit_length())
 	src.scale(side, side)
 	if cfg.get("tile"):
 		px = np.array(src.pixels[:], dtype=np.float32).reshape(side, side, 4)
@@ -583,6 +583,14 @@ def build(name, cfg):
 	bmesh.ops.triangulate(bm, faces=bm.faces[:])
 	bm.to_mesh(char.data)
 	bm.free()
+	if cfg.get("smooth"):
+		# "smooth": ângulo (graus) do sombreamento suave; sem ele os OBJ sem
+		# normais saem facetados (cada triângulo reto), pior depois de reduzir.
+		for p in char.data.polygons:
+			p.use_smooth = True
+		if hasattr(char.data, "use_auto_smooth"):
+			char.data.use_auto_smooth = True
+			char.data.auto_smooth_angle = math.radians(cfg["smooth"])
 	texture(char, cfg, name)
 	lo, hi = em.bounds([char])
 	log("   %d -> %d tris, caixa %s %s" % (before, em.tri_count(char), [round(c, 2) for c in lo], [round(c, 2) for c in hi]))
@@ -1261,7 +1269,7 @@ def _seeker_anims():
 	return {"idle": idle, "walk": walk, "attack": attack, "death": death}
 
 
-CREATURES["ec_seeker"] = dict(_legion_src("ec_seeker"), civ="chaos", tris=6000, height=6.8, move_scale=2.0, blend=0.06,
+CREATURES["ec_seeker"] = dict(_legion_src("ec_seeker"), civ="chaos", tris=9000, smooth=70, tex_max=2048, height=6.8, move_scale=2.0, blend=0.06,
 	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.6, 0.45), (0.5, 0.3, 0.5)),
 		("head", "body", (0.5, 0.22, 0.5), (0.5, 0.0, 0.45)), ("rider", "body", (0.5, 0.5, 0.62), (0.5, 0.5, 1.0)),
 		("tail", "body", (0.5, 0.88, 0.45), (0.5, 1.0, 0.3))]
@@ -1299,6 +1307,33 @@ CREATURES["de_talos"] = dict(_engine_src("de_talos"), civ="dark_eldar", height=8
 	parts=[((0.0, 0.0, 0.0), (0.26, 1.0, 1.0), "arm_R"), ((0.74, 0.0, 0.0), (1.0, 1.0, 1.0), "arm_L"),
 		((0.26, 0.0, 0.0), (0.5, 1.0, 0.3), "leg_R"), ((0.5, 0.0, 0.0), (0.74, 1.0, 0.3), "leg_L")],
 	anims=_talos_anims())
+
+
+# Triarch Stalker dos Necrons ("necron tripod.glb"): andador de duas pernas
+# bifurcadas com o canhão de calor e o piloto no alto. Caixa: as pernas abaixo
+# de z 0,55 (quadris em x 0,25/0,75); o canhão e os cabos acima de 0,72.
+STALKER_LEGS = [("leg_R", 0.0), ("leg_L", 0.5)]
+
+
+def _stalker_anims():
+	walk = _xgait(STALKER_LEGS, 18, 0.45, 32, bob=0.15, extra=[("gun", "rot", "z", 4, 0.0, "sin"), ("body", "rot", "y", 3, 0.0, "sin")])
+	idle = {"frames": 100, "loop": True, "keys": [("body", "move", "z", 0.06, 0.0, "sin"), ("gun", "rot", "z", 14, 0.0, "sin"),
+		("gun", "rot", "x", 3, 0.3, "sin")]}
+	# Raio térmico: o canhão dá o coice e o corpo afunda um pouco nas pernas.
+	shoot = {"frames": 24, "loop": False, "keys": [("gun", "move", "y", 0.5, 0.0, "pulse"), ("gun", "rot", "x", -5, 0.0, "pulse"),
+		("body", "move", "z", -0.15, 0.05, "pulse")]}
+	death = {"frames": 50, "loop": False, "keys": [("body", "move", "z", -2.5, 0.0, "ramp"), ("body", "rot", "y", 25, 0.0, "ramp"),
+		("leg_R", "rot", "y", -35, 0.0, "ramp"), ("leg_L", "rot", "y", 35, 0.0, "ramp"), ("gun", "rot", "x", 30, 0.0, "ramp")]}
+	return {"idle": idle, "walk": walk, "attack": shoot, "shoot": shoot, "death": death}
+
+
+CREATURES["nc_triarch_stalker"] = dict(_legion_src("nc_triarch_stalker"), civ="necron", tris=7000, height=11.0, move_scale=3.0, blend=0.05,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.58), (0.5, 0.5, 0.75)),
+		("gun", "body", (0.5, 0.5, 0.78), (0.5, 0.0, 0.85)),
+		("leg_R", "body", (0.25, 0.5, 0.56), (0.1, 0.5, 0.0)), ("leg_L", "body", (0.75, 0.5, 0.56), (0.9, 0.5, 0.0))],
+	parts=[((0.0, 0.0, 0.72), (1.0, 1.0, 1.0), "gun"), ((0.0, 0.0, 0.0), (0.5, 1.0, 0.55), "leg_R"),
+		((0.5, 0.0, 0.0), (1.0, 1.0, 0.55), "leg_L")],
+	anims=_stalker_anims())
 
 
 def main():

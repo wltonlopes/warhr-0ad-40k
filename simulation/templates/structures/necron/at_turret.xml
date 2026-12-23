@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="10.0" depth="9.9"/>
-    <Height>11.2</Height>
+    <Square width="12.0" depth="10.9"/>
+    <Height>8.5</Height>
   </Footprint>
   <Obstruction>
-    <Static width="8.0" depth="7.9"/>
+    <Static width="10.0" depth="8.9"/>
   </Obstruction>
   <Health>
     <Max>1000</Max>
@@ -31,7 +31,7 @@
     <GenericName>Pilone de Lança Gauss</GenericName>
     <SpecificName>Necrons</SpecificName>
     <Tooltip>Pilone de Lança Gauss: raios que atravessam blindagem.</Tooltip>
-    <Icon>structures/necron/necron_at_position.png</Icon>
+    <Icon>structures/necron/necron_gauss_pylon.png</Icon>
     <Classes datatype="tokens">DowAtTurret</Classes>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
@@ -87,7 +87,7 @@
     <Max>2</Max>
   </GarrisonHolder>
   <StatusBars>
-    <HeightOffset>14.2</HeightOffset>
+    <HeightOffset>11.5</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/necron/at_turret.xml</Actor>

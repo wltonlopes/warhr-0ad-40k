@@ -2,8 +2,8 @@
 <!-- Gerado por tools/dow/gen_maps.py -->
 <Entity parent="template_gaia">
   <Footprint>
-    <Square width="15.5" depth="16.0"/>
-    <Height>11.1</Height>
+    <Square width="16.0" depth="13.9"/>
+    <Height>21.8</Height>
   </Footprint>
   <Identity>
     <GenericName>Santuário eldar em ruínas</GenericName>
@@ -13,9 +13,9 @@
     <Color r="90" g="120" b="160"/>
   </Minimap>
   <Obstruction>
-    <Static width="14.5" depth="15.0"/>
+    <Static width="15.0" depth="12.9"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/eldar/comms_centre.xml</Actor>
+    <Actor>structures/dow/eldar/armory.xml</Actor>
   </VisualActor>
 </Entity>

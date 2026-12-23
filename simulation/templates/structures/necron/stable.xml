@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="26.9" depth="27.0"/>
-    <Height>28.2</Height>
+    <Square width="31.0" depth="18.7"/>
+    <Height>14.8</Height>
   </Footprint>
   <Obstruction>
-    <Static width="24.9" depth="25.0"/>
+    <Static width="29.0" depth="16.7"/>
   </Obstruction>
   <Health>
     <Max>2800</Max>
@@ -30,8 +30,8 @@
     <Civ>necron</Civ>
     <GenericName>Núcleo de Invocação Maior</GenericName>
     <SpecificName>Necrons</SpecificName>
-    <Tooltip>Núcleo de Invocação Maior (Nível 2): desperta as tropas fortes: Imortais, Destruidores Skorpekh, Destruidores Pesados e a Aranha Canóptica.</Tooltip>
-    <Icon>structures/necron/necron_stable.png</Icon>
+    <Tooltip>Núcleo de Invocação Maior (Nível 2): desperta as tropas fortes: Imortais, Destruidores Skorpekh, Destruidores Pesados , a Aranha Canóptica e o Triarch Stalker.</Tooltip>
+    <Icon>structures/necron/necron_greater_summoning_core.png</Icon>
     <Classes datatype="tokens">DowStable</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -44,16 +44,17 @@
       units/necron/squad_immortals
       units/necron/tomb_spyder
       units/necron/destroyer
+      units/necron/triarch_stalker
     </Entities>
   </Trainer>
   <Population>
     <Bonus>10</Bonus>
   </Population>
   <StatusBars>
-    <HeightOffset>31.2</HeightOffset>
+    <HeightOffset>17.8</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/necron/stable.xml</Actor>
-    <FoundationActor>props/structures/decals/dirt_5x5.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
   </VisualActor>
 </Entity>

@@ -49,7 +49,16 @@ KITS = {
 	"dark_eldar_raider.glb": ["de_raider"],
 	"space_fighter.glb": ["de_ravager", "de_raven"],
 	"jetbike.glb": ["de_reaver"],
+	# Necrons (2026-12-22): o Triarch Stalker (rig_creature.py) e os prédios
+	# (pranchas "Dormant Monolith..." e "Forbidden Archive..."), que seguem
+	# para tools/models/tripo_structures.py (uma pasta por prédio).
+	"necron tripod.glb": ["nc_triarch_stalker"],
+	"becron_structures.glb": ["summoning_core", "thermo_plasma", "plasma_generator", "obelisk", "dormant_monolith"],
+	"necron_strutures01.glb": ["gauss_turret", "energy_core", "greater_summoning_core", "forbidden_archive"],
 }
+
+# Textura maior que TEX (os prédios: o atlas 4096 do kit dividido por 4 ou 5 peças).
+TEX_OF = {"becron_structures.glb": 2048, "necron_strutures01.glb": 2048, "seekers.glb": 2048}
 
 COMPONENT = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
 WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
@@ -109,7 +118,7 @@ def components(n, tris):
 	return np.array([find(i) for i in range(n)])
 
 
-def split(pos, uv, tris, img, out, names, gap=GAP):
+def split(pos, uv, tris, img, out, names, gap=GAP, tex=TEX):
 	"""Peças de baixo para cima: pedaços soltos juntados por faixa de altura (Y)."""
 	if len(names) == 1:
 		label, bands = np.zeros(len(pos), int), [[0, 0, [0]]]
@@ -137,7 +146,7 @@ def split(pos, uv, tris, img, out, names, gap=GAP):
 			bands = big
 	if len(bands) != len(names):
 		sys.exit("%d faixas para %d peças: %s" % (len(bands), len(names), names))
-	side = min(TEX, max(img.size))
+	side = min(tex, max(img.size))
 	tex = img.resize((side, side), Image.LANCZOS)
 	for name, band in zip(names, bands):
 		face = np.isin(label, band[2])[tris[:, 0]]
@@ -168,7 +177,7 @@ def main():
 			print(glb, "(não está na raiz nem em refs/legions/: as peças já separadas ficam)")
 			continue
 		print(glb)
-		split(*read_glb(path), out, names)
+		split(*read_glb(path), out, names, tex=TEX_OF.get(glb, TEX))
 
 
 if __name__ == "__main__":

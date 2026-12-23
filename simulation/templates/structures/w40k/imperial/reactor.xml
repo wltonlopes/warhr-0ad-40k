@@ -19,8 +19,8 @@
   <Capturable disable=""/>
   <Decay disable=""/>
   <Footprint>
-    <Square width="14.2" depth="19.0"/>
-    <Height>6.7</Height>
+    <Square width="17.0" depth="11.7"/>
+    <Height>5.9</Height>
   </Footprint>
   <Identity>
     <Civ>w40k_imperial</Civ>
@@ -29,10 +29,10 @@
     <Icon>fps/emblems/imperial.png</Icon>
   </Identity>
   <Obstruction>
-    <Static width="13.2" depth="18.0"/>
+    <Static width="16.0" depth="10.7"/>
   </Obstruction>
   <Repairable disable=""/>
   <VisualActor>
-    <Actor>structures/imperial/reactor.xml</Actor>
+    <Actor>structures/dow/imperial/generator.xml</Actor>
   </VisualActor>
 </Entity>

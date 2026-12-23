@@ -227,23 +227,6 @@
 		"tris": 3108,
 		"tris_original": 2908
 	},
-	"chaos_at_position": {
-		"max": [
-			5.0,
-			4.999,
-			11.544
-		],
-		"mesh": "structural/chaos/chaos_at_position.dae",
-		"min": [
-			-5.0,
-			-4.999,
-			-1.851
-		],
-		"props": {},
-		"texture": "structural/chaos/chaos_at_position.png",
-		"tris": 3724,
-		"tris_original": 3430
-	},
 	"chaos_barracks": {
 		"max": [
 			11.156,
@@ -304,40 +287,6 @@
 		"tris": 2424,
 		"tris_original": 2424
 	},
-	"chaos_civil_centre": {
-		"max": [
-			16.866,
-			20.0,
-			31.599
-		],
-		"mesh": "structural/chaos/chaos_civil_centre.dae",
-		"min": [
-			-16.866,
-			-20.0,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/chaos/chaos_civil_centre.png",
-		"tris": 4768,
-		"tris_original": 3820
-	},
-	"chaos_comms_centre": {
-		"max": [
-			7.0,
-			4.95,
-			12.798
-		],
-		"mesh": "structural/chaos/chaos_comms_centre.dae",
-		"min": [
-			-7.0,
-			-4.95,
-			-0.761
-		],
-		"props": {},
-		"texture": "structural/chaos/chaos_comms_centre.png",
-		"tris": 1640,
-		"tris_original": 1640
-	},
 	"chaos_daemon": {
 		"max": [
 			2.871,
@@ -372,57 +321,6 @@
 		"texture": "structural/chaos/daemon_pit_portal.png",
 		"tris": 5426,
 		"tris_original": 5426
-	},
-	"chaos_defense_tower": {
-		"max": [
-			5.0,
-			4.999,
-			13.395
-		],
-		"mesh": "structural/chaos/chaos_defense_tower.dae",
-		"min": [
-			-5.0,
-			-4.999,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/chaos/chaos_defense_tower.png",
-		"tris": 3364,
-		"tris_original": 3070
-	},
-	"chaos_field": {
-		"max": [
-			6.077,
-			7.0,
-			5.649
-		],
-		"mesh": "structural/chaos/chaos_field.dae",
-		"min": [
-			-6.077,
-			-7.0,
-			-0.389
-		],
-		"props": {},
-		"texture": "structural/chaos/chaos_field.png",
-		"tris": 1586,
-		"tris_original": 1585
-	},
-	"chaos_forge": {
-		"max": [
-			10.802,
-			11.0,
-			11.582
-		],
-		"mesh": "structural/chaos/chaos_forge.dae",
-		"min": [
-			-10.802,
-			-11.0,
-			-1.787
-		],
-		"props": {},
-		"texture": "structural/chaos/chaos_forge.png",
-		"tris": 4448,
-		"tris_original": 4480
 	},
 	"chaos_fortress": {
 		"max": [
@@ -479,23 +377,6 @@
 		"tris": 5571,
 		"tris_original": 5571
 	},
-	"chaos_monument": {
-		"max": [
-			8.0,
-			5.547,
-			12.836
-		],
-		"mesh": "structural/chaos/chaos_monument.dae",
-		"min": [
-			-8.0,
-			-5.547,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/chaos/chaos_monument.png",
-		"tris": 6854,
-		"tris_original": 3805
-	},
 	"chaos_predator": {
 		"ao": "vehicle/chaos/ao/chaos_predator.png",
 		"max": [
@@ -540,40 +421,6 @@
 		"texture": "vehicle/chaos/chaos_predator.png",
 		"tris": 594,
 		"tris_original": 594
-	},
-	"chaos_range": {
-		"max": [
-			11.329,
-			12.0,
-			13.804
-		],
-		"mesh": "structural/chaos/chaos_range.dae",
-		"min": [
-			-11.329,
-			-12.0,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/chaos/chaos_range.png",
-		"tris": 2960,
-		"tris_original": 2819
-	},
-	"chaos_reactor": {
-		"max": [
-			8.486,
-			9.0,
-			7.251
-		],
-		"mesh": "structural/chaos/chaos_reactor.dae",
-		"min": [
-			-8.486,
-			-9.0,
-			-0.545
-		],
-		"props": {},
-		"texture": "structural/chaos/chaos_reactor.png",
-		"tris": 1664,
-		"tris_original": 1663
 	},
 	"chaos_reator_level_02": {
 		"ao": "structural/chaos/ao/reator_level_02.png",
@@ -651,23 +498,6 @@
 		"tris": 5267,
 		"tris_original": 5267
 	},
-	"chaos_sentry_tower": {
-		"max": [
-			4.0,
-			3.999,
-			9.214
-		],
-		"mesh": "structural/chaos/chaos_sentry_tower.dae",
-		"min": [
-			-4.0,
-			-3.999,
-			-1.502
-		],
-		"props": {},
-		"texture": "structural/chaos/chaos_sentry_tower.png",
-		"tris": 2590,
-		"tris_original": 2296
-	},
 	"chaos_stable": {
 		"max": [
 			8.224,
@@ -684,23 +514,6 @@
 		"texture": "structural/chaos/chaos_stable.png",
 		"tris": 2840,
 		"tris_original": 2496
-	},
-	"chaos_storehouse": {
-		"max": [
-			7.815,
-			12.0,
-			9.56
-		],
-		"mesh": "structural/chaos/chaos_storehouse.dae",
-		"min": [
-			-7.815,
-			-12.0,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/chaos/chaos_storehouse.png",
-		"tris": 3520,
-		"tris_original": 4839
 	},
 	"chaos_stronghould": {
 		"ao": "structural/chaos/ao/stronghould.png",
@@ -846,23 +659,6 @@
 		"tris": 1840,
 		"tris_original": 1040
 	},
-	"dark_eldar_at_position": {
-		"max": [
-			1.579,
-			5.0,
-			9.195
-		],
-		"mesh": "structural/dark_eldar/dark_eldar_at_position.dae",
-		"min": [
-			-1.579,
-			-5.0,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/dark_eldar/dark_eldar_at_position.png",
-		"tris": 3924,
-		"tris_original": 2701
-	},
 	"dark_eldar_barracks": {
 		"max": [
 			14.0,
@@ -879,40 +675,6 @@
 		"texture": "structural/dark_eldar/dark_eldar_barracks.png",
 		"tris": 2456,
 		"tris_original": 1228
-	},
-	"dark_eldar_civil_centre": {
-		"max": [
-			19.827,
-			16.352,
-			38.653
-		],
-		"mesh": "structural/dark_eldar/dark_eldar_civil_centre.dae",
-		"min": [
-			-19.834,
-			-16.353,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/dark_eldar/dark_eldar_civil_centre.png",
-		"tris": 11246,
-		"tris_original": 16569
-	},
-	"dark_eldar_comms_centre": {
-		"max": [
-			6.023,
-			9.0,
-			11.417
-		],
-		"mesh": "structural/dark_eldar/dark_eldar_comms_centre.dae",
-		"min": [
-			-6.023,
-			-9.0,
-			-0.954
-		],
-		"props": {},
-		"texture": "structural/dark_eldar/dark_eldar_comms_centre.png",
-		"tris": 2438,
-		"tris_original": 1219
 	},
 	"dark_eldar_dark_foundry": {
 		"ao": "structural/dark_eldar/ao/dark_eldar_dark_foundry.png",
@@ -933,74 +695,6 @@
 		"texture": "structural/dark_eldar/dark_eldar_dark_foundry.png",
 		"tris": 5624,
 		"tris_original": 5624
-	},
-	"dark_eldar_defense_tower": {
-		"max": [
-			6.0,
-			4.367,
-			11.984
-		],
-		"mesh": "structural/dark_eldar/dark_eldar_defense_tower.dae",
-		"min": [
-			-6.0,
-			-4.367,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/dark_eldar/dark_eldar_defense_tower.png",
-		"tris": 1784,
-		"tris_original": 972
-	},
-	"dark_eldar_field": {
-		"max": [
-			6.969,
-			7.0,
-			16.488
-		],
-		"mesh": "structural/dark_eldar/dark_eldar_field.dae",
-		"min": [
-			-6.969,
-			-7.0,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/dark_eldar/dark_eldar_field.png",
-		"tris": 8000,
-		"tris_original": 4806
-	},
-	"dark_eldar_forge": {
-		"max": [
-			11.0,
-			7.268,
-			12.189
-		],
-		"mesh": "structural/dark_eldar/dark_eldar_forge.dae",
-		"min": [
-			-11.0,
-			-7.268,
-			-0.817
-		],
-		"props": {},
-		"texture": "structural/dark_eldar/dark_eldar_forge.png",
-		"tris": 4924,
-		"tris_original": 2498
-	},
-	"dark_eldar_fortress": {
-		"max": [
-			10.0,
-			8.862,
-			32.843
-		],
-		"mesh": "structural/dark_eldar/dark_eldar_fortress.dae",
-		"min": [
-			-10.0,
-			-8.862,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/dark_eldar/dark_eldar_fortress.png",
-		"tris": 7956,
-		"tris_original": 5246
 	},
 	"dark_eldar_haemonculus_lab": {
 		"ao": "structural/dark_eldar/ao/dark_eldar_haemonculus_lab.png",
@@ -1078,23 +772,6 @@
 		"tris": 4844,
 		"tris_original": 4844
 	},
-	"dark_eldar_outpost": {
-		"max": [
-			4.289,
-			4.5,
-			3.253
-		],
-		"mesh": "structural/dark_eldar/dark_eldar_outpost.dae",
-		"min": [
-			-4.289,
-			-4.5,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/dark_eldar/dark_eldar_outpost.png",
-		"tris": 362,
-		"tris_original": 306
-	},
 	"dark_eldar_plasma_generator": {
 		"ao": "structural/dark_eldar/ao/dark_eldar_plasma_generator.png",
 		"kit": "dark_eldar_01",
@@ -1114,57 +791,6 @@
 		"texture": "structural/dark_eldar/dark_eldar_plasma_generator.png",
 		"tris": 3765,
 		"tris_original": 3765
-	},
-	"dark_eldar_range": {
-		"max": [
-			12.0,
-			7.671,
-			13.948
-		],
-		"mesh": "structural/dark_eldar/dark_eldar_range.dae",
-		"min": [
-			-12.0,
-			-7.671,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/dark_eldar/dark_eldar_range.png",
-		"tris": 4600,
-		"tris_original": 2664
-	},
-	"dark_eldar_reactor": {
-		"max": [
-			9.007,
-			9.008,
-			19.267
-		],
-		"mesh": "structural/dark_eldar/dark_eldar_reactor.dae",
-		"min": [
-			-9.007,
-			-9.008,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/dark_eldar/dark_eldar_reactor.png",
-		"tris": 4512,
-		"tris_original": 3196
-	},
-	"dark_eldar_sentry_tower": {
-		"max": [
-			3.865,
-			4.0,
-			9.529
-		],
-		"mesh": "structural/dark_eldar/dark_eldar_sentry_tower.dae",
-		"min": [
-			-3.865,
-			-4.0,
-			-0.953
-		],
-		"props": {},
-		"texture": "structural/dark_eldar/dark_eldar_sentry_tower.png",
-		"tris": 4584,
-		"tris_original": 2320
 	},
 	"dark_eldar_slave_chamber": {
 		"ao": "structural/dark_eldar/ao/dark_eldar_slave_chamber.png",
@@ -1222,23 +848,6 @@
 		"texture": "structural/dark_eldar/dark_eldar_stable.png",
 		"tris": 3228,
 		"tris_original": 1848
-	},
-	"dark_eldar_storehouse": {
-		"max": [
-			10.999,
-			11.0,
-			13.275
-		],
-		"mesh": "structural/dark_eldar/dark_eldar_storehouse.dae",
-		"min": [
-			-10.999,
-			-11.0,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/dark_eldar/dark_eldar_storehouse.png",
-		"tris": 8000,
-		"tris_original": 4272
 	},
 	"dark_eldar_thermo_plasma": {
 		"ao": "structural/dark_eldar/ao/dark_eldar_thermo_plasma.png",
@@ -1459,23 +1068,6 @@
 		"tris": 7802,
 		"tris_original": 7802
 	},
-	"eldar_at_position": {
-		"max": [
-			1.98,
-			6.0,
-			10.935
-		],
-		"mesh": "structural/eldar/eldar_at_position.dae",
-		"min": [
-			-1.98,
-			-6.0,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/eldar/eldar_at_position.png",
-		"tris": 2686,
-		"tris_original": 2082
-	},
 	"eldar_barracks": {
 		"max": [
 			12.871,
@@ -1492,91 +1084,6 @@
 		"texture": "structural/eldar/eldar_barracks.png",
 		"tris": 3548,
 		"tris_original": 3169
-	},
-	"eldar_civil_centre": {
-		"max": [
-			9.365,
-			11.0,
-			26.507
-		],
-		"mesh": "structural/eldar/eldar_civil_centre.dae",
-		"min": [
-			-9.365,
-			-11.0,
-			-3.494
-		],
-		"props": {},
-		"texture": "structural/eldar/eldar_civil_centre.png",
-		"tris": 2956,
-		"tris_original": 2908
-	},
-	"eldar_comms_centre": {
-		"max": [
-			7.753,
-			8.0,
-			11.068
-		],
-		"mesh": "structural/eldar/eldar_comms_centre.dae",
-		"min": [
-			-7.753,
-			-8.0,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/eldar/eldar_comms_centre.png",
-		"tris": 2996,
-		"tris_original": 2641
-	},
-	"eldar_defense_tower": {
-		"max": [
-			1.476,
-			5.0,
-			11.559
-		],
-		"mesh": "structural/eldar/eldar_defense_tower.dae",
-		"min": [
-			-1.476,
-			-5.0,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/eldar/eldar_defense_tower.png",
-		"tris": 1654,
-		"tris_original": 1654
-	},
-	"eldar_field": {
-		"max": [
-			4.5,
-			4.116,
-			18.461
-		],
-		"mesh": "structural/eldar/eldar_field.dae",
-		"min": [
-			-4.5,
-			-4.116,
-			-0.768
-		],
-		"props": {},
-		"texture": "structural/eldar/eldar_field.png",
-		"tris": 2118,
-		"tris_original": 2118
-	},
-	"eldar_forge": {
-		"max": [
-			11.952,
-			13.0,
-			13.859
-		],
-		"mesh": "structural/eldar/eldar_forge.dae",
-		"min": [
-			-11.952,
-			-13.0,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/eldar/eldar_forge.png",
-		"tris": 4378,
-		"tris_original": 4795
 	},
 	"eldar_listening_shirine": {
 		"ao": "structural/eldar/ao/listening_shirine.png",
@@ -1613,23 +1120,6 @@
 		"texture": "structural/eldar/eldar_outpost.png",
 		"tris": 724,
 		"tris_original": 724
-	},
-	"eldar_range": {
-		"max": [
-			8.287,
-			10.0,
-			9.692
-		],
-		"mesh": "structural/eldar/eldar_range.dae",
-		"min": [
-			-8.287,
-			-10.0,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/eldar/eldar_range.png",
-		"tris": 3074,
-		"tris_original": 2434
 	},
 	"eldar_reator_eldar_01": {
 		"ao": "structural/eldar/ao/reator_eldar_01.png",
@@ -1669,23 +1159,6 @@
 		"tris": 7837,
 		"tris_original": 7837
 	},
-	"eldar_sentry_tower": {
-		"max": [
-			1.491,
-			3.0,
-			12.868
-		],
-		"mesh": "structural/eldar/eldar_sentry_tower.dae",
-		"min": [
-			-1.491,
-			-3.0,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/eldar/eldar_sentry_tower.png",
-		"tris": 2840,
-		"tris_original": 2722
-	},
 	"eldar_soul_shrine": {
 		"ao": "structural/eldar/ao/soul_shrine.png",
 		"max": [
@@ -1721,23 +1194,6 @@
 		"texture": "structural/eldar/eldar_stable.png",
 		"tris": 3560,
 		"tris_original": 3542
-	},
-	"eldar_storehouse": {
-		"max": [
-			9.61,
-			11.0,
-			13.131
-		],
-		"mesh": "structural/eldar/eldar_storehouse.dae",
-		"min": [
-			-9.61,
-			-11.0,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/eldar/eldar_storehouse.png",
-		"tris": 2356,
-		"tris_original": 1200
 	},
 	"eldar_support_plataform": {
 		"ao": "structural/eldar/ao/support_plataform.png",
@@ -2744,23 +2200,6 @@
 		"tris": 1232,
 		"tris_original": 1226
 	},
-	"imperial_at_position": {
-		"max": [
-			5.0,
-			3.931,
-			5.568
-		],
-		"mesh": "structural/imperial/imperial_at_position.dae",
-		"min": [
-			-5.0,
-			-3.931,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_at_position.png",
-		"tris": 3100,
-		"tris_original": 3278
-	},
 	"imperial_barracks": {
 		"max": [
 			13.887,
@@ -2777,40 +2216,6 @@
 		"texture": "structural/imperial/imperial_barracks.png",
 		"tris": 1708,
 		"tris_original": 1679
-	},
-	"imperial_barracks_long": {
-		"max": [
-			15.0,
-			13.526,
-			7.158
-		],
-		"mesh": "structural/imperial/imperial_barracks_long.dae",
-		"min": [
-			-15.0,
-			-13.526,
-			0.005
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_barracks_long.png",
-		"tris": 3999,
-		"tris_original": 5826
-	},
-	"imperial_bastion": {
-		"max": [
-			15.799,
-			17.0,
-			22.531
-		],
-		"mesh": "structural/imperial/imperial_bastion.dae",
-		"min": [
-			-15.799,
-			-17.0,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_bastion.png",
-		"tris": 8060,
-		"tris_original": 6488
 	},
 	"imperial_battle_mech": {
 		"max": [
@@ -2861,91 +2266,6 @@
 		"texture": "structural/imperial/imperial_cathedral_colossal.png",
 		"tris": 8968,
 		"tris_original": 2465080
-	},
-	"imperial_civil_centre": {
-		"max": [
-			17.196,
-			20.0,
-			12.601
-		],
-		"mesh": "structural/imperial/imperial_civil_centre.dae",
-		"min": [
-			-17.196,
-			-20.0,
-			-0.765
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_civil_centre.png",
-		"tris": 4804,
-		"tris_original": 4701
-	},
-	"imperial_command_post": {
-		"max": [
-			13.887,
-			14.0,
-			18.642
-		],
-		"mesh": "structural/imperial/imperial_command_post.dae",
-		"min": [
-			-13.887,
-			-14.0,
-			-0.877
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_command_post.png",
-		"tris": 1708,
-		"tris_original": 1679
-	},
-	"imperial_comms_centre": {
-		"max": [
-			7.952,
-			9.0,
-			29.679
-		],
-		"mesh": "structural/imperial/imperial_comms_centre.dae",
-		"min": [
-			-7.952,
-			-9.0,
-			-2.024
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_comms_centre.png",
-		"tris": 2606,
-		"tris_original": 2108
-	},
-	"imperial_defense_tower": {
-		"max": [
-			8.0,
-			6.52,
-			5.515
-		],
-		"mesh": "structural/imperial/imperial_defense_tower.dae",
-		"min": [
-			-8.0,
-			-6.52,
-			-0.0
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_defense_tower.png",
-		"tris": 7804,
-		"tris_original": 10207
-	},
-	"imperial_field": {
-		"max": [
-			7.936,
-			8.0,
-			10.653
-		],
-		"mesh": "structural/imperial/imperial_field.dae",
-		"min": [
-			-7.936,
-			-8.0,
-			-0.501
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_field.png",
-		"tris": 1708,
-		"tris_original": 1679
 	},
 	"imperial_field_command": {
 		"ao": "structural/imperial/ao/field_command.png",
@@ -2998,40 +2318,6 @@
 		"texture": "vehicle/imperial/imperial_field_gun.png",
 		"tris": 2998,
 		"tris_original": 11494
-	},
-	"imperial_forge": {
-		"max": [
-			10.912,
-			11.0,
-			14.647
-		],
-		"mesh": "structural/imperial/imperial_forge.dae",
-		"min": [
-			-10.912,
-			-11.0,
-			-0.689
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_forge.png",
-		"tris": 1708,
-		"tris_original": 1679
-	},
-	"imperial_fortress": {
-		"max": [
-			15.12,
-			17.0,
-			35.904
-		],
-		"mesh": "structural/imperial/imperial_fortress.dae",
-		"min": [
-			-15.12,
-			-17.0,
-			-3.031
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_fortress.png",
-		"tris": 2530,
-		"tris_original": 2482
 	},
 	"imperial_heavy_botter_tower": {
 		"ao": "structural/imperial/ao/heavy_botter_tower.png",
@@ -3092,40 +2378,6 @@
 		"tris": 6999,
 		"tris_original": 976397
 	},
-	"imperial_infantry_command": {
-		"max": [
-			14.0,
-			13.095,
-			12.783
-		],
-		"mesh": "structural/imperial/imperial_infantry_command.dae",
-		"min": [
-			-14.0,
-			-13.095,
-			-2.208
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_infantry_command.png",
-		"tris": 2544,
-		"tris_original": 2544
-	},
-	"imperial_lascannon_battery": {
-		"max": [
-			5.0,
-			4.362,
-			4.569
-		],
-		"mesh": "structural/imperial/imperial_lascannon_battery.dae",
-		"min": [
-			-5.0,
-			-4.362,
-			-0.184
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_lascannon_battery.png",
-		"tris": 2876,
-		"tris_original": 2876
-	},
 	"imperial_listerning_outpost": {
 		"ao": "structural/imperial/ao/listerning_outpost.png",
 		"max": [
@@ -3164,23 +2416,6 @@
 		"tris": 8477,
 		"tris_original": 8477
 	},
-	"imperial_mars_pattern": {
-		"max": [
-			15.0,
-			14.847,
-			11.654
-		],
-		"mesh": "structural/imperial/imperial_mars_pattern.dae",
-		"min": [
-			-15.0,
-			-14.847,
-			-0.066
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_mars_pattern.png",
-		"tris": 3374,
-		"tris_original": 3217
-	},
 	"imperial_mechanical_control": {
 		"ao": "structural/imperial/ao/mechanical_control.png",
 		"max": [
@@ -3199,23 +2434,6 @@
 		"texture": "structural/imperial/mechanical_control.png",
 		"tris": 8030,
 		"tris_original": 8030
-	},
-	"imperial_mechanized_command": {
-		"max": [
-			13.0,
-			11.844,
-			11.057
-		],
-		"mesh": "structural/imperial/imperial_mechanized_command.dae",
-		"min": [
-			-13.0,
-			-11.844,
-			-1.91
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_mechanized_command.png",
-		"tris": 2588,
-		"tris_original": 2588
 	},
 	"imperial_military_barracks": {
 		"ao": "structural/imperial/ao/military_barracks.png",
@@ -3236,74 +2454,6 @@
 		"tris": 8040,
 		"tris_original": 8040
 	},
-	"imperial_outpost": {
-		"max": [
-			4.488,
-			4.5,
-			9.889
-		],
-		"mesh": "structural/imperial/imperial_outpost.dae",
-		"min": [
-			-4.488,
-			-4.5,
-			-1.339
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_outpost.png",
-		"tris": 2572,
-		"tris_original": 3656
-	},
-	"imperial_plasma_generator": {
-		"max": [
-			5.336,
-			6.0,
-			12.672
-		],
-		"mesh": "structural/imperial/imperial_plasma_generator.dae",
-		"min": [
-			-5.336,
-			-6.0,
-			-1.07
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_plasma_generator.png",
-		"tris": 2530,
-		"tris_original": 2482
-	},
-	"imperial_range": {
-		"max": [
-			12.0,
-			11.878,
-			9.323
-		],
-		"mesh": "structural/imperial/imperial_range.dae",
-		"min": [
-			-12.0,
-			-11.878,
-			-0.053
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_range.png",
-		"tris": 3374,
-		"tris_original": 3217
-	},
-	"imperial_reactor": {
-		"max": [
-			6.58,
-			9.0,
-			6.685
-		],
-		"mesh": "structural/imperial/imperial_reactor.dae",
-		"min": [
-			-6.58,
-			-9.0,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_reactor.png",
-		"tris": 2998,
-		"tris_original": 2752
-	},
 	"imperial_reator_level_01": {
 		"ao": "structural/imperial/ao/reator_level_01.png",
 		"max": [
@@ -3323,23 +2473,6 @@
 		"tris": 8229,
 		"tris_original": 8229
 	},
-	"imperial_sentry_tower": {
-		"max": [
-			5.0,
-			3.851,
-			5.991
-		],
-		"mesh": "structural/imperial/imperial_sentry_tower.dae",
-		"min": [
-			-5.0,
-			-3.851,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_sentry_tower.png",
-		"tris": 2538,
-		"tris_original": 2538
-	},
 	"imperial_stable": {
 		"max": [
 			11.562,
@@ -3356,23 +2489,6 @@
 		"texture": "structural/imperial/imperial_stable.png",
 		"tris": 2530,
 		"tris_original": 2482
-	},
-	"imperial_storehouse": {
-		"max": [
-			12.0,
-			10.933,
-			10.206
-		],
-		"mesh": "structural/imperial/imperial_storehouse.dae",
-		"min": [
-			-12.0,
-			-10.933,
-			-1.763
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_storehouse.png",
-		"tris": 2588,
-		"tris_original": 2588
 	},
 	"imperial_tatical_control": {
 		"ao": "structural/imperial/ao/tatical_control.png",
@@ -3392,23 +2508,6 @@
 		"texture": "structural/imperial/tatical_control.png",
 		"tris": 8369,
 		"tris_original": 8369
-	},
-	"imperial_thermo_generator": {
-		"max": [
-			10.0,
-			9.937,
-			18.422
-		],
-		"mesh": "structural/imperial/imperial_thermo_generator.dae",
-		"min": [
-			-10.0,
-			-9.947,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/imperial/imperial_thermo_generator.png",
-		"tris": 7690,
-		"tris_original": 5641
 	},
 	"kantrael_lasgun": {
 		"max": [
@@ -3935,23 +3034,6 @@
 		"tris": 1732,
 		"tris_original": 1732
 	},
-	"necron_at_position": {
-		"max": [
-			4.5,
-			4.471,
-			11.187
-		],
-		"mesh": "structural/necron/necron_at_position.dae",
-		"min": [
-			-4.5,
-			-4.471,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/necron/necron_at_position.png",
-		"tris": 676,
-		"tris_original": 676
-	},
 	"necron_barracks": {
 		"max": [
 			11.0,
@@ -3969,90 +3051,143 @@
 		"tris": 636,
 		"tris_original": 636
 	},
-	"necron_civil_centre": {
+	"necron_dormant_monolith": {
+		"ao": "structural/necron/ao/dormant_monolith.png",
 		"max": [
-			20.0,
-			17.974,
-			18.684
+			18.0,
+			12.195,
+			20.121
 		],
-		"mesh": "structural/necron/necron_civil_centre.dae",
+		"mesh": "structural/necron/dormant_monolith.dae",
 		"min": [
-			-20.0,
-			-17.974,
-			-0.488
+			-18.0,
+			-12.195,
+			-0.4
 		],
-		"props": {},
-		"texture": "structural/necron/necron_civil_centre.png",
-		"tris": 724,
-		"tris_original": 724
+		"norm": "structural/necron/necron_tomb_01_norm.png",
+		"spec": "structural/necron/necron_tomb_01_spec.png",
+		"texture": "structural/necron/necron_tomb_01.png",
+		"tris": 11486,
+		"tris_original": 11486
 	},
-	"necron_comms_centre": {
+	"necron_energy_core": {
+		"ao": "structural/necron/ao/energy_core.png",
 		"max": [
-			7.0,
-			6.925,
-			25.782
+			11.0,
+			9.456,
+			13.869
 		],
-		"mesh": "structural/necron/necron_comms_centre.dae",
+		"mesh": "structural/necron/energy_core.dae",
 		"min": [
-			-7.0,
-			-6.925,
+			-11.0,
+			-9.456,
+			-0.3
+		],
+		"norm": "structural/necron/necron_tomb_02_norm.png",
+		"spec": "structural/necron/necron_tomb_02_spec.png",
+		"texture": "structural/necron/necron_tomb_02.png",
+		"tris": 8124,
+		"tris_original": 8124
+	},
+	"necron_forbidden_archive": {
+		"ao": "structural/necron/ao/forbidden_archive.png",
+		"max": [
+			13.0,
+			6.137,
+			10.616
+		],
+		"mesh": "structural/necron/forbidden_archive.dae",
+		"min": [
+			-13.0,
+			-6.137,
+			-0.3
+		],
+		"norm": "structural/necron/necron_tomb_02_norm.png",
+		"spec": "structural/necron/necron_tomb_02_spec.png",
+		"texture": "structural/necron/necron_tomb_02.png",
+		"tris": 11999,
+		"tris_original": 11999
+	},
+	"necron_gauss_pylon": {
+		"ao": "structural/necron/ao/gauss_pylon.png",
+		"max": [
+			5.5,
+			4.972,
+			8.289
+		],
+		"mesh": "structural/necron/gauss_pylon.dae",
+		"min": [
+			-5.5,
+			-4.972,
+			-0.2
+		],
+		"norm": "structural/necron/necron_tomb_02_norm.png",
+		"spec": "structural/necron/necron_tomb_02_spec.png",
+		"texture": "structural/necron/necron_tomb_02.png",
+		"tris": 9326,
+		"tris_original": 9326
+	},
+	"necron_gauss_turret": {
+		"ao": "structural/necron/ao/gauss_turret.png",
+		"max": [
+			4.5,
+			4.068,
+			6.418
+		],
+		"mesh": "structural/necron/gauss_turret.dae",
+		"min": [
+			-4.5,
+			-4.068,
+			-0.2
+		],
+		"norm": "structural/necron/necron_tomb_02_norm.png",
+		"spec": "structural/necron/necron_tomb_02_spec.png",
+		"texture": "structural/necron/necron_tomb_02.png",
+		"tris": 5172,
+		"tris_original": 5172
+	},
+	"necron_gauss_turret_gun": {
+		"ao": "structural/necron/ao/gauss_turret_gun.png",
+		"max": [
+			3.408,
+			3.569,
+			3.643
+		],
+		"mesh": "structural/necron/gauss_turret_gun.dae",
+		"min": [
+			-3.035,
+			-3.519,
 			0.0
 		],
-		"props": {},
-		"texture": "structural/necron/necron_comms_centre.png",
-		"tris": 1164,
-		"tris_original": 1164
+		"mount": [
+			-0.114,
+			0.332,
+			3.103
+		],
+		"norm": "structural/necron/necron_tomb_02_norm.png",
+		"spec": "structural/necron/necron_tomb_02_spec.png",
+		"texture": "structural/necron/necron_tomb_02.png",
+		"tris": 4418,
+		"tris_original": 4418
 	},
-	"necron_defense_tower": {
+	"necron_greater_summoning_core": {
+		"ao": "structural/necron/ao/greater_summoning_core.png",
 		"max": [
-			5.0,
-			4.861,
-			27.253
+			15.0,
+			8.865,
+			14.384
 		],
-		"mesh": "structural/necron/necron_defense_tower.dae",
+		"mesh": "structural/necron/greater_summoning_core.dae",
 		"min": [
-			-5.0,
-			-4.861,
-			0.0
+			-15.0,
+			-8.865,
+			-0.4
 		],
-		"props": {},
-		"texture": "structural/necron/necron_defense_tower.png",
-		"tris": 758,
-		"tris_original": 758
-	},
-	"necron_field": {
-		"max": [
-			8.0,
-			7.954,
-			12.901
-		],
-		"mesh": "structural/necron/necron_field.dae",
-		"min": [
-			-8.0,
-			-7.954,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/necron/necron_field.png",
-		"tris": 4000,
-		"tris_original": 4808
-	},
-	"necron_forge": {
-		"max": [
-			8.0,
-			7.949,
-			18.094
-		],
-		"mesh": "structural/necron/necron_forge.dae",
-		"min": [
-			-8.0,
-			-7.949,
-			-0.087
-		],
-		"props": {},
-		"texture": "structural/necron/necron_forge.png",
-		"tris": 2346,
-		"tris_original": 2346
+		"norm": "structural/necron/necron_tomb_02_norm.png",
+		"spec": "structural/necron/necron_tomb_02_spec.png",
+		"texture": "structural/necron/necron_tomb_02.png",
+		"tris": 12000,
+		"tris_original": 12000
 	},
 	"necron_lord": {
 		"max": [
@@ -4069,6 +3204,25 @@
 		"texture": "skeletal/necron/necron_lord.png",
 		"tris": 6000,
 		"tris_original": 173068
+	},
+	"necron_obelisk": {
+		"ao": "structural/necron/ao/obelisk.png",
+		"max": [
+			4.5,
+			4.457,
+			11.463
+		],
+		"mesh": "structural/necron/obelisk.dae",
+		"min": [
+			-4.5,
+			-4.457,
+			-0.2
+		],
+		"norm": "structural/necron/necron_tomb_01_norm.png",
+		"spec": "structural/necron/necron_tomb_01_spec.png",
+		"texture": "structural/necron/necron_tomb_01.png",
+		"tris": 4744,
+		"tris_original": 4744
 	},
 	"necron_outpost": {
 		"max": [
@@ -4087,39 +3241,24 @@
 		"tris": 164,
 		"tris_original": 164
 	},
-	"necron_range": {
+	"necron_plasma_generator": {
+		"ao": "structural/necron/ao/plasma_generator.png",
 		"max": [
-			9.741,
-			12.0,
-			19.333
+			8.0,
+			6.228,
+			7.912
 		],
-		"mesh": "structural/necron/necron_range.dae",
+		"mesh": "structural/necron/plasma_generator.dae",
 		"min": [
-			-9.741,
-			-12.0,
-			0.0
+			-8.0,
+			-6.228,
+			-0.3
 		],
-		"props": {},
-		"texture": "structural/necron/necron_range.png",
-		"tris": 2292,
-		"tris_original": 2292
-	},
-	"necron_sentry_tower": {
-		"max": [
-			4.0,
-			3.976,
-			16.571
-		],
-		"mesh": "structural/necron/necron_sentry_tower.dae",
-		"min": [
-			-4.0,
-			-3.976,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/necron/necron_sentry_tower.png",
-		"tris": 360,
-		"tris_original": 360
+		"norm": "structural/necron/necron_tomb_01_norm.png",
+		"spec": "structural/necron/necron_tomb_01_spec.png",
+		"texture": "structural/necron/necron_tomb_01.png",
+		"tris": 10536,
+		"tris_original": 10536
 	},
 	"necron_stable": {
 		"max": [
@@ -4138,22 +3277,43 @@
 		"tris": 665,
 		"tris_original": 665
 	},
-	"necron_storehouse": {
+	"necron_summoning_core": {
+		"ao": "structural/necron/ao/summoning_core.png",
 		"max": [
-			6.5,
-			6.469,
-			27.191
+			14.0,
+			11.167,
+			11.417
 		],
-		"mesh": "structural/necron/necron_storehouse.dae",
+		"mesh": "structural/necron/summoning_core.dae",
 		"min": [
-			-6.5,
-			-6.469,
-			0.0
+			-14.0,
+			-11.167,
+			-0.4
 		],
-		"props": {},
-		"texture": "structural/necron/necron_storehouse.png",
-		"tris": 624,
-		"tris_original": 624
+		"norm": "structural/necron/necron_tomb_01_norm.png",
+		"spec": "structural/necron/necron_tomb_01_spec.png",
+		"texture": "structural/necron/necron_tomb_01.png",
+		"tris": 7182,
+		"tris_original": 7182
+	},
+	"necron_thermo_plasma": {
+		"ao": "structural/necron/ao/thermo_plasma.png",
+		"max": [
+			9.0,
+			6.357,
+			6.858
+		],
+		"mesh": "structural/necron/thermo_plasma.dae",
+		"min": [
+			-9.0,
+			-6.357,
+			-0.3
+		],
+		"norm": "structural/necron/necron_tomb_01_norm.png",
+		"spec": "structural/necron/necron_tomb_01_spec.png",
+		"texture": "structural/necron/necron_tomb_01.png",
+		"tris": 11999,
+		"tris_original": 11999
 	},
 	"necron_warrior": {
 		"max": [
@@ -4518,23 +3678,6 @@
 		"tris": 2118,
 		"tris_original": 2118
 	},
-	"tau_at_position": {
-		"max": [
-			4.387,
-			4.5,
-			8.407
-		],
-		"mesh": "structural/tau/tau_at_position.dae",
-		"min": [
-			-4.387,
-			-4.5,
-			-0.02
-		],
-		"props": {},
-		"texture": "structural/tau/tau_at_position.png",
-		"tris": 1840,
-		"tris_original": 1840
-	},
 	"tau_barracks": {
 		"max": [
 			14.0,
@@ -4572,23 +3715,6 @@
 		"tris": 5112,
 		"tris_original": 5112
 	},
-	"tau_civil_centre": {
-		"max": [
-			20.0,
-			16.088,
-			25.707
-		],
-		"mesh": "structural/tau/tau_civil_centre.dae",
-		"min": [
-			-20.0,
-			-16.088,
-			-0.008
-		],
-		"props": {},
-		"texture": "structural/tau/tau_civil_centre.png",
-		"tris": 3162,
-		"tris_original": 3162
-	},
 	"tau_coalition_center": {
 		"ao": "structural/tau/ao/tau_coalition_center.png",
 		"kit": "tau_02",
@@ -4608,57 +3734,6 @@
 		"texture": "structural/tau/tau_coalition_center.png",
 		"tris": 8801,
 		"tris_original": 8801
-	},
-	"tau_comms_centre": {
-		"max": [
-			3.766,
-			6.0,
-			25.434
-		],
-		"mesh": "structural/tau/tau_comms_centre.dae",
-		"min": [
-			-3.766,
-			-6.0,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/tau/tau_comms_centre.png",
-		"tris": 1440,
-		"tris_original": 1440
-	},
-	"tau_defense_tower": {
-		"max": [
-			6.337,
-			6.5,
-			12.172
-		],
-		"mesh": "structural/tau/tau_defense_tower.dae",
-		"min": [
-			-6.337,
-			-6.5,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/tau/tau_defense_tower.png",
-		"tris": 1840,
-		"tris_original": 1840
-	},
-	"tau_field": {
-		"max": [
-			7.0,
-			5.919,
-			15.857
-		],
-		"mesh": "structural/tau/tau_field.dae",
-		"min": [
-			-7.0,
-			-5.919,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/tau/tau_field.png",
-		"tris": 1910,
-		"tris_original": 1910
 	},
 	"tau_fire_barracks": {
 		"ao": "structural/tau/ao/tau_fire_barracks.png",
@@ -4695,23 +3770,6 @@
 		"texture": "skeletal/tau/tau_fire_warrior.png",
 		"tris": 3998,
 		"tris_original": 23216
-	},
-	"tau_forge": {
-		"max": [
-			7.0,
-			6.725,
-			22.913
-		],
-		"mesh": "structural/tau/tau_forge.dae",
-		"min": [
-			-7.0,
-			-6.725,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/tau/tau_forge.png",
-		"tris": 1476,
-		"tris_original": 1476
 	},
 	"tau_gun_drone": {
 		"ao": "props/units/drones/ao/tau_gun_drone.png",
@@ -4813,23 +3871,6 @@
 		"tris": 4839,
 		"tris_original": 4839
 	},
-	"tau_outpost": {
-		"max": [
-			1.883,
-			3.0,
-			12.717
-		],
-		"mesh": "structural/tau/tau_outpost.dae",
-		"min": [
-			-1.883,
-			-3.0,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/tau/tau_outpost.png",
-		"tris": 1440,
-		"tris_original": 1440
-	},
 	"tau_path_enlightenment": {
 		"ao": "structural/tau/ao/tau_path_enlightenment.png",
 		"kit": "tau_03",
@@ -4870,40 +3911,6 @@
 		"tris": 4427,
 		"tris_original": 4427
 	},
-	"tau_range": {
-		"max": [
-			7.662,
-			8.0,
-			26.434
-		],
-		"mesh": "structural/tau/tau_range.dae",
-		"min": [
-			-7.662,
-			-8.0,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/tau/tau_range.png",
-		"tris": 1904,
-		"tris_original": 1904
-	},
-	"tau_sentry_tower": {
-		"max": [
-			4.5,
-			4.5,
-			7.9
-		],
-		"mesh": "structural/tau/tau_sentry_tower.dae",
-		"min": [
-			-4.5,
-			-4.5,
-			-0.02
-		],
-		"props": {},
-		"texture": "structural/tau/tau_sentry_tower.png",
-		"tris": 1505,
-		"tris_original": 1505
-	},
 	"tau_shasui": {
 		"max": [
 			1.86,
@@ -4936,23 +3943,6 @@
 		"texture": "structural/tau/tau_stable.png",
 		"tris": 744,
 		"tris_original": 744
-	},
-	"tau_storehouse": {
-		"max": [
-			12.0,
-			9.282,
-			12.519
-		],
-		"mesh": "structural/tau/tau_storehouse.dae",
-		"min": [
-			-12.0,
-			-9.282,
-			0.0
-		],
-		"props": {},
-		"texture": "structural/tau/tau_storehouse.png",
-		"tris": 2943,
-		"tris_original": 2943
 	},
 	"tau_thermo_plasma": {
 		"ao": "structural/tau/ao/tau_thermo_plasma.png",

@@ -59,8 +59,8 @@
   <Capturable disable=""/>
   <Decay disable=""/>
   <Footprint>
-    <Square width="10.0" depth="9.9"/>
-    <Height>12.2</Height>
+    <Square width="12.0" depth="10.9"/>
+    <Height>8.5</Height>
   </Footprint>
   <Identity>
     <Civ>w40k_necron</Civ>
@@ -69,10 +69,10 @@
     <Icon>fps/emblems/necron.png</Icon>
   </Identity>
   <Obstruction>
-    <Static width="9.0" depth="8.9"/>
+    <Static width="11.0" depth="9.9"/>
   </Obstruction>
   <Repairable disable=""/>
   <VisualActor>
-    <Actor>structures/necron/at_position.xml</Actor>
+    <Actor>structures/dow/necron/at_turret.xml</Actor>
   </VisualActor>
 </Entity>

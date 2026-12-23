@@ -404,8 +404,8 @@ for race, R in D.RACES.items():
     names = D.STRUCTURE_NAMES.get(race) or D.STRUCTURE_NAMES.get(style, D.STRUCTURE_NAMES["imperial"])
     for t, base in D.STRUCTURE_ACTORS.items():
         # A peça do próprio estilo da raça; se faltar, outra do mesmo estilo; só então a imperial.
-        for cand in [base, D.STRUCTURE_FALLBACK.get(t, base), "outpost", "barracks"]:
-            actor = f"structures/{style}/{cand}.xml"
+        own = [f"structures/dow/{race}/{role}.xml" for role in D.DOW_ROLE[t]]
+        for actor in own + [f"structures/{style}/{c}.xml" for c in (base, D.STRUCTURE_FALLBACK.get(t, base), "outpost", "barracks")]:
             if exists("art/actors/" + actor):
                 break
         else:

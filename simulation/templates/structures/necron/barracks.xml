@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="23.0" depth="22.9"/>
-    <Height>29.7</Height>
+    <Square width="29.0" depth="23.3"/>
+    <Height>11.8</Height>
   </Footprint>
   <Obstruction>
-    <Static width="21.0" depth="20.9"/>
+    <Static width="27.0" depth="21.3"/>
   </Obstruction>
   <Health>
     <Max>2500</Max>
@@ -31,7 +31,7 @@
     <GenericName>Núcleo de Invocação</GenericName>
     <SpecificName>Necrons</SpecificName>
     <Tooltip>Núcleo de Invocação: desperta a infantaria (Guerreiros e Esfolados). Abre as tumbas no ponto escolhido (Despertar das Tumbas).</Tooltip>
-    <Icon>structures/necron/necron_barracks.png</Icon>
+    <Icon>structures/necron/necron_summoning_core.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -58,10 +58,10 @@
     </tunnel>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>32.7</HeightOffset>
+    <HeightOffset>14.8</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/necron/barracks.xml</Actor>
-    <FoundationActor>props/structures/decals/dirt_4x4.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
   </VisualActor>
 </Entity>

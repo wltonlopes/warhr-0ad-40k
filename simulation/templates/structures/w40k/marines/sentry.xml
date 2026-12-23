@@ -48,8 +48,8 @@
   <Capturable disable=""/>
   <Decay disable=""/>
   <Footprint>
-    <Square width="11.0" depth="8.7"/>
-    <Height>6.0</Height>
+    <Square width="14.0" depth="13.4"/>
+    <Height>12.4</Height>
   </Footprint>
   <Identity>
     <Civ>w40k_marines</Civ>
@@ -58,10 +58,10 @@
     <Icon>fps/emblems/marines.png</Icon>
   </Identity>
   <Obstruction>
-    <Static width="10.0" depth="7.7"/>
+    <Static width="13.0" depth="12.4"/>
   </Obstruction>
   <Repairable disable=""/>
   <VisualActor>
-    <Actor>structures/imperial/sentry_tower.xml</Actor>
+    <Actor>structures/dow/marines/listening_post.xml</Actor>
   </VisualActor>
 </Entity>

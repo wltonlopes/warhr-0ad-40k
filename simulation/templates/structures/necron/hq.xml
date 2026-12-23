@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="41.0" depth="36.9"/>
-    <Height>19.2</Height>
+    <Square width="37.0" depth="25.4"/>
+    <Height>20.5</Height>
   </Footprint>
   <Obstruction>
-    <Static width="39.0" depth="34.9"/>
+    <Static width="35.0" depth="23.4"/>
   </Obstruction>
   <Health>
     <Max>5000</Max>
@@ -31,7 +31,7 @@
     <GenericName>Monólito Adormecido</GenericName>
     <SpecificName>Necrons</SpecificName>
     <Tooltip>Monólito Adormecido: o coração da base. Desperta o Construtor Canóptico, a Falange de Guerreiros e o Senhor Necron; pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
-    <Icon>structures/necron/necron_civil_centre.png</Icon>
+    <Icon>structures/necron/necron_dormant_monolith.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowHq</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -63,13 +63,13 @@
     <Bonus>40</Bonus>
   </Population>
   <StatusBars>
-    <HeightOffset>22.2</HeightOffset>
+    <HeightOffset>23.5</HeightOffset>
   </StatusBars>
   <Detector>
     <Range>60</Range>
   </Detector>
   <VisualActor>
     <Actor>structures/dow/necron/hq.xml</Actor>
-    <FoundationActor>props/structures/decals/dirt_8x8.xml</FoundationActor>
+    <FoundationActor>props/structures/decals/dirt_7x7.xml</FoundationActor>
   </VisualActor>
 </Entity>

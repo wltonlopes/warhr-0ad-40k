@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (nc_triarch_stalker). -->
+<skeletons>
+  <standard_skeleton title="nc_triarch_stalker" id="nc_triarch_stalker">
+    <bone name="nc_triarch_stalker_root">
+      <bone name="nc_triarch_stalker_body">
+        <bone name="nc_triarch_stalker_gun">
+        </bone>
+        <bone name="nc_triarch_stalker_leg_R">
+        </bone>
+        <bone name="nc_triarch_stalker_leg_L">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="nc_triarch_stalker" target="nc_triarch_stalker">
+    <identifier>
+      <root>nc_triarch_stalker_root</root>
+    </identifier>
+    <bone name="nc_triarch_stalker_root">
+      <target>nc_triarch_stalker_root</target>
+      <bone name="nc_triarch_stalker_body">
+        <target>nc_triarch_stalker_body</target>
+        <bone name="nc_triarch_stalker_gun">
+          <target>nc_triarch_stalker_gun</target>
+        </bone>
+        <bone name="nc_triarch_stalker_leg_R">
+          <target>nc_triarch_stalker_leg_R</target>
+        </bone>
+        <bone name="nc_triarch_stalker_leg_L">
+          <target>nc_triarch_stalker_leg_L</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

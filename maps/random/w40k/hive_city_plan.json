@@ -405,12 +405,12 @@
 	},
 	"catalog": {
 		"gaia/w40k/imperial_generator": [
-			15.87,
-			16.0
+			16.0,
+			10.68
 		],
 		"gaia/w40k/imperial_reactor": [
-			13.16,
-			18.0
+			18.0,
+			17.3
 		],
 		"gaia/w40k/hive/hive_barrel": [
 			1.45,
