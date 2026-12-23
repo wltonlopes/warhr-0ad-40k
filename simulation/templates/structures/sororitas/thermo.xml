@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Gerador Termoplasma (thermo) -->
+<Entity parent="structures/rome/field">
+  <Cost>
+    <BuildTime>60</BuildTime>
+    <Resources replace="">
+      <requisition>200</requisition>
+      <energy>100</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="20.0" depth="16.0"/>
+    <Height>9.7</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="18.0" depth="14.0"/>
+  </Obstruction>
+  <Health>
+    <Max>1600</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+    <Category>Reactor</Category>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>sororitas</Civ>
+    <GenericName>Gerador Termoplasma</GenericName>
+    <SpecificName>Adepta Sororitas</SpecificName>
+    <Tooltip>Gerador Termoplasma: o fogo sagrado do planeta, 3 de Energia por segundo. Limite de 2.</Tooltip>
+    <Icon>structures/sororitas/sororitas_thermo_plasma_shrine.png</Icon>
+    <Classes datatype="tokens">DowThermo</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <ResourceSupply disable=""/>
+  <ResourceTrickle>
+    <Rates>
+      <energy>3.0</energy>
+    </Rates>
+    <Interval>1000</Interval>
+  </ResourceTrickle>
+  <StatusBars>
+    <HeightOffset>12.7</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/sororitas/thermo.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_4x4.xml</FoundationActor>
+  </VisualActor>
+</Entity>

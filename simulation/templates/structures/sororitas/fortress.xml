@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Santuário da Santa Viva (fortress) -->
+<Entity parent="structures/rome/fortress">
+  <Cost>
+    <BuildTime>80</BuildTime>
+    <Resources replace="">
+      <requisition>400</requisition>
+      <energy>250</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="27.0" depth="19.1"/>
+    <Height>24.4</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="25.0" depth="17.1"/>
+  </Obstruction>
+  <Health>
+    <Max>6000</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>sororitas</Civ>
+    <GenericName>Santuário da Santa Viva</GenericName>
+    <SpecificName>Adepta Sororitas</SpecificName>
+    <Tooltip>Santuário da Santa Viva (Nível 2): no Nível 3, chama a Santa Viva.</Tooltip>
+    <Icon>structures/sororitas/sororitas_living_saint_shrine.png</Icon>
+    <Classes datatype="tokens">DowFortress</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Attack>
+    <Ranged>
+      <AttackName>Defesas da fortaleza</AttackName>
+      <Damage>
+        <Pierce>16</Pierce>
+        <Crush>4</Crush>
+      </Damage>
+      <Origin>
+        <X>0</X>
+        <Y>4</Y>
+        <Z>0</Z>
+      </Origin>
+      <MaxRange>80</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>900</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>260</Speed>
+        <Spread>1.6</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="4"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <BuildingAI>
+    <DefaultArrowCount>4</DefaultArrowCount>
+    <MaxArrowCount>12</MaxArrowCount>
+    <GarrisonArrowMultiplier>1</GarrisonArrowMultiplier>
+    <GarrisonArrowClasses>Infantry</GarrisonArrowClasses>
+  </BuildingAI>
+  <Sound>
+    <SoundGroups>
+      <attack_ranged>attack/weapon/machine_gun.xml</attack_ranged>
+    </SoundGroups>
+  </Sound>
+  <GarrisonHolder>
+    <Max>10</Max>
+  </GarrisonHolder>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/sororitas/living_saint
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>30</Bonus>
+  </Population>
+  <StatusBars>
+    <HeightOffset>27.4</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/sororitas/fortress.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_5x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

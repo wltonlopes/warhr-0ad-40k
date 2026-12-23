@@ -32,7 +32,7 @@
     <GenericName>Transporte Blindado</GenericName>
     <SpecificName>Chimera</SpecificName>
     <Tooltip>Transporte blindado: leva até 8 soldados. Torre de multilaser contra infantaria e veículos leves.</Tooltip>
-    <Icon>units/vraks/chimera.png</Icon>
+    <Icon>units/imperial/chimera.png</Icon>
   </Identity>
   <TurretHolder>
     <TurretPoints>

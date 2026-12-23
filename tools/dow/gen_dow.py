@@ -517,16 +517,32 @@ def gen_units(civ, f):
 	trains["hq"].insert(0, base + "builder")
 	# Veículos com torre e aeronave da Guarda (gen_civs.py).
 	if f.get("turret_vehicles"):
-		G["vehicles"](civ, {k: G["IMPERIAL"]["vehicles"][k] for k in f["turret_vehicles"]})
+		# vehicle_names: nome, descrição e retrato próprios (Sororitas: o Chimera
+		# vira Immolator e o Basilisk, Exorcist; tools/dow/sororitas.py).
+		over = f.get("vehicle_names", {})
+		# "turret_attack" ali recebe G (as funções do gen_civs): lambda G: G["ranged"](...).
+		table = {k: dict(G["IMPERIAL"]["vehicles"][k], **{x: ((lambda y=y: y(G)) if x == "turret_attack" else y)
+			for x, y in over.get(k, {}).items() if x != "icon"}) for k in f["turret_vehicles"]}
+		G["vehicles"](civ, table)
 		G["aircraft"](civ, {k: G["IMPERIAL"]["aircraft"][k] for k in f.get("aircraft", [])})
 		if F.base(civ) != civ:
-			# Facção derivada (Vraks, tools/dow/vraks.py): malha e textura são as da família.
+			# Facção derivada (Vraks, tools/dow/vraks.py): malha, textura e
+			# retrato são os da família.
 			folder = os.path.join(MOD, "art/actors/vehicle", civ)
 			for fname in sorted(os.listdir(folder)):
 				text = open(os.path.join(folder, fname), encoding="utf-8").read()
 				fixed = re.sub(r'(<mesh>|file=")vehicle/%s/' % civ, r"\1vehicle/%s/" % F.base(civ), text)
 				if fixed != text:
 					write("art/actors/vehicle/%s/%s" % (civ, fname), fixed)
+		for k in f["turret_vehicles"] + f.get("aircraft", []):
+			rel = "simulation/templates/units/%s/%s.xml" % (civ, k)
+			text = open(os.path.join(MOD, rel), encoding="utf-8").read()
+			icon = portrait(over[k]["icon"]) if "icon" in over.get(k, {}) else None
+			fixed = re.sub(r"<Icon>units/%s/" % civ, "<Icon>units/%s/" % F.base(civ), text) if F.base(civ) != civ else text
+			if icon:
+				fixed = re.sub(r"<Icon>[^<]*</Icon>", "<Icon>%s</Icon>" % icon, fixed, 1)
+			if fixed != text:
+				write(rel, fixed)
 		for k in f["turret_vehicles"] + f.get("aircraft", []):
 			add_voice(base + k, F.VOICES[civ].get("vehicles", F.VOICES[civ]["_"]))
 			trains.setdefault(f.get("vehicle_at", {}).get(k, "stable"), []).append(base + k)
@@ -788,9 +804,11 @@ def struct_icon(civ, f, model):
 	if model in f.get("structures", {}).values():
 		# Retrato de tools/models/render_icons.py. Os capítulos dos Space
 		# Marines (chapters.py) usam os retratos padrão da facção de origem.
-		rel = "structures/%s/%s.png" % (f.get("parent", civ), model)
-		if os.path.isfile(os.path.join(MOD, "art/textures/ui/session/portraits", rel)):
-			return rel
+		# Facção derivada com prédios próprios (Sororitas): o retrato da própria civ.
+		for owner in (civ, f.get("parent", civ)):
+			rel = "structures/%s/%s.png" % (owner, model)
+			if os.path.isfile(os.path.join(MOD, "art/textures/ui/session/portraits", rel)):
+				return rel
 		return "emblems/emblem_%s.png" % civ
 	kit = f["kit"]
 	rel = "structures/%s/%s.png" % (kit, model)
@@ -1325,6 +1343,8 @@ def main():
 	F.BADAB.assets(write)
 	# Vraks: a Milícia Renegada (tools/dow/vraks.py).
 	F.VRAKS.assets(write)
+	# Adepta Sororitas: o Pregador do Ministorum (tools/dow/sororitas.py).
+	F.SORORITAS.assets(write)
 	# Decalque de solo dos Tirânidas e dos Necrons (tools/dow/creep.py).
 	creep.assets(write)
 	ritual_fx.summon_fx(write)

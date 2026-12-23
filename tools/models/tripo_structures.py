@@ -140,6 +140,18 @@ STRUCTURES = {
 	"capillary_tower": ("tyranids", 10.0, 0.3),     # Torre Capilar (defesa)
 	"spore_chimney": ("tyranids", 12.0, 0.3),       # Chaminé de Esporos (posto de escuta)
 	"trygon_warren": ("tyranids", 26.0, 0.4),       # Toca do Trygon (fortaleza)
+	# Adepta Sororitas (church.glb, gothic_cathedral.glb e
+	# sci_fi_religious_buildings.glb, 2026-12-22; tools/models/legion_kits.py).
+	"ecclesiarchal_chapel": ("sororitas", 34.0, 0.4),      # Capela Eclesiárquica (QG)
+	"sororitas_convent": ("sororitas", 32.0, 0.4),         # Convento da Adepta Sororitas (caserna)
+	"manufactorum": ("sororitas", 28.0, 0.4),              # Manufactorum (veículos)
+	"sacred_plasma_generator": ("sororitas", 16.0, 0.3),   # Gerador de Plasma
+	"thermo_plasma_shrine": ("sororitas", 19.0, 0.3),      # Gerador Termoplasma
+	"holy_reliquary": ("sororitas", 22.0, 0.3),            # Relicário Sagrado (armaria / pesquisa)
+	"pristine_sanctuary": ("sororitas", 26.0, 0.4),        # Santuário Imaculado (estrutura de nível)
+	"living_saint_shrine": ("sororitas", 26.0, 0.4),       # Santuário da Santa Viva (fortaleza)
+	"sororitas_listening_post": ("sororitas", 10.0, 0.2),  # Posto de Escuta
+	"sororitas_turret": ("sororitas", 9.0, 0.2),           # Torre de Bólter Pesado (o canhão gira: GUNS)
 	# Hive City, moradias (refs/props/hive/hive_housing/PREDIOS DA HIVECITY.glb,
 	# separado por tools/models/glb_split.py; no GLB, de baixo para cima, a
 	# ordem inversa da prancha). Peças do mapa: art/meshes/props/hive/.
@@ -162,7 +174,13 @@ SHARED_TEX.update({n: "necron_tomb_02" for n in ("greater_summoning_core", "forb
 
 # Teto de triângulos por facção (decimação): os prédios triverse.ai vêm com até
 # 17 mil, e o AO por raios do 2.80 (mesh_ao) cresce com o quadrado disso.
-TRIS_CAP = {"necron": 12000}
+SHARED_TEX.update({n: "sororitas_church" for n in ("living_saint_shrine", "manufactorum", "sacred_plasma_generator", "ecclesiarchal_chapel")})
+SHARED_TEX.update({n: "sororitas_gothic" for n in ("pristine_sanctuary", "sororitas_convent", "thermo_plasma_shrine")})
+SHARED_TEX.update({n: "sororitas_relig" for n in ("sororitas_turret", "holy_reliquary", "sororitas_listening_post")})
+TRIS_CAP = {"necron": 12000, "sororitas": 12000}
+# Especular por facção: a pedra clara e pouco saturada das Sororitas passava
+# por metal (brilho de bronze ao sol).
+SPEC_GAIN = {"sororitas": 0.25}
 
 RETEXTURE = {
 	"hive_stepped_complex": 3.3,
@@ -263,7 +281,7 @@ def shrink_normal(a, size):
 	return np.dstack((n * 0.5 + 0.5, a[..., 3:]))
 
 
-def surface_maps(base_png, norm_png, spec_png):
+def surface_maps(base_png, norm_png, spec_png, spec_gain=1.0):
 	img = bpy.data.images.load(base_png, check_existing=False)
 	img.colorspace_settings.name = "Non-Color"  # antes de ampliar: trocar depois recarrega do disco (volta a 1024)
 	if tuple(img.size) != (MAPS_SIZE, MAPS_SIZE):
@@ -307,7 +325,7 @@ def surface_maps(base_png, norm_png, spec_png):
 	# escuros, não. Brilho relativo ao da própria textura.
 	rel = lum / max(np.percentile(lum, 97), 0.1)
 	sat = (rgb.max(axis=2) - rgb.min(axis=2)) / np.maximum(rgb.max(axis=2), 0.05)
-	spec = np.clip((rel - 0.25) / 0.75, 0, 1) ** 1.4 * np.clip(1.15 - sat * 1.6, 0, 1) * 0.7 + 0.04
+	spec = np.clip((rel - 0.25) / 0.75, 0, 1) ** 1.4 * np.clip(1.15 - sat * 1.6, 0, 1) * 0.7 * spec_gain + 0.04
 	write_png(spec_png, np.repeat(blur(spec, R(0.75))[..., None], 3, axis=2))
 
 
@@ -422,6 +440,7 @@ GUNS = {
 	"heavy_bolter_turret": 0.516,
 	"heavy_botter_tower": 0.45,
 	"gauss_turret": 0.46,
+	"sororitas_turret": 0.5,
 	# Veículos: torre no topo, só dentro da caixa da planta (x0, x1, y0, y1 em
 	# frações; y 0 = frente), para não levar junto o motor ou as aletas mais
 	# altas que o anel da torre. A malha sai como "<nome>_turret" (gen_civs.py).
@@ -609,7 +628,7 @@ def build(name, folder, part=None):
 	maps = {"norm": stem + "_norm.png", "spec": stem + "_spec.png", "ao": "%s/%s/ao/%s.png" % (cat, civ, out)}
 	skins = os.path.join(MOD, "art/textures/skins")
 	if name not in RETEXTURE and not keep:
-		surface_maps(tex_abs, os.path.join(skins, maps["norm"]), os.path.join(skins, maps["spec"]))
+		surface_maps(tex_abs, os.path.join(skins, maps["norm"]), os.path.join(skins, maps["spec"]), SPEC_GAIN.get(civ, 1.0))
 	bake_ao(o, size, os.path.join(skins, maps["ao"]), ground=name not in AIRCRAFT and part != "gun")
 	weighted_normals(o)
 	mesh_rel = "%s/%s/%s.dae" % (cat, civ, out)

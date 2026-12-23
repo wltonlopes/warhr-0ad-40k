@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/flight_fx.py (gen_dow.py): mude lá e rode de novo. -->
+<particles>
+    <texture>art/textures/particles/flame_radiant.png</texture>
+    <blend mode="add"/>
+    <constant name="emissionrate" value="60.00"/>
+    <uniform name="lifetime" min="0.15" max="0.28"/>
+    <uniform name="position.x" min="-0.30" max="0.30"/>
+    <uniform name="position.y" min="2.40" max="2.60"/>
+    <uniform name="position.z" min="0.75" max="1.00"/>
+    <uniform name="angle" min="-3.14" max="3.14"/>
+    <uniform name="velocity.x" min="-0.60" max="0.60"/>
+    <uniform name="velocity.y" min="-6.50" max="-4.00"/>
+    <uniform name="velocity.z" min="-0.60" max="0.60"/>
+    <uniform name="velocity.angle" min="-3.00" max="3.00"/>
+    <uniform name="size" min="0.85" max="1.27"/>
+    <constant name="size.growthRate" value="2.20"/>
+    <constant name="color.r" value="1.000"/>
+    <uniform name="color.g" min="0.500" max="0.680"/>
+    <uniform name="color.b" min="0.180" max="0.300"/>
+</particles>

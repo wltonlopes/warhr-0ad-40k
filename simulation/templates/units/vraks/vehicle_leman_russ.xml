@@ -24,7 +24,7 @@
     <GenericName>Carro de Combate</GenericName>
     <SpecificName>Leman Russ</SpecificName>
     <Tooltip>Carro de combate (fase 2): canhão de batalha com explosão em área, forte contra veículos e estruturas. Lento e muito resistente.</Tooltip>
-    <Icon>units/vraks/leman_russ.png</Icon>
+    <Icon>units/imperial/leman_russ.png</Icon>
     <Requirements>
       <Techs datatype="tokens">phase_town</Techs>
     </Requirements>

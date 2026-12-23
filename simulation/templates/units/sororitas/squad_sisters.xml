@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Esquadra de Irmãs de Batalha -->
+<Entity parent="dow_squad|units/sororitas/sister">
+  <Cost>
+    <Population>11</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>300</requisition>
+      <energy>20</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/sororitas/member_sister:7 units/sororitas/member_sister_flamer:1 units/sororitas/member_sister_melta:1</MemberTemplates>
+    <InitialMembers>4</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/sororitas/member_sister units/sororitas/member_sister_flamer units/sororitas/member_sister_melta</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Esquadra de Irmãs de Batalha</GenericName>
+    <SpecificName>Adepta Sororitas</SpecificName>
+    <Tooltip>Irmãs com bolter. Cresce até dez; o lança-chamas e o fuzil de fusão são as armas especiais. Começa com 5, cresce até 10: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>w40k/sororitas/r0c2.png</Icon>
+    <SelectionGroupName/>
+    <Requirements disable=""/>
+  </Identity>
+  <BattalionTactics>
+    <XpRate>1.5</XpRate>
+    <VeteranBonus>1.5</VeteranBonus>
+    <Upgrades datatype="tokens">ig_sergeant ig_junior_commissar ig_hotshot ig_sniper_scopes ig_carapace ig_medipack</Upgrades>
+  </BattalionTactics>
+</Entity>

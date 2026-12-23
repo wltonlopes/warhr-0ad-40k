@@ -1,0 +1,31 @@
+{
+	"Name": "Adepta Sororitas",
+	"Doctrine": [
+		{
+			"affects": [
+				"Infantry"
+			],
+			"modifications": [
+				{
+					"value": "Health/Max",
+					"multiply": 1.1
+				}
+			]
+		},
+		{
+			"affects": [
+				"Vehicle"
+			],
+			"modifications": [
+				{
+					"value": "Cost/Resources/requisition",
+					"multiply": 0.9
+				},
+				{
+					"value": "Cost/Resources/energy",
+					"multiply": 0.9
+				}
+			]
+		}
+	]
+}

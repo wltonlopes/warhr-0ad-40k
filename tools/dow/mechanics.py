@@ -543,6 +543,9 @@ def faction_data(civ):
 	if civ == F.VRAKS.CIV:
 		# Vraks: a Cidadela, a Profanação e o Favor de Khorne.
 		return F.VRAKS.faction_data(FACTION["chaos"]["Favor"])
+	if civ == F.SORORITAS.CIV:
+		# Adepta Sororitas: a Fé Inabalável.
+		return F.SORORITAS.faction_data()
 	data = FACTION.get(F.base(civ))
 	if not data or "Favor" not in data or not (f.get("god") or f.get("favor_rate", 1.0) != 1.0):
 		return data

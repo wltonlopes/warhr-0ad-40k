@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Manufactorum (stable) -->
+<Entity parent="structures/rome/stable">
+  <Cost>
+    <BuildTime>60</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>100</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="29.0" depth="19.5"/>
+    <Height>21.6</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="27.0" depth="17.5"/>
+  </Obstruction>
+  <Health>
+    <Max>2800</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>sororitas</Civ>
+    <GenericName>Manufactorum</GenericName>
+    <SpecificName>Adepta Sororitas</SpecificName>
+    <Tooltip>Manufactorum: treina o Penitent Engine e o Immolator.</Tooltip>
+    <Icon>structures/sororitas/sororitas_manufactorum.png</Icon>
+    <Classes datatype="tokens">DowStable</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      w40k_ig_chimera
+      w40k_ig_leman_russ
+      w40k_ig_vehicle_armour
+      w40k_ig_engines
+      w40k_ig_targeting
+      w40k_ig_vehicle_maintenance
+      w40k_ig_armoured_doctrine
+    </Technologies>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/sororitas/penitent
+      units/sororitas/vehicle_chimera
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>10</Bonus>
+  </Population>
+  <StatusBars>
+    <HeightOffset>24.6</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/sororitas/stable.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
+  </VisualActor>
+</Entity>

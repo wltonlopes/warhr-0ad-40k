@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Convento da Adepta Sororitas (barracks) -->
+<Entity parent="structures/rome/barracks">
+  <Cost>
+    <BuildTime>45</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="33.0" depth="30.0"/>
+    <Height>18.7</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="31.0" depth="28.0"/>
+  </Obstruction>
+  <Health>
+    <Max>2500</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>sororitas</Civ>
+    <GenericName>Convento da Adepta Sororitas</GenericName>
+    <SpecificName>Adepta Sororitas</SpecificName>
+    <Tooltip>Convento da Adepta Sororitas: treina as Irmãs, as Serafins, o Pregador do Ministorum e, no Nível 2, as Retribuidoras e as Celestinas.</Tooltip>
+    <Icon>structures/sororitas/sororitas_sororitas_convent.png</Icon>
+    <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      w40k_ig_mass_recruitment
+      w40k_ig_military_transport
+      w40k_ig_reserves
+      w40k_ig_infantry_doctrine
+    </Technologies>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/sororitas/squad_sisters
+      units/sororitas/squad_seraphim
+      units/sororitas/squad_retributors
+      units/sororitas/squad_celestians
+      units/sororitas/hero_priest
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <StatusBars>
+    <HeightOffset>21.7</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/sororitas/barracks.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_6x6.xml</FoundationActor>
+  </VisualActor>
+</Entity>

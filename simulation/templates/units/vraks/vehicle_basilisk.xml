@@ -24,7 +24,7 @@
     <GenericName>Artilharia Autopropulsada</GenericName>
     <SpecificName>Basilisk</SpecificName>
     <Tooltip>Artilharia (fase 2): o Earthshaker acerta de muito longe, com explosão grande, forte contra infantaria em massa e estruturas. Não atira de perto; blindagem leve.</Tooltip>
-    <Icon>units/vraks/basilisk.png</Icon>
+    <Icon>units/imperial/basilisk.png</Icon>
     <Requirements>
       <Techs datatype="tokens">phase_town</Techs>
     </Requirements>

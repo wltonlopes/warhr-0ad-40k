@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/civs/gen_civs.py: mude as tabelas lá e rode de novo. -->
+<!-- Exorcist: o órgão de mísseis da Eclesiarquia; salvas de longe contra blindados e prédios. Malha e textura: tools/models/export_models.py. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>vehicle/imperial/basilisk.dae</mesh>
+			<textures>
+				<texture file="vehicle/imperial/leman_russ.png" name="baseTex"/>
+				<texture file="vehicle/imperial/leman_russ_norm.png" name="normTex"/>
+				<texture file="vehicle/imperial/leman_russ_spec.png" name="specTex"/>
+				<texture file="vehicle/imperial/ao/basilisk.png" name="aoTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant name="Walk">
+			<props>
+				<prop actor="particle/dust_cav.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="Run">
+			<props>
+				<prop actor="particle/dust_cav.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="death">
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+				<prop actor="particle/flame_med.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans_ao_parallax_spec.xml</material>
+</actor>

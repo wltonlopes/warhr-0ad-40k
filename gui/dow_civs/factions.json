@@ -80,6 +80,77 @@
 		"card": "dow/civs/card_imperial.png"
 	},
 	{
+		"civ": "sororitas",
+		"name": "Adepta Sororitas",
+		"group": "Imperium",
+		"emblem": "dow/emblems/sororitas.png",
+		"history": "As Irmãs de Batalha: o braço armado da Eclesiarquia. Órfãs da Schola Progenium criadas na fé do Imperador, vestem armadura energizada, queimam o herege com bolters, lança-chamas e fuzis de fusão, e marcham atrás das relíquias das santas. Quando a fé basta, a Santa Viva desce para lutar ao lado delas.",
+		"bonuses": [
+			{
+				"name": "Fé Inabalável",
+				"desc": "As Irmãs não recuam: a infantaria tem +10% de vida e os veículos da Ordem custam 10% menos."
+			},
+			{
+				"name": "Purgar pelo Fogo",
+				"desc": "Cada Esquadra de Irmãs leva um lança-chamas e um fuzil de fusão; o Immolator e o Exorcist queimam o que sobrar."
+			},
+			{
+				"name": "A Santa Viva",
+				"desc": "No Nível 3, o Santuário da Santa Viva chama a enviada do Imperador: voa, cura a fé das Irmãs e derruba heróis."
+			}
+		],
+		"builder": "Tecnossacerdote da Eclesiarquia",
+		"mode": "build",
+		"squads": [
+			"Esquadra de Irmãs de Batalha",
+			"Serafins",
+			"Retribuidoras",
+			"Celestinas Sacresantas"
+		],
+		"artParent": "imperial",
+		"leader": "Canonisa",
+		"roster": [
+			{
+				"name": "Esquadra de Irmãs de Batalha",
+				"icon": "w40k/sororitas/r0c2.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Serafins",
+				"icon": "w40k/sororitas/r2c1.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Retribuidoras",
+				"icon": "w40k/sororitas/r0c3.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Celestinas Sacresantas",
+				"icon": "w40k/sororitas/r1c3.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Penitent Engine",
+				"icon": "w40k/sororitas/r3c1.png",
+				"kind": "Veículo"
+			},
+			{
+				"name": "Canonisa",
+				"icon": "w40k/sororitas/r1c0.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Pregador do Ministorum",
+				"icon": "w40k/sororitas/r2c3.png",
+				"kind": "Herói"
+			}
+		],
+		"color": "255 61 73",
+		"hero": "dow/civs/hero_sororitas.png",
+		"card": "dow/civs/card_sororitas.png"
+	},
+	{
 		"civ": "marines",
 		"name": "Space Marines",
 		"group": "Imperium",

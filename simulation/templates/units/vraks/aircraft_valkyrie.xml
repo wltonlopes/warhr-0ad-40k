@@ -68,7 +68,7 @@
     <GenericName>Aeronave de Assalto</GenericName>
     <SpecificName>Valkyrie</SpecificName>
     <Tooltip>Aeronave de assalto (fase 2): leva até 8 soldados, ataca com multilaser e foguetes.</Tooltip>
-    <Icon>units/vraks/valkyrie.png</Icon>
+    <Icon>units/imperial/valkyrie.png</Icon>
     <Classes datatype="tokens">Helicopter</Classes>
     <Requirements>
       <Techs datatype="tokens">phase_town</Techs>

@@ -67,6 +67,38 @@
 				"Max": 4
 			}
 		],
+		"sororitas": [
+			{
+				"Template": "units/sororitas/squad_sisters",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			},
+			{
+				"Template": "units/sororitas/squad_seraphim",
+				"Category": "infantry",
+				"Cost": 146,
+				"Max": 8
+			},
+			{
+				"Template": "units/sororitas/squad_retributors",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			},
+			{
+				"Template": "units/sororitas/squad_celestians",
+				"Category": "infantry",
+				"Cost": 200,
+				"Max": 8
+			},
+			{
+				"Template": "units/sororitas/penitent",
+				"Category": "armor",
+				"Cost": 180,
+				"Max": 4
+			}
+		],
 		"marines": [
 			{
 				"Template": "units/marines/squad_tactical",

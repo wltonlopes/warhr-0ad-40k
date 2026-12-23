@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Capela Eclesiárquica (hq) -->
+<Entity parent="structures/rome/civil_centre">
+  <Cost>
+    <BuildTime>150</BuildTime>
+    <Resources replace="">
+      <requisition>1200</requisition>
+      <energy>400</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="35.0" depth="23.2"/>
+    <Height>31.2</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="33.0" depth="21.2"/>
+  </Obstruction>
+  <Health>
+    <Max>5000</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>sororitas</Civ>
+    <GenericName>Capela Eclesiárquica</GenericName>
+    <SpecificName>Adepta Sororitas</SpecificName>
+    <Tooltip>Capela Eclesiárquica: o centro da missão. Treina o Tecnossacerdote, as Irmãs de Batalha e a Canonisa e pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
+    <Icon>structures/sororitas/sororitas_ecclesiarchal_chapel.png</Icon>
+    <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowHq</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <ResourceTrickle>
+    <Rates>
+      <requisition>2.0</requisition>
+    </Rates>
+    <Interval>1000</Interval>
+  </ResourceTrickle>
+  <ResourceDropsite disable=""/>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      phase_town_{civ}
+      phase_city_{civ}
+      unlock_shared_los
+      w40k_ig_vox
+      w40k_ig_command_post
+      w40k_ig_tactical_planning
+      w40k_ig_supply_chain
+      w40k_ig_military_production
+      w40k_ig_defensive_doctrine
+    </Technologies>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/sororitas/builder
+      units/sororitas/squad_sisters
+      units/sororitas/hero_canoness
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>40</Bonus>
+  </Population>
+  <StatusBars>
+    <HeightOffset>34.2</HeightOffset>
+  </StatusBars>
+  <Detector>
+    <Range>60</Range>
+  </Detector>
+  <VisualActor>
+    <Actor>structures/dow/sororitas/hq.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_7x7.xml</FoundationActor>
+  </VisualActor>
+</Entity>

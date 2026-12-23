@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Gerador de Plasma -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>structural/sororitas/sacred_plasma_generator.dae</mesh>
+			<textures>
+				<texture file="structural/sororitas/sororitas_church.png" name="baseTex"/>
+				<texture file="structural/sororitas/sororitas_church_norm.png" name="normTex"/>
+				<texture file="structural/sororitas/sororitas_church_spec.png" name="specTex"/>
+				<texture file="structural/sororitas/ao/sacred_plasma_generator.png" name="aoTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="alive"/>
+		<variant name="death">
+			<props>
+				<prop actor="particle/destruction_smoke_med.xml" attachpoint="root"/>
+				<prop actor="particle/destruction_dust_med.xml" attachpoint="root"/>
+				<prop actor="particle/exp_big.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans_ao_parallax_spec.xml</material>
+</actor>

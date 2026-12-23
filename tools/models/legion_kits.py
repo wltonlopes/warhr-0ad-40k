@@ -55,10 +55,18 @@ KITS = {
 	"necron tripod.glb": ["nc_triarch_stalker"],
 	"becron_structures.glb": ["summoning_core", "thermo_plasma", "plasma_generator", "obelisk", "dormant_monolith"],
 	"necron_strutures01.glb": ["gauss_turret", "energy_core", "greater_summoning_core", "forbidden_archive"],
+	# Adepta Sororitas (2026-12-22): prédios das pranchas adeptas_01..03.png
+	# (church.glb, gothic_cathedral.glb, sci_fi_religious_buildings.glb), que
+	# seguem para tools/models/tripo_structures.py. ecclesia_nave, saint_chapel
+	# e relic_forge são variantes que sobram (cenário).
+	"church.glb": ["living_saint_shrine", "manufactorum", "ecclesia_nave", "sacred_plasma_generator", "ecclesiarchal_chapel"],
+	"gothic_cathedral.glb": ["pristine_sanctuary", "sororitas_convent", "thermo_plasma_shrine"],
+	"sci_fi_religious_buildings.glb": ["sororitas_turret", "holy_reliquary", "saint_chapel", "relic_forge", "sororitas_listening_post"],
 }
 
 # Textura maior que TEX (os prédios: o atlas 4096 do kit dividido por 4 ou 5 peças).
-TEX_OF = {"becron_structures.glb": 2048, "necron_strutures01.glb": 2048, "seekers.glb": 2048}
+TEX_OF = {"becron_structures.glb": 2048, "necron_strutures01.glb": 2048, "seekers.glb": 2048,
+	"church.glb": 2048, "gothic_cathedral.glb": 2048, "sci_fi_religious_buildings.glb": 2048}
 
 COMPONENT = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
 WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}

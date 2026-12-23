@@ -1,0 +1,112 @@
+{
+	"Code": "sororitas",
+	"Culture": "w40k",
+	"Name": "Adepta Sororitas",
+	"Region": "Imperium",
+	"Emblem": "session/portraits/emblems/emblem_sororitas.png",
+	"History": "As Irmãs de Batalha: o braço armado da Eclesiarquia. Órfãs da Schola Progenium criadas na fé do Imperador, vestem armadura energizada, queimam o herege com bolters, lança-chamas e fuzis de fusão, e marcham atrás das relíquias das santas. Quando a fé basta, a Santa Viva desce para lutar ao lado delas.",
+	"Music": [
+		{
+			"File": "w40k/Crusade.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Gregorian_Chant.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Five_Armies.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Clash_Defiant.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "w40k/Heroic_Age.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "w40k/Death_of_Kings.ogg",
+			"Type": "defeat"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "Fé Inabalável",
+			"History": "",
+			"Description": "As Irmãs não recuam: a infantaria tem +10% de vida e os veículos da Ordem custam 10% menos."
+		},
+		{
+			"Name": "Purgar pelo Fogo",
+			"History": "",
+			"Description": "Cada Esquadra de Irmãs leva um lança-chamas e um fuzil de fusão; o Immolator e o Exorcist queimam o que sobrar."
+		},
+		{
+			"Name": "A Santa Viva",
+			"History": "",
+			"Description": "No Nível 3, o Santuário da Santa Viva chama a enviada do Imperador: voa, cura a fé das Irmãs e derruba heróis."
+		}
+	],
+	"WallSets": [],
+	"StartEntities": [
+		{
+			"Template": "structures/sororitas/hq"
+		},
+		{
+			"Template": "units/sororitas/builder"
+		},
+		{
+			"Template": "units/sororitas/squad_sisters"
+		}
+	],
+	"AINames": [
+		"Ordem da Rosa Ensanguentada",
+		"Ordem do Cálice de Ébano",
+		"Ordem da Mártir",
+		"Ordem do Manto Prateado",
+		"Ordem da Pena Sagrada",
+		"Ordem da Rosa Argêntea"
+	],
+	"SkirmishReplacements": {
+		"skirmish/structures/default_civil_centre": "structures/sororitas/hq",
+		"skirmish/units/default_support_female_citizen": "units/sororitas/builder",
+		"skirmish/units/default_support_civilian": "",
+		"skirmish/units/default_infantry_melee_b": "units/sororitas/squad_sisters",
+		"skirmish/units/default_infantry_ranged_b": "",
+		"skirmish/units/default_cavalry": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/structures/default_house_10": "",
+		"skirmish/structures/default_house_5": "",
+		"skirmish/structures/default_corral": "",
+		"skirmish/structures/default_fortress": "",
+		"skirmish/structures/default_market": "",
+		"skirmish/structures/default_temple": "",
+		"skirmish/structures/default_wall_gate": "",
+		"skirmish/structures/default_wall_long": "",
+		"skirmish/structures/default_wall_medium": "",
+		"skirmish/structures/default_wall_short": "",
+		"skirmish/structures/default_wall_tower": "",
+		"skirmish/structures/default_wonder": "",
+		"skirmish/structures/default_farmstead": "",
+		"skirmish/structures/default_storehouse": "",
+		"skirmish/structures/default_dock": "",
+		"skirmish/structures/default_barracks": "structures/sororitas/barracks",
+		"skirmish/structures/default_field": "structures/sororitas/generator",
+		"skirmish/structures/default_forge": "structures/sororitas/armory",
+		"skirmish/structures/default_stable": "structures/sororitas/stable",
+		"skirmish/structures/default_arsenal": "structures/sororitas/arsenal",
+		"skirmish/structures/default_range": "",
+		"skirmish/structures/default_sentry_tower": "structures/sororitas/turret",
+		"skirmish/structures/default_defense_tower": "structures/sororitas/turret",
+		"skirmish/structures/default_outpost": "",
+		"skirmish/units/special_starting_unit": ""
+	},
+	"SelectableInGameSetup": true
+}

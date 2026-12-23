@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adepta Sororitas: o Pregador do Ministorum (tools/dow/sororitas.py). Malha e animações do
+     Comissário, túnica carmim (textura de xaphan_texture), mitra com o halo de
+     espinhos e cajado-relicário (tools/models/vraks_xaphan.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/imperial_commissar/psyker/relax.xml">
+			<mesh>skeletal/imperial/imperial_commissar.dae</mesh>
+			<props>
+				<prop actor="props/units/vraks/vraks_xaphan_staff.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="vraks/xaphan.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/imperial_commissar/psyker/ready.xml" name="ready"/>
+		<variant file="biped/rt/imperial_commissar/attack_capture.xml"/>
+		<variant file="biped/rt/imperial_commissar/build.xml"/>
+		<variant file="biped/rt/imperial_commissar/death_infantry.xml"/>
+		<variant file="biped/rt/imperial_commissar/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

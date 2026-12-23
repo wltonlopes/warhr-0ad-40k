@@ -37,7 +37,9 @@
 		// Badab, a facção do Tirano (tools/dow/badab.py).
 		"badab",
 		// Vraks, a facção de Xaphan (tools/dow/vraks.py).
-		"vraks"];
+		"vraks",
+		// Adepta Sororitas (tools/dow/sororitas.py).
+		"sororitas"];
 
 	/**
 	 * Ordem de construção: [template, quantidade]. Vale a primeira linha

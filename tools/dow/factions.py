@@ -1157,6 +1157,9 @@ BADAB.derive(FACTIONS, VOICES, ORDER)
 # Vraks: facção própria do Arqui-Diácono Xaphan (tools/dow/vraks.py), sobre as tabelas da Guarda Imperial.
 import vraks as VRAKS  # noqa: E402
 VRAKS.derive(FACTIONS, VOICES, ORDER)
+# Adepta Sororitas: facção própria das Irmãs de Batalha (tools/dow/sororitas.py), sobre as tabelas da Guarda Imperial.
+import sororitas as SORORITAS  # noqa: E402
+SORORITAS.derive(_sys.modules[__name__])
 SUBFACTIONS = {CHAPTERS.BASE: CHAPTERS, LEGIONS.BASE: LEGIONS}
 
 

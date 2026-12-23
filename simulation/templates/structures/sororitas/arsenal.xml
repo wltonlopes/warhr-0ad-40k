@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Santuário Imaculado (arsenal) -->
+<Entity parent="structures/rome/arsenal">
+  <Cost>
+    <BuildTime>60</BuildTime>
+    <Resources replace="">
+      <requisition>300</requisition>
+      <energy>150</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="27.0" depth="24.9"/>
+    <Height>16.1</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="25.0" depth="22.9"/>
+  </Obstruction>
+  <Health>
+    <Max>2600</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>sororitas</Civ>
+    <GenericName>Santuário Imaculado</GenericName>
+    <SpecificName>Adepta Sororitas</SpecificName>
+    <Tooltip>Santuário Imaculado (Nível 2): treina o Exorcist. Exigido pelo Nível 3; libera o Bombardeio Orbital.</Tooltip>
+    <Icon>structures/sororitas/sororitas_pristine_sanctuary.png</Icon>
+    <Classes datatype="tokens">DowTierBuilding DowArsenal</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      w40k_ig_artillery_batteries
+      w40k_ig_rocket_artillery
+      w40k_ig_indirect_fire
+      w40k_ig_he_shells
+      w40k_ig_trenches
+      w40k_ig_obstacles
+      w40k_ig_bunkers
+      w40k_ig_reinforced_fortifications
+      w40k_ig_anti_air
+      w40k_ig_artillery_doctrine
+    </Technologies>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/sororitas/vehicle_basilisk
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>20</Bonus>
+  </Population>
+  <AirSupportProvider>
+    <orbital_laser>
+      <Cooldown>240</Cooldown>
+      <Template>special/orbital_laser</Template>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Name>Bombardeio Orbital</Name>
+      <Tooltip>Uma nave da frota imperial dispara sua lança contra o ponto escolhido.</Tooltip>
+    </orbital_laser>
+  </AirSupportProvider>
+  <StatusBars>
+    <HeightOffset>19.1</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/sororitas/arsenal.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_5x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

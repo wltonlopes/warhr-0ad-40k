@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/jet/sword.xml, malha marines_seraphim_t): não edite à mão. -->
+<variant name="flying">
+  <animations>
+    <animation file="biped/rt/marines_seraphim_t/w40k/hover_sword.dae" name="Idle" id="idle1" speed="30" />
+    <animation file="biped/rt/marines_seraphim_t/w40k/hover_sword.dae" name="Walk" id="walk2" speed="30" />
+    <animation file="biped/rt/marines_seraphim_t/w40k/hover_sword.dae" name="Run" id="run3" speed="30" />
+  </animations>
+</variant>
