@@ -35,10 +35,16 @@ import mesh_ao  # noqa: E402
 
 MOD = TS.MOD
 # Triângulos da malha baixa e lado da textura de cor por prédio.
+# Um terceiro campo "direct" decima a própria malha alta (fechada e sem faces
+# repetidas, como as do triverse) em vez do remesh: as quinas ficam retas.
 TARGET = {
-	"ecclesiarchal_chapel": (4500, 2048), "sororitas_convent": (4500, 2048), "manufactorum": (4000, 2048),
-	"living_saint_shrine": (4000, 2048), "pristine_sanctuary": (4000, 2048), "holy_reliquary": (3000, 2048),
-	"sacred_plasma_generator": (3000, 1024), "thermo_plasma_shrine": (3000, 1024), "sororitas_listening_post": (2000, 1024),
+	# Sororitas, prédios novos de 2026-12-23 (um GLB cada, 50 mil triângulos):
+	# paredes e colunas planas juntadas, o resto decimado; até 25 mil.
+	"ecclesiarchal_chapel": (16000, 2048, "direct"), "sororitas_convent": (16000, 2048, "direct"),
+	"manufactorum": (14000, 2048, "direct"), "living_saint_shrine": (15000, 2048, "direct"),
+	"pristine_sanctuary": (15000, 2048, "direct"), "holy_reliquary": (12000, 2048, "direct"),
+	"sacred_plasma_generator": (9000, 2048, "direct"), "thermo_plasma_shrine": (9000, 2048, "direct"),
+	"sororitas_listening_post": (7000, 2048, "direct"),
 	"sororitas_turret": (1500, 1024), "sororitas_turret_gun": (1000, 512),
 	# Necrons (peças de becron_structures.glb e necron_strutures01.glb)
 	"dormant_monolith": (4500, 2048), "greater_summoning_core": (4500, 2048), "forbidden_archive": (4000, 2048),
@@ -106,6 +112,40 @@ def make_low(high, target, size):
 	TS.clean_mesh(low)
 	tris = sum(len(p.vertices) - 2 for p in low.data.polygons)
 	log("remesh profundidade %d: %d -> %d triângulos" % (depth, mid, tris))
+	low.data.use_auto_smooth = True
+	low.data.auto_smooth_angle = math.radians(35)
+	for p in low.data.polygons:
+		p.use_smooth = True
+	return low
+
+
+def make_low_direct(high, target):
+	"""Malha baixa da própria alta: faces quase planas (paredes, colunas, telhados)
+	juntadas numa só, depois decimação por colapso até target triângulos."""
+	low = high.copy()
+	low.data = high.data.copy()
+	bpy.context.scene.collection.objects.link(low)
+	for layer in list(low.data.uv_layers):
+		low.data.uv_layers.remove(layer)
+	low.data.materials.clear()
+	bpy.context.view_layer.objects.active = low
+	start = sum(len(p.vertices) - 2 for p in low.data.polygons)
+	pl = low.modifiers.new("planar", "DECIMATE")
+	pl.decimate_type = "DISSOLVE"
+	pl.angle_limit = math.radians(2.0)
+	pl.use_dissolve_boundaries = False
+	bpy.ops.object.modifier_apply(modifier=pl.name)
+	tri = low.modifiers.new("tri", "TRIANGULATE")
+	bpy.ops.object.modifier_apply(modifier=tri.name)
+	mid = sum(len(p.vertices) - 2 for p in low.data.polygons)
+	if mid > target:
+		dec = low.modifiers.new("decimate", "DECIMATE")
+		dec.ratio = target / mid
+		dec.use_collapse_triangulate = True
+		bpy.ops.object.modifier_apply(modifier=dec.name)
+	TS.clean_mesh(low)
+	tris = sum(len(p.vertices) - 2 for p in low.data.polygons)
+	log("planas juntadas e decimação: %d -> %d -> %d triângulos" % (start, mid, tris))
 	low.data.use_auto_smooth = True
 	low.data.auto_smooth_angle = math.radians(35)
 	for p in low.data.polygons:
@@ -232,10 +272,10 @@ def build(name, folder, part=None):
 		mount = TS.split_gun(high, TS.GUNS[name], part)
 		if part == "gun":
 			out += "_gun"
-	target, side = TARGET[out]
+	target, side, *mode = TARGET[out]
 	import glob
 	tex_img = bpy.data.images.load(glob.glob(os.path.join(folder, "*basecolor*"))[0])
-	low = make_low(high, target, size)
+	low = make_low_direct(high, target) if mode == ["direct"] else make_low(high, target, size)
 	TS.fix_inside_out(low)
 	unwrap(low)
 	skins = os.path.join(MOD, "art/textures/skins")

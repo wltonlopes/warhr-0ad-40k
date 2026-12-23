@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="20.0" depth="16.0"/>
-    <Height>9.6</Height>
+    <Square width="20.0" depth="18.7"/>
+    <Height>16.9</Height>
   </Footprint>
   <Obstruction>
-    <Static width="18.0" depth="14.0"/>
+    <Static width="18.0" depth="16.7"/>
   </Obstruction>
   <Health>
     <Max>1600</Max>
@@ -46,7 +46,7 @@
     <Interval>1000</Interval>
   </ResourceTrickle>
   <StatusBars>
-    <HeightOffset>12.6</HeightOffset>
+    <HeightOffset>19.9</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/sororitas/thermo.xml</Actor>

@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="29.0" depth="19.5"/>
-    <Height>21.5</Height>
+    <Square width="29.0" depth="19.8"/>
+    <Height>24.3</Height>
   </Footprint>
   <Obstruction>
-    <Static width="27.0" depth="17.5"/>
+    <Static width="27.0" depth="17.8"/>
   </Obstruction>
   <Health>
     <Max>2800</Max>
@@ -56,7 +56,7 @@
     <Bonus>10</Bonus>
   </Population>
   <StatusBars>
-    <HeightOffset>24.5</HeightOffset>
+    <HeightOffset>27.3</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/sororitas/stable.xml</Actor>

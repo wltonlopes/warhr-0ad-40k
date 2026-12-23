@@ -60,10 +60,22 @@ KITS = {
 	# Adepta Sororitas (2026-12-22): prédios das pranchas adeptas_01..03.png
 	# (church.glb, gothic_cathedral.glb, sci_fi_religious_buildings.glb), que
 	# seguem para tools/models/tripo_structures.py. ecclesia_nave, saint_chapel
-	# e relic_forge são variantes que sobram (cenário).
-	"church.glb": ["living_saint_shrine", "manufactorum", "ecclesia_nave", "sacred_plasma_generator", "ecclesiarchal_chapel"],
-	"gothic_cathedral.glb": ["pristine_sanctuary", "sororitas_convent", "thermo_plasma_shrine"],
-	"sci_fi_religious_buildings.glb": ["sororitas_turret", "holy_reliquary", "saint_chapel", "relic_forge", "sororitas_listening_post"],
+	# e relic_forge são variantes que sobram (cenário). As peças com "old_" foram
+	# trocadas pelos prédios de um GLB cada (abaixo) e não são mais gravadas.
+	"church.glb": ["old_living_saint_shrine", "old_manufactorum", "ecclesia_nave", "old_sacred_plasma_generator", "old_ecclesiarchal_chapel"],
+	"gothic_cathedral.glb": ["old_pristine_sanctuary", "old_sororitas_convent", "old_thermo_plasma_shrine"],
+	"sci_fi_religious_buildings.glb": ["sororitas_turret", "old_holy_reliquary", "saint_chapel", "relic_forge", "old_sororitas_listening_post"],
+	# Prédios novos das Sororitas (2026-12-23, um por GLB, 50 mil triângulos e
+	# textura 2048): malha baixa e bake por tools/models/lowpoly_bake.py.
+	"sororitas_chapel.glb": ["ecclesiarchal_chapel"],
+	"sororitas_convent.glb": ["sororitas_convent"],
+	"manufacurum.glb": ["manufactorum"],
+	"sororitas_plasma_reator.glb": ["sacred_plasma_generator"],
+	"thermal_plasma_reator.glb": ["thermo_plasma_shrine"],
+	"holy_relicary.glb": ["holy_reliquary"],
+	"pristine_santuary.glb": ["pristine_sanctuary"],
+	"shirine_saint_living.glb": ["living_saint_shrine"],
+	"sororitas_listerning_post.glb": ["sororitas_listening_post"],
 	# Lote de 2026-12-23 (uma peça por GLB; bípedes pelo rig_infantry.py,
 	# veículos pelo rig_creature.py; o AO da malha inteira entra na cor por
 	# tools/models/kit_ao.py antes do rig).
@@ -105,7 +117,11 @@ TEX_OF = {"becron_structures.glb": 2048, "necron_strutures01.glb": 2048, "seeker
 	"living_saint.glb": 2048, "sororitas_canoneles.glb": 2048, "sororitas_missionary.glb": 2048, "tech_marine.glb": 2048,
 	"penitent_engenari.glb": 2048, "imolador.glb": 2048, "sororitas_exosit.glb": 2048,
 	"raider.glb": 2048, "tau_av104.glb": 2048, "tau_heavy_starship.glb": 2048,
-	"sororita_weapons.glb": 2048, "sororitas_lanca.glb": 2048, "steampunk_weapons.glb": 2048}
+	"sororita_weapons.glb": 2048, "sororitas_lanca.glb": 2048, "steampunk_weapons.glb": 2048,
+	# Prédios novos das Sororitas: a textura inteira, fonte do bake.
+	"sororitas_chapel.glb": 2048, "sororitas_convent.glb": 2048, "manufacurum.glb": 2048,
+	"sororitas_plasma_reator.glb": 2048, "thermal_plasma_reator.glb": 2048, "holy_relicary.glb": 2048,
+	"pristine_santuary.glb": 2048, "shirine_saint_living.glb": 2048, "sororitas_listerning_post.glb": 2048}
 
 COMPONENT = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
 WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
@@ -196,6 +212,8 @@ def split(pos, uv, tris, img, out, names, gap=GAP, tex=TEX):
 	side = min(tex, max(img.size))
 	tex = img.resize((side, side), Image.LANCZOS)
 	for name, band in zip(names, bands):
+		if name.startswith("old_"):
+			continue
 		face = np.isin(label, band[2])[tris[:, 0]]
 		t = tris[face]
 		used = np.unique(t)

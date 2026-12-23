@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="35.0" depth="23.3"/>
-    <Height>31.3</Height>
+    <Square width="35.0" depth="29.8"/>
+    <Height>33.9</Height>
   </Footprint>
   <Obstruction>
-    <Static width="33.0" depth="21.3"/>
+    <Static width="33.0" depth="27.8"/>
   </Obstruction>
   <Health>
     <Max>5000</Max>
@@ -66,7 +66,7 @@
     <Bonus>40</Bonus>
   </Population>
   <StatusBars>
-    <HeightOffset>34.3</HeightOffset>
+    <HeightOffset>36.9</HeightOffset>
   </StatusBars>
   <Detector>
     <Range>60</Range>

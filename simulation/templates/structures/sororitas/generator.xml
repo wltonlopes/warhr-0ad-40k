@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="16.9" depth="15.5"/>
-    <Height>13.9</Height>
+    <Square width="17.0" depth="14.5"/>
+    <Height>15.3</Height>
   </Footprint>
   <Obstruction>
-    <Static width="14.9" depth="13.5"/>
+    <Static width="15.0" depth="12.5"/>
   </Obstruction>
   <Health>
     <Max>900</Max>
@@ -44,7 +44,7 @@
     <Interval>1000</Interval>
   </ResourceTrickle>
   <StatusBars>
-    <HeightOffset>16.9</HeightOffset>
+    <HeightOffset>18.3</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/sororitas/generator.xml</Actor>

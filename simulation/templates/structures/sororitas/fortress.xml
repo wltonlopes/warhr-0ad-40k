@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="27.0" depth="19.1"/>
-    <Height>24.4</Height>
+    <Square width="27.0" depth="21.2"/>
+    <Height>26.0</Height>
   </Footprint>
   <Obstruction>
-    <Static width="25.0" depth="17.1"/>
+    <Static width="25.0" depth="19.2"/>
   </Obstruction>
   <Health>
     <Max>6000</Max>
@@ -92,7 +92,7 @@
     <Bonus>30</Bonus>
   </Population>
   <StatusBars>
-    <HeightOffset>27.4</HeightOffset>
+    <HeightOffset>29.0</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/sororitas/fortress.xml</Actor>

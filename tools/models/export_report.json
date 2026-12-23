@@ -3628,140 +3628,140 @@
 		"ao": "structural/sororitas/ao/ecclesiarchal_chapel.png",
 		"baked": true,
 		"max": [
-			16.994,
-			11.115,
-			30.811
+			17.003,
+			14.413,
+			33.512
 		],
 		"mesh": "structural/sororitas/ecclesiarchal_chapel.dae",
 		"min": [
-			-16.982,
-			-11.152,
-			-0.441
+			-16.978,
+			-14.422,
+			-0.415
 		],
 		"norm": "structural/sororitas/ecclesiarchal_chapel_norm.png",
 		"spec": "structural/sororitas/ecclesiarchal_chapel_spec.png",
 		"texture": "structural/sororitas/ecclesiarchal_chapel.png",
-		"tris": 4492,
+		"tris": 15998,
 		"tris_original": 12000
 	},
 	"sororitas_holy_reliquary": {
 		"ao": "structural/sororitas/ao/holy_reliquary.png",
 		"baked": true,
 		"max": [
-			10.993,
-			8.749,
-			17.241
+			10.987,
+			10.587,
+			23.243
 		],
 		"mesh": "structural/sororitas/holy_reliquary.dae",
 		"min": [
-			-10.989,
-			-8.73,
-			-0.298
+			-10.993,
+			-10.645,
+			-0.299
 		],
 		"norm": "structural/sororitas/holy_reliquary_norm.png",
 		"spec": "structural/sororitas/holy_reliquary_spec.png",
 		"texture": "structural/sororitas/holy_reliquary.png",
-		"tris": 2899,
+		"tris": 12000,
 		"tris_original": 11999
 	},
 	"sororitas_living_saint_shrine": {
 		"ao": "structural/sororitas/ao/living_saint_shrine.png",
 		"baked": true,
 		"max": [
-			13.004,
-			9.072,
-			23.972
+			12.993,
+			10.113,
+			25.608
 		],
 		"mesh": "structural/sororitas/living_saint_shrine.dae",
 		"min": [
-			-12.999,
-			-9.075,
-			-0.396
+			-12.997,
+			-10.122,
+			-0.393
 		],
 		"norm": "structural/sororitas/living_saint_shrine_norm.png",
 		"spec": "structural/sororitas/living_saint_shrine_spec.png",
 		"texture": "structural/sororitas/living_saint_shrine.png",
-		"tris": 3965,
+		"tris": 15000,
 		"tris_original": 12000
 	},
 	"sororitas_manufactorum": {
 		"ao": "structural/sororitas/ao/manufactorum.png",
 		"baked": true,
 		"max": [
-			13.991,
-			9.275,
-			21.089
+			13.996,
+			9.389,
+			23.952
 		],
 		"mesh": "structural/sororitas/manufactorum.dae",
 		"min": [
-			-14.003,
-			-9.273,
-			-0.441
+			-14.0,
+			-9.363,
+			-0.395
 		],
 		"norm": "structural/sororitas/manufactorum_norm.png",
 		"spec": "structural/sororitas/manufactorum_spec.png",
 		"texture": "structural/sororitas/manufactorum.png",
-		"tris": 3996,
+		"tris": 14002,
 		"tris_original": 12000
 	},
 	"sororitas_pristine_sanctuary": {
 		"ao": "structural/sororitas/ao/pristine_sanctuary.png",
 		"baked": true,
 		"max": [
-			12.972,
-			12.002,
-			15.467
+			12.966,
+			12.887,
+			27.335
 		],
 		"mesh": "structural/sororitas/pristine_sanctuary.dae",
 		"min": [
-			-12.923,
-			-12.024,
-			-0.405
+			-12.95,
+			-12.87,
+			-0.403
 		],
 		"norm": "structural/sororitas/pristine_sanctuary_norm.png",
 		"spec": "structural/sororitas/pristine_sanctuary_spec.png",
 		"texture": "structural/sororitas/pristine_sanctuary.png",
-		"tris": 3722,
+		"tris": 14998,
 		"tris_original": 12000
 	},
 	"sororitas_sacred_plasma_generator": {
 		"ao": "structural/sororitas/ao/sacred_plasma_generator.png",
 		"baked": true,
 		"max": [
-			7.964,
-			7.239,
-			13.641
+			7.984,
+			6.758,
+			15.049
 		],
 		"mesh": "structural/sororitas/sacred_plasma_generator.dae",
 		"min": [
-			-7.982,
-			-7.237,
-			-0.301
+			-7.977,
+			-6.754,
+			-0.292
 		],
 		"norm": "structural/sororitas/sacred_plasma_generator_norm.png",
 		"spec": "structural/sororitas/sacred_plasma_generator_spec.png",
 		"texture": "structural/sororitas/sacred_plasma_generator.png",
-		"tris": 2992,
+		"tris": 9000,
 		"tris_original": 12000
 	},
 	"sororitas_sororitas_convent": {
 		"ao": "structural/sororitas/ao/sororitas_convent.png",
 		"baked": true,
 		"max": [
-			15.985,
-			14.469,
-			18.087
+			15.983,
+			15.31,
+			29.073
 		],
 		"mesh": "structural/sororitas/sororitas_convent.dae",
 		"min": [
-			-15.983,
-			-14.5,
-			-0.399
+			-15.973,
+			-15.292,
+			-0.397
 		],
 		"norm": "structural/sororitas/sororitas_convent_norm.png",
 		"spec": "structural/sororitas/sororitas_convent_spec.png",
 		"texture": "structural/sororitas/sororitas_convent.png",
-		"tris": 4343,
+		"tris": 15999,
 		"tris_original": 12000
 	},
 	"sororitas_sororitas_listening_post": {
@@ -3769,19 +3769,19 @@
 		"baked": true,
 		"max": [
 			5.005,
-			4.517,
-			9.598
+			4.548,
+			9.75
 		],
 		"mesh": "structural/sororitas/sororitas_listening_post.dae",
 		"min": [
-			-5.028,
-			-4.513,
-			-0.187
+			-4.977,
+			-4.579,
+			-0.202
 		],
 		"norm": "structural/sororitas/sororitas_listening_post_norm.png",
 		"spec": "structural/sororitas/sororitas_listening_post_spec.png",
 		"texture": "structural/sororitas/sororitas_listening_post.png",
-		"tris": 1998,
+		"tris": 7000,
 		"tris_original": 11999
 	},
 	"sororitas_sororitas_turret": {
@@ -3833,20 +3833,20 @@
 		"ao": "structural/sororitas/ao/thermo_plasma_shrine.png",
 		"baked": true,
 		"max": [
-			9.487,
-			7.497,
-			9.338
+			9.504,
+			8.86,
+			16.591
 		],
 		"mesh": "structural/sororitas/thermo_plasma_shrine.dae",
 		"min": [
-			-9.509,
-			-7.461,
-			-0.299
+			-9.484,
+			-8.851,
+			-0.298
 		],
 		"norm": "structural/sororitas/thermo_plasma_shrine_norm.png",
 		"spec": "structural/sororitas/thermo_plasma_shrine_spec.png",
 		"texture": "structural/sororitas/thermo_plasma_shrine.png",
-		"tris": 2985,
+		"tris": 9000,
 		"tris_original": 12000
 	},
 	"splinter_rifle": {
