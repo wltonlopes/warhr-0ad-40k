@@ -61,6 +61,12 @@
 				"Max": 8
 			},
 			{
+				"Template": "units/imperial/squad_scions",
+				"Category": "infantry",
+				"Cost": 180,
+				"Max": 8
+			},
+			{
 				"Template": "units/imperial/sentinel",
 				"Category": "armor",
 				"Cost": 173,

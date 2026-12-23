@@ -3,7 +3,9 @@
 tools/models/legion_kits.py com o AO da malha inteira na cor por
 tools/models/kit_ao.py; retratos de tools/models/render_icons.py):
 
-  Guarda Imperial  Ratlings: atiradores de elite meio-homens com o fuzil de
+  Guarda Imperial  Scions do Militarum Tempestus (rig_infantry.py ig_scion_t):
+                   a elite aerotransportada, só pela Valkyrie do Lord General.
+                   Ratlings: atiradores de elite meio-homens com o fuzil de
                    precisão steampunk (rig_infantry.py ig_ratling_t; arma de
                    tools/fps/rig/tripo_weapons.py --sheet=steampunk).
   T'au             Riptide XV104 (rig_creature.py tau_riptide): o traje
@@ -30,6 +32,8 @@ def setup(module):
 ACTOR_TEXT = {
 	"units/imperial/ratling.xml": LU._biped("ig_ratling_t", "assault_rifle", [("tripo_ratling_sniper_rifle", "weapon_R")],
 		"Ratling: o fuzil de precisão steampunk", True, skel="skeletal/imperial/"),
+	"units/imperial/scion.xml": LU._biped("ig_scion_t", "assault_rifle", [("tripo_imperial_lasgun", "weapon_R")],
+		"Scion do Militarum Tempestus: o fuzil infernal", True, skel="skeletal/imperial/"),
 	"units/tau/riptide.xml": LU._creature("tau_riptide", "Riptide XV104: canhão de íons pesado e escudo", walk_speed=8, run_speed=11,
 		melee=False, shoot="shoot", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/tau/"),
 	"units/tau/tiger_shark.xml": LU._creature("tau_tiger_shark", "Tiger Shark: bombardeiro pesado dos T'au", walk_speed=20, run_speed=26,
@@ -47,6 +51,14 @@ def apply(FACTIONS):
 	ig["squads"]["squad_ratlings"] = S("Atiradores Ratlings", "Atiradores de elite com fuzis de precisão: muito alcance, pouca vida. Cresce até cinco.",
 		[("ratling", 5)], 3, (220, 60), (40, 12), tier=2, profile="skirmisher", time=30)
 	ig["tooltips"]["barracks"] = ig["tooltips"]["barracks"].rstrip(".") + "; no Nível 2, também os Atiradores Ratlings."
+	# Scions do Militarum Tempestus: nenhum prédio treina; só descem de
+	# paraquedas da Valkyrie do Lord General ("Chamar Reforços",
+	# tools/dow/mechanics.py LORD_GENERAL_VOX).
+	ig["units"]["scion"] = U("Scion do Tempestus", "units/imperial/scion.xml", "units/imperial/ig_scion_t.png", 360, H.A_MED, 11.0,
+		R("Fuzil infernal", 75, 1000, ammo="las_heavy", snd="lasgun", Pierce=20), M("Faca de combate", 900, Hack=12),
+		desc="Tropa de choque do Militarum Tempestus: carapaça completa, fuzil infernal e salto de paraquedas da Valkyrie no meio da linha inimiga.")
+	ig["squads"]["squad_scions"] = S("Scions do Tempestus", "A elite aerotransportada da Guarda: desce de paraquedas da Valkyrie, nunca de um quartel. Cresce até seis.",
+		[("scion", 6)], 5, (360, 120), (60, 16), at="airdrop", tier=2, profile="assault", time=30)
 	tau = FACTIONS["tau"]
 	tau["units"]["riptide"] = U("Riptide XV104", "units/tau/riptide.xml", "units/tau/tau_riptide.png", 3600, H.A_HEAVY, 9.0,
 		R("Canhão de íons pesado", 70, 1800, ammo="pulse_heavy", snd="rail", splash=(5, {"Pierce": 20}), vs=H.AT, Pierce=55, Fire=20),

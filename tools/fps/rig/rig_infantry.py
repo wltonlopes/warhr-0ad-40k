@@ -334,6 +334,9 @@ INFANTRY["de_mandrake_t"] = _kit("de_mandrake", "dark_eldar", 1.15, 0.97, split_
 # Ratling (Guarda Imperial): o atirador de elite meio-homem, ~0,65 do guarda
 # (o esqueleto encolhe junto, como o do Garoto Ork).
 INFANTRY["ig_ratling_t"] = _kit("ig_ratling", "imperial", 0.65, 1.0, anim_scale=0.65)
+# Scion do Militarum Tempestus (tempestus_scioun.glb): carapaça e capacete
+# fechado, a infantaria de elite que desce de paraquedas da Valkyrie.
+INFANTRY["ig_scion_t"] = _kit("ig_scion", "imperial", 1.0, 0.95, tris=6000)
 # Tecnomarine (Fuzileiros): servo-braços acima dos ombros (inteiros com o peito).
 INFANTRY["sm_techmarine_t"] = _kit("sm_techmarine", "marines", 1.5, 0.8, tris=7000, rigid=[((0.0, 0.0, 0.8), (1.0, 1.0, 1.0), "chest")])
 # Adeptus Mechanicus (scifi_robed_figure.glb): Skitarii (armadura magra,

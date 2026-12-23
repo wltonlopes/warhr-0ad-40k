@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Reforço de esquadrão: Scion do Tempestus (comprado com o esquadrão selecionado). -->
+<Entity parent="dow_member|units/imperial/scion">
+  <Cost>
+    <Population>0</Population>
+    <BuildTime>8</BuildTime>
+    <Resources replace="">
+      <requisition>60</requisition>
+      <energy>16</energy>
+    </Resources>
+  </Cost>
+  <Identity>
+    <GenericName>Scion do Tempestus</GenericName>
+    <Tooltip>Reforço: mais um soldado para o esquadrão selecionado.</Tooltip>
+    <SelectionGroupName>units/imperial/squad_scions</SelectionGroupName>
+  </Identity>
+</Entity>

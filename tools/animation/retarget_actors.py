@@ -445,7 +445,8 @@ def target_name(mesh, rel):
 # no lugar da captura genérica; actors relativos a art/actors.
 GUARD_SALUTE = ("units/w40k/imperial/guardsman.xml", "units/w40k/imperial/grenadier.xml",
 	"units/w40k/imperial/cadian.xml", "units/w40k/imperial/kasrkin.xml", "units/w40k/imperial/ogryn.xml",
-	"units/w40k/imperial/commissar.xml", "units/imperial/ratling.xml", "units/imperial/lord_general.xml")
+	"units/w40k/imperial/commissar.xml", "units/imperial/ratling.xml", "units/imperial/lord_general.xml",
+	"units/imperial/scion.xml")
 CAPTURE = "biped/attack_capture.xml"
 
 

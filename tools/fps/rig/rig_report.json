@@ -783,6 +783,22 @@
 		"tris": 5000,
 		"tris_original": 50000
 	},
+	"ig_scion_t": {
+		"max": [
+			1.85,
+			0.573,
+			4.052
+		],
+		"mesh": "skeletal/imperial/ig_scion_t.dae",
+		"min": [
+			-1.85,
+			-0.455,
+			0.0
+		],
+		"texture": "skeletal/imperial/ig_scion_t.png",
+		"tris": 6000,
+		"tris_original": 50000
+	},
 	"imperial_cadian_f": {
 		"max": [
 			1.996,

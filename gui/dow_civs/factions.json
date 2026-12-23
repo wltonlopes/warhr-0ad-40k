@@ -27,7 +27,8 @@
 			"Cavaleiros da Morte de Krieg",
 			"Kasrkin",
 			"Ogryns",
-			"Atiradores Ratlings"
+			"Atiradores Ratlings",
+			"Scions do Tempestus"
 		],
 		"roster": [
 			{
@@ -58,6 +59,11 @@
 			{
 				"name": "Atiradores Ratlings",
 				"icon": "units/imperial/ig_ratling_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Scions do Tempestus",
+				"icon": "units/imperial/ig_scion_t.png",
 				"kind": "Esquadrão"
 			},
 			{

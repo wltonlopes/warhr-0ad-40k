@@ -423,6 +423,10 @@ def gen_units(civ, f):
 				else "Reforço: mais um soldado para o esquadrão selecionado." + (" Arma especial." if m in special else ""), base, name))
 		# hq e barracks como antes; outro prédio (cavalaria no Comando
 		# Mecanizado) treina o esquadrão ele mesmo
+		# at="airdrop": nenhum prédio treina (só chega de paraquedas, pelo
+		# poder "Chamar Reforços": os Scions da Guarda)
+		if s["at"] == "airdrop":
+			continue
 		trains.setdefault(s["at"] if s["at"] not in ("hq",) else "hq", []).append(base + name)
 		if s["at"] == "hq" and not s.get("hq_only"):
 			trains["barracks"].append(base + name)

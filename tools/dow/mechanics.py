@@ -15,6 +15,7 @@ Chamado por gen_dow.main() depois que todos os templates foram escritos:
 """
 import json
 import os
+import re
 
 import abilities as AB
 import creep as CREEP
@@ -154,11 +155,11 @@ LORD_GENERAL_VOX = """  <AirSupportProvider>
       <Cooldown>150</Cooldown>
       <Template>special/imperial/valkyrie_reinforce</Template>
       <Mission>vehicle_airdrop</Mission>
-      <Battalion datatype="tokens">units/imperial/squad_guardsmen units/imperial/squad_kasrkin</Battalion>
+      <Battalion datatype="tokens">units/imperial/squad_guardsmen units/imperial/squad_kasrkin units/imperial/squad_scions</Battalion>
       <RequiredTechnology>w40k_ig_vox</RequiredTechnology>
       <Icon>special/imperial_valkyrie.png</Icon>
       <Name>Chamar Reforços</Name>
-      <Tooltip>O Operador Vox do Lord General chama uma Valkyrie: ela vem da direção do general, passa baixa sobre o ponto escolhido e solta um esquadrão de paraquedas. Defesa aérea inimiga pode abatê-la antes da entrega. Precisa da pesquisa Sistemas Vox (Operador Vox).</Tooltip>
+      <Tooltip>O Operador Vox do Lord General chama uma Valkyrie: ela vem da direção do general, passa baixa sobre o ponto escolhido e solta um esquadrão de paraquedas (Guardas, Kasrkin ou os Scions do Tempestus, que só chegam assim). Defesa aérea inimiga pode abatê-la antes da entrega. Precisa da pesquisa Sistemas Vox (Operador Vox).</Tooltip>
     </special_1>
   </AirSupportProvider>
 """
@@ -467,6 +468,9 @@ def apply(write):
 				continue
 			# Reforços da Valkyrie: os esquadrões da própria civ.
 			blocks = [b.replace("units/%s/squad_" % fam, "units/%s/squad_" % civ) for b in blocks]
+			# e só os que a civ tem (a Vraks não herda os Scions)
+			blocks = [re.sub(r" ?units/%s/squad_\w+" % civ, lambda m: m.group(0) if os.path.exists(os.path.join(
+				MOD, "simulation/templates", m.group(0).strip() + ".xml")) else "", b).replace("> ", ">") for b in blocks]
 			write(rel, inject(open(path, encoding="utf-8").read(), blocks))
 			count += 1
 		role = STRUCT.get(fam)

@@ -109,7 +109,7 @@
       <RequiredTechnology>w40k_ig_vox</RequiredTechnology>
       <Icon>special/imperial_valkyrie.png</Icon>
       <Name>Chamar Reforços</Name>
-      <Tooltip>O Operador Vox do Lord General chama uma Valkyrie: ela vem da direção do general, passa baixa sobre o ponto escolhido e solta um esquadrão de paraquedas. Defesa aérea inimiga pode abatê-la antes da entrega. Precisa da pesquisa Sistemas Vox (Operador Vox).</Tooltip>
+      <Tooltip>O Operador Vox do Lord General chama uma Valkyrie: ela vem da direção do general, passa baixa sobre o ponto escolhido e solta um esquadrão de paraquedas (Guardas, Kasrkin ou os Scions do Tempestus, que só chegam assim). Defesa aérea inimiga pode abatê-la antes da entrega. Precisa da pesquisa Sistemas Vox (Operador Vox).</Tooltip>
     </special_1>
   </AirSupportProvider>
   <Veterancy>
