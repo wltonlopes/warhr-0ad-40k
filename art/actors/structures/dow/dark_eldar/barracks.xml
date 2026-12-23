@@ -8,7 +8,7 @@
 			<mesh>structural/dark_eldar/dark_eldar_hall_of_blood.dae</mesh>
 			<textures>
 				<texture file="structural/dark_eldar/dark_eldar_hall_of_blood.png" name="baseTex"/>
-				<texture file="structural/dark_eldar/dark_eldar_hall_of_blood_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/dark_eldar/dark_eldar_hall_of_blood_spec.png" name="specTex"/>
 				<texture file="structural/dark_eldar/ao/dark_eldar_hall_of_blood.png" name="aoTex"/>
 			</textures>

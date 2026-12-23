@@ -686,14 +686,15 @@
 		],
 		"mesh": "structural/dark_eldar/dark_eldar_dark_foundry.dae",
 		"min": [
-			-15.0,
+			-14.881,
 			-8.123,
 			-0.4
 		],
-		"norm": "structural/dark_eldar/dark_eldar_dark_foundry_norm.png",
+		"norm": "structural/common/flat_norm.png",
+		"optimized": true,
 		"spec": "structural/dark_eldar/dark_eldar_dark_foundry_spec.png",
 		"texture": "structural/dark_eldar/dark_eldar_dark_foundry.png",
-		"tris": 5624,
+		"tris": 4938,
 		"tris_original": 5624
 	},
 	"dark_eldar_haemonculus_lab": {
@@ -710,10 +711,11 @@
 			-8.5,
 			-0.3
 		],
-		"norm": "structural/dark_eldar/dark_eldar_haemonculus_lab_norm.png",
+		"norm": "structural/common/flat_norm.png",
+		"optimized": true,
 		"spec": "structural/dark_eldar/dark_eldar_haemonculus_lab_spec.png",
 		"texture": "structural/dark_eldar/dark_eldar_haemonculus_lab.png",
-		"tris": 3168,
+		"tris": 2692,
 		"tris_original": 3168
 	},
 	"dark_eldar_hall_of_blood": {
@@ -730,10 +732,11 @@
 			-9.85,
 			-0.4
 		],
-		"norm": "structural/dark_eldar/dark_eldar_hall_of_blood_norm.png",
+		"norm": "structural/common/flat_norm.png",
+		"optimized": true,
 		"spec": "structural/dark_eldar/dark_eldar_hall_of_blood_spec.png",
 		"texture": "structural/dark_eldar/dark_eldar_hall_of_blood.png",
-		"tris": 3521,
+		"tris": 2856,
 		"tris_original": 3521
 	},
 	"dark_eldar_incubus": {
@@ -766,10 +769,11 @@
 			-12.879,
 			-0.4
 		],
-		"norm": "structural/dark_eldar/dark_eldar_kabal_fortress_norm.png",
+		"norm": "structural/common/flat_norm.png",
+		"optimized": true,
 		"spec": "structural/dark_eldar/dark_eldar_kabal_fortress_spec.png",
 		"texture": "structural/dark_eldar/dark_eldar_kabal_fortress.png",
-		"tris": 4844,
+		"tris": 4329,
 		"tris_original": 4844
 	},
 	"dark_eldar_plasma_generator": {
@@ -786,10 +790,11 @@
 			-7.1,
 			-0.3
 		],
-		"norm": "structural/dark_eldar/dark_eldar_plasma_generator_norm.png",
+		"norm": "structural/common/flat_norm.png",
+		"optimized": true,
 		"spec": "structural/dark_eldar/dark_eldar_plasma_generator_spec.png",
 		"texture": "structural/dark_eldar/dark_eldar_plasma_generator.png",
-		"tris": 3765,
+		"tris": 3531,
 		"tris_original": 3765
 	},
 	"dark_eldar_slave_chamber": {
@@ -806,10 +811,11 @@
 			-11.016,
 			-0.3
 		],
-		"norm": "structural/dark_eldar/dark_eldar_slave_chamber_norm.png",
+		"norm": "structural/common/flat_norm.png",
+		"optimized": true,
 		"spec": "structural/dark_eldar/dark_eldar_slave_chamber_spec.png",
 		"texture": "structural/dark_eldar/dark_eldar_slave_chamber.png",
-		"tris": 2392,
+		"tris": 2315,
 		"tris_original": 2392
 	},
 	"dark_eldar_soul_cage": {
@@ -826,10 +832,11 @@
 			-4.043,
 			-0.2
 		],
-		"norm": "structural/dark_eldar/dark_eldar_soul_cage_norm.png",
+		"norm": "structural/common/flat_norm.png",
+		"optimized": true,
 		"spec": "structural/dark_eldar/dark_eldar_soul_cage_spec.png",
 		"texture": "structural/dark_eldar/dark_eldar_soul_cage.png",
-		"tris": 1750,
+		"tris": 1535,
 		"tris_original": 1750
 	},
 	"dark_eldar_stable": {
@@ -863,10 +870,11 @@
 			-6.603,
 			-0.3
 		],
-		"norm": "structural/dark_eldar/dark_eldar_thermo_plasma_norm.png",
+		"norm": "structural/common/flat_norm.png",
+		"optimized": true,
 		"spec": "structural/dark_eldar/dark_eldar_thermo_plasma_spec.png",
 		"texture": "structural/dark_eldar/dark_eldar_thermo_plasma.png",
-		"tris": 4824,
+		"tris": 4325,
 		"tris_original": 4824
 	},
 	"dark_eldar_tower_of_loathing": {
@@ -883,10 +891,11 @@
 			-6.774,
 			-0.2
 		],
-		"norm": "structural/dark_eldar/dark_eldar_tower_of_loathing_norm.png",
+		"norm": "structural/common/flat_norm.png",
+		"optimized": true,
 		"spec": "structural/dark_eldar/dark_eldar_tower_of_loathing_spec.png",
 		"texture": "structural/dark_eldar/dark_eldar_tower_of_loathing.png",
-		"tris": 2659,
+		"tris": 2391,
 		"tris_original": 2659
 	},
 	"dark_eldar_warrior": {
@@ -935,10 +944,11 @@
 			-10.188,
 			-0.4
 		],
-		"norm": "structural/dark_eldar/dark_eldar_wych_arena_norm.png",
+		"norm": "structural/common/flat_norm.png",
+		"optimized": true,
 		"spec": "structural/dark_eldar/dark_eldar_wych_arena_spec.png",
 		"texture": "structural/dark_eldar/dark_eldar_wych_arena.png",
-		"tris": 3793,
+		"tris": 3371,
 		"tris_original": 3793
 	},
 	"dark_eldar_yvraine": {
@@ -2280,10 +2290,11 @@
 			-11.025,
 			-0.4
 		],
-		"norm": "structural/imperial/field_command_norm.png",
+		"norm": "structural/common/flat_norm.png",
+		"optimized": true,
 		"spec": "structural/imperial/field_command_spec.png",
 		"texture": "structural/imperial/field_command.png",
-		"tris": 8415,
+		"tris": 6648,
 		"tris_original": 8415
 	},
 	"imperial_field_gun": {
@@ -2332,10 +2343,11 @@
 			-4.447,
 			-0.2
 		],
-		"norm": "structural/imperial/heavy_botter_tower_norm.png",
+		"norm": "structural/common/flat_norm.png",
+		"optimized": true,
 		"spec": "structural/imperial/heavy_botter_tower_spec.png",
 		"texture": "structural/imperial/heavy_botter_tower.png",
-		"tris": 4250,
+		"tris": 3247,
 		"tris_original": 4250
 	},
 	"imperial_heavy_botter_tower_gun": {
@@ -2356,10 +2368,11 @@
 			-0.04,
 			2.771
 		],
-		"norm": "structural/imperial/heavy_botter_tower_norm.png",
+		"norm": "structural/common/flat_norm.png",
+		"optimized": true,
 		"spec": "structural/imperial/heavy_botter_tower_spec.png",
 		"texture": "structural/imperial/heavy_botter_tower.png",
-		"tris": 4413,
+		"tris": 3446,
 		"tris_original": 4413
 	},
 	"imperial_heavy_mech": {
@@ -2391,10 +2404,11 @@
 			-6.5,
 			-0.2
 		],
-		"norm": "structural/imperial/listerning_outpost_norm.png",
+		"norm": "structural/common/flat_norm.png",
+		"optimized": true,
 		"spec": "structural/imperial/listerning_outpost_spec.png",
 		"texture": "structural/imperial/listerning_outpost.png",
-		"tris": 8118,
+		"tris": 6482,
 		"tris_original": 8118
 	},
 	"imperial_mars_partner_command": {
@@ -2410,10 +2424,11 @@
 			-14.059,
 			-0.4
 		],
-		"norm": "structural/imperial/mars_partner_command_norm.png",
+		"norm": "structural/common/flat_norm.png",
+		"optimized": true,
 		"spec": "structural/imperial/mars_partner_command_spec.png",
 		"texture": "structural/imperial/mars_partner_command.png",
-		"tris": 8477,
+		"tris": 7631,
 		"tris_original": 8477
 	},
 	"imperial_mechanical_control": {
@@ -2429,10 +2444,11 @@
 			-15.0,
 			-0.4
 		],
-		"norm": "structural/imperial/mechanical_control_norm.png",
+		"norm": "structural/common/flat_norm.png",
+		"optimized": true,
 		"spec": "structural/imperial/mechanical_control_spec.png",
 		"texture": "structural/imperial/mechanical_control.png",
-		"tris": 8030,
+		"tris": 6176,
 		"tris_original": 8030
 	},
 	"imperial_military_barracks": {
@@ -2448,10 +2464,11 @@
 			-6.493,
 			-0.4
 		],
-		"norm": "structural/imperial/military_barracks_norm.png",
+		"norm": "structural/common/flat_norm.png",
+		"optimized": true,
 		"spec": "structural/imperial/military_barracks_spec.png",
 		"texture": "structural/imperial/military_barracks.png",
-		"tris": 8040,
+		"tris": 5079,
 		"tris_original": 8040
 	},
 	"imperial_reator_level_01": {
@@ -2467,10 +2484,11 @@
 			-5.339,
 			-0.3
 		],
-		"norm": "structural/imperial/reator_level_01_norm.png",
+		"norm": "structural/common/flat_norm.png",
+		"optimized": true,
 		"spec": "structural/imperial/reator_level_01_spec.png",
 		"texture": "structural/imperial/reator_level_01.png",
-		"tris": 8229,
+		"tris": 6231,
 		"tris_original": 8229
 	},
 	"imperial_stable": {
@@ -2503,10 +2521,11 @@
 			-9.896,
 			-0.3
 		],
-		"norm": "structural/imperial/tatical_control_norm.png",
+		"norm": "structural/common/flat_norm.png",
+		"optimized": true,
 		"spec": "structural/imperial/tatical_control_spec.png",
 		"texture": "structural/imperial/tatical_control.png",
-		"tris": 8369,
+		"tris": 5484,
 		"tris_original": 8369
 	},
 	"kantrael_lasgun": {

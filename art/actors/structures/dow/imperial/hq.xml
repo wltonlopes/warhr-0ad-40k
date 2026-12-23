@@ -8,7 +8,7 @@
 			<mesh>structural/imperial/field_command.dae</mesh>
 			<textures>
 				<texture file="structural/imperial/field_command.png" name="baseTex"/>
-				<texture file="structural/imperial/field_command_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/imperial/field_command_spec.png" name="specTex"/>
 				<texture file="structural/imperial/ao/field_command.png" name="aoTex"/>
 			</textures>

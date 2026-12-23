@@ -8,7 +8,7 @@
 			<mesh>structural/dark_eldar/dark_eldar_slave_chamber.dae</mesh>
 			<textures>
 				<texture file="structural/dark_eldar/dark_eldar_slave_chamber.png" name="baseTex"/>
-				<texture file="structural/dark_eldar/dark_eldar_slave_chamber_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/dark_eldar/dark_eldar_slave_chamber_spec.png" name="specTex"/>
 				<texture file="structural/dark_eldar/ao/dark_eldar_slave_chamber.png" name="aoTex"/>
 			</textures>

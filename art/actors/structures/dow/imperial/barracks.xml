@@ -8,7 +8,7 @@
 			<mesh>structural/imperial/military_barracks.dae</mesh>
 			<textures>
 				<texture file="structural/imperial/military_barracks.png" name="baseTex"/>
-				<texture file="structural/imperial/military_barracks_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/imperial/military_barracks_spec.png" name="specTex"/>
 				<texture file="structural/imperial/ao/military_barracks.png" name="aoTex"/>
 			</textures>
