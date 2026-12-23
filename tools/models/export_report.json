@@ -3641,7 +3641,7 @@
 		"norm": "structural/sororitas/ecclesiarchal_chapel_norm.png",
 		"spec": "structural/sororitas/ecclesiarchal_chapel_spec.png",
 		"texture": "structural/sororitas/ecclesiarchal_chapel.png",
-		"tris": 15998,
+		"tris": 16000,
 		"tris_original": 12000
 	},
 	"sororitas_holy_reliquary": {
@@ -3661,7 +3661,7 @@
 		"norm": "structural/sororitas/holy_reliquary_norm.png",
 		"spec": "structural/sororitas/holy_reliquary_spec.png",
 		"texture": "structural/sororitas/holy_reliquary.png",
-		"tris": 12000,
+		"tris": 11998,
 		"tris_original": 11999
 	},
 	"sororitas_living_saint_shrine": {
@@ -3681,7 +3681,7 @@
 		"norm": "structural/sororitas/living_saint_shrine_norm.png",
 		"spec": "structural/sororitas/living_saint_shrine_spec.png",
 		"texture": "structural/sororitas/living_saint_shrine.png",
-		"tris": 15000,
+		"tris": 14998,
 		"tris_original": 12000
 	},
 	"sororitas_manufactorum": {
@@ -3690,7 +3690,7 @@
 		"max": [
 			13.996,
 			9.389,
-			23.952
+			23.953
 		],
 		"mesh": "structural/sororitas/manufactorum.dae",
 		"min": [
@@ -3721,7 +3721,7 @@
 		"norm": "structural/sororitas/pristine_sanctuary_norm.png",
 		"spec": "structural/sororitas/pristine_sanctuary_spec.png",
 		"texture": "structural/sororitas/pristine_sanctuary.png",
-		"tris": 14998,
+		"tris": 15000,
 		"tris_original": 12000
 	},
 	"sororitas_sacred_plasma_generator": {
@@ -3741,7 +3741,7 @@
 		"norm": "structural/sororitas/sacred_plasma_generator_norm.png",
 		"spec": "structural/sororitas/sacred_plasma_generator_spec.png",
 		"texture": "structural/sororitas/sacred_plasma_generator.png",
-		"tris": 9000,
+		"tris": 8999,
 		"tris_original": 12000
 	},
 	"sororitas_sororitas_convent": {
@@ -3834,7 +3834,7 @@
 		"baked": true,
 		"max": [
 			9.504,
-			8.86,
+			8.861,
 			16.591
 		],
 		"mesh": "structural/sororitas/thermo_plasma_shrine.dae",

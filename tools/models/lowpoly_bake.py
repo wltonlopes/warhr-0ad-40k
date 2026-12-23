@@ -121,12 +121,15 @@ def make_low(high, target, size):
 
 def make_low_direct(high, target):
 	"""Malha baixa da própria alta: faces quase planas (paredes, colunas, telhados)
-	juntadas numa só, depois decimação por colapso até target triângulos."""
+	juntadas numa só, depois decimação por colapso até target triângulos. Fica com o
+	UV do modelo (o triverse não sobrepõe ilhas): a cor é a textura original, nítida,
+	em vez de um bake num UV novo picado em milhares de ilhas."""
 	low = high.copy()
 	low.data = high.data.copy()
 	bpy.context.scene.collection.objects.link(low)
-	for layer in list(low.data.uv_layers):
-		low.data.uv_layers.remove(layer)
+	# o UV original fica: a decimação o interpola e a textura do modelo serve direto
+	while len(low.data.uv_layers) > 1:
+		low.data.uv_layers.remove(low.data.uv_layers[-1])
 	low.data.materials.clear()
 	bpy.context.view_layer.objects.active = low
 	start = sum(len(p.vertices) - 2 for p in low.data.polygons)
@@ -134,6 +137,7 @@ def make_low_direct(high, target):
 	pl.decimate_type = "DISSOLVE"
 	pl.angle_limit = math.radians(2.0)
 	pl.use_dissolve_boundaries = False
+	pl.delimit = {"UV", "SEAM"}
 	bpy.ops.object.modifier_apply(modifier=pl.name)
 	tri = low.modifiers.new("tri", "TRIANGULATE")
 	bpy.ops.object.modifier_apply(modifier=tri.name)
@@ -275,24 +279,42 @@ def build(name, folder, part=None):
 	target, side, *mode = TARGET[out]
 	import glob
 	tex_img = bpy.data.images.load(glob.glob(os.path.join(folder, "*basecolor*"))[0])
-	low = make_low_direct(high, target) if mode == ["direct"] else make_low(high, target, size)
+	direct = mode == ["direct"]
+	low = make_low_direct(high, target) if direct else make_low(high, target, size)
 	TS.fix_inside_out(low)
-	unwrap(low)
+	if not direct:
+		unwrap(low)
 	skins = os.path.join(MOD, "art/textures/skins")
 	rel = "structural/%s/%s" % (civ, out)
-	# 1. cor
-	emission_material(high, tex_img, False)
-	color = bake(high, low, "color", side)
-	color.filepath_raw = os.path.join(skins, rel + ".png")
-	color.file_format = "PNG"
-	color.save()
-	# 2. relevo (geometria) e o detalhe da pintura por cima; especular da cor nova
+	# 1. cor: a textura do modelo (direct) ou assada da alta no UV novo
+	if direct:
+		tex_img.scale(side, side)
+		tex_img.filepath_raw = os.path.join(skins, rel + ".png")
+		tex_img.file_format = "PNG"
+		tex_img.save()
+		tex_img = bpy.data.images.load(os.path.join(skins, rel + ".png"))
+	else:
+		emission_material(high, tex_img, False)
+		color = bake(high, low, "color", side)
+		color.filepath_raw = os.path.join(skins, rel + ".png")
+		color.file_format = "PNG"
+		color.save()
+	# 2. relevo (geometria); especular da cor
 	geo = arr(bake(high, low, "normal", side, color=False))
 	detail = os.path.join(skins, rel + "_detail_tmp.png")
 	TS.NORM_SIZE = NORM_SIZE
 	TS.MAPS_SIZE = side
 	TS.surface_maps(os.path.join(skins, rel + ".png"), detail, os.path.join(skins, rel + "_spec.png"), TS.SPEC_GAIN.get(civ, 1.0))
-	combine_normals(geo, detail, os.path.join(skins, rel + "_norm.png"))
+	if direct:
+		# Só o relevo da geometria (o da pintura punha relevo em vitrais e
+		# estandartes lisos) e altura plana: o parallax do material não
+		# entorta a textura.
+		g = resize(geo, NORM_SIZE)
+		n = g[..., :3] * 2 - 1
+		n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-6)
+		TS.write_png(os.path.join(skins, rel + "_norm.png"), np.dstack((n * 0.5 + 0.5, np.ones(n.shape[:2]))))
+	else:
+		combine_normals(geo, detail, os.path.join(skins, rel + "_norm.png"))
 	os.remove(detail)
 	# 3. AO da malha alta
 	high_ao(high)
