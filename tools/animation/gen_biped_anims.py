@@ -477,6 +477,132 @@ def walker_main(promo):
 	open(path, "w", encoding="utf-8").write(text)
 
 
+# ----------------------------------------------------------------- robôs dos Mecânicos
+# O Palatir (Adeptus Mechanicus) segue o Knight Paladin dos Cavaleiros
+# Imperiais: canhão no braço direito e espada-serra no esquerdo. O tronco
+# gira para mirar (o braço não dobra: é o suporte da arma), o canhão de
+# plasma segura um instante carregando, e o disparo empurra o braço para trás
+# e para cima, o tronco recua e o quadril afunda nas pernas. O Kataphron, no
+# modelo, é um robô Kastelan do Legio Cybernetica: punhos com blasters de
+# fósforo nos dois braços. Ele firma o corpo e solta três jatos alternados,
+# direito, esquerdo, direito. O resto (parado, andar, corpo a corpo) segue o
+# estilo brute (gen_civs.py).
+def straight_hand(p, side):
+	"""Mão e dedos no prolongamento do antebraço: nos robôs a arma (ou o
+	punho) é parte da malha do braço, feita em pose T; o pulso e os dedos das
+	animações-base (a lança de pé do lanceiro) apontariam o canhão para o alto."""
+	f, h, g = N["forearm_" + side], N["hand_" + side], N["finger_" + side]
+	d = p.P[h] - p.P[f]
+	p.aim(h, g, d)
+	# os dedos também: a mão fechada na lança curva o cano preso a eles
+	p.aim(g, N["fingertip_" + side], d)
+
+
+# Braços em repouso: esticados, pendendo um pouco afastados do corpo (o
+# tronco largo e as ombreiras); as animações de civil do jogo base juntam as
+# mãos na frente do corpo e o braço esquerdo atravessava o tronco.
+REACH = 1.3
+HANG_OUT, HANG_FWD = 0.38, 0.12
+
+
+def hang(side, swing=0.0, out=HANG_OUT):
+	"""Direção do braço pendente (espaço do personagem): swing > 0 vai à frente."""
+	sgn = -1 if side == "R" else 1
+	d = np.array((sgn * out, -1.0, HANG_FWD + swing))
+	return d / np.linalg.norm(d)
+
+
+def straight_arm(p, side, d, length=REACH):
+	"""Braço esticado na direção d (o cotovelo dobra para trás e para fora se
+	o alvo ficar ao alcance)."""
+	sgn = -1 if side == "R" else 1
+	p.arm(side, np.asarray(d, float) * length, (sgn * 0.6, -0.3, -1))
+	straight_hand(p, side)
+
+
+def toward(a, b, t):
+	d = lerp(a, b, t)
+	return d / np.linalg.norm(d)
+
+
+def robot_idle(p, t):
+	# parado: olha em volta devagar (o tronco gira), os braços quase imóveis
+	s = math.sin(2 * math.pi * t)
+	p.twist(deg_yaw=6 * s, deg_bow=2, head=-2)
+	straight_arm(p, "R", hang("R", 0.03 * s))
+	straight_arm(p, "L", hang("L", -0.03 * s))
+
+
+def robot_walk(p, t):
+	# andar pesado: as pernas da caminhada do jogo base, o tronco balança
+	# pouco e os braços esticados oscilam ao lado do corpo, opostos às pernas
+	s = math.sin(2 * math.pi * t)
+	p.twist(deg_yaw=4 * s, deg_bow=3, deg_roll=2 * s, head=-2)
+	straight_arm(p, "R", hang("R", 0.22 * s))
+	straight_arm(p, "L", hang("L", -0.22 * s))
+
+
+PAL_AIM_R = (-0.06, 0.04, 1.3)
+
+
+def palatir_shoot(p, t, fire=0.45):
+	aim = smooth(0.0, 0.3, t) * (1 - smooth(0.82, 1.0, t))
+	kick = smooth(fire, fire + 0.04, t) * (1 - smooth(fire + 0.06, fire + 0.4, t))
+	charge = smooth(0.28, 0.32, t) * (1 - smooth(fire - 0.01, fire, t))
+	shake = 0.012 * charge * math.sin(2 * math.pi * t * 40)
+	p.move(N["hip"], (0, -0.06 * kick - 0.02 * aim, 0))
+	p.twist(deg_yaw=14 * aim - 4 * kick, deg_bow=2 * aim - 9 * kick, head=-2 * aim)
+	# o braço gira esticado do repouso até a mira (direção, não posição: no
+	# meio do caminho o cotovelo não dobra); o coice ergue um pouco o cano e
+	# encolhe o braço
+	d = toward(hang("R"), np.array(PAL_AIM_R) / np.linalg.norm(PAL_AIM_R), aim) + np.array((0.0, 0.1 * kick, 0.0))
+	d = d / np.linalg.norm(d)
+	p.arm("R", d * (REACH - 0.12 * kick) + np.array((0.0, shake, 0.0)), (-0.6, -1, 0))
+	straight_hand(p, "R")
+	# a espada fica baixa, um pouco à frente, afastada do corpo
+	straight_arm(p, "L", hang("L", 0.25 * aim, out=HANG_OUT + 0.1 * aim))
+
+
+KAS_AIM = (0.12, -0.08, 1.0)
+
+
+def kastelan_shoot(p, t):
+	ready = smooth(0.0, 0.15, t) * (1 - smooth(0.85, 1.0, t))
+	kicks = []
+	for at in (0.25, 0.45, 0.65):
+		kicks.append(smooth(at, at + 0.03, t) * (1 - smooth(at + 0.05, at + 0.17, t)))
+	kr, kl = max(kicks[0], kicks[2]), kicks[1]
+	p.move(N["hip"], (0, -0.04 * ready - 0.02 * max(kr, kl), 0))
+	p.twist(deg_yaw=4 * (kr - kl), deg_bow=5 * ready - 3 * max(kr, kl), head=-3 * ready)
+	for side, k in (("R", kr), ("L", kl)):
+		sgn = -1 if side == "R" else 1
+		aim = np.array((sgn * KAS_AIM[0], KAS_AIM[1], KAS_AIM[2]))
+		d = toward(hang(side), aim / np.linalg.norm(aim), ready) + np.array((0.0, 0.08 * k, 0.0))
+		d = d / np.linalg.norm(d)
+		p.arm(side, d * (REACH - 0.15 * k), (sgn, -1, -0.2))
+		straight_hand(p, side)
+
+
+def mech_robots_main(promo):
+	"""Estilos biped/palatir e biped/kastelan: parado, andar e tiro próprios
+	(braços esticados longe do tronco); o corpo a corpo segue o brute."""
+	spear = "biped/infantry/spearman/"
+	cit = "biped/citizen/"
+	idle = make("robot_idle", spear + "idle_relax.dae", 90, robot_idle)
+	walk = make("robot_walk", cit + "walk_relax_m_aggresive.dae", 0, robot_walk)
+	sh_p = make("palatir_shoot", spear + "idle_relax.dae", 48, palatir_shoot)
+	sh_k = make("kastelan_shoot", spear + "idle_relax.dae", 44, kastelan_shoot)
+	knife = ["biped/infantry/knife/attack_melee_knife_%s.dae" % k for k in "abc"]
+	base = [A("Idle", idle, 30, 1), A("Idle", idle, 33, 2), A("Walk", walk, 30, 3), A("Run", walk, 22, 4)] + \
+		[A("attack_melee", a, 100, i + 1, event="0.5") for i, a in enumerate(knife)]
+	for style, sh, event, note in (("palatir", sh_p, "0.45", "Palatir (Knight Paladin): o tronco gira e o braço do canhão sobe, o plasma carrega e o disparo dá o coice"),
+			("kastelan", sh_k, "0.25", "Kataphron (robô Kastelan): firma o corpo e solta três jatos alternados dos punhos de fósforo")):
+		for stance in ("relax", "ready"):
+			variant("biped/%s/%s.xml" % (style, stance), stance,
+				base + [A("attack_ranged", sh, 100, 1, event=event, load="0.6")] + promo,
+				note + "; parado e andando com os braços esticados ao lado do corpo.")
+
+
 # ----------------------------------------------------------------- voo
 # Unidades que voam (simulation/components/JetPack.js): no ar, as pernas
 # pendem um pouco para trás, o corpo inclina para a frente e balança devagar
@@ -631,6 +757,7 @@ def main():
 	tau_main(promo)
 	jet_main(promo)
 	walker_main(promo)
+	mech_robots_main(promo)
 
 
 def tau_main(promo):

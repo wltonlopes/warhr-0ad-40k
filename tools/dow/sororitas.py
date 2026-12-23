@@ -194,7 +194,9 @@ def derive(F):
 		fortress="Santuário da Santa Viva (Nível 2): no Nível 3, chama a Santa Viva.")
 	f["tint"] = None
 	FACTIONS[CIV] = f
-	voices = dict(VOICES["imperial"], _="sister", engineer=VOICES["imperial"]["_"], priest="sister", penitent="guard_crew",
+	# O Missionário e o Monge Servidor (construtor) são homens: a voz do
+	# Capelão (o pregador) e a do guarda masculino (sem sortear o feminino).
+	voices = dict(VOICES["imperial"], _="sister", engineer="guard_male", priest="chaplain", penitent="guard_crew",
 		immolator="guard_crew", exorcist="guard_crew", vehicles="guard_crew")
 	VOICES[CIV] = voices
 	ORDER.insert(ORDER.index("imperial") + 1, CIV)

@@ -3,7 +3,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/rt/am_kataphron_t/brute/relax.xml">
+		<variant file="biped/rt/am_kataphron_t/kastelan/relax.xml">
 			<mesh>skeletal/mechanicus/am_kataphron_t.dae</mesh>
 			<textures>
 				<texture file="skeletal/mechanicus/am_kataphron_t.png" name="baseTex"/>
@@ -12,7 +12,7 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rt/am_kataphron_t/brute/ready.xml" name="ready"/>
+		<variant file="biped/rt/am_kataphron_t/kastelan/ready.xml" name="ready"/>
 		<variant file="biped/rt/am_kataphron_t/attack_capture.xml"/>
 		<variant file="biped/rt/am_kataphron_t/build.xml"/>
 		<variant file="biped/rt/am_kataphron_t/death_infantry.xml"/>

@@ -3,7 +3,7 @@
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/rt/am_palatir_t/brute/relax.xml">
+		<variant file="biped/rt/am_palatir_t/palatir/relax.xml">
 			<mesh>skeletal/mechanicus/am_palatir_t.dae</mesh>
 			<textures>
 				<texture file="skeletal/mechanicus/am_palatir_t.png" name="baseTex"/>
@@ -12,7 +12,7 @@
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rt/am_palatir_t/brute/ready.xml" name="ready"/>
+		<variant file="biped/rt/am_palatir_t/palatir/ready.xml" name="ready"/>
 		<variant file="biped/rt/am_palatir_t/attack_capture.xml"/>
 		<variant file="biped/rt/am_palatir_t/build.xml"/>
 		<variant file="biped/rt/am_palatir_t/death_infantry.xml"/>

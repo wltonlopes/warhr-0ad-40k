@@ -151,6 +151,13 @@ ZGRIP = {"tau_pulse_rifle": 0.62, "tau_rail_rifle": 0.6, "tau_pulse_carbine": 0.
 MAX_TRIS = 2500
 # espessura (fração do comprimento) de cada tipo
 DEPTH = {"gun": 0.075, "staff": 0.06, "blade": 0.035, "shield": 1.0}
+# Armas da Guarda Imperial e das Irmãs de Batalha (pedido de 2026-12-23):
+# 15% mais curtas e com o corte (altura e espessura) 30% maior em relação ao
+# comprimento novo, isto é, uns 10% mais grossas que antes. As compartilhadas
+# com os Fuzileiros (espada de energia, fuzil longo) ficam como estão.
+GUARD_SIZE = (0.85, 1.3)
+SIZE = {n: GUARD_SIZE for n in ("imperial_lasgun", "imperial_lasgun_cadian", "imperial_laspistol", "imperial_ripper_gun",
+	"ratling_sniper_rifle", "sororitas_bolter", "sororitas_flamer", "sororitas_melta", "celestian_mace")}
 # o grupo 8 tem a garra verde (Eldar, no alto, fora de uso) e restos do bolter
 # de assalto (embaixo): "8low" são só os vértices de baixo
 SPLIT8_Z = 0.64
@@ -201,8 +208,9 @@ def piece(sheet, verts, name):
 	return o
 
 
-def place(o, kind, length, grip, zgrip=0.35, flip=False):
-	"""Folha: boca/ponta para +X, cima +Z. Leva ao padrão do prop."""
+def place(o, kind, length, grip, zgrip=0.35, flip=False, thick=1.0):
+	"""Folha: boca/ponta para +X, cima +Z. Leva ao padrão do prop. thick:
+	fator do corte (altura e espessura) em relação ao comprimento."""
 	if flip:
 		o.data.transform(Matrix.Rotation(math.pi, 4, "Z"))
 	co = [v.co for v in o.data.vertices]
@@ -231,7 +239,7 @@ def place(o, kind, length, grip, zgrip=0.35, flip=False):
 	else:
 		origin = Vector((x0 + grip * (x1 - x0), (y0 + y1) / 2, z0 + zgrip * (z1 - z0)))
 		rot = Matrix.Rotation(math.radians(-90), 4, "Z")  # +X -> -Y
-	m = rot @ Matrix.Diagonal((s, sd, s, 1.0)) @ Matrix.Translation(-origin)
+	m = rot @ Matrix.Diagonal((s, sd * thick, s * thick, 1.0)) @ Matrix.Translation(-origin)
 	front = [c for c in co if c.x > x1 - 0.03 * (x1 - x0)]
 	muzzle = m @ Vector((x1, (y0 + y1) / 2, sum(c.z for c in front) / len(front)))
 	o.data.transform(m)
@@ -295,7 +303,8 @@ def main():
 			else:
 				verts |= set(clusters[g]["verts"])
 		o = piece(sheet, verts, name)
-		muzzle = place(o, kind, length, grip, ZGRIP.get(name, 0.35), "flip" in opts)
+		k_len, k_thick = SIZE.get(name, (1.0, 1.0))
+		muzzle = place(o, kind, length * k_len, grip, ZGRIP.get(name, 0.35), "flip" in opts, k_thick)
 		tris = sum(len(p.vertices) - 2 for p in o.data.polygons)
 		if tris > MAX_TRIS:
 			dec = o.modifiers.new("decimate", "DECIMATE")

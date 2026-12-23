@@ -60,7 +60,6 @@
     <Civ>sororitas</Civ>
     <GenericName>Monge Servidor da Eclesiarquia</GenericName>
     <SpecificName>Adepta Sororitas</SpecificName>
-    <Phenotype datatype="tokens">male female</Phenotype>
     <Tooltip>Servidor de túnica e garras a serviço da Ordem: ergue os conventos e santuários a partir dos contêineres STC e repara os veículos.</Tooltip>
     <Icon>units/sororitas/sor_servitor_t.png</Icon>
     <Classes datatype="tokens">Worker DowBuilder</Classes>
@@ -78,13 +77,13 @@
   </Resistance>
   <Sound>
     <SoundGroups>
-      <select>voice/w40k/guard_{phenotype}/select.xml</select>
-      <order_walk>voice/w40k/guard_{phenotype}/walk.xml</order_walk>
-      <order_garrison>voice/w40k/guard_{phenotype}/walk.xml</order_garrison>
-      <order_attack>voice/w40k/guard_{phenotype}/attack.xml</order_attack>
-      <order_attack_move>voice/w40k/guard_{phenotype}/attack.xml</order_attack_move>
-      <order_build>voice/w40k/guard_{phenotype}/build.xml</order_build>
-      <order_repair>voice/w40k/guard_{phenotype}/build.xml</order_repair>
+      <select>voice/w40k/guard_male/select.xml</select>
+      <order_walk>voice/w40k/guard_male/walk.xml</order_walk>
+      <order_garrison>voice/w40k/guard_male/walk.xml</order_garrison>
+      <order_attack>voice/w40k/guard_male/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/guard_male/attack.xml</order_attack_move>
+      <order_build>voice/w40k/guard_male/build.xml</order_build>
+      <order_repair>voice/w40k/guard_male/build.xml</order_repair>
       <attack_ranged>attack/weapon/w40k/lasgun.xml</attack_ranged>
       <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
     </SoundGroups>

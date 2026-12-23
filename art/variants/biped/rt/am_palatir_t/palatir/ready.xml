@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/palatir/ready.xml, malha am_palatir_t): não edite à mão. -->
+<variant name="ready">
+  <animations>
+    <animation file="biped/rt/am_palatir_t/w40k/robot_idle.dae" name="Idle" id="idle1" speed="30" />
+    <animation file="biped/rt/am_palatir_t/w40k/robot_idle.dae" name="Idle" id="idle2" speed="33" />
+    <animation file="biped/rt/am_palatir_t/w40k/robot_walk.dae" name="Walk" id="walk3" speed="11.4" />
+    <animation file="biped/rt/am_palatir_t/w40k/robot_walk.dae" name="Run" id="run4" speed="8.4" />
+    <animation file="biped/rt/am_palatir_t/infantry/knife/attack_melee_knife_a.dae" name="attack_melee" id="attack_melee1" event="0.5" speed="100" />
+    <animation file="biped/rt/am_palatir_t/infantry/knife/attack_melee_knife_b.dae" name="attack_melee" id="attack_melee2" event="0.5" speed="100" />
+    <animation file="biped/rt/am_palatir_t/infantry/knife/attack_melee_knife_c.dae" name="attack_melee" id="attack_melee3" event="0.5" speed="100" />
+    <animation file="biped/rt/am_palatir_t/w40k/palatir_shoot.dae" name="attack_ranged" id="attack_ranged1" event="0.45" load="0.6" speed="100" />
+    <animation file="biped/rt/am_palatir_t/infantry/promotion.dae" name="promotion" speed="80" />
+  </animations>
+</variant>

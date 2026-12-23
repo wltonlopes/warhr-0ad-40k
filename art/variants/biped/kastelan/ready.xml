@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/gen_biped_anims.py: mude lá e rode de novo.
+     Kataphron (robô Kastelan): firma o corpo e solta três jatos alternados dos punhos de fósforo; parado e andando com os braços esticados ao lado do corpo. -->
+<variant name="ready">
+  <animations>
+    <animation file="biped/w40k/robot_idle.dae" name="Idle" id="idle1" speed="30"/>
+    <animation file="biped/w40k/robot_idle.dae" name="Idle" id="idle2" speed="33"/>
+    <animation file="biped/w40k/robot_walk.dae" name="Walk" id="walk3" speed="30"/>
+    <animation file="biped/w40k/robot_walk.dae" name="Run" id="run4" speed="22"/>
+    <animation file="biped/infantry/knife/attack_melee_knife_a.dae" name="attack_melee" id="attack_melee1" event="0.5" speed="100"/>
+    <animation file="biped/infantry/knife/attack_melee_knife_b.dae" name="attack_melee" id="attack_melee2" event="0.5" speed="100"/>
+    <animation file="biped/infantry/knife/attack_melee_knife_c.dae" name="attack_melee" id="attack_melee3" event="0.5" speed="100"/>
+    <animation file="biped/w40k/kastelan_shoot.dae" name="attack_ranged" id="attack_ranged1" event="0.25" load="0.6" speed="100"/>
+    <animation file="biped/infantry/promotion.dae" name="promotion" speed="80"/>
+  </animations>
+</variant>
