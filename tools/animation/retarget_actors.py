@@ -202,9 +202,10 @@ def turn_between(a, b):
 	return np.eye(3) + k + k @ k / (1 + c)
 
 
-def arm_ik(out, rots, local, f, upper_b, fore_b, hand_b, target):
+def arm_ik(out, rots, local, f, upper_b, fore_b, hand_b, target, bias=None):
 	"""IK de dois ossos: leva a mão ao alvo com o cotovelo do lado em que
-	estava. A mão (e o que ela segura) mantém a rotação no mundo."""
+	estava (mais bias, se houver: direção para onde o cotovelo deve abrir).
+	A mão (e o que ela segura) mantém a rotação no mundo."""
 	a, b = np.linalg.norm(local[fore_b]), np.linalg.norm(local[hand_b])
 	S, E0 = out[f, upper_b, :3], out[f, fore_b, :3]
 	to = target - S
@@ -214,6 +215,9 @@ def arm_ik(out, rots, local, f, upper_b, fore_b, hand_b, target):
 	if np.linalg.norm(pole) < 1e-6:
 		return
 	pole /= np.linalg.norm(pole)
+	if bias is not None:
+		pole = pole + bias - np.dot(bias, u) * u
+		pole /= np.linalg.norm(pole)
 	cos_a = (a * a + dist * dist - b * b) / (2 * a * dist)
 	E = S + u * a * cos_a + pole * a * np.sqrt(max(0.0, 1 - cos_a * cos_a))
 	H = S + u * dist
@@ -250,8 +254,17 @@ def grip_left(out, rots, states, local):
 			continue
 		d = states[f, HAND_L, :3] - states[f, HAND_R, :3]
 		H0 = out[f, HAND_L, :3]
-		arm_ik(out, rots, local, f, arm_l, FOREARM_L, HAND_L, H0 + w * (out[f, HAND_R, :3] + d - H0))
+		# o cotovelo abre para fora e para baixo: com ele junto ao corpo, o
+		# antebraço que cruza até a arma atravessava o peitoral largo
+		side = out[f, arm_l, :3] - out[f, ARM_R, :3]
+		side[1] = 0.0
+		side /= np.linalg.norm(side) + 1e-9
+		bias = w * ELBOW_OUT * (side + np.array((0.0, -0.6, 0.0)))
+		arm_ik(out, rots, local, f, arm_l, FOREARM_L, HAND_L, H0 + w * (out[f, HAND_R, :3] + d - H0), bias)
 
+
+# Quanto o cotovelo esquerdo abre para fora (e para baixo) ao voltar à arma.
+ELBOW_OUT = 1.5
 
 CHEST = NAMES.index("chest")
 # Armadura pesada sobre esqueleto de largura normal (sem widen): o corpo é
@@ -306,7 +319,7 @@ def push_weapon(out, rots, states, local, bind, chest):
 
 # Folga a mais entre a arma e o peitoral (unidades do corpo do jogo, 3,85 de
 # altura): as placas e as ombreiras não são lisas como o peito do corpo do jogo.
-CHEST_MARGIN = 1.0
+CHEST_MARGIN = 1.4
 
 # Armadura pesada parada: o balanço da coluna, do peito, do pescoço, da cabeça
 # e do braço da arma nas animações Idle cai a esta fração (o quadril e as
