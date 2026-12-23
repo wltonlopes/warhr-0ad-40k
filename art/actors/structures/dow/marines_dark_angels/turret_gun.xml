@@ -8,7 +8,7 @@
 			<mesh>structural/marines/heavy_bolter_turret_gun.dae</mesh>
 			<textures>
 				<texture file="structural/marines/heavy_bolter_turret.png" name="baseTex"/>
-				<texture file="structural/marines/heavy_bolter_turret_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/marines/heavy_bolter_turret_spec.png" name="specTex"/>
 				<texture file="structural/marines/ao/heavy_bolter_turret_gun.png" name="aoTex"/>
 			</textures>

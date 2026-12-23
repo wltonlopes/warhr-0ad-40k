@@ -8,7 +8,7 @@
 			<mesh>structural/marines/armoury.dae</mesh>
 			<textures>
 				<texture file="structural/marines/armoury.png" name="baseTex"/>
-				<texture file="structural/marines/armoury_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/marines/armoury_spec.png" name="specTex"/>
 				<texture file="structural/marines/ao/armoury.png" name="aoTex"/>
 			</textures>

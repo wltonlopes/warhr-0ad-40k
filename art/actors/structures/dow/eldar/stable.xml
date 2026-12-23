@@ -20,7 +20,7 @@
 			</props>
 			<textures>
 				<texture file="structural/eldar/support_portal.png" name="baseTex"/>
-				<texture file="structural/eldar/support_portal_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/eldar/support_portal_spec.png" name="specTex"/>
 				<texture file="structural/eldar/ao/support_portal.png" name="aoTex"/>
 			</textures>

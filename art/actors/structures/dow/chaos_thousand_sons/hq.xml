@@ -8,7 +8,7 @@
 			<mesh>structural/chaos/stronghould.dae</mesh>
 			<textures>
 				<texture file="structural/chaos/stronghould.png" name="baseTex"/>
-				<texture file="structural/chaos/stronghould_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/chaos/stronghould_spec.png" name="specTex"/>
 				<texture file="structural/chaos/ao/stronghould.png" name="aoTex"/>
 			</textures>

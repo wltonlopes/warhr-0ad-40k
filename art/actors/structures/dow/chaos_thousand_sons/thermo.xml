@@ -8,7 +8,7 @@
 			<mesh>structural/chaos/reator_level_02.dae</mesh>
 			<textures>
 				<texture file="structural/chaos/reator_level_02.png" name="baseTex"/>
-				<texture file="structural/chaos/reator_level_02_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/chaos/reator_level_02_spec.png" name="specTex"/>
 				<texture file="structural/chaos/ao/reator_level_02.png" name="aoTex"/>
 			</textures>

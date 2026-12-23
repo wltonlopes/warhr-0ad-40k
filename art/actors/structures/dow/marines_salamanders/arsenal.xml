@@ -15,7 +15,7 @@
 			</props>
 			<textures>
 				<texture file="structural/marines/orbtal_relay.png" name="baseTex"/>
-				<texture file="structural/marines/orbtal_relay_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/marines/orbtal_relay_spec.png" name="specTex"/>
 				<texture file="structural/marines/ao/orbtal_relay.png" name="aoTex"/>
 			</textures>

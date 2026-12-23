@@ -8,7 +8,7 @@
 			<mesh>structural/orks/wagaag_banner.dae</mesh>
 			<textures>
 				<texture file="structural/orks/wagaag_banner.png" name="baseTex"/>
-				<texture file="structural/orks/wagaag_banner_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/orks/wagaag_banner_spec.png" name="specTex"/>
 				<texture file="structural/orks/ao/wagaag_banner.png" name="aoTex"/>
 			</textures>

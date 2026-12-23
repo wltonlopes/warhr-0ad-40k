@@ -8,7 +8,7 @@
 			<mesh>structural/tyranids/gaunt_hive.dae</mesh>
 			<textures>
 				<texture file="structural/tyranids/brood_spire.png" name="baseTex"/>
-				<texture file="structural/tyranids/brood_spire_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/tyranids/brood_spire_spec.png" name="specTex"/>
 				<texture file="structural/tyranids/ao/gaunt_hive.png" name="aoTex"/>
 			</textures>

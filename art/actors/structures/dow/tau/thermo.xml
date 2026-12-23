@@ -8,7 +8,7 @@
 			<mesh>structural/tau/tau_thermo_plasma.dae</mesh>
 			<textures>
 				<texture file="structural/tau/tau_thermo_plasma.png" name="baseTex"/>
-				<texture file="structural/tau/tau_thermo_plasma_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/tau/tau_thermo_plasma_spec.png" name="specTex"/>
 				<texture file="structural/tau/ao/tau_thermo_plasma.png" name="aoTex"/>
 			</textures>

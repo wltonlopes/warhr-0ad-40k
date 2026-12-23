@@ -11,7 +11,7 @@
   </Cost>
   <Footprint replace="">
     <Square width="11.0" depth="7.7"/>
-    <Height>3.2</Height>
+    <Height>3.1</Height>
   </Footprint>
   <Obstruction>
     <Static width="9.0" depth="5.7"/>
@@ -80,7 +80,7 @@
   </GarrisonHolder>
   <Upgrade disable=""/>
   <StatusBars>
-    <HeightOffset>6.2</HeightOffset>
+    <HeightOffset>6.1</HeightOffset>
   </StatusBars>
   <AirDefense>
     <Range>90</Range>

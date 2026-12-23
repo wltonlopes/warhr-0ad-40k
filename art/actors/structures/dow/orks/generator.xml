@@ -14,7 +14,7 @@
 			</props>
 			<textures>
 				<texture file="structural/orks/power_reator.png" name="baseTex"/>
-				<texture file="structural/orks/power_reator_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/orks/power_reator_spec.png" name="specTex"/>
 				<texture file="structural/orks/ao/power_reator.png" name="aoTex"/>
 			</textures>

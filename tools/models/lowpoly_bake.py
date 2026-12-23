@@ -54,7 +54,7 @@ TARGET = {
 }
 NORM_SIZE = 1024       # relevo assado (o detalhe da pintura entra junto)
 AO_SIZE = 1024
-SPEC_SIZE = 1024       # brilho dos prédios "direct"
+SPEC_SIZE = 1024       # brilho
 CAGE = 0.25            # metros: os raios do bake saem até aqui fora da malha baixa
 MARGIN = 8
 
@@ -306,22 +306,20 @@ def build(name, folder, part=None):
 	TS.NORM_SIZE = NORM_SIZE
 	TS.MAPS_SIZE = side
 	TS.surface_maps(os.path.join(skins, rel + ".png"), detail, os.path.join(skins, rel + "_spec.png"), TS.SPEC_GAIN.get(civ, 1.0))
-	if direct:
-		# Só o relevo da geometria (o da pintura punha relevo em vitrais e
-		# estandartes lisos) e altura plana: o parallax do material não
-		# entorta a textura.
-		g = resize(geo, NORM_SIZE)
-		n = g[..., :3] * 2 - 1
-		n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-6)
-		TS.write_png(os.path.join(skins, rel + "_norm.png"), np.dstack((n * 0.5 + 0.5, np.ones(n.shape[:2]))))
-		# o brilho é suave: 1024 basta (um quarto do arquivo)
+	# Só o relevo da geometria (o da pintura punha relevo em vitrais e
+	# estandartes lisos) e altura plana: o parallax do material não entorta a
+	# textura. combine_normals fica para quem quiser o relevo da pintura.
+	g = resize(geo, NORM_SIZE)
+	n = g[..., :3] * 2 - 1
+	n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-6)
+	TS.write_png(os.path.join(skins, rel + "_norm.png"), np.dstack((n * 0.5 + 0.5, np.ones(n.shape[:2]))))
+	# o brilho é suave: no máximo 1024 (um quarto do arquivo)
+	if side > SPEC_SIZE:
 		spec = os.path.join(skins, rel + "_spec.png")
 		img = bpy.data.images.load(spec, check_existing=False)
 		img.colorspace_settings.name = "Non-Color"
 		TS.write_png(spec, resize(arr(img), SPEC_SIZE)[..., :3])
 		bpy.data.images.remove(img)
-	else:
-		combine_normals(geo, detail, os.path.join(skins, rel + "_norm.png"))
 	os.remove(detail)
 	# 3. AO da malha alta
 	high_ao(high)
@@ -370,12 +368,15 @@ def main():
 	for arg in args[1:]:
 		name, _, part = arg.partition(":")
 		key, entry = build(name, os.path.join(work, name), part or None)
-		report = json.load(open(TS.REPORT, encoding="utf-8"))
-		old = report.get(key, {})
-		entry["tris_original"] = old.get("tris_original", entry["tris"])
-		report[key] = entry
-		with open(TS.REPORT, "w", encoding="utf-8") as f:
-			json.dump(report, f, indent="\t", sort_keys=True)
+		import fcntl
+		with open(TS.REPORT + ".lock", "w") as lock:  # outros Blenders gravam o mesmo relatório
+			fcntl.flock(lock, fcntl.LOCK_EX)
+			report = json.load(open(TS.REPORT, encoding="utf-8"))
+			old = report.get(key, {})
+			entry["tris_original"] = old.get("tris_original", entry["tris"])
+			report[key] = entry
+			with open(TS.REPORT, "w", encoding="utf-8") as f:
+				json.dump(report, f, indent="\t", sort_keys=True)
 
 
 if __name__ == "__main__":

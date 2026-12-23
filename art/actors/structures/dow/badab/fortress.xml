@@ -8,7 +8,7 @@
 			<mesh>structural/marines/sacret_arctefact.dae</mesh>
 			<textures>
 				<texture file="structural/marines/sacret_arctefact.png" name="baseTex"/>
-				<texture file="structural/marines/sacret_arctefact_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/marines/sacret_arctefact_spec.png" name="specTex"/>
 				<texture file="structural/marines/ao/sacret_arctefact.png" name="aoTex"/>
 			</textures>

@@ -8,7 +8,7 @@
 			<mesh>structural/tyranids/spore_chimney.dae</mesh>
 			<textures>
 				<texture file="structural/tyranids/capillary_tower.png" name="baseTex"/>
-				<texture file="structural/tyranids/capillary_tower_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/tyranids/capillary_tower_spec.png" name="specTex"/>
 				<texture file="structural/tyranids/ao/spore_chimney.png" name="aoTex"/>
 			</textures>

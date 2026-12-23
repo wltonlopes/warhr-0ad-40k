@@ -8,7 +8,7 @@
 			<mesh>structural/orks/settlement.dae</mesh>
 			<textures>
 				<texture file="structural/orks/settlement.png" name="baseTex"/>
-				<texture file="structural/orks/settlement_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/orks/settlement_spec.png" name="specTex"/>
 				<texture file="structural/orks/ao/settlement.png" name="aoTex"/>
 			</textures>

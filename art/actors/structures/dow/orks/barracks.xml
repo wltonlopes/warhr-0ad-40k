@@ -8,7 +8,7 @@
 			<mesh>structural/orks/da_boys_hut.dae</mesh>
 			<textures>
 				<texture file="structural/orks/da_boys_hut.png" name="baseTex"/>
-				<texture file="structural/orks/da_boys_hut_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/orks/da_boys_hut_spec.png" name="specTex"/>
 				<texture file="structural/orks/ao/da_boys_hut.png" name="aoTex"/>
 			</textures>

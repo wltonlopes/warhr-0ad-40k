@@ -20,7 +20,7 @@
 			</props>
 			<textures>
 				<texture file="structural/eldar/soul_shrine.png" name="baseTex"/>
-				<texture file="structural/eldar/soul_shrine_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/eldar/soul_shrine_spec.png" name="specTex"/>
 				<texture file="structural/eldar/ao/soul_shrine.png" name="aoTex"/>
 			</textures>

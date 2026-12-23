@@ -15,7 +15,7 @@
 			</props>
 			<textures>
 				<texture file="structural/chaos/sacrificial_cicle.png" name="baseTex"/>
-				<texture file="structural/chaos/sacrificial_cicle_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/chaos/sacrificial_cicle_spec.png" name="specTex"/>
 				<texture file="structural/chaos/ao/sacrificial_cicle.png" name="aoTex"/>
 			</textures>

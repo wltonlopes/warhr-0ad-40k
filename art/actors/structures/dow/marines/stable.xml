@@ -8,7 +8,7 @@
 			<mesh>structural/marines/machine_cult.dae</mesh>
 			<textures>
 				<texture file="structural/marines/machine_cult.png" name="baseTex"/>
-				<texture file="structural/marines/machine_cult_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/marines/machine_cult_spec.png" name="specTex"/>
 				<texture file="structural/marines/ao/machine_cult.png" name="aoTex"/>
 			</textures>

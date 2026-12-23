@@ -15,7 +15,7 @@
 			</props>
 			<textures>
 				<texture file="structural/chaos/daemon_pit_portal.png" name="baseTex"/>
-				<texture file="structural/chaos/daemon_pit_portal_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/chaos/daemon_pit_portal_spec.png" name="specTex"/>
 				<texture file="structural/chaos/ao/daemon_pit_portal.png" name="aoTex"/>
 			</textures>

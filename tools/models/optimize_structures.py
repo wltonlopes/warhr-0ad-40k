@@ -212,13 +212,18 @@ def optimize(key, entry):
 
 def main():
 	keys = sys.argv[sys.argv.index("--") + 1:]
+	import fcntl
 	for key in keys:
-		report = json.load(open(TS.REPORT, encoding="utf-8"))
 		REPORT_NOW.clear()
-		REPORT_NOW.update(report)
-		report[key] = optimize(key, report[key])
-		with open(TS.REPORT, "w", encoding="utf-8") as f:
-			json.dump(report, f, indent="\t", sort_keys=True)
+		REPORT_NOW.update(json.load(open(TS.REPORT, encoding="utf-8")))
+		entry = optimize(key, dict(REPORT_NOW[key]))
+		# trava: vários Blenders em paralelo gravam o mesmo relatório
+		with open(TS.REPORT + ".lock", "w") as lock:
+			fcntl.flock(lock, fcntl.LOCK_EX)
+			report = json.load(open(TS.REPORT, encoding="utf-8"))
+			report[key] = entry
+			with open(TS.REPORT, "w", encoding="utf-8") as f:
+				json.dump(report, f, indent="\t", sort_keys=True)
 
 
 main()

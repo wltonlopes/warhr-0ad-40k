@@ -8,7 +8,7 @@
 			<mesh>structural/orks/da_mek_shop.dae</mesh>
 			<textures>
 				<texture file="structural/orks/da_mek_shop.png" name="baseTex"/>
-				<texture file="structural/orks/da_mek_shop_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/orks/da_mek_shop_spec.png" name="specTex"/>
 				<texture file="structural/orks/ao/da_mek_shop.png" name="aoTex"/>
 			</textures>

@@ -20,7 +20,7 @@
 			</props>
 			<textures>
 				<texture file="structural/eldar/webway_assembly.png" name="baseTex"/>
-				<texture file="structural/eldar/webway_assembly_norm.png" name="normTex"/>
+				<texture file="structural/common/flat_norm.png" name="normTex"/>
 				<texture file="structural/eldar/webway_assembly_spec.png" name="specTex"/>
 				<texture file="structural/eldar/ao/webway_assembly.png" name="aoTex"/>
 			</textures>
