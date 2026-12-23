@@ -169,10 +169,10 @@ STRUCTURES = {
 # (projeção inteligente) e textura procedural pintada pela posição e pela
 # normal (tools/models/hive_retexture.py). Valor: altura do andar em metros
 # (a grade de janelas segue os andares da prancha do usuário).
-# Prédios do mesmo kit triverse.ai: UVs entrelaçados no atlas do kit, uma
-# textura só (e o normal e o especular dela) para todas as peças.
-SHARED_TEX = {n: "necron_tomb_01" for n in ("dormant_monolith", "summoning_core", "plasma_generator", "thermo_plasma", "obelisk")}
-SHARED_TEX.update({n: "necron_tomb_02" for n in ("greater_summoning_core", "forbidden_archive", "energy_core", "gauss_turret", "gauss_pylon")})
+# Prédios do mesmo kit triverse.ai (UVs entrelaçados no atlas do kit, uma
+# textura só): os Necrons e as Sororitas agora saem de lowpoly_bake.py, com
+# malha baixa e textura própria por prédio. Fica vazio para kits futuros.
+SHARED_TEX = {}
 
 # Teto de triângulos por facção (decimação): os prédios triverse.ai vêm com até
 # 17 mil, e o AO por raios do 2.80 (mesh_ao) cresce com o quadrado disso.

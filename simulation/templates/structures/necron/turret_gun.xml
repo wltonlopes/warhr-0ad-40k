@@ -21,7 +21,7 @@
         <Spread>1.4</Spread>
         <Gravity>9.81</Gravity>
         <FriendlyFire>false</FriendlyFire>
-        <LaunchPoint y="1.6"/>
+        <LaunchPoint y="1.7"/>
       </Projectile>
       <PreferredClasses datatype="tokens" replace="">Human</PreferredClasses>
     </Ranged>

@@ -40,6 +40,11 @@ TARGET = {
 	"living_saint_shrine": (4000, 2048), "pristine_sanctuary": (4000, 2048), "holy_reliquary": (3000, 2048),
 	"sacred_plasma_generator": (3000, 1024), "thermo_plasma_shrine": (3000, 1024), "sororitas_listening_post": (2000, 1024),
 	"sororitas_turret": (1500, 1024), "sororitas_turret_gun": (1000, 512),
+	# Necrons (peças de becron_structures.glb e necron_strutures01.glb)
+	"dormant_monolith": (4500, 2048), "greater_summoning_core": (4500, 2048), "forbidden_archive": (4000, 2048),
+	"summoning_core": (3500, 2048), "energy_core": (3500, 2048), "thermo_plasma": (3500, 1024),
+	"plasma_generator": (3000, 1024), "gauss_pylon": (2500, 1024), "obelisk": (2000, 1024),
+	"gauss_turret": (1500, 1024), "gauss_turret_gun": (1000, 512),
 }
 NORM_SIZE = 1024       # relevo assado (o detalhe da pintura entra junto)
 AO_SIZE = 1024

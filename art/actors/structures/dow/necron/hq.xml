@@ -7,9 +7,9 @@
 		<variant frequency="1" name="Base">
 			<mesh>structural/necron/dormant_monolith.dae</mesh>
 			<textures>
-				<texture file="structural/necron/necron_tomb_01.png" name="baseTex"/>
-				<texture file="structural/necron/necron_tomb_01_norm.png" name="normTex"/>
-				<texture file="structural/necron/necron_tomb_01_spec.png" name="specTex"/>
+				<texture file="structural/necron/dormant_monolith.png" name="baseTex"/>
+				<texture file="structural/necron/dormant_monolith_norm.png" name="normTex"/>
+				<texture file="structural/necron/dormant_monolith_spec.png" name="specTex"/>
 				<texture file="structural/necron/ao/dormant_monolith.png" name="aoTex"/>
 			</textures>
 		</variant>

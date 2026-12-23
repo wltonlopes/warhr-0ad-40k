@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="23.0" depth="19.9"/>
-    <Height>14.2</Height>
+    <Square width="23.0" depth="20.0"/>
+    <Height>14.1</Height>
   </Footprint>
   <Obstruction>
-    <Static width="21.0" depth="17.9"/>
+    <Static width="21.0" depth="18.0"/>
   </Obstruction>
   <Health>
     <Max>2600</Max>
@@ -55,7 +55,7 @@
     </orbital_saturation>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>17.2</HeightOffset>
+    <HeightOffset>17.1</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/necron/arsenal.xml</Actor>

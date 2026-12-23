@@ -7,9 +7,9 @@
 		<variant frequency="1" name="Base">
 			<mesh>structural/necron/gauss_pylon.dae</mesh>
 			<textures>
-				<texture file="structural/necron/necron_tomb_02.png" name="baseTex"/>
-				<texture file="structural/necron/necron_tomb_02_norm.png" name="normTex"/>
-				<texture file="structural/necron/necron_tomb_02_spec.png" name="specTex"/>
+				<texture file="structural/necron/gauss_pylon.png" name="baseTex"/>
+				<texture file="structural/necron/gauss_pylon_norm.png" name="normTex"/>
+				<texture file="structural/necron/gauss_pylon_spec.png" name="specTex"/>
 				<texture file="structural/necron/ao/gauss_pylon.png" name="aoTex"/>
 			</textures>
 		</variant>

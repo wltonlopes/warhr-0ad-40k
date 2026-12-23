@@ -3053,140 +3053,147 @@
 	},
 	"necron_dormant_monolith": {
 		"ao": "structural/necron/ao/dormant_monolith.png",
+		"baked": true,
 		"max": [
-			18.0,
-			12.195,
-			20.121
+			18.01,
+			12.205,
+			20.099
 		],
 		"mesh": "structural/necron/dormant_monolith.dae",
 		"min": [
-			-18.0,
-			-12.195,
-			-0.4
+			-17.997,
+			-12.205,
+			-0.399
 		],
-		"norm": "structural/necron/necron_tomb_01_norm.png",
-		"spec": "structural/necron/necron_tomb_01_spec.png",
-		"texture": "structural/necron/necron_tomb_01.png",
-		"tris": 11486,
+		"norm": "structural/necron/dormant_monolith_norm.png",
+		"spec": "structural/necron/dormant_monolith_spec.png",
+		"texture": "structural/necron/dormant_monolith.png",
+		"tris": 4487,
 		"tris_original": 11486
 	},
 	"necron_energy_core": {
 		"ao": "structural/necron/ao/energy_core.png",
+		"baked": true,
 		"max": [
-			11.0,
-			9.456,
-			13.869
+			11.03,
+			9.498,
+			13.853
 		],
 		"mesh": "structural/necron/energy_core.dae",
 		"min": [
-			-11.0,
-			-9.456,
-			-0.3
+			-10.993,
+			-9.454,
+			-0.294
 		],
-		"norm": "structural/necron/necron_tomb_02_norm.png",
-		"spec": "structural/necron/necron_tomb_02_spec.png",
-		"texture": "structural/necron/necron_tomb_02.png",
-		"tris": 8124,
+		"norm": "structural/necron/energy_core_norm.png",
+		"spec": "structural/necron/energy_core_spec.png",
+		"texture": "structural/necron/energy_core.png",
+		"tris": 3416,
 		"tris_original": 8124
 	},
 	"necron_forbidden_archive": {
 		"ao": "structural/necron/ao/forbidden_archive.png",
+		"baked": true,
 		"max": [
-			13.0,
-			6.137,
-			10.616
+			13.017,
+			6.154,
+			10.627
 		],
 		"mesh": "structural/necron/forbidden_archive.dae",
 		"min": [
-			-13.0,
-			-6.137,
-			-0.3
+			-12.997,
+			-6.149,
+			-0.294
 		],
-		"norm": "structural/necron/necron_tomb_02_norm.png",
-		"spec": "structural/necron/necron_tomb_02_spec.png",
-		"texture": "structural/necron/necron_tomb_02.png",
-		"tris": 11999,
+		"norm": "structural/necron/forbidden_archive_norm.png",
+		"spec": "structural/necron/forbidden_archive_spec.png",
+		"texture": "structural/necron/forbidden_archive.png",
+		"tris": 3948,
 		"tris_original": 11999
 	},
 	"necron_gauss_pylon": {
 		"ao": "structural/necron/ao/gauss_pylon.png",
+		"baked": true,
 		"max": [
-			5.5,
-			4.972,
-			8.289
+			5.512,
+			4.968,
+			8.329
 		],
 		"mesh": "structural/necron/gauss_pylon.dae",
 		"min": [
-			-5.5,
-			-4.972,
-			-0.2
+			-5.456,
+			-4.964,
+			-0.196
 		],
-		"norm": "structural/necron/necron_tomb_02_norm.png",
-		"spec": "structural/necron/necron_tomb_02_spec.png",
-		"texture": "structural/necron/necron_tomb_02.png",
-		"tris": 9326,
+		"norm": "structural/necron/gauss_pylon_norm.png",
+		"spec": "structural/necron/gauss_pylon_spec.png",
+		"texture": "structural/necron/gauss_pylon.png",
+		"tris": 2439,
 		"tris_original": 9326
 	},
 	"necron_gauss_turret": {
 		"ao": "structural/necron/ao/gauss_turret.png",
+		"baked": true,
 		"max": [
-			4.5,
-			4.068,
-			6.418
+			4.498,
+			4.07,
+			3.103
 		],
 		"mesh": "structural/necron/gauss_turret.dae",
 		"min": [
-			-4.5,
-			-4.068,
-			-0.2
+			-4.513,
+			-4.083,
+			-0.198
 		],
-		"norm": "structural/necron/necron_tomb_02_norm.png",
-		"spec": "structural/necron/necron_tomb_02_spec.png",
-		"texture": "structural/necron/necron_tomb_02.png",
-		"tris": 5172,
+		"norm": "structural/necron/gauss_turret_norm.png",
+		"spec": "structural/necron/gauss_turret_spec.png",
+		"texture": "structural/necron/gauss_turret.png",
+		"tris": 1500,
 		"tris_original": 5172
 	},
 	"necron_gauss_turret_gun": {
 		"ao": "structural/necron/ao/gauss_turret_gun.png",
+		"baked": true,
 		"max": [
-			3.408,
-			3.569,
-			3.643
+			3.309,
+			3.574,
+			3.68
 		],
 		"mesh": "structural/necron/gauss_turret_gun.dae",
 		"min": [
-			-3.035,
-			-3.519,
-			0.0
+			-3.172,
+			-3.523,
+			-0.0
 		],
 		"mount": [
-			-0.114,
+			0.011,
 			0.332,
 			3.103
 		],
-		"norm": "structural/necron/necron_tomb_02_norm.png",
-		"spec": "structural/necron/necron_tomb_02_spec.png",
-		"texture": "structural/necron/necron_tomb_02.png",
-		"tris": 4418,
+		"norm": "structural/necron/gauss_turret_gun_norm.png",
+		"spec": "structural/necron/gauss_turret_gun_spec.png",
+		"texture": "structural/necron/gauss_turret_gun.png",
+		"tris": 1000,
 		"tris_original": 4418
 	},
 	"necron_greater_summoning_core": {
 		"ao": "structural/necron/ao/greater_summoning_core.png",
+		"baked": true,
 		"max": [
 			15.0,
-			8.865,
-			14.384
+			8.872,
+			14.367
 		],
 		"mesh": "structural/necron/greater_summoning_core.dae",
 		"min": [
-			-15.0,
-			-8.865,
-			-0.4
+			-15.001,
+			-8.927,
+			-0.396
 		],
-		"norm": "structural/necron/necron_tomb_02_norm.png",
-		"spec": "structural/necron/necron_tomb_02_spec.png",
-		"texture": "structural/necron/necron_tomb_02.png",
-		"tris": 12000,
+		"norm": "structural/necron/greater_summoning_core_norm.png",
+		"spec": "structural/necron/greater_summoning_core_spec.png",
+		"texture": "structural/necron/greater_summoning_core.png",
+		"tris": 4455,
 		"tris_original": 12000
 	},
 	"necron_lord": {
@@ -3207,21 +3214,22 @@
 	},
 	"necron_obelisk": {
 		"ao": "structural/necron/ao/obelisk.png",
+		"baked": true,
 		"max": [
-			4.5,
-			4.457,
-			11.463
+			4.496,
+			4.443,
+			11.475
 		],
 		"mesh": "structural/necron/obelisk.dae",
 		"min": [
-			-4.5,
-			-4.457,
+			-4.51,
+			-4.449,
 			-0.2
 		],
-		"norm": "structural/necron/necron_tomb_01_norm.png",
-		"spec": "structural/necron/necron_tomb_01_spec.png",
-		"texture": "structural/necron/necron_tomb_01.png",
-		"tris": 4744,
+		"norm": "structural/necron/obelisk_norm.png",
+		"spec": "structural/necron/obelisk_spec.png",
+		"texture": "structural/necron/obelisk.png",
+		"tris": 1982,
 		"tris_original": 4744
 	},
 	"necron_outpost": {
@@ -3243,21 +3251,22 @@
 	},
 	"necron_plasma_generator": {
 		"ao": "structural/necron/ao/plasma_generator.png",
+		"baked": true,
 		"max": [
-			8.0,
-			6.228,
-			7.912
+			8.001,
+			6.252,
+			7.91
 		],
 		"mesh": "structural/necron/plasma_generator.dae",
 		"min": [
-			-8.0,
-			-6.228,
-			-0.3
+			-7.995,
+			-6.267,
+			-0.297
 		],
-		"norm": "structural/necron/necron_tomb_01_norm.png",
-		"spec": "structural/necron/necron_tomb_01_spec.png",
-		"texture": "structural/necron/necron_tomb_01.png",
-		"tris": 10536,
+		"norm": "structural/necron/plasma_generator_norm.png",
+		"spec": "structural/necron/plasma_generator_spec.png",
+		"texture": "structural/necron/plasma_generator.png",
+		"tris": 3000,
 		"tris_original": 10536
 	},
 	"necron_stable": {
@@ -3279,40 +3288,42 @@
 	},
 	"necron_summoning_core": {
 		"ao": "structural/necron/ao/summoning_core.png",
+		"baked": true,
 		"max": [
-			14.0,
-			11.167,
-			11.417
+			14.005,
+			11.174,
+			11.414
 		],
 		"mesh": "structural/necron/summoning_core.dae",
 		"min": [
-			-14.0,
-			-11.167,
+			-14.001,
+			-11.176,
 			-0.4
 		],
-		"norm": "structural/necron/necron_tomb_01_norm.png",
-		"spec": "structural/necron/necron_tomb_01_spec.png",
-		"texture": "structural/necron/necron_tomb_01.png",
-		"tris": 7182,
+		"norm": "structural/necron/summoning_core_norm.png",
+		"spec": "structural/necron/summoning_core_spec.png",
+		"texture": "structural/necron/summoning_core.png",
+		"tris": 3444,
 		"tris_original": 7182
 	},
 	"necron_thermo_plasma": {
 		"ao": "structural/necron/ao/thermo_plasma.png",
+		"baked": true,
 		"max": [
 			9.0,
-			6.357,
-			6.858
+			6.403,
+			6.875
 		],
 		"mesh": "structural/necron/thermo_plasma.dae",
 		"min": [
-			-9.0,
-			-6.357,
+			-9.022,
+			-6.394,
 			-0.3
 		],
-		"norm": "structural/necron/necron_tomb_01_norm.png",
-		"spec": "structural/necron/necron_tomb_01_spec.png",
-		"texture": "structural/necron/necron_tomb_01.png",
-		"tris": 11999,
+		"norm": "structural/necron/thermo_plasma_norm.png",
+		"spec": "structural/necron/thermo_plasma_spec.png",
+		"texture": "structural/necron/thermo_plasma.png",
+		"tris": 3496,
 		"tris_original": 11999
 	},
 	"necron_warrior": {

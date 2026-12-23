@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="31.0" depth="18.7"/>
+    <Square width="31.0" depth="18.8"/>
     <Height>14.8</Height>
   </Footprint>
   <Obstruction>
-    <Static width="29.0" depth="16.7"/>
+    <Static width="29.0" depth="16.8"/>
   </Obstruction>
   <Health>
     <Max>6000</Max>

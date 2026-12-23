@@ -7,9 +7,9 @@
 		<variant frequency="1" name="Base">
 			<mesh>structural/necron/thermo_plasma.dae</mesh>
 			<textures>
-				<texture file="structural/necron/necron_tomb_01.png" name="baseTex"/>
-				<texture file="structural/necron/necron_tomb_01_norm.png" name="normTex"/>
-				<texture file="structural/necron/necron_tomb_01_spec.png" name="specTex"/>
+				<texture file="structural/necron/thermo_plasma.png" name="baseTex"/>
+				<texture file="structural/necron/thermo_plasma_norm.png" name="normTex"/>
+				<texture file="structural/necron/thermo_plasma_spec.png" name="specTex"/>
 				<texture file="structural/necron/ao/thermo_plasma.png" name="aoTex"/>
 			</textures>
 		</variant>
