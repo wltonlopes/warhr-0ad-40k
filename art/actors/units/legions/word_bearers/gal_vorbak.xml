@@ -6,7 +6,7 @@
 		<variant file="biped/rt/wb_gal_vorbak_t/brute/relax.xml">
 			<mesh>skeletal/chaos/wb_gal_vorbak_t.dae</mesh>
 			<textures>
-				<texture file="skeletal/chaos/wb_gal_vorbak_t.png" name="baseTex"/>
+				<texture file="skeletal/chaos/wb_dark_apostle_t.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>

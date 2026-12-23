@@ -10,7 +10,7 @@
 				<prop actor="props/units/weapons/tripo_mechanicus_volkite_pistol.xml" attachpoint="weapon_L"/>
 			</props>
 			<textures>
-				<texture file="skeletal/mechanicus/am_skitarii_t.png" name="baseTex"/>
+				<texture file="skeletal/mechanicus/am_dominus_t.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>

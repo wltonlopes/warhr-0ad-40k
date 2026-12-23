@@ -884,6 +884,9 @@ def hip_blend(arm, char):
 	log("   pélvis: %d vértices passam (em parte) para o quadril" % count)
 
 
+ARM_TRUNK = 0.3   # fração do ombro ao cotovelo em que o peso do tronco some
+
+
 def arm_weights(arm, char):
 	"""Braços em pose T: os pesos de cada braço refeitos pela posição ao longo
 	dele. Os do corpo do jogo vêm pela superfície mais perto e, num braço bem
@@ -916,9 +919,18 @@ def arm_weights(arm, char):
 			weights = {e.group: e.weight for e in v.groups if e.weight > 0}
 			in_chain = sum(w for g, w in weights.items() if g in chain_idx)
 			if x < elbow - d_elbow:
-				if in_chain == 0:
+				# o peso do tronco só fica junto ao ombro (a emenda com o
+				# peito) e some até ARM_TRUNK do braço: num braço grosso a
+				# face de dentro pegava peso do peito pela superfície mais
+				# perto e, com o braço cruzado à frente (arma de duas mãos),
+				# esses vértices ficavam com o peito e esticavam em lascas
+				f = min(1.0, max(0.0, (x - shoulder) / (ARM_TRUNK * (elbow - shoulder))))
+				f = f * f * (3 - 2 * f)
+				other = {g: w for g, w in weights.items() if g not in chain_idx}
+				keep = {g: w * (1 - f) for g, w in other.items()}
+				total = in_chain + f * sum(other.values())
+				if total <= 1e-6:
 					continue
-				keep, total = {g: w for g, w in weights.items() if g not in chain_idx}, in_chain
 			else:
 				keep, total = {}, 1.0
 			# Parte do braço, antebraço e mão em x (rampas no cotovelo e no pulso).
@@ -927,6 +939,10 @@ def arm_weights(arm, char):
 			share = {"arm_" + side: 1 - t_e, "forearm_" + side: t_e * (1 - t_w), "hand_" + side: t_w}
 			for g in list(weights):
 				if g not in keep:
+					char.vertex_groups[g].remove([v.index])
+				elif keep[g] > 1e-4:
+					char.vertex_groups[g].add([v.index], keep[g], "REPLACE")
+				else:
 					char.vertex_groups[g].remove([v.index])
 			for name, w in share.items():
 				if w * total > 1e-4:

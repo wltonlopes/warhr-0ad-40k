@@ -523,7 +523,7 @@
 			-1.079,
 			0.0
 		],
-		"texture": "skeletal/chaos/ec_noise_marine_t.png",
+		"texture": "skeletal/chaos/ec_flawless_blade_t.png",
 		"tris": 5000,
 		"tris_original": 12630
 	},
@@ -539,7 +539,7 @@
 			-1.157,
 			0.0
 		],
-		"texture": "skeletal/chaos/ec_noise_marine_t.png",
+		"texture": "skeletal/chaos/ec_infractor_t.png",
 		"tris": 5000,
 		"tris_original": 9498
 	},
@@ -571,7 +571,7 @@
 			-1.201,
 			0.0
 		],
-		"texture": "skeletal/chaos/ec_noise_marine_t.png",
+		"texture": "skeletal/chaos/ec_tormentor_t.png",
 		"tris": 5000,
 		"tris_original": 10382
 	},
@@ -1451,7 +1451,7 @@
 			-1.38,
 			0.0
 		],
-		"texture": "skeletal/chaos/ts_rubric_t.png",
+		"texture": "skeletal/chaos/ts_exalted_sorcerer_t.png",
 		"tris": 5000,
 		"tris_original": 16810
 	},
@@ -1499,7 +1499,7 @@
 			-1.49,
 			0.0
 		],
-		"texture": "skeletal/chaos/ts_rubric_t.png",
+		"texture": "skeletal/chaos/ts_scarab_occult_t.png",
 		"tris": 4958,
 		"tris_original": 18928
 	},
@@ -1515,7 +1515,7 @@
 			-0.825,
 			0.0
 		],
-		"texture": "skeletal/chaos/ts_infernal_master_t.png",
+		"texture": "skeletal/chaos/ts_sekhetar_t.png",
 		"tris": 4989,
 		"tris_original": 11580
 	},
@@ -1627,7 +1627,7 @@
 			-1.667,
 			0.0
 		],
-		"texture": "skeletal/chaos/we_berzerker_t.png",
+		"texture": "skeletal/chaos/we_eightbound_t.png",
 		"tris": 4972,
 		"tris_original": 14536
 	},

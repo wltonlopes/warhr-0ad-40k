@@ -124,6 +124,9 @@ KITS = {
 	"mechanico_lemon_russ.glb": ["am_leman_russ"],
 	"hell_stalker.glb": ["am_hell_stalker"],
 	"cathedral_tank.glb": ["am_cathedral_tank"],
+	# Guarda Imperial: Scion do Militarum Tempestus (2026-12-23), a infantaria
+	# de elite que desce de paraquedas da Valkyrie.
+	"tempestus_scioun.glb": ["ig_scion"],
 }
 
 # Textura maior que TEX (os prédios: o atlas 4096 do kit dividido por 4 ou 5 peças).
