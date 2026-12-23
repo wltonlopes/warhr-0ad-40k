@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Santuário do Culto Mechanicus (auxiliary) -->
+<Entity parent="structures/rome/barracks">
+  <Cost>
+    <BuildTime>45</BuildTime>
+    <Resources replace="">
+      <requisition>220</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="23.6" depth="27.0"/>
+    <Height>18.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="21.6" depth="25.0"/>
+  </Obstruction>
+  <Health>
+    <Max>2200</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>mechanicus</Civ>
+    <GenericName>Santuário do Culto Mechanicus</GenericName>
+    <SpecificName>Adeptus Mechanicus</SpecificName>
+    <Tooltip>Santuário do Culto Mechanicus: o templo do Omnissiah. Treina os Infiltradores Sicarianos e os fiéis do Culto da Máquina.</Tooltip>
+    <Icon>structures/mechanicus/mechanicus_cult_mechanicus_sanctum.png</Icon>
+    <Classes datatype="tokens">BattalionResupplyPoint DowAuxiliary</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/mechanicus/squad_sicarians
+    </Entities>
+  </Trainer>
+  <Population>
+    <Bonus>10</Bonus>
+  </Population>
+  <StatusBars>
+    <HeightOffset>21.0</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/mechanicus/auxiliary.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_5x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

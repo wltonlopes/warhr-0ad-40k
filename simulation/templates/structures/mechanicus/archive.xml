@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Arquivo Archaeotech (archive) -->
+<Entity parent="structures/rome/arsenal">
+  <Cost>
+    <BuildTime>60</BuildTime>
+    <Resources replace="">
+      <requisition>300</requisition>
+      <energy>150</energy>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="22.2" depth="25.0"/>
+    <Height>14.3</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="20.2" depth="23.0"/>
+  </Obstruction>
+  <Health>
+    <Max>2400</Max>
+  </Health>
+  <AutoBuildable>
+    <Rate>0.3</Rate>
+  </AutoBuildable>
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+  </BuildRestrictions>
+  <TerritoryDecay disable=""/>
+  <Identity>
+    <Civ>mechanicus</Civ>
+    <GenericName>Arquivo Archaeotech</GenericName>
+    <SpecificName>Adeptus Mechanicus</SpecificName>
+    <Tooltip>Arquivo Archaeotech (Nível 2): guarda os segredos da Era Sombria da Tecnologia. Pesquisa a artilharia, os bunkers e as fortificações da forja.</Tooltip>
+    <Icon>structures/mechanicus/mechanicus_archaeotech_archive.png</Icon>
+    <Classes datatype="tokens">DowArchive</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      w40k_ig_artillery_batteries
+      w40k_ig_rocket_artillery
+      w40k_ig_indirect_fire
+      w40k_ig_he_shells
+      w40k_ig_trenches
+      w40k_ig_obstacles
+      w40k_ig_bunkers
+      w40k_ig_reinforced_fortifications
+      w40k_ig_anti_air
+      w40k_ig_artillery_doctrine
+    </Technologies>
+  </Researcher>
+  <Trainer disable=""/>
+  <StatusBars>
+    <HeightOffset>17.3</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dow/mechanicus/archive.xml</Actor>
+    <FoundationActor>props/structures/decals/dirt_5x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

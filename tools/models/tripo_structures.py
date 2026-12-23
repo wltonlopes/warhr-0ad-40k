@@ -166,6 +166,8 @@ STRUCTURES = {
 	"noosphere_relay": ("mechanicus", 11.0, 0.2),          # Retransmissor da Noosfera (posto de escuta)
 	"cognis_defence_platform": ("mechanicus", 10.0, 0.2),  # Plataforma de Defesa Cognis (o canhão gira: GUNS)
 	"void_shield_generator": ("mechanicus", 24.0, 0.3),    # Gerador de Escudo de Vácuo (fortaleza)
+	"cult_mechanicus_sanctum": ("mechanicus", 26.0, 0.3),  # Santuário do Culto Mechanicus (segundo quartel)
+	"archaeotech_archive": ("mechanicus", 24.0, 0.3),      # Arquivo Archaeotech (pesquisa, nível 2)
 	# Hive City, moradias (refs/props/hive/hive_housing/PREDIOS DA HIVECITY.glb,
 	# separado por tools/models/glb_split.py; no GLB, de baixo para cima, a
 	# ordem inversa da prancha). Peças do mapa: art/meshes/props/hive/.

@@ -30,7 +30,7 @@
     <Civ>mechanicus</Civ>
     <GenericName>Fundição de Guerra Skitarii</GenericName>
     <SpecificName>Adeptus Mechanicus</SpecificName>
-    <Tooltip>Fundição de Guerra Skitarii: treina os Manípulos de Plasma e os Infiltradores Sicarianos.</Tooltip>
+    <Tooltip>Fundição de Guerra Skitarii: treina os Manípulos de Plasma Skitarii.</Tooltip>
     <Icon>structures/mechanicus/mechanicus_skitarii_war_foundry.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
     <Requirements disable=""/>
@@ -47,7 +47,6 @@
     <Entities datatype="tokens" replace="">
       units/mechanicus/squad_skitarii
       units/mechanicus/squad_skitarii_plasma
-      units/mechanicus/squad_sicarians
     </Entities>
   </Trainer>
   <Population>

@@ -58,7 +58,8 @@
 		// Quartel dos auxiliares (Tau: Centro de Moldagem Kroot).
 		["auxiliary", 1],
 		// Nível 2: termogerador (categoria Reactor), arsenal (libera o Nível 3), defesa antitanque.
-		["thermo", 1], ["arsenal", 1], ["at_turret", 2], ["thermo", 2], ["barracks", 2], ["generator", 6], ["banner", 3],
+		// Arquivo (Adeptus Mechanicus: Arquivo Archaeotech, as pesquisas de fortificação).
+		["thermo", 1], ["arsenal", 1], ["archive", 1], ["at_turret", 2], ["thermo", 2], ["barracks", 2], ["generator", 6], ["banner", 3],
 		// Nível 3: fortaleza (relíquia).
 		["fortress", 1], ["turret", 4], ["stable", 2], ["banner", 5]
 	];

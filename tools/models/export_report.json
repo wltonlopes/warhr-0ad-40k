@@ -3034,6 +3034,26 @@
 		"tris": 6127,
 		"tris_original": 6579
 	},
+	"mechanicus_archaeotech_archive": {
+		"ao": "structural/mechanicus/ao/archaeotech_archive.png",
+		"baked": true,
+		"max": [
+			10.599,
+			11.988,
+			14.048
+		],
+		"mesh": "structural/mechanicus/archaeotech_archive.dae",
+		"min": [
+			-10.599,
+			-12.0,
+			-0.286
+		],
+		"norm": "structural/mechanicus/archaeotech_archive_norm.png",
+		"spec": "structural/mechanicus/archaeotech_archive_spec.png",
+		"texture": "structural/mechanicus/archaeotech_archive.png",
+		"tris": 11000,
+		"tris_original": 11000
+	},
 	"mechanicus_cognis_defence_platform": {
 		"ao": "structural/mechanicus/ao/cognis_defence_platform.png",
 		"baked": true,
@@ -3078,6 +3098,26 @@
 		"texture": "structural/mechanicus/cognis_defence_platform_gun.png",
 		"tris": 2414,
 		"tris_original": 2414
+	},
+	"mechanicus_cult_mechanicus_sanctum": {
+		"ao": "structural/mechanicus/ao/cult_mechanicus_sanctum.png",
+		"baked": true,
+		"max": [
+			11.31,
+			12.99,
+			17.7
+		],
+		"mesh": "structural/mechanicus/cult_mechanicus_sanctum.dae",
+		"min": [
+			-11.313,
+			-13.0,
+			-0.301
+		],
+		"norm": "structural/mechanicus/cult_mechanicus_sanctum_norm.png",
+		"spec": "structural/mechanicus/cult_mechanicus_sanctum_spec.png",
+		"texture": "structural/mechanicus/cult_mechanicus_sanctum.png",
+		"tris": 11000,
+		"tris_original": 11000
 	},
 	"mechanicus_cybernetica_control_nexus": {
 		"ao": "structural/mechanicus/ao/cybernetica_control_nexus.png",

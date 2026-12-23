@@ -30,7 +30,7 @@
     <Civ>mechanicus</Civ>
     <GenericName>Nexo de Controle Cybernetica</GenericName>
     <SpecificName>Adeptus Mechanicus</SpecificName>
-    <Tooltip>Nexo de Controle Cybernetica (Nível 2): comanda os autômatos de guerra. Exigido pelo Nível 3; libera o Bombardeio Orbital.</Tooltip>
+    <Tooltip>Nexo de Controle Cybernetica (Nível 2): comanda os autômatos de guerra (chegam nos próximos lotes). Exigido pelo Nível 3; libera o Bombardeio Orbital.</Tooltip>
     <Icon>structures/mechanicus/mechanicus_cybernetica_control_nexus.png</Icon>
     <Classes datatype="tokens">DowTierBuilding DowArsenal</Classes>
     <Requirements>
@@ -38,18 +38,7 @@
     </Requirements>
   </Identity>
   <Researcher>
-    <Technologies datatype="tokens" replace="">
-      w40k_ig_artillery_batteries
-      w40k_ig_rocket_artillery
-      w40k_ig_indirect_fire
-      w40k_ig_he_shells
-      w40k_ig_trenches
-      w40k_ig_obstacles
-      w40k_ig_bunkers
-      w40k_ig_reinforced_fortifications
-      w40k_ig_anti_air
-      w40k_ig_artillery_doctrine
-    </Technologies>
+    <Technologies datatype="tokens" replace=""/>
   </Researcher>
   <Trainer disable=""/>
   <Population>

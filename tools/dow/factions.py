@@ -1183,7 +1183,7 @@ def sub_module(civ):
 ROLES = ["hq", "barracks", "generator", "thermo", "armory", "stable", "arsenal", "turret", "at_turret", "fortress"]
 ROLE_MODEL = dict(hq="civil_centre", barracks="barracks", generator="field", thermo="reactor", armory="forge", stable="stable",
 	arsenal="arsenal", turret="sentry_tower", at_turret="at_position", fortress="fortress", aerodrome="range",
-	listening_post="comms_centre", outpost="outpost", auxiliary="barracks")
+	listening_post="comms_centre", outpost="outpost", auxiliary="barracks", archive="arsenal")
 
 EXTRA_FILES = [
 	"audio/attack/weapon/w40k/",

@@ -54,6 +54,7 @@ TARGET = {
 	"thermic_plasma_reactor": (10000, 2048, "repack"), "mars_plasma_generator": (8000, 2048, "repack"),
 	"noosphere_relay": (8000, 1024, "repack"), "cognis_defence_platform": (5000, 1024, "repack"),
 	"cognis_defence_platform_gun": (4000, 1024, "repack"),
+	"cult_mechanicus_sanctum": (11000, 2048, "repack"), "archaeotech_archive": (11000, 2048, "repack"),
 	"sororitas_turret": (1500, 1024), "sororitas_turret_gun": (1000, 512),
 	# Necrons (peças de becron_structures.glb e necron_strutures01.glb)
 	"dormant_monolith": (4500, 2048), "greater_summoning_core": (4500, 2048), "forbidden_archive": (4000, 2048),

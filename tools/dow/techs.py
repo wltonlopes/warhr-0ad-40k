@@ -524,12 +524,19 @@ def civ_techs_by_slug(atlas):
 	return list({t["slug"]: t for t in techs}.values())
 
 
+# Civs que pesquisam parte das tecnologias da facção-mãe em outro prédio:
+# o Adeptus Mechanicus estuda as do arsenal da Guarda (artilharia e
+# fortificações) no Arquivo Archaeotech (papel archive).
+WHERE = {"mechanicus": {"arsenal": "archive"}}
+
+
 def research_lists(civ):
 	"""{papel do prédio: [ids]} da civ."""
 	_, techs = civ_techs(civ)
+	moved = WHERE.get(civ, {})
 	lists = {}
 	for t in techs:
-		lists.setdefault(t["where"], []).append(tech_id(t))
+		lists.setdefault(moved.get(t["where"], t["where"]), []).append(tech_id(t))
 	return lists
 
 
@@ -555,7 +562,7 @@ def patch_structures():
 	changed = 0
 	for civ in CIVS:
 		d = os.path.join(MOD, "simulation/templates/structures", civ)
-		for role in ("hq", "barracks", "armory", "stable", "arsenal", "fortress", "banner", "auxiliary"):
+		for role in ("hq", "barracks", "armory", "stable", "arsenal", "fortress", "banner", "auxiliary", "archive"):
 			path = os.path.join(d, role + ".xml")
 			if not os.path.exists(path):
 				continue

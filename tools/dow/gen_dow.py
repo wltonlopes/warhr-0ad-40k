@@ -927,12 +927,12 @@ TURRETS = {
 PARENTS = dict(hq="structures/rome/civil_centre", barracks="structures/rome/barracks", generator="structures/rome/field",
 	thermo="structures/rome/field", armory="structures/rome/forge", stable="structures/rome/stable", arsenal="structures/rome/arsenal",
 	turret="structures/rome/sentry_tower", at_turret="structures/rome/tower_artillery", fortress="structures/rome/fortress",
-	banner="structures/rome/sentry_tower", auxiliary="structures/rome/barracks")
+	banner="structures/rome/sentry_tower", auxiliary="structures/rome/barracks", archive="structures/rome/arsenal")
 COSTS = dict(hq=(1200, 400, 150), barracks=(250, 0, 45), generator=(80, 0, 30), thermo=(200, 100, 60), armory=(200, 0, 45),
 	stable=(250, 100, 60), arsenal=(300, 150, 60), turret=(100, 30, 30), at_turret=(150, 80, 40), fortress=(500, 400, 120),
-	banner=(220, 60, 40), auxiliary=(220, 0, 45))
-HP = dict(hq=5000, barracks=2500, generator=900, thermo=1600, armory=2000, stable=2800, arsenal=2600, turret=900, at_turret=1000, fortress=6000, banner=1800, auxiliary=2200)
-TIER = dict(stable=1, arsenal=2, thermo=2, at_turret=2, fortress=3)
+	banner=(220, 60, 40), auxiliary=(220, 0, 45), archive=(300, 150, 60))
+HP = dict(hq=5000, barracks=2500, generator=900, thermo=1600, armory=2000, stable=2800, arsenal=2600, turret=900, at_turret=1000, fortress=6000, banner=1800, auxiliary=2200, archive=2400)
+TIER = dict(stable=1, arsenal=2, thermo=2, at_turret=2, fortress=3, archive=2)
 POP = dict(hq=40, barracks=20, stable=10, arsenal=20, fortress=30, banner=10, auxiliary=10)
 
 
@@ -1012,6 +1012,7 @@ def gen_structures(civ, f, trains):
 			"at_turret": "Defesa contra veículos.",
 			"fortress": "Estrutura suprema (Nível 3): treina a unidade suprema da facção.",
 			"auxiliary": "Quartel dos auxiliares: treina os esquadrões aliados da facção.",
+			"archive": "Arquivo (Nível 2): pesquisa as tecnologias de fortificação e artilharia da facção.",
 			"banner": "Estandarte: atira na infantaria que chega perto e dá +10 de população. É a estrutura de nível (exigida pelo Nível 3) e libera o poder especial da facção (Nível 3).",
 		}[role]
 		tooltip = f.get("tooltips", {}).get(role, tooltip)

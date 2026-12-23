@@ -38,11 +38,13 @@
     <Entities datatype="tokens" replace="">
       structures/mechanicus/hq
       structures/mechanicus/barracks
+      structures/mechanicus/auxiliary
       structures/mechanicus/generator
       structures/mechanicus/thermo
       structures/mechanicus/armory
       structures/mechanicus/stable
       structures/mechanicus/arsenal
+      structures/mechanicus/archive
       structures/mechanicus/turret
       structures/mechanicus/fortress
       structures/mechanicus/trench
