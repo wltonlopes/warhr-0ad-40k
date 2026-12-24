@@ -1510,7 +1510,7 @@ CREATURES["ig_baneblade"] = dict(_legion_src("ig_baneblade"), civ="imperial", tr
 # comprimento, pedido do usuário; a ponta em -Z do arquivo é a proa, gira
 # 180 graus) e a Annihilation Barge (o crescente com a torre tesla). Voam baixo.
 CREATURES["nc_doomsday_ark"] = dict(_legion_src("nc_doomsday_ark"), civ="necron", tris=8000, smooth=50, tex_max=2048, length=17.0, lift=1.4,
-	faces=True, matrix=rot_z(180) @ Matrix.Scale(2.0, 4, (0.0, 1.0, 0.0)),
+	faces=True, matrix=Matrix.Scale(2.0, 4, (0.0, 1.0, 0.0)),
 	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.3), (0.5, 0.5, 0.7))],
 	parts=[], anims=_hover_anims(lean=3, bob=0.15))
 CREATURES["nc_annihilation_barge"] = dict(_legion_src("nc_annihilation_barge"), civ="necron", tris=7000, smooth=50, tex_max=2048, length=9.0,
