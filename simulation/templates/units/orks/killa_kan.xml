@@ -6,12 +6,12 @@
     <Ranged>
       <AttackName>Big shoota</AttackName>
       <Damage>
-        <Pierce>9</Pierce>
+        <Pierce>7</Pierce>
       </Damage>
-      <MaxRange>55</MaxRange>
+      <MaxRange>50</MaxRange>
       <MinRange>0</MinRange>
       <PrepareTime>300</PrepareTime>
-      <RepeatTime>450</RepeatTime>
+      <RepeatTime>500</RepeatTime>
       <Projectile>
         <ActorName>props/units/weapons/ammo/tracer_heavy.xml</ActorName>
         <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
@@ -27,8 +27,8 @@
     <Melee>
       <AttackName>Garra do Kan</AttackName>
       <Damage>
-        <Hack>35</Hack>
-        <Crush>25</Crush>
+        <Hack>28</Hack>
+        <Crush>20</Crush>
       </Damage>
       <MaxRange>5</MaxRange>
       <PrepareTime>500</PrepareTime>
@@ -39,10 +39,6 @@
           <Multiplier>3.0</Multiplier>
         </Specialist>
       </Bonuses>
-      <Knockback>
-        <Distance>3.5</Distance>
-        <Chance>35</Chance>
-      </Knockback>
     </Melee>
   </Attack>
   <Cost>
@@ -56,7 +52,7 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>850</Max>
+    <Max>650</Max>
   </Health>
   <Identity>
     <Civ>orks</Civ>
@@ -73,10 +69,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>18</Hack>
-        <Pierce>20</Pierce>
-        <Crush>8</Crush>
-        <Fire>8</Fire>
+        <Hack>14</Hack>
+        <Pierce>16</Pierce>
+        <Crush>6</Crush>
+        <Fire>6</Fire>
         <Poison>10</Poison>
       </Damage>
     </Entity>

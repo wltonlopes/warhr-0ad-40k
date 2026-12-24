@@ -6,7 +6,7 @@
     <Ranged>
       <AttackName>Blasta de grot</AttackName>
       <Damage>
-        <Pierce>1.67</Pierce>
+        <Pierce>1.33</Pierce>
       </Damage>
       <MaxRange>45</MaxRange>
       <MinRange>0</MinRange>
@@ -39,7 +39,7 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>60</Max>
+    <Max>45</Max>
   </Health>
   <Identity>
     <Civ>orks</Civ>
@@ -52,10 +52,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>3</Hack>
-        <Pierce>4</Pierce>
-        <Crush>2</Crush>
-        <Fire>2</Fire>
+        <Hack>2</Hack>
+        <Pierce>3</Pierce>
+        <Crush>1</Crush>
+        <Fire>1</Fire>
         <Poison>0</Poison>
       </Damage>
     </Entity>

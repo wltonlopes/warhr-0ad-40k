@@ -6,12 +6,12 @@
     <Ranged>
       <AttackName>Shoota</AttackName>
       <Damage>
-        <Pierce>7</Pierce>
+        <Pierce>4</Pierce>
       </Damage>
-      <MaxRange>55</MaxRange>
+      <MaxRange>50</MaxRange>
       <MinRange>0</MinRange>
       <PrepareTime>300</PrepareTime>
-      <RepeatTime>650</RepeatTime>
+      <RepeatTime>700</RepeatTime>
       <Projectile>
         <ActorName>props/units/weapons/ammo/tracer_rifle.xml</ActorName>
         <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
@@ -27,7 +27,7 @@
     <Melee>
       <AttackName>Choppa</AttackName>
       <Damage>
-        <Hack>12</Hack>
+        <Hack>7</Hack>
       </Damage>
       <MaxRange>4.5</MaxRange>
       <PrepareTime>500</PrepareTime>
@@ -44,7 +44,7 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>160</Max>
+    <Max>90</Max>
   </Health>
   <Identity>
     <Civ>orks</Civ>
@@ -56,10 +56,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>6</Hack>
-        <Pierce>8</Pierce>
-        <Crush>4</Crush>
-        <Fire>4</Fire>
+        <Hack>2</Hack>
+        <Pierce>2</Pierce>
+        <Crush>1</Crush>
+        <Fire>1</Fire>
         <Poison>0</Poison>
       </Damage>
     </Entity>

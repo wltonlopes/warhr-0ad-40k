@@ -606,9 +606,9 @@ def mech_robots_main(promo):
 # ----------------------------------------------------------------- Guarda
 # Guarda Imperial capturando um ponto: em posição de sentido, batendo
 # continência até a captura terminar (attack_capture corre em laço). A mão
-# direita vai à testa (o fuzil, preso a ela, fica de pé junto ao ombro, cano
-# para cima e um pouco para trás); o braço esquerdo fica esticado ao lado do
-# corpo e o queixo erguido.
+# direita vai à testa, deitada na horizontal com os dedos para o meio da
+# testa (a arma dela vai para o quadril durante a captura: retarget_actors.
+# sling); o braço esquerdo fica esticado ao lado do corpo e o queixo erguido.
 SALUTE_BROW = (0.3, 0.52, 0.3)    # mão na testa, a partir do ombro direito
 
 
@@ -616,7 +616,7 @@ def guard_salute(p, t):
 	s = math.sin(2 * math.pi * t)
 	p.twist(deg_bow=-3 + 0.6 * s, head=-6)
 	p.arm("R", np.array(SALUTE_BROW) + (0, 0.01 * s, 0), (-1, -0.1, 0.35))
-	p.weapon((-0.3, 1, -0.5), (-0.8, 0, 0.6))
+	p.weapon((1, 0.25, 0.15), (0, 0.3, -1))
 	p.arm("L", hang("L", 0.0, out=0.12) * 1.15, (0.3, 0, -1))
 
 

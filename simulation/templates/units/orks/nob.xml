@@ -6,8 +6,8 @@
     <Melee>
       <AttackName>Big choppa</AttackName>
       <Damage>
-        <Hack>40</Hack>
-        <Crush>10</Crush>
+        <Hack>28</Hack>
+        <Crush>8</Crush>
       </Damage>
       <MaxRange>4.5</MaxRange>
       <PrepareTime>500</PrepareTime>
@@ -24,7 +24,7 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>600</Max>
+    <Max>400</Max>
   </Health>
   <Identity>
     <Civ>orks</Civ>
@@ -36,10 +36,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>10</Hack>
-        <Pierce>12</Pierce>
-        <Crush>6</Crush>
-        <Fire>6</Fire>
+        <Hack>6</Hack>
+        <Pierce>6</Pierce>
+        <Crush>4</Crush>
+        <Fire>4</Fire>
         <Poison>0</Poison>
       </Damage>
     </Entity>

@@ -6,8 +6,8 @@
     <Population>0</Population>
     <BuildTime>8</BuildTime>
     <Resources replace="">
-      <requisition>18</requisition>
-      <energy>2</energy>
+      <requisition>11</requisition>
+      <energy>1</energy>
     </Resources>
   </Cost>
   <Identity>

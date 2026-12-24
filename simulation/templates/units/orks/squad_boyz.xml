@@ -3,10 +3,10 @@
 <!-- Esquadrão: Turba de Garotos -->
 <Entity parent="dow_squad|units/orks/boy">
   <Cost>
-    <Population>13</Population>
+    <Population>16</Population>
     <BuildTime>25</BuildTime>
     <Resources replace="">
-      <requisition>160</requisition>
+      <requisition>150</requisition>
       <energy>0</energy>
     </Resources>
   </Cost>
@@ -14,8 +14,8 @@
     <Role>assault</Role>
     <Columns>3</Columns>
     <Spacing>3.5</Spacing>
-    <MemberTemplates>units/orks/member_boy:7 units/orks/member_shoota:2 units/orks/member_burna:2</MemberTemplates>
-    <InitialMembers>5</InitialMembers>
+    <MemberTemplates>units/orks/member_boy:9 units/orks/member_shoota:3 units/orks/member_burna:2</MemberTemplates>
+    <InitialMembers>7</InitialMembers>
     <ReinforceAnywhere/>
   </BattalionLeader>
   <Trainer>
@@ -24,7 +24,7 @@
   <Identity>
     <GenericName>Turba de Garotos</GenericName>
     <SpecificName>Orks</SpecificName>
-    <Tooltip>Choppas e entusiasmo. Cresce até doze; shootas e burnas são as armas especiais. Começa com 6, cresce até 12: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Tooltip>Choppas e entusiasmo: frágeis um a um, vencem pelo número. Cresce até quinze; shootas e burnas são as armas especiais. Começa com 8, cresce até 15: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
     <Icon>w40k/orks_inf/r0c0.png</Icon>
     <SelectionGroupName/>
     <Requirements disable=""/>

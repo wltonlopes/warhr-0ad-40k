@@ -665,19 +665,19 @@
 			{
 				"Template": "units/orks/squad_boyz",
 				"Category": "infantry",
-				"Cost": 113,
+				"Cost": 110,
 				"Max": 8
 			},
 			{
 				"Template": "units/orks/squad_shoota",
 				"Category": "infantry",
-				"Cost": 126,
+				"Cost": 120,
 				"Max": 8
 			},
 			{
 				"Template": "units/orks/squad_nobz",
 				"Category": "infantry",
-				"Cost": 180,
+				"Cost": 166,
 				"Max": 8
 			},
 			{

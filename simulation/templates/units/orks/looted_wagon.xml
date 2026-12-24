@@ -14,7 +14,7 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>2800</Max>
+    <Max>2200</Max>
   </Health>
   <Identity>
     <Civ>orks</Civ>
@@ -31,10 +31,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>30</Hack>
-        <Pierce>30</Pierce>
-        <Crush>14</Crush>
-        <Fire>14</Fire>
+        <Hack>26</Hack>
+        <Pierce>26</Pierce>
+        <Crush>12</Crush>
+        <Fire>12</Fire>
         <Poison>10</Poison>
       </Damage>
     </Entity>

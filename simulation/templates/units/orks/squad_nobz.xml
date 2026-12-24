@@ -3,19 +3,19 @@
 <!-- Esquadrão: Nobz -->
 <Entity parent="dow_squad|units/orks/nob">
   <Cost>
-    <Population>6</Population>
+    <Population>7</Population>
     <BuildTime>25</BuildTime>
     <Resources replace="">
-      <requisition>360</requisition>
-      <energy>120</energy>
+      <requisition>320</requisition>
+      <energy>100</energy>
     </Resources>
   </Cost>
   <BattalionLeader>
     <Role>assault</Role>
     <Columns>3</Columns>
     <Spacing>3.5</Spacing>
-    <MemberTemplates>units/orks/member_nob:4</MemberTemplates>
-    <InitialMembers>2</InitialMembers>
+    <MemberTemplates>units/orks/member_nob:5</MemberTemplates>
+    <InitialMembers>3</InitialMembers>
     <ReinforceAnywhere/>
   </BattalionLeader>
   <Trainer>
@@ -24,7 +24,7 @@
   <Identity>
     <GenericName>Nobz</GenericName>
     <SpecificName>Orks</SpecificName>
-    <Tooltip>Os maiores da turba: big choppas e armadura de sucata. Começa com 3, cresce até 5: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Tooltip>Os maiores da turba: big choppas e armadura de sucata. Começa com 4, cresce até 6: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
     <Icon>w40k/orks_inf/r1c0.png</Icon>
     <SelectionGroupName/>
     <Requirements>

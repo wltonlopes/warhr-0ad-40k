@@ -6,17 +6,17 @@
     <Ranged>
       <AttackName>Rokkit</AttackName>
       <Damage>
-        <Pierce>40</Pierce>
-        <Crush>30</Crush>
+        <Pierce>16</Pierce>
+        <Crush>12</Crush>
       </Damage>
-      <MaxRange>85</MaxRange>
+      <MaxRange>75</MaxRange>
       <MinRange>6</MinRange>
       <PrepareTime>300</PrepareTime>
-      <RepeatTime>3500</RepeatTime>
+      <RepeatTime>4500</RepeatTime>
       <Bonuses>
         <Specialist>
           <Classes>Vehicle Structure</Classes>
-          <Multiplier>3.0</Multiplier>
+          <Multiplier>2.5</Multiplier>
         </Specialist>
       </Bonuses>
       <Projectile>
@@ -31,15 +31,11 @@
       </Projectile>
       <Splash>
         <Shape>Circular</Shape>
-        <Range>3</Range>
+        <Range>2</Range>
         <FriendlyFire>false</FriendlyFire>
         <Damage>
-          <Crush>15</Crush>
+          <Crush>6</Crush>
         </Damage>
-        <Knockback>
-          <Distance>3.9</Distance>
-          <Chance>45</Chance>
-        </Knockback>
       </Splash>
       <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
     </Ranged>
@@ -54,7 +50,7 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>170</Max>
+    <Max>100</Max>
   </Health>
   <Identity>
     <Civ>orks</Civ>
@@ -66,10 +62,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>6</Hack>
-        <Pierce>8</Pierce>
-        <Crush>4</Crush>
-        <Fire>4</Fire>
+        <Hack>2</Hack>
+        <Pierce>2</Pierce>
+        <Crush>1</Crush>
+        <Fire>1</Fire>
         <Poison>0</Poison>
       </Damage>
     </Entity>

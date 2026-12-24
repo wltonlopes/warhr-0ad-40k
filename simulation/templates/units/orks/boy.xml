@@ -6,7 +6,7 @@
     <Melee>
       <AttackName>Choppa</AttackName>
       <Damage>
-        <Hack>16</Hack>
+        <Hack>10</Hack>
       </Damage>
       <MaxRange>4.5</MaxRange>
       <PrepareTime>500</PrepareTime>
@@ -23,7 +23,7 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>170</Max>
+    <Max>100</Max>
   </Health>
   <Identity>
     <Civ>orks</Civ>
@@ -35,10 +35,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>6</Hack>
-        <Pierce>8</Pierce>
-        <Crush>4</Crush>
-        <Fire>4</Fire>
+        <Hack>2</Hack>
+        <Pierce>2</Pierce>
+        <Crush>1</Crush>
+        <Fire>1</Fire>
         <Poison>0</Poison>
       </Damage>
     </Entity>

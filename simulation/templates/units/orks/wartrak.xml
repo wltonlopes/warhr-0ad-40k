@@ -6,17 +6,17 @@
     <Ranged>
       <AttackName>Lança-rokkits</AttackName>
       <Damage>
-        <Pierce>30</Pierce>
-        <Crush>20</Crush>
+        <Pierce>16</Pierce>
+        <Crush>10</Crush>
       </Damage>
-      <MaxRange>70</MaxRange>
+      <MaxRange>65</MaxRange>
       <MinRange>0</MinRange>
       <PrepareTime>300</PrepareTime>
-      <RepeatTime>2400</RepeatTime>
+      <RepeatTime>3200</RepeatTime>
       <Bonuses>
         <Specialist>
           <Classes>Vehicle Structure</Classes>
-          <Multiplier>3.0</Multiplier>
+          <Multiplier>2.5</Multiplier>
         </Specialist>
       </Bonuses>
       <Projectile>
@@ -31,15 +31,11 @@
       </Projectile>
       <Splash>
         <Shape>Circular</Shape>
-        <Range>3</Range>
+        <Range>2</Range>
         <FriendlyFire>false</FriendlyFire>
         <Damage>
-          <Crush>10</Crush>
+          <Crush>6</Crush>
         </Damage>
-        <Knockback>
-          <Distance>3.9</Distance>
-          <Chance>45</Chance>
-        </Knockback>
       </Splash>
       <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
     </Ranged>
@@ -55,7 +51,7 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>700</Max>
+    <Max>500</Max>
   </Health>
   <Identity>
     <Civ>orks</Civ>
@@ -70,10 +66,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>8</Hack>
-        <Pierce>10</Pierce>
-        <Crush>6</Crush>
-        <Fire>6</Fire>
+        <Hack>6</Hack>
+        <Pierce>8</Pierce>
+        <Crush>4</Crush>
+        <Fire>4</Fire>
         <Poison>10</Poison>
       </Damage>
     </Entity>

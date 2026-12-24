@@ -6,13 +6,13 @@
     <Ranged>
       <AttackName>Kannon</AttackName>
       <Damage>
-        <Pierce>25</Pierce>
-        <Crush>50</Crush>
+        <Pierce>20</Pierce>
+        <Crush>40</Crush>
       </Damage>
-      <MaxRange>90</MaxRange>
+      <MaxRange>85</MaxRange>
       <MinRange>8</MinRange>
       <PrepareTime>300</PrepareTime>
-      <RepeatTime>4200</RepeatTime>
+      <RepeatTime>4800</RepeatTime>
       <Bonuses>
         <Specialist>
           <Classes>Vehicle Structure</Classes>
@@ -31,14 +31,14 @@
       </Projectile>
       <Splash>
         <Shape>Circular</Shape>
-        <Range>6</Range>
+        <Range>5</Range>
         <FriendlyFire>false</FriendlyFire>
         <Damage>
-          <Crush>35</Crush>
+          <Crush>25</Crush>
         </Damage>
         <Knockback>
-          <Distance>6.3</Distance>
-          <Chance>70</Chance>
+          <Distance>5.5</Distance>
+          <Chance>45</Chance>
         </Knockback>
       </Splash>
       <PreferredClasses datatype="tokens" replace="">Vehicle Structure</PreferredClasses>
@@ -64,7 +64,7 @@
     </SoundGroups>
   </Sound>
   <Vision>
-    <Range>100</Range>
+    <Range>95</Range>
   </Vision>
   <Veterancy/>
   <VisualActor>

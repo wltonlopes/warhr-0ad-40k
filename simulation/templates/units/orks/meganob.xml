@@ -6,12 +6,12 @@
     <Ranged>
       <AttackName>Kombi-shoota</AttackName>
       <Damage>
-        <Pierce>12</Pierce>
+        <Pierce>8</Pierce>
       </Damage>
-      <MaxRange>55</MaxRange>
+      <MaxRange>50</MaxRange>
       <MinRange>0</MinRange>
       <PrepareTime>300</PrepareTime>
-      <RepeatTime>600</RepeatTime>
+      <RepeatTime>700</RepeatTime>
       <Projectile>
         <ActorName>props/units/weapons/ammo/tracer_rifle.xml</ActorName>
         <ImpactActorName>props/units/weapons/ammo/bullet_impact.xml</ImpactActorName>
@@ -27,8 +27,8 @@
     <Melee>
       <AttackName>Garra de força</AttackName>
       <Damage>
-        <Hack>60</Hack>
-        <Crush>50</Crush>
+        <Hack>42</Hack>
+        <Crush>35</Crush>
       </Damage>
       <MaxRange>5.5</MaxRange>
       <PrepareTime>500</PrepareTime>
@@ -55,7 +55,7 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>1100</Max>
+    <Max>800</Max>
   </Health>
   <Identity>
     <Civ>orks</Civ>
@@ -67,10 +67,10 @@
   <Resistance>
     <Entity>
       <Damage replace="">
-        <Hack>20</Hack>
-        <Pierce>22</Pierce>
-        <Crush>14</Crush>
-        <Fire>14</Fire>
+        <Hack>12</Hack>
+        <Pierce>14</Pierce>
+        <Crush>8</Crush>
+        <Fire>8</Fire>
         <Poison>0</Poison>
       </Damage>
     </Entity>
