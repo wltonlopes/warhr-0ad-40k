@@ -59,6 +59,9 @@ def rot_z(deg):
 #         aos poucos para o quadril (hip_blend()); False desliga
 # rigid_parts (padrão 0,3) peças soltas menores que essa fração da altura vão
 #         inteiras com o osso que mais pesa nelas (rigid_parts()); 0 desliga
+# skirt   (padrão sem) meia largura, em fração da altura do quadril, do pano
+#         da frente que pende do quadril em vez de esticar entre as pernas
+#         (skirt_blend(); hábito dos Dark Angels, tabardos)
 # split_legs (padrão 0,4) apaga os triângulos que ligam as duas pernas abaixo
 #         dessa fração da altura (split_legs()); 0 desliga
 # tear_arms (padrão False) apaga as emendas entre braço/mão/arma e tronco
@@ -338,6 +341,9 @@ INFANTRY["ig_ratling_t"] = _kit("ig_ratling", "imperial", 0.65, 1.0, anim_scale=
 # fechado, a infantaria de elite que desce de paraquedas da Valkyrie.
 INFANTRY["ig_scion_t"] = _kit("ig_scion", "imperial", 1.0, 0.95, tris=6000)
 # Tecnomarine (Fuzileiros): servo-braços acima dos ombros (inteiros com o peito).
+# Fuzileiro dos Dark Angels (dark_angels.glb): hábito do capítulo na frente
+# das pernas (sem abrir o pano), a base dos capítulos com malha própria.
+INFANTRY["sm_dark_angel_t"] = _kit("sm_dark_angel", "marines", 1.5, 0.95, tris=7000, split_legs=0, skirt=0.2)
 INFANTRY["sm_techmarine_t"] = _kit("sm_techmarine", "marines", 1.5, 0.8, tris=7000, rigid=[((0.0, 0.0, 0.8), (1.0, 1.0, 1.0), "chest")])
 # Adeptus Mechanicus (scifi_robed_figure.glb): Skitarii (armadura magra,
 # antena acima do capuz), Enginseer (manto, braço servo nas costas: o
@@ -887,6 +893,45 @@ def hip_blend(arm, char):
 	log("   pélvis: %d vértices passam (em parte) para o quadril" % count)
 
 
+SKIRT_MAX = 0.8   # peso do quadril no meio do pano (o resto fica com as pernas)
+
+
+def skirt_blend(arm, char, half):
+	"""Pano pendurado na frente das pernas (hábito, tabardo): com split_legs 0
+	ele fica preso às duas coxas e vira um lençol esticado entre elas quando
+	as pernas se afastam. Na frente do corpo, perto da linha do meio (até
+	half x a altura do quadril para cada lado) e abaixo da cintura, o peso
+	passa aos poucos para o osso do quadril: o pano pende do cinto e só
+	acompanha um pouco as pernas. Transição suave para as bordas, sem emenda."""
+	hip = (arm.matrix_world @ arm.data.bones["hip"].head_local).z
+	width = half * hip
+	ys = sorted(v.co.y for v in char.data.vertices if v.co.z < hip)
+	mid = ys[len(ys) // 2]
+	group = char.vertex_groups.get("hip") or char.vertex_groups.new(name="hip")
+	index = group.index
+	count = 0
+	for v in char.data.vertices:
+		x, y, z = abs(v.co.x), v.co.y, v.co.z
+		# frente em -Y; só abaixo da cintura
+		if x >= width or y > mid or z > 1.05 * hip:
+			continue
+		u = 1 - x / width
+		t = SKIRT_MAX * u * u * (3 - 2 * u) * min(1.0, (1.05 * hip - z) / (0.15 * hip))
+		if t <= 0:
+			continue
+		old = 0.0
+		for g in v.groups:
+			if g.group == index:
+				old = g.weight
+			g.weight *= 1 - t
+		group.add([v.index], old * (1 - t) + t, "REPLACE")
+		count += 1
+	em.select([char])
+	bpy.ops.object.vertex_group_limit_total(group_select_mode="ALL", limit=4)
+	bpy.ops.object.vertex_group_normalize_all(group_select_mode="ALL", lock_active=False)
+	log("   pano da frente: %d vértices pendem do quadril" % count)
+
+
 ARM_TRUNK = 0.3   # fração do ombro ao cotovelo em que o peso do tronco some
 
 
@@ -1253,6 +1298,8 @@ def build(name, cfg):
 	transfer_weights(body, char)
 	if cfg.get("hip_blend", True):
 		hip_blend(arm, char)
+	if cfg.get("skirt"):
+		skirt_blend(arm, char, cfg["skirt"])
 	if cfg.get("arm_weights") and cfg["pose"] == "T":
 		arm_weights(arm, char)
 	if cfg.get("rigid_parts", 0.3):

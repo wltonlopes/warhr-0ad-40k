@@ -119,6 +119,28 @@ RECOLOR_MODELS = ["units/w40k/marines/tactical.xml", "units/tripo/marines/techma
 	"units/w40k/marines/dreadnought.xml", "vehicle/marines/land_speeder.xml", "vehicle/marines/land_raider.xml"]
 
 
+# Capítulos com malha própria (modelos do usuário, tools/fps/rig/rig_infantry.py):
+# nos actors listados a malha e a textura do Ultramarine viram as do capítulo
+# (cores originais, sem recolorir) e as variantes voltam à forma biped/...,
+# que tools/animation/retarget_actors.py ajusta à malha nova (todas as
+# correções: tronco de frente, mãos na arma, pés no chão, braço fora do peito).
+# Os outros capítulos seguem o mesmo caminho quando chegar o modelo deles.
+BASE_MESH = "skeletal/marines/marines_marine_t"
+CHAPTER_MESH = {
+	"dark_angels": ("skeletal/marines/sm_dark_angel_t", ["units/w40k/marines/tactical.xml", "units/w40k/marines/flamer.xml"]),
+}
+
+
+def own_mesh(ch, model, text):
+	"""Texto do actor com a malha própria do capítulo (ou None)."""
+	mesh, models = CHAPTER_MESH.get(ch, (None, ()))
+	if model not in models:
+		return None
+	base = os.path.basename(BASE_MESH)
+	text = text.replace('"%s.png"' % BASE_MESH, '"%s.png"' % mesh).replace(">%s.dae<" % BASE_MESH, ">%s.dae<" % mesh)
+	return text.replace("biped/rt/%s/" % base, "biped/")
+
+
 def chapter_model(ch, model):
 	if model not in RECOLOR_MODELS:
 		return model
@@ -257,6 +279,11 @@ def assets(write):
 				recolor(Image.open(src), c["color"]).convert("RGB").save(dst, optimize=True)
 		for model in RECOLOR_MODELS:
 			text = open(os.path.join(MOD, "art/actors", model), encoding="utf-8").read()
+			own = own_mesh(ch, model, text)
+			if own is not None:
+				text = re.sub(r"(<actor version)", "<!-- %s: malha própria do capítulo (tools/dow/chapters.py CHAPTER_MESH). -->\n\\1" % c["name"], own, 1)
+				write("art/actors/" + chapter_model(ch, model), text)
+				continue
 			for rel in RECOLOR:
 				text = text.replace('file="%s"' % rel, 'file="%s"' % chapter_texture(ch, rel))
 			text = re.sub(r"(<actor version)", "<!-- %s: cores do capítulo (tools/dow/chapters.py). -->\n\\1" % c["name"], text, 1)

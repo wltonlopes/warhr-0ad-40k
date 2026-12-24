@@ -1231,6 +1231,22 @@
 		"tris": 5064,
 		"tris_original": 5080
 	},
+	"sm_dark_angel_t": {
+		"max": [
+			3.033,
+			1.191,
+			6.078
+		],
+		"mesh": "skeletal/marines/sm_dark_angel_t.dae",
+		"min": [
+			-3.033,
+			-0.826,
+			0.0
+		],
+		"texture": "skeletal/marines/sm_dark_angel_t.png",
+		"tris": 7000,
+		"tris_original": 50000
+	},
 	"sm_techmarine_t": {
 		"max": [
 			3.624,
