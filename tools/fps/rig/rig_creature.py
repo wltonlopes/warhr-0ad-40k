@@ -340,6 +340,80 @@ def texture(char, cfg, name):
 	return out
 
 
+# Refino dos veículos (como tools/models/lowpoly_bake.py faz nos prédios): a
+# malha reduzida mantém o UV e a textura originais (nítidos), e o relevo da
+# malha ALTA, que a redução apaga (rebites, placas, grades, canos finos), é
+# assado num mapa normal no UV dela (Cycles, "selected to active"). O material
+# vira player_trans_parallax_spec (cor, normal com altura plana e especular).
+BAKE_NORM = 2048       # lado do mapa normal assado
+BAKE_SPEC = 1024       # especular (suave: não precisa de mais)
+BAKE_CAGE = 0.012      # fração do maior lado: até onde os raios saem da malha baixa
+BAKE_MARGIN = 8
+
+
+def bake_relief(low, high, cfg, name, tex_path):
+	import bmesh
+	sys.path.insert(0, os.path.join(MOD, "tools", "models"))
+	import tripo_structures as TS
+	# alta com as normais para fora (o relevo assado segue a normal dela)
+	bm = bmesh.new()
+	bm.from_mesh(high.data)
+	bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+	bm.to_mesh(high.data)
+	bm.free()
+	for p in high.data.polygons:
+		p.use_smooth = True
+	# cópia da baixa sem o verso novo (mesmo UV da frente: brigaria pelos pixels)
+	tmp = low.copy()
+	tmp.data = low.data.copy()
+	bpy.context.scene.collection.objects.link(tmp)
+	bm = bmesh.new()
+	bm.from_mesh(tmp.data)
+	layer = bm.faces.layers.int.get("verso")
+	if layer is not None:
+		bmesh.ops.delete(bm, geom=[f for f in bm.faces if f[layer]], context="FACES")
+	bm.to_mesh(tmp.data)
+	bm.free()
+	img = bpy.data.images.new(name + "_norm", BAKE_NORM, BAKE_NORM, alpha=False, float_buffer=False)
+	img.colorspace_settings.name = "Non-Color"
+	mat = bpy.data.materials.new(name + "_bake")
+	mat.use_nodes = True
+	node = mat.node_tree.nodes.new("ShaderNodeTexImage")
+	node.image = img
+	mat.node_tree.nodes.active = node
+	tmp.data.materials.clear()
+	tmp.data.materials.append(mat)
+	if not high.data.materials:
+		high.data.materials.append(bpy.data.materials.new(name + "_alta"))
+	scene = bpy.context.scene
+	scene.render.engine = "CYCLES"
+	scene.cycles.device = "CPU"
+	scene.cycles.samples = 4
+	lo, hi = em.bounds([low])
+	cage = BAKE_CAGE * max(hi[i] - lo[i] for i in range(3))
+	bpy.ops.object.select_all(action="DESELECT")
+	high.select_set(True)
+	tmp.select_set(True)
+	bpy.context.view_layer.objects.active = tmp
+	# verde invertido, como o do jogo (o shader faz y = -y)
+	bpy.ops.object.bake(type="NORMAL", normal_space="TANGENT", normal_r="POS_X", normal_g="NEG_Y", normal_b="POS_Z",
+		use_selected_to_active=True, cage_extrusion=cage, margin=BAKE_MARGIN, use_clear=True)
+	n = np.array(img.pixels[:], dtype=np.float32).reshape(BAKE_NORM, BAKE_NORM, 4)[..., :3] * 2 - 1
+	n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-6)
+	base = tex_path[:-4]
+	# altura plana (alfa 1): o parallax do material não entorta a textura
+	TS.write_png(base + "_norm.png", np.dstack((n * 0.5 + 0.5, np.ones(n.shape[:2], dtype=np.float32))))
+	# especular da cor (metal claro brilha, tinta forte e sujeira não)
+	TS.MAPS_SIZE = BAKE_SPEC
+	TS.NORM_SIZE = BAKE_SPEC
+	detail = base + "_detail_tmp.png"
+	TS.surface_maps(tex_path, detail, base + "_spec.png", 1.0)
+	os.remove(detail)
+	bpy.data.objects.remove(tmp)
+	bpy.data.objects.remove(high)
+	log("   relevo da malha alta assado: %s_norm.png (%d), %s_spec.png" % (os.path.basename(base), BAKE_NORM, os.path.basename(base)))
+
+
 def build_armature(char, cfg, name):
 	lo, hi = em.bounds([char])
 	data = bpy.data.armatures.new(name)
@@ -593,8 +667,19 @@ def fix_faces(bm, mw):
 	flip = [faces[i] for i in np.where((back >= m) & (front < k * back))[0]]
 	both = [faces[i] for i in np.where((back >= np.maximum(m, k * front)) & (front >= np.maximum(m, k * back)))[0]]
 	bmesh.ops.reverse_faces(bm, faces=flip)
+	# o verso novo divide o UV com a face da frente: o bake (bake_relief) o deixa
+	# de fora (a camada nasce antes: criá-la depois invalida as faces guardadas)
+	layer = bm.faces.layers.int.get("verso")
+	if layer is None:
+		idx = [f.index for f in both]
+		layer = bm.faces.layers.int.new("verso")
+		bm.faces.ensure_lookup_table()
+		both = [bm.faces[i] for i in idx]
 	dup = bmesh.ops.duplicate(bm, geom=both)
-	bmesh.ops.reverse_faces(bm, faces=[g for g in dup["geom"] if isinstance(g, bmesh.types.BMFace)])
+	dup_faces = [g for g in dup["geom"] if isinstance(g, bmesh.types.BMFace)]
+	bmesh.ops.reverse_faces(bm, faces=dup_faces)
+	for f in dup_faces:
+		f[layer] = 1
 	log("   faces: %d invertidas, %d com verso novo (de %d; %d vistas só pela frente)" % (len(flip), len(both), len(faces),
 		int(((front >= m) & (back < m)).sum())))
 
@@ -616,6 +701,13 @@ def build(name, cfg):
 		bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-4 * max(hi[i] - lo[i] for i in range(3)))
 		bm.to_mesh(char.data)
 		bm.free()
+	high = None
+	if cfg.get("bake"):
+		# a malha alta fica para o bake do relevo (bake_relief), na mesma posição
+		high = char.copy()
+		high.data = char.data.copy()
+		high.name = name + "_alta"
+		bpy.context.scene.collection.objects.link(high)
 	if cfg.get("tris") and before > cfg["tris"]:
 		mod = char.modifiers.new("Decimate", "DECIMATE")
 		mod.ratio = cfg["tris"] / before
@@ -642,7 +734,9 @@ def build(name, cfg):
 		if hasattr(char.data, "use_auto_smooth"):
 			char.data.use_auto_smooth = True
 			char.data.auto_smooth_angle = math.radians(cfg["smooth"])
-	texture(char, cfg, name)
+	tex_path = texture(char, cfg, name)
+	if high is not None:
+		bake_relief(char, high, cfg, name, tex_path)
 	lo, hi = em.bounds([char])
 	log("   %d -> %d tris, caixa %s %s" % (before, em.tri_count(char), [round(c, 2) for c in lo], [round(c, 2) for c in hi]))
 	arm = build_armature(char, cfg, name)
@@ -1590,6 +1684,11 @@ CREATURES["fauna_barking_toad"] = _quad("fauna_barking_toad", 3.6, (0.22, 0.42),
 # Tanques e máquinas das Sororitas e dos Mecânicos: faces do avesso consertadas.
 for _k in ("sor_immolator", "sor_exorcist", "am_leman_russ", "am_hell_stalker", "am_cathedral_tank", "am_omnissiah", "am_aetos"):
 	CREATURES[_k] = dict(CREATURES[_k], faces=True)
+# Veículos refinados (bake_relief): o relevo da malha alta num mapa normal e
+# um pouco mais de triângulos na silhueta. Só os que têm a malha alta na pasta
+# de trabalho (dl_legion/<nome>/<nome>.obj, tools/models/legion_kits.py).
+for _k, _tris in (("ig_baneblade", 12000), ("ork_stompa", 12000), ("nc_doomsday_ark", 10000), ("nc_annihilation_barge", 9000)):
+	CREATURES[_k] = dict(CREATURES[_k], bake=True, tris=_tris)
 
 
 def main():

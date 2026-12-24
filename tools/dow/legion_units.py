@@ -42,6 +42,7 @@ def setup(module):
 	H = module
 
 
+MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 SKEL = "skeletal/chaos/"
 # Peças do mesmo kit com o mesmo atlas: uma textura só (a da primeira peça).
 SHARED_TEXTURE = {"ts_exalted_sorcerer_t": "ts_rubric_t", "ts_scarab_occult_t": "ts_rubric_t", "dg_poxwalker_t": "dg_plague_marine_t",
@@ -81,6 +82,12 @@ def _creature(mesh, note, walk_speed=8, run_speed=11, melee=True, shoot=None, de
 		'\t\t\t<textures>\n\t\t\t\t<texture file="%s%s.png" name="baseTex"/>\n\t\t\t</textures>\n\t\t</variant>\n\t</group>\n\t<group>\n'
 		'\t\t<variant frequency="1" name="Idle">\n\t\t\t<animations>\n\t\t\t\t<animation file="%sidle.dae" name="Idle" speed="100"/>\n'
 		'\t\t\t</animations>\n\t\t</variant>\n') % (note, mesh, skel, mesh, skel, SHARED_TEXTURE.get(mesh, mesh), anim)
+	# veículo refinado (rig_creature.bake_relief): relevo da malha alta e especular
+	tex = skel + SHARED_TEXTURE.get(mesh, mesh)
+	refined = os.path.isfile(os.path.join(MOD, "art", "textures", "skins", tex + "_norm.png"))
+	if refined:
+		out = out.replace('name="baseTex"/>\n', 'name="baseTex"/>\n\t\t\t\t<texture file="%s_norm.png" name="normTex"/>\n'
+			'\t\t\t\t<texture file="%s_spec.png" name="specTex"/>\n' % (tex, tex), 1)
 	out += ('\t\t<variant name="Walk">\n\t\t\t<animations>\n\t\t\t\t<animation file="%swalk.dae" name="Walk" speed="%d"/>\n\t\t\t</animations>\n\t\t</variant>\n'
 		'\t\t<variant name="Run">\n\t\t\t<animations>\n\t\t\t\t<animation file="%swalk.dae" name="Run" speed="%d"/>\n\t\t\t</animations>\n\t\t</variant>\n') % (
 		anim, walk_speed, anim, run_speed)
@@ -93,6 +100,9 @@ def _creature(mesh, note, walk_speed=8, run_speed=11, melee=True, shoot=None, de
 	out += ('\t\t<variant name="death">\n\t\t\t<animations>\n\t\t\t\t<animation file="%sdeath.dae" name="Death" speed="100"/>\n\t\t\t</animations>\n'
 		'\t\t\t<props>\n\t\t\t\t<prop actor="%s" attachpoint="root"/>\n\t\t\t</props>\n\t\t</variant>\n\t</group>\n'
 		'\t<material>player_trans.xml</material>\n</actor>\n') % (anim, death_fx)
+	if refined:
+		# altura plana no alfa do normal: o parallax não entorta a textura
+		out = out.replace("player_trans.xml", "player_trans_parallax_spec.xml")
 	return out
 
 

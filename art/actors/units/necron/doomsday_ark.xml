@@ -7,6 +7,8 @@
 			<mesh>skeletal/necron/nc_doomsday_ark.dae</mesh>
 			<textures>
 				<texture file="skeletal/necron/nc_doomsday_ark.png" name="baseTex"/>
+				<texture file="skeletal/necron/nc_doomsday_ark_norm.png" name="normTex"/>
+				<texture file="skeletal/necron/nc_doomsday_ark_spec.png" name="specTex"/>
 			</textures>
 		</variant>
 	</group>
@@ -43,5 +45,5 @@
 			</props>
 		</variant>
 	</group>
-	<material>player_trans.xml</material>
+	<material>player_trans_parallax_spec.xml</material>
 </actor>
