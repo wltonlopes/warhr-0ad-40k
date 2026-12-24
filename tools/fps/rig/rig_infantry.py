@@ -344,6 +344,8 @@ INFANTRY["ig_scion_t"] = _kit("ig_scion", "imperial", 1.0, 0.95, tris=6000)
 # Fuzileiro dos Dark Angels (dark_angels.glb): hábito do capítulo na frente
 # das pernas (sem abrir o pano), a base dos capítulos com malha própria.
 INFANTRY["sm_dark_angel_t"] = _kit("sm_dark_angel", "marines", 1.5, 0.95, tris=7000, split_legs=0, skirt=0.2)
+# Fuzileiro dos Blood Angels (blood_angels_corr.glb): armadura vermelha, sem pano.
+INFANTRY["sm_blood_angel_t"] = _kit("sm_blood_angel", "marines", 1.5, 0.95, tris=7000)
 INFANTRY["sm_techmarine_t"] = _kit("sm_techmarine", "marines", 1.5, 0.8, tris=7000, rigid=[((0.0, 0.0, 0.8), (1.0, 1.0, 1.0), "chest")])
 # Adeptus Mechanicus (scifi_robed_figure.glb): Skitarii (armadura magra,
 # antena acima do capuz), Enginseer (manto, braço servo nas costas: o

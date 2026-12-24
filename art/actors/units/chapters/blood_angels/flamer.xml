@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
 <!-- Fuzileiro com Lança-chamas (de units/tripo/marines/marine_flamer.xml) -->
-<!-- Blood Angels: cores do capítulo (tools/dow/chapters.py). -->
+<!-- Blood Angels: malha própria do capítulo (tools/dow/chapters.py CHAPTER_MESH). -->
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/rt/marines_marine_t/assault_rifle/relax_1.xml">
-			<mesh>skeletal/marines/marines_marine_t.dae</mesh>
+		<variant file="biped/rt/sm_blood_angel_t/assault_rifle/relax_1.xml">
+			<mesh>skeletal/marines/sm_blood_angel_t.dae</mesh>
 			<props>
 				<prop actor="props/units/weapons/marines_heavy_flamer.xml" attachpoint="weapon_R"/>
 			</props>
 			<textures>
-				<texture file="chapters/blood_angels/marines_marine_t.png" name="baseTex"/>
+				<texture file="skeletal/marines/sm_blood_angel_t.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>
 	<group>
 		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rt/marines_marine_t/assault_rifle/ready_1.xml" name="ready"/>
-		<variant file="biped/rt/marines_marine_t/attack_melee_chainsword.xml"/>
-		<variant file="biped/rt/marines_marine_t/attack_capture.xml"/>
-		<variant file="biped/rt/marines_marine_t/build.xml"/>
-		<variant file="biped/rt/marines_marine_t/death_infantry.xml"/>
-		<variant file="biped/rt/marines_marine_t/jump_infantry.xml"/>
+		<variant file="biped/rt/sm_blood_angel_t/assault_rifle/ready_1.xml" name="ready"/>
+		<variant file="biped/rt/sm_blood_angel_t/attack_melee_chainsword.xml"/>
+		<variant file="biped/rt/sm_blood_angel_t/attack_capture.xml"/>
+		<variant file="biped/rt/sm_blood_angel_t/build.xml"/>
+		<variant file="biped/rt/sm_blood_angel_t/death_infantry.xml"/>
+		<variant file="biped/rt/sm_blood_angel_t/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

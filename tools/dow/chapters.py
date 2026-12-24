@@ -128,6 +128,7 @@ RECOLOR_MODELS = ["units/w40k/marines/tactical.xml", "units/tripo/marines/techma
 BASE_MESH = "skeletal/marines/marines_marine_t"
 CHAPTER_MESH = {
 	"dark_angels": ("skeletal/marines/sm_dark_angel_t", ["units/w40k/marines/tactical.xml", "units/w40k/marines/flamer.xml"]),
+	"blood_angels": ("skeletal/marines/sm_blood_angel_t", ["units/w40k/marines/tactical.xml", "units/w40k/marines/flamer.xml"]),
 }
 
 

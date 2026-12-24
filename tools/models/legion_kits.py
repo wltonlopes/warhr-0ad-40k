@@ -129,9 +129,9 @@ KITS = {
 	"tempestus_scioun.glb": ["ig_scion"],
 	# Dark Angels (2026-12-24): Fuzileiro tático com o hábito do capítulo, a
 	# base dos capítulos com malha própria (tools/dow/chapters.py CHAPTER_MESH).
-	# blood_angels.glb chegou como cópia byte a byte deste arquivo (verde,
-	# espada alada): fica de fora até vir o modelo vermelho.
 	"dark_angels.glb": ["sm_dark_angel"],
+	# Blood Angels (2026-12-24, o arquivo certo: blood_angels_corr.glb).
+	"blood_angels_corr.glb": ["sm_blood_angel"],
 	# Super unidades (2026-12-24): o Stompa dos Orks, o Baneblade da Guarda e
 	# as naves Necron (a Doomsday Ark, esticada no comprimento pelo rig, e a
 	# Annihilation Barge).
