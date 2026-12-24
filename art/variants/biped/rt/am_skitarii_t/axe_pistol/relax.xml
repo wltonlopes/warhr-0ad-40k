@@ -5,8 +5,8 @@
     <animation file="biped/rt/am_skitarii_t/infantry/swordsman/idle_ready_shieldarm_01.dae" name="Idle" id="idle1" speed="90" />
     <animation file="biped/rt/am_skitarii_t/infantry/swordsman/idle_ready_shieldarm_03.dae" name="Idle" id="idle2" speed="90" />
     <animation file="biped/rt/am_skitarii_t/infantry/swordsman/idle_ready_shieldarm_04.dae" name="Idle" id="idle3" speed="90" />
-    <animation file="biped/rt/am_skitarii_t/infantry/swordsman/jog_ready_shieldarm_aimL.dae" name="Walk" id="walk4" speed="10" />
-    <animation file="biped/rt/am_skitarii_t/infantry/swordsman/jog_ready_shieldarm_aimL.dae" name="Walk" id="walk5" speed="11" />
+    <animation file="biped/rt/am_skitarii_t/infantry/swordsman/jog_ready_shieldarm_aimL.dae" name="Walk" id="walk4" speed="10.3" />
+    <animation file="biped/rt/am_skitarii_t/infantry/swordsman/jog_ready_shieldarm_aimL.dae" name="Walk" id="walk5" speed="11.4" />
     <animation file="biped/rt/am_skitarii_t/infantry/swordsman/run_ready_shieldarm_aimL.dae" name="Run" id="run6" speed="8" />
     <animation file="biped/rt/am_skitarii_t/infantry/swordsman/run_ready_shieldarm_aimL.dae" name="Run" id="run7" speed="9" />
     <animation event="0.5" file="biped/rt/am_skitarii_t/infantry/axe/attack_melee_shield_01.dae" name="attack_melee" id="attack1" speed="100" />

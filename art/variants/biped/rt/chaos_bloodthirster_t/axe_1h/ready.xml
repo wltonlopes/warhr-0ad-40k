@@ -4,8 +4,8 @@
   <animations>
     <animation file="biped/rt/chaos_bloodthirster_t/infantry/swordsman/idle_ready_shieldarm_01.dae" name="Idle" id="idle1" speed="100" />
     <animation file="biped/rt/chaos_bloodthirster_t/infantry/swordsman/idle_ready_shieldarm_02.dae" name="Idle" id="idle2" speed="100" />
-    <animation file="biped/rt/chaos_bloodthirster_t/infantry/swordsman/jog_ready_shieldarm.dae" name="Walk" id="walk3" speed="2.7" />
-    <animation file="biped/rt/chaos_bloodthirster_t/infantry/swordsman/jog_ready_shieldarm.dae" name="Walk" id="walk4" speed="2.9" />
+    <animation file="biped/rt/chaos_bloodthirster_t/infantry/swordsman/jog_ready_shieldarm.dae" name="Walk" id="walk3" speed="2.8" />
+    <animation file="biped/rt/chaos_bloodthirster_t/infantry/swordsman/jog_ready_shieldarm.dae" name="Walk" id="walk4" speed="3" />
     <animation file="biped/rt/chaos_bloodthirster_t/infantry/swordsman/run_ready_shieldarm.dae" name="Run" id="run5" speed="2.2" />
     <animation file="biped/rt/chaos_bloodthirster_t/infantry/swordsman/run_ready_shieldarm.dae" name="Run" id="run6" speed="2.4" />
     <animation event="0.5" file="biped/rt/chaos_bloodthirster_t/infantry/axe/attack_melee_shield_01.dae" name="attack_melee" id="attack1" speed="100" />

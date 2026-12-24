@@ -98,7 +98,8 @@ def read_psa(data):
 
 def animation_bytes(anim):
 	rel = "art/animation/" + anim
-	for base in (MOD, os.path.join(MOD, "..", "mars_wars")):
+	# mod irmão com as animações de fuzil de origem (MARS_WARS muda o caminho)
+	for base in (MOD, os.environ.get("MARS_WARS") or os.path.join(MOD, "..", "mars_wars")):
 		if os.path.isfile(os.path.join(base, rel)):
 			status, data, msgs = check_dae.to_bytes("psa", open(os.path.join(base, rel), "rb").read())
 			if status:

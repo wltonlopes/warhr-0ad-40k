@@ -6,8 +6,8 @@
     <animation file="biped/rt/de_mandrake_t/infantry/swordsman/idle_ready_shieldarm_02.dae" name="Idle" id="idle2" speed="80" />
     <animation file="biped/rt/de_mandrake_t/infantry/swordsman/idle_ready_shieldarm_03.dae" name="Idle" id="idle3" speed="80" />
     <animation file="biped/rt/de_mandrake_t/infantry/swordsman/idle_ready_shieldarm_04.dae" name="Idle" id="idle4" speed="80" />
-    <animation file="biped/rt/de_mandrake_t/infantry/swordsman/jog_relax_shieldarm.dae" name="Walk" id="walk5" speed="10" />
-    <animation file="biped/rt/de_mandrake_t/infantry/swordsman/jog_relax_shieldarm.dae" name="Walk" id="walk6" speed="11" />
+    <animation file="biped/rt/de_mandrake_t/infantry/swordsman/jog_relax_shieldarm.dae" name="Walk" id="walk5" speed="10.3" />
+    <animation file="biped/rt/de_mandrake_t/infantry/swordsman/jog_relax_shieldarm.dae" name="Walk" id="walk6" speed="11.4" />
     <animation file="biped/rt/de_mandrake_t/infantry/swordsman/run_relax_shieldarm.dae" name="Run" id="run7" speed="8" />
     <animation file="biped/rt/de_mandrake_t/infantry/swordsman/run_relax_shieldarm.dae" name="Run" id="run8" speed="9" />
     <animation event="0.5" file="biped/rt/de_mandrake_t/infantry/swordsman/attack_melee_shieldarm_01.dae" name="attack_melee" id="attack1" speed="100" />

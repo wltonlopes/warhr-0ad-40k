@@ -22,6 +22,19 @@ Aqui, para cada malha bípede do mod usada por um actor:
     mirando), a mão esquerda volta à arma (IK, grip_left) e a caminhada
     do lanceiro com escudo vira a do fuzil.
 
+Em todas as malhas (auditoria de 2026-12-24, tools/animation/anim_audit.py):
+  - contato com o chão: a sola da bota não entra no chão (o pé gira no
+    tornozelo o mínimo para encostar; as botas grandes enfiavam o bico);
+  - peito fundo (colete, bolsas) sem ombros alargados: a arma também se
+    afasta do peito, com folga menor (VEST_*);
+  - braço esquerdo solto e pendurado ao lado de um tronco mais largo que o
+    do corpo do jogo: o ombro abre para fora o quanto falta (ABDUCT_*);
+  - quem tem fuzil anda com a caminhada do fuzil (não a do escudo);
+  - laço com um quadro faltando na emenda ganha o quadro intermediário.
+Corpo largo (Astartes, Ogryn), além do acima: a arma vem para o meio do corpo
+com o antebraço direito à frente do peitoral, e a mão esquerda segura mais à
+frente, perto da ponta, até onde o braço alcança com o cotovelo dobrado.
+
 Grava art/animation/biped/rt/<malha>/... (.cached.psa), as variantes em
 art/variants/biped/rt/<malha>/... e troca, nos actors, as variantes
 biped/... pelas da malha. Roda por último no pipeline (os geradores de actors
@@ -32,6 +45,7 @@ Uso (na pasta do mod):  python3 tools/animation/retarget_actors.py [actor ...]
 import glob
 import os
 import re
+import struct
 import sys
 import xml.etree.ElementTree as ET
 
@@ -241,7 +255,59 @@ def grip_weight(states, f):
 	return min(1.0, max(0.0, (GRIP_FADE - d) / (GRIP_FADE - GRIP)))
 
 
-def grip_left(out, rots, states, local):
+# Corpo largo (Astartes, Ogryn): a mão esquerda segura a arma mais à frente,
+# perto da ponta: a distância entre as mãos, ao longo da arma (da mão direita
+# para a esquerda), fica em pelo menos esta fração da altura da malha. Os
+# braços grossos ganham espaço e o antebraço não cruza o peitoral.
+GRIP_SPAN = 0.17
+REACH_BENT = 0.92
+# ... e a arma vem para o meio do corpo e para a frente: a mão direita anda
+# esta fração do caminho até a linha do meio (entre os ombros) e esta fração
+# da altura para a frente. Junto ao ombro direito de um corpo largo, a arma
+# ficava longe demais e o braço esquerdo esticava reto sem alcançá-la.
+CENTER_WEAPON = 1.0
+FORWARD_WEAPON = 0.0
+
+
+# Espessura do antebraço (fração da altura) que tem de passar à frente do peito.
+FOREARM_CLEAR = 0.06
+
+
+def center_weapon(out, rots, states, local, bind, height, chest=None):
+	for f in range(len(out)):
+		w = grip_weight(states, f)
+		if w <= 0:
+			continue
+		side = out[f, ARM_L, :3] - out[f, ARM_R, :3]
+		side[1] = 0.0
+		half = np.linalg.norm(side) / 2
+		if half < 1e-6:
+			continue
+		side /= 2 * half
+		fwd = rots[f, CHEST] @ bind[CHEST][1].T @ np.array((0.0, 0.0, 1.0))
+		fwd[1] = 0.0
+		fwd /= np.linalg.norm(fwd) + 1e-9
+		# a frente é o lado para onde a arma aponta (mão esquerda à frente da direita)
+		if np.dot(states[f, HAND_L, :3] - states[f, HAND_R, :3], fwd) < 0:
+			fwd = -fwd
+		shift = w * (CENTER_WEAPON * half * side + FORWARD_WEAPON * height * fwd)
+		arm_ik(out, rots, local, f, ARM_R, NAMES.index("forearm_R"), HAND_R, out[f, HAND_R, :3] + shift)
+		if chest is None:
+			continue
+		# o antebraço direito passa à frente da superfície do peito: com a mão
+		# no meio do corpo, ele deitava sobre o peitoral
+		ft = rots[f, CHEST] @ bind[CHEST][1].T @ chest[1]
+		need = chest[0] + FOREARM_CLEAR * height
+		for _ in range(4):
+			fr = NAMES.index("forearm_R")
+			pts = [out[f, fr, :3] * (1 - t) + out[f, HAND_R, :3] * t for t in (0.35, 0.65, 1.0)]
+			gap = min(np.dot(p - out[f, CHEST, :3], ft) for p in pts)
+			if gap >= need:
+				break
+			arm_ik(out, rots, local, f, ARM_R, fr, HAND_R, out[f, HAND_R, :3] + w * (need - gap) * 1.5 * ft)
+
+
+def grip_left(out, rots, states, local, span=0.0):
 	"""Corpo largo: os ombros mais afastados (e o tronco desvirado) tiram a
 	mão esquerda da arma. Onde a animação segura a arma com as duas mãos, a
 	esquerda volta ao mesmo ponto em relação à direita (a arma pende da
@@ -253,6 +319,19 @@ def grip_left(out, rots, states, local):
 		if w <= 0:
 			continue
 		d = states[f, HAND_L, :3] - states[f, HAND_R, :3]
+		n = np.linalg.norm(d)
+		if span > n > 1e-6:
+			# mais perto da ponta, mas só até onde o braço esquerdo alcança
+			# com o cotovelo ainda dobrado (braço travado reto não é natural)
+			reach = REACH_BENT * (np.linalg.norm(local[FOREARM_L]) + np.linalg.norm(local[HAND_L]))
+			lo, hi = n, span
+			for _ in range(12):
+				mid = (lo + hi) / 2
+				if np.linalg.norm(out[f, HAND_R, :3] + d * (mid / n) - out[f, arm_l, :3]) <= reach:
+					lo = mid
+				else:
+					hi = mid
+			d = d * (lo / n)
 		H0 = out[f, HAND_L, :3]
 		# o cotovelo abre para fora e para baixo: com ele junto ao corpo, o
 		# antebraço que cruza até a arma atravessava o peitoral largo
@@ -290,6 +369,171 @@ def chest_front(m):
 
 SOURCE_CHEST = None
 
+# Peito mais fundo que o do corpo do jogo (colete, bolsas, placas) sem os
+# ombros alargados: a arma também se afasta do peito, com folga menor.
+VEST_DEPTH = 1.2
+VEST_MARGIN = 0.2
+
+
+def source_chest():
+	global SOURCE_CHEST
+	if SOURCE_CHEST is None:
+		SOURCE_CHEST = chest_front(pp.read_pmd(sa.check_dae.to_bytes("pmd", open(REFERENCE, "rb").read())[1]))
+	return SOURCE_CHEST
+
+
+def foot_points(m):
+	"""Pontos da bota de cada pé (vértices de peso principal no pé), no
+	referencial do osso do pé na ligação: a sola que não pode entrar no chão."""
+	dom = m["bones"][np.arange(len(m["bones"])), np.argmax(m["weights"], 1)]
+	out = {}
+	for side, b in (("L", FOOT_L), ("R", FOOT_R)):
+		v = m["pos"][dom == b]
+		if not len(v):
+			continue
+		ankle = m["bind"][b][:3, 3]
+		v = v[v[:, 1] < ankle[1] * 1.5 + 0.05]    # a parte de baixo (sola, bico, salto)
+		local = (v - ankle) @ m["bind"][b][:3, :3]
+		out[b] = local[:: max(1, len(local) // 160)]
+	return out
+
+
+# Quanto a sola pode entrar no chão (fração da altura da malha) antes de o
+# pé girar no tornozelo para encostar: as botas grandes (Ogryn, Astartes)
+# apontavam o bico para baixo dentro do chão na saída do passo.
+FOOT_SINK = 0.01
+
+
+def plant_feet(out, rots, feet, height):
+	"""Contato com o chão: em cada quadro, se a sola passa do chão (y = 0), o
+	pé gira em volta do eixo de lado (inclinação), o mínimo para encostar."""
+	tol = FOOT_SINK * height
+	up = np.array((0.0, 1.0, 0.0))
+	for b, local in feet.items():
+		fwd_local = local.mean(0)
+		for f in range(len(out)):
+			R = rots[f, b]
+			P = out[f, b, :3]
+			low = (P + local @ R.T)[:, 1].min()
+			if low >= -tol:
+				continue
+			fwd = R @ fwd_local
+			axis = np.cross(fwd, up)
+			if np.linalg.norm(axis) < 1e-6:
+				continue
+			axis /= np.linalg.norm(axis)
+			best, best_low = None, low
+			for deg in sorted(range(-60, 61), key=abs):
+				Q = rot_about(axis, deg) @ R
+				l2 = (P + local @ Q.T)[:, 1].min()
+				if l2 >= -tol:
+					best = Q
+					break
+				if l2 > best_low:
+					best, best_low = Q, l2
+			if best is not None:
+				rots[f, b] = best
+				out[f, b, 3:] = mat_to_quat(best)
+
+
+# Braço solto (mão esquerda fora da arma) ao lado de um tronco mais largo que
+# o do corpo do jogo (colete, bolsas, cinto): o ombro abre para fora o quanto
+# o tronco desta malha, na altura do cotovelo, passa o do corpo do jogo; com
+# o braço da animação colado ao corpo, o antebraço entrava no colete.
+ABDUCT_MARGIN = 0.005    # fração da altura de folga a mais
+ABDUCT_MAX = 18.0        # graus
+
+
+def torso_half_width(m):
+	"""Meia largura do tronco (lado esquerdo, +X) na altura do cotovelo na
+	ligação, e o comprimento do braço (ombro ao cotovelo)."""
+	dom = m["bones"][np.arange(len(m["bones"])), np.argmax(m["weights"], 1)]
+	sel = np.isin(dom, [NAMES.index(n) for n in ("hip", "spine", "spine1", "chest")])
+	elbow = m["bind"][FOREARM_L][:3, 3]
+	arm = m["bind"][ARM_L][:3, 3]
+	band = sel & (np.abs(m["pos"][:, 1] - elbow[1]) < 0.06 * (m["pos"][:, 1].max() - m["pos"][:, 1].min()))
+	if band.sum() < 10:
+		return None
+	return float(np.percentile(m["pos"][band, 0], 98)), float(np.linalg.norm(elbow - arm))
+
+
+def abduct_angle(m, ratio):
+	ref = pp.read_pmd(sa.check_dae.to_bytes("pmd", open(REFERENCE, "rb").read())[1])
+	a, b = torso_half_width(m), torso_half_width(ref)
+	if a is None or b is None:
+		return 0.0
+	height = m["pos"][:, 1].max() - m["pos"][:, 1].min()
+	extra = a[0] - b[0] * ratio + ABDUCT_MARGIN * height
+	if extra <= 0:
+		return 0.0
+	return min(ABDUCT_MAX, float(np.degrees(np.arctan2(extra, a[1]))))
+
+
+def abduct_free_arm(out, rots, states, local, bind, angle):
+	"""Abre o ombro esquerdo para fora onde a mão esquerda não segura a arma."""
+	arm_l = NAMES.index("arm_L")
+	chain = [arm_l] + descendants(arm_l)
+	for f in range(len(out)):
+		k = 1.0 - grip_weight(states, f)
+		if k <= 0:
+			continue
+		# eixo: a frente do corpo neste quadro (o braço gira no plano do lado)
+		fwd = rots[f, CHEST] @ bind[CHEST][1].T @ np.array((0.0, 0.0, 1.0))
+		fwd[1] = 0.0
+		if np.linalg.norm(fwd) < 1e-6:
+			continue
+		fwd /= np.linalg.norm(fwd)
+		elbow = out[f, FOREARM_L, :3] - out[f, arm_l, :3]
+		# só o braço pendurado (o de cima apontando para baixo): erguido, ele
+		# já está longe do tronco
+		down = -elbow[1] / (np.linalg.norm(elbow) + 1e-9)
+		k *= min(1.0, max(0.0, (down - 0.5) / 0.3))
+		if k <= 0:
+			continue
+		mid = out[f, arm_l, :3] - out[f, ARM_R, :3]
+		Q = rot_about(fwd, k * angle)
+		# o sentido que afasta o cotovelo do meio do corpo
+		if np.dot(Q @ elbow - elbow, mid) < 0:
+			Q = rot_about(fwd, -k * angle)
+		for c in chain:
+			rots[f, c] = Q @ rots[f, c]
+			out[f, c, 3:] = mat_to_quat(rots[f, c])
+		for c in chain[1:]:
+			p = PARENTS[c]
+			out[f, c, :3] = out[f, p, :3] + rots[f, p] @ local[c]
+
+
+# Laço com um quadro faltando na emenda (a caminhada de fuzil do mars_wars:
+# o último quadro está um passo antes do que deveria, e o pé dava um salto
+# ao voltar ao primeiro): acima disto, em relação ao maior passo do clipe,
+# entra um quadro intermediário no fim.
+SEAM_RATIO = 1.6
+
+
+def seam_frame(out, height):
+	"""Quadro a inserir entre o último e o primeiro (ou None): posições pela
+	média, rotações pela média dos quatérnios (no mesmo hemisfério)."""
+	rel = out[:, :, :3] - out[:, :1, :3]
+	steps = np.linalg.norm(rel[1:] - rel[:-1], axis=2).max(1)
+	seam = np.linalg.norm(rel[0] - rel[-1], axis=1).max()
+	if len(out) < 4 or seam < 0.03 * height or seam < SEAM_RATIO * steps.max():
+		return None
+	a, b = out[-1], out[0]
+	mid = a.copy()
+	mid[:, :3] = (a[:, :3] + b[:, :3]) / 2
+	qa, qb = a[:, 3:], b[:, 3:].copy()
+	qb[(qa * qb).sum(1) < 0] *= -1
+	q = qa + qb
+	mid[:, 3:] = q / np.linalg.norm(q, axis=1)[:, None]
+	return mid
+
+
+def rot_about(axis, deg):
+	t = np.radians(deg)
+	x, y, z = axis
+	K = np.array(((0, -z, y), (z, 0, -x), (-y, x, 0)))
+	return np.eye(3) + np.sin(t) * K + (1 - np.cos(t)) * K @ K
+
 
 def push_weapon(out, rots, states, local, bind, chest):
 	"""Corpo largo: a arma das duas mãos fica à mesma distância da SUPERFÍCIE
@@ -297,11 +541,8 @@ def push_weapon(out, rots, states, local, bind, chest):
 	grosso, ela ficava colada e a mão esquerda entrava na armadura para
 	alcançá-la: a mão direita (e a arma) avança, por IK, o quanto o peito
 	desta malha é mais fundo que o do corpo do jogo."""
-	global SOURCE_CHEST
-	if SOURCE_CHEST is None:
-		SOURCE_CHEST = chest_front(pp.read_pmd(sa.check_dae.to_bytes("pmd", open(REFERENCE, "rb").read())[1]))
-	src_depth, src_fwd = SOURCE_CHEST
-	tgt_depth, tgt_fwd = chest
+	src_depth, src_fwd = source_chest()
+	tgt_depth, tgt_fwd, margin = chest
 	ref = SOURCE_BIND or source_bind()
 	for f in range(len(out)):
 		w = grip_weight(states, f)
@@ -312,14 +553,14 @@ def push_weapon(out, rots, states, local, bind, chest):
 		ft = rots[f, CHEST] @ bind[CHEST][1].T @ tgt_fwd
 		gap = np.dot(states[f, HAND_R, :3] - states[f, CHEST, :3], fs) - src_depth
 		now = np.dot(out[f, HAND_R, :3] - out[f, CHEST, :3], ft) - tgt_depth
-		push = w * (gap + CHEST_MARGIN - now)
+		push = w * (gap + margin - now)
 		if push > 0:
 			arm_ik(out, rots, local, f, ARM_R, NAMES.index("forearm_R"), HAND_R, out[f, HAND_R, :3] + push * ft)
 
 
 # Folga a mais entre a arma e o peitoral (unidades do corpo do jogo, 3,85 de
 # altura): as placas e as ombreiras não são lisas como o peito do corpo do jogo.
-CHEST_MARGIN = 1.4
+CHEST_MARGIN = 0.5
 
 # Armadura pesada parada: o balanço da coluna, do peito, do pescoço, da cabeça
 # e do braço da arma nas animações Idle cai a esta fração (o quadril e as
@@ -356,7 +597,7 @@ def aim_matrix():
 	return down @ yaw_matrix(-90.0)
 
 
-def retarget_psa(data, bind, root, untwist=False, aim_left=False, chest=None, idle=False):
+def retarget_psa(data, bind, root, untwist=False, aim_left=False, chest=None, idle=False, feet=None, height=None, abduct=0.0, loop=False):
 	"""Refaz as posições dos ossos de cada quadro (mesmo formato PSSA). Com
 	untwist (corpo largo), o tronco de lado (fuzil no ombro: 55 graus) volta
 	para perto da frente: de lado, um corpo largo parece estreito e o braço
@@ -368,7 +609,7 @@ def retarget_psa(data, bind, root, untwist=False, aim_left=False, chest=None, id
 	if nb != len(NAMES):
 		sys.exit("animação com %d ossos (o bípede tem %d)" % (nb, len(NAMES)))
 	states = np.frombuffer(data, "<f4", nb * nf * 7, off).reshape(nf, nb, 7).astype(np.float64)
-	if chest is not None and idle:
+	if chest is not None and idle and chest[2] >= CHEST_MARGIN:
 		damp_idle(states)
 	out = states.copy()
 	rots = np.array([[quat_to_mat(states[f, b, 3:]) for b in range(nb)] for f in range(nf)])
@@ -412,10 +653,22 @@ def retarget_psa(data, bind, root, untwist=False, aim_left=False, chest=None, id
 				out[f, b, 1] += root[1]
 			else:
 				out[f, b, :3] = out[f, p, :3] + rots[f, p] @ local[b]
+	if abduct > 0 and not aim_left:
+		abduct_free_arm(out, rots, states, local, bind, abduct)
 	if (untwist or chest is not None) and not aim_left:
 		if chest is not None:
 			push_weapon(out, rots, states, local, bind, chest)
-		grip_left(out, rots, states, local)
+		if untwist and height:
+			center_weapon(out, rots, states, local, bind, height, chest)
+		grip_left(out, rots, states, local, GRIP_SPAN * (height or 0.0) if untwist else 0.0)
+	if feet:
+		plant_feet(out, rots, feet, height)
+	mid = seam_frame(out, height or 4.0) if loop else None
+	if mid is not None:
+		out = np.concatenate([out, mid[None]])
+		body = data[12:off - 12] + struct.pack("<fII", _frame, nb, nf + 1) + out.astype("<f4").tobytes() + data[off + nb * nf * 28:]
+		# cabeçalho PSSA: magia, versão e o tamanho do que vem depois
+		return data[:8] + struct.pack("<I", len(body)) + body
 	result = bytearray(data)
 	result[off:off + nb * nf * 28] = out.astype("<f4").tobytes()
 	return bytes(result)
@@ -496,7 +749,7 @@ def moving_speed(speed, source, target):
 	return "%g" % max(0.1, round(float(speed) * stride_rate(source) / TARGET_RATES[target], 1))
 
 
-def convert_variant(mesh, bind, ratio, rel, done, written, bulk=False, chest=None):
+def convert_variant(mesh, bind, ratio, rel, done, written, bulk=False, chest=None, feet=None, height=None, abduct=0.0):
 	if rel in done:
 		return
 	done.add(rel)
@@ -505,12 +758,15 @@ def convert_variant(mesh, bind, ratio, rel, done, written, bulk=False, chest=Non
 	parent = root.get("file")
 	if parent and sa.has_animations(parent):
 		parent = original_of(parent)
-		convert_variant(mesh, bind, ratio, parent, done, written, bulk, chest)
+		convert_variant(mesh, bind, ratio, parent, done, written, bulk, chest, feet, height, abduct)
 		root.set("file", target_name(mesh, parent))
 	for a in root.iter("animation"):
 		anim = a.get("file")
 		original = anim[:-len(AIM_SUFFIX)] if anim.endswith(AIM_SUFFIX) else anim
-		if bulk and anim in WALK_SWAP:
+		# a caminhada do lanceiro com escudo leva o antebraço esquerdo deitado
+		# na frente do peito (escudo que não existe): quem tem fuzil anda com
+		# a do fuzil, em todas as malhas (antes só nos corpos largos)
+		if anim in WALK_SWAP:
 			anim = WALK_SWAP[anim]
 		aim = anim.endswith(AIM_SUFFIX)
 		source = anim[:-len(AIM_SUFFIX)] if aim else anim
@@ -520,7 +776,10 @@ def convert_variant(mesh, bind, ratio, rel, done, written, bulk=False, chest=Non
 		if target not in written:
 			out = os.path.join(MOD, "art", "animation", target + ".cached.psa")
 			os.makedirs(os.path.dirname(out), exist_ok=True)
-			open(out, "wb").write(retarget_psa(sa.psa_of(source), bind, ratio, bulk, aim, chest, idle))
+			# na queda o corpo gira: o eixo da frente não serve para abrir o ombro
+			arm_out = 0.0 if "death" in os.path.basename(source) else abduct
+			loop = re.search(r"(walk|run|jog|idle)", os.path.basename(source)) is not None
+			open(out, "wb").write(retarget_psa(sa.psa_of(source), bind, ratio, bulk, aim, chest, idle, feet, height, arm_out, loop))
 			written.add(target)
 		a.set("file", target)
 		if a.get("name", "").lower() in sa.MOVING and a.get("speed"):
@@ -556,10 +815,17 @@ def main():
 		mesh = os.path.splitext(os.path.basename(mesh_rel))[0]
 		ratio = root_map(bind)
 		bulk = bulky(bind)
-		heavy = bulk or mesh in HEAVY_ARMOR
-		if heavy and mesh_rel not in chests:
-			chests[mesh_rel] = chest_front(pp.pmd_of(os.path.join(MOD, "art", "meshes", mesh_rel)))
-		chest = chests.get(mesh_rel) if heavy else None
+		if mesh_rel not in chests:
+			pm = pp.pmd_of(os.path.join(MOD, "art", "meshes", mesh_rel))
+			chests[mesh_rel] = (chest_front(pm), foot_points(pm), float(pm["pos"][:, 1].max() - pm["pos"][:, 1].min()),
+				abduct_angle(pm, ratio[0]))
+		front, feet, height, abduct = chests[mesh_rel]
+		chest = None
+		if front is not None:
+			if bulk or mesh in HEAVY_ARMOR:
+				chest = (front[0], front[1], CHEST_MARGIN)
+			elif front[0] / ratio[0] > VEST_DEPTH * source_chest()[0]:
+				chest = (front[0], front[1], VEST_MARGIN * ratio[0])
 		done = done_variants.setdefault(mesh, set())
 		w = written.setdefault(mesh, set())
 		salute = os.path.relpath(path, os.path.join(MOD, "art", "actors")) in GUARD_SALUTE
@@ -573,7 +839,7 @@ def main():
 				original = "biped/guard/attack_capture.xml"
 			if not sa.has_animations(original):
 				return m.group(0)
-			convert_variant(mesh, bind, ratio, original, done, w, bulk, chest)
+			convert_variant(mesh, bind, ratio, original, done, w, bulk, chest, feet, height, abduct)
 			return m.group(1) + target_name(mesh, original) + m.group(3)
 		new = re.sub(r'(<variant[^>]*file=")([^"]+)(")', swap, text)
 		if salute:

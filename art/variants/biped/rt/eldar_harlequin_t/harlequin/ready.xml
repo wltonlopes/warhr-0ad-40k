@@ -3,8 +3,8 @@
 <variant name="ready">
   <animations>
     <animation file="biped/rt/eldar_harlequin_t/w40k/harlequin_idle.dae" name="Idle" id="idle1" speed="90" />
-    <animation file="biped/rt/eldar_harlequin_t/w40k/harlequin_walk.dae" name="Walk" id="walk2" speed="11" />
-    <animation file="biped/rt/eldar_harlequin_t/w40k/harlequin_walk.dae" name="Walk" id="walk3" speed="12" />
+    <animation file="biped/rt/eldar_harlequin_t/w40k/harlequin_walk.dae" name="Walk" id="walk2" speed="11.4" />
+    <animation file="biped/rt/eldar_harlequin_t/w40k/harlequin_walk.dae" name="Walk" id="walk3" speed="12.4" />
     <animation file="biped/rt/eldar_harlequin_t/w40k/harlequin_run.dae" name="Run" id="run4" speed="9" />
     <animation file="biped/rt/eldar_harlequin_t/w40k/harlequin_run.dae" name="Run" id="run5" speed="9.9" />
     <animation file="biped/rt/eldar_harlequin_t/infantry/knife/attack_melee_knife_a.dae" name="attack_melee" id="attack_melee1" event="0.5" speed="110" />
