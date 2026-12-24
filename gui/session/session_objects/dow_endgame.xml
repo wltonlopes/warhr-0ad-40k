@@ -115,7 +115,7 @@
 		<object type="text" ghost="true" size="0 0 100% 100%" font="sans-bold-stroke-16" textcolor="225 215 190" text_align="center" text_valign="center">RESUMO DETALHADO</object>
 	</object>
 	<object name="dowEndMenu" type="button" size="50%+260 100%-62 50%+560 100%-20" sprite="stretched:dow/ui/button_gold.png" sprite_over="stretched:dow/ui/button_gold_over.png">
-		<object type="text" ghost="true" size="0 0 100% 100%" font="sans-bold-16" textcolor="30 18 8" text_align="center" text_valign="center">MENU PRINCIPAL</object>
+		<object name="dowEndMenuText" type="text" ghost="true" size="0 0 100% 100%" font="sans-bold-16" textcolor="30 18 8" text_align="center" text_valign="center">MENU PRINCIPAL</object>
 	</object>
 </object>
 

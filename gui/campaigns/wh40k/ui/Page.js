@@ -1117,11 +1117,24 @@ class WH40KPage
 	showReport(report)
 	{
 		const won = report.space ? report.winner == this.player : (report.winner == "attacker" ? report.attacker : report.defender) == this.player;
-		this.dialog.open({
+		// tela no estilo Dawn of War (brasão VITÓRIA/DERROTA, relatório, retrato
+		// da facção e a situação da cruzada)
+		const g = this.game;
+		const pids = Object.keys(g.s.provinces);
+		const mine = pids.filter(pid => this.D.allied(g.province(pid).owner, this.player)).length;
+		const obj = g.objective();
+		this.dialog.openReport({
+			"won": won,
 			"title": report.title,
-			"text": colored(won ? "Vitória!" : "Derrota.", won ? [150, 230, 120] : [240, 110, 90]) + "\n\n" + report.lines.join("\n"),
+			"lines": report.lines,
 			"portrait": portraitSprite(this.D.factionPortrait(this.player, won ? "win" : "lose")),
-			"buttons": [{ "caption": "Continuar" }]
+			"faction": this.D.factionName(this.player),
+			"stats": [
+				["Províncias da sua aliança", mine, pids.length],
+				["Cidades-colmeia do objetivo", obj.mine, obj.hives],
+				["Turnos mantendo o objetivo", obj.held, obj.need],
+				["Turno da cruzada", g.s.turn]
+			]
 		});
 	}
 
@@ -1314,7 +1327,40 @@ class WH40KDialog
 {
 	isOpen()
 	{
-		return !gui("dialogDim").hidden;
+		return !gui("dialogDim").hidden || !gui("reportDim").hidden;
+	}
+
+	/** Relatório de batalha no estilo Dawn of War (WH40K.xml reportDim). */
+	openReport(o)
+	{
+		gui("reportDim").hidden = false;
+		gui("repCrest").sprite = "stretched:dow/endgame/crest_" + (o.won ? "victory" : "defeat") + ".png";
+		gui("repTitle").caption = o.title || "";
+		gui("repLines").caption = (o.lines || []).join("\n\n");
+		gui("repPortrait").sprite = o.portrait;
+		gui("repFaction").caption = o.faction || "";
+		for (let n = 0; n < 4; ++n)
+		{
+			const st = o.stats[n];
+			gui("repStat[" + n + "]").hidden = !st;
+			if (!st)
+				continue;
+			gui("repStat[" + n + "]").size = "8 " + (36 + n * 66) + " 100%-8 " + (96 + n * 66);
+			gui("repStatTitle[" + n + "]").caption = st[0];
+			const bar = gui("repStatBar[" + n + "]");
+			bar.hidden = st[2] === undefined;
+			const frac = st[2] ? Math.min(1, st[1] / st[2]) : 0;
+			const size = bar.size;
+			size.rright = 75 * frac;
+			size.right = 10 - 10 * frac;
+			bar.size = size;
+			gui("repStatCount[" + n + "]").caption = st[2] === undefined ? String(st[1]) : st[1] + "/" + st[2];
+		}
+		gui("repContinue").onPress = () => {
+			this.close();
+			if (g_WH40KPage)
+				g_WH40KPage.processQueue();
+		};
 	}
 
 	open(opts)
@@ -1367,5 +1413,6 @@ class WH40KDialog
 	close()
 	{
 		gui("dialogDim").hidden = true;
+		gui("reportDim").hidden = true;
 	}
 }

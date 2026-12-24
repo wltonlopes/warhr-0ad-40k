@@ -138,8 +138,14 @@ function dowEndShow(won, closeSession)
 
 	// Progressão: duração e objetivos
 	dowEndObj("dowEndDuration").caption = timeToString(ms);
+	// Campanha (batalha 3D da Cruzada de Armageddon): o objetivo é a batalha
+	// e o botão volta ao mapa da campanha (getNextPageOpenRequest)
+	const campaign = !!g_InitAttributes.campaignData;
+	dowEndObj("dowEndMenuText").caption = campaign ? "VOLTAR À CAMPANHA" : "MENU PRINCIPAL";
 	const conditions = (g_InitAttributes.settings.VictoryConditions || []).filter(c => DOW_END_OBJECTIVES[c]);
-	if (!conditions.length)
+	if (campaign)
+		conditions.splice(0, conditions.length, "campaign");
+	else if (!conditions.length)
 		conditions.push("conquest");
 	for (let n = 0; n < 5; ++n)
 	{
@@ -149,7 +155,9 @@ function dowEndShow(won, closeSession)
 			continue;
 		dowEndObj("dowEndObjective[" + n + "]").size = "8 " + (92 + n * 44) + " 100%-8 " + (132 + n * 44);
 		dowEndObj("dowEndObjectiveIcon[" + n + "]").sprite = "stretched:dow/ui/" + (won ? "dot_active.png" : "dot.png");
-		dowEndObj("dowEndObjectiveText[" + n + "]").caption = DOW_END_OBJECTIVES[conditions[n]];
+		dowEndObj("dowEndObjectiveText[" + n + "]").caption = conditions[n] == "campaign" ?
+			"Vencer a " + translate(g_InitAttributes.settings.Name || "batalha").replace(/^Batalha/, "batalha") +
+			": derrotar os batalhões inimigos e manter o campo" : DOW_END_OBJECTIVES[conditions[n]];
 		dowEndObj("dowEndObjectiveText[" + n + "]").textcolor = won ? "150 145 135" : "220 205 185";
 	}
 

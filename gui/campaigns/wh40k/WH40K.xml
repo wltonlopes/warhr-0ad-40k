@@ -289,6 +289,40 @@
 		</object>
 
 		<!-- ============================================== diálogo -->
+		<!-- Relatório de batalha no estilo Dawn of War (o mesmo brasão da tela de
+		     fim de partida, gui/session/zz_dow_endgame.js; WH40KDialog.openReport) -->
+		<object name="reportDim" type="image" sprite="wh40kDim" size="0 0 100% 100%" hidden="true" z="205">
+			<object name="repPanel" type="image" sprite="wh40kPanel" size="50%-540 236 50%+540 100%-70">
+				<!-- Coluna da esquerda: o relatório -->
+				<object type="image" sprite="color:0 0 0 150" size="16 20 34% 100%-16">
+					<object name="repHdrLines" type="text" ghost="true" size="12 6 100%-12 30" font="sans-bold-stroke-14" textcolor="176 138 74">RELATÓRIO DA BATALHA</object>
+					<object name="repLines" type="text" size="12 34 100%-8 100%-8" font="sans-14" textcolor="225 220 205" scrollbar="true" scrollbar_style="ModernScrollBar"/>
+				</object>
+				<!-- Centro: o retrato da facção -->
+				<object type="image" sprite="color:0 0 0 190" size="34%+8 20 66%-8 100%-16">
+					<object name="repPortrait" type="image" ghost="true" size="8 8 100%-8 100%-48"/>
+					<object name="repFaction" type="text" ghost="true" size="8 100%-44 100%-8 100%-8" font="sans-bold-stroke-18" textcolor="255 225 150" text_align="center" text_valign="center"/>
+				</object>
+				<!-- Direita: a situação da cruzada -->
+				<object type="image" sprite="color:0 0 0 150" size="66% 20 100%-16 100%-16">
+					<object name="repHdrState" type="text" ghost="true" size="12 6 100%-12 30" font="sans-bold-stroke-14" textcolor="176 138 74">SITUAÇÃO DA CRUZADA</object>
+					<repeat count="4" var="n">
+						<object name="repStat[n]" type="image" sprite="color:24 22 20 230" size="8 36 100%-8 96">
+							<object name="repStatTitle[n]" type="text" ghost="true" size="10 4 100%-10 26" font="sans-bold-stroke-14" textcolor="235 225 200"/>
+							<object type="image" ghost="true" sprite="color:12 11 10 255" size="10 34 75% 46"/>
+							<object name="repStatBar[n]" type="image" ghost="true" sprite="color:214 170 70 255" size="10 34 10 46"/>
+							<object name="repStatCount[n]" type="text" ghost="true" size="75% 26 100%-10 54" font="sans-bold-stroke-14" textcolor="235 225 200" text_align="right" text_valign="center"/>
+						</object>
+					</repeat>
+				</object>
+			</object>
+			<object name="repCrest" type="image" ghost="true" size="50%-280 -6 50%+280 274"/>
+			<object name="repTitle" type="text" ghost="true" size="50%-260 112 50%+260 136" font="sans-bold-stroke-18" textcolor="245 235 215" text_align="center" text_valign="center"/>
+			<object name="repContinue" type="button" size="50%-150 100%-62 50%+150 100%-20" sprite="stretched:dow/ui/button_gold.png" sprite_over="stretched:dow/ui/button_gold_over.png">
+				<object name="repContinueText" type="text" ghost="true" size="0 0 100% 100%" font="sans-bold-16" textcolor="30 18 8" text_align="center" text_valign="center">CONTINUAR</object>
+			</object>
+		</object>
+
 		<object name="dialogDim" type="image" sprite="wh40kDim" size="0 0 100% 100%" hidden="true" z="200">
 			<object name="dialog" type="image" sprite="wh40kPanel" size="50%-330 50%-230 50%+330 50%+230">
 				<object name="dlgPortrait" type="image" size="16 16 144 144" hidden="true"/>
