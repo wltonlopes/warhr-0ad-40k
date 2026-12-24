@@ -3,9 +3,9 @@ o brasão do topo com asas de bronze, espada e o título gravado em ouro.
 
 Grava em art/textures/ui/dow/endgame/:
   crest_victory.png  asas douradas com o vermelho laqueado, espada de ouro e
-                     VITÓRIA em letras de ouro sobre a placa;
+                     VICTORY em letras de ouro sobre a placa;
   crest_defeat.png   o mesmo brasão em ferro enegrecido e rachado, a espada
-                     quebrada e DERROTA em vermelho-sangue;
+                     quebrada e DEFEAT em vermelho-sangue;
   plate.png          a placa dos títulos das conquistas (fundo de metal).
 
 Só PIL. Uso (na pasta do mod):  python3 tools/dow/gen_endgame_ui.py
@@ -86,7 +86,7 @@ def wing_mask(side):
 	return m, feathers
 
 
-def crest(victory):
+def crest(victory, title=None):
 	img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 	metal_hi, metal_lo = ((236, 198, 120), (120, 82, 36)) if victory else ((120, 116, 110), (38, 36, 34))
 	lacquer = (150, 22, 18) if victory else (70, 10, 8)
@@ -144,11 +144,15 @@ def crest(victory):
 				d.line([(x, y), (nx, ny)], fill=(10, 6, 4, 230), width=2)
 				x, y = nx, ny
 	# título gravado
-	title = "VITÓRIA" if victory else "DERROTA"
-	font = ImageFont.truetype(FONT, 104) if FONT else ImageFont.load_default()
+	title = title or ("VICTORY" if victory else "DEFEAT")
 	tm = Image.new("L", (W, H), 0)
 	td = ImageDraw.Draw(tm)
-	bw = td.textbbox((0, 0), title, font=font)
+	# encolhe a letra até o título caber na placa
+	for pt in range(104, 60, -4):
+		font = ImageFont.truetype(FONT, pt) if FONT else ImageFont.load_default()
+		bw = td.textbbox((0, 0), title, font=font)
+		if bw[2] - bw[0] <= 540 or not FONT:
+			break
 	pos = (cx - (bw[2] - bw[0]) // 2 - bw[0], 296 - bw[1])
 	td.text(pos, title, font=font, fill=255)
 	shadow = tm.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(3))
