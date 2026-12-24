@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Gerado por tools/animation/gen_biped_anims.py: mude lá e rode de novo.
-     Ogryn: peso baixo e para a frente, arma ripper no quadril com as duas mãos, passo que balança, tiro do quadril com coice forte e coronhada por cima do ombro. -->
+     Ogryn: peso baixo e para a frente, arma ripper no quadril numa mão só (a esquerda livre), passo que balança, tiro do quadril com coice forte e coronhada por cima do ombro. -->
 <variant name="relax">
   <animations>
     <animation file="biped/w40k/ogryn_idle.dae" name="Idle" id="idle1" speed="26"/>

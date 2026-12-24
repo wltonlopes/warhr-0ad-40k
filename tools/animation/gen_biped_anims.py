@@ -633,29 +633,30 @@ def guard_main():
 # Ogryn: ab-humano enorme com a arma ripper. Não é um soldado ampliado: o
 # peso fica baixo e para a frente (tronco curvado, cabeça projetada entre os
 # ombros), o passo é lento e balança de um lado para o outro, e a arma vai
-# baixa, na altura do quadril, segura com as duas mãos (a esquerda no cano,
-# à frente). O tiro é do quadril, com o corpo firmado e um coice que joga o
-# tronco para trás; o corpo a corpo é a coronhada: a arma sobe por cima do
-# ombro direito e desce com o corpo todo.
-OG_LOW = (0.02, -0.78, 0.42)       # mão direita (do ombro): arma baixa no quadril
-OG_AIM = (0.06, -0.62, 0.58)       # tiro do quadril
-OG_UP = (0.18, 0.42, -0.05)        # coronhada: arma erguida acima do ombro direito
-OG_DOWN = (0.2, -0.55, 0.78)       # coronhada: fim do golpe, à frente e embaixo
+# baixa, na altura do quadril, numa mão só (a direita): a ripper é pesada
+# para um homem e leve para um Ogryn. A mão esquerda fica livre, fechada,
+# balançando com o passo e servindo de contrapeso no tiro e na coronhada. O
+# tiro é do quadril, com o corpo firmado e um coice que joga o braço e o
+# tronco para trás; o corpo a corpo é a coronhada de uma mão: a arma sobe por
+# cima do ombro direito e desce com o corpo todo.
+OG_LOW = (-0.16, -0.8, 0.36)       # mão direita (do ombro): arma baixa ao lado do quadril
+OG_AIM = (-0.1, -0.6, 0.6)         # tiro do quadril
+OG_UP = (-0.3, 0.38, 0.12)         # coronhada: arma erguida acima do ombro direito
+OG_DOWN = (0.05, -0.55, 0.8)       # coronhada: fim do golpe, à frente e embaixo
+OG_FREE = (0.42, -0.86, 0.1)       # mão esquerda livre (do ombro), pendurada e um pouco aberta
 
 
-def og_hold(p, r, pitch_deg, kick=0.0, grip=0.55):
+def og_hold(p, r, pitch_deg, kick=0.0, free=OG_FREE):
 	"""Mão direita em r (do ombro), arma apontando pitch_deg (graus, + = cano
-	para cima) para a frente; a esquerda segura o cano grip à frente."""
-	p.arm("R", np.asarray(r, float) + (0, 0.06 * kick, -0.14 * kick), (-0.8, -1, -0.6))
-	pitch = math.radians(pitch_deg + 18 * kick)
-	fwd = np.array((0.05, math.sin(pitch), math.cos(pitch)))
-	fwd /= np.linalg.norm(fwd)
+	para cima) para a frente; a esquerda, livre, em free (do ombro)."""
+	# cotovelo para baixo com a mão baixa; erguida, o cotovelo abre para o lado
+	up = min(1.0, max(0.0, (r[1] + 0.3) / 0.6))
+	p.arm("R", np.asarray(r, float) + (0, 0.06 * kick, -0.16 * kick), (-1.2 - 0.6 * up, -1 + 0.9 * up, -0.4 + 0.2 * up))
+	pitch = math.radians(pitch_deg + 20 * kick)
+	fwd = np.array((0.0, math.sin(pitch), math.cos(pitch)))
 	p.weapon(fwd, (0, math.cos(pitch), -math.sin(pitch)))
-	hold = p.P[N["hand_R"]] + F(fwd) * grip + F(0, -0.05, 0)
-	p.arm("L", F(hold - p.P[N["arm_L"]]), (1, -1, -0.4))
-	# a mão por baixo do cano, no prolongamento do antebraço (sem quebrar o pulso)
-	d = p.P[N["hand_L"]] - p.P[N["forearm_L"]]
-	p.aim(N["hand_L"], N["finger_L"], d)
+	p.arm("L", np.asarray(free, float), (1.2, -1, -0.3))
+	straight_hand(p, "L")
 
 
 def ogryn_idle(p, t):
@@ -663,48 +664,53 @@ def ogryn_idle(p, t):
 	s = math.sin(2 * math.pi * t)
 	look = math.sin(2 * math.pi * t + 1.0)
 	p.twist(deg_yaw=6 * look, deg_bow=12 + 2 * s, head=-8 - 2 * s)
-	og_hold(p, np.array(OG_LOW) + (0, 0.03 * s, 0), -18 + 3 * s)
+	og_hold(p, np.array(OG_LOW) + (0, 0.03 * s, 0), -16 + 3 * s, free=np.array(OG_FREE) + (0, 0.02 * s, 0.03 * s))
 
 
 def ogryn_ready(p, t):
 	s = math.sin(2 * math.pi * t)
 	p.twist(deg_yaw=3 * s, deg_bow=16, head=-12)
-	og_hold(p, np.array(OG_AIM) + (0, 0.02 * s, 0), -6)
+	og_hold(p, np.array(OG_AIM) + (0, 0.02 * s, 0), -6, free=(0.46, -0.78, 0.2))
 
 
 def ogryn_walk(p, t):
 	# duas passadas por ciclo: o tronco balança de um lado para o outro sobre
-	# o pé de apoio, a arma acompanha com atraso
+	# o pé de apoio; a mão livre vai e vem, a da arma acompanha com atraso
 	s = math.sin(2 * math.pi * t)
 	p.twist(deg_yaw=5 * s, deg_bow=14, deg_roll=6 * s, head=-10)
-	og_hold(p, np.array(OG_LOW) + (0.03 * s, 0.03 * abs(s), 0), -14 + 4 * s)
+	og_hold(p, np.array(OG_LOW) + (0, 0.03 * abs(s), 0.04 * s), -14 + 4 * s,
+		free=(0.44, -0.84 + 0.05 * abs(s), 0.12 - 0.24 * s))
 
 
 def ogryn_run(p, t):
+	# braço livre dobrado, bombeando; arma erguida à frente do quadril
 	s = math.sin(2 * math.pi * t)
 	p.twist(deg_yaw=7 * s, deg_bow=22, deg_roll=5 * s, head=-16)
-	og_hold(p, np.array(OG_AIM) + (0.03 * s, 0.05 * abs(s), 0), -2 + 5 * s)
+	og_hold(p, np.array(OG_AIM) + (0, 0.05 * abs(s), 0.05 * s), -2 + 5 * s,
+		free=(0.4, -0.56, 0.3 - 0.35 * s))
 
 
 def ogryn_shoot(p, t):
 	# firma o corpo (o quadril baixa um pouco) e solta uma rajada de três com
-	# coice forte; volta à pose baixa no fim
+	# coice forte; a mão livre abre para o lado, de contrapeso
 	aim = smooth(0.0, 0.2, t) * (1 - smooth(0.85, 1.0, t))
 	kick = max(smooth(at, at + 0.03, t) * (1 - smooth(at + 0.05, at + 0.14, t)) for at in (0.3, 0.42, 0.54))
 	p.move(N["hip"], (0, -0.05 * aim, 0))
 	p.twist(deg_yaw=4 * aim, deg_bow=float(lerp(12, 18, aim)) - 9 * kick, head=float(lerp(-8, -14, aim)) + 6 * kick)
-	og_hold(p, lerp(OG_LOW, OG_AIM, aim), float(lerp(-18, -4, aim)), kick)
+	og_hold(p, lerp(OG_LOW, OG_AIM, aim), float(lerp(-16, -4, aim)), kick, free=lerp(OG_FREE, (0.6, -0.68, 0.22), aim))
 
 
 def ogryn_smash(p, t):
-	# coronhada: ergue a arma acima do ombro (antecipação, o tronco gira para
-	# trás), desce com o corpo todo (t ~ 0,55) e volta devagar
+	# coronhada de uma mão: ergue a arma acima do ombro (antecipação, o tronco
+	# gira para trás e a mão livre vai à frente), desce com o corpo todo
+	# (t ~ 0,55) com a mão livre recuando, e volta devagar
 	up = smooth(0.05, 0.42, t) * (1 - smooth(0.45, 0.56, t))
 	hit = smooth(0.45, 0.56, t) * (1 - smooth(0.7, 1.0, t))
 	p.twist(deg_yaw=-24 * up + 18 * hit, deg_bow=float(lerp(12, 4, up)) + 22 * hit, head=-8 + 6 * up - 10 * hit)
 	r = lerp(lerp(OG_LOW, OG_UP, up), OG_DOWN, hit)
-	pitch = float(lerp(lerp(-18, 70, up), -50, hit))
-	og_hold(p, r, pitch, grip=float(lerp(0.55, 0.38, up)))
+	pitch = float(lerp(lerp(-16, 95, up), -50, hit))  # no alto, a arma segue o antebraço
+	free = lerp(lerp(OG_FREE, (0.4, -0.45, 0.6), up), (0.55, -0.8, -0.2), hit)
+	og_hold(p, r, pitch, free=free)
 
 
 def ogryn_main(promo):
@@ -720,7 +726,7 @@ def ogryn_main(promo):
 	move = [A("Walk", walk, 26, 2), A("Walk", walk, 27, 3), A("Run", run, 7, 4), A("Run", run, 8, 5)]
 	act = [A("attack_ranged", shoot, 160, 1, event="0.3", load="0.6"), A("attack_melee", smash, 100, 1, event="0.55")]
 	variant("biped/ogryn/relax.xml", "relax", [A("Idle", idle, 26, 1)] + move + act + promo,
-		"Ogryn: peso baixo e para a frente, arma ripper no quadril com as duas mãos, passo que balança, tiro do quadril com coice forte e coronhada por cima do ombro.")
+		"Ogryn: peso baixo e para a frente, arma ripper no quadril numa mão só (a esquerda livre), passo que balança, tiro do quadril com coice forte e coronhada por cima do ombro.")
 	variant("biped/ogryn/ready.xml", "ready", [A("Idle", ready, 30, 1)] + move + act + promo,
 		"Ogryn pronto: a arma ripper sobe para a altura do tiro.")
 

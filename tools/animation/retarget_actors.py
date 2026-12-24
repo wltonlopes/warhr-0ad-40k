@@ -203,8 +203,8 @@ FOREARM_L = NAMES.index("forearm_L")
 # 3,85 de altura): as duas seguram a arma. Entre GRIP e GRIP_FADE, aos poucos.
 GRIP, GRIP_FADE = 1.1, 1.5
 # Animações com a arma numa mão só (gen_biped_anims.py: o bolter de assalto do
-# Exterminador, o punho de força na outra): sem pegada, centro nem folga do peito.
-ONE_HAND = ("terminator_",)
+# Exterminador, o punho de força na outra; a ripper do Ogryn): sem pegada, centro nem folga do peito.
+ONE_HAND = ("terminator_", "ogryn_")
 
 
 def turn_between(a, b):
