@@ -162,9 +162,11 @@ SIZE = {n: GUARD_SIZE for n in ("imperial_lasgun", "imperial_lasgun_cadian", "im
 # Guarda ficavam do tamanho do tronco. Bem mais curtas, sem engrossar.
 SIZE.update({n: (0.62, 1.0) for n in ("sororitas_bolter", "sororitas_flamer", "sororitas_melta")})
 # Armas de fogo humanas (Guarda, Fuzileiros, Irmãs, Mechanicus, Caos): no
-# jogo pareciam tábuas; a largura (o lado, não a altura) vai a 3x (pedido de
-# 2026-12-24; as malhas gravadas foram corrigidas por tools/models/thicken_props.py).
-THICKEN = {n: 3.0 for n in ("imperial_lasgun", "imperial_lasgun_cadian", "imperial_laspistol", "imperial_longlas",
+# jogo pareciam tábuas. Pedidos de 2026-12-24: largura 3x, depois a arma 30%
+# menor e a largura pela metade (1,5x no fim, em proporção à arma). As malhas
+# gravadas foram corrigidas por tools/models/thicken_props.py.
+HUMAN_GUN_SCALE = 0.7
+THICKEN = {n: 1.5 for n in ("imperial_lasgun", "imperial_lasgun_cadian", "imperial_laspistol", "imperial_longlas",
 	"imperial_ripper_gun", "marines_bolter", "marines_bolt_pistol", "marines_storm_bolter", "mechanicus_arc_pistol",
 	"mechanicus_galvanic_rifle", "mechanicus_plasma_caliver", "mechanicus_radium_pistol", "mechanicus_volkite_pistol",
 	"ratling_sniper_rifle", "sororitas_bolter", "sororitas_flamer", "sororitas_melta", "chaos_autogun", "chaos_bolter",
@@ -315,6 +317,8 @@ def main():
 				verts |= set(clusters[g]["verts"])
 		o = piece(sheet, verts, name)
 		k_len, k_thick = SIZE.get(name, (1.0, 1.0))
+		if name in THICKEN:
+			k_len *= HUMAN_GUN_SCALE
 		muzzle = place(o, kind, length * k_len, grip, ZGRIP.get(name, 0.35), "flip" in opts, k_thick, THICKEN.get(name, 1.0))
 		tris = sum(len(p.vertices) - 2 for p in o.data.polygons)
 		if tris > MAX_TRIS:
