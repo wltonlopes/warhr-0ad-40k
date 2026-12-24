@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/gen_biped_anims.py: mude lá e rode de novo.
+     Exterminador pronto: bolter de assalto meio erguido. -->
+<variant name="ready">
+  <animations>
+    <animation file="biped/w40k/terminator_ready.dae" name="Idle" id="idle1" speed="30"/>
+    <animation file="biped/w40k/terminator_walk.dae" name="Walk" id="walk2" speed="24"/>
+    <animation file="biped/w40k/terminator_walk.dae" name="Walk" id="walk3" speed="25"/>
+    <animation file="biped/w40k/terminator_walk.dae" name="Run" id="run4" speed="17"/>
+    <animation file="biped/w40k/terminator_walk.dae" name="Run" id="run5" speed="18"/>
+    <animation file="biped/w40k/terminator_shoot.dae" name="attack_ranged" id="attack_ranged1" event="0.3" load="0.6" speed="150"/>
+    <animation file="biped/w40k/terminator_punch.dae" name="attack_melee" id="attack_melee1" event="0.5" speed="100"/>
+    <animation file="biped/infantry/promotion.dae" name="promotion" speed="80"/>
+  </animations>
+</variant>

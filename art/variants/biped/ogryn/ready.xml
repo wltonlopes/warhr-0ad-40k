@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/gen_biped_anims.py: mude lá e rode de novo.
+     Ogryn pronto: a arma ripper sobe para a altura do tiro. -->
+<variant name="ready">
+  <animations>
+    <animation file="biped/w40k/ogryn_ready.dae" name="Idle" id="idle1" speed="30"/>
+    <animation file="biped/w40k/ogryn_walk.dae" name="Walk" id="walk2" speed="26"/>
+    <animation file="biped/w40k/ogryn_walk.dae" name="Walk" id="walk3" speed="27"/>
+    <animation file="biped/w40k/ogryn_run.dae" name="Run" id="run4" speed="7"/>
+    <animation file="biped/w40k/ogryn_run.dae" name="Run" id="run5" speed="8"/>
+    <animation file="biped/w40k/ogryn_shoot.dae" name="attack_ranged" id="attack_ranged1" event="0.3" load="0.6" speed="160"/>
+    <animation file="biped/w40k/ogryn_smash.dae" name="attack_melee" id="attack_melee1" event="0.55" speed="100"/>
+    <animation file="biped/infantry/promotion.dae" name="promotion" speed="80"/>
+  </animations>
+</variant>

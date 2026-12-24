@@ -629,6 +629,186 @@ def guard_main():
 		"Guarda Imperial capturando: em posição de sentido, batendo continência até a captura terminar.")
 
 
+# ----------------------------------------------------------------- Ogryn
+# Ogryn: ab-humano enorme com a arma ripper. Não é um soldado ampliado: o
+# peso fica baixo e para a frente (tronco curvado, cabeça projetada entre os
+# ombros), o passo é lento e balança de um lado para o outro, e a arma vai
+# baixa, na altura do quadril, segura com as duas mãos (a esquerda no cano,
+# à frente). O tiro é do quadril, com o corpo firmado e um coice que joga o
+# tronco para trás; o corpo a corpo é a coronhada: a arma sobe por cima do
+# ombro direito e desce com o corpo todo.
+OG_LOW = (0.02, -0.78, 0.42)       # mão direita (do ombro): arma baixa no quadril
+OG_AIM = (0.06, -0.62, 0.58)       # tiro do quadril
+OG_UP = (0.18, 0.42, -0.05)        # coronhada: arma erguida acima do ombro direito
+OG_DOWN = (0.2, -0.55, 0.78)       # coronhada: fim do golpe, à frente e embaixo
+
+
+def og_hold(p, r, pitch_deg, kick=0.0, grip=0.55):
+	"""Mão direita em r (do ombro), arma apontando pitch_deg (graus, + = cano
+	para cima) para a frente; a esquerda segura o cano grip à frente."""
+	p.arm("R", np.asarray(r, float) + (0, 0.06 * kick, -0.14 * kick), (-0.8, -1, -0.6))
+	pitch = math.radians(pitch_deg + 18 * kick)
+	fwd = np.array((0.05, math.sin(pitch), math.cos(pitch)))
+	fwd /= np.linalg.norm(fwd)
+	p.weapon(fwd, (0, math.cos(pitch), -math.sin(pitch)))
+	hold = p.P[N["hand_R"]] + F(fwd) * grip + F(0, -0.05, 0)
+	p.arm("L", F(hold - p.P[N["arm_L"]]), (1, -1, -0.4))
+	# a mão por baixo do cano, no prolongamento do antebraço (sem quebrar o pulso)
+	d = p.P[N["hand_L"]] - p.P[N["forearm_L"]]
+	p.aim(N["hand_L"], N["finger_L"], d)
+
+
+def ogryn_idle(p, t):
+	# respira fundo (o peito sobe e desce), olha em volta devagar
+	s = math.sin(2 * math.pi * t)
+	look = math.sin(2 * math.pi * t + 1.0)
+	p.twist(deg_yaw=6 * look, deg_bow=12 + 2 * s, head=-8 - 2 * s)
+	og_hold(p, np.array(OG_LOW) + (0, 0.03 * s, 0), -18 + 3 * s)
+
+
+def ogryn_ready(p, t):
+	s = math.sin(2 * math.pi * t)
+	p.twist(deg_yaw=3 * s, deg_bow=16, head=-12)
+	og_hold(p, np.array(OG_AIM) + (0, 0.02 * s, 0), -6)
+
+
+def ogryn_walk(p, t):
+	# duas passadas por ciclo: o tronco balança de um lado para o outro sobre
+	# o pé de apoio, a arma acompanha com atraso
+	s = math.sin(2 * math.pi * t)
+	p.twist(deg_yaw=5 * s, deg_bow=14, deg_roll=6 * s, head=-10)
+	og_hold(p, np.array(OG_LOW) + (0.03 * s, 0.03 * abs(s), 0), -14 + 4 * s)
+
+
+def ogryn_run(p, t):
+	s = math.sin(2 * math.pi * t)
+	p.twist(deg_yaw=7 * s, deg_bow=22, deg_roll=5 * s, head=-16)
+	og_hold(p, np.array(OG_AIM) + (0.03 * s, 0.05 * abs(s), 0), -2 + 5 * s)
+
+
+def ogryn_shoot(p, t):
+	# firma o corpo (o quadril baixa um pouco) e solta uma rajada de três com
+	# coice forte; volta à pose baixa no fim
+	aim = smooth(0.0, 0.2, t) * (1 - smooth(0.85, 1.0, t))
+	kick = max(smooth(at, at + 0.03, t) * (1 - smooth(at + 0.05, at + 0.14, t)) for at in (0.3, 0.42, 0.54))
+	p.move(N["hip"], (0, -0.05 * aim, 0))
+	p.twist(deg_yaw=4 * aim, deg_bow=float(lerp(12, 18, aim)) - 9 * kick, head=float(lerp(-8, -14, aim)) + 6 * kick)
+	og_hold(p, lerp(OG_LOW, OG_AIM, aim), float(lerp(-18, -4, aim)), kick)
+
+
+def ogryn_smash(p, t):
+	# coronhada: ergue a arma acima do ombro (antecipação, o tronco gira para
+	# trás), desce com o corpo todo (t ~ 0,55) e volta devagar
+	up = smooth(0.05, 0.42, t) * (1 - smooth(0.45, 0.56, t))
+	hit = smooth(0.45, 0.56, t) * (1 - smooth(0.7, 1.0, t))
+	p.twist(deg_yaw=-24 * up + 18 * hit, deg_bow=float(lerp(12, 4, up)) + 22 * hit, head=-8 + 6 * up - 10 * hit)
+	r = lerp(lerp(OG_LOW, OG_UP, up), OG_DOWN, hit)
+	pitch = float(lerp(lerp(-18, 70, up), -50, hit))
+	og_hold(p, r, pitch, grip=float(lerp(0.55, 0.38, up)))
+
+
+def ogryn_main(promo):
+	"""Estilo biped/ogryn/{relax,ready}.xml (tools/animation/retarget_actors.py
+	ajusta à malha do Ogryn)."""
+	spear = "biped/infantry/spearman/"
+	idle = make("ogryn_idle", spear + "idle_relax.dae", 90, ogryn_idle)
+	ready = make("ogryn_ready", spear + "idle_ready.dae", 70, ogryn_ready)
+	walk = make("ogryn_walk", spear + "walk_relax.dae", 0, ogryn_walk)
+	run = make("ogryn_run", spear + "run_relax.dae", 0, ogryn_run)
+	shoot = make("ogryn_shoot", spear + "idle_relax.dae", 44, ogryn_shoot)
+	smash = make("ogryn_smash", spear + "idle_relax.dae", 40, ogryn_smash)
+	move = [A("Walk", walk, 26, 2), A("Walk", walk, 27, 3), A("Run", run, 7, 4), A("Run", run, 8, 5)]
+	act = [A("attack_ranged", shoot, 160, 1, event="0.3", load="0.6"), A("attack_melee", smash, 100, 1, event="0.55")]
+	variant("biped/ogryn/relax.xml", "relax", [A("Idle", idle, 26, 1)] + move + act + promo,
+		"Ogryn: peso baixo e para a frente, arma ripper no quadril com as duas mãos, passo que balança, tiro do quadril com coice forte e coronhada por cima do ombro.")
+	variant("biped/ogryn/ready.xml", "ready", [A("Idle", ready, 30, 1)] + move + act + promo,
+		"Ogryn pronto: a arma ripper sobe para a altura do tiro.")
+
+
+# ----------------------------------------------------------------- Exterminador
+# Exterminador (armadura tática dreadnought): o bolter de assalto vai numa mão
+# só, a direita, e a esquerda é o punho de força. O tronco fica de frente
+# (a armadura não deixa girar de lado como um atirador com fuzil), o braço da
+# arma aponta à frente com o cotovelo um pouco dobrado e o punho fica baixo,
+# afastado do corpo. Atira andando para a frente com rajadas curtas; no corpo
+# a corpo dá um soco de punho de força com o braço esquerdo.
+TM_LOW = (-0.2, -0.52, 0.74)      # bolter baixo, à frente da cintura
+TM_AIM = (-0.06, -0.12, 0.98)       # bolter mirando, na altura do peito, braço quase esticado
+TM_FIST = (0.46, -0.78, 0.2)      # punho de força em repouso (do ombro esquerdo)
+
+
+def tm_gun(p, r, pitch_deg, kick=0.0):
+	# cotovelo aberto para fora: a lateral da armadura é larga
+	p.arm("R", np.asarray(r, float) + (0, 0.05 * kick, -0.16 * kick), (-1.4, -1, -0.3))
+	pitch = math.radians(pitch_deg + 14 * kick)
+	fwd = np.array((0.0, math.sin(pitch), math.cos(pitch)))
+	p.weapon(fwd, (0, math.cos(pitch), -math.sin(pitch)))
+
+
+def tm_fist(p, r):
+	p.arm("L", r, (1.4, -1, -0.4))
+	straight_hand(p, "L")
+
+
+def terminator_idle(p, t):
+	s = math.sin(2 * math.pi * t)
+	p.twist(deg_yaw=3 * math.sin(2 * math.pi * t + 0.8), deg_bow=3, head=2)
+	tm_gun(p, np.array(TM_LOW) + (0, 0.015 * s, 0), -22)
+	tm_fist(p, np.array(TM_FIST) + (0, 0.015 * s, 0))
+
+
+def terminator_ready(p, t):
+	s = math.sin(2 * math.pi * t)
+	p.twist(deg_bow=4, head=1)
+	tm_gun(p, lerp(TM_LOW, TM_AIM, 0.45) + (0, 0.01 * s, 0), -10)
+	tm_fist(p, np.array(TM_FIST) + (0, 0.01 * s, 0.06))
+
+
+def terminator_walk(p, t):
+	# passo pesado: o tronco quase não gira, balança pouco; o punho vai e vem
+	# um pouco com a passada e o bolter fica firme
+	s = math.sin(2 * math.pi * t)
+	p.twist(deg_yaw=3 * s, deg_bow=5, deg_roll=2 * s, head=3)
+	tm_gun(p, np.array(TM_LOW) + (0, 0.02 * abs(s), 0), -18)
+	tm_fist(p, np.array(TM_FIST) + (0, 0.02 * abs(s), 0.12 * s))
+
+
+def terminator_shoot(p, t):
+	# ergue o bolter de assalto numa mão, de frente, e solta duas rajadas
+	aim = smooth(0.0, 0.22, t) * (1 - smooth(0.85, 1.0, t))
+	kick = max(smooth(at, at + 0.025, t) * (1 - smooth(at + 0.04, at + 0.1, t)) for at in (0.3, 0.37, 0.5, 0.57))
+	p.twist(deg_yaw=-3 * aim, deg_bow=float(lerp(3, 6, aim)) - 4 * kick, head=float(lerp(2, 4, aim)))
+	tm_gun(p, lerp(TM_LOW, TM_AIM, aim), float(lerp(-22, 0, aim)), kick)
+	tm_fist(p, lerp(TM_FIST, (0.36, -0.7, 0.36), aim))
+
+
+def terminator_punch(p, t):
+	# punho de força: o braço esquerdo recua com o tronco girado (antecipação),
+	# o soco vai à frente com o corpo (t ~ 0,5) e volta
+	back = smooth(0.05, 0.38, t) * (1 - smooth(0.4, 0.5, t))
+	hit = smooth(0.4, 0.5, t) * (1 - smooth(0.68, 1.0, t))
+	p.twist(deg_yaw=-20 * back + 26 * hit, deg_bow=4 + 10 * hit, head=2)
+	tm_gun(p, np.array(TM_LOW) + (-0.08 * hit, 0.05 * back, 0), -20)
+	tm_fist(p, lerp(lerp(TM_FIST, (0.6, -0.55, -0.02), back), (0.08, -0.32, 1.12), hit))
+
+
+def terminator_main(promo):
+	"""Estilo biped/terminator_storm/{relax,ready}.xml."""
+	spear = "biped/infantry/spearman/"
+	idle = make("terminator_idle", spear + "idle_relax.dae", 80, terminator_idle)
+	ready = make("terminator_ready", spear + "idle_ready.dae", 70, terminator_ready)
+	walk = make("terminator_walk", spear + "walk_relax.dae", 0, terminator_walk)
+	shoot = make("terminator_shoot", spear + "idle_relax.dae", 40, terminator_shoot)
+	punch = make("terminator_punch", spear + "idle_relax.dae", 36, terminator_punch)
+	# a armadura não corre: Run é o mesmo passo, mais rápido
+	move = [A("Walk", walk, 24, 2), A("Walk", walk, 25, 3), A("Run", walk, 17, 4), A("Run", walk, 18, 5)]
+	act = [A("attack_ranged", shoot, 150, 1, event="0.3", load="0.6"), A("attack_melee", punch, 100, 1, event="0.5")]
+	variant("biped/terminator_storm/relax.xml", "relax", [A("Idle", idle, 28, 1)] + move + act + promo,
+		"Exterminador: bolter de assalto numa mão só (direita), punho de força na esquerda, tronco de frente, passo pesado sem corrida, rajadas de frente e soco de punho de força.")
+	variant("biped/terminator_storm/ready.xml", "ready", [A("Idle", ready, 30, 1)] + move + act + promo,
+		"Exterminador pronto: bolter de assalto meio erguido.")
+
+
 # ----------------------------------------------------------------- voo
 # Unidades que voam (simulation/components/JetPack.js): no ar, as pernas
 # pendem um pouco para trás, o corpo inclina para a frente e balança devagar
@@ -785,6 +965,8 @@ def main():
 	walker_main(promo)
 	mech_robots_main(promo)
 	guard_main()
+	ogryn_main(promo)
+	terminator_main(promo)
 
 
 def tau_main(promo):

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/ogryn/relax.xml, malha imperial_ogryn): não edite à mão. -->
+<variant name="relax">
+  <animations>
+    <animation file="biped/rt/imperial_ogryn/w40k/ogryn_idle.dae" name="Idle" id="idle1" speed="26" />
+    <animation file="biped/rt/imperial_ogryn/w40k/ogryn_walk.dae" name="Walk" id="walk2" speed="15.5" />
+    <animation file="biped/rt/imperial_ogryn/w40k/ogryn_walk.dae" name="Walk" id="walk3" speed="16.1" />
+    <animation file="biped/rt/imperial_ogryn/w40k/ogryn_run.dae" name="Run" id="run4" speed="4.2" />
+    <animation file="biped/rt/imperial_ogryn/w40k/ogryn_run.dae" name="Run" id="run5" speed="4.8" />
+    <animation file="biped/rt/imperial_ogryn/w40k/ogryn_shoot.dae" name="attack_ranged" id="attack_ranged1" event="0.3" load="0.6" speed="160" />
+    <animation file="biped/rt/imperial_ogryn/w40k/ogryn_smash.dae" name="attack_melee" id="attack_melee1" event="0.55" speed="100" />
+    <animation file="biped/rt/imperial_ogryn/infantry/promotion.dae" name="promotion" speed="80" />
+  </animations>
+</variant>

@@ -202,6 +202,9 @@ FOREARM_L = NAMES.index("forearm_L")
 # Mãos a menos que isso uma da outra na animação (unidades do corpo do jogo,
 # 3,85 de altura): as duas seguram a arma. Entre GRIP e GRIP_FADE, aos poucos.
 GRIP, GRIP_FADE = 1.1, 1.5
+# Animações com a arma numa mão só (gen_biped_anims.py: o bolter de assalto do
+# Exterminador, o punho de força na outra): sem pegada, centro nem folga do peito.
+ONE_HAND = ("terminator_",)
 
 
 def turn_between(a, b):
@@ -262,10 +265,11 @@ def grip_weight(states, f):
 GRIP_SPAN = 0.17
 REACH_BENT = 0.92
 # ... e a arma vem para o meio do corpo e para a frente: a mão direita anda
-# esta fração do caminho até a linha do meio (entre os ombros) e esta fração
-# da altura para a frente. Junto ao ombro direito de um corpo largo, a arma
-# ficava longe demais e o braço esquerdo esticava reto sem alcançá-la.
-CENTER_WEAPON = 1.0
+# esta fração do caminho até a linha do meio (entre os ombros), se estiver do
+# lado direito dela, e esta fração da altura para a frente. Junto ao ombro
+# direito de um corpo largo, a arma ficava longe demais e o braço esquerdo
+# esticava reto sem alcançá-la.
+CENTER_WEAPON = 0.75
 FORWARD_WEAPON = 0.0
 
 
@@ -290,7 +294,9 @@ def center_weapon(out, rots, states, local, bind, height, chest=None):
 		# a frente é o lado para onde a arma aponta (mão esquerda à frente da direita)
 		if np.dot(states[f, HAND_L, :3] - states[f, HAND_R, :3], fwd) < 0:
 			fwd = -fwd
-		shift = w * (CENTER_WEAPON * half * side + FORWARD_WEAPON * height * fwd)
+		mid = (out[f, ARM_L, :3] + out[f, ARM_R, :3]) / 2
+		lat = np.dot(out[f, HAND_R, :3] - mid, side)
+		shift = w * (CENTER_WEAPON * max(0.0, -lat) * side + FORWARD_WEAPON * height * fwd)
 		arm_ik(out, rots, local, f, ARM_R, NAMES.index("forearm_R"), HAND_R, out[f, HAND_R, :3] + shift)
 		if chest is None:
 			continue
@@ -779,7 +785,12 @@ def convert_variant(mesh, bind, ratio, rel, done, written, bulk=False, chest=Non
 			# na queda o corpo gira: o eixo da frente não serve para abrir o ombro
 			arm_out = 0.0 if "death" in os.path.basename(source) else abduct
 			loop = re.search(r"(walk|run|jog|idle)", os.path.basename(source)) is not None
-			open(out, "wb").write(retarget_psa(sa.psa_of(source), bind, ratio, bulk, aim, chest, idle, feet, height, arm_out, loop))
+			# arma numa mão só (gen_biped_anims): a mão livre não vai à arma e
+			# o tronco já está de frente; só os pés se ajustam à malha
+			if os.path.basename(source).startswith(ONE_HAND):
+				open(out, "wb").write(retarget_psa(sa.psa_of(source), bind, ratio, False, aim, None, idle, feet, height, 0.0, loop))
+			else:
+				open(out, "wb").write(retarget_psa(sa.psa_of(source), bind, ratio, bulk, aim, chest, idle, feet, height, arm_out, loop))
 			written.add(target)
 		a.set("file", target)
 		if a.get("name", "").lower() in sa.MOVING and a.get("speed"):

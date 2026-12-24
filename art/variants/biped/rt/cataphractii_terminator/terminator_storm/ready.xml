@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/terminator_storm/ready.xml, malha cataphractii_terminator): não edite à mão. -->
+<variant name="ready">
+  <animations>
+    <animation file="biped/rt/cataphractii_terminator/w40k/terminator_ready.dae" name="Idle" id="idle1" speed="30" />
+    <animation file="biped/rt/cataphractii_terminator/w40k/terminator_walk.dae" name="Walk" id="walk2" speed="14.5" />
+    <animation file="biped/rt/cataphractii_terminator/w40k/terminator_walk.dae" name="Walk" id="walk3" speed="15.1" />
+    <animation file="biped/rt/cataphractii_terminator/w40k/terminator_walk.dae" name="Run" id="run4" speed="10.3" />
+    <animation file="biped/rt/cataphractii_terminator/w40k/terminator_walk.dae" name="Run" id="run5" speed="10.9" />
+    <animation file="biped/rt/cataphractii_terminator/w40k/terminator_shoot.dae" name="attack_ranged" id="attack_ranged1" event="0.3" load="0.6" speed="150" />
+    <animation file="biped/rt/cataphractii_terminator/w40k/terminator_punch.dae" name="attack_melee" id="attack_melee1" event="0.5" speed="100" />
+    <animation file="biped/rt/cataphractii_terminator/infantry/promotion.dae" name="promotion" speed="80" />
+  </animations>
+</variant>

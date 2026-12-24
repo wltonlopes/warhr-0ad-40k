@@ -322,6 +322,11 @@ def style_variants():
 				'<variant name="%s">\n  <animations>\n%s  </animations>\n</variant>\n' % (stance, rows))
 
 
+# Conjuntos de animação próprios (tools/animation/gen_biped_anims.py), fora de
+# STYLES: Exterminador com o bolter de assalto numa mão e o punho de força.
+OWN_STYLES = ("terminator_storm",)
+
+
 def infantry_actor(civ, name, model, comment, stance="crouched_1", weapon=None, anims=None, style="rifle"):
 	"""anims: grupo de animações escaladas (tools/animation/scale_anims.py)
 	para malhas maiores que o corpo do jogo; as variantes viram
@@ -330,6 +335,12 @@ def infantry_actor(civ, name, model, comment, stance="crouched_1", weapon=None, 
 	if weapon:
 		props = '\t\t\t<props>\n\t\t\t\t<prop actor="%s" attachpoint="weapon_R"/>\n\t\t\t</props>\n' % weapon
 	text = INFANTRY_ACTOR % (HEADER, comment, stance, civ, model, props, civ, model)
+	if style in OWN_STYLES:
+		# conjuntos próprios de gen_biped_anims.py: retarget_actors.py ajusta à
+		# malha, sem grupo escalado
+		anims = None
+		text = text.replace("Animações de fuzil do mars_wars (biped/assault_rifle).",
+			"Animações próprias (biped/%s, tools/animation/gen_biped_anims.py)." % style)
 	if style == "walker":
 		# andador: conjunto próprio de tools/animation/gen_biped_anims.py (braços
 		# retos como suportes de arma, passo pesado, queda para a frente); sem
@@ -475,8 +486,8 @@ ART_UNITS = {
 		"Space Marine com armadura MK7 (refs/yye9q4mtg8w0-runtime.zip, figura do Poser) com bolter."),
 	"marine_mk7_assault": ("marines", "marine_mk7", "marines_chainsword", "astartes/sword_2h",
 		"Space Marine MK7 de assalto, com a espada-serra."),
-	"cataphractii_terminator": ("marines", "cataphractii_terminator", "marines_bolter", "terminator",
-		"Exterminador Cataphractii dos Red Hunters (refs/red-hunters-cataphractii-terminator.zip) com bolter."),
+	"cataphractii_terminator": ("marines", "cataphractii_terminator", "tripo_marines_storm_bolter", "terminator_storm",
+		"Exterminador Cataphractii dos Red Hunters (refs/red-hunters-cataphractii-terminator.zip) com bolter de assalto."),
 	"dreadnought": ("marines", "dreadnought", None, "walker",
 		"Dreadnought (refs/dreadnouth.zip): caminhante; o sarcófago e as armas vão inteiros com o quadril."),
 	"imperial_battle_mech": ("imperial", "imperial_battle_mech", None, "walker",
@@ -543,7 +554,7 @@ def art_only_actors():
 			continue
 		group, style = None, "rifle"
 		for part in (anims or "").split("/"):
-			if part in STYLES or part == "walker":
+			if part in STYLES or part == "walker" or part in OWN_STYLES:
 				style = part
 			elif part:
 				group = part
