@@ -107,14 +107,8 @@ function dowEndInit()
 		dowEndObj("dowEndGraphBtnText[" + n + "]").caption = DOW_END_GRAPHS[n][0];
 		dowEndObj("dowEndGraphBtn[" + n + "]").onPress = dowEndSetGraph.bind(null, n);
 	}
-	dowEndObj("dowEndBattlefield").onPress = () => {
-		dowEndObj("dowEnd").hidden = true;
-		dowEndObj("dowEndReopen").hidden = false;
-	};
-	dowEndObj("dowEndReopen").onPress = () => {
-		dowEndObj("dowEndReopen").hidden = true;
-		dowEndObj("dowEnd").hidden = false;
-	};
+	dowEndObj("dowEndBattlefield").onPress = () => dowEndOpen(false);
+	dowEndObj("dowEndReopen").onPress = () => dowEndOpen(true);
 	dowEndObj("dowEndSummary").onPress = () => g_DowEnd.closeSession && g_DowEnd.closeSession(true);
 	dowEndObj("dowEndMenu").onPress = () => g_DowEnd.closeSession && g_DowEnd.closeSession(false);
 }
@@ -172,8 +166,17 @@ function dowEndShow(won, closeSession)
 	dowEndStats();
 	dowEndSetTab(0);
 	dowEndSetGraph(0);
-	dowEndObj("dowEndReopen").hidden = true;
-	dowEndObj("dowEnd").hidden = false;
+	dowEndOpen(true);
+}
+
+/** Abre a tela (tela cheia) ou a fecha, deixando só o botão de voltar a ela. */
+function dowEndOpen(open)
+{
+	const root = dowEndObj("dowEndRoot");
+	root.size = open ? "0 0 100% 100%" : "50%-130 40 50%+130 80";
+	root.hidden = false;
+	dowEndObj("dowEnd").hidden = !open;
+	dowEndObj("dowEndReopen").hidden = open;
 }
 
 function dowEndLast(state)

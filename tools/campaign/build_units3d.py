@@ -27,7 +27,7 @@ TRANS = {
 	"imperial/cadian": ("imperial", "cadian"), "imperial/grenadier": ("imperial", "kasrkin"),
 	"imperial/guardsman": ("imperial", "krieg"), "imperial/commissar": ("imperial", "hero_commissar"),
 	"imperial/ogryn": ("imperial", "ogryn"), "imperial/sentinel": ("imperial", "sentinel"),
-	"imperial/leman_russ": ("imperial", "vehicle_leman_russ"), "imperial/heavy_knight": ("imperial", "heavy_knight"),
+	"imperial/leman_russ": ("imperial", "vehicle_leman_russ"), "imperial/heavy_knight": ("imperial", "baneblade"),
 	"imperial/knight": ("imperial", "knight"),
 	"marines/tactical": ("marines", "tactical"), "marines/assault": ("marines", "assault"),
 	"marines/terminator": ("marines", "terminator"), "marines/dreadnought": ("marines", "dreadnought"),
@@ -97,7 +97,7 @@ OVERRIDE = {
 	# Orks
 	"trukk": ("orks", "wartrak"), "warbikers": ("orks", "wartrak"), "deffkoptas": ("orks", "wartrak"),
 	"tankbustas": ("orks", "tankbusta"), "meganobz": ("orks", "meganob"), "killa_kans": ("orks", "killa_kan"),
-	"deff_dread": ("orks", "killa_kan"), "gorkanaut": ("orks", "squigoth"), "stompa": ("orks", "squigoth"),
+	"deff_dread": ("orks", "killa_kan"), "gorkanaut": ("orks", "squigoth"), "stompa": ("orks", "stompa"),
 	# Tirânidas: as criaturas do mod (tools/models/tyranid_units.py e
 	# tyranid_split.py); as bioformas que ainda não têm modelo usam a mais
 	# parecida, e os monstros grandes o Carnifex.
@@ -123,7 +123,7 @@ OVERRIDE = {
 	"dk_trueborn": ("dark_eldar", "trueborn"), "dk_scourges": ("dark_eldar", "scourge"),
 	# Necrons
 	"scarabs": ("necron", "canoptek_scarab"), "canoptek_wraiths": ("necron", "skorpekh"),
-	"skorpekh": ("necron", "skorpekh"), "destroyers": ("necron", "destroyer"),
+	"skorpekh": ("necron", "skorpekh"), "destroyers": ("necron", "destroyer"), "doomsday_ark": ("necron", "doomsday_ark"),
 	# T'au
 	"devilfish": ("tau", "devilfish"), "piranha": ("tau", "devilfish"), "hammerhead": ("tau", "hammerhead"),
 	"sky_ray": ("tau", "skyray"), "riptide": ("tau", "walker_tank"), "drones": ("tau", "attack_drone"),

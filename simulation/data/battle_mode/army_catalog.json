@@ -71,12 +71,6 @@
 				"Category": "armor",
 				"Cost": 173,
 				"Max": 4
-			},
-			{
-				"Template": "units/imperial/heavy_knight",
-				"Category": "armor",
-				"Cost": 260,
-				"Max": 4
 			}
 		],
 		"sororitas": [

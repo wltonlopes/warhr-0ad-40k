@@ -84,7 +84,7 @@
 			"count": 1
 		},
 		"baneblade": {
-			"template": "units/imperial/heavy_knight",
+			"template": "units/imperial/baneblade",
 			"count": 1
 		},
 		"intercessors": {
@@ -271,7 +271,7 @@
 			"count": 1
 		},
 		"stompa": {
-			"template": "units/orks/squigoth",
+			"template": "units/orks/stompa",
 			"count": 1
 		},
 		"termagants": {
@@ -509,7 +509,7 @@
 			"count": 3
 		},
 		"doomsday_ark": {
-			"template": "units/necron/monolith",
+			"template": "units/necron/doomsday_ark",
 			"count": 1
 		},
 		"monolith": {
@@ -769,14 +769,14 @@
 			"count": 1
 		},
 		"ec_tormentors": {
-			"template": "units/chaos_emperors_children/berserker",
+			"template": "units/chaos/berserker",
 			"count": 5,
-			"squad": "units/chaos_emperors_children/squad_berserkers"
+			"squad": "units/chaos/squad_berserkers"
 		},
 		"ec_infractors": {
-			"template": "units/chaos_emperors_children/berserker",
+			"template": "units/chaos/berserker",
 			"count": 5,
-			"squad": "units/chaos_emperors_children/squad_berserkers"
+			"squad": "units/chaos/squad_berserkers"
 		},
 		"ec_noise_marines": {
 			"template": "units/chaos_emperors_children/chaos_marine",

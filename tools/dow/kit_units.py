@@ -121,6 +121,10 @@ def fauna_template(key, f):
 def apply(FACTIONS):
 	U, R, M, S, V = H.U, H.R, H.M, H.S, H.V
 	ig = FACTIONS["imperial"]
+	# A Armadura Pesada (andador-meca) fica só com Vraks (já derivada da Guarda).
+	ig["units"].pop("heavy_knight", None)
+	ig["vehicles"].pop("heavy_knight", None)
+	ig["tooltips"]["arsenal"] = ig["tooltips"]["arsenal"].replace("o Leman Russ, a Armadura Pesada e o Cavaleiro", "o Leman Russ e o Cavaleiro")
 	ig["units"]["ratling"] = U("Ratling", "units/imperial/ratling.xml", "units/imperial/ig_ratling_t.png", 110, H.A_GUARD, 10.0,
 		R("Fuzil de precisão", 110, 3000, ammo="las", snd="lasgun", prep=600, Pierce=45), M("Faca", 900, Hack=6), vision=120,
 		desc="Meio-homem de Bakhtor: frágil, mas o melhor atirador da Guarda. Acerta os heróis e os líderes de esquadra de muito longe.")

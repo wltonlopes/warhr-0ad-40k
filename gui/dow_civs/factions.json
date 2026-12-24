@@ -72,11 +72,6 @@
 				"kind": "Veículo"
 			},
 			{
-				"name": "Armadura Pesada",
-				"icon": "w40k/astra_veh/r2c2.png",
-				"kind": "Veículo"
-			},
-			{
 				"name": "Comissário",
 				"icon": "w40k/astra_inf/r2c0.png",
 				"kind": "Herói"

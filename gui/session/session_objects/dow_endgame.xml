@@ -7,7 +7,11 @@
 	e Gráficos (curvas no tempo), e os botões Ver o campo de batalha, Resumo e Menu principal.
 	Texturas: tools/dow/gen_endgame_ui.py.
 -->
-<object name="dowEndRoot" size="0 0 100% 100%" ghost="true" z="185">
+<!-- A raiz fica escondida até o fim da partida: ghost nela faria o motor
+     ignorar o mouse nela E nos filhos (os botões não respondiam). Com a tela
+     fechada ("Ver o campo de batalha") ela encolhe para o botão de voltar,
+     para não tapar o mapa. -->
+<object name="dowEndRoot" size="0 0 100% 100%" hidden="true" z="185">
 <object name="dowEnd" hidden="true" size="0 0 100% 100%" z="190">
 
 	<object type="image" sprite="color:0 0 0 150" size="0 0 100% 100%"/>
@@ -120,7 +124,7 @@
 </object>
 
 <!-- Depois de "Ver o campo de batalha": volta à tela de fim -->
-<object name="dowEndReopen" type="button" hidden="true" size="50%-130 40 50%+130 80" z="185" sprite="stretched:dow/ui/button_gold.png" sprite_over="stretched:dow/ui/button_gold_over.png">
+<object name="dowEndReopen" type="button" hidden="true" size="0 0 100% 100%" z="185" sprite="stretched:dow/ui/button_gold.png" sprite_over="stretched:dow/ui/button_gold_over.png">
 	<object name="dowEndReopenText" type="text" ghost="true" size="0 0 100% 100%" font="sans-bold-16" textcolor="30 18 8" text_align="center" text_valign="center"/>
 </object>
 </object>

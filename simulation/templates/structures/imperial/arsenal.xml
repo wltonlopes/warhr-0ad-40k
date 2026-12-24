@@ -30,7 +30,7 @@
     <Civ>imperial</Civ>
     <GenericName>Comando Padrão Marte</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
-    <Tooltip>Comando Padrão Marte (Nível 2): forja dos blindados pesados; treina o Leman Russ, a Armadura Pesada e a relíquia do Nível 3: o Cavaleiro Imperial ou o tanque superpesado Baneblade. Exigido pelo Nível 3; libera o Bombardeio Orbital, a Patrulha de Thunderbolts, o Bombardeio do Marauder e o lançador Death Strike (ogivas de plasma e de vórtice).</Tooltip>
+    <Tooltip>Comando Padrão Marte (Nível 2): forja dos blindados pesados; treina o Leman Russ e a relíquia do Nível 3: o Cavaleiro Imperial ou o tanque superpesado Baneblade. Exigido pelo Nível 3; libera o Bombardeio Orbital, a Patrulha de Thunderbolts, o Bombardeio do Marauder e o lançador Death Strike (ogivas de plasma e de vórtice).</Tooltip>
     <Icon>structures/imperial/imperial_mars_partner_command.png</Icon>
     <Classes datatype="tokens">DowTierBuilding DowArsenal</Classes>
     <Requirements>
@@ -53,7 +53,6 @@
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">
-      units/imperial/heavy_knight
       units/imperial/knight
       units/imperial/baneblade
       units/imperial/vehicle_leman_russ

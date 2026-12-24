@@ -3,7 +3,9 @@
 	40k Wars: painéis da batalha da campanha (gui/session/z_wh40k_battle.js).
 	Só aparecem nas batalhas do mod (quando a simulação tem o estado WH40K).
 -->
-<object name="wh40kBattle" hidden="true" size="0 0 100% 100%" ghost="true">
+<!-- Sem ghost: nele o motor ignoraria o mouse também nos filhos (botões de
+     ordens e de apoio); um objeto vazio não pega o clique do mapa. -->
+<object name="wh40kBattle" hidden="true" size="0 0 100% 100%">
 
 	<!-- Placar: força dos dois lados e baixas -->
 	<object name="wh40kStatus" type="image" sprite="BackgroundTranslucent" size="50%-230 44 50%+230 74">
