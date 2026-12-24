@@ -161,6 +161,14 @@ SIZE = {n: GUARD_SIZE for n in ("imperial_lasgun", "imperial_lasgun_cadian", "im
 # As armas das Irmãs têm o perfil alto (cabo e carregador): no tamanho da
 # Guarda ficavam do tamanho do tronco. Bem mais curtas, sem engrossar.
 SIZE.update({n: (0.62, 1.0) for n in ("sororitas_bolter", "sororitas_flamer", "sororitas_melta")})
+# Armas de fogo humanas (Guarda, Fuzileiros, Irmãs, Mechanicus, Caos): no
+# jogo pareciam tábuas; a largura (o lado, não a altura) vai a 3x (pedido de
+# 2026-12-24; as malhas gravadas foram corrigidas por tools/models/thicken_props.py).
+THICKEN = {n: 3.0 for n in ("imperial_lasgun", "imperial_lasgun_cadian", "imperial_laspistol", "imperial_longlas",
+	"imperial_ripper_gun", "marines_bolter", "marines_bolt_pistol", "marines_storm_bolter", "mechanicus_arc_pistol",
+	"mechanicus_galvanic_rifle", "mechanicus_plasma_caliver", "mechanicus_radium_pistol", "mechanicus_volkite_pistol",
+	"ratling_sniper_rifle", "sororitas_bolter", "sororitas_flamer", "sororitas_melta", "chaos_autogun", "chaos_bolter",
+	"chaos_missile_launcher")}
 # o grupo 8 tem a garra verde (Eldar, no alto, fora de uso) e restos do bolter
 # de assalto (embaixo): "8low" são só os vértices de baixo
 SPLIT8_Z = 0.64
@@ -211,7 +219,7 @@ def piece(sheet, verts, name):
 	return o
 
 
-def place(o, kind, length, grip, zgrip=0.35, flip=False, thick=1.0):
+def place(o, kind, length, grip, zgrip=0.35, flip=False, thick=1.0, wide=1.0):
 	"""Folha: boca/ponta para +X, cima +Z. Leva ao padrão do prop. thick:
 	fator do corte (altura e espessura) em relação ao comprimento."""
 	if flip:
@@ -223,7 +231,7 @@ def place(o, kind, length, grip, zgrip=0.35, flip=False, thick=1.0):
 	s = length / (x1 - x0)
 	# a folha tem a mesma espessura para todas as armas: ampliada junto com o
 	# comprimento, a arma pequena vira uma tábua; a espessura vai à parte
-	sd = min(s, DEPTH[kind] * length / max(y1 - y0, 1e-6))
+	sd = min(s, DEPTH[kind] * length / max(y1 - y0, 1e-6)) * wide
 	if kind == "shield":
 		# Escudo: a face da folha (plano XZ, frente para -Y) fica como está, no
 		# tamanho "length" de altura; origem no meio (a mão segura no centro).
@@ -307,7 +315,7 @@ def main():
 				verts |= set(clusters[g]["verts"])
 		o = piece(sheet, verts, name)
 		k_len, k_thick = SIZE.get(name, (1.0, 1.0))
-		muzzle = place(o, kind, length * k_len, grip, ZGRIP.get(name, 0.35), "flip" in opts, k_thick)
+		muzzle = place(o, kind, length * k_len, grip, ZGRIP.get(name, 0.35), "flip" in opts, k_thick, THICKEN.get(name, 1.0))
 		tris = sum(len(p.vertices) - 2 for p in o.data.polygons)
 		if tris > MAX_TRIS:
 			dec = o.modifiers.new("decimate", "DECIMATE")
