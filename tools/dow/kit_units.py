@@ -12,6 +12,15 @@ tools/models/kit_ao.py; retratos de tools/models/render_icons.py):
                    gigante com o canhão de íons pesado e o escudo.
                    Tiger Shark (tau_tiger_shark): o bombardeiro pesado, voa alto.
 
+Super unidades de 2026-12-24 (rig_creature.py): o Stompa dos Orks (relíquia
+da Oficina do Mek), o Baneblade da Guarda (relíquia do Comando Padrão Marte,
+no lugar do Cavaleiro) e, dos Necrons, a Doomsday Ark (relíquia da Cripta) e
+a Annihilation Barge (veículo do Nível 2).
+
+Feras dos mapas (gaia/w40k/fauna, espalhadas por maps/random/w40k/*.js): o
+Enslaver e o Psychneuein (psíquicos, muito fortes e agressivos), o Grox (gado
+pesado, revida) e o sapo-latidor (foge).
+
 As da Adepta Sororitas ficam em tools/dow/sororitas.py e as dos Dark Eldar em
 tools/dow/drukhari_vehicles.py. O Tecnomarine novo (sm_techmarine_t) entra
 pelo actor de origem art/actors/units/tripo/marines/techmarine.xml.
@@ -38,8 +47,75 @@ ACTOR_TEXT = {
 		melee=False, shoot="shoot", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/tau/"),
 	"units/tau/tiger_shark.xml": LU._creature("tau_tiger_shark", "Tiger Shark: bombardeiro pesado dos T'au", walk_speed=20, run_speed=26,
 		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/tau/"),
+	"units/orks/stompa.xml": LU._creature("ork_stompa", "Stompa: o gigante de sucata dos Orks, supa-gatler e garra", walk_speed=6, run_speed=8,
+		melee=True, shoot="shoot", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/orks/").replace(
+		'file="creature/ork_stompa/attack.dae" name="attack_melee"', 'file="creature/ork_stompa/melee.dae" name="attack_melee"'),
+	"units/imperial/baneblade.xml": LU._creature("ig_baneblade", "Baneblade: o tanque superpesado da Guarda", walk_speed=5, run_speed=7,
+		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/imperial/"),
+	"units/necron/doomsday_ark.xml": LU._creature("nc_doomsday_ark", "Doomsday Ark: o canhão do juízo final dos Necrons", walk_speed=7, run_speed=9,
+		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/necron/"),
+	"units/necron/annihilation_barge.xml": LU._creature("nc_annihilation_barge", "Annihilation Barge: destruidor tesla", walk_speed=10, run_speed=13,
+		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/necron/"),
 }
-FOOTPRINT = {"tau:riptide": (8.0, 6.5, 10.0), "tau:tiger_shark": (12.0, 10.0, 14.0)}
+FOOTPRINT = {"tau:riptide": (8.0, 6.5, 10.0), "tau:tiger_shark": (12.0, 10.0, 14.0),
+	"orks:stompa": (11.0, 9.0, 13.0), "imperial:baneblade": (10.0, 15.0, 6.5), "necron:doomsday_ark": (7.0, 17.0, 9.0),
+	"necron:annihilation_barge": (8.0, 9.0, 6.0)}
+
+# Feras: (malha, nome, nome científico, postura, vida, armadura (Hack, Pierce,
+# Crush), velocidade, ataque, xp, nota do actor, vida -> barra)
+FAUNA = {
+	"enslaver": dict(mesh="fauna_enslaver", name="Enslaver", specific="Parasita psíquico da Disformidade", stance="violent", hp=4500,
+		armor=(14, 16, 10), speed=7.0, xp=400, height=8.5, walk=7, run=10, note="Enslaver: o parasita psíquico flutuante",
+		ranged=dict(name="Dominação psíquica", rng=45, repeat=2200, dmg={"Fire": 90, "Crush": 40}, splash=(6, {"Fire": 40})),
+		melee=dict(name="Tentáculos", repeat=1600, dmg={"Hack": 70, "Crush": 30})),
+	"psychneuein": dict(mesh="fauna_psychneuein", name="Psychneuein", specific="Inseto psíquico de Prolatia", stance="violent", hp=2600,
+		armor=(10, 12, 8), speed=12.0, xp=250, height=7.5, walk=12, run=16, note="Psychneuein: o inseto psíquico que voa",
+		ranged=dict(name="Grito psíquico", rng=35, repeat=1800, dmg={"Fire": 60, "Pierce": 20}, splash=(4, {"Fire": 25})),
+		melee=dict(name="Ferrão e garras", repeat=1200, dmg={"Hack": 55, "Pierce": 30})),
+	"grox": dict(mesh="fauna_grox", name="Grox", specific="Gado-lagarto das colônias imperiais", stance="defensive", hp=900,
+		armor=(6, 4, 4), speed=6.0, xp=40, height=4.5, walk=6, run=12, note="Grox: o gado-lagarto pesado",
+		melee=dict(name="Chifrada", repeat=2000, dmg={"Crush": 40, "Hack": 15})),
+	"barking_toad": dict(mesh="fauna_barking_toad", name="Sapo-latidor", specific="Sapo gigante dos mundos-pântano", stance="passive", hp=180,
+		armor=(2, 2, 2), speed=7.0, xp=10, height=2.6, walk=8, run=14, note="Sapo-latidor: o sapo gigante",
+		melee=dict(name="Mordida", repeat=1500, dmg={"Hack": 8})),
+}
+
+
+def _dmg(d, indent):
+	return "".join("%s<%s>%s</%s>\n" % (indent, k, v, k) for k, v in d.items())
+
+
+def fauna_template(key, f):
+	out = ('<?xml version="1.0" encoding="utf-8"?>\n<!-- Fera dos mapas do 40K (tools/dow/kit_units.py FAUNA; malha de\n'
+		'     tools/fps/rig/rig_creature.py %s). -->\n<Entity parent="template_unit_fauna_wild_%s">\n  <Attack>\n') % (f["mesh"], f["stance"])
+	m = f["melee"]
+	out += ("    <Melee>\n      <AttackName>%s</AttackName>\n      <Damage>\n%s      </Damage>\n      <MaxRange>%s</MaxRange>\n"
+		"      <PrepareTime>%d</PrepareTime>\n      <RepeatTime>%d</RepeatTime>\n    </Melee>\n") % (
+		m["name"], _dmg(m["dmg"], "        "), max(3.0, f["height"] * 0.6), m["repeat"] // 2, m["repeat"])
+	r = f.get("ranged")
+	if r:
+		out += ("    <Ranged>\n      <AttackName>%s</AttackName>\n      <Damage>\n%s      </Damage>\n      <MaxRange>%d</MaxRange>\n"
+			"      <MinRange>0</MinRange>\n      <PrepareTime>%d</PrepareTime>\n      <RepeatTime>%d</RepeatTime>\n      <Projectile>\n"
+			"        <ActorName>props/units/weapons/ammo/pulse_bolt_heavy.xml</ActorName>\n"
+			"        <ImpactActorName>props/units/weapons/ammo/pulse_impact.xml</ImpactActorName>\n"
+			"        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>\n        <Speed>120</Speed>\n        <Spread>1.5</Spread>\n"
+			"        <Gravity>9.81</Gravity>\n        <FriendlyFire>false</FriendlyFire>\n        <LaunchPoint y=\"%.1f\"/>\n      </Projectile>\n"
+			"      <Splash>\n        <Shape>Circular</Shape>\n        <Range>%d</Range>\n        <FriendlyFire>false</FriendlyFire>\n"
+			"        <Damage>\n%s        </Damage>\n      </Splash>\n    </Ranged>\n") % (
+			r["name"], _dmg(r["dmg"], "        "), r["rng"], r["repeat"] // 2, r["repeat"], f["height"] * 0.7, r["splash"][0],
+			_dmg(r["splash"][1], "          "))
+	out += "  </Attack>\n"
+	big = max(3.0, f["height"])
+	out += ('  <Footprint replace="">\n    <Square width="%.1f" depth="%.1f"/>\n    <Height>%.1f</Height>\n  </Footprint>\n'
+		'  <Health>\n    <Max>%d</Max>\n  </Health>\n  <Identity>\n    <GenericName>%s</GenericName>\n    <SpecificName>%s</SpecificName>\n'
+		'    <Icon>units/gaia/%s.png</Icon>\n  </Identity>\n  <Loot>\n    <xp>%d</xp>\n  </Loot>\n'
+		'  <Resistance>\n    <Entity>\n      <Damage>\n        <Hack>%d</Hack>\n        <Pierce>%d</Pierce>\n        <Crush>%d</Crush>\n'
+		'      </Damage>\n    </Entity>\n  </Resistance>\n  <StatusBars>\n    <HeightOffset>%.1f</HeightOffset>\n  </StatusBars>\n'
+		'  <UnitMotion>\n    <PassabilityClass>%s</PassabilityClass>\n    <WalkSpeed>%.1f</WalkSpeed>\n  </UnitMotion>\n'
+		'  <Vision>\n    <Range>%d</Range>\n  </Vision>\n  <VisualActor>\n    <Actor>fauna/w40k/%s.xml</Actor>\n  </VisualActor>\n</Entity>\n') % (
+		big * 0.6, big * 0.8, big, f["hp"], f["name"], f["specific"], f["mesh"], f["xp"], f["armor"][0], f["armor"][1], f["armor"][2], f["height"] + 1.5,
+		"large" if f["height"] > 4 else "default", f["speed"], 70 if f.get("ranged") else 50, key)
+	return out
 
 
 def apply(FACTIONS):
@@ -70,6 +146,53 @@ def apply(FACTIONS):
 		desc="Bombardeiro pesado da Casta do Ar: voa alto sobre o campo e despeja mísseis buscadores nos blindados.")
 	tau["vehicles"]["riptide"] = V("riptide", (520, 400), at="stable", tier=3, pop=8, time=55)
 	tau["vehicles"]["tiger_shark"] = V("tiger_shark", (560, 440), at="stable", tier=3, pop=8, time=55)
+	# Ataques do Nível 3 da Guarda (2026-12-24; só a Guarda: as Sororitas, os
+	# Mecânicos e Vraks já copiaram os poderes dela em factions.py). Baterias de
+	# saturação no Controle Tático; o lançador Death Strike no Comando Padrão
+	# Marte: o Alto Comando autoriza, o míssil sobe do prédio e leva meio minuto
+	# até o alvo (todos veem a contagem e a defesa aérea pode abatê-lo). Duas
+	# ogivas, cada uma com a sua recarga.
+	ig["powers"]["armory"].append(("special_2", 200, "special/dow/powers/imperial_saturation", "Baterias de Saturação",
+		"Nível 3. As baterias de foguetes Manticore e Praetor e os morteiros pesados Stormshard cobrem uma área larga com setenta disparos ao longo de vinte segundos: suprimem e desgastam esquadras e bases inteiras. Fere também quem for seu.",
+		None, "orbital_saturation", "saturation", 0, 0, "phase_city"))
+	ig["powers"]["arsenal"] += [
+		("icbm", 480, "special/dow/powers/imperial_death_strike", "Death Strike: plasma",
+		"Nível 3. Com a autorização do Alto Comando, o lançador Death Strike dispara um míssil de longo alcance com ogiva de plasma: depois de uma longa contagem, uma explosão enorme incinera tudo num raio de 30 metros, inclusive os seus. A defesa aérea inimiga pode abatê-lo. Recarga longa.",
+		None, None, "death_strike", 0, 0, "phase_city"),
+		("special_3", 600, "special/dow/powers/imperial_death_strike_vortex", "Death Strike: vórtice",
+		"Nível 3. A ogiva mais temida do Imperium: o míssil abre um vórtice na realidade que apaga tudo num raio de 16 metros, até veículos superpesados e prédios. Contagem longa; a defesa aérea inimiga pode abatê-lo. Recarga muito longa.",
+		None, "icbm", "death_strike_vortex", 0, 0, "phase_city")]
+	ig["tooltips"]["arsenal"] = ig["tooltips"]["arsenal"].replace(" e o Bombardeio do Marauder.",
+		", o Bombardeio do Marauder e o lançador Death Strike (ogivas de plasma e de vórtice).")
+	# Super unidades (2026-12-24). Relíquias: uma por vez (categoria Relic).
+	orks = FACTIONS["orks"]
+	orks["units"]["stompa"] = U("Stompa", "units/orks/stompa.xml", "units/orks/ork_stompa.png", 8000, H.A_HEAVY, 6.0,
+		R("Supa-gatler", 80, 260, ammo="heavy", snd="rifle", splash=(3, {"Pierce": 8}), Pierce=20, Crush=6),
+		M("Garra de demolição", 2000, rng=8, splash=(5, {"Crush": 45}), vs=("Vehicle Structure", 2.0), Crush=95), kind="walker",
+		desc="Um deus-ídolo de sucata construído pelos Meks à imagem de Gork (ou Mork): a supa-gatler varre esquadras inteiras e a garra derruba muralhas e tanques.")
+	orks["relic"]["stompa"] = V("stompa", (950, 650), at="stable", tier=3, pop=12, time=90)
+	orks["tooltips"]["stable"] = orks["tooltips"].get("stable", "Oficina do Mek: veículos dos Orks.").rstrip(".") + "; no Nível 3, a relíquia Stompa."
+	ig["units"]["baneblade"] = U("Baneblade", "units/imperial/baneblade.xml", "units/imperial/ig_baneblade.png", 8500, H.A_HEAVY, 5.5,
+		R("Canhão Baneblade", 110, 3500, ammo="cannon", snd="cannon", splash=(8, {"Crush": 60}), vs=H.AT, minr=10, Pierce=60, Crush=140),
+		kind="vehicle", vision=110,
+		desc="O tanque superpesado do Imperium: o canhão Baneblade arrasa bases e blindados de longe e a blindagem aguenta quase tudo. Uma relíquia por vez (ou o Cavaleiro).")
+	ig["relic"]["baneblade"] = V("baneblade", (900, 650), at="arsenal", tier=3, pop=12, time=95)
+	nc = FACTIONS["necron"]
+	nc["units"]["doomsday_ark"] = U("Doomsday Ark", "units/necron/doomsday_ark.xml", "units/necron/nc_doomsday_ark.png", 5200, H.A_TANK, 7.0,
+		R("Canhão do Juízo Final", 130, 4000, ammo="gauss_heavy", snd="gauss", splash=(8, {"Fire": 60}), vs=H.AT, minr=12, Pierce=70, Fire=90),
+		kind="hover", regen=2.0, vision=120,
+		desc="A barca de guerra com o Canhão do Juízo Final ao longo de todo o casco: o maior alcance dos Necrons, um disparo que apaga esquadras e veículos.")
+	nc["relic"]["doomsday_ark"] = V("doomsday_ark", (950, 750), at="fortress", tier=3, pop=12, time=95)
+	nc["units"]["annihilation_barge"] = U("Annihilation Barge", "units/necron/annihilation_barge.xml", "units/necron/nc_annihilation_barge.png",
+		1900, H.A_TANK, 10.0, R("Destruidor tesla", 70, 900, ammo="gauss", snd="gauss", splash=(4, {"Fire": 12}), Pierce=18, Fire=18),
+		kind="hover", regen=1.5,
+		desc="Barca antigravitacional com o destruidor tesla: os raios saltam de um alvo para os vizinhos e derretem a infantaria.")
+	ig["tooltips"]["arsenal"] = ig["tooltips"]["arsenal"].replace("e o Cavaleiro Imperial (Nível 3)",
+		"e a relíquia do Nível 3: o Cavaleiro Imperial ou o tanque superpesado Baneblade")
+	nc["tooltips"]["stable"] = nc["tooltips"]["stable"].replace("e a Aranha Canóptica.", ", a Aranha Canóptica e a Annihilation Barge.")
+	nc["tooltips"]["fortress"] = nc["tooltips"]["fortress"].replace("ou o Dragão do Vácuo, fragmento de um C'tan.",
+		"o Dragão do Vácuo, fragmento de um C'tan, ou a Doomsday Ark, com o Canhão do Juízo Final.")
+	nc["vehicles"]["annihilation_barge"] = V("annihilation_barge", (320, 220), tier=2, pop=5, time=40)
 	tau["tooltips"]["stable"] = tau["tooltips"]["stable"].replace("o Hammerhead e o Drone Harbinger (Nível 3)",
 		"o Hammerhead, o Drone Harbinger, o Riptide XV104 e o Tiger Shark (Nível 3)")
 
@@ -77,3 +200,7 @@ def apply(FACTIONS):
 def assets(write):
 	for path, text in ACTOR_TEXT.items():
 		write("art/actors/" + path, text)
+	for key, f in FAUNA.items():
+		write("art/actors/fauna/w40k/%s.xml" % key, LU._creature(f["mesh"], f["note"], walk_speed=f["walk"], run_speed=f["run"], melee=True,
+			shoot="attack" if f.get("ranged") else None, death_fx="particle/destruction_dust_small.xml", skel="skeletal/gaia/"))
+		write("simulation/templates/gaia/w40k/fauna/%s.xml" % key, fauna_template(key, f))

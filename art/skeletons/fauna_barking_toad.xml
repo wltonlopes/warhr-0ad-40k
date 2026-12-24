@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (fauna_barking_toad). -->
+<skeletons>
+  <standard_skeleton title="fauna_barking_toad" id="fauna_barking_toad">
+    <bone name="fauna_barking_toad_root">
+      <bone name="fauna_barking_toad_body">
+        <bone name="fauna_barking_toad_head">
+        </bone>
+        <bone name="fauna_barking_toad_arm_R">
+        </bone>
+        <bone name="fauna_barking_toad_arm_L">
+        </bone>
+        <bone name="fauna_barking_toad_leg_R">
+        </bone>
+        <bone name="fauna_barking_toad_leg_L">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="fauna_barking_toad" target="fauna_barking_toad">
+    <identifier>
+      <root>fauna_barking_toad_root</root>
+    </identifier>
+    <bone name="fauna_barking_toad_root">
+      <target>fauna_barking_toad_root</target>
+      <bone name="fauna_barking_toad_body">
+        <target>fauna_barking_toad_body</target>
+        <bone name="fauna_barking_toad_head">
+          <target>fauna_barking_toad_head</target>
+        </bone>
+        <bone name="fauna_barking_toad_arm_R">
+          <target>fauna_barking_toad_arm_R</target>
+        </bone>
+        <bone name="fauna_barking_toad_arm_L">
+          <target>fauna_barking_toad_arm_L</target>
+        </bone>
+        <bone name="fauna_barking_toad_leg_R">
+          <target>fauna_barking_toad_leg_R</target>
+        </bone>
+        <bone name="fauna_barking_toad_leg_L">
+          <target>fauna_barking_toad_leg_L</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

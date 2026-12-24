@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Guarda Imperial: míssil Death Strike com ogiva de vórtice. -->
+<Entity parent="special/icbm_missile">
+  <Identity>
+    <Civ>imperial</Civ>
+  </Identity>
+  <IcbmMissile>
+    <Speed>30</Speed>
+    <MinFlightTime>30</MinFlightTime>
+    <ApexHeight>260</ApexHeight>
+    <Warhead replace="">
+      <Damage>
+        <Crush>30000</Crush>
+        <Fire>5000</Fire>
+      </Damage>
+      <Radius>16</Radius>
+      <FriendlyFire>true</FriendlyFire>
+      <ImpactActorName>props/units/explosions/orbital_laser_blue/full.xml</ImpactActorName>
+      <ImpactAnimationLifetime>6</ImpactAnimationLifetime>
+      <ImpactEffects>
+        <s0>
+          <Actor>props/units/explosions/nuke/flash.xml</Actor>
+          <Delay>0</Delay>
+          <Lifetime>0.5</Lifetime>
+        </s0>
+        <s1>
+          <Actor>props/units/explosions/nuke/shockwave.xml</Actor>
+          <Delay>0.1</Delay>
+          <Lifetime>1.2</Lifetime>
+        </s1>
+        <s2>
+          <Actor>props/units/explosions/orbital_laser/scorch.xml</Actor>
+          <Delay>0</Delay>
+          <Lifetime>60</Lifetime>
+        </s2>
+      </ImpactEffects>
+    </Warhead>
+  </IcbmMissile>
+</Entity>

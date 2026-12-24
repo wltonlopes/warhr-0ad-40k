@@ -30,7 +30,7 @@
     <Civ>imperial</Civ>
     <GenericName>Controle Tático</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
-    <Tooltip>Controle Tático: arma e treina a infantaria avançada; pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Bombardeio de Artilharia.</Tooltip>
+    <Tooltip>Controle Tático: arma e treina a infantaria avançada; pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2. Poder especial (Nível 2): Bombardeio de Artilharia. Nível 3: Baterias de Saturação.</Tooltip>
     <Icon>structures/imperial/imperial_tatical_control.png</Icon>
     <Classes datatype="tokens">DowArmory DowArmory</Classes>
     <Requirements disable=""/>
@@ -60,6 +60,15 @@
       <Name>Bombardeio de Artilharia</Name>
       <Tooltip>O Controle Tático manda as coordenadas para as baterias Basilisk fora do mapa: uma barragem de obuses cai em arco sobre a área. Fere também quem for seu.</Tooltip>
     </special_1>
+    <special_2>
+      <Cooldown>200</Cooldown>
+      <Template>special/dow/powers/imperial_saturation</Template>
+      <Mission>orbital_saturation</Mission>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Icon>special/imperial_saturation.png</Icon>
+      <Name>Baterias de Saturação</Name>
+      <Tooltip>Nível 3. As baterias de foguetes Manticore e Praetor e os morteiros pesados Stormshard cobrem uma área larga com setenta disparos ao longo de vinte segundos: suprimem e desgastam esquadras e bases inteiras. Fere também quem for seu.</Tooltip>
+    </special_2>
   </AirSupportProvider>
   <StatusBars>
     <HeightOffset>19.1</HeightOffset>

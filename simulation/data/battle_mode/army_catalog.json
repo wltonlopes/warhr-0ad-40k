@@ -1499,6 +1499,12 @@
 				"Category": "armor",
 				"Cost": 246,
 				"Max": 4
+			},
+			{
+				"Template": "units/necron/annihilation_barge",
+				"Category": "armor",
+				"Cost": 226,
+				"Max": 4
 			}
 		],
 		"tau": [

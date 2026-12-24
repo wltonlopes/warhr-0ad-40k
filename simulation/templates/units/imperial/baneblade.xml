@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Baneblade: O tanque superpesado do Imperium: o canhão Baneblade arrasa bases e blindados de longe e a blindagem aguenta quase tudo. Uma relíquia por vez (ou o Cavaleiro). -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Canhão Baneblade</AttackName>
+      <Damage>
+        <Pierce>60</Pierce>
+        <Crush>140</Crush>
+      </Damage>
+      <MaxRange>110</MaxRange>
+      <MinRange>10</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>3500</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_cannon.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/cannon_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>220</Speed>
+        <Spread>1.2</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>8</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Crush>60</Crush>
+        </Damage>
+        <Knockback>
+          <Distance>7.0</Distance>
+          <Chance>70</Chance>
+        </Knockback>
+      </Splash>
+      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>12</Population>
+    <BuildTime>95</BuildTime>
+    <Resources replace="">
+      <requisition>900</requisition>
+      <energy>650</energy>
+    </Resources>
+  </Cost>
+  <TrainingRestrictions>
+    <Category>Relic</Category>
+  </TrainingRestrictions>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>8500</Max>
+  </Health>
+  <Identity>
+    <Civ>imperial</Civ>
+    <GenericName>Baneblade</GenericName>
+    <SpecificName>Guarda Imperial</SpecificName>
+    <Phenotype datatype="tokens">male female</Phenotype>
+    <Tooltip>O tanque superpesado do Imperium: o canhão Baneblade arrasa bases e blindados de longe e a blindagem aguenta quase tudo. Uma relíquia por vez (ou o Cavaleiro).</Tooltip>
+    <Icon>units/imperial/ig_baneblade.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Tank</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>24</Hack>
+        <Pierce>26</Pierce>
+        <Crush>12</Crush>
+        <Fire>12</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/guard_{phenotype}/select.xml</select>
+      <order_walk>voice/w40k/guard_{phenotype}/walk.xml</order_walk>
+      <order_garrison>voice/w40k/guard_{phenotype}/walk.xml</order_garrison>
+      <order_attack>voice/w40k/guard_{phenotype}/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/guard_{phenotype}/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/cannon_heavy.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>5.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>130</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="10.0" depth="15.0"/>
+    <Height>6.5</Height>
+  </Footprint>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <Decay>
+    <SinkingAnim>false</SinkingAnim>
+    <DelayTime>1.5</DelayTime>
+    <SinkRate>0.4</SinkRate>
+    <SinkAccel>1.2</SinkAccel>
+  </Decay>
+  <VisualActor>
+    <Actor>units/imperial/baneblade.xml</Actor>
+  </VisualActor>
+</Entity>

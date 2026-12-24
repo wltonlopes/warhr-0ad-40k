@@ -127,6 +127,19 @@ KITS = {
 	# Guarda Imperial: Scion do Militarum Tempestus (2026-12-23), a infantaria
 	# de elite que desce de paraquedas da Valkyrie.
 	"tempestus_scioun.glb": ["ig_scion"],
+	# Super unidades (2026-12-24): o Stompa dos Orks, o Baneblade da Guarda e
+	# as naves Necron (a Doomsday Ark, esticada no comprimento pelo rig, e a
+	# Annihilation Barge).
+	"stompa.glb": ["ork_stompa"],
+	"baneblade_01.glb": ["ig_baneblade"],
+	"necron_ark_precisa esticar_horizontalmente.glb": ["nc_doomsday_ark"],
+	"annulation_barge.glb": ["nc_annihilation_barge"],
+	# Feras dos mapas (gaia/w40k/fauna): o Enslaver e o Psychneuein (psíquicos),
+	# o Grox e o sapo-latidor.
+	"Enslaver.glb": ["fauna_enslaver"],
+	"insectoid_Psychneuein.glb": ["fauna_psychneuein"],
+	"grox.glb": ["fauna_grox"],
+	"barking_toad.glb": ["fauna_barking_toad"],
 }
 
 # Textura maior que TEX (os prédios: o atlas 4096 do kit dividido por 4 ou 5 peças).
@@ -147,7 +160,9 @@ TEX_OF = {"becron_structures.glb": 2048, "necron_strutures01.glb": 2048, "seeker
 	"mechanic_01.glb": 4096, "mechanic_02.glb": 4096, "mechanic_03.glb": 4096, "mechanic_04.glb": 4096,
 	"scifi_robed_figure.glb": 2048,
 	"aetos_drone.glb": 2048, "warriors_omnisaia.glb": 2048, "palatir.glb": 2048, "mechanicos_cataphct.glb": 2048,
-	"mechanico_lemon_russ.glb": 2048, "hell_stalker.glb": 2048, "cathedral_tank.glb": 2048}
+	"mechanico_lemon_russ.glb": 2048, "hell_stalker.glb": 2048, "cathedral_tank.glb": 2048,
+	"stompa.glb": 2048, "baneblade_01.glb": 2048, "necron_ark_precisa esticar_horizontalmente.glb": 2048, "annulation_barge.glb": 2048,
+	"Enslaver.glb": 2048, "insectoid_Psychneuein.glb": 2048, "grox.glb": 2048, "barking_toad.glb": 2048}
 
 COMPONENT = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
 WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}

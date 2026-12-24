@@ -30,7 +30,7 @@
     <Civ>imperial</Civ>
     <GenericName>Comando Padrão Marte</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
-    <Tooltip>Comando Padrão Marte (Nível 2): forja dos blindados pesados; treina o Leman Russ, a Armadura Pesada e o Cavaleiro Imperial (Nível 3). Exigido pelo Nível 3; libera o Bombardeio Orbital, a Patrulha de Thunderbolts e o Bombardeio do Marauder.</Tooltip>
+    <Tooltip>Comando Padrão Marte (Nível 2): forja dos blindados pesados; treina o Leman Russ, a Armadura Pesada e a relíquia do Nível 3: o Cavaleiro Imperial ou o tanque superpesado Baneblade. Exigido pelo Nível 3; libera o Bombardeio Orbital, a Patrulha de Thunderbolts, o Bombardeio do Marauder e o lançador Death Strike (ogivas de plasma e de vórtice).</Tooltip>
     <Icon>structures/imperial/imperial_mars_partner_command.png</Icon>
     <Classes datatype="tokens">DowTierBuilding DowArsenal</Classes>
     <Requirements>
@@ -55,6 +55,7 @@
     <Entities datatype="tokens" replace="">
       units/imperial/heavy_knight
       units/imperial/knight
+      units/imperial/baneblade
       units/imperial/vehicle_leman_russ
       units/imperial/vehicle_basilisk
     </Entities>
@@ -70,6 +71,23 @@
       <Name>Bombardeio Orbital</Name>
       <Tooltip>Uma nave da frota imperial dispara sua lança contra o ponto escolhido.</Tooltip>
     </orbital_laser>
+    <icbm>
+      <Cooldown>480</Cooldown>
+      <Template>special/dow/powers/imperial_death_strike</Template>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Icon>special/imperial_death_strike.png</Icon>
+      <Name>Death Strike: plasma</Name>
+      <Tooltip>Nível 3. Com a autorização do Alto Comando, o lançador Death Strike dispara um míssil de longo alcance com ogiva de plasma: depois de uma longa contagem, uma explosão enorme incinera tudo num raio de 30 metros, inclusive os seus. A defesa aérea inimiga pode abatê-lo. Recarga longa.</Tooltip>
+    </icbm>
+    <special_3>
+      <Cooldown>600</Cooldown>
+      <Template>special/dow/powers/imperial_death_strike_vortex</Template>
+      <Mission>icbm</Mission>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Icon>special/imperial_death_strike_vortex.png</Icon>
+      <Name>Death Strike: vórtice</Name>
+      <Tooltip>Nível 3. A ogiva mais temida do Imperium: o míssil abre um vórtice na realidade que apaga tudo num raio de 16 metros, até veículos superpesados e prédios. Contagem longa; a defesa aérea inimiga pode abatê-lo. Recarga muito longa.</Tooltip>
+    </special_3>
     <special_1>
       <Cooldown>150</Cooldown>
       <Template>special/dow/powers/imperial_thunderbolt</Template>

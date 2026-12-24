@@ -45,6 +45,7 @@
       units/necron/tomb_spyder
       units/necron/destroyer
       units/necron/triarch_stalker
+      units/necron/annihilation_barge
     </Entities>
   </Trainer>
   <Population>

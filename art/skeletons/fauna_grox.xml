@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (fauna_grox). -->
+<skeletons>
+  <standard_skeleton title="fauna_grox" id="fauna_grox">
+    <bone name="fauna_grox_root">
+      <bone name="fauna_grox_body">
+        <bone name="fauna_grox_head">
+        </bone>
+        <bone name="fauna_grox_arm_R">
+        </bone>
+        <bone name="fauna_grox_arm_L">
+        </bone>
+        <bone name="fauna_grox_leg_R">
+        </bone>
+        <bone name="fauna_grox_leg_L">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="fauna_grox" target="fauna_grox">
+    <identifier>
+      <root>fauna_grox_root</root>
+    </identifier>
+    <bone name="fauna_grox_root">
+      <target>fauna_grox_root</target>
+      <bone name="fauna_grox_body">
+        <target>fauna_grox_body</target>
+        <bone name="fauna_grox_head">
+          <target>fauna_grox_head</target>
+        </bone>
+        <bone name="fauna_grox_arm_R">
+          <target>fauna_grox_arm_R</target>
+        </bone>
+        <bone name="fauna_grox_arm_L">
+          <target>fauna_grox_arm_L</target>
+        </bone>
+        <bone name="fauna_grox_leg_R">
+          <target>fauna_grox_leg_R</target>
+        </bone>
+        <bone name="fauna_grox_leg_L">
+          <target>fauna_grox_leg_L</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

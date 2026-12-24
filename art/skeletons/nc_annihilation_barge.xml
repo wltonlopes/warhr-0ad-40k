@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (nc_annihilation_barge). -->
+<skeletons>
+  <standard_skeleton title="nc_annihilation_barge" id="nc_annihilation_barge">
+    <bone name="nc_annihilation_barge_root">
+      <bone name="nc_annihilation_barge_body">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="nc_annihilation_barge" target="nc_annihilation_barge">
+    <identifier>
+      <root>nc_annihilation_barge_root</root>
+    </identifier>
+    <bone name="nc_annihilation_barge_root">
+      <target>nc_annihilation_barge_root</target>
+      <bone name="nc_annihilation_barge_body">
+        <target>nc_annihilation_barge_body</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

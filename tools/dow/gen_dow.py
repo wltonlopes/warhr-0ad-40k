@@ -980,12 +980,16 @@ def powers_xml(civ, f, where):
 	return out + "  </AirSupportProvider>\n"
 
 
-def powers_note(f, role):
+def powers_note(f, role, tooltip=""):
 	"""Frase do tooltip do prédio sobre os poderes novos (arsenal e caserna já falam deles)."""
 	items = f["powers"].get(role, []) if role in ("armory", "stable") else []
+	items = [item for item in items if item[3] not in tooltip]  # o tooltip já cita
 	if not items:
 		return ""
-	return " Poder especial (Nível 2): %s." % ", ".join(item[3] for item in items)
+	lv3 = [item[3] for item in items if len(item) > 10 and item[10] == "phase_city"]
+	lv2 = [item[3] for item in items if item[3] not in lv3]
+	note = " Poder especial (Nível 2): %s." % ", ".join(lv2) if lv2 else ""
+	return note + (" Nível 3: %s." % ", ".join(lv3) if lv3 else "")
 
 
 def gen_structures(civ, f, trains):
@@ -1065,7 +1069,7 @@ def gen_structures(civ, f, trains):
 			extra += "  <Population>\n    <Bonus>%d</Bonus>\n  </Population>\n" % POP[role]
 		if role in POWER_TECH:
 			extra += powers_xml(civ, f, role)
-			tooltip += powers_note(f, role)
+			tooltip += powers_note(f, role, tooltip)
 		tier = f.get("tiers", {}).get(role, TIER.get(role, 1))
 		out = XML + HEADER + "<!-- %s (%s) -->\n<Entity parent=\"%s\">\n" % (escape(name), role, PARENTS[role])
 		out += cost_xml(req, en, None, time)

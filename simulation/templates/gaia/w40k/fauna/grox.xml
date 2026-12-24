@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fera dos mapas do 40K (tools/dow/kit_units.py FAUNA; malha de
+     tools/fps/rig/rig_creature.py fauna_grox). -->
+<Entity parent="template_unit_fauna_wild_defensive">
+  <Attack>
+    <Melee>
+      <AttackName>Chifrada</AttackName>
+      <Damage>
+        <Crush>40</Crush>
+        <Hack>15</Hack>
+      </Damage>
+      <MaxRange>3.0</MaxRange>
+      <PrepareTime>1000</PrepareTime>
+      <RepeatTime>2000</RepeatTime>
+    </Melee>
+  </Attack>
+  <Footprint replace="">
+    <Square width="2.7" depth="3.6"/>
+    <Height>4.5</Height>
+  </Footprint>
+  <Health>
+    <Max>900</Max>
+  </Health>
+  <Identity>
+    <GenericName>Grox</GenericName>
+    <SpecificName>Gado-lagarto das colônias imperiais</SpecificName>
+    <Icon>units/gaia/fauna_grox.png</Icon>
+  </Identity>
+  <Loot>
+    <xp>40</xp>
+  </Loot>
+  <Resistance>
+    <Entity>
+      <Damage>
+        <Hack>6</Hack>
+        <Pierce>4</Pierce>
+        <Crush>4</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <StatusBars>
+    <HeightOffset>6.0</HeightOffset>
+  </StatusBars>
+  <UnitMotion>
+    <PassabilityClass>large</PassabilityClass>
+    <WalkSpeed>6.0</WalkSpeed>
+  </UnitMotion>
+  <Vision>
+    <Range>50</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>fauna/w40k/grox.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Guarda Imperial: míssil Death Strike com ogiva de plasma. -->
+<Entity parent="special/icbm_missile">
+  <Identity>
+    <Civ>imperial</Civ>
+  </Identity>
+  <IcbmMissile>
+    <Speed>30</Speed>
+    <MinFlightTime>25</MinFlightTime>
+    <ApexHeight>260</ApexHeight>
+    <Warhead replace="">
+      <Damage>
+        <Crush>1800</Crush>
+        <Fire>1200</Fire>
+      </Damage>
+      <Radius>30</Radius>
+      <FriendlyFire>true</FriendlyFire>
+      <ImpactActorName>props/units/explosions/icbm_explosion.xml</ImpactActorName>
+      <ImpactAnimationLifetime>6</ImpactAnimationLifetime>
+      <ImpactEffects>
+        <s0>
+          <Actor>props/units/explosions/nuke/flash.xml</Actor>
+          <Delay>0</Delay>
+          <Lifetime>0.5</Lifetime>
+        </s0>
+        <s1>
+          <Actor>props/units/explosions/nuke/fireball.xml</Actor>
+          <Delay>0</Delay>
+          <Lifetime>3</Lifetime>
+        </s1>
+        <s2>
+          <Actor>props/units/explosions/nuke/shockwave.xml</Actor>
+          <Delay>0.2</Delay>
+          <Lifetime>1.2</Lifetime>
+        </s2>
+        <s3>
+          <Actor>props/units/explosions/nuke/crater.xml</Actor>
+          <Delay>0</Delay>
+          <Lifetime>45</Lifetime>
+        </s3>
+        <s4>
+          <Actor>props/units/explosions/nuke/base_dust.xml</Actor>
+          <Delay>0.3</Delay>
+          <Lifetime>8</Lifetime>
+        </s4>
+        <s5>
+          <Actor>particle/flame_large.xml</Actor>
+          <Delay>0.8</Delay>
+          <Lifetime>12</Lifetime>
+        </s5>
+      </ImpactEffects>
+    </Warhead>
+  </IcbmMissile>
+</Entity>

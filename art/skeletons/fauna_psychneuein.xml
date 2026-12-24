@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (fauna_psychneuein). -->
+<skeletons>
+  <standard_skeleton title="fauna_psychneuein" id="fauna_psychneuein">
+    <bone name="fauna_psychneuein_root">
+      <bone name="fauna_psychneuein_body">
+        <bone name="fauna_psychneuein_wing_R">
+        </bone>
+        <bone name="fauna_psychneuein_wing_L">
+        </bone>
+        <bone name="fauna_psychneuein_claws">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="fauna_psychneuein" target="fauna_psychneuein">
+    <identifier>
+      <root>fauna_psychneuein_root</root>
+    </identifier>
+    <bone name="fauna_psychneuein_root">
+      <target>fauna_psychneuein_root</target>
+      <bone name="fauna_psychneuein_body">
+        <target>fauna_psychneuein_body</target>
+        <bone name="fauna_psychneuein_wing_R">
+          <target>fauna_psychneuein_wing_R</target>
+        </bone>
+        <bone name="fauna_psychneuein_wing_L">
+          <target>fauna_psychneuein_wing_L</target>
+        </bone>
+        <bone name="fauna_psychneuein_claws">
+          <target>fauna_psychneuein_claws</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

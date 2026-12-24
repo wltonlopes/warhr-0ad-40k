@@ -30,7 +30,7 @@
     <Civ>eldar</Civ>
     <GenericName>Portal de Apoio</GenericName>
     <SpecificName>Eldar</SpecificName>
-    <Tooltip>Portal de Apoio: os veículos e constructos espectrais chegam por aqui: a plataforma de lança brilhante, o Falcon e o Senhor Espectral. Poder (Nível 3): Patrulha de Nightwings. Poder especial (Nível 2): Patrulha de Nightwings.</Tooltip>
+    <Tooltip>Portal de Apoio: os veículos e constructos espectrais chegam por aqui: a plataforma de lança brilhante, o Falcon e o Senhor Espectral. Poder (Nível 3): Patrulha de Nightwings.</Tooltip>
     <Icon>structures/eldar/eldar_support_portal.png</Icon>
     <Classes datatype="tokens">DowSummoned DowStable</Classes>
     <Requirements disable=""/>

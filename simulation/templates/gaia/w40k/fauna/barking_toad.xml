@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fera dos mapas do 40K (tools/dow/kit_units.py FAUNA; malha de
+     tools/fps/rig/rig_creature.py fauna_barking_toad). -->
+<Entity parent="template_unit_fauna_wild_passive">
+  <Attack>
+    <Melee>
+      <AttackName>Mordida</AttackName>
+      <Damage>
+        <Hack>8</Hack>
+      </Damage>
+      <MaxRange>3.0</MaxRange>
+      <PrepareTime>750</PrepareTime>
+      <RepeatTime>1500</RepeatTime>
+    </Melee>
+  </Attack>
+  <Footprint replace="">
+    <Square width="1.8" depth="2.4"/>
+    <Height>3.0</Height>
+  </Footprint>
+  <Health>
+    <Max>180</Max>
+  </Health>
+  <Identity>
+    <GenericName>Sapo-latidor</GenericName>
+    <SpecificName>Sapo gigante dos mundos-pântano</SpecificName>
+    <Icon>units/gaia/fauna_barking_toad.png</Icon>
+  </Identity>
+  <Loot>
+    <xp>10</xp>
+  </Loot>
+  <Resistance>
+    <Entity>
+      <Damage>
+        <Hack>2</Hack>
+        <Pierce>2</Pierce>
+        <Crush>2</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <StatusBars>
+    <HeightOffset>4.1</HeightOffset>
+  </StatusBars>
+  <UnitMotion>
+    <PassabilityClass>default</PassabilityClass>
+    <WalkSpeed>7.0</WalkSpeed>
+  </UnitMotion>
+  <Vision>
+    <Range>50</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>fauna/w40k/barking_toad.xml</Actor>
+  </VisualActor>
+</Entity>

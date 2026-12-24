@@ -30,7 +30,7 @@
     <Civ>tau</Civ>
     <GenericName>Farol de Veículos</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Farol de Veículos: o Esquadrão de Drones; a Manta desce o Devilfish, o Skyray e o Crisis XV8 (Nível 2), o Broadside, o Tanque Andador, o Hammerhead, o Drone Harbinger, o Riptide XV104 e o Tiger Shark (Nível 3). Poder (Nível 3): Patrulha de Barracudas. Poder especial (Nível 2): Patrulha de Barracudas.</Tooltip>
+    <Tooltip>Farol de Veículos: o Esquadrão de Drones; a Manta desce o Devilfish, o Skyray e o Crisis XV8 (Nível 2), o Broadside, o Tanque Andador, o Hammerhead, o Drone Harbinger, o Riptide XV104 e o Tiger Shark (Nível 3). Poder (Nível 3): Patrulha de Barracudas.</Tooltip>
     <Icon>structures/tau/tau_vehicle_beacon.png</Icon>
     <Classes datatype="tokens">DowStable</Classes>
     <Requirements disable=""/>

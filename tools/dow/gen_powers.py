@@ -311,8 +311,13 @@ def gen_scrap():
 CIV_TINT = {"imperial": (0.55, 0.62, 0.38), "marines": (0.25, 0.45, 0.95), "orks": (0.45, 0.75, 0.2), "eldar": (0.3, 0.8, 1.0),
 	"dark_eldar": (0.65, 0.3, 0.85), "chaos": (0.95, 0.2, 0.15), "necron": (0.2, 1.0, 0.4), "tau": (0.95, 0.65, 0.25)}
 BASE_ICON = {"orbital_saturation": "orbital.png", "orbital_laser": "orbital.png", "strategic_bomber": "strategic_bomber.png",
-	"air_patrol": "strategic_bomber.png",
+	"air_patrol": "strategic_bomber.png", "icbm": "icbm.png",
 	"sandstorm": "sandstorm.png"}
+
+
+# Poderes que usam o mesmo ícone-base de outro da facção: tinta própria (senão
+# saem idênticos e tools/dedup_textures.py junta os dois).
+KEY_TINT = {"saturation": (0.95, 0.5, 0.15), "death_strike": (0.95, 0.85, 0.3), "death_strike_vortex": (0.5, 0.35, 1.0)}
 
 
 def gen_icon(civ, key, mission):
@@ -320,7 +325,7 @@ def gen_icon(civ, key, mission):
 	im = Image.open(src).convert("RGBA")
 	gray = ImageEnhance.Color(im).enhance(0.0)
 	import factions as F  # capítulos dos Space Marines: a cor dos Ultramarines
-	tint = Image.new("RGBA", im.size, tuple(int(c * 255) for c in CIV_TINT[F.base(civ)]) + (255,))
+	tint = Image.new("RGBA", im.size, tuple(int(c * 255) for c in KEY_TINT.get(key, CIV_TINT[F.base(civ)])) + (255,))
 	out = Image.blend(gray, tint, 0.45)
 	out.putalpha(im.split()[3])
 	out.save(path("art/textures/ui/session/icons/special", "%s_%s.png" % (civ, key)))
@@ -342,6 +347,24 @@ def saturation(civ, key, comment, shells, radius, warning, duration, damage, she
 		out += "      <ScorchActor>%s</ScorchActor>\n      <ScorchTime>%s</ScorchTime>\n" % (scorch, scorch_time)
 	out += "    </Shell>\n  </OrbitalSaturation>\n</Entity>\n"
 	write("simulation/templates/special/dow/powers/%s_%s.xml" % (civ, key), out)
+
+
+def missile(civ, key, comment, damage, radius, speed, min_flight, apex, impact="props/units/explosions/icbm_explosion.xml",
+		lifetime=6, destroy_gaia=False, effects=()):
+	"""Míssil balístico (IcbmMissile): decola do prédio, sobe e cai no alvo;
+	a contagem regressiva aparece para todos (o aviso de lançamento)."""
+	dmg = "".join("        <%s>%s</%s>\n" % (k, v, k) for k, v in damage.items())
+	fx = ""
+	if effects:
+		fx = "      <ImpactEffects>\n" + "".join("        <s%d>\n          <Actor>%s</Actor>\n          <Delay>%s</Delay>\n"
+			"          <Lifetime>%s</Lifetime>\n        </s%d>\n" % (i, a, d, l, i) for i, (a, d, l) in enumerate(effects)) + "      </ImpactEffects>\n"
+	write("simulation/templates/special/dow/powers/%s_%s.xml" % (civ, key), '<?xml version="1.0" encoding="utf-8"?>\n' + HEADER +
+		"<!-- %s -->\n<Entity parent=\"special/icbm_missile\">\n  <Identity>\n    <Civ>%s</Civ>\n  </Identity>\n  <IcbmMissile>\n"
+		"    <Speed>%s</Speed>\n    <MinFlightTime>%s</MinFlightTime>\n    <ApexHeight>%s</ApexHeight>\n    <Warhead replace=\"\">\n"
+		"      <Damage>\n%s      </Damage>\n      <Radius>%s</Radius>\n      <FriendlyFire>true</FriendlyFire>\n"
+		"      <ImpactActorName>%s</ImpactActorName>\n      <ImpactAnimationLifetime>%s</ImpactAnimationLifetime>\n%s%s"
+		"    </Warhead>\n  </IcbmMissile>\n</Entity>\n" % (comment, civ, speed, min_flight, apex, dmg, radius, impact, lifetime, fx,
+			"      <DestroyGaia>true</DestroyGaia>\n" if destroy_gaia else ""))
 
 
 def laser(civ, key, comment, theme, damage, radius):
@@ -406,6 +429,25 @@ def gen_templates():
 	# Guarda Imperial
 	saturation("imperial", "artillery", "Guarda Imperial: as coordenadas vão para as baterias Basilisk fora do mapa; os obuses chegam em arco.",
 		26, 42, 5, 11, {"Crush": 140, "Fire": 20}, 8, A + "tracer_cannon.xml", 140, 2.4, 170)
+	# Nível 3: as baterias de saturação (foguetes Manticore, Praetor e os
+	# morteiros pesados Stormshard): muitos tiros fracos espalhados numa área
+	# larga, por bastante tempo (supressão).
+	saturation("imperial", "saturation", "Guarda Imperial: baterias Manticore e Praetor e morteiros Stormshard cobrem a área com foguetes e granadas por muito tempo.",
+		70, 56, 6, 20, {"Crush": 60, "Pierce": 30, "Fire": 25}, 6, A + "sam_interceptor.xml", 160, 2.2, 150,
+		impact="props/units/weapons/ammo/heavy_impact.xml")
+	# Míssil Death Strike: decola do Comando Padrão Marte, voo longo (o tempo da
+	# autorização e do lançamento) e uma ogiva enorme. Ogiva de plasma (raio
+	# grande) ou de vórtice (abre um buraco na realidade: núcleo menor que
+	# apaga tudo).
+	missile("imperial", "death_strike", "Guarda Imperial: míssil Death Strike com ogiva de plasma.",
+		{"Crush": 1800, "Fire": 1200}, 30, 30, 25, 260,
+		effects=[("props/units/explosions/nuke/flash.xml", 0, 0.5), ("props/units/explosions/nuke/fireball.xml", 0, 3),
+			("props/units/explosions/nuke/shockwave.xml", 0.2, 1.2), ("props/units/explosions/nuke/crater.xml", 0, 45),
+			("props/units/explosions/nuke/base_dust.xml", 0.3, 8), ("particle/flame_large.xml", 0.8, 12)])
+	missile("imperial", "death_strike_vortex", "Guarda Imperial: míssil Death Strike com ogiva de vórtice.",
+		{"Crush": 30000, "Fire": 5000}, 16, 30, 30, 260, impact="props/units/explosions/orbital_laser_blue/full.xml", lifetime=6,
+		effects=[("props/units/explosions/nuke/flash.xml", 0, 0.5), ("props/units/explosions/nuke/shockwave.xml", 0.1, 1.2),
+			("props/units/explosions/orbital_laser/scorch.xml", 0, 60)])
 	bomber("imperial", "valkyrie", "Guarda Imperial: uma Valkyrie passa rasante e dispara a salva de foguetes sobre a linha escolhida.",
 		"vehicle/imperial/valkyrie.xml", 42, 26, {"Pierce": 70, "Crush": 70, "Fire": 20}, 7, A + "sam_interceptor.xml")
 	# Space Marines

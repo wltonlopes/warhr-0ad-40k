@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fera dos mapas do 40K (tools/dow/kit_units.py FAUNA; malha de
+     tools/fps/rig/rig_creature.py fauna_psychneuein). -->
+<Entity parent="template_unit_fauna_wild_violent">
+  <Attack>
+    <Melee>
+      <AttackName>Ferrão e garras</AttackName>
+      <Damage>
+        <Hack>55</Hack>
+        <Pierce>30</Pierce>
+      </Damage>
+      <MaxRange>4.5</MaxRange>
+      <PrepareTime>600</PrepareTime>
+      <RepeatTime>1200</RepeatTime>
+    </Melee>
+    <Ranged>
+      <AttackName>Grito psíquico</AttackName>
+      <Damage>
+        <Fire>60</Fire>
+        <Pierce>20</Pierce>
+      </Damage>
+      <MaxRange>35</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>900</PrepareTime>
+      <RepeatTime>1800</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/pulse_bolt_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/pulse_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>120</Speed>
+        <Spread>1.5</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="5.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>4</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Fire>25</Fire>
+        </Damage>
+      </Splash>
+    </Ranged>
+  </Attack>
+  <Footprint replace="">
+    <Square width="4.5" depth="6.0"/>
+    <Height>7.5</Height>
+  </Footprint>
+  <Health>
+    <Max>2600</Max>
+  </Health>
+  <Identity>
+    <GenericName>Psychneuein</GenericName>
+    <SpecificName>Inseto psíquico de Prolatia</SpecificName>
+    <Icon>units/gaia/fauna_psychneuein.png</Icon>
+  </Identity>
+  <Loot>
+    <xp>250</xp>
+  </Loot>
+  <Resistance>
+    <Entity>
+      <Damage>
+        <Hack>10</Hack>
+        <Pierce>12</Pierce>
+        <Crush>8</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <StatusBars>
+    <HeightOffset>9.0</HeightOffset>
+  </StatusBars>
+  <UnitMotion>
+    <PassabilityClass>large</PassabilityClass>
+    <WalkSpeed>12.0</WalkSpeed>
+  </UnitMotion>
+  <Vision>
+    <Range>70</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>fauna/w40k/psychneuein.xml</Actor>
+  </VisualActor>
+</Entity>

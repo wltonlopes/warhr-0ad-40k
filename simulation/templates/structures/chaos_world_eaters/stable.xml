@@ -30,7 +30,7 @@
     <Civ>chaos_world_eaters</Civ>
     <GenericName>Fosso Mecânico</GenericName>
     <SpecificName>World Eaters</SpecificName>
-    <Tooltip>Fosso Mecânico: forja dos veículos e máquinas demoníacas: Rhino, Helbrute, Predator e Profanador. Poder (Nível 3): Patrulha de Hell Talons. Poder especial (Nível 2): Patrulha de Hell Talons.</Tooltip>
+    <Tooltip>Fosso Mecânico: forja dos veículos e máquinas demoníacas: Rhino, Helbrute, Predator e Profanador. Poder (Nível 3): Patrulha de Hell Talons.</Tooltip>
     <Icon>structures/chaos/chaos_mechanical_pit.png</Icon>
     <Classes datatype="tokens">DowSummoned DowStable</Classes>
     <Requirements disable=""/>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (nc_doomsday_ark). -->
+<skeletons>
+  <standard_skeleton title="nc_doomsday_ark" id="nc_doomsday_ark">
+    <bone name="nc_doomsday_ark_root">
+      <bone name="nc_doomsday_ark_body">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="nc_doomsday_ark" target="nc_doomsday_ark">
+    <identifier>
+      <root>nc_doomsday_ark_root</root>
+    </identifier>
+    <bone name="nc_doomsday_ark_root">
+      <target>nc_doomsday_ark_root</target>
+      <bone name="nc_doomsday_ark_body">
+        <target>nc_doomsday_ark_body</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

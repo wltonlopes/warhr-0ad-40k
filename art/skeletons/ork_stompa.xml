@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (ork_stompa). -->
+<skeletons>
+  <standard_skeleton title="ork_stompa" id="ork_stompa">
+    <bone name="ork_stompa_root">
+      <bone name="ork_stompa_body">
+        <bone name="ork_stompa_gun">
+        </bone>
+        <bone name="ork_stompa_claw">
+        </bone>
+        <bone name="ork_stompa_leg_R">
+        </bone>
+        <bone name="ork_stompa_leg_L">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="ork_stompa" target="ork_stompa">
+    <identifier>
+      <root>ork_stompa_root</root>
+    </identifier>
+    <bone name="ork_stompa_root">
+      <target>ork_stompa_root</target>
+      <bone name="ork_stompa_body">
+        <target>ork_stompa_body</target>
+        <bone name="ork_stompa_gun">
+          <target>ork_stompa_gun</target>
+        </bone>
+        <bone name="ork_stompa_claw">
+          <target>ork_stompa_claw</target>
+        </bone>
+        <bone name="ork_stompa_leg_R">
+          <target>ork_stompa_leg_R</target>
+        </bone>
+        <bone name="ork_stompa_leg_L">
+          <target>ork_stompa_leg_L</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

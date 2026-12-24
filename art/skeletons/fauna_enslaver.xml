@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (fauna_enslaver). -->
+<skeletons>
+  <standard_skeleton title="fauna_enslaver" id="fauna_enslaver">
+    <bone name="fauna_enslaver_root">
+      <bone name="fauna_enslaver_body">
+        <bone name="fauna_enslaver_arm_R">
+        </bone>
+        <bone name="fauna_enslaver_arm_L">
+        </bone>
+        <bone name="fauna_enslaver_tent">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="fauna_enslaver" target="fauna_enslaver">
+    <identifier>
+      <root>fauna_enslaver_root</root>
+    </identifier>
+    <bone name="fauna_enslaver_root">
+      <target>fauna_enslaver_root</target>
+      <bone name="fauna_enslaver_body">
+        <target>fauna_enslaver_body</target>
+        <bone name="fauna_enslaver_arm_R">
+          <target>fauna_enslaver_arm_R</target>
+        </bone>
+        <bone name="fauna_enslaver_arm_L">
+          <target>fauna_enslaver_arm_L</target>
+        </bone>
+        <bone name="fauna_enslaver_tent">
+          <target>fauna_enslaver_tent</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (ig_baneblade). -->
+<skeletons>
+  <standard_skeleton title="ig_baneblade" id="ig_baneblade">
+    <bone name="ig_baneblade_root">
+      <bone name="ig_baneblade_body">
+        <bone name="ig_baneblade_turret">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="ig_baneblade" target="ig_baneblade">
+    <identifier>
+      <root>ig_baneblade_root</root>
+    </identifier>
+    <bone name="ig_baneblade_root">
+      <target>ig_baneblade_root</target>
+      <bone name="ig_baneblade_body">
+        <target>ig_baneblade_body</target>
+        <bone name="ig_baneblade_turret">
+          <target>ig_baneblade_turret</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

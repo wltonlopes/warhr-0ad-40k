@@ -1468,6 +1468,125 @@ CREATURES["am_omnissiah"] = dict(_legion_src("am_omnissiah"), civ="mechanicus", 
 CREATURES["am_aetos"] = dict(_skiff("am_aetos", 10.0, 7.0, 9, 0.4, 6000), civ="mechanicus", smooth=50, tex_max=2048)
 
 
+# Super unidades de 2026-12-24 (GLBs triverse.ai do usuário, peças de
+# tools/models/legion_kits.py). Stompa dos Orks: o gigante de sucata anda
+# gingando nas pernas curtas sob a saia de chapas; o braço direito (x < 0,2) é
+# a metralhadora gigante (supa-gatler) e o esquerdo a garra.
+STOMPA_LEGS = [("leg_R", 0.0), ("leg_L", 0.5)]
+
+
+def _stompa_anims():
+	walk = _xgait(STOMPA_LEGS, 14, 0.35, 40, bob=0.18, extra=[("body", "rot", "y", 4, 0.0, "sin"), ("gun", "rot", "x", 5, 0.0, "sin"),
+		("claw", "rot", "x", -5, 0.0, "sin")])
+	idle = {"frames": 110, "loop": True, "keys": [("body", "move", "z", 0.06, 0.0, "sin"), ("gun", "rot", "z", 8, 0.0, "sin"),
+		("claw", "rot", "x", 6, 0.4, "sin"), ("body", "rot", "z", 3, 0.2, "sin")]}
+	# Rajada da supa-gatler: o braço treme com o coice e o corpo afunda.
+	shoot = {"frames": 24, "loop": False, "keys": [("gun", "move", "y", 0.45, 0.0, "pulse"), ("gun", "rot", "x", -6, 0.0, "pulse"),
+		("body", "move", "z", -0.12, 0.05, "pulse"), ("body", "rot", "z", -3, 0.0, "pulse")]}
+	# Garrada: o braço esquerdo desce em arco e o tronco gira junto.
+	melee = {"frames": 30, "loop": False, "keys": [("claw", "rot", "x", -55, 0.0, "pulse"), ("body", "rot", "z", 10, 0.0, "pulse"),
+		("body", "move", "y", -0.3, 0.05, "pulse")]}
+	death = {"frames": 60, "loop": False, "keys": [("body", "move", "z", -3.0, 0.0, "ramp"), ("body", "rot", "y", 22, 0.0, "ramp"),
+		("body", "rot", "x", 12, 0.0, "ramp"), ("gun", "rot", "x", 35, 0.0, "ramp"), ("claw", "rot", "x", 25, 0.0, "ramp")]}
+	return {"idle": idle, "walk": walk, "attack": shoot, "shoot": shoot, "melee": melee, "death": death}
+
+
+CREATURES["ork_stompa"] = dict(_legion_src("ork_stompa"), civ="orks", tris=9000, smooth=45, tex_max=2048, height=13.0, move_scale=3.2, blend=0.05,
+	faces=True,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.12), (0.5, 0.5, 0.7)),
+		("gun", "body", (0.2, 0.5, 0.62), (0.08, 0.0, 0.5)), ("claw", "body", (0.8, 0.5, 0.62), (0.92, 0.0, 0.5)),
+		("leg_R", "body", (0.35, 0.5, 0.12), (0.35, 0.5, 0.0)), ("leg_L", "body", (0.65, 0.5, 0.12), (0.65, 0.5, 0.0))],
+	parts=[((0.0, 0.0, 0.2), (0.2, 1.0, 0.7), "gun"), ((0.8, 0.0, 0.2), (1.0, 1.0, 0.7), "claw"),
+		((0.1, 0.0, 0.0), (0.5, 1.0, 0.09), "leg_R"), ((0.5, 0.0, 0.0), (0.9, 1.0, 0.09), "leg_L")],
+	anims=_stompa_anims())
+# Baneblade da Guarda: o tanque superpesado (torre principal com o canhão
+# Baneblade no meio do casco, z acima de 0,66; y até 0,62 pega o cano).
+CREATURES["ig_baneblade"] = dict(_legion_src("ig_baneblade"), civ="imperial", tris=9000, smooth=45, tex_max=2048, length=15.0, faces=True,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.2), (0.5, 0.5, 0.6)),
+		("turret", "body", (0.5, 0.48, 0.68), (0.5, 0.0, 0.76))],
+	parts=[((0.34, 0.0, 0.66), (0.66, 0.62, 1.0), "turret")],
+	anims=_gun_tank_anims("turret", kick=0.8, tilt=4))
+# Necrons: a Doomsday Ark (o modelo vem curto e alto: esticado 2x no
+# comprimento, pedido do usuário; a ponta em -Z do arquivo é a proa, gira
+# 180 graus) e a Annihilation Barge (o crescente com a torre tesla). Voam baixo.
+CREATURES["nc_doomsday_ark"] = dict(_legion_src("nc_doomsday_ark"), civ="necron", tris=8000, smooth=50, tex_max=2048, length=17.0, lift=1.4,
+	faces=True, matrix=rot_z(180) @ Matrix.Scale(2.0, 4, (0.0, 1.0, 0.0)),
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.3), (0.5, 0.5, 0.7))],
+	parts=[], anims=_hover_anims(lean=3, bob=0.15))
+CREATURES["nc_annihilation_barge"] = dict(_legion_src("nc_annihilation_barge"), civ="necron", tris=7000, smooth=50, tex_max=2048, length=9.0,
+	lift=1.2, faces=True,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.3), (0.5, 0.5, 0.7))],
+	parts=[], anims=_hover_anims(lean=5, bob=0.15))
+
+
+# Feras dos mapas (gaia/w40k/fauna; 2026-12-24). Enslaver: o parasita
+# psíquico flutua com os tentáculos pendurados (abaixo de z 0,55) balançando.
+def _float_beast_anims(tent, wings=None, flap=0):
+	sway = [(t, "rot", "x", 9, i * 0.2, "sin") for i, t in enumerate(tent)] + [(t, "rot", "y", 5, 0.3 + i * 0.2, "sin") for i, t in enumerate(tent)]
+	flaps = [(wings[0], "rot", "y", -flap, 0.0, "sin"), (wings[1], "rot", "y", flap, 0.0, "sin")] if wings else []
+	idle = {"frames": 40 if wings else 90, "loop": True, "keys": [("body", "move", "z", 0.25, 0.0, "sin"), ("body", "rot", "z", 4, 0.25, "sin")] + sway + flaps}
+	walk = {"frames": 30 if wings else 50, "loop": True, "keys": [("body", "move", "z", 0.15, 0.0, "sin2"), ("body", "rot", "x", -8, 0.0, "const")]
+		+ sway + flaps}
+	# Golpe psíquico: o corpo se ergue e lança para a frente; os tentáculos abrem.
+	attack = {"frames": 26, "loop": False, "keys": [("body", "move", "y", -0.4, 0.0, "pulse"), ("body", "rot", "x", 14, 0.0, "pulse")]
+		+ [(t, "rot", "x", -30, 0.0, "pulse") for t in tent] + flaps}
+	death = {"frames": 44, "loop": False, "keys": [("body", "move", "z", -2.2, 0.0, "ramp"), ("body", "rot", "y", 60, 0.0, "ramp"),
+		("body", "rot", "x", 30, 0.0, "ramp")] + [(t, "rot", "x", 35, 0.0, "ramp") for t in tent]}
+	return {"idle": idle, "walk": walk, "attack": attack, "death": death}
+
+
+CREATURES["fauna_enslaver"] = dict(_legion_src("fauna_enslaver"), civ="gaia", tris=6000, smooth=60, tex_max=1024, height=7.0, lift=1.5,
+	move_scale=2.0, blend=0.08,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.6), (0.5, 0.5, 0.95)),
+		("arm_R", "body", (0.3, 0.5, 0.68), (0.0, 0.5, 0.45)), ("arm_L", "body", (0.7, 0.5, 0.68), (1.0, 0.5, 0.45)),
+		("tent", "body", (0.5, 0.5, 0.58), (0.5, 0.5, 0.0))],
+	parts=[((0.0, 0.0, 0.3), (0.3, 1.0, 0.75), "arm_R"), ((0.7, 0.0, 0.3), (1.0, 1.0, 0.75), "arm_L"),
+		((0.0, 0.0, 0.0), (1.0, 1.0, 0.56), "tent")],
+	anims=_float_beast_anims(["tent", "arm_R", "arm_L"]))
+# Psychneuein: o inseto psíquico que voa (asas acima de z 0,62 nos lados).
+CREATURES["fauna_psychneuein"] = dict(_legion_src("fauna_psychneuein"), civ="gaia", tris=6000, smooth=60, tex_max=1024, height=4.5, lift=3.0,
+	move_scale=2.0, blend=0.06,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.45), (0.5, 0.2, 0.6)),
+		("wing_R", "body", (0.4, 0.4, 0.68), (0.0, 0.5, 1.0)), ("wing_L", "body", (0.6, 0.4, 0.68), (1.0, 0.5, 1.0)),
+		("claws", "body", (0.5, 0.3, 0.5), (0.5, 0.3, 0.0))],
+	parts=[((0.0, 0.0, 0.66), (0.42, 1.0, 1.0), "wing_R"), ((0.58, 0.0, 0.66), (1.0, 1.0, 1.0), "wing_L"),
+		((0.0, 0.0, 0.0), (1.0, 0.75, 0.42), "claws")],
+	anims=_float_beast_anims(["claws"], wings=("wing_R", "wing_L"), flap=28))
+# Grox: o gado-lagarto das colônias, quatro patas pesadas (frente em y 0,3..0,46,
+# trás em 0,76..0,9, abaixo de z 0,3); o sapo-latidor, o mesmo passo, agachado.
+GROX_LEGS = [("arm_R", 0.0), ("leg_L", 0.0), ("arm_L", 0.5), ("leg_R", 0.5)]
+
+
+def _grox_anims(swing=16, lift=0.25, frames=34, bob=0.06):
+	walk = _xgait(GROX_LEGS, swing, lift, frames, bob=bob, extra=[("head", "rot", "x", 4, 0.1, "sin2"), ("body", "rot", "y", 2, 0.0, "sin")])
+	idle = {"frames": 110, "loop": True, "keys": [("body", "move", "z", 0.03, 0.0, "sin"), ("head", "rot", "z", 10, 0.0, "sin"),
+		("head", "rot", "x", 6, 0.3, "sin")]}
+	attack = {"frames": 24, "loop": False, "keys": [("head", "rot", "x", -18, 0.0, "pulse"), ("body", "move", "y", -0.4, 0.0, "pulse"),
+		("arm_R", "rot", "x", -20, 0.0, "pulse"), ("arm_L", "rot", "x", -20, 0.05, "pulse")]}
+	death = {"frames": 44, "loop": False, "keys": [("body", "rot", "y", 80, 0.0, "ramp"), ("body", "move", "z", 0.3, 0.0, "pulse"),
+		("head", "rot", "x", 20, 0.0, "ramp")]}
+	return {"idle": idle, "walk": walk, "attack": attack, "death": death}
+
+
+def _quad(piece, length, front, back, belly, head_z, swing=16, lift=0.25, frames=34, bob=0.06):
+	f0, f1 = front
+	b0, b1 = back
+	fm, bm = (f0 + f1) / 2, (b0 + b1) / 2
+	return dict(_legion_src(piece), civ="gaia", tris=6000, smooth=60, tex_max=1024, length=length, move_scale=length / 4.0, blend=0.07,
+		bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.6, belly + 0.1), (0.5, 0.3, belly + 0.25)),
+			("head", "body", (0.5, f0, head_z), (0.5, 0.0, head_z)),
+			("arm_R", "body", (0.25, fm, belly + 0.05), (0.25, fm, 0.0)), ("arm_L", "body", (0.75, fm, belly + 0.05), (0.75, fm, 0.0)),
+			("leg_R", "body", (0.25, bm, belly + 0.05), (0.25, bm, 0.0)), ("leg_L", "body", (0.75, bm, belly + 0.05), (0.75, bm, 0.0))],
+		parts=[((0.0, 0.0, belly * 0.5), (1.0, f0 - 0.02, 1.0), "head"),
+			((0.0, f0 - 0.04, 0.0), (0.38, f1 + 0.04, belly), "arm_R"), ((0.62, f0 - 0.04, 0.0), (1.0, f1 + 0.04, belly), "arm_L"),
+			((0.0, b0 - 0.04, 0.0), (0.38, b1 + 0.04, belly), "leg_R"), ((0.62, b0 - 0.04, 0.0), (1.0, b1 + 0.04, belly), "leg_L")],
+		anims=_grox_anims(swing, lift, frames, bob))
+
+
+CREATURES["fauna_grox"] = _quad("fauna_grox", 7.0, (0.3, 0.46), (0.76, 0.92), 0.28, 0.45)
+CREATURES["fauna_barking_toad"] = _quad("fauna_barking_toad", 3.6, (0.22, 0.42), (0.62, 0.95), 0.3, 0.5, swing=12, lift=0.12, frames=28, bob=0.08)
+
+
 # Tanques e máquinas das Sororitas e dos Mecânicos: faces do avesso consertadas.
 for _k in ("sor_immolator", "sor_exorcist", "am_leman_russ", "am_hell_stalker", "am_cathedral_tank", "am_omnissiah", "am_aetos"):
 	CREATURES[_k] = dict(CREATURES[_k], faces=True)

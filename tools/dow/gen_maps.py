@@ -252,6 +252,25 @@ MAPS = [
 ]
 
 
+# Feras de cada mundo (gaia/w40k/fauna, tools/dow/kit_units.py FAUNA): o Grox e
+# o sapo-latidor em bandos; o Enslaver e o Psychneuein (psíquicos, atacam
+# quem chegar perto) longe das bases.
+FA = "gaia/w40k/fauna/"
+GROX = lambda lo, hi: dict(t=FA + "grox", count=[lo, hi], group=[2, 4], spread=6, avoidPlayer=30, gap=6, where="open")
+TOAD = lambda lo, hi: dict(t=FA + "barking_toad", count=[lo, hi], group=[1, 3], spread=4, avoidPlayer=24, gap=4)
+ENSLAVER = lambda lo, hi: dict(t=FA + "enslaver", count=[lo, hi], avoidPlayer=55, gap=20)
+PSYCH = lambda lo, hi: dict(t=FA + "psychneuein", count=[lo, hi], group=[1, 2], spread=5, avoidPlayer=45, gap=14)
+FAUNA = {
+	"ash_plains": [GROX(2, 6), ENSLAVER(0, 1)],
+	"hive_ruins": [TOAD(2, 6), PSYCH(0, 2)],
+	"forge_world": [GROX(1, 4)],
+	"ice_world": [GROX(2, 6)],
+	"death_world": [TOAD(4, 10), GROX(2, 5), PSYCH(1, 3), ENSLAVER(1, 1)],
+	"tomb_world": [PSYCH(1, 2)],
+	"warp_rift": [ENSLAVER(1, 3), PSYCH(2, 4)],
+}
+
+
 def maps():
 	for m in MAPS:
 		if m.get("custom"):
@@ -266,7 +285,7 @@ def maps():
 			continue
 		theme = dict(m["theme"], biome="warhr/" + m["biome"])
 		# peças do cenário (modelos de refs/cenario/): ruínas e pontos capturáveis
-		theme["decor"] = gen_scenery.map_decor(m["id"]) + theme["decor"]
+		theme["decor"] = gen_scenery.map_decor(m["id"]) + theme["decor"] + FAUNA.get(m["id"], [])
 		write("maps/random/w40k/%s.js" % m["id"], """/* %s: tema do mapa "%s" (o gerador é world.js). */
 Engine.LoadLibrary("rmgen");
 Engine.LoadLibrary("rmgen-common");

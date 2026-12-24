@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fera dos mapas do 40K (tools/dow/kit_units.py FAUNA; malha de
+     tools/fps/rig/rig_creature.py fauna_enslaver). -->
+<Entity parent="template_unit_fauna_wild_violent">
+  <Attack>
+    <Melee>
+      <AttackName>Tentáculos</AttackName>
+      <Damage>
+        <Hack>70</Hack>
+        <Crush>30</Crush>
+      </Damage>
+      <MaxRange>5.1</MaxRange>
+      <PrepareTime>800</PrepareTime>
+      <RepeatTime>1600</RepeatTime>
+    </Melee>
+    <Ranged>
+      <AttackName>Dominação psíquica</AttackName>
+      <Damage>
+        <Fire>90</Fire>
+        <Crush>40</Crush>
+      </Damage>
+      <MaxRange>45</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>1100</PrepareTime>
+      <RepeatTime>2200</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/pulse_bolt_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/pulse_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>120</Speed>
+        <Spread>1.5</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="5.9"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>6</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Fire>40</Fire>
+        </Damage>
+      </Splash>
+    </Ranged>
+  </Attack>
+  <Footprint replace="">
+    <Square width="5.1" depth="6.8"/>
+    <Height>8.5</Height>
+  </Footprint>
+  <Health>
+    <Max>4500</Max>
+  </Health>
+  <Identity>
+    <GenericName>Enslaver</GenericName>
+    <SpecificName>Parasita psíquico da Disformidade</SpecificName>
+    <Icon>units/gaia/fauna_enslaver.png</Icon>
+  </Identity>
+  <Loot>
+    <xp>400</xp>
+  </Loot>
+  <Resistance>
+    <Entity>
+      <Damage>
+        <Hack>14</Hack>
+        <Pierce>16</Pierce>
+        <Crush>10</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <StatusBars>
+    <HeightOffset>10.0</HeightOffset>
+  </StatusBars>
+  <UnitMotion>
+    <PassabilityClass>large</PassabilityClass>
+    <WalkSpeed>7.0</WalkSpeed>
+  </UnitMotion>
+  <Vision>
+    <Range>70</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>fauna/w40k/enslaver.xml</Actor>
+  </VisualActor>
+</Entity>

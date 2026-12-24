@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- Guarda Imperial: baterias Manticore e Praetor e morteiros Stormshard cobrem a área com foguetes e granadas por muito tempo. -->
+<Entity parent="special/orbital_saturation">
+  <Identity>
+    <Civ>imperial</Civ>
+  </Identity>
+  <OrbitalSaturation>
+    <ShellCount>70</ShellCount>
+    <Radius>56</Radius>
+    <WarningTime>6</WarningTime>
+    <Duration>20</Duration>
+    <Shell>
+      <Damage replace="">
+        <Crush>60</Crush>
+        <Pierce>30</Pierce>
+        <Fire>25</Fire>
+      </Damage>
+      <Radius>6</Radius>
+      <FriendlyFire>true</FriendlyFire>
+      <ActorName>props/units/weapons/ammo/sam_interceptor.xml</ActorName>
+      <FallHeight>160</FallHeight>
+      <FallTime>2.2</FallTime>
+      <Slant>150</Slant>
+      <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
+      <ImpactSound>attack/destruction/explode_debris.xml</ImpactSound>
+    </Shell>
+  </OrbitalSaturation>
+</Entity>

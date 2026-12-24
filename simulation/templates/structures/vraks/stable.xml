@@ -30,7 +30,7 @@
     <Civ>vraks</Civ>
     <GenericName>Comando Mecanizado</GenericName>
     <SpecificName>Vraks</SpecificName>
-    <Tooltip>Comando Mecanizado: os blindados leves dos depósitos de Vraks: Sentinela, Chimera e Valkyrie. Poder (Nível 2): Ataque de Precisão da Valkyrie. Poder especial (Nível 2): Ataque de Precisão da Valkyrie.</Tooltip>
+    <Tooltip>Comando Mecanizado: os blindados leves dos depósitos de Vraks: Sentinela, Chimera e Valkyrie. Poder (Nível 2): Ataque de Precisão da Valkyrie.</Tooltip>
     <Icon>structures/imperial/imperial_mechanical_control.png</Icon>
     <Classes datatype="tokens">DowStable</Classes>
     <Requirements disable=""/>

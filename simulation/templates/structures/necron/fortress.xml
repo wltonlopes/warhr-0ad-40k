@@ -30,7 +30,7 @@
     <Civ>necron</Civ>
     <GenericName>Cripta da Restauração</GenericName>
     <SpecificName>Necrons</SpecificName>
-    <Tooltip>Cripta da Restauração (Nível 3): desperta o Monólito, a fortaleza voadora, ou o Dragão do Vácuo, fragmento de um C'tan.</Tooltip>
+    <Tooltip>Cripta da Restauração (Nível 3): desperta o Monólito, a fortaleza voadora, o Dragão do Vácuo, fragmento de um C'tan, ou a Doomsday Ark, com o Canhão do Juízo Final.</Tooltip>
     <Icon>structures/necron/necron_greater_summoning_core.png</Icon>
     <Classes datatype="tokens">DowFortress</Classes>
     <Requirements>
@@ -87,6 +87,7 @@
     <Entities datatype="tokens" replace="">
       units/necron/monolith
       units/necron/void_dragon
+      units/necron/doomsday_ark
     </Entities>
   </Trainer>
   <Population>

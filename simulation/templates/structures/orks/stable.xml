@@ -30,7 +30,7 @@
     <Civ>orks</Civ>
     <GenericName>Oficina do Mek</GenericName>
     <SpecificName>Orks</SpecificName>
-    <Tooltip>Treina veículos e andadores. Poder especial (Nível 2): Patrulha de Fighta-Bommerz.</Tooltip>
+    <Tooltip>Oficina do Mek: veículos dos Orks; no Nível 3, a relíquia Stompa. Nível 3: Patrulha de Fighta-Bommerz.</Tooltip>
     <Icon>structures/orks/orks_da_mek_shop.png</Icon>
     <Classes datatype="tokens">DowStable</Classes>
     <Requirements disable=""/>
@@ -49,6 +49,7 @@
       units/orks/killa_kan
       units/orks/looted_wagon
       units/orks/squigoth
+      units/orks/stompa
     </Entities>
   </Trainer>
   <Population>
