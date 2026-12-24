@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	40k Wars: tela de fim de partida no estilo Dawn of War (gui/session/zz_dow_endgame.js).
+	No lugar da caixa "Você venceu!/Você foi derrotado!" do jogo base: brasão com
+	VITÓRIA/DERROTA e o nome do mapa, abas Progressão (duração, objetivos, o herói da
+	facção com o nível de carreira e as conquistas), Estatísticas (tabela por jogador)
+	e Gráficos (curvas no tempo), e os botões Ver o campo de batalha, Resumo e Menu principal.
+	Texturas: tools/dow/gen_endgame_ui.py.
+-->
+<object name="dowEndRoot" size="0 0 100% 100%" ghost="true" z="185">
+<object name="dowEnd" hidden="true" size="0 0 100% 100%" z="190">
+
+	<object type="image" sprite="color:0 0 0 150" size="0 0 100% 100%"/>
+
+	<!-- Painel principal -->
+	<object name="dowEndPanel" type="image" sprite="genericPanel" size="50%-580 248 50%+580 100%-70">
+
+		<!-- Abas -->
+		<object size="50%-300 -20 50%+300 16">
+			<repeat count="3" var="n">
+				<object name="dowEndTab[n]" type="button" size="0 0 196 36" sprite="stretched:dow/ui/button_dark.png" sprite_over="stretched:dow/ui/button_dark_over.png">
+					<object name="dowEndTabText[n]" type="text" ghost="true" size="0 0 100% 100%" font="sans-bold-stroke-16" textcolor="225 215 190" text_align="center" text_valign="center"/>
+				</object>
+			</repeat>
+		</object>
+
+		<!-- ===== Progressão ===== -->
+		<object name="dowEndPage[0]" size="16 28 100%-16 100%-16">
+
+			<!-- Coluna da esquerda: duração e objetivos -->
+			<object type="image" sprite="color:0 0 0 150" size="0 0 32%-6 100%">
+				<object type="image" sprite="stretched:dow/endgame/plate.png" size="8 8 100%-8 52">
+					<object type="text" ghost="true" size="12 0 70% 100%" font="sans-bold-stroke-14" textcolor="225 215 190" text_valign="center">DURAÇÃO DA PARTIDA</object>
+					<object name="dowEndDuration" type="text" ghost="true" size="70% 0 100%-12 100%" font="sans-bold-stroke-16" textcolor="255 225 150" text_align="right" text_valign="center"/>
+				</object>
+				<object type="text" ghost="true" size="12 64 100%-12 86" font="sans-bold-stroke-13" textcolor="176 138 74">OBJETIVOS</object>
+				<repeat count="5" var="n">
+					<object name="dowEndObjective[n]" size="8 92 100%-8 132" hidden="true">
+						<object name="dowEndObjectiveIcon[n]" type="image" ghost="true" size="6 50%-10 26 50%+10"/>
+						<object name="dowEndObjectiveText[n]" type="text" ghost="true" size="40 0 100% 100%" font="sans-stroke-14" textcolor="210 200 180" text_valign="center"/>
+					</object>
+				</repeat>
+				<object name="dowEndSummaryLine" type="text" ghost="true" size="12 100%-120 100%-12 100%-10" font="sans-stroke-13" textcolor="190 180 160"/>
+			</object>
+
+			<!-- Centro: o herói da facção e o nível de carreira -->
+			<object type="image" sprite="color:0 0 0 190" size="32% 0 68%-6 100%">
+				<object name="dowEndHero" type="image" ghost="true" size="8 8 100%-8 100%-56"/>
+				<object type="image" sprite="stretched:dow/ui/fade_bottom.png" ghost="true" size="8 100%-160 100%-8 100%-56"/>
+				<object name="dowEndCiv" type="text" ghost="true" size="12 100%-100 100%-12 100%-62" font="sans-bold-stroke-18" textcolor="255 225 150" text_align="center"/>
+				<object type="image" sprite="stretched:dow/endgame/plate.png" size="8 100%-50 100%-8 100%-8">
+					<object type="image" ghost="true" sprite="stretched:dow/session/skull.png" size="8 4 42 100%-4"/>
+					<object type="text" ghost="true" size="48 0 120 100%" font="sans-bold-stroke-14" textcolor="225 215 190" text_valign="center">NÍVEL</object>
+					<object name="dowEndLevel" type="text" ghost="true" size="112 0 160 100%" font="sans-bold-stroke-24" textcolor="255 210 110" text_valign="center"/>
+					<object type="image" ghost="true" sprite="color:20 18 16 255" size="164 14 100%-12 100%-14"/>
+					<object name="dowEndLevelBar" type="image" ghost="true" sprite="color:214 170 70 255" size="164 14 164 100%-14"/>
+					<object name="dowEndXp" type="text" ghost="true" size="164 0 100%-12 100%" font="sans-bold-stroke-13" textcolor="255 245 220" text_align="center" text_valign="center"/>
+				</object>
+			</object>
+
+			<!-- Direita: conquistas da carreira -->
+			<object name="dowEndAchBox" type="image" sprite="color:0 0 0 150" size="68% 0 100% 100%">
+				<repeat count="5" var="n">
+					<object name="dowEndAch[n]" type="image" sprite="color:24 22 20 230" size="6 6 100%-6 80">
+						<object name="dowEndAchIcon[n]" type="image" ghost="true" size="6 6 50 50"/>
+						<object name="dowEndAchTitle[n]" type="text" ghost="true" size="70 2 100%-6 22" font="sans-bold-stroke-14" textcolor="235 225 200"/>
+						<object name="dowEndAchDesc[n]" type="text" ghost="true" size="70 20 100%-6 100%-18" font="sans-12" textcolor="185 175 160"/>
+						<object type="image" ghost="true" sprite="color:12 11 10 255" size="6 100%-14 72%-4 100%-6"/>
+						<object name="dowEndAchBar[n]" type="image" ghost="true" sprite="color:214 170 70 255" size="6 100%-14 6 100%-6"/>
+						<object name="dowEndAchCount[n]" type="text" ghost="true" size="72% 100%-22 100%-8 100%-1" font="sans-bold-stroke-14" textcolor="235 225 200" text_align="right" text_valign="center"/>
+					</object>
+				</repeat>
+			</object>
+		</object>
+
+		<!-- ===== Estatísticas ===== -->
+		<object name="dowEndPage[1]" size="16 28 100%-16 100%-16" hidden="true">
+			<object type="image" sprite="color:0 0 0 160" size="0 0 100% 100%">
+				<repeat count="7" var="c">
+					<object name="dowEndHead[c]" type="text" ghost="true" size="0 8 0 40" font="sans-bold-stroke-13" textcolor="176 138 74" text_align="center" text_valign="center"/>
+				</repeat>
+				<repeat count="8" var="r">
+					<object name="dowEndRow[r]" type="image" sprite="color:30 28 26 200" size="8 46 100%-8 86" hidden="true">
+						<repeat count="7" var="c">
+							<object name="dowEndCell[r][c]" type="text" ghost="true" size="0 0 0 100%" font="sans-bold-stroke-14" textcolor="225 215 190" text_align="center" text_valign="center"/>
+						</repeat>
+					</object>
+				</repeat>
+			</object>
+		</object>
+
+		<!-- ===== Gráficos ===== -->
+		<object name="dowEndPage[2]" size="16 28 100%-16 100%-16" hidden="true">
+			<object type="image" sprite="color:0 0 0 160" size="0 0 100% 100%">
+				<repeat count="5" var="n">
+					<object name="dowEndGraphBtn[n]" type="button" size="0 8 0 40" sprite="stretched:dow/ui/button_dark.png" sprite_over="stretched:dow/ui/button_dark_over.png">
+						<object name="dowEndGraphBtnText[n]" type="text" ghost="true" size="0 0 100% 100%" font="sans-bold-stroke-13" textcolor="225 215 190" text_align="center" text_valign="center"/>
+					</object>
+				</repeat>
+				<object name="dowEndChart" type="chart" style="ModernChart" format_x="DURATION_SHORT" format_y="INTEGER" size="16 52 100%-16 100%-40"/>
+				<object name="dowEndLegend" type="text" ghost="true" size="16 100%-36 100%-16 100%-8" font="sans-bold-stroke-14" text_align="center" text_valign="center"/>
+			</object>
+		</object>
+	</object>
+
+	<!-- Brasão (por cima do painel) -->
+	<object name="dowEndCrest" type="image" ghost="true" size="50%-280 -6 50%+280 274"/>
+	<object name="dowEndMap" type="text" ghost="true" size="50%-260 112 50%+260 136" font="sans-bold-stroke-18" textcolor="245 235 215" text_align="center" text_valign="center"/>
+
+	<!-- Botões de baixo -->
+	<object name="dowEndBattlefield" type="button" size="50%-560 100%-62 50%-260 100%-20" sprite="stretched:dow/ui/button_dark.png" sprite_over="stretched:dow/ui/button_dark_over.png">
+		<object type="text" ghost="true" size="0 0 100% 100%" font="sans-bold-stroke-16" textcolor="225 215 190" text_align="center" text_valign="center">VER O CAMPO DE BATALHA</object>
+	</object>
+	<object name="dowEndSummary" type="button" size="50%-150 100%-62 50%+150 100%-20" sprite="stretched:dow/ui/button_dark.png" sprite_over="stretched:dow/ui/button_dark_over.png">
+		<object type="text" ghost="true" size="0 0 100% 100%" font="sans-bold-stroke-16" textcolor="225 215 190" text_align="center" text_valign="center">RESUMO DETALHADO</object>
+	</object>
+	<object name="dowEndMenu" type="button" size="50%+260 100%-62 50%+560 100%-20" sprite="stretched:dow/ui/button_gold.png" sprite_over="stretched:dow/ui/button_gold_over.png">
+		<object type="text" ghost="true" size="0 0 100% 100%" font="sans-bold-16" textcolor="30 18 8" text_align="center" text_valign="center">MENU PRINCIPAL</object>
+	</object>
+</object>
+
+<!-- Depois de "Ver o campo de batalha": volta à tela de fim -->
+<object name="dowEndReopen" type="button" hidden="true" size="50%-130 40 50%+130 80" z="185" sprite="stretched:dow/ui/button_gold.png" sprite_over="stretched:dow/ui/button_gold_over.png">
+	<object name="dowEndReopenText" type="text" ghost="true" size="0 0 100% 100%" font="sans-bold-16" textcolor="30 18 8" text_align="center" text_valign="center"/>
+</object>
+</object>
