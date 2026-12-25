@@ -72,7 +72,8 @@ for _k in [k for k in REPORT if k.endswith("_gun") and "mount" in REPORT[k]]:
 # Veículos Tripo com a torre separada (tripo_structures.GUNS, "<modelo>_turret").
 for _k in [k for k in REPORT if k.endswith("_turret") and "mount" in REPORT[k] and "ao" in REPORT[k]]:
 	MOUNTS[_k[:-7]] = [_k]
-SKIP = {"lasgun"}
+# Retratos recortados das fichas conceituais do usuário (2026-12-25): não renderizar por cima.
+SKIP = {"lasgun", "sor_paragon", "tau_taunar", "ec_daemon_princess_t"}
 
 
 def load(part, offset=(0, 0, 0)):
