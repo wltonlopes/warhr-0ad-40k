@@ -43,7 +43,9 @@ CREATURES = {"ork_squigoth": "orks", "chaos_defiler": "chaos", "imperial_sentine
 	"am_aetos": "mechanicus",
 	# Super unidades e feras dos mapas (2026-12-24)
 	"ork_stompa": "orks", "ig_baneblade": "imperial", "nc_doomsday_ark": "necron", "nc_annihilation_barge": "necron",
-	"fauna_enslaver": "gaia", "fauna_psychneuein": "gaia", "fauna_grox": "gaia", "fauna_barking_toad": "gaia"}
+	"fauna_enslaver": "gaia", "fauna_psychneuein": "gaia", "fauna_grox": "gaia", "fauna_barking_toad": "gaia",
+	# Lote de 2026-12-25
+	"sm_bike": "marines", "el_jetbike": "eldar", "ork_deff_dread": "orks"}
 for _k, _civ in CREATURES.items():
 	REPORT.setdefault(_k, {"mesh": "skeletal/%s/%s.dae" % (_civ, _k), "texture": "skeletal/%s/%s.png" % (_civ, _k), "whole": True})
 # Warp Beast dos Dark Eldar: o Bio-Dragão do mars_wars (modelo Tripo do

@@ -44,6 +44,7 @@
       units/marines_space_wolves/dreadnought
       units/marines_space_wolves/predator
       units/marines_space_wolves/land_raider
+      units/marines_space_wolves/bike
     </Entities>
   </Trainer>
   <Population>

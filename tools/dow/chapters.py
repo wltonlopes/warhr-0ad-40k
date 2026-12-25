@@ -36,7 +36,7 @@ BASE_LEADER = "Roboute Guilliman"
 # exterminador de osso, capitão dourado, capelão negro, bibliotecário azul
 # de todo capítulo, escoteiros, Irmãs).
 RECOLOR = ["skeletal/marines/marines_marine_t.png", "skeletal/marines/marines_dreadnought_t.png",
-	"vehicle/marines/land_speeder.png", "vehicle/marines/land_raider.png"]
+	"vehicle/marines/land_speeder.png", "vehicle/marines/land_raider.png", "skeletal/marines/sm_bike.png"]
 
 # capítulo: nome, cor da armadura (RGB), anel do emblema, emblema do 40k_wars (ou None: gerado),
 # primarca, história, dois bônus e os ajustes (mods).
@@ -154,7 +154,7 @@ recolor_art = recolor  # arte do seletor: a mesma troca do azul
 # Actors dos Ultramarines com a textura azul (o lança-mísseis usa o tático;
 # o Tecnomarine tem actor próprio, com a construção pela animação de promoção).
 RECOLOR_MODELS = ["units/w40k/marines/tactical.xml", "units/tripo/marines/techmarine.xml", "units/w40k/marines/flamer.xml", "units/w40k/marines/assault.xml",
-	"units/w40k/marines/dreadnought.xml", "vehicle/marines/land_speeder.xml", "vehicle/marines/land_raider.xml"]
+	"units/w40k/marines/dreadnought.xml", "vehicle/marines/land_speeder.xml", "vehicle/marines/land_raider.xml", "units/marines/bike.xml"]
 
 
 # Capítulos com malha própria (modelos do usuário, tools/fps/rig/rig_infantry.py):

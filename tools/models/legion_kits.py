@@ -145,6 +145,11 @@ KITS = {
 	"insectoid_Psychneuein.glb": ["fauna_psychneuein"],
 	"grox.glb": ["fauna_grox"],
 	"barking_toad.glb": ["fauna_barking_toad"],
+	# Lote de 2026-12-25: a moto dos Space Marines, a jetbike dos Eldar e o
+	# Deff Dread dos Orks (rig_creature.py).
+	"space_marine_bike.glb": ["sm_bike"],
+	"jetbike eldar.glb": ["el_jetbike"],
+	"ork_deffbread.glb": ["ork_deff_dread"],
 }
 
 # Textura maior que TEX (os prédios: o atlas 4096 do kit dividido por 4 ou 5 peças).
@@ -167,7 +172,8 @@ TEX_OF = {"becron_structures.glb": 2048, "necron_strutures01.glb": 2048, "seeker
 	"aetos_drone.glb": 2048, "warriors_omnisaia.glb": 2048, "palatir.glb": 2048, "mechanicos_cataphct.glb": 2048,
 	"mechanico_lemon_russ.glb": 2048, "hell_stalker.glb": 2048, "cathedral_tank.glb": 2048,
 	"stompa.glb": 2048, "baneblade_01.glb": 2048, "necron_ark_precisa esticar_horizontalmente.glb": 2048, "annulation_barge.glb": 2048,
-	"Enslaver.glb": 2048, "insectoid_Psychneuein.glb": 2048, "grox.glb": 2048, "barking_toad.glb": 2048}
+	"Enslaver.glb": 2048, "insectoid_Psychneuein.glb": 2048, "grox.glb": 2048, "barking_toad.glb": 2048,
+	"space_marine_bike.glb": 2048, "jetbike eldar.glb": 2048, "ork_deffbread.glb": 2048}
 
 COMPONENT = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
 WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}

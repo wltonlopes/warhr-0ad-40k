@@ -44,6 +44,7 @@
       units/marines_blood_angels/dreadnought
       units/marines_blood_angels/predator
       units/marines_blood_angels/land_raider
+      units/marines_blood_angels/bike
     </Entities>
   </Trainer>
   <Population>

@@ -292,6 +292,23 @@ def import_model(path):
 def place(char, cfg):
 	if "matrix" in cfg:
 		char.data.transform(cfg["matrix"])
+	if "stretch" in cfg:
+		# Estica no comprimento (Y) só o miolo: as pontas (keep de cada lado,
+		# as rodas da moto) ficam como estão e seguem o miolo, para não virarem
+		# ovais; o todo fica factor vezes mais comprido.
+		factor, keep = cfg["stretch"]
+		lo, hi = em.bounds([char])
+		L = hi.y - lo.y
+		m = (factor - 2 * keep) / (1 - 2 * keep)
+		a, b = lo.y + keep * L, hi.y - keep * L
+		for v in char.data.vertices:
+			y = v.co.y
+			if y <= a:
+				v.co.y = y - (b - a) * (m - 1) / 2
+			elif y >= b:
+				v.co.y = y + (b - a) * (m - 1) / 2
+			else:
+				v.co.y = (y - (a + b) / 2) * m + (a + b) / 2
 	lo, hi = em.bounds([char])
 	size = hi - lo
 	if "height" in cfg:
@@ -1679,6 +1696,64 @@ def _quad(piece, length, front, back, belly, head_z, swing=16, lift=0.25, frames
 
 CREATURES["fauna_grox"] = _quad("fauna_grox", 7.0, (0.3, 0.46), (0.76, 0.92), 0.28, 0.45)
 CREATURES["fauna_barking_toad"] = _quad("fauna_barking_toad", 3.6, (0.22, 0.42), (0.62, 0.95), 0.3, 0.5, swing=12, lift=0.12, frames=28, bob=0.08)
+
+
+# Lote de 2026-12-25 (GLBs triverse.ai do usuário). Moto dos Space Marines:
+# esticada no comprimento (pedido do usuário) só entre as rodas, que ficam
+# redondas e giram; anda sacudindo e o bolter gêmeo dá o coice no guidão.
+# Rodas: frente (y 0) e trás, abaixo de z 0,55, no miolo da largura.
+def _bike_anims(wheels=("wheel_F", "wheel_B")):
+	spin = [(w, "rot", "x", 360, 0.0, "ramp") for w in wheels]
+	idle = {"frames": 60, "loop": True, "keys": [("body", "move", "z", 0.02, 0.0, "sin"), ("body", "rot", "y", 0.8, 0.0, "sin")]}
+	walk = {"frames": 16, "loop": True, "keys": [("body", "move", "z", 0.04, 0.0, "sin2"), ("body", "rot", "x", 1.0, 0.0, "sin"),
+		("body", "rot", "y", 1.5, 0.25, "sin")] + spin}
+	attack = {"frames": 16, "loop": False, "keys": [("body", "move", "y", 0.15, 0.0, "pulse"), ("body", "rot", "x", 1.5, 0.0, "pulse")]}
+	death = {"frames": 36, "loop": False, "keys": [("body", "rot", "y", 85, 0.0, "ramp"), ("body", "move", "z", 0.25, 0.0, "pulse"),
+		("body", "move", "x", 0.6, 0.0, "ramp")]}
+	return {"idle": idle, "walk": walk, "attack": attack, "death": death}
+
+
+_BIKE_STRETCH = (1.4, 0.33)
+_BW = 0.34 / _BIKE_STRETCH[0]  # comprimento da roda, fração da moto esticada
+CREATURES["sm_bike"] = dict(_legion_src("sm_bike"), civ="marines", tris=7000, smooth=45, tex_max=2048, length=8.5, faces=True,
+	stretch=_BIKE_STRETCH, move_scale=1.4,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.3), (0.5, 0.5, 0.7)),
+		("wheel_F", "body", (0.5, _BW / 2, 0.27), (0.62, _BW / 2, 0.27)), ("wheel_B", "body", (0.5, 1 - _BW / 2, 0.27), (0.62, 1 - _BW / 2, 0.27))],
+	parts=[((0.28, 0.0, 0.0), (0.72, _BW, 0.55), "wheel_F"), ((0.28, 1 - _BW, 0.0), (0.72, 1.0, 0.55), "wheel_B")],
+	anims=_bike_anims())
+# Jetbike dos Eldar: voa baixo e deita na corrida, como a Reaver dos Dark Eldar.
+CREATURES["el_jetbike"] = dict(_legion_src("el_jetbike"), civ="eldar", length=7.0, lift=1.0, tris=6000, smooth=50, tex_max=2048, faces=True,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.3), (0.5, 0.5, 0.7))],
+	parts=[], anims=_reaver_anims())
+# Deff Dread dos Orks: o andador de sucata de braços largos (fora de x
+# 0,2..0,8, entre z 0,45 e 0,9) e as pernas curtas abaixo de z 0,38; anda
+# pesado balançando os braços abertos; golpeia girando os dois para a frente
+# (eixo vertical: os braços saem para os lados) e a big shoota dá o coice.
+def _deff_dread_anims():
+	walk = _xgait(TALOS_LEGS, 20, 0.25, 30, bob=0.1, extra=[("arm_R", "rot", "z", 10, 0.0, "sin"), ("arm_L", "rot", "z", 10, 0.0, "sin"),
+		("body", "rot", "y", 3, 0.0, "sin")])
+	idle = {"frames": 90, "loop": True, "keys": [("body", "move", "z", 0.05, 0.0, "sin"), ("arm_R", "rot", "y", 5, 0.0, "sin"),
+		("arm_L", "rot", "y", -5, 0.35, "sin"), ("body", "rot", "z", 4, 0.2, "sin")]}
+	attack = {"frames": 26, "loop": False, "keys": [("arm_R", "rot", "z", 45, 0.0, "pulse"), ("arm_L", "rot", "z", -45, 0.1, "pulse"),
+		("arm_R", "rot", "y", -12, 0.0, "pulse"), ("arm_L", "rot", "y", 12, 0.1, "pulse"),
+		("body", "rot", "x", 6, 0.05, "pulse"), ("body", "move", "y", -0.5, 0.05, "pulse")]}
+	shoot = {"frames": 20, "loop": False, "keys": [("arm_R", "move", "y", 0.35, 0.0, "pulse"), ("arm_L", "move", "y", 0.35, 0.05, "pulse"),
+		("body", "rot", "x", -3, 0.0, "pulse")]}
+	death = {"frames": 50, "loop": False, "keys": [("body", "rot", "x", 70, 0.0, "ramp"), ("body", "move", "z", -0.6, 0.0, "ramp"),
+		("arm_R", "rot", "y", -30, 0.0, "ramp"), ("arm_L", "rot", "y", 30, 0.0, "ramp"), ("leg_R", "rot", "x", -40, 0.0, "ramp"),
+		("leg_L", "rot", "x", -25, 0.0, "ramp")]}
+	return {"idle": idle, "walk": walk, "attack": attack, "shoot": shoot, "death": death}
+
+
+
+CREATURES["ork_deff_dread"] = dict(_legion_src("ork_deff_dread"), civ="orks", height=7.5, move_scale=2.8, blend=0.06, tris=7000, smooth=45,
+	tex_max=2048, faces=True,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.38), (0.5, 0.5, 0.8)),
+		("arm_R", "body", (0.22, 0.5, 0.72), (0.04, 0.3, 0.6)), ("arm_L", "body", (0.78, 0.5, 0.72), (0.96, 0.3, 0.6)),
+		("leg_R", "body", (0.36, 0.5, 0.38), (0.36, 0.5, 0.0)), ("leg_L", "body", (0.64, 0.5, 0.38), (0.64, 0.5, 0.0))],
+	parts=[((0.0, 0.0, 0.4), (0.21, 1.0, 1.0), "arm_R"), ((0.79, 0.0, 0.4), (1.0, 1.0, 1.0), "arm_L"),
+		((0.2, 0.0, 0.0), (0.5, 1.0, 0.36), "leg_R"), ((0.5, 0.0, 0.0), (0.8, 1.0, 0.36), "leg_L")],
+	anims=_deff_dread_anims())
 
 
 # Tanques e máquinas das Sororitas e dos Mecânicos: faces do avesso consertadas.

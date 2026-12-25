@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (ork_deff_dread). -->
+<skeletons>
+  <standard_skeleton title="ork_deff_dread" id="ork_deff_dread">
+    <bone name="ork_deff_dread_root">
+      <bone name="ork_deff_dread_body">
+        <bone name="ork_deff_dread_arm_R">
+        </bone>
+        <bone name="ork_deff_dread_arm_L">
+        </bone>
+        <bone name="ork_deff_dread_leg_R">
+        </bone>
+        <bone name="ork_deff_dread_leg_L">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="ork_deff_dread" target="ork_deff_dread">
+    <identifier>
+      <root>ork_deff_dread_root</root>
+    </identifier>
+    <bone name="ork_deff_dread_root">
+      <target>ork_deff_dread_root</target>
+      <bone name="ork_deff_dread_body">
+        <target>ork_deff_dread_body</target>
+        <bone name="ork_deff_dread_arm_R">
+          <target>ork_deff_dread_arm_R</target>
+        </bone>
+        <bone name="ork_deff_dread_arm_L">
+          <target>ork_deff_dread_arm_L</target>
+        </bone>
+        <bone name="ork_deff_dread_leg_R">
+          <target>ork_deff_dread_leg_R</target>
+        </bone>
+        <bone name="ork_deff_dread_leg_L">
+          <target>ork_deff_dread_leg_L</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

@@ -245,6 +245,12 @@
 				"Category": "armor",
 				"Cost": 333,
 				"Max": 4
+			},
+			{
+				"Template": "units/marines/bike",
+				"Category": "armor",
+				"Cost": 173,
+				"Max": 4
 			}
 		],
 		"marines_salamanders": [
@@ -312,6 +318,12 @@
 				"Template": "units/marines_salamanders/land_raider",
 				"Category": "armor",
 				"Cost": 333,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_salamanders/bike",
+				"Category": "armor",
+				"Cost": 173,
 				"Max": 4
 			}
 		],
@@ -381,6 +393,12 @@
 				"Category": "armor",
 				"Cost": 333,
 				"Max": 4
+			},
+			{
+				"Template": "units/marines_blood_angels/bike",
+				"Category": "armor",
+				"Cost": 173,
+				"Max": 4
 			}
 		],
 		"marines_dark_angels": [
@@ -448,6 +466,12 @@
 				"Template": "units/marines_dark_angels/land_raider",
 				"Category": "armor",
 				"Cost": 333,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_dark_angels/bike",
+				"Category": "armor",
+				"Cost": 173,
 				"Max": 4
 			}
 		],
@@ -517,6 +541,12 @@
 				"Category": "armor",
 				"Cost": 333,
 				"Max": 4
+			},
+			{
+				"Template": "units/marines_space_wolves/bike",
+				"Category": "armor",
+				"Cost": 173,
+				"Max": 4
 			}
 		],
 		"marines_imperial_fists": [
@@ -584,6 +614,12 @@
 				"Template": "units/marines_imperial_fists/land_raider",
 				"Category": "armor",
 				"Cost": 333,
+				"Max": 4
+			},
+			{
+				"Template": "units/marines_imperial_fists/bike",
+				"Category": "armor",
+				"Cost": 173,
 				"Max": 4
 			}
 		],
@@ -653,6 +689,12 @@
 				"Category": "armor",
 				"Cost": 333,
 				"Max": 4
+			},
+			{
+				"Template": "units/marines_black_templars/bike",
+				"Category": "armor",
+				"Cost": 173,
+				"Max": 4
 			}
 		],
 		"orks": [
@@ -702,6 +744,12 @@
 				"Template": "units/orks/squigoth",
 				"Category": "armor",
 				"Cost": 270,
+				"Max": 4
+			},
+			{
+				"Template": "units/orks/deff_dread",
+				"Category": "armor",
+				"Cost": 226,
 				"Max": 4
 			}
 		],
@@ -776,6 +824,12 @@
 				"Template": "units/eldar/wraithlord",
 				"Category": "armor",
 				"Cost": 260,
+				"Max": 4
+			},
+			{
+				"Template": "units/eldar/jetbike",
+				"Category": "armor",
+				"Cost": 163,
 				"Max": 4
 			}
 		],
@@ -1398,6 +1452,12 @@
 				"Template": "units/badab/land_raider",
 				"Category": "armor",
 				"Cost": 333,
+				"Max": 4
+			},
+			{
+				"Template": "units/badab/bike",
+				"Category": "armor",
+				"Cost": 173,
 				"Max": 4
 			}
 		],

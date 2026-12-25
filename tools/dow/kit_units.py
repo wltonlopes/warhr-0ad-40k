@@ -17,6 +17,10 @@ da Oficina do Mek), o Baneblade da Guarda (relíquia do Comando Padrão Marte,
 no lugar do Cavaleiro) e, dos Necrons, a Doomsday Ark (relíquia da Cripta) e
 a Annihilation Barge (veículo do Nível 2).
 
+Lote de 2026-12-25 (rig_creature.py): a Moto dos Space Marines (esticada no
+comprimento; veículo do Nível 1 de todos os capítulos e de Badab), a Jetbike
+dos Eldar (Nível 1) e o Deff Dread dos Orks (andador do Nível 2).
+
 Feras dos mapas (gaia/w40k/fauna, espalhadas por maps/random/w40k/*.js): o
 Enslaver e o Psychneuein (psíquicos, muito fortes e agressivos), o Grox (gado
 pesado, revida) e o sapo-latidor (foge).
@@ -56,10 +60,17 @@ ACTOR_TEXT = {
 		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/necron/"),
 	"units/necron/annihilation_barge.xml": LU._creature("nc_annihilation_barge", "Annihilation Barge: destruidor tesla", walk_speed=10, run_speed=13,
 		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/necron/"),
+	"units/marines/bike.xml": LU._creature("sm_bike", "Moto dos Space Marines: bolters gêmeos", walk_speed=12, run_speed=16,
+		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/marines/"),
+	"units/eldar/jetbike.xml": LU._creature("el_jetbike", "Jetbike dos Eldar: catapulta shuriken gêmea", walk_speed=10, run_speed=14,
+		melee=False, shoot="shoot", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/eldar/"),
+	"units/orks/deff_dread.xml": LU._creature("ork_deff_dread", "Deff Dread: o andador de sucata dos Orks", walk_speed=8, run_speed=11,
+		melee=True, shoot="shoot", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/orks/"),
 }
 FOOTPRINT = {"tau:riptide": (8.0, 6.5, 10.0), "tau:tiger_shark": (12.0, 10.0, 14.0),
 	"orks:stompa": (11.0, 9.0, 13.0), "imperial:baneblade": (10.0, 15.0, 6.5), "necron:doomsday_ark": (7.0, 17.0, 9.0),
-	"necron:annihilation_barge": (8.0, 9.0, 6.0)}
+	"necron:annihilation_barge": (8.0, 9.0, 6.0), "marines:bike": (2.5, 8.0, 3.5), "eldar:jetbike": (2.5, 7.0, 3.5),
+	"orks:deff_dread": (6.0, 4.0, 7.5)}
 
 # Feras: (malha, nome, nome científico, postura, vida, armadura (Hack, Pierce,
 # Crush), velocidade, ataque, xp, nota do actor, vida -> barra)
@@ -197,6 +208,30 @@ def apply(FACTIONS):
 	nc["tooltips"]["fortress"] = nc["tooltips"]["fortress"].replace("ou o Dragão do Vácuo, fragmento de um C'tan.",
 		"o Dragão do Vácuo, fragmento de um C'tan, ou a Doomsday Ark, com o Canhão do Juízo Final.")
 	nc["vehicles"]["annihilation_barge"] = V("annihilation_barge", (320, 220), tier=2, pop=5, time=40)
+	# Lote de 2026-12-25. Moto: os capítulos e Badab já copiaram os Space
+	# Marines (derive), então ela entra em todos.
+	import badab as BADAB
+	import chapters as CH
+	for civ, f in FACTIONS.items():
+		if civ == "marines" or f.get("parent") == "marines":
+			model = "units/marines/bike.xml"
+			model = CH.chapter_model(f["chapter"], model) if civ.startswith("marines_") else BADAB.astral_model(model) if civ == "badab" else model
+			f["units"]["bike"] = U("Moto de Assalto", model, "units/marines/sm_bike.png", 750, (10, 12, 6), 17.0,
+				R("Bolters gêmeos", 60, 450, ammo="bolt", snd="bolt", Pierce=14, Crush=3), kind="vehicle",
+				desc="A moto de batalha dos Astartes: rápida, blindada e com bolters gêmeos; caça a infantaria e chega antes de todos.")
+			f["vehicles"]["bike"] = V("bike", (160, 50), tier=1, pop=2, time=22)
+	el = FACTIONS["eldar"]
+	el["units"]["jetbike"] = U("Jetbike", "units/eldar/jetbike.xml", "units/eldar/el_jetbike.png", 480, (6, 8, 4), 22.0,
+		R("Catapultas shuriken gêmeas", 45, 300, ammo="pulse", snd="pulse", Pierce=9), kind="hover",
+		desc="Moto antigravitacional dos Ventos Guardiões: a mais rápida do campo, ataca e some antes da resposta.")
+	el["vehicles"]["jetbike"] = V("jetbike", (130, 50), tier=1, pop=2, time=20)
+	el["tooltips"]["stable"] = el["tooltips"]["stable"].replace("a plataforma de lança brilhante, o Falcon", "a Jetbike, a plataforma de lança brilhante, o Falcon")
+	orks["units"]["deff_dread"] = U("Deff Dread", "units/orks/deff_dread.xml", "units/orks/ork_deff_dread.png", 1800, (14, 16, 8), 8.5,
+		R("Big shootas", 55, 350, ammo="heavy", snd="bolt", Pierce=9, Crush=2), M("Garras do Dread", 1500, rng=6, vs=H.AT, splash=(3, {"Crush": 15}),
+		Hack=40, Crush=35), kind="walker",
+		desc="Um Ork enlatado numa carcaça de sucata com garras enormes e big shootas: entra na linha inimiga e abre tanques no braço.")
+	orks["vehicles"]["deff_dread"] = V("deff_dread", (320, 180), tier=2, pop=5, time=40)
+	orks["tooltips"]["stable"] = orks["tooltips"]["stable"].replace("veículos dos Orks;", "veículos dos Orks; no Nível 2, o Deff Dread;")
 	tau["tooltips"]["stable"] = tau["tooltips"]["stable"].replace("o Hammerhead e o Drone Harbinger (Nível 3)",
 		"o Hammerhead, o Drone Harbinger, o Riptide XV104 e o Tiger Shark (Nível 3)")
 

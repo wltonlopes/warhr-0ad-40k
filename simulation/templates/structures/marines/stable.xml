@@ -44,6 +44,7 @@
       units/marines/dreadnought
       units/marines/predator
       units/marines/land_raider
+      units/marines/bike
     </Entities>
   </Trainer>
   <Population>

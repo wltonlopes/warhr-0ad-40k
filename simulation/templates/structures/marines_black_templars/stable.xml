@@ -44,6 +44,7 @@
       units/marines_black_templars/dreadnought
       units/marines_black_templars/predator
       units/marines_black_templars/land_raider
+      units/marines_black_templars/bike
     </Entities>
   </Trainer>
   <Population>

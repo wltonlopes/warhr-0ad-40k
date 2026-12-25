@@ -1345,6 +1345,9 @@ def main():
 	specials()
 	techs()
 	hide_base_civs()
+	# Ratlings, Riptide, super unidades, moto etc. (tools/dow/kit_units.py):
+	# antes dos capítulos e de Badab, que recolorem a moto.
+	F.KIT_UNITS.assets(write)
 	# Capítulos dos Space Marines: texturas, actors e emblemas (tools/dow/chapters.py).
 	F.CHAPTERS.assets(write)
 	# Legiões do Caos: o mesmo (tools/dow/legions.py).
@@ -1359,8 +1362,6 @@ def main():
 	F.SORORITAS.assets(write)
 	# Adeptus Mechanicus: os actors das figuras do usuário (tools/dow/mechanicus.py).
 	F.MECHANICUS.assets(write)
-	# Ratlings, Riptide e Tiger Shark (tools/dow/kit_units.py).
-	F.KIT_UNITS.assets(write)
 	# Decalque de solo dos Tirânidas e dos Necrons (tools/dow/creep.py).
 	creep.assets(write)
 	ritual_fx.summon_fx(write)

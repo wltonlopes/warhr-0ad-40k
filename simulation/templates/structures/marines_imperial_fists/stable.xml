@@ -44,6 +44,7 @@
       units/marines_imperial_fists/dreadnought
       units/marines_imperial_fists/predator
       units/marines_imperial_fists/land_raider
+      units/marines_imperial_fists/bike
     </Entities>
   </Trainer>
   <Population>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (el_jetbike). -->
+<skeletons>
+  <standard_skeleton title="el_jetbike" id="el_jetbike">
+    <bone name="el_jetbike_root">
+      <bone name="el_jetbike_body">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="el_jetbike" target="el_jetbike">
+    <identifier>
+      <root>el_jetbike_root</root>
+    </identifier>
+    <bone name="el_jetbike_root">
+      <target>el_jetbike_root</target>
+      <bone name="el_jetbike_body">
+        <target>el_jetbike_body</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

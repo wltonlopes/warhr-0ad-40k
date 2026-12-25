@@ -44,6 +44,7 @@
       units/marines_dark_angels/dreadnought
       units/marines_dark_angels/predator
       units/marines_dark_angels/land_raider
+      units/marines_dark_angels/bike
     </Entities>
   </Trainer>
   <Population>

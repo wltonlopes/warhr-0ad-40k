@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (sm_bike). -->
+<skeletons>
+  <standard_skeleton title="sm_bike" id="sm_bike">
+    <bone name="sm_bike_root">
+      <bone name="sm_bike_body">
+        <bone name="sm_bike_wheel_F">
+        </bone>
+        <bone name="sm_bike_wheel_B">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="sm_bike" target="sm_bike">
+    <identifier>
+      <root>sm_bike_root</root>
+    </identifier>
+    <bone name="sm_bike_root">
+      <target>sm_bike_root</target>
+      <bone name="sm_bike_body">
+        <target>sm_bike_body</target>
+        <bone name="sm_bike_wheel_F">
+          <target>sm_bike_wheel_F</target>
+        </bone>
+        <bone name="sm_bike_wheel_B">
+          <target>sm_bike_wheel_B</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

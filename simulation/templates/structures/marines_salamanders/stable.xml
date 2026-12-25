@@ -44,6 +44,7 @@
       units/marines_salamanders/dreadnought
       units/marines_salamanders/predator
       units/marines_salamanders/land_raider
+      units/marines_salamanders/bike
     </Entities>
   </Trainer>
   <Population>
