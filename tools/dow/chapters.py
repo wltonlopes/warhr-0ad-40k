@@ -89,13 +89,51 @@ def blue_mask(a):
 	return blueness * np.clip((sat - 0.06) / 0.12, 0, 1)
 
 
-def recolor(img, color):
+def recolor_red(img, color):
+	"""Troca o vermelho da armadura dos Blood Angels pela cor do capítulo em
+	HSV: matiz da cor nova; saturação e brilho relativos às medianas do
+	vermelho, para guardar sujeira, desgaste e sombreado. O ouro dos frisos
+	(matiz amarelo) e o preto ficam; brilhos que estourariam desbotam para o
+	branco em vez de virar uma chapa lisa."""
+	rgba = img.convert("RGBA")
+	alpha = rgba.getchannel("A")
+	hsv = np.asarray(rgba.convert("RGB").convert("HSV")).astype(np.float32) / 255.0
+	h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+	dh = np.minimum(h, 1 - h) * 360  # distância ao vermelho, em graus
+	m = np.clip((26 - dh) / 10, 0, 1) * np.clip((s - 0.12) / 0.12, 0, 1) * np.clip((v - 0.04) / 0.06, 0, 1)
+	sel = m > 0.5
+	ms, mv = float(np.median(s[sel])), float(np.median(v[sel]))
+	tc = Image.new("RGB", (1, 1), tuple(color)).convert("HSV").getpixel((0, 0))
+	th, ts, tv = (x / 255.0 for x in tc)
+	if tv < 0.2:  # preto: cinza-azulado escuro com o sombreado do vermelho
+		nv = np.clip(0.13 + (v - mv) * 0.45, 0.02, 0.6)
+		ns = np.full_like(s, ts * 0.5)
+	else:
+		# O vermelho vai de 0,4x a 2x a mediana: os brilhos acima dela são
+		# comprimidos e a cor-alvo limitada a 0,6 de brilho, senão as cores
+		# claras (amarelo, cinza) viram creme ou branco sob a luz do jogo.
+		x = v / max(mv, 1e-3)
+		x = np.where(x > 1, 1 + 0.4 * (x - 1), x)
+		nv = min(tv, 0.6) * x
+		over = np.maximum(nv - 1, 0)
+		nv = np.minimum(nv, 1)
+		ns = np.clip(ts * s / max(ms, 1e-3), 0, 1) / (1 + 2.5 * over)
+	out = np.stack([np.full_like(h, th), ns, nv], -1)
+	new = np.asarray(Image.fromarray((out * 255).astype(np.uint8), "HSV").convert("RGB")).astype(np.float32)
+	old = np.asarray(rgba.convert("RGB")).astype(np.float32)
+	res = old * (1 - m[..., None]) + new * m[..., None]
+	img2 = Image.fromarray(np.clip(res, 0, 255).astype(np.uint8), "RGB")
+	img2.putalpha(alpha)
+	return img2
+
+
+def recolor(img, color, mask=blue_mask):
 	"""Troca o azul pela cor do capítulo mantendo o sombreado (brilho relativo
 	à mediana do azul da textura)."""
 	rgba = img.convert("RGBA")
 	arr = np.asarray(rgba).astype(np.float32) / 255.0
 	a = arr[..., :3]
-	m = blue_mask(a)
+	m = mask(a)
 	val = a.max(2)
 	ref = float(np.median(val[m > 0.5])) if (m > 0.5).any() else 0.5
 	target = np.array(color, dtype=np.float32) / 255.0
@@ -124,21 +162,35 @@ RECOLOR_MODELS = ["units/w40k/marines/tactical.xml", "units/tripo/marines/techma
 # (cores originais, sem recolorir) e as variantes voltam à forma biped/...,
 # que tools/animation/retarget_actors.py ajusta à malha nova (todas as
 # correções: tronco de frente, mãos na arma, pés no chão, braço fora do peito).
-# Os outros capítulos seguem o mesmo caminho quando chegar o modelo deles.
+# Os capítulos sem modelo próprio usam a malha do Blood Angel com o vermelho
+# recolorido na cor do capítulo (recolor_red; ouro e preto ficam); quando chegar
+# o modelo de um deles, ele entra aqui com a malha dele.
 BASE_MESH = "skeletal/marines/marines_marine_t"
+CHAPTER_BASE = "skeletal/marines/sm_blood_angel_t"
+_MESH_MODELS = ["units/w40k/marines/tactical.xml", "units/w40k/marines/flamer.xml"]
 CHAPTER_MESH = {
-	"dark_angels": ("skeletal/marines/sm_dark_angel_t", ["units/w40k/marines/tactical.xml", "units/w40k/marines/flamer.xml"]),
-	"blood_angels": ("skeletal/marines/sm_blood_angel_t", ["units/w40k/marines/tactical.xml", "units/w40k/marines/flamer.xml"]),
+	"dark_angels": ("skeletal/marines/sm_dark_angel_t", _MESH_MODELS),
+	"blood_angels": (CHAPTER_BASE, _MESH_MODELS),
 }
+for _ch in ("salamanders", "space_wolves", "imperial_fists", "black_templars"):
+	CHAPTER_MESH[_ch] = (CHAPTER_BASE, _MESH_MODELS, recolor_red)
+
+
+def mesh_texture(ch):
+	"""(textura do actor, função que recolore ou None) da malha do capítulo."""
+	spec = CHAPTER_MESH[ch]
+	if len(spec) > 2:
+		return chapter_texture(ch, spec[0] + ".png"), spec[2]
+	return spec[0] + ".png", None
 
 
 def own_mesh(ch, model, text):
 	"""Texto do actor com a malha própria do capítulo (ou None)."""
-	mesh, models = CHAPTER_MESH.get(ch, (None, ()))
+	mesh, models = CHAPTER_MESH.get(ch, (None, ()))[:2]
 	if model not in models:
 		return None
 	base = os.path.basename(BASE_MESH)
-	text = text.replace('"%s.png"' % BASE_MESH, '"%s.png"' % mesh).replace(">%s.dae<" % BASE_MESH, ">%s.dae<" % mesh)
+	text = text.replace('"%s.png"' % BASE_MESH, '"%s"' % mesh_texture(ch)[0]).replace(">%s.dae<" % BASE_MESH, ">%s.dae<" % mesh)
 	return text.replace("biped/rt/%s/" % base, "biped/")
 
 
@@ -278,11 +330,20 @@ def assets(write):
 			if not os.path.isfile(dst) or os.path.getmtime(dst) < os.path.getmtime(src) or os.path.getmtime(dst) < os.path.getmtime(__file__):
 				os.makedirs(os.path.dirname(dst), exist_ok=True)
 				recolor(Image.open(src), c["color"]).convert("RGB").save(dst, optimize=True)
+		if ch in CHAPTER_MESH:
+			tex, mask = mesh_texture(ch)
+			if mask is not None:
+				dst = os.path.join(MOD, "art/textures/skins", tex)
+				src = os.path.join(MOD, "art/textures/skins", CHAPTER_MESH[ch][0] + ".png")
+				if not os.path.isfile(dst) or os.path.getmtime(dst) < os.path.getmtime(src) or os.path.getmtime(dst) < os.path.getmtime(__file__):
+					os.makedirs(os.path.dirname(dst), exist_ok=True)
+					mask(Image.open(src), c["color"]).convert("RGB").save(dst, optimize=True)
 		for model in RECOLOR_MODELS:
 			text = open(os.path.join(MOD, "art/actors", model), encoding="utf-8").read()
 			own = own_mesh(ch, model, text)
 			if own is not None:
-				text = re.sub(r"(<actor version)", "<!-- %s: malha própria do capítulo (tools/dow/chapters.py CHAPTER_MESH). -->\n\\1" % c["name"], own, 1)
+				note = "malha do Blood Angel nas cores do capítulo" if mesh_texture(ch)[1] is not None else "malha própria do capítulo"
+				text = re.sub(r"(<actor version)", "<!-- %s: %s (tools/dow/chapters.py CHAPTER_MESH). -->\n\\1" % (c["name"], note), own, 1)
 				write("art/actors/" + chapter_model(ch, model), text)
 				continue
 			for rel in RECOLOR:
