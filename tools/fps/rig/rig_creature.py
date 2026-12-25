@@ -431,6 +431,12 @@ def bake_relief(low, high, cfg, name, tex_path):
 	log("   relevo da malha alta assado: %s_norm.png (%d), %s_spec.png" % (os.path.basename(base), BAKE_NORM, os.path.basename(base)))
 
 
+def bone_name(name, b):
+	"""Nome do osso no arquivo: <modelo>_<osso>; os pontos de encaixe
+	("prop_<ponto>", o attachpoint="<ponto>" dos actors) ficam sem prefixo."""
+	return b if b.startswith("prop_") else name + "_" + b
+
+
 def build_armature(char, cfg, name):
 	lo, hi = em.bounds([char])
 	data = bpy.data.armatures.new(name)
@@ -439,15 +445,15 @@ def build_armature(char, cfg, name):
 	em.select([arm])
 	bpy.ops.object.mode_set(mode="EDIT")
 	for bname, parent, head, tail in cfg["bones"]:
-		b = data.edit_bones.new(name + "_" + bname)
+		b = data.edit_bones.new(bone_name(name, bname))
 		b.head, b.tail = frac(lo, hi, head), frac(lo, hi, tail)
 		if (b.tail - b.head).length < 1e-3:
 			b.tail = b.head + Vector((0, 0.3, 0))
 		if parent:
-			b.parent = data.edit_bones[name + "_" + parent]
+			b.parent = data.edit_bones[bone_name(name, parent)]
 	bpy.ops.object.mode_set(mode="OBJECT")
 	# pesos: cada vértice inteiro num osso (a primeira caixa que o contém)
-	groups = {bname: char.vertex_groups.new(name=name + "_" + bname) for bname, _, _, _ in cfg["bones"]}
+	groups = {bname: char.vertex_groups.new(name=bone_name(name, bname)) for bname, _, _, _ in cfg["bones"]}
 	boxes = [(frac(lo, hi, a), frac(lo, hi, b), bone) for a, b, bone in cfg["parts"]]
 	# "blend" (fração do maior lado): perto da junta o vértice divide o peso
 	# com o osso vizinho (pai ou filho), para a pele orgânica dobrar sem rasgar.
@@ -515,6 +521,21 @@ def shape(kind, t, phase):
 		return math.sin(math.pi * min(1.0, t * 1.0)) if t < 1 else 0.0
 	if kind == "const":
 		return 1.0
+	if kind == "strike":
+		# golpe com preparo: recua (até -0,35), bate rápido (1), segura e volta;
+		# a fase atrasa (o segundo braço bate depois do primeiro)
+		u = min(1.0, max(0.0, t - phase))
+		sm = lambda a: a * a * (3 - 2 * a)
+		if u < 0.35:
+			return -0.35 * sm(u / 0.35)
+		if u < 0.5:
+			return -0.35 + 1.35 * sm((u - 0.35) / 0.15)
+		if u < 0.65:
+			return 1.0
+		return 1.0 - sm((u - 0.65) / 0.35)
+	if kind == "burst":
+		# rajada: tremor rápido dentro de um pulso (coice de metralhadora)
+		return abs(math.sin(6 * math.pi * t)) * math.sin(math.pi * min(1.0, t))
 	return 0.0
 
 
@@ -579,7 +600,7 @@ def absolute_action(arm, name, spec, pbs):
 	cabeças, caudas) devolve, por osso, o deslocamento no espaço do esqueleto
 	(matriz aplicada à pose de repouso); o osso que não aparece segue o pai."""
 	frames = spec["frames"]
-	short = {pb.name: pb.name[len(name) + 1:] for pb in pbs}
+	short = {pb.name: pb.name if pb.name.startswith("prop_") else pb.name[len(name) + 1:] for pb in pbs}
 	rest = {short[pb.name]: pb.bone.matrix_local.copy() for pb in pbs}
 	heads = {short[pb.name]: pb.bone.head_local.copy() for pb in pbs}
 	tails = {short[pb.name]: pb.bone.tail_local.copy() for pb in pbs}
@@ -620,12 +641,12 @@ def skeleton_xml(cfg, name):
 	def std(b, d):
 		pad = "  " * d
 		inner = "".join(std(k, d + 1) for k in kids.get(b, []))
-		return '%s<bone name="%s_%s">\n%s%s</bone>\n' % (pad, name, b, inner, pad)
+		return '%s<bone name="%s">\n%s%s</bone>\n' % (pad, bone_name(name, b), inner, pad)
 
 	def tgt(b, d):
 		pad = "  " * d
 		inner = "".join(tgt(k, d + 1) for k in kids.get(b, []))
-		return '%s<bone name="%s_%s">\n%s  <target>%s_%s</target>\n%s%s</bone>\n' % (pad, name, b, pad, name, b, inner, pad)
+		return '%s<bone name="%s">\n%s  <target>%s</target>\n%s%s</bone>\n' % (pad, bone_name(name, b), pad, bone_name(name, b), inner, pad)
 
 	root = kids[None][0]
 	path = os.path.join(MOD, "art", "skeletons", name + ".xml")
@@ -1718,40 +1739,59 @@ _BW = 0.34 / _BIKE_STRETCH[0]  # comprimento da roda, fração da moto esticada
 CREATURES["sm_bike"] = dict(_legion_src("sm_bike"), civ="marines", tris=7000, smooth=45, tex_max=2048, length=8.5, faces=True,
 	stretch=_BIKE_STRETCH, move_scale=1.4,
 	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.3), (0.5, 0.5, 0.7)),
-		("wheel_F", "body", (0.5, _BW / 2, 0.27), (0.62, _BW / 2, 0.27)), ("wheel_B", "body", (0.5, 1 - _BW / 2, 0.27), (0.62, 1 - _BW / 2, 0.27))],
+		("wheel_F", "body", (0.5, _BW / 2, 0.27), (0.62, _BW / 2, 0.27)), ("wheel_B", "body", (0.5, 1 - _BW / 2, 0.27), (0.62, 1 - _BW / 2, 0.27)),
+		# ponto do piloto (attachpoint "rider") no banco, atrás da carenagem
+		("prop_rider", "body", (0.5, 0.72, 0.62), (0.5, 0.72, 0.62))],
 	parts=[((0.28, 0.0, 0.0), (0.72, _BW, 0.55), "wheel_F"), ((0.28, 1 - _BW, 0.0), (0.72, 1.0, 0.55), "wheel_B")],
 	anims=_bike_anims())
 # Jetbike dos Eldar: voa baixo e deita na corrida, como a Reaver dos Dark Eldar.
 CREATURES["el_jetbike"] = dict(_legion_src("el_jetbike"), civ="eldar", length=7.0, lift=1.0, tris=6000, smooth=50, tex_max=2048, faces=True,
-	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.3), (0.5, 0.5, 0.7))],
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.3), (0.5, 0.5, 0.7)),
+		("prop_rider", "body", (0.5, 0.64, 0.56), (0.5, 0.64, 0.56))],
 	parts=[], anims=_reaver_anims())
 # Deff Dread dos Orks: o andador de sucata de braços largos (fora de x
 # 0,2..0,8, entre z 0,45 e 0,9) e as pernas curtas abaixo de z 0,38; anda
 # pesado balançando os braços abertos; golpeia girando os dois para a frente
 # (eixo vertical: os braços saem para os lados) e a big shoota dá o coice.
 def _deff_dread_anims():
-	walk = _xgait(TALOS_LEGS, 20, 0.25, 30, bob=0.1, extra=[("arm_R", "rot", "z", 10, 0.0, "sin"), ("arm_L", "rot", "z", 10, 0.0, "sin"),
-		("body", "rot", "y", 3, 0.0, "sin")])
-	idle = {"frames": 90, "loop": True, "keys": [("body", "move", "z", 0.05, 0.0, "sin"), ("arm_R", "rot", "y", 5, 0.0, "sin"),
-		("arm_L", "rot", "y", -5, 0.35, "sin"), ("body", "rot", "z", 4, 0.2, "sin")]}
-	attack = {"frames": 26, "loop": False, "keys": [("arm_R", "rot", "z", 45, 0.0, "pulse"), ("arm_L", "rot", "z", -45, 0.1, "pulse"),
-		("arm_R", "rot", "y", -12, 0.0, "pulse"), ("arm_L", "rot", "y", 12, 0.1, "pulse"),
-		("body", "rot", "x", 6, 0.05, "pulse"), ("body", "move", "y", -0.5, 0.05, "pulse")]}
-	shoot = {"frames": 20, "loop": False, "keys": [("arm_R", "move", "y", 0.35, 0.0, "pulse"), ("arm_L", "move", "y", 0.35, 0.05, "pulse"),
-		("body", "rot", "x", -3, 0.0, "pulse")]}
+	arms = [("arm_R", "hand_R", 1), ("arm_L", "hand_L", -1)]  # sinal: + gira para a frente (eixo z)
+	walk_x = []
+	for arm, hand, sg in arms:
+		# o braço balança ao contrário da perna do mesmo lado, pesa a cada passo
+		# (sobe e desce no ombro) e a mão vem atrasada
+		walk_x += [(arm, "rot", "z", 14 * sg, 0.0, "sin"), (arm, "rot", "y", 4 * sg, 0.1, "sin2"), (hand, "rot", "z", 10 * sg, 0.12, "sin")]
+	walk = _xgait(TALOS_LEGS, 20, 0.25, 30, bob=0.1, extra=walk_x + [("body", "rot", "y", 3, 0.0, "sin"), ("body", "rot", "z", 4, 0.0, "sin")])
+	idle = {"frames": 90, "loop": True, "keys": [("body", "move", "z", 0.05, 0.0, "sin"), ("body", "rot", "z", 4, 0.2, "sin"),
+		("arm_R", "rot", "y", 5, 0.0, "sin"), ("arm_L", "rot", "y", -5, 0.35, "sin"), ("arm_R", "rot", "z", 6, 0.15, "sin"),
+		("arm_L", "rot", "z", -6, 0.55, "sin"), ("hand_R", "rot", "z", 12, 0.0, "sin2"), ("hand_L", "rot", "x", 14, 0.3, "sin2")]}
+	# Duas pancadas: cada braço recua, ergue e bate de cima para a frente e para
+	# dentro, a garra fecha no fim; o segundo vem logo depois; o tronco gira
+	# junto e avança.
+	att = []
+	for (arm, hand, sg), ph in zip(arms, (0.0, 0.18)):
+		att += [(arm, "rot", "z", 55 * sg, ph, "strike"), (arm, "rot", "y", 22 * sg, ph, "strike"),
+			(hand, "rot", "z", 30 * sg, ph + 0.04, "strike"), (hand, "rot", "x", -20, ph + 0.04, "strike")]
+	attack = {"frames": 40, "loop": False, "keys": att + [("body", "rot", "z", 10, 0.0, "strike"), ("body", "rot", "z", -14, 0.18, "strike"),
+		("body", "rot", "x", 7, 0.05, "strike"), ("body", "move", "y", -0.6, 0.05, "strike")]}
+	# Big shootas: os dois braços apontam um pouco para a frente e tremem na
+	# rajada; o tronco recua.
+	shoot = {"frames": 24, "loop": False, "keys": [("arm_R", "rot", "z", 12, 0.0, "pulse"), ("arm_L", "rot", "z", -12, 0.0, "pulse"),
+		("arm_R", "move", "y", 0.25, 0.0, "burst"), ("arm_L", "move", "y", 0.25, 0.0, "burst"),
+		("hand_R", "rot", "x", 5, 0.0, "burst"), ("hand_L", "rot", "x", 5, 0.0, "burst"), ("body", "rot", "x", -3, 0.0, "pulse")]}
 	death = {"frames": 50, "loop": False, "keys": [("body", "rot", "x", 70, 0.0, "ramp"), ("body", "move", "z", -0.6, 0.0, "ramp"),
-		("arm_R", "rot", "y", -30, 0.0, "ramp"), ("arm_L", "rot", "y", 30, 0.0, "ramp"), ("leg_R", "rot", "x", -40, 0.0, "ramp"),
-		("leg_L", "rot", "x", -25, 0.0, "ramp")]}
+		("arm_R", "rot", "y", -35, 0.0, "ramp"), ("arm_L", "rot", "y", 35, 0.0, "ramp"), ("hand_R", "rot", "y", -30, 0.0, "ramp"),
+		("hand_L", "rot", "y", 30, 0.0, "ramp"), ("leg_R", "rot", "x", -40, 0.0, "ramp"), ("leg_L", "rot", "x", -25, 0.0, "ramp")]}
 	return {"idle": idle, "walk": walk, "attack": attack, "shoot": shoot, "death": death}
-
 
 
 CREATURES["ork_deff_dread"] = dict(_legion_src("ork_deff_dread"), civ="orks", height=7.5, move_scale=2.8, blend=0.06, tris=7000, smooth=45,
 	tex_max=2048, faces=True,
 	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.38), (0.5, 0.5, 0.8)),
-		("arm_R", "body", (0.22, 0.5, 0.72), (0.04, 0.3, 0.6)), ("arm_L", "body", (0.78, 0.5, 0.72), (0.96, 0.3, 0.6)),
+		("arm_R", "body", (0.22, 0.5, 0.72), (0.1, 0.5, 0.68)), ("arm_L", "body", (0.78, 0.5, 0.72), (0.9, 0.5, 0.68)),
+		("hand_R", "arm_R", (0.1, 0.5, 0.68), (0.0, 0.4, 0.62)), ("hand_L", "arm_L", (0.9, 0.5, 0.68), (1.0, 0.4, 0.62)),
 		("leg_R", "body", (0.36, 0.5, 0.38), (0.36, 0.5, 0.0)), ("leg_L", "body", (0.64, 0.5, 0.38), (0.64, 0.5, 0.0))],
-	parts=[((0.0, 0.0, 0.4), (0.21, 1.0, 1.0), "arm_R"), ((0.79, 0.0, 0.4), (1.0, 1.0, 1.0), "arm_L"),
+	parts=[((0.0, 0.0, 0.4), (0.1, 1.0, 1.0), "hand_R"), ((0.9, 0.0, 0.4), (1.0, 1.0, 1.0), "hand_L"),
+		((0.1, 0.0, 0.4), (0.21, 1.0, 1.0), "arm_R"), ((0.79, 0.0, 0.4), (0.9, 1.0, 1.0), "arm_L"),
 		((0.2, 0.0, 0.0), (0.5, 1.0, 0.36), "leg_R"), ((0.5, 0.0, 0.0), (0.8, 1.0, 0.36), "leg_L")],
 	anims=_deff_dread_anims())
 

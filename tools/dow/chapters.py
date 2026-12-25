@@ -154,7 +154,8 @@ recolor_art = recolor  # arte do seletor: a mesma troca do azul
 # Actors dos Ultramarines com a textura azul (o lança-mísseis usa o tático;
 # o Tecnomarine tem actor próprio, com a construção pela animação de promoção).
 RECOLOR_MODELS = ["units/w40k/marines/tactical.xml", "units/tripo/marines/techmarine.xml", "units/w40k/marines/flamer.xml", "units/w40k/marines/assault.xml",
-	"units/w40k/marines/dreadnought.xml", "vehicle/marines/land_speeder.xml", "vehicle/marines/land_raider.xml", "units/marines/bike.xml"]
+	"units/w40k/marines/dreadnought.xml", "vehicle/marines/land_speeder.xml", "vehicle/marines/land_raider.xml", "units/marines/bike.xml",
+	"units/marines/bike_rider.xml"]
 
 
 # Capítulos com malha própria (modelos do usuário, tools/fps/rig/rig_infantry.py):
@@ -167,7 +168,7 @@ RECOLOR_MODELS = ["units/w40k/marines/tactical.xml", "units/tripo/marines/techma
 # o modelo de um deles, ele entra aqui com a malha dele.
 BASE_MESH = "skeletal/marines/marines_marine_t"
 CHAPTER_BASE = "skeletal/marines/sm_blood_angel_t"
-_MESH_MODELS = ["units/w40k/marines/tactical.xml", "units/w40k/marines/flamer.xml"]
+_MESH_MODELS = ["units/w40k/marines/tactical.xml", "units/w40k/marines/flamer.xml", "units/marines/bike_rider.xml"]
 CHAPTER_MESH = {
 	"dark_angels": ("skeletal/marines/sm_dark_angel_t", _MESH_MODELS),
 	"blood_angels": (CHAPTER_BASE, _MESH_MODELS),
@@ -340,6 +341,9 @@ def assets(write):
 					mask(Image.open(src), c["color"]).convert("RGB").save(dst, optimize=True)
 		for model in RECOLOR_MODELS:
 			text = open(os.path.join(MOD, "art/actors", model), encoding="utf-8").read()
+			# props que também têm a versão do capítulo (o piloto da moto)
+			for m in RECOLOR_MODELS:
+				text = text.replace('actor="%s"' % m, 'actor="%s"' % chapter_model(ch, m))
 			own = own_mesh(ch, model, text)
 			if own is not None:
 				note = "malha do Blood Angel nas cores do capítulo" if mesh_texture(ch)[1] is not None else "malha própria do capítulo"

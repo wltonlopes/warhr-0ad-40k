@@ -5,8 +5,8 @@
       <author>Blender User</author>
       <authoring_tool>Blender 2.80.75 commit date:2019-07-29, commit time:14:47, hash:f6cb5f54494e</authoring_tool>
     </contributor>
-    <created>2026-12-25T09:37:32</created>
-    <modified>2026-12-25T09:37:32</modified>
+    <created>2026-12-25T09:58:24</created>
+    <modified>2026-12-25T09:58:24</modified>
     <unit name="meter" meter="1"/>
     <up_axis>Z_UP</up_axis>
   </asset>
@@ -98,17 +98,17 @@
       <skin source="#sm_bike-mesh">
         <bind_shape_matrix>1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</bind_shape_matrix>
         <source id="sm_bike_001_sm_bike-skin-joints">
-          <Name_array id="sm_bike_001_sm_bike-skin-joints-array" count="4">sm_bike_root sm_bike_body sm_bike_wheel_F sm_bike_wheel_B</Name_array>
+          <Name_array id="sm_bike_001_sm_bike-skin-joints-array" count="5">sm_bike_root sm_bike_body sm_bike_wheel_F sm_bike_wheel_B prop_rider</Name_array>
           <technique_common>
-            <accessor source="#sm_bike_001_sm_bike-skin-joints-array" count="4" stride="1">
+            <accessor source="#sm_bike_001_sm_bike-skin-joints-array" count="5" stride="1">
               <param name="JOINT" type="name"/>
             </accessor>
           </technique_common>
         </source>
         <source id="sm_bike_001_sm_bike-skin-bind_poses">
-          <float_array id="sm_bike_001_sm_bike-skin-bind_poses-array" count="64">1 0 0 -6.1512e-4 0 1 0 0.001760244 0 0 1 -0.003941774 0 0 0 1 1 0 0 -6.1512e-4 0 0 1 -1.13178 0 -1 0 -0.001760244 0 0 0 1 0 -1 0 -3.223886 1 1.19209e-7 0 -6.14736e-4 0 0 1 -1.018996 0 0 0 1 0 -1 0 3.220365 1 1.19209e-7 0 -6.15504e-4 0 0 1 -1.018996 0 0 0 1</float_array>
+          <float_array id="sm_bike_001_sm_bike-skin-bind_poses-array" count="80">1 0 0 -6.1512e-4 0 1 0 0.001760244 0 0 1 -0.003941774 0 0 0 1 1 0 0 -6.1512e-4 0 0 1 -1.13178 0 -1 0 -0.001760244 0 0 0 1 0 -1 0 -3.223886 1 1.19209e-7 0 -6.14736e-4 0 0 1 -1.018996 0 0 0 1 0 -1 0 3.220365 1 1.19209e-7 0 -6.15504e-4 0 0 1 -1.018996 0 0 0 1 1 0 0 -6.1512e-4 0 1 0 -1.87072 0 0 1 -2.334807 0 0 0 1</float_array>
           <technique_common>
-            <accessor source="#sm_bike_001_sm_bike-skin-bind_poses-array" count="4" stride="16">
+            <accessor source="#sm_bike_001_sm_bike-skin-bind_poses-array" count="5" stride="16">
               <param name="TRANSFORM" type="float4x4"/>
             </accessor>
           </technique_common>
@@ -196,6 +196,17 @@
                   <layer sid="layer" type="string">0</layer>
                   <tip_x sid="tip_x" type="float">0.2911212</tip_x>
                   <tip_y sid="tip_y" type="float">0</tip_y>
+                  <tip_z sid="tip_z" type="float">0</tip_z>
+                </technique>
+              </extra>
+            </node>
+            <node id="sm_bike_001_prop_rider" name="prop_rider" sid="prop_rider" type="JOINT">
+              <matrix sid="transform">1 0 0 0 0 0 1 1.203027 0 -1 0 -1.87248 0 0 0 1</matrix>
+              <extra>
+                <technique profile="blender">
+                  <layer sid="layer" type="string">0</layer>
+                  <tip_x sid="tip_x" type="float">0</tip_x>
+                  <tip_y sid="tip_y" type="float">0.3000001</tip_y>
                   <tip_z sid="tip_z" type="float">0</tip_z>
                 </technique>
               </extra>

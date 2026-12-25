@@ -42,6 +42,22 @@ def setup(module):
 	H = module
 
 
+def _ridden(text, rider):
+	"""Máquina com o piloto no ponto "rider" (rig_creature.py prop_rider)."""
+	return text.replace("</mesh>\n", '</mesh>\n\t\t\t<props>\n\t\t\t\t<prop actor="%s" attachpoint="rider"/>\n\t\t\t</props>\n' % rider, 1)
+
+
+def _rider(note, mesh, style, tex=None):
+	"""Só o piloto (vai no ponto "rider" da máquina): animações de
+	tools/animation/gen_biped_anims.py riders_main (biped/rider/<style>.xml),
+	ajustadas à malha por tools/animation/retarget_actors.py. As animações
+	seguem as da máquina (Idle, Walk, Run, attack_ranged, death)."""
+	return ('<?xml version="1.0" encoding="utf-8"?>\n<!-- %s: só o piloto, montado na máquina (tools/dow/kit_units.py). -->\n'
+		'<actor version="1">\n\t<castshadow/>\n\t<group>\n\t\t<variant file="biped/rider/%s.xml" frequency="1" name="Base">\n'
+		'\t\t\t<mesh>%s.dae</mesh>\n\t\t\t<textures>\n\t\t\t\t<texture file="%s.png" name="baseTex"/>\n\t\t\t</textures>\n'
+		'\t\t</variant>\n\t</group>\n\t<material>player_trans.xml</material>\n</actor>\n') % (note, style, mesh, tex or mesh)
+
+
 ACTOR_TEXT = {
 	"units/imperial/ratling.xml": LU._biped("ig_ratling_t", "assault_rifle", [("tripo_ratling_sniper_rifle", "weapon_R")],
 		"Ratling: o fuzil de precisão steampunk", True, skel="skeletal/imperial/"),
@@ -60,10 +76,13 @@ ACTOR_TEXT = {
 		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/necron/"),
 	"units/necron/annihilation_barge.xml": LU._creature("nc_annihilation_barge", "Annihilation Barge: destruidor tesla", walk_speed=10, run_speed=13,
 		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/necron/"),
-	"units/marines/bike.xml": LU._creature("sm_bike", "Moto dos Space Marines: bolters gêmeos", walk_speed=12, run_speed=16,
-		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/marines/"),
-	"units/eldar/jetbike.xml": LU._creature("el_jetbike", "Jetbike dos Eldar: catapulta shuriken gêmea", walk_speed=10, run_speed=14,
-		melee=False, shoot="shoot", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/eldar/"),
+	"units/marines/bike.xml": _ridden(LU._creature("sm_bike", "Moto dos Space Marines: bolters gêmeos", walk_speed=12, run_speed=16,
+		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/marines/"), "units/marines/bike_rider.xml"),
+	"units/marines/bike_rider.xml": _rider("Fuzileiro na moto", "skeletal/marines/marines_marine_t", "bike"),
+	"units/eldar/jetbike.xml": _ridden(LU._creature("el_jetbike", "Jetbike dos Eldar: catapulta shuriken gêmea", walk_speed=10, run_speed=14,
+		melee=False, shoot="shoot", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/eldar/"), "units/eldar/jetbike_rider.xml"),
+	"units/eldar/jetbike_rider.xml": _rider("Guardião na jetbike", "skeletal/eldar/eldar_aspect_warrior", "jetbike",
+		tex="skeletal/w40k/eldar_guardian"),
 	"units/orks/deff_dread.xml": LU._creature("ork_deff_dread", "Deff Dread: o andador de sucata dos Orks", walk_speed=8, run_speed=11,
 		melee=True, shoot="shoot", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/orks/"),
 }

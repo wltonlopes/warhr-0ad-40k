@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fuzileiro na moto: só o piloto, montado na máquina (tools/dow/kit_units.py). -->
+<!-- Dark Angels: malha própria do capítulo (tools/dow/chapters.py CHAPTER_MESH). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/sm_dark_angel_t/rider/bike.xml" frequency="1" name="Base">
+			<mesh>skeletal/marines/sm_dark_angel_t.dae</mesh>
+			<textures>
+				<texture file="skeletal/marines/sm_dark_angel_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

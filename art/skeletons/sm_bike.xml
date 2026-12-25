@@ -8,6 +8,8 @@
         </bone>
         <bone name="sm_bike_wheel_B">
         </bone>
+        <bone name="prop_rider">
+        </bone>
       </bone>
     </bone>
   </standard_skeleton>
@@ -24,6 +26,9 @@
         </bone>
         <bone name="sm_bike_wheel_B">
           <target>sm_bike_wheel_B</target>
+        </bone>
+        <bone name="prop_rider">
+          <target>prop_rider</target>
         </bone>
       </bone>
     </bone>

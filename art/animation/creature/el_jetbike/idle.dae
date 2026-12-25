@@ -5,8 +5,8 @@
       <author>Blender User</author>
       <authoring_tool>Blender 2.80.75 commit date:2019-07-29, commit time:14:47, hash:f6cb5f54494e</authoring_tool>
     </contributor>
-    <created>2026-12-25T09:37:55</created>
-    <modified>2026-12-25T09:37:55</modified>
+    <created>2026-12-25T09:58:47</created>
+    <modified>2026-12-25T09:58:47</modified>
     <unit name="meter" meter="1"/>
     <up_axis>Z_UP</up_axis>
   </asset>
@@ -98,17 +98,17 @@
       <skin source="#el_jetbike-mesh">
         <bind_shape_matrix>1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</bind_shape_matrix>
         <source id="el_jetbike_001_el_jetbike-skin-joints">
-          <Name_array id="el_jetbike_001_el_jetbike-skin-joints-array" count="2">el_jetbike_root el_jetbike_body</Name_array>
+          <Name_array id="el_jetbike_001_el_jetbike-skin-joints-array" count="3">el_jetbike_root el_jetbike_body prop_rider</Name_array>
           <technique_common>
-            <accessor source="#el_jetbike_001_el_jetbike-skin-joints-array" count="2" stride="1">
+            <accessor source="#el_jetbike_001_el_jetbike-skin-joints-array" count="3" stride="1">
               <param name="JOINT" type="name"/>
             </accessor>
           </technique_common>
         </source>
         <source id="el_jetbike_001_el_jetbike-skin-bind_poses">
-          <float_array id="el_jetbike_001_el_jetbike-skin-bind_poses-array" count="32">1 0 0 3.59654e-4 0 1 0 -0.002576351 0 0 1 -1.005371 0 0 0 1 1 0 0 3.59654e-4 0 0 1 -2.06712 0 -1 0 0.002576351 0 0 0 1</float_array>
+          <float_array id="el_jetbike_001_el_jetbike-skin-bind_poses-array" count="48">1 0 0 3.59654e-4 0 1 0 -0.002576351 0 0 1 -1.005371 0 0 0 1 1 0 0 3.59654e-4 0 0 1 -2.06712 0 -1 0 0.002576351 0 0 0 1 1 0 0 3.59654e-4 0 1 0 -0.9821534 0 0 1 -2.987303 0 0 0 1</float_array>
           <technique_common>
-            <accessor source="#el_jetbike_001_el_jetbike-skin-bind_poses-array" count="2" stride="16">
+            <accessor source="#el_jetbike_001_el_jetbike-skin-bind_poses-array" count="3" stride="16">
               <param name="TRANSFORM" type="float4x4"/>
             </accessor>
           </technique_common>
@@ -178,6 +178,17 @@
           <matrix sid="transform">1 0 0 -3.59654e-4 0 1 0 0.002576351 0 0 1 1.005371 0 0 0 1</matrix>
           <node id="el_jetbike_001_el_jetbike_body" name="el_jetbike_body" sid="el_jetbike_body" type="JOINT">
             <matrix sid="transform">1 0 0 0 0 0 -1 0 0 1 0 1.061749 0 0 0 1</matrix>
+            <node id="el_jetbike_001_prop_rider" name="prop_rider" sid="prop_rider" type="JOINT">
+              <matrix sid="transform">1 0 0 0 0 0 1 0.9201827 0 -1 0 -0.979577 0 0 0 1</matrix>
+              <extra>
+                <technique profile="blender">
+                  <layer sid="layer" type="string">0</layer>
+                  <tip_x sid="tip_x" type="float">0</tip_x>
+                  <tip_y sid="tip_y" type="float">0.3</tip_y>
+                  <tip_z sid="tip_z" type="float">0</tip_z>
+                </technique>
+              </extra>
+            </node>
             <extra>
               <technique profile="blender">
                 <layer sid="layer" type="string">0</layer>

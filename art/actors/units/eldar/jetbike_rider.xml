@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guardião na jetbike: só o piloto, montado na máquina (tools/dow/kit_units.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/eldar_aspect_warrior/rider/jetbike.xml" frequency="1" name="Base">
+			<mesh>skeletal/eldar/eldar_aspect_warrior.dae</mesh>
+			<textures>
+				<texture file="skeletal/w40k/eldar_guardian.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/rider/bike.xml, malha sm_dark_angel_t): não edite à mão. -->
+<variant name="rider_bike">
+  <animations>
+    <animation file="biped/rt/sm_dark_angel_t/w40k/bike_rider_idle.dae" name="Idle" id="idle1" speed="50" />
+    <animation file="biped/rt/sm_dark_angel_t/w40k/bike_rider_move.dae" name="Walk" id="walk2" speed="0.1" />
+    <animation file="biped/rt/sm_dark_angel_t/w40k/bike_rider_move.dae" name="Run" id="run3" speed="0.1" />
+    <animation file="biped/rt/sm_dark_angel_t/w40k/bike_rider_shoot.dae" name="attack_ranged" id="attack_ranged1" event="0.4" load="0.8" speed="100" />
+    <animation file="biped/rt/sm_dark_angel_t/w40k/bike_rider_idle.dae" name="death" id="death1" speed="100" />
+  </animations>
+</variant>

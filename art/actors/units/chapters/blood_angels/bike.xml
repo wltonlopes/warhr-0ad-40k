@@ -6,6 +6,9 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>skeletal/marines/sm_bike.dae</mesh>
+			<props>
+				<prop actor="units/chapters/blood_angels/bike_rider.xml" attachpoint="rider"/>
+			</props>
 			<textures>
 				<texture file="chapters/blood_angels/sm_bike.png" name="baseTex"/>
 			</textures>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fuzileiro na moto: só o piloto, montado na máquina (tools/dow/kit_units.py). -->
+<!-- Badab: Astral Claws e Guarda Secessionista (tools/dow/badab.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/marines_marine_t/rider/bike.xml" frequency="1" name="Base">
+			<mesh>skeletal/marines/marines_marine_t.dae</mesh>
+			<textures>
+				<texture file="badab/marines_marine_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

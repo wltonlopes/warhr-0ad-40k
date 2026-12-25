@@ -224,8 +224,10 @@ def _texture(src_rel, dst_rel, fn):
 		fn(Image.open(src)).save(dst, optimize=True)
 
 
-def _actor(write, model, out, swaps, note):
+def _actor(write, model, out, swaps, note, props=None):
 	text = open(os.path.join(MOD, "art/actors", model), encoding="utf-8").read()
+	for m in props or ():
+		text = text.replace('actor="%s"' % m, 'actor="%s"' % props[m])
 	for src, dst in swaps.items():
 		text = text.replace('file="%s"' % src, 'file="%s"' % dst)
 	text = re.sub(r"(<actor version)", "<!-- Badab: %s (tools/dow/badab.py). -->\n\\1" % note, text, 1)
@@ -240,7 +242,8 @@ def assets(write):
 	for rel in GUARD_RECOLOR:
 		_texture(rel, astral[rel], lambda im: recolor_guard(im, *GUARD_COLORS))
 	for model in CH.RECOLOR_MODELS + GUARD_MODELS:
-		_actor(write, model, astral_model(model), astral, "Astral Claws e Guarda Secessionista")
+		_actor(write, model, astral_model(model), astral, "Astral Claws e Guarda Secessionista",
+			{m: astral_model(m) for m in CH.RECOLOR_MODELS})
 	corsair = {rel: "badab/corsairs/" + os.path.basename(rel) for rel in CORSAIR_BLUE + CORSAIR_DARK}
 	for rel in CORSAIR_BLUE:
 		_texture(rel, corsair[rel], lambda im: CH.recolor(im, CORSAIR).convert("RGB"))

@@ -5,6 +5,9 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>skeletal/eldar/el_jetbike.dae</mesh>
+			<props>
+				<prop actor="units/eldar/jetbike_rider.xml" attachpoint="rider"/>
+			</props>
 			<textures>
 				<texture file="skeletal/eldar/el_jetbike.png" name="baseTex"/>
 			</textures>

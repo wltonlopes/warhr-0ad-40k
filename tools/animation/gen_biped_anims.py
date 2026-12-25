@@ -896,6 +896,38 @@ def jet_main(promo):
 
 
 # ----------------------------------------------------------------- variantes
+# ----------------------------------------------------------------- Pilotos
+# Piloto da moto dos Space Marines e da Jetbike dos Eldar (vai no ponto
+# "rider" da máquina, tools/fps/rig/rig_creature.py prop_rider): as pernas
+# montadas do cavaleiro do jogo, o tronco curvado para a frente e as duas mãos
+# no guidão (palmas para baixo, cotovelos abertos). Andando curva mais e
+# sacode com a máquina; atirando (as armas são da máquina) o tronco dá o
+# tranco do coice. A jetbike vai quase deitada.
+def rider_pose(p, t, bow, hands, bounce=0.0, kick=0.0, sway=0.0):
+	w = math.sin(2 * math.pi * t)
+	p.twist(deg_bow=bow + bounce * w - 6 * kick, deg_roll=sway * math.sin(math.pi * 2 * t + 0.5), head=float(-bow * 0.6))
+	hx, hy, hz = hands
+	for side, sx in (("R", -1), ("L", 1)):
+		p.arm(side, np.array((sx * hx, hy + 0.02 * bounce * w, hz - 0.05 * kick)), (sx * 1.2, -0.4, -0.8))
+		straight_hand(p, side)
+
+
+def rider_kick(t):
+	return max(0.0, 1 - abs(t - 0.15) / 0.15) if t < 0.3 else 0.0
+
+
+def riders_main():
+	base = "biped/rider/cavalry/generic/idle_relax_01.dae"
+	for key, bow, hands, note in (("bike", 16, (0.1, -0.26, 0.66), "Moto dos Space Marines: sentado, mãos no guidão alto."),
+			("jetbike", 34, (0.08, -0.32, 0.52), "Jetbike dos Eldar: quase deitado sobre o casco, mãos nos punhos baixos.")):
+		idle = make("%s_rider_idle" % key, base, 60, lambda p, t, b=bow, h=hands: rider_pose(p, t, b, h, sway=1.5))
+		move = make("%s_rider_move" % key, base, 24, lambda p, t, b=bow, h=hands: rider_pose(p, t, b + 6, h, bounce=2.5, sway=2.5))
+		shoot = make("%s_rider_shoot" % key, base, 24, lambda p, t, b=bow, h=hands: rider_pose(p, t, b, h, kick=rider_kick(t)))
+		rows = [A("Idle", idle, 50, 1), A("Walk", move, 60, 2), A("Run", move, 80, 3),
+			A("attack_ranged", shoot, 100, 1, event="0.4", load="0.8"), A("death", idle, 100, 1)]
+		variant("biped/rider/%s.xml" % key, "rider_%s" % key, rows, note)
+
+
 def variant(path, name, rows, comment, props=""):
 	text = '<?xml version="1.0" encoding="UTF-8"?>\n<!-- %s\n     %s -->\n<variant name="%s">\n  <animations>\n' % (HEADER, comment, name)
 	for attrs in rows:
@@ -973,6 +1005,7 @@ def main():
 	guard_main()
 	ogryn_main(promo)
 	terminator_main(promo)
+	riders_main()
 
 
 def tau_main(promo):

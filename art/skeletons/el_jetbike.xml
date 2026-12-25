@@ -4,6 +4,8 @@
   <standard_skeleton title="el_jetbike" id="el_jetbike">
     <bone name="el_jetbike_root">
       <bone name="el_jetbike_body">
+        <bone name="prop_rider">
+        </bone>
       </bone>
     </bone>
   </standard_skeleton>
@@ -15,6 +17,9 @@
       <target>el_jetbike_root</target>
       <bone name="el_jetbike_body">
         <target>el_jetbike_body</target>
+        <bone name="prop_rider">
+          <target>prop_rider</target>
+        </bone>
       </bone>
     </bone>
   </skeleton>

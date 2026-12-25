@@ -5,8 +5,12 @@
     <bone name="ork_deff_dread_root">
       <bone name="ork_deff_dread_body">
         <bone name="ork_deff_dread_arm_R">
+          <bone name="ork_deff_dread_hand_R">
+          </bone>
         </bone>
         <bone name="ork_deff_dread_arm_L">
+          <bone name="ork_deff_dread_hand_L">
+          </bone>
         </bone>
         <bone name="ork_deff_dread_leg_R">
         </bone>
@@ -25,9 +29,15 @@
         <target>ork_deff_dread_body</target>
         <bone name="ork_deff_dread_arm_R">
           <target>ork_deff_dread_arm_R</target>
+          <bone name="ork_deff_dread_hand_R">
+            <target>ork_deff_dread_hand_R</target>
+          </bone>
         </bone>
         <bone name="ork_deff_dread_arm_L">
           <target>ork_deff_dread_arm_L</target>
+          <bone name="ork_deff_dread_hand_L">
+            <target>ork_deff_dread_hand_L</target>
+          </bone>
         </bone>
         <bone name="ork_deff_dread_leg_R">
           <target>ork_deff_dread_leg_R</target>
