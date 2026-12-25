@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Paragon Warsuit: O traje de guerra dos campeões da Ordem: blindagem de Cavaleiro, multi-meltas nos dois braços que derretem tanques e a lâmina sagrada. Uma relíquia por vez. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Multi-meltas e bólter pesado</AttackName>
+      <Damage>
+        <Fire>60</Fire>
+        <Pierce>30</Pierce>
+      </Damage>
+      <MaxRange>70</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>900</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/las_bolt_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/las_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>340</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>3</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Fire>20</Fire>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Lâmina sagrada</AttackName>
+      <Damage>
+        <Hack>90</Hack>
+        <Crush>40</Crush>
+      </Damage>
+      <MaxRange>6</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1500</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Knockback>
+        <Distance>3.5</Distance>
+        <Chance>35</Chance>
+      </Knockback>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Population>12</Population>
+    <BuildTime>90</BuildTime>
+    <Resources replace="">
+      <requisition>900</requisition>
+      <energy>650</energy>
+    </Resources>
+  </Cost>
+  <TrainingRestrictions>
+    <Category>Relic</Category>
+  </TrainingRestrictions>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>7500</Max>
+  </Health>
+  <Identity>
+    <Civ>sororitas</Civ>
+    <GenericName>Paragon Warsuit</GenericName>
+    <SpecificName>Adepta Sororitas</SpecificName>
+    <Tooltip>O traje de guerra dos campeões da Ordem: blindagem de Cavaleiro, multi-meltas nos dois braços que derretem tanques e a lâmina sagrada. Uma relíquia por vez.</Tooltip>
+    <Icon>units/sororitas/sor_paragon.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>26</Hack>
+        <Pierce>28</Pierce>
+        <Crush>12</Crush>
+        <Fire>12</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/sister/select.xml</select>
+      <order_walk>voice/w40k/sister/walk.xml</order_walk>
+      <order_garrison>voice/w40k/sister/walk.xml</order_garrison>
+      <order_attack>voice/w40k/sister/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/sister/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/multilaser.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>7.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="7.0" depth="4.0"/>
+    <Height>8.5</Height>
+  </Footprint>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <Decay>
+    <SinkingAnim>false</SinkingAnim>
+    <DelayTime>1.5</DelayTime>
+    <SinkRate>0.4</SinkRate>
+    <SinkAccel>1.2</SinkAccel>
+  </Decay>
+  <VisualActor>
+    <Actor>units/sororitas/paragon.xml</Actor>
+  </VisualActor>
+</Entity>

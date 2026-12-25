@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Seraptek Heavy Construct: O constructo de guerra dos C'tan: anda sobre quatro patas, a lança de singularidade abre blindados e os arcos cortam o que chegar perto. Uma relíquia por vez. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Lança de singularidade</AttackName>
+      <Damage>
+        <Pierce>70</Pierce>
+        <Fire>70</Fire>
+      </Damage>
+      <MaxRange>100</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>2400</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/gauss_bolt_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/gauss_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>320</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>6</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Fire>40</Fire>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Lâminas dos arcos</AttackName>
+      <Damage>
+        <Hack>90</Hack>
+        <Crush>50</Crush>
+      </Damage>
+      <MaxRange>8</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1600</RepeatTime>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>5</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Hack>40</Hack>
+        </Damage>
+      </Splash>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Population>12</Population>
+    <BuildTime>100</BuildTime>
+    <Resources replace="">
+      <requisition>1000</requisition>
+      <energy>800</energy>
+    </Resources>
+  </Cost>
+  <TrainingRestrictions>
+    <Category>Relic</Category>
+  </TrainingRestrictions>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>8500</Max>
+    <RegenRate>3.0</RegenRate>
+  </Health>
+  <Identity>
+    <Civ>necron</Civ>
+    <GenericName>Seraptek Heavy Construct</GenericName>
+    <SpecificName>Necrons</SpecificName>
+    <Tooltip>O constructo de guerra dos C'tan: anda sobre quatro patas, a lança de singularidade abre blindados e os arcos cortam o que chegar perto. Uma relíquia por vez.</Tooltip>
+    <Icon>units/necron/nc_seraptek.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker Necron</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>26</Hack>
+        <Pierce>28</Pierce>
+        <Crush>12</Crush>
+        <Fire>12</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/necron/select.xml</select>
+      <order_walk>voice/w40k/necron/walk.xml</order_walk>
+      <order_garrison>voice/w40k/necron/walk.xml</order_garrison>
+      <order_attack>voice/w40k/necron/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/necron/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/gauss.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>6.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="11.0" depth="9.0"/>
+    <Height>12.0</Height>
+  </Footprint>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
+  <Veterancy/>
+  <Decay>
+    <SinkingAnim>false</SinkingAnim>
+    <DelayTime>1.5</DelayTime>
+    <SinkRate>0.4</SinkRate>
+    <SinkAccel>1.2</SinkAccel>
+  </Decay>
+  <VisualActor>
+    <Actor>units/necron/seraptek.xml</Actor>
+  </VisualActor>
+</Entity>

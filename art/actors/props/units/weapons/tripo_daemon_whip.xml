@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chicote da Submissão (Princesa Demônio de Slaanesh): arma do usuário (Tripo3D, refs/fps/fantasy_weapons.glb), tools/fps/rig/tripo_weapons.py.
+     Lâmina para +Z, origem no punho. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/tripo/daemon_whip.dae</mesh>
+			<textures>
+				<texture file="props/tripo/fantasy_weapons.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

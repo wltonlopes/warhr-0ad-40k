@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Hierofante: Bio-titã da Frota-Colmeia: as patas de foice esmagam tanques e muralhas e os bio-canhões cospem ácido nas esquadras. Regenera. Uma relíquia por vez. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Bio-canhões</AttackName>
+      <Damage>
+        <Pierce>70</Pierce>
+        <Poison>40</Poison>
+      </Damage>
+      <MaxRange>90</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>2000</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/dragon_fireball.xml</ActorName>
+        <ImpactActorName>props/units/explosions/dragon_fire_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>30</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>4</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>6</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Pierce>35</Pierce>
+          <Poison>20</Poison>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Patas de foice</AttackName>
+      <Damage>
+        <Hack>120</Hack>
+        <Crush>60</Crush>
+      </Damage>
+      <MaxRange>9</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1800</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>2.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>7</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Hack>50</Hack>
+        </Damage>
+      </Splash>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Population>12</Population>
+    <BuildTime>100</BuildTime>
+    <Resources replace="">
+      <requisition>1000</requisition>
+      <energy>800</energy>
+    </Resources>
+  </Cost>
+  <TrainingRestrictions>
+    <Category>Relic</Category>
+  </TrainingRestrictions>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>11000</Max>
+    <RegenRate>8.0</RegenRate>
+  </Health>
+  <Identity>
+    <Civ>tyranids</Civ>
+    <GenericName>Hierofante</GenericName>
+    <SpecificName>Tirânidas</SpecificName>
+    <Tooltip>Bio-titã da Frota-Colmeia: as patas de foice esmagam tanques e muralhas e os bio-canhões cospem ácido nas esquadras. Regenera. Uma relíquia por vez.</Tooltip>
+    <Icon>units/tyranids/ty_hierophant.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>24</Hack>
+        <Pierce>24</Pierce>
+        <Crush>12</Crush>
+        <Fire>12</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/vespid/select.xml</select>
+      <order_walk>voice/w40k/vespid/walk.xml</order_walk>
+      <order_garrison>voice/w40k/vespid/walk.xml</order_garrison>
+      <order_attack>voice/w40k/vespid/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/vespid/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/splinter.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>6.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="18.0" depth="17.0"/>
+    <Height>18.0</Height>
+  </Footprint>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
+  <Veterancy/>
+  <VisualActor>
+    <Actor>units/tyranids/hierophant.xml</Actor>
+  </VisualActor>
+</Entity>

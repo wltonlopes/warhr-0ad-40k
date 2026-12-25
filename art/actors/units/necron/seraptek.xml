@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Seraptek Heavy Construct: a aranha de guerra dos Necrons (tools/dow/legion_units.py; malha de tools/fps/rig/rig_creature.py nc_seraptek). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>skeletal/necron/nc_seraptek.dae</mesh>
+			<textures>
+				<texture file="skeletal/necron/nc_seraptek.png" name="baseTex"/>
+				<texture file="skeletal/necron/nc_seraptek_norm.png" name="normTex"/>
+				<texture file="skeletal/necron/nc_seraptek_spec.png" name="specTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle">
+			<animations>
+				<animation file="creature/nc_seraptek/idle.dae" name="Idle" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="Walk">
+			<animations>
+				<animation file="creature/nc_seraptek/walk.dae" name="Walk" speed="6"/>
+			</animations>
+		</variant>
+		<variant name="Run">
+			<animations>
+				<animation file="creature/nc_seraptek/walk.dae" name="Run" speed="8"/>
+			</animations>
+		</variant>
+		<variant name="attack_melee">
+			<animations>
+				<animation event="0.5" file="creature/nc_seraptek/melee.dae" name="attack_melee" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="attack_ranged">
+			<animations>
+				<animation event="0.4" load="0.8" file="creature/nc_seraptek/shoot.dae" name="attack_ranged" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/muzzleflash_1.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="death">
+			<animations>
+				<animation file="creature/nc_seraptek/death.dae" name="Death" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans_parallax_spec.xml</material>
+</actor>

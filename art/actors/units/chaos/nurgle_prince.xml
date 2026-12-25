@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Príncipe-Demônio de Nurgle: o cutelo da peste (tools/dow/legion_units.py; malha de tools/fps/rig/rig_infantry.py dg_daemon_prince_t). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/dg_daemon_prince_t/axe_1h/relax.xml">
+			<mesh>skeletal/chaos/dg_daemon_prince_t.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_daemon_plague_cleaver.xml" attachpoint="weapon_R"/>
+			</props>
+			<textures>
+				<texture file="skeletal/chaos/dg_daemon_prince_t.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/dg_daemon_prince_t/axe_1h/ready.xml" name="ready"/>
+		<variant file="biped/rt/dg_daemon_prince_t/attack_capture.xml"/>
+		<variant file="biped/rt/dg_daemon_prince_t/build.xml"/>
+		<variant file="biped/rt/dg_daemon_prince_t/death_infantry.xml"/>
+		<variant file="biped/rt/dg_daemon_prince_t/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

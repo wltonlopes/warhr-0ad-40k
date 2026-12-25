@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Senhor da Mudança: Demônio maior de Tzeentch: o feiticeiro alado lança o fogo da mudança de longe e queima esquadras inteiras. Uma relíquia por vez. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Fogo da Mudança</AttackName>
+      <Damage>
+        <Fire>110</Fire>
+        <Crush>30</Crush>
+      </Damage>
+      <MaxRange>70</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>2200</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Structure</Classes>
+          <Multiplier>1.5</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/dragon_fireball.xml</ActorName>
+        <ImpactActorName>props/units/explosions/dragon_fire_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>30</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>4</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>7</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Fire>45</Fire>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+    <Melee>
+      <AttackName>Cajado de Tzeentch</AttackName>
+      <Damage>
+        <Crush>70</Crush>
+        <Fire>30</Fire>
+      </Damage>
+      <MaxRange>7</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1500</RepeatTime>
+      <Knockback>
+        <Distance>3.5</Distance>
+        <Chance>35</Chance>
+      </Knockback>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Population>12</Population>
+    <BuildTime>90</BuildTime>
+    <Resources replace="">
+      <requisition>950</requisition>
+      <energy>700</energy>
+    </Resources>
+  </Cost>
+  <TrainingRestrictions>
+    <Category>Relic</Category>
+  </TrainingRestrictions>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>5000</Max>
+    <RegenRate>2.0</RegenRate>
+  </Health>
+  <Identity>
+    <Civ>chaos_word_bearers</Civ>
+    <GenericName>Senhor da Mudança</GenericName>
+    <SpecificName>Word Bearers</SpecificName>
+    <Tooltip>Demônio maior de Tzeentch: o feiticeiro alado lança o fogo da mudança de longe e queima esquadras inteiras. Uma relíquia por vez.</Tooltip>
+    <Icon>units/chaos/ts_lord_of_change_t.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>18</Hack>
+        <Pierce>20</Pierce>
+        <Crush>14</Crush>
+        <Fire>14</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/chaos/select.xml</select>
+      <order_walk>voice/w40k/chaos/walk.xml</order_walk>
+      <order_garrison>voice/w40k/chaos/walk.xml</order_garrison>
+      <order_attack>voice/w40k/chaos/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/chaos/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/flamethrower.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>11.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>100</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="8.0" depth="5.0"/>
+    <Height>14.5</Height>
+  </Footprint>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
+  <Veterancy/>
+  <VisualActor>
+    <Actor>units/chaos/lord_of_change.xml</Actor>
+  </VisualActor>
+</Entity>

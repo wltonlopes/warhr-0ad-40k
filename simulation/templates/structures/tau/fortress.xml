@@ -30,7 +30,7 @@
     <Civ>tau</Civ>
     <GenericName>Centro de Coalizão</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Centro de Coalizão (Nível 3): reúne as castas e treina o Shas'O.</Tooltip>
+    <Tooltip>Centro de Coalizão (Nível 3): reúne as castas e treina o Shas'O ou o Ta'unar Supremacy.</Tooltip>
     <Icon>structures/tau/tau_coalition_center.png</Icon>
     <Classes datatype="tokens">DowFortress</Classes>
     <Requirements>
@@ -86,6 +86,7 @@
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/tau/shaso
+      units/tau/taunar
     </Entities>
   </Trainer>
   <Population>

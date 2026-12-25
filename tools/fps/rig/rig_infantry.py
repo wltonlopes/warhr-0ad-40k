@@ -346,6 +346,27 @@ INFANTRY["ig_scion_t"] = _kit("ig_scion", "imperial", 1.0, 0.95, tris=6000)
 INFANTRY["sm_dark_angel_t"] = _kit("sm_dark_angel", "marines", 1.5, 0.95, tris=7000, split_legs=0, skirt=0.2)
 # Fuzileiro dos Blood Angels (blood_angels_corr.glb): armadura vermelha, sem pano.
 INFANTRY["sm_blood_angel_t"] = _kit("sm_blood_angel", "marines", 1.5, 0.95, tris=7000)
+# Super unidades de 2026-12-25 (fichas na raiz do mod; GLBs triverse.ai).
+# Drazhar, Mestre das Lâminas (Drukhari): elfo alto de armadura negra com
+# espinhos nos ombros e nas costas, tabardo na frente das pernas.
+INFANTRY["de_drazhar_t"] = _kit("de_drazhar", "dark_eldar", 1.35, 0.86, tris=9000, split_legs=0, skirt=0.2, widen=False, arm_weights=True)
+# Princesa Demônio de Slaanesh: esguia, chifres altos, tentáculos das costas
+# pendendo dos dois lados até o chão (vão inteiros com o peito) e a tanga na
+# frente.
+INFANTRY["ec_daemon_princess_t"] = _kit("ec_daemon_princess", "chaos", 2.6, 0.86, tris=9000, split_legs=0, skirt=0.2, widen=False,
+	arm_weights=True, rigid=[((0.0, 0.0, 0.0), (0.33, 1.0, 0.66), "chest"), ((0.67, 0.0, 0.0), (1.0, 1.0, 0.66), "chest")])
+# Príncipe Demônio de Nurgle: gordo, asas de morcego acima e atrás dos braços
+# (vão com o peito); mãos medidas na ponta dos braços, sob as asas.
+INFANTRY["dg_daemon_prince_t"] = _kit("dg_daemon_prince", "chaos", 3.0, 0.84, tris=10000, split_legs=0,  skirt=0.3,
+	pose={"hand_R": (0.03, 0.5, 0.6), "elbow_R": (0.2, 0.5, 0.62), "hand_L": (0.97, 0.5, 0.6), "elbow_L": (0.8, 0.5, 0.62)},
+	rigid=[((0.0, 0.4, 0.68), (0.35, 1.0, 1.0), "chest"), ((0.65, 0.4, 0.68), (1.0, 1.0, 1.0), "chest")], tear_arms=True)
+# Lord of Change (Tzeentch): o demônio-pássaro de asas imensas atrás dos
+# braços (tudo de 0,35 de profundidade para trás vai com o peito), a faixa do
+# manto na frente.
+INFANTRY["ts_lord_of_change_t"] = _kit("ts_lord_of_change", "chaos", 3.4, 0.9, tris=10000, split_legs=0, skirt=0.2, widen=False,
+	arm_weights=True,
+	pose={"hand_R": (0.02, 0.15, 0.7), "elbow_R": (0.22, 0.15, 0.71), "hand_L": (0.98, 0.15, 0.7), "elbow_L": (0.78, 0.15, 0.71)},
+	rigid=[((0.0, 0.35, 0.3), (1.0, 1.0, 1.0), "chest")], tear_arms=True)
 INFANTRY["sm_techmarine_t"] = _kit("sm_techmarine", "marines", 1.5, 0.8, tris=7000, rigid=[((0.0, 0.0, 0.8), (1.0, 1.0, 1.0), "chest")])
 # Adeptus Mechanicus (scifi_robed_figure.glb): Skitarii (armadura magra,
 # antena acima do capuz), Enginseer (manto, braço servo nas costas: o

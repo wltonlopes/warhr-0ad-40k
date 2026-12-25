@@ -30,7 +30,7 @@
     <Civ>dark_eldar</Civ>
     <GenericName>Arena do Culto das Bruxas</GenericName>
     <SpecificName>Eldar Sombrios</SpecificName>
-    <Tooltip>Arena do Culto das Bruxas (Nível 2): o sangue das arenas alimenta a Cabala. Exigida pelo Nível 3; libera a Chuva de Estilhaços.</Tooltip>
+    <Tooltip>Arena do Culto das Bruxas (Nível 2): o sangue das arenas alimenta a Cabala. Exigida pelo Nível 3; libera a Chuva de Estilhaços; no Nível 3, chama Drazhar, o Mestre das Lâminas (relíquia).</Tooltip>
     <Icon>structures/dark_eldar/dark_eldar_wych_arena.png</Icon>
     <Classes datatype="tokens">DowTierBuilding DowSummoned DowArsenal</Classes>
     <Requirements>
@@ -40,7 +40,11 @@
   <Researcher>
     <Technologies datatype="tokens" replace=""/>
   </Researcher>
-  <Trainer disable=""/>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/dark_eldar/drazhar
+    </Entities>
+  </Trainer>
   <Population>
     <Bonus>20</Bonus>
   </Population>

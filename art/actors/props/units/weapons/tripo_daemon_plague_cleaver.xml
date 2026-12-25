@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Espada da Peste (Príncipe Demônio de Nurgle): arma do usuário (Tripo3D, refs/fps/fantasy_weapons.glb), tools/fps/rig/tripo_weapons.py.
+     Lâmina para +Z, origem no punho. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/tripo/daemon_plague_cleaver.dae</mesh>
+			<textures>
+				<texture file="props/tripo/fantasy_weapons.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

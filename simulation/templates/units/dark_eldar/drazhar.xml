@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Drazhar: Herói supremo: o Mestre das Lâminas, o maior dos Íncubos. Rápido e letal, corta esquadras e heróis com as duas demiklaives. Uma relíquia por vez. -->
+<Entity parent="template_unit_champion_infantry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Lâminas demiklaive</AttackName>
+      <Damage>
+        <Hack>120</Hack>
+        <Pierce>30</Pierce>
+      </Damage>
+      <MaxRange>5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>700</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>3</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Hack>40</Hack>
+        </Damage>
+      </Splash>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Population>10</Population>
+    <BuildTime>80</BuildTime>
+    <Resources replace="">
+      <requisition>850</requisition>
+      <energy>600</energy>
+    </Resources>
+  </Cost>
+  <TrainingRestrictions>
+    <Category>Relic</Category>
+  </TrainingRestrictions>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>5200</Max>
+    <RegenRate>3.0</RegenRate>
+  </Health>
+  <Identity>
+    <Civ>dark_eldar</Civ>
+    <GenericName>Drazhar</GenericName>
+    <SpecificName>Eldar Sombrios</SpecificName>
+    <Phenotype datatype="tokens">male female</Phenotype>
+    <Tooltip>Herói supremo: o Mestre das Lâminas, o maior dos Íncubos. Rápido e letal, corta esquadras e heróis com as duas demiklaives. Uma relíquia por vez.</Tooltip>
+    <Icon>units/dark_eldar/de_drazhar_t.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>20</Hack>
+        <Pierce>22</Pierce>
+        <Crush>10</Crush>
+        <Fire>10</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/dark_eldar_{phenotype}/select.xml</select>
+      <order_walk>voice/w40k/dark_eldar_{phenotype}/walk.xml</order_walk>
+      <order_garrison>voice/w40k/dark_eldar_{phenotype}/walk.xml</order_garrison>
+      <order_attack>voice/w40k/dark_eldar_{phenotype}/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/dark_eldar_{phenotype}/attack.xml</order_attack_move>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>14.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <Veterancy/>
+  <VisualActor>
+    <Actor>units/dark_eldar/drazhar.xml</Actor>
+  </VisualActor>
+</Entity>

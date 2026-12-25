@@ -30,7 +30,7 @@
     <Civ>mechanicus</Civ>
     <GenericName>Gerador de Escudo de Vácuo</GenericName>
     <SpecificName>Adeptus Mechanicus</SpecificName>
-    <Tooltip>Gerador de Escudo de Vácuo (Nível 2): a fortaleza da forja, com defesas próprias e lugar para dez guarnições. No Nível 3, monta a relíquia: o Tanque-Catedral.</Tooltip>
+    <Tooltip>Gerador de Escudo de Vácuo (Nível 2): a fortaleza da forja, com defesas próprias e lugar para dez guarnições. No Nível 3, monta a relíquia: o Tanque-Catedral ou o Ordinatus.</Tooltip>
     <Icon>structures/mechanicus/mechanicus_void_shield_generator.png</Icon>
     <Classes datatype="tokens">DowFortress</Classes>
     <Requirements>
@@ -86,6 +86,7 @@
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/mechanicus/cathedral_tank
+      units/mechanicus/ordinatus
     </Entities>
   </Trainer>
   <Population>

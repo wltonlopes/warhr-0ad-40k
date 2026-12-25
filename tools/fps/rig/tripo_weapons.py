@@ -128,7 +128,25 @@ WEAPONS_STEAM = {
 	"mechanicus_radium_pistol": ([2], "gun", 1.7, 0.3, "Pistola de rádio (Mechanicus)"),
 	"mechanicus_volkite_pistol": ([4], "gun", 1.8, 0.3, "Pistola volkite (Dominus)"),
 }
+# Armas das super unidades de 2026-12-25 (fantasy_weapons.glb e
+# weapon_collection.glb, grupos de sheet_clusters.py no eixo z): o cutelo da
+# peste do Príncipe de Nurgle, a lâmina e o chicote da Princesa de Slaanesh, o
+# cajado da mutação do Lord of Change e as duas lâminas de Drazhar.
+WEAPONS_FANTASY = {
+	"daemon_plague_cleaver": ([5], "blade", 7.5, 0.1, "Espada da Peste (Príncipe Demônio de Nurgle)"),
+	"daemon_ecstasy_blade": ([3], "blade", 5.5, 0.12, "Lâmina do Êxtase (Princesa Demônio de Slaanesh)"),
+	"daemon_whip": ([2], "blade", 6.0, 0.08, "Chicote da Submissão (Princesa Demônio de Slaanesh)"),
+	"daemon_tzeentch_staff": ([1], "blade", 10.0, 0.35, "Cajado da Mutação (Lord of Change), em pé como a espada"),
+}
+WEAPONS_SUPER = {
+	"drazhar_blade_r": ([3], "blade", 3.4, 0.12, "Lâmina de Drazhar (direita)"),
+	"drazhar_blade_l": ([2], "blade", 3.4, 0.12, "Lâmina de Drazhar (esquerda)"),
+}
 SHEETS = {
+	"fantasy": dict(weapons=WEAPONS_FANTASY, clusters=os.path.join(os.path.dirname(CLUSTERS), "fantasy_clusters.json"),
+		texture="fantasy_weapons", zip="fantasy_weapons.glb"),
+	"super": dict(weapons=WEAPONS_SUPER, clusters=os.path.join(os.path.dirname(CLUSTERS), "super_clusters.json"),
+		texture="super_weapons", zip="weapon_collection.glb"),
 	"armas": dict(weapons=WEAPONS, clusters=CLUSTERS, texture="armas", zip="armas.zip"),
 	"sororitas": dict(weapons=WEAPONS_SOR, clusters=os.path.join(os.path.dirname(CLUSTERS), "sororitas_clusters.json"),
 		texture="sororitas_weapons", zip="sororita_weapons.glb"),

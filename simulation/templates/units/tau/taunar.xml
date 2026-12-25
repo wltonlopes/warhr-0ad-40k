@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Ta'unar Supremacy: O maior traje de batalha dos T'au, do tamanho de um titã: canhões de íons nos braços e as casamatas de mísseis arrasam exércitos de longe. Uma relíquia por vez. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Canhões de íons pesados e mísseis</AttackName>
+      <Damage>
+        <Pierce>90</Pierce>
+        <Fire>40</Fire>
+      </Damage>
+      <MaxRange>120</MaxRange>
+      <MinRange>8</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>2600</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/pulse_bolt_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/pulse_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>360</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>7</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Pierce>40</Pierce>
+          <Fire>20</Fire>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>12</Population>
+    <BuildTime>100</BuildTime>
+    <Resources replace="">
+      <requisition>1000</requisition>
+      <energy>750</energy>
+    </Resources>
+  </Cost>
+  <TrainingRestrictions>
+    <Category>Relic</Category>
+  </TrainingRestrictions>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>9000</Max>
+  </Health>
+  <Identity>
+    <Civ>tau</Civ>
+    <GenericName>Ta'unar Supremacy</GenericName>
+    <SpecificName>Império Tau</SpecificName>
+    <Phenotype datatype="tokens">male female</Phenotype>
+    <Tooltip>O maior traje de batalha dos T'au, do tamanho de um titã: canhões de íons nos braços e as casamatas de mísseis arrasam exércitos de longe. Uma relíquia por vez.</Tooltip>
+    <Icon>units/tau/tau_taunar.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>26</Hack>
+        <Pierce>28</Pierce>
+        <Crush>12</Crush>
+        <Fire>12</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/tau_{phenotype}/select.xml</select>
+      <order_walk>voice/w40k/tau_{phenotype}/walk.xml</order_walk>
+      <order_garrison>voice/w40k/tau_{phenotype}/walk.xml</order_garrison>
+      <order_attack>voice/w40k/tau_{phenotype}/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/tau_{phenotype}/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/railgun.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>5.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>150</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="12.0" depth="7.0"/>
+    <Height>16.0</Height>
+  </Footprint>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <Decay>
+    <SinkingAnim>false</SinkingAnim>
+    <DelayTime>1.5</DelayTime>
+    <SinkRate>0.4</SinkRate>
+    <SinkAccel>1.2</SinkAccel>
+  </Decay>
+  <VisualActor>
+    <Actor>units/tau/taunar.xml</Actor>
+  </VisualActor>
+</Entity>

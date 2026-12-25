@@ -30,7 +30,7 @@
     <Civ>chaos_word_bearers</Civ>
     <GenericName>Fosso dos Demônios</GenericName>
     <SpecificName>Word Bearers</SpecificName>
-    <Tooltip>Fosso dos Demônios (Nível 3): um portal para a Disformidade. Invoca o Devorador de Sangue.</Tooltip>
+    <Tooltip>Fosso dos Demônios (Nível 3): um portal para a Disformidade. Invoca o Devorador de Sangue, a Princesa-Demônio de Slaanesh, o Príncipe-Demônio de Nurgle ou o Senhor da Mudança.</Tooltip>
     <Icon>structures/chaos/chaos_daemon_pit_portal.png</Icon>
     <Classes datatype="tokens">DowSummoned DowFortress</Classes>
     <Requirements>
@@ -86,6 +86,9 @@
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/chaos_word_bearers/bloodthirster
+      units/chaos_word_bearers/daemon_princess
+      units/chaos_word_bearers/nurgle_prince
+      units/chaos_word_bearers/lord_of_change
     </Entities>
   </Trainer>
   <Population>

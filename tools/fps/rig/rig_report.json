@@ -399,6 +399,22 @@
 		"tris": 5000,
 		"tris_original": 5000
 	},
+	"de_drazhar_t": {
+		"max": [
+			2.979,
+			0.908,
+			6.043
+		],
+		"mesh": "skeletal/dark_eldar/de_drazhar_t.dae",
+		"min": [
+			-2.979,
+			-0.707,
+			0.0
+		],
+		"texture": "skeletal/dark_eldar/de_drazhar_t.png",
+		"tris": 9000,
+		"tris_original": 50000
+	},
 	"de_mandrake_t": {
 		"max": [
 			2.23,
@@ -447,6 +463,22 @@
 		"tris": 5000,
 		"tris_original": 49928
 	},
+	"dg_daemon_prince_t": {
+		"max": [
+			8.809,
+			3.872,
+			13.749
+		],
+		"mesh": "skeletal/chaos/dg_daemon_prince_t.dae",
+		"min": [
+			-8.809,
+			-2.73,
+			0.0
+		],
+		"texture": "skeletal/chaos/dg_daemon_prince_t.png",
+		"tris": 9953,
+		"tris_original": 49980
+	},
 	"dg_deathshroud_t": {
 		"max": [
 			5.101,
@@ -494,6 +526,22 @@
 		"texture": "skeletal/chaos/dg_plague_marine_t.png",
 		"tris": 4997,
 		"tris_original": 13394
+	},
+	"ec_daemon_princess_t": {
+		"max": [
+			6.48,
+			1.898,
+			11.639
+		],
+		"mesh": "skeletal/chaos/ec_daemon_princess_t.dae",
+		"min": [
+			-6.48,
+			-1.262,
+			0.0
+		],
+		"texture": "skeletal/chaos/ec_daemon_princess_t.png",
+		"tris": 9000,
+		"tris_original": 49996
 	},
 	"ec_daemonette_t": {
 		"max": [
@@ -1518,6 +1566,22 @@
 		"texture": "skeletal/chaos/ts_infernal_master_t.png",
 		"tris": 5000,
 		"tris_original": 18168
+	},
+	"ts_lord_of_change_t": {
+		"max": [
+			9.192,
+			2.263,
+			14.543
+		],
+		"mesh": "skeletal/chaos/ts_lord_of_change_t.dae",
+		"min": [
+			-9.192,
+			-2.828,
+			0.0
+		],
+		"texture": "skeletal/chaos/ts_lord_of_change_t.png",
+		"tris": 9885,
+		"tris_original": 50000
 	},
 	"ts_rubric_t": {
 		"max": [

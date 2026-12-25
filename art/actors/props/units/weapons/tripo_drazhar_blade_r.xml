@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lâmina de Drazhar (direita): arma do usuário (Tripo3D, refs/fps/weapon_collection.glb), tools/fps/rig/tripo_weapons.py.
+     Lâmina para +Z, origem no punho. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/tripo/drazhar_blade_r.dae</mesh>
+			<textures>
+				<texture file="props/tripo/super_weapons.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

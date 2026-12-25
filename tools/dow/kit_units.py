@@ -32,6 +32,7 @@ pelo actor de origem art/actors/units/tripo/marines/techmarine.xml.
 Lido por tools/dow/factions.py (setup/apply, depois das facções derivadas: a
 Vraks e as Sororitas não herdam os Ratlings) e tools/dow/gen_dow.py (assets).
 """
+import copy
 import legion_units as LU
 
 H = None
@@ -85,11 +86,36 @@ ACTOR_TEXT = {
 		tex="skeletal/w40k/eldar_guardian"),
 	"units/orks/deff_dread.xml": LU._creature("ork_deff_dread", "Deff Dread: o andador de sucata dos Orks", walk_speed=8, run_speed=11,
 		melee=True, shoot="shoot", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/orks/"),
+	# Super unidades de 2026-12-25 (relíquias: uma por vez, Nível 3).
+	"units/dark_eldar/drazhar.xml": LU._biped("de_drazhar_t", "blade_1h", [("tripo_drazhar_blade_r", "weapon_R"), ("tripo_drazhar_blade_l", "weapon_L")],
+		"Drazhar, Mestre das Lâminas: as duas lâminas demiklaive", skel="skeletal/dark_eldar/"),
+	"units/chaos/daemon_princess.xml": LU._biped("ec_daemon_princess_t", "blade_1h", [("tripo_daemon_ecstasy_blade", "weapon_R"),
+		("tripo_daemon_whip", "weapon_L")], "Princesa-Demônio de Slaanesh: lâmina do êxtase e chicote", skel="skeletal/chaos/"),
+	"units/chaos/nurgle_prince.xml": LU._biped("dg_daemon_prince_t", "axe_1h", [("tripo_daemon_plague_cleaver", "weapon_R")],
+		"Príncipe-Demônio de Nurgle: o cutelo da peste", skel="skeletal/chaos/"),
+	"units/chaos/lord_of_change.xml": LU._biped("ts_lord_of_change_t", "psyker", [("tripo_daemon_tzeentch_staff", "weapon_R")],
+		"Senhor da Mudança: o cajado de Tzeentch", skel="skeletal/chaos/"),
+	"units/sororitas/paragon.xml": LU._creature("sor_paragon", "Paragon Warsuit: o traje de guerra da Ordem", walk_speed=6, run_speed=8,
+		melee=True, shoot="shoot", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/sororitas/").replace(
+		'file="creature/sor_paragon/attack.dae" name="attack_melee"', 'file="creature/sor_paragon/melee.dae" name="attack_melee"'),
+	"units/tau/taunar.xml": LU._creature("tau_taunar", "Ta'unar Supremacy: o traje supremo dos T'au", walk_speed=5, run_speed=7,
+		melee=False, shoot="shoot", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/tau/"),
+	"units/necron/seraptek.xml": LU._creature("nc_seraptek", "Seraptek Heavy Construct: a aranha de guerra dos Necrons", walk_speed=6, run_speed=8,
+		melee=True, shoot="shoot", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/necron/").replace(
+		'file="creature/nc_seraptek/attack.dae" name="attack_melee"', 'file="creature/nc_seraptek/melee.dae" name="attack_melee"'),
+	"units/tyranids/hierophant.xml": LU._creature("ty_hierophant", "Hierofante: o bio-titã Tyranid", walk_speed=5, run_speed=7,
+		melee=True, shoot="shoot", death_fx="particle/destruction_dust_small.xml", skel="skeletal/tyranids/").replace(
+		'file="creature/ty_hierophant/attack.dae" name="attack_melee"', 'file="creature/ty_hierophant/melee.dae" name="attack_melee"'),
+	"units/mechanicus/ordinatus.xml": LU._creature("am_ordinatus", "Ordinatus: o canhão sagrado da forja", walk_speed=4, run_speed=6,
+		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/mechanicus/"),
 }
 FOOTPRINT = {"tau:riptide": (8.0, 6.5, 10.0), "tau:tiger_shark": (12.0, 10.0, 14.0),
 	"orks:stompa": (11.0, 9.0, 13.0), "imperial:baneblade": (10.0, 15.0, 6.5), "necron:doomsday_ark": (7.0, 17.0, 9.0),
 	"necron:annihilation_barge": (8.0, 9.0, 6.0), "marines:bike": (2.5, 8.0, 3.5), "eldar:jetbike": (2.5, 7.0, 3.5),
-	"orks:deff_dread": (6.0, 4.0, 7.5)}
+	"orks:deff_dread": (6.0, 4.0, 7.5),
+	"daemon_princess": (5.0, 4.0, 11.6), "nurgle_prince": (7.0, 6.0, 13.7), "lord_of_change": (8.0, 5.0, 14.5),
+	"sororitas:paragon": (7.0, 4.0, 8.5), "tau:taunar": (12.0, 7.0, 16.0), "necron:seraptek": (11.0, 9.0, 12.0),
+	"tyranids:hierophant": (18.0, 17.0, 18.0), "mechanicus:ordinatus": (10.0, 15.0, 11.0)}
 
 # Feras: (malha, nome, nome científico, postura, vida, armadura (Hack, Pierce,
 # Crush), velocidade, ataque, xp, nota do actor, vida -> barra)
@@ -253,6 +279,89 @@ def apply(FACTIONS):
 	orks["tooltips"]["stable"] = orks["tooltips"]["stable"].replace("veículos dos Orks;", "veículos dos Orks; no Nível 2, o Deff Dread;")
 	tau["tooltips"]["stable"] = tau["tooltips"]["stable"].replace("o Hammerhead e o Drone Harbinger (Nível 3)",
 		"o Hammerhead, o Drone Harbinger, o Riptide XV104 e o Tiger Shark (Nível 3)")
+	super_units(FACTIONS)
+
+
+def _tip(f, building, text, sep="; "):
+	f["tooltips"][building] = f["tooltips"].get(building, "").rstrip(".") + (sep if f["tooltips"].get(building) else "") + text
+
+
+def super_units(FACTIONS):
+	"""Super unidades de 2026-12-25 (GLBs do usuário): relíquias, uma por vez
+	(categoria Relic, ao lado das que a facção já tem), no Nível 3."""
+	U, R, M, V = H.U, H.R, H.M, H.V
+	HUGE = (26, 28, 12)
+	de = FACTIONS["dark_eldar"]
+	de["units"]["drazhar"] = U("Drazhar", "units/dark_eldar/drazhar.xml", "units/dark_eldar/de_drazhar_t.png", 5200, (20, 22, 10), 14.0, None,
+		M("Lâminas demiklaive", 700, rng=5, splash=(3, {"Hack": 40}), vs=H.AT, Hack=120, Pierce=30), kind="infantry", regen=3.0,
+		desc="Herói supremo: o Mestre das Lâminas, o maior dos Íncubos. Rápido e letal, corta esquadras e heróis com as duas demiklaives. Uma relíquia por vez.")
+	de["relic"]["drazhar"] = V("drazhar", (850, 600), at="arsenal", tier=3, pop=10, time=80)
+	_tip(de, "arsenal", "no Nível 3, chama Drazhar, o Mestre das Lâminas (relíquia).")
+	# Demônios maiores do Caos: a Legião Negra e os Portadores da Palavra
+	# invocam os três; cada Legião o do seu deus (o Devorador de Sangue fica).
+	daemons = dict(
+		daemon_princess=(U("Princesa-Demônio de Slaanesh", "units/chaos/daemon_princess.xml", "units/chaos/ec_daemon_princess_t.png", 5600,
+			(20, 22, 10), 13.0, None, M("Lâmina do êxtase e chicote", 800, rng=7, splash=(4, {"Hack": 30}), vs=H.AT, Hack=95, Pierce=35),
+			kind="walker", regen=2.0, desc="Demônio maior de Slaanesh: veloz e graciosa, a lâmina do êxtase e o chicote alcançam longe. Uma relíquia por vez."),
+			V("daemon_princess", (900, 650), at="fortress", tier=3, pop=12, time=90)),
+		nurgle_prince=(U("Príncipe-Demônio de Nurgle", "units/chaos/nurgle_prince.xml", "units/chaos/dg_daemon_prince_t.png", 8000, (26, 26, 12),
+			8.0, None, M("Cutelo da peste", 1600, rng=7, splash=(6, {"Hack": 40, "Poison": 20}), vs=H.AT, Hack=110, Poison=50), kind="walker",
+			regen=6.0, desc="Demônio maior de Nurgle: lento e quase indestrutível, regenera as feridas e o cutelo espalha a peste em volta. Uma relíquia por vez."),
+			V("nurgle_prince", (900, 650), at="fortress", tier=3, pop=12, time=90)),
+		lord_of_change=(U("Senhor da Mudança", "units/chaos/lord_of_change.xml", "units/chaos/ts_lord_of_change_t.png", 5000, (18, 20, 14), 11.0,
+			R("Fogo da Mudança", 70, 2200, ammo="dragon", snd="flame", splash=(7, {"Fire": 45}), vs=("Structure", 1.5), Fire=110, Crush=30),
+			M("Cajado de Tzeentch", 1500, rng=7, Crush=70, Fire=30), kind="walker", regen=2.0,
+			desc="Demônio maior de Tzeentch: o feiticeiro alado lança o fogo da mudança de longe e queima esquadras inteiras. Uma relíquia por vez."),
+			V("lord_of_change", (950, 700), at="fortress", tier=3, pop=12, time=90)))
+	who = dict(chaos=("daemon_princess", "nurgle_prince", "lord_of_change"), chaos_word_bearers=("daemon_princess", "nurgle_prince", "lord_of_change"),
+		chaos_emperors_children=("daemon_princess",), chaos_death_guard=("nurgle_prince",), chaos_thousand_sons=("lord_of_change",))
+	names = dict(daemon_princess="a Princesa-Demônio de Slaanesh", nurgle_prince="o Príncipe-Demônio de Nurgle", lord_of_change="o Senhor da Mudança")
+	for civ, keys in who.items():
+		f = FACTIONS.get(civ)
+		if not f:
+			continue
+		for k in keys:
+			u, v = daemons[k]
+			f["units"][k] = copy.deepcopy(u)
+			f["relic"][k] = dict(v)
+		f["tooltips"]["fortress"] = f["tooltips"].get("fortress", "").rstrip(".") + (", " if len(keys) > 1 else " ou ") + \
+			(", ".join(names[k] for k in keys[:-1]) + " ou " + names[keys[-1]] if len(keys) > 1 else names[keys[0]]) + "."
+	sor = FACTIONS["sororitas"]
+	sor["units"]["paragon"] = U("Paragon Warsuit", "units/sororitas/paragon.xml", "units/sororitas/sor_paragon.png", 7500, HUGE, 7.0,
+		R("Multi-meltas e bólter pesado", 70, 900, ammo="las_heavy", snd="multilaser", splash=(3, {"Fire": 20}), vs=H.AT, Fire=60, Pierce=30),
+		M("Lâmina sagrada", 1500, rng=6, vs=H.AT, Hack=90, Crush=40), kind="walker",
+		desc="O traje de guerra dos campeões da Ordem: blindagem de Cavaleiro, multi-meltas nos dois braços que derretem tanques e a lâmina sagrada. Uma relíquia por vez.")
+	sor["relic"]["paragon"] = V("paragon", (900, 650), at="fortress", tier=3, pop=12, time=90)
+	_tip(sor, "fortress", "ou o Paragon Warsuit.", " ")
+	tau = FACTIONS["tau"]
+	tau["units"]["taunar"] = U("Ta'unar Supremacy", "units/tau/taunar.xml", "units/tau/tau_taunar.png", 9000, HUGE, 5.5,
+		R("Canhões de íons pesados e mísseis", 120, 2600, ammo="pulse_heavy", snd="rail", splash=(7, {"Pierce": 40, "Fire": 20}), vs=H.AT,
+			minr=8, Pierce=90, Fire=40), kind="walker", vision=130,
+		desc="O maior traje de batalha dos T'au, do tamanho de um titã: canhões de íons nos braços e as casamatas de mísseis arrasam exércitos de longe. Uma relíquia por vez.")
+	tau["relic"]["taunar"] = V("taunar", (1000, 750), at="fortress", tier=3, pop=12, time=100)
+	_tip(tau, "fortress", "ou o Ta'unar Supremacy.", " ")
+	nc = FACTIONS["necron"]
+	nc["units"]["seraptek"] = U("Seraptek Heavy Construct", "units/necron/seraptek.xml", "units/necron/nc_seraptek.png", 8500, HUGE, 6.5,
+		R("Lança de singularidade", 100, 2400, ammo="gauss_heavy", snd="gauss", splash=(6, {"Fire": 40}), vs=H.AT, Pierce=70, Fire=70),
+		M("Lâminas dos arcos", 1600, rng=8, splash=(5, {"Hack": 40}), Hack=90, Crush=50), kind="walker", regen=3.0,
+		desc="O constructo de guerra dos C'tan: anda sobre quatro patas, a lança de singularidade abre blindados e os arcos cortam o que chegar perto. Uma relíquia por vez.")
+	nc["relic"]["seraptek"] = V("seraptek", (1000, 800), at="fortress", tier=3, pop=12, time=100)
+	nc["tooltips"]["fortress"] = nc["tooltips"]["fortress"].replace(", ou a Doomsday Ark", ", a Doomsday Ark")
+	_tip(nc, "fortress", "ou o Seraptek Heavy Construct, a aranha de guerra.", ", ")
+	ty = FACTIONS["tyranids"]
+	ty["units"]["hierophant"] = U("Hierofante", "units/tyranids/hierophant.xml", "units/tyranids/ty_hierophant.png", 11000, (24, 24, 12), 6.0,
+		R("Bio-canhões", 90, 2000, ammo="dragon", snd="splinter", splash=(6, {"Pierce": 35, "Poison": 20}), vs=H.AT, Pierce=70, Poison=40),
+		M("Patas de foice", 1800, rng=9, splash=(7, {"Hack": 50}), vs=("Vehicle Structure", 2.0), Hack=120, Crush=60), kind="walker", regen=8.0,
+		desc="Bio-titã da Frota-Colmeia: as patas de foice esmagam tanques e muralhas e os bio-canhões cospem ácido nas esquadras. Regenera. Uma relíquia por vez.")
+	ty["relic"]["hierophant"] = V("hierophant", (1000, 800), at="fortress", tier=3, pop=12, time=100)
+	_tip(ty, "fortress", "e o bio-titã Hierofante.", " ")
+	mc = FACTIONS["mechanicus"]
+	mc["units"]["ordinatus"] = U("Ordinatus", "units/mechanicus/ordinatus.xml", "units/mechanicus/am_ordinatus.png", 9000, (30, 30, 14), 4.5,
+		R("Canhão Ordinatus", 140, 5000, ammo="cannon", snd="cannon", splash=(10, {"Crush": 80}), vs=H.AT, minr=14, Pierce=80, Crush=180),
+		kind="vehicle", vision=140,
+		desc="A arma sagrada da forja: o canhão gigante sobre esteiras atira mais longe do que qualquer outra coisa no campo e arrasa bases e superpesados. Lento. Uma relíquia por vez.")
+	mc["relic"]["ordinatus"] = V("ordinatus", (1000, 750), at="fortress", tier=3, pop=12, time=100)
+	_tip(mc, "fortress", "ou o Ordinatus.", " ")
 
 
 def assets(write):

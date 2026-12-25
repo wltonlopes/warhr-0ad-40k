@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tau_taunar). -->
+<skeletons>
+  <standard_skeleton title="tau_taunar" id="tau_taunar">
+    <bone name="tau_taunar_root">
+      <bone name="tau_taunar_body">
+        <bone name="tau_taunar_arm_R">
+          <bone name="tau_taunar_hand_R">
+          </bone>
+        </bone>
+        <bone name="tau_taunar_arm_L">
+          <bone name="tau_taunar_hand_L">
+          </bone>
+        </bone>
+        <bone name="tau_taunar_thigh_R">
+          <bone name="tau_taunar_shin_R">
+            <bone name="tau_taunar_foot_R">
+            </bone>
+          </bone>
+        </bone>
+        <bone name="tau_taunar_thigh_L">
+          <bone name="tau_taunar_shin_L">
+            <bone name="tau_taunar_foot_L">
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tau_taunar" target="tau_taunar">
+    <identifier>
+      <root>tau_taunar_root</root>
+    </identifier>
+    <bone name="tau_taunar_root">
+      <target>tau_taunar_root</target>
+      <bone name="tau_taunar_body">
+        <target>tau_taunar_body</target>
+        <bone name="tau_taunar_arm_R">
+          <target>tau_taunar_arm_R</target>
+          <bone name="tau_taunar_hand_R">
+            <target>tau_taunar_hand_R</target>
+          </bone>
+        </bone>
+        <bone name="tau_taunar_arm_L">
+          <target>tau_taunar_arm_L</target>
+          <bone name="tau_taunar_hand_L">
+            <target>tau_taunar_hand_L</target>
+          </bone>
+        </bone>
+        <bone name="tau_taunar_thigh_R">
+          <target>tau_taunar_thigh_R</target>
+          <bone name="tau_taunar_shin_R">
+            <target>tau_taunar_shin_R</target>
+            <bone name="tau_taunar_foot_R">
+              <target>tau_taunar_foot_R</target>
+            </bone>
+          </bone>
+        </bone>
+        <bone name="tau_taunar_thigh_L">
+          <target>tau_taunar_thigh_L</target>
+          <bone name="tau_taunar_shin_L">
+            <target>tau_taunar_shin_L</target>
+            <bone name="tau_taunar_foot_L">
+              <target>tau_taunar_foot_L</target>
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

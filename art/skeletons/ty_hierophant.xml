@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (ty_hierophant). -->
+<skeletons>
+  <standard_skeleton title="ty_hierophant" id="ty_hierophant">
+    <bone name="ty_hierophant_root">
+      <bone name="ty_hierophant_body">
+        <bone name="ty_hierophant_cannon_R">
+        </bone>
+        <bone name="ty_hierophant_cannon_L">
+        </bone>
+        <bone name="ty_hierophant_leg_FR">
+        </bone>
+        <bone name="ty_hierophant_leg_BR">
+        </bone>
+        <bone name="ty_hierophant_leg_FL">
+        </bone>
+        <bone name="ty_hierophant_leg_BL">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="ty_hierophant" target="ty_hierophant">
+    <identifier>
+      <root>ty_hierophant_root</root>
+    </identifier>
+    <bone name="ty_hierophant_root">
+      <target>ty_hierophant_root</target>
+      <bone name="ty_hierophant_body">
+        <target>ty_hierophant_body</target>
+        <bone name="ty_hierophant_cannon_R">
+          <target>ty_hierophant_cannon_R</target>
+        </bone>
+        <bone name="ty_hierophant_cannon_L">
+          <target>ty_hierophant_cannon_L</target>
+        </bone>
+        <bone name="ty_hierophant_leg_FR">
+          <target>ty_hierophant_leg_FR</target>
+        </bone>
+        <bone name="ty_hierophant_leg_BR">
+          <target>ty_hierophant_leg_BR</target>
+        </bone>
+        <bone name="ty_hierophant_leg_FL">
+          <target>ty_hierophant_leg_FL</target>
+        </bone>
+        <bone name="ty_hierophant_leg_BL">
+          <target>ty_hierophant_leg_BL</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

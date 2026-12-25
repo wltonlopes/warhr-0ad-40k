@@ -30,7 +30,7 @@
     <Civ>chaos_thousand_sons</Civ>
     <GenericName>Fosso dos Demônios</GenericName>
     <SpecificName>Thousand Sons</SpecificName>
-    <Tooltip>Fosso dos Demônios (Nível 3): um portal para a Disformidade. Invoca o Devorador de Sangue.</Tooltip>
+    <Tooltip>Fosso dos Demônios (Nível 3): um portal para a Disformidade. Invoca o Devorador de Sangue ou o Senhor da Mudança.</Tooltip>
     <Icon>structures/chaos/chaos_daemon_pit_portal.png</Icon>
     <Classes datatype="tokens">DowSummoned DowFortress</Classes>
     <Requirements>
@@ -86,6 +86,7 @@
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/chaos_thousand_sons/bloodthirster
+      units/chaos_thousand_sons/lord_of_change
     </Entities>
   </Trainer>
   <Population>

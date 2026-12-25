@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (am_ordinatus). -->
+<skeletons>
+  <standard_skeleton title="am_ordinatus" id="am_ordinatus">
+    <bone name="am_ordinatus_root">
+      <bone name="am_ordinatus_body">
+        <bone name="am_ordinatus_cannon">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="am_ordinatus" target="am_ordinatus">
+    <identifier>
+      <root>am_ordinatus_root</root>
+    </identifier>
+    <bone name="am_ordinatus_root">
+      <target>am_ordinatus_root</target>
+      <bone name="am_ordinatus_body">
+        <target>am_ordinatus_body</target>
+        <bone name="am_ordinatus_cannon">
+          <target>am_ordinatus_cannon</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

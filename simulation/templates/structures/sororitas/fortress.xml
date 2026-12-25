@@ -30,7 +30,7 @@
     <Civ>sororitas</Civ>
     <GenericName>Santuário da Santa Viva</GenericName>
     <SpecificName>Adepta Sororitas</SpecificName>
-    <Tooltip>Santuário da Santa Viva (Nível 2): no Nível 3, chama a Santa Viva.</Tooltip>
+    <Tooltip>Santuário da Santa Viva (Nível 2): no Nível 3, chama a Santa Viva ou o Paragon Warsuit.</Tooltip>
     <Icon>structures/sororitas/sororitas_living_saint_shrine.png</Icon>
     <Classes datatype="tokens">DowFortress</Classes>
     <Requirements>
@@ -86,6 +86,7 @@
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/sororitas/living_saint
+      units/sororitas/paragon
     </Entities>
   </Trainer>
   <Population>

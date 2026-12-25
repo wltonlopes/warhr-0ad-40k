@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (nc_seraptek). -->
+<skeletons>
+  <standard_skeleton title="nc_seraptek" id="nc_seraptek">
+    <bone name="nc_seraptek_root">
+      <bone name="nc_seraptek_body">
+        <bone name="nc_seraptek_arm_R">
+        </bone>
+        <bone name="nc_seraptek_arm_L">
+        </bone>
+        <bone name="nc_seraptek_leg_FR">
+        </bone>
+        <bone name="nc_seraptek_leg_BR">
+        </bone>
+        <bone name="nc_seraptek_leg_FL">
+        </bone>
+        <bone name="nc_seraptek_leg_BL">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="nc_seraptek" target="nc_seraptek">
+    <identifier>
+      <root>nc_seraptek_root</root>
+    </identifier>
+    <bone name="nc_seraptek_root">
+      <target>nc_seraptek_root</target>
+      <bone name="nc_seraptek_body">
+        <target>nc_seraptek_body</target>
+        <bone name="nc_seraptek_arm_R">
+          <target>nc_seraptek_arm_R</target>
+        </bone>
+        <bone name="nc_seraptek_arm_L">
+          <target>nc_seraptek_arm_L</target>
+        </bone>
+        <bone name="nc_seraptek_leg_FR">
+          <target>nc_seraptek_leg_FR</target>
+        </bone>
+        <bone name="nc_seraptek_leg_BR">
+          <target>nc_seraptek_leg_BR</target>
+        </bone>
+        <bone name="nc_seraptek_leg_FL">
+          <target>nc_seraptek_leg_FL</target>
+        </bone>
+        <bone name="nc_seraptek_leg_BL">
+          <target>nc_seraptek_leg_BL</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

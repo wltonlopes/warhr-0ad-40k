@@ -150,6 +150,23 @@ KITS = {
 	"space_marine_bike.glb": ["sm_bike"],
 	"jetbike eldar.glb": ["el_jetbike"],
 	"ork_deffbread.glb": ["ork_deff_dread"],
+	# Super unidades de 2026-12-25 (uma por vez, Nível 3; fichas na raiz):
+	# Drazhar (Drukhari), os Grandes Demônios do Caos (Princesa de Slaanesh,
+	# Príncipe de Nurgle, Lord of Change), a Paragon Warsuit (Sororitas), o
+	# Ordinatus (Mechanicus), o Ta'unar Supremacy (T'au), o Seraptek Heavy
+	# Construct (Necrons), o Hierophant Bio-Titan (Tirânidas) e as duas
+	# folhas de armas (tools/fps/rig/tripo_weapons.py).
+	"armored_knight.glb": ["de_drazhar"],
+	"demon_queen.glb": ["ec_daemon_princess"],
+	"plague_daemon.glb": ["dg_daemon_prince"],
+	"winged_deity.glb": ["ts_lord_of_change"],
+	"sci-fi_knight.glb": ["sor_paragon"],
+	"imperial_knight.glb": ["am_ordinatus"],
+	"mecha_robot.glb": ["tau_taunar"],
+	"mechanical_drone.glb": ["nc_seraptek"],
+	"mechanical_insectoid.glb": ["ty_hierophant"],
+	"fantasy_weapons.glb": ["sheet_fantasy"],
+	"weapon_collection.glb": ["sheet_super"],
 }
 
 # Textura maior que TEX (os prédios: o atlas 4096 do kit dividido por 4 ou 5 peças).
@@ -173,7 +190,10 @@ TEX_OF = {"becron_structures.glb": 2048, "necron_strutures01.glb": 2048, "seeker
 	"mechanico_lemon_russ.glb": 2048, "hell_stalker.glb": 2048, "cathedral_tank.glb": 2048,
 	"stompa.glb": 2048, "baneblade_01.glb": 2048, "necron_ark_precisa esticar_horizontalmente.glb": 2048, "annulation_barge.glb": 2048,
 	"Enslaver.glb": 2048, "insectoid_Psychneuein.glb": 2048, "grox.glb": 2048, "barking_toad.glb": 2048,
-	"space_marine_bike.glb": 2048, "jetbike eldar.glb": 2048, "ork_deffbread.glb": 2048}
+	"space_marine_bike.glb": 2048, "jetbike eldar.glb": 2048, "ork_deffbread.glb": 2048,
+	"armored_knight.glb": 2048, "demon_queen.glb": 2048, "plague_daemon.glb": 2048, "winged_deity.glb": 2048,
+	"sci-fi_knight.glb": 2048, "imperial_knight.glb": 2048, "mecha_robot.glb": 2048, "mechanical_drone.glb": 2048,
+	"mechanical_insectoid.glb": 2048, "fantasy_weapons.glb": 2048, "weapon_collection.glb": 2048}
 
 COMPONENT = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
 WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}

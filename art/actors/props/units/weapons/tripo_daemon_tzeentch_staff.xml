@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cajado da Mutação (Lord of Change), em pé como a espada: arma do usuário (Tripo3D, refs/fps/fantasy_weapons.glb), tools/fps/rig/tripo_weapons.py.
+     Lâmina para +Z, origem no punho. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/tripo/daemon_tzeentch_staff.dae</mesh>
+			<textures>
+				<texture file="props/tripo/fantasy_weapons.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

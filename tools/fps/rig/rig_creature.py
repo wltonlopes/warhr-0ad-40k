@@ -1895,6 +1895,210 @@ CREATURES["ork_deff_dread"] = dict(_legion_src("ork_deff_dread"), civ="orks", he
 		"death": {"frames": 50, "loop": False, "fn": _dd_death}})
 
 
+# Super unidades de 2026-12-25 (GLBs triverse.ai do usuário). Andadores
+# blindados (Paragon Warsuit das Sororitas, Ta'unar Supremacy dos T'au): como
+# o Deff Dread, peças rígidas (blend 0), pernas por cinemática inversa com o
+# pé de apoio cravado e um baque a cada pisada; os braços giram nos eixos dos
+# ombros, baixados na marcha e virados os dois para a frente, para o inimigo,
+# no tiro (coice ao longo dos canos). P: stride/lift/crouch (m), arm_down
+# (graus que os braços descem em repouso), thud (afundada da pisada, m).
+def _mech_body(H, P, bob=0.0, pitch=0.0, roll=0.0, sway=0.0, back=0.0, yaw=0.0):
+	R = Matrix.Rotation(math.radians(yaw), 4, "Z") @ Matrix.Rotation(math.radians(roll), 4, "Y") @ Matrix.Rotation(math.radians(pitch), 4, "X")
+	return Matrix.Translation(Vector((sway, back, bob + P["crouch"]))) @ _pivot(H["body"], R)
+
+
+def _mech_arms(D, H, body, yaw=(0.0, 0.0), pitch=(0.0, 0.0), kick=(0.0, 0.0)):
+	for side, yw, pt, kk, sg in (("R", yaw[0], pitch[0], kick[0], 1), ("L", yaw[1], pitch[1], kick[1], -1)):
+		R = Matrix.Rotation(math.radians(sg * yw), 4, "Z") @ Matrix.Rotation(math.radians(-sg * pt), 4, "Y")
+		M = body @ _pivot(H["arm_" + side], R)
+		if kk:
+			a = math.radians(yw)
+			M = Matrix.Translation(Vector((sg * kk * math.cos(a), kk * math.sin(a), 0))) @ M
+		D["arm_" + side] = M
+		D["hand_" + side] = M
+
+
+def _mech_anims(P):
+	def planted(body, D):
+		for side in ("R", "L"):
+			_dd_leg(D, side, H_[0], body, H_[0]["foot_" + side].copy(), 0.0)
+		return D
+	H_ = [None]
+	dn = P["arm_down"]
+
+	def walk(t, H, T):
+		H_[0] = H
+		D = {}
+		since = min(t % 0.5, (t - 0.5) % 0.5)
+		thud = _thud(since)
+		s = math.sin(2 * math.pi * t)
+		body = _mech_body(H, P, bob=-P["thud"] * thud, pitch=1.0 * thud, roll=-1.5 * s, sway=-0.06 * P["k"] * s, yaw=1.5 * s)
+		D["body"] = body
+		for side, ph in (("R", 0.0), ("L", 0.5)):
+			u = (t + ph) % 1.0
+			if u < DD_DUTY:
+				y, z, fp = -P["stride"] / 2 + P["stride"] * (u / DD_DUTY), 0.0, 0.0
+			else:
+				w = (u - DD_DUTY) / (1 - DD_DUTY)
+				y = P["stride"] / 2 - P["stride"] * _smooth(w)
+				z = P["lift"] * math.sin(math.pi * w) ** 0.8
+				fp = -8 * math.sin(math.pi * min(1.0, w * 1.15))
+			_dd_leg(D, side, H, body, H["foot_" + side] + Vector((0, y, z)), fp)
+		sw = 5 * s
+		_mech_arms(D, H, body, yaw=(sw + 8, -sw + 8), pitch=(dn + 3 * thud, dn + 3 * thud))
+		return D
+
+	def idle(t, H, T):
+		H_[0] = H
+		w = math.sin(2 * math.pi * t)
+		body = _mech_body(H, P, bob=0.01 * P["k"] * math.sin(2 * math.pi * 5 * t), yaw=1.2 * w)
+		D = planted(body, {"body": body})
+		_mech_arms(D, H, body, yaw=(10 + 6 * math.sin(2 * math.pi * t + 0.6), 10 + 6 * math.sin(2 * math.pi * t + 2.2)), pitch=(dn, dn))
+		return D
+
+	def shoot(t, H, T):
+		H_[0] = H
+		b1, b2 = shape("burst", t, 0), shape("burst", t, 0.12)
+		body = _mech_body(H, P, back=0.04 * P["k"] * max(b1, b2), pitch=-0.6 * max(b1, b2))
+		D = planted(body, {"body": body})
+		_mech_arms(D, H, body, yaw=(P["aim"], P["aim"]), pitch=(-2, -2), kick=(0.1 * P["k"] * b1, 0.1 * P["k"] * b2))
+		return D
+
+	def melee(t, H, T):
+		H_[0] = H
+		r, l = shape("strike", t, 0.0), shape("strike", t, 0.2)
+		body = _mech_body(H, P, yaw=8 * r - 10 * l, pitch=3 * max(r, l), back=-0.15 * P["k"] * max(r, l))
+		D = planted(body, {"body": body})
+		_mech_arms(D, H, body, yaw=(10 + 55 * r, 10 + 55 * l), pitch=(dn - 30 * r, dn - 30 * l))
+		return D
+
+	def death(t, H, T):
+		H_[0] = H
+		k = min(1.0, t * 1.2) ** 1.6
+		body = _mech_body(H, P, bob=-P["fall"] * k, pitch=22 * k, roll=-6 * k, back=-0.2 * P["k"] * k)
+		D = planted(body, {"body": body})
+		_mech_arms(D, H, body, pitch=(dn + 20 * k, dn + 25 * k))
+		return D
+
+	return {"idle": {"frames": 90, "loop": True, "fn": idle}, "walk": {"frames": P["frames"], "loop": True, "fn": walk},
+		"attack": {"frames": 30, "loop": False, "fn": shoot}, "shoot": {"frames": 30, "loop": False, "fn": shoot},
+		"melee": {"frames": 40, "loop": False, "fn": melee}, "death": {"frames": 50, "loop": False, "fn": death}}
+
+
+def _mech(piece, civ, height, sh, arm_x, hip_x, hip, knee, ankle, P, tris=14000):
+	"""Andador de duas pernas: sh = (x, z) do ombro direito; arm_x = fim do
+	braço direito em x (o esquerdo espelhado); hip_x = (x0, x1) da perna
+	direita; hip/knee/ankle = alturas (frações)."""
+	k = height / 7.5
+	P = dict(dict(stride=1.5 * k, lift=0.35 * k, crouch=-0.1 * k, thud=0.12 * k, fall=1.6 * k, k=k, frames=int(48 * k ** 0.5), aim=80), **P)
+	hx = (hip_x[0] + hip_x[1]) / 2
+	legs = [("R", hx, hip_x[0], hip_x[1]), ("L", 1 - hx, 1 - hip_x[1], 1 - hip_x[0])]
+	sx, sz = sh
+	return dict(_legion_src(piece), civ=civ, height=height, move_scale=2.6 * k ** 0.5, blend=0.0, tris=tris, smooth=45, tex_max=2048,
+		faces=True, bake=True,
+		bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, hip), (0.5, 0.5, sz)),
+			("arm_R", "body", (sx, 0.5, sz), (arm_x, 0.5, sz)), ("arm_L", "body", (1 - sx, 0.5, sz), (1 - arm_x, 0.5, sz)),
+			("hand_R", "arm_R", (arm_x, 0.5, sz), (0.0, 0.5, sz)), ("hand_L", "arm_L", (1 - arm_x, 0.5, sz), (1.0, 0.5, sz))]
+			+ sum([[("thigh_" + sd, "body", (x, 0.5, hip), (x, 0.5, knee)), ("shin_" + sd, "thigh_" + sd, (x, 0.5, knee), (x, 0.5, ankle)),
+				("foot_" + sd, "shin_" + sd, (x, 0.5, ankle), (x, 0.2, 0.02))] for sd, x, _, _ in legs], []),
+		# braços: tudo fora dos ombros acima da cintura; pés, canelas e coxas
+		parts=[((0.0, 0.0, hip + 0.08), (sx - 0.03, 1.0, 1.0), "arm_R"), ((1 - sx + 0.03, 0.0, hip + 0.08), (1.0, 1.0, 1.0), "arm_L")]
+			+ sum([[((x0 - 0.03, 0.0, 0.0), (x1 + 0.03, 1.0, ankle), "foot_" + sd), ((x0, 0.0, ankle), (x1, 1.0, knee), "shin_" + sd),
+				((x0, 0.0, knee), (x1, 1.0, hip), "thigh_" + sd)] for sd, _, x0, x1 in legs], []),
+		anims=_mech_anims(P))
+
+
+# Paragon Warsuit: braços abertos em z 0,7 (ombros em x 0,3/0,7), pernas em
+# x 0,28..0,45 e 0,55..0,72; quadril 0,47, joelho 0,25, tornozelo 0,07. O
+# tabardo vermelho entre as pernas fica no corpo.
+CREATURES["sor_paragon"] = _mech("sor_paragon", "sororitas", 8.5, (0.3, 0.7), 0.14, (0.28, 0.45), 0.47, 0.25, 0.07, dict(arm_down=55))
+# Ta'unar Supremacy: o traje gigante; braços em z 0,72 (ombros 0,3/0,7), as
+# casamatas de mísseis no alto ficam no corpo; pernas x 0,3..0,45.
+CREATURES["tau_taunar"] = _mech("tau_taunar", "tau", 16.0, (0.3, 0.72), 0.14, (0.3, 0.45), 0.45, 0.25, 0.06, dict(arm_down=50, aim=78),
+	tris=16000)
+
+
+# Seraptek Heavy Construct dos Necrons: aranha de quatro patas para os cantos
+# (abaixo de z 0,5), dois arcos-braços em cima (x < 0,35 / > 0,65 acima de
+# z 0,55) e o canhão no espinhaço verde. Mecânica: pernas rígidas, passo
+# curto e pesado, o corpo dá o baque.
+_SR = []
+for side, x0, x1, xh, xf in (("R", 0.0, 0.4, 0.38, 0.05), ("L", 0.6, 1.0, 0.62, 0.95)):
+	for row, y0, y1, yh, yf in (("F", 0.0, 0.42, 0.38, 0.05), ("B", 0.58, 1.0, 0.62, 0.95)):
+		_SR.append(("leg_%s%s" % (row, side), "body", (xh, yh, 0.45), (xf, yf, 0.0), (x0, y0, 0.0), (x1, y1, 0.5)))
+
+
+def _seraptek_anims():
+	walk = gait(TANK_LEGS, 12, 10, 44, bob=0.0)
+	walk["keys"] += [("body", "move", "z", -0.12, 0.0, "sin2"), ("arm_R", "rot", "x", 3, 0.0, "sin"),
+		("arm_L", "rot", "x", 3, 0.5, "sin")]
+	idle = {"frames": 90, "loop": True, "keys": [("body", "move", "z", 0.04, 0.0, "sin"), ("arm_R", "rot", "x", 4, 0.0, "sin"),
+		("arm_L", "rot", "x", 4, 0.4, "sin")]}
+	shoot = {"frames": 26, "loop": False, "keys": [("body", "move", "y", 0.5, 0.0, "pulse"), ("body", "rot", "x", -2.5, 0.0, "pulse"),
+		("arm_R", "rot", "x", -8, 0.05, "pulse"), ("arm_L", "rot", "x", -8, 0.05, "pulse")]}
+	melee = {"frames": 32, "loop": False, "keys": [("arm_R", "rot", "x", -45, 0.0, "strike"), ("arm_L", "rot", "x", -45, 0.2, "strike"),
+		("body", "move", "y", -0.5, 0.05, "pulse")]}
+	death = {"frames": 50, "loop": False, "keys": [("body", "move", "z", -2.0, 0.0, "ramp"), ("body", "rot", "y", 10, 0.0, "ramp"),
+		("arm_R", "rot", "x", 30, 0.0, "ramp"), ("arm_L", "rot", "x", 30, 0.0, "ramp")]
+		+ [(b, "rot", "out", 35, 0.0, "ramp") for b, _ in TANK_LEGS]}
+	return {"idle": idle, "walk": walk, "attack": shoot, "shoot": shoot, "melee": melee, "death": death}
+
+
+CREATURES["nc_seraptek"] = dict(_legion_src("nc_seraptek"), civ="necron", height=12.0, move_scale=3.0, blend=0.0, tris=14000, smooth=45,
+	tex_max=2048, faces=True, bake=True,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.45), (0.5, 0.5, 0.7)),
+		("arm_R", "body", (0.38, 0.5, 0.6), (0.15, 0.5, 1.0)), ("arm_L", "body", (0.62, 0.5, 0.6), (0.85, 0.5, 1.0))]
+		+ [(n, p, h, t) for n, p, h, t, _, _ in _SR],
+	parts=[((0.0, 0.0, 0.55), (0.36, 1.0, 1.0), "arm_R"), ((0.64, 0.0, 0.55), (1.0, 1.0, 1.0), "arm_L")]
+		+ [(a, b, n) for n, _, _, _, a, b in _SR],
+	anims=_seraptek_anims())
+
+
+# Hierofante (bio-titã Tyranid): quatro patas enormes para os cantos (abaixo
+# de z 0,52, fora do miolo x 0,42..0,58), os dois braços-canhão abertos em
+# z 0,55..0,72 (x < 0,3 / > 0,7). Orgânico: um pouco de mistura de pesos.
+_HF = []
+for side, x0, x1, xh, xf in (("R", 0.0, 0.42, 0.38, 0.08), ("L", 0.58, 1.0, 0.62, 0.92)):
+	for row, y0, y1, yh, yf in (("F", 0.0, 0.5, 0.4, 0.1), ("B", 0.5, 1.0, 0.6, 0.92)):
+		_HF.append(("leg_%s%s" % (row, side), "body", (xh, yh, 0.5), (xf, yf, 0.0), (x0, y0, 0.0), (x1, y1, 0.52)))
+
+
+def _hierophant_anims():
+	walk = gait(TANK_LEGS, 12, 10, 50, bob=0.25)
+	walk["keys"] += [("cannon_R", "rot", "x", 4, 0.0, "sin"), ("cannon_L", "rot", "x", 4, 0.5, "sin"), ("body", "rot", "y", 2, 0.0, "sin")]
+	idle = {"frames": 100, "loop": True, "keys": [("body", "move", "z", 0.12, 0.0, "sin"), ("cannon_R", "rot", "z", 5, 0.0, "sin"),
+		("cannon_L", "rot", "z", -5, 0.3, "sin")]}
+	# Bio-canhões: os dois braços viram para a frente e dão o coice.
+	shoot = {"frames": 30, "loop": False, "keys": [("cannon_R", "rot", "z", 35, 0.0, "pulse"), ("cannon_L", "rot", "z", -35, 0.0, "pulse"),
+		("cannon_R", "move", "y", 0.5, 0.15, "pulse"), ("cannon_L", "move", "y", 0.5, 0.25, "pulse"), ("body", "move", "y", 0.3, 0.15, "pulse")]}
+	melee = {"frames": 34, "loop": False, "keys": [("leg_FR", "rot", "x", -25, 0.0, "strike"), ("leg_FL", "rot", "x", -25, 0.2, "strike"),
+		("body", "rot", "x", -5, 0.0, "pulse")]}
+	death = {"frames": 60, "loop": False, "keys": [("body", "move", "z", -4.0, 0.0, "ramp"), ("body", "rot", "y", 15, 0.0, "ramp"),
+		("cannon_R", "rot", "x", 25, 0.0, "ramp"), ("cannon_L", "rot", "x", 25, 0.0, "ramp")]
+		+ [(b, "rot", "out", 40, 0.0, "ramp") for b, _ in TANK_LEGS]}
+	return {"idle": idle, "walk": walk, "attack": shoot, "shoot": shoot, "melee": melee, "death": death}
+
+
+CREATURES["ty_hierophant"] = dict(_legion_src("ty_hierophant"), civ="tyranids", height=18.0, move_scale=3.6, blend=0.05, tris=14000, smooth=60,
+	tex_max=2048, faces=True, bake=True,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.5), (0.5, 0.5, 0.85)),
+		("cannon_R", "body", (0.32, 0.4, 0.63), (0.0, 0.1, 0.63)), ("cannon_L", "body", (0.68, 0.4, 0.63), (1.0, 0.1, 0.63))]
+		+ [(n, p, h, t) for n, p, h, t, _, _ in _HF],
+	parts=[((0.0, 0.0, 0.54), (0.3, 1.0, 0.74), "cannon_R"), ((0.7, 0.0, 0.54), (1.0, 1.0, 0.74), "cannon_L")]
+		+ [(a, b, n) for n, _, _, _, a, b in _HF],
+	anims=_hierophant_anims())
+
+
+# Ordinatus dos Mecânicos: a plataforma de esteiras com o canhão gigante em
+# cima (z acima de 0,7, da frente até y 0,75); anda devagar, o canhão dá o
+# coice e o casco inteiro recua.
+CREATURES["am_ordinatus"] = dict(_legion_src("am_ordinatus"), civ="mechanicus", tris=14000, smooth=45, tex_max=2048, length=15.0, faces=True,
+	bake=True,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.2), (0.5, 0.5, 0.6)),
+		("cannon", "body", (0.5, 0.6, 0.78), (0.5, 0.0, 0.85))],
+	parts=[((0.25, 0.0, 0.7), (0.75, 0.78, 1.0), "cannon")],
+	anims=_gun_tank_anims("cannon", kick=1.0, tilt=3))
+
 # Tanques e máquinas das Sororitas e dos Mecânicos: faces do avesso consertadas.
 for _k in ("sor_immolator", "sor_exorcist", "am_leman_russ", "am_hell_stalker", "am_cathedral_tank", "am_omnissiah", "am_aetos"):
 	CREATURES[_k] = dict(CREATURES[_k], faces=True)

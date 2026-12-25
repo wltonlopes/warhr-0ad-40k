@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (sor_paragon). -->
+<skeletons>
+  <standard_skeleton title="sor_paragon" id="sor_paragon">
+    <bone name="sor_paragon_root">
+      <bone name="sor_paragon_body">
+        <bone name="sor_paragon_arm_R">
+          <bone name="sor_paragon_hand_R">
+          </bone>
+        </bone>
+        <bone name="sor_paragon_arm_L">
+          <bone name="sor_paragon_hand_L">
+          </bone>
+        </bone>
+        <bone name="sor_paragon_thigh_R">
+          <bone name="sor_paragon_shin_R">
+            <bone name="sor_paragon_foot_R">
+            </bone>
+          </bone>
+        </bone>
+        <bone name="sor_paragon_thigh_L">
+          <bone name="sor_paragon_shin_L">
+            <bone name="sor_paragon_foot_L">
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="sor_paragon" target="sor_paragon">
+    <identifier>
+      <root>sor_paragon_root</root>
+    </identifier>
+    <bone name="sor_paragon_root">
+      <target>sor_paragon_root</target>
+      <bone name="sor_paragon_body">
+        <target>sor_paragon_body</target>
+        <bone name="sor_paragon_arm_R">
+          <target>sor_paragon_arm_R</target>
+          <bone name="sor_paragon_hand_R">
+            <target>sor_paragon_hand_R</target>
+          </bone>
+        </bone>
+        <bone name="sor_paragon_arm_L">
+          <target>sor_paragon_arm_L</target>
+          <bone name="sor_paragon_hand_L">
+            <target>sor_paragon_hand_L</target>
+          </bone>
+        </bone>
+        <bone name="sor_paragon_thigh_R">
+          <target>sor_paragon_thigh_R</target>
+          <bone name="sor_paragon_shin_R">
+            <target>sor_paragon_shin_R</target>
+            <bone name="sor_paragon_foot_R">
+              <target>sor_paragon_foot_R</target>
+            </bone>
+          </bone>
+        </bone>
+        <bone name="sor_paragon_thigh_L">
+          <target>sor_paragon_thigh_L</target>
+          <bone name="sor_paragon_shin_L">
+            <target>sor_paragon_shin_L</target>
+            <bone name="sor_paragon_foot_L">
+              <target>sor_paragon_foot_L</target>
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>
