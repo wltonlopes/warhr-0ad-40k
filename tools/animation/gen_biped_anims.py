@@ -903,8 +903,22 @@ def jet_main(promo):
 # no guidão (palmas para baixo, cotovelos abertos). Andando curva mais e
 # sacode com a máquina; atirando (as armas são da máquina) o tronco dá o
 # tranco do coice. A jetbike vai quase deitada.
-def rider_pose(p, t, bow, hands, bounce=0.0, kick=0.0, sway=0.0):
+def rider_legs(p, thigh, shin):
+	"""Pernas fechadas, coladas na máquina (o cavaleiro do jogo abre as
+	pernas para os lados do cavalo): coxas para a frente, canelas para baixo
+	e para trás até as pedaleiras; o pé fica como estava."""
+	for side, sx in (("L", 1), ("R", -1)):
+		foot = N["foot_" + side]
+		keep = p.R[foot].copy()
+		p.aim(N["thigh_" + side], N["leg_" + side], F(sx * thigh[0], thigh[1], thigh[2]))
+		p.aim(N["leg_" + side], foot, F(sx * shin[0], shin[1], shin[2]))
+		p.R[foot] = keep
+
+
+def rider_pose(p, t, bow, hands, bounce=0.0, kick=0.0, sway=0.0, legs=None):
 	w = math.sin(2 * math.pi * t)
+	if legs:
+		rider_legs(p, *legs)
 	p.twist(deg_bow=bow + bounce * w - 6 * kick, deg_roll=sway * math.sin(math.pi * 2 * t + 0.5), head=float(-bow * 0.6))
 	hx, hy, hz = hands
 	for side, sx in (("R", -1), ("L", 1)):
@@ -918,11 +932,14 @@ def rider_kick(t):
 
 def riders_main():
 	base = "biped/rider/cavalry/generic/idle_relax_01.dae"
-	for key, bow, hands, note in (("bike", 16, (0.1, -0.26, 0.66), "Moto dos Space Marines: sentado, mãos no guidão alto."),
-			("jetbike", 34, (0.08, -0.32, 0.52), "Jetbike dos Eldar: quase deitado sobre o casco, mãos nos punhos baixos.")):
-		idle = make("%s_rider_idle" % key, base, 60, lambda p, t, b=bow, h=hands: rider_pose(p, t, b, h, sway=1.5))
-		move = make("%s_rider_move" % key, base, 24, lambda p, t, b=bow, h=hands: rider_pose(p, t, b + 6, h, bounce=2.5, sway=2.5))
-		shoot = make("%s_rider_shoot" % key, base, 24, lambda p, t, b=bow, h=hands: rider_pose(p, t, b, h, kick=rider_kick(t)))
+	# pernas da moto: coxas paralelas para a frente, canelas até as pedaleiras
+	bike_legs = ((0.04, -0.3, 0.95), (0.02, -0.93, -0.36))
+	for key, bow, hands, legs, note in (("bike", 16, (0.1, -0.26, 0.66), bike_legs,
+			"Moto dos Space Marines: sentado com as pernas fechadas, mãos no guidão alto."),
+			("jetbike", 34, (0.08, -0.32, 0.52), None, "Jetbike dos Eldar: quase deitado sobre o casco, mãos nos punhos baixos.")):
+		idle = make("%s_rider_idle" % key, base, 60, lambda p, t, b=bow, h=hands, g=legs: rider_pose(p, t, b, h, sway=1.5, legs=g))
+		move = make("%s_rider_move" % key, base, 24, lambda p, t, b=bow, h=hands, g=legs: rider_pose(p, t, b + 6, h, bounce=2.5, sway=2.5, legs=g))
+		shoot = make("%s_rider_shoot" % key, base, 24, lambda p, t, b=bow, h=hands, g=legs: rider_pose(p, t, b, h, kick=rider_kick(t), legs=g))
 		rows = [A("Idle", idle, 50, 1), A("Walk", move, 60, 2), A("Run", move, 80, 3),
 			A("attack_ranged", shoot, 100, 1, event="0.4", load="0.8"), A("death", idle, 100, 1)]
 		variant("biped/rider/%s.xml" % key, "rider_%s" % key, rows, note)

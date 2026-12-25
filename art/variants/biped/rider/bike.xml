@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Gerado por tools/animation/gen_biped_anims.py: mude lá e rode de novo.
-     Moto dos Space Marines: sentado, mãos no guidão alto. -->
+     Moto dos Space Marines: sentado com as pernas fechadas, mãos no guidão alto. -->
 <variant name="rider_bike">
   <animations>
     <animation file="biped/w40k/bike_rider_idle.dae" name="Idle" id="idle1" speed="50"/>
