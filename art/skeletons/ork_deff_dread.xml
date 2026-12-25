@@ -12,9 +12,17 @@
           <bone name="ork_deff_dread_hand_L">
           </bone>
         </bone>
-        <bone name="ork_deff_dread_leg_R">
+        <bone name="ork_deff_dread_thigh_R">
+          <bone name="ork_deff_dread_shin_R">
+            <bone name="ork_deff_dread_foot_R">
+            </bone>
+          </bone>
         </bone>
-        <bone name="ork_deff_dread_leg_L">
+        <bone name="ork_deff_dread_thigh_L">
+          <bone name="ork_deff_dread_shin_L">
+            <bone name="ork_deff_dread_foot_L">
+            </bone>
+          </bone>
         </bone>
       </bone>
     </bone>
@@ -39,11 +47,23 @@
             <target>ork_deff_dread_hand_L</target>
           </bone>
         </bone>
-        <bone name="ork_deff_dread_leg_R">
-          <target>ork_deff_dread_leg_R</target>
+        <bone name="ork_deff_dread_thigh_R">
+          <target>ork_deff_dread_thigh_R</target>
+          <bone name="ork_deff_dread_shin_R">
+            <target>ork_deff_dread_shin_R</target>
+            <bone name="ork_deff_dread_foot_R">
+              <target>ork_deff_dread_foot_R</target>
+            </bone>
+          </bone>
         </bone>
-        <bone name="ork_deff_dread_leg_L">
-          <target>ork_deff_dread_leg_L</target>
+        <bone name="ork_deff_dread_thigh_L">
+          <target>ork_deff_dread_thigh_L</target>
+          <bone name="ork_deff_dread_shin_L">
+            <target>ork_deff_dread_shin_L</target>
+            <bone name="ork_deff_dread_foot_L">
+              <target>ork_deff_dread_foot_L</target>
+            </bone>
+          </bone>
         </bone>
       </bone>
     </bone>

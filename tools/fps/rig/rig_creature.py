@@ -1749,51 +1749,150 @@ CREATURES["el_jetbike"] = dict(_legion_src("el_jetbike"), civ="eldar", length=7.
 	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.3), (0.5, 0.5, 0.7)),
 		("prop_rider", "body", (0.5, 0.64, 0.56), (0.5, 0.64, 0.56))],
 	parts=[], anims=_reaver_anims())
-# Deff Dread dos Orks: o andador de sucata de braços largos (fora de x
-# 0,2..0,8, entre z 0,45 e 0,9) e as pernas curtas abaixo de z 0,38; anda
-# pesado balançando os braços abertos; golpeia girando os dois para a frente
-# (eixo vertical: os braços saem para os lados) e a big shoota dá o coice.
-def _deff_dread_anims():
-	arms = [("arm_R", "hand_R", 1), ("arm_L", "hand_L", -1)]  # sinal: + gira para a frente (eixo z)
-	walk_x = []
-	for arm, hand, sg in arms:
-		# o braço balança ao contrário da perna do mesmo lado, pesa a cada passo
-		# (sobe e desce no ombro) e a mão vem atrasada
-		walk_x += [(arm, "rot", "z", 14 * sg, 0.0, "sin"), (arm, "rot", "y", 4 * sg, 0.1, "sin2"), (hand, "rot", "z", 10 * sg, 0.12, "sin")]
-	walk = _xgait(TALOS_LEGS, 20, 0.25, 30, bob=0.1, extra=walk_x + [("body", "rot", "y", 3, 0.0, "sin"), ("body", "rot", "z", 4, 0.0, "sin")])
-	idle = {"frames": 90, "loop": True, "keys": [("body", "move", "z", 0.05, 0.0, "sin"), ("body", "rot", "z", 4, 0.2, "sin"),
-		("arm_R", "rot", "y", 5, 0.0, "sin"), ("arm_L", "rot", "y", -5, 0.35, "sin"), ("arm_R", "rot", "z", 6, 0.15, "sin"),
-		("arm_L", "rot", "z", -6, 0.55, "sin"), ("hand_R", "rot", "z", 12, 0.0, "sin2"), ("hand_L", "rot", "x", 14, 0.3, "sin2")]}
-	# Duas pancadas: cada braço recua, ergue e bate de cima para a frente e para
-	# dentro, a garra fecha no fim; o segundo vem logo depois; o tronco gira
-	# junto e avança.
-	att = []
-	for (arm, hand, sg), ph in zip(arms, (0.0, 0.18)):
-		att += [(arm, "rot", "z", 55 * sg, ph, "strike"), (arm, "rot", "y", 22 * sg, ph, "strike"),
-			(hand, "rot", "z", 30 * sg, ph + 0.04, "strike"), (hand, "rot", "x", -20, ph + 0.04, "strike")]
-	attack = {"frames": 40, "loop": False, "keys": att + [("body", "rot", "z", 10, 0.0, "strike"), ("body", "rot", "z", -14, 0.18, "strike"),
-		("body", "rot", "x", 7, 0.05, "strike"), ("body", "move", "y", -0.6, 0.05, "strike")]}
-	# Big shootas: os dois braços apontam um pouco para a frente e tremem na
-	# rajada; o tronco recua.
-	shoot = {"frames": 24, "loop": False, "keys": [("arm_R", "rot", "z", 12, 0.0, "pulse"), ("arm_L", "rot", "z", -12, 0.0, "pulse"),
-		("arm_R", "move", "y", 0.25, 0.0, "burst"), ("arm_L", "move", "y", 0.25, 0.0, "burst"),
-		("hand_R", "rot", "x", 5, 0.0, "burst"), ("hand_L", "rot", "x", 5, 0.0, "burst"), ("body", "rot", "x", -3, 0.0, "pulse")]}
-	death = {"frames": 50, "loop": False, "keys": [("body", "rot", "x", 70, 0.0, "ramp"), ("body", "move", "z", -0.6, 0.0, "ramp"),
-		("arm_R", "rot", "y", -35, 0.0, "ramp"), ("arm_L", "rot", "y", 35, 0.0, "ramp"), ("hand_R", "rot", "y", -30, 0.0, "ramp"),
-		("hand_L", "rot", "y", 30, 0.0, "ramp"), ("leg_R", "rot", "x", -40, 0.0, "ramp"), ("leg_L", "rot", "x", -25, 0.0, "ramp")]}
-	return {"idle": idle, "walk": walk, "attack": attack, "shoot": shoot, "death": death}
+# Deff Dread dos Orks: andador blindado e pesado, todo rígido (cada peça
+# inteira num osso, sem mistura de pesos: nada entorta). Mecânico como a
+# Sentinela: coxa, canela e pé por cinemática inversa, o pé de apoio cravado
+# no chão enquanto o corpo passa por cima, o outro sobe pouco e desce de
+# chapa; cada pisada é um baque (o corpo afunda de uma vez e volta devagar,
+# os braços sacodem). Os braços giram nos eixos dos ombros: para atirar, o
+# braço-arma direito (a big shoota) vira para a frente, para o inimigo, e
+# treme no coice; no corpo a corpo os dois braços recuam e batem, a garra
+# esquerda depois. Caixa (frações): pés abaixo de z 0,09, canelas até 0,245,
+# coxas até 0,40 (x 0,29..0,45 e 0,55..0,71); quadris em z 0,40, joelhos em
+# 0,245, tornozelos em 0,09; ombros em x 0,22/0,78, z 0,7.
+DD_FRAMES = 48
+DD_STRIDE = 1.5      # quanto o pé de apoio corre para trás (m)
+DD_DUTY = 0.62
+DD_LIFT = 0.35
+DD_CROUCH = -0.12    # o corpo um pouco abaixado: os joelhos dobram
 
 
-CREATURES["ork_deff_dread"] = dict(_legion_src("ork_deff_dread"), civ="orks", height=7.5, move_scale=2.8, blend=0.06, tris=7000, smooth=45,
+def _dd_leg(D, side, H, body, ankle_target, foot_pitch):
+	"""Coxa e canela no plano y-z, joelho para a frente (-Y)."""
+	hip_r, knee_r, ankle_r = H["thigh_" + side], H["shin_" + side], H["foot_" + side]
+	l1, l2 = (knee_r - hip_r).length, (ankle_r - knee_r).length
+	hip = body @ hip_r
+	a = Vector((0, ankle_target.y - hip.y, ankle_target.z - hip.z))
+	dist = min(max(a.length, abs(l1 - l2) + 1e-3), l1 + l2 - 1e-3)
+	base = math.atan2(a.z, a.y)
+	off = math.acos((l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist))
+	cands = [Vector((hip.x, hip.y + l1 * math.cos(base + sg * off), hip.z + l1 * math.sin(base + sg * off))) for sg in (1, -1)]
+	knee = min(cands, key=lambda k: k.y)
+	ankle = Vector((hip.x, hip.y + dist * math.cos(base), hip.z + dist * math.sin(base)))
+	t1 = _ang(knee - hip) - _ang(knee_r - hip_r)
+	t2 = _ang(ankle - knee) - _ang(ankle_r - knee_r)
+	D["thigh_" + side] = Matrix.Translation(hip) @ _rx(t1, True) @ Matrix.Translation(-hip_r)
+	D["shin_" + side] = Matrix.Translation(knee) @ _rx(t2, True) @ Matrix.Translation(-knee_r)
+	D["foot_" + side] = Matrix.Translation(ankle) @ _rx(foot_pitch) @ Matrix.Translation(-ankle_r)
+
+
+def _dd_body(H, bob=0.0, pitch=0.0, roll=0.0, sway=0.0, back=0.0, yaw=0.0):
+	R = Matrix.Rotation(math.radians(yaw), 4, "Z") @ Matrix.Rotation(math.radians(roll), 4, "Y") @ Matrix.Rotation(math.radians(pitch), 4, "X")
+	return Matrix.Translation(Vector((sway, back, bob + DD_CROUCH))) @ _pivot(H["body"], R)
+
+
+def _dd_arms(D, H, body, yaw_R=0.0, yaw_L=0.0, pitch_R=0.0, pitch_L=0.0, kick_R=0.0, hand_R=0.0, claw=0.0):
+	"""Braços rígidos girando nos ombros: yaw (eixo vertical, + = para a
+	frente nos dois lados), pitch (eixo de frente, + = para baixo); kick_R
+	recua a arma ao longo do cano; claw abre/fecha a garra (antebraço)."""
+	for side, yaw, pitch, sg in (("R", yaw_R, pitch_R, 1), ("L", yaw_L, pitch_L, -1)):
+		sh = H["arm_" + side]
+		R = Matrix.Rotation(math.radians(sg * yaw), 4, "Z") @ Matrix.Rotation(math.radians(-sg * pitch), 4, "Y")
+		M = body @ _pivot(sh, R)
+		if side == "R" and kick_R:
+			M = Matrix.Translation(Vector((kick_R * math.cos(math.radians(yaw)), kick_R * math.sin(math.radians(yaw)), 0))) @ M
+		D["arm_" + side] = M
+		el = H["hand_" + side]
+		Rh = Matrix.Rotation(math.radians(hand_R if side == "R" else -claw), 4, "Z" if side == "R" else "X")
+		D["hand_" + side] = M @ _pivot(el, Rh)
+
+
+def _dd_walk(t, H, T):
+	D = {}
+	since = min(t % 0.5, (t - 0.5) % 0.5)
+	thud = _thud(since)
+	body = _dd_body(H, bob=-0.14 * thud, pitch=1.0 * thud, roll=-2.0 * math.sin(2 * math.pi * t), sway=-0.08 * math.sin(2 * math.pi * t),
+		yaw=2.0 * math.sin(2 * math.pi * t))
+	D["body"] = body
+	for side, ph in (("R", 0.0), ("L", 0.5)):
+		u = (t + ph) % 1.0
+		if u < DD_DUTY:
+			y, z, pitch = -DD_STRIDE / 2 + DD_STRIDE * (u / DD_DUTY), 0.0, 0.0
+		else:
+			w = (u - DD_DUTY) / (1 - DD_DUTY)
+			y = DD_STRIDE / 2 - DD_STRIDE * _smooth(w)
+			z = DD_LIFT * math.sin(math.pi * w) ** 0.8
+			pitch = -8 * math.sin(math.pi * min(1.0, w * 1.15))
+		_dd_leg(D, side, H, body, H["foot_" + side] + Vector((0, y, z)), pitch)
+	# braços: balanço curto no eixo do ombro ao contrário das pernas, e o
+	# tranco de cada pisada (descem e voltam)
+	sw = 6 * math.sin(2 * math.pi * t)
+	_dd_arms(D, H, body, yaw_R=sw, yaw_L=-sw, pitch_R=3 * thud, pitch_L=3 * thud)
+	return D
+
+
+def _dd_planted(H, body, D):
+	for side in ("R", "L"):
+		_dd_leg(D, side, H, body, H["foot_" + side].copy(), 0.0)
+	return D
+
+
+def _dd_idle(t, H, T):
+	# Motor ligado: o casco vibra pouco, a big shoota procura alvo (gira
+	# devagar no ombro) e a garra abre e fecha.
+	w = math.sin(2 * math.pi * t)
+	body = _dd_body(H, bob=0.012 * math.sin(2 * math.pi * 6 * t), yaw=1.5 * w)
+	D = _dd_planted(H, body, {"body": body})
+	_dd_arms(D, H, body, yaw_R=8 * math.sin(2 * math.pi * t + 0.6), claw=10 * max(0.0, math.sin(4 * math.pi * t)))
+	return D
+
+
+def _dd_shoot(t, H, T):
+	# Big shoota: o braço direito vira para a frente (para o inimigo) e
+	# fica; a rajada sacode o braço ao longo do cano e o casco recua.
+	burst = shape("burst", t, 0)
+	body = _dd_body(H, back=0.05 * burst, pitch=-0.8 * burst)
+	D = _dd_planted(H, body, {"body": body})
+	_dd_arms(D, H, body, yaw_R=82, pitch_R=-2, kick_R=0.18 * burst, hand_R=4 * burst)
+	return D
+
+
+def _dd_attack(t, H, T):
+	# Duas pancadas: a big shoota bate primeiro, a garra logo depois (fecha
+	# no fim); o casco gira para o lado de cada golpe e avança no tranco.
+	r, l = shape("strike", t, 0.0), shape("strike", t, 0.2)
+	body = _dd_body(H, yaw=8 * r - 10 * l, pitch=4 * max(r, l), back=-0.3 * max(r, l), bob=-0.06 * max(0.0, max(r, l)))
+	D = _dd_planted(H, body, {"body": body})
+	_dd_arms(D, H, body, yaw_R=55 * r, yaw_L=60 * l, pitch_R=20 * r, pitch_L=25 * l, claw=25 * max(0.0, l))
+	return D
+
+
+def _dd_death(t, H, T):
+	# Os joelhos cedem, o casco despenca para a frente e os braços caem.
+	k = min(1.0, t * 1.2) ** 1.6
+	body = _dd_body(H, bob=-1.6 * k, pitch=22 * k, roll=-6 * k, back=-0.4 * k)
+	D = _dd_planted(H, body, {"body": body})
+	_dd_arms(D, H, body, pitch_R=30 * k, pitch_L=35 * k)
+	return D
+
+
+_DD = []
+for _sd, _hx, _x0, _x1, _tx0, _tx1 in (("R", 0.37, 0.2, 0.5, 0.29, 0.45), ("L", 0.63, 0.5, 0.8, 0.55, 0.71)):
+	_DD.append((_sd, _hx, _x0, _x1, _tx0, _tx1))
+CREATURES["ork_deff_dread"] = dict(_legion_src("ork_deff_dread"), civ="orks", height=7.5, move_scale=2.6, blend=0.0, tris=7000, smooth=45,
 	tex_max=2048, faces=True,
-	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.38), (0.5, 0.5, 0.8)),
-		("arm_R", "body", (0.22, 0.5, 0.72), (0.1, 0.5, 0.68)), ("arm_L", "body", (0.78, 0.5, 0.72), (0.9, 0.5, 0.68)),
-		("hand_R", "arm_R", (0.1, 0.5, 0.68), (0.0, 0.4, 0.62)), ("hand_L", "arm_L", (0.9, 0.5, 0.68), (1.0, 0.4, 0.62)),
-		("leg_R", "body", (0.36, 0.5, 0.38), (0.36, 0.5, 0.0)), ("leg_L", "body", (0.64, 0.5, 0.38), (0.64, 0.5, 0.0))],
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.52, 0.42), (0.5, 0.52, 0.8)),
+		("arm_R", "body", (0.22, 0.52, 0.7), (0.1, 0.52, 0.68)), ("arm_L", "body", (0.78, 0.52, 0.7), (0.9, 0.52, 0.68)),
+		("hand_R", "arm_R", (0.1, 0.52, 0.68), (0.0, 0.45, 0.64)), ("hand_L", "arm_L", (0.9, 0.52, 0.68), (1.0, 0.4, 0.64))]
+		+ sum([[("thigh_" + sd, "body", (hx, 0.52, 0.40), (hx, 0.52, 0.245)), ("shin_" + sd, "thigh_" + sd, (hx, 0.52, 0.245), (hx, 0.52, 0.09)),
+			("foot_" + sd, "shin_" + sd, (hx, 0.52, 0.09), (hx, 0.2, 0.02))] for sd, hx, _, _, _, _ in _DD], []),
 	parts=[((0.0, 0.0, 0.4), (0.1, 1.0, 1.0), "hand_R"), ((0.9, 0.0, 0.4), (1.0, 1.0, 1.0), "hand_L"),
-		((0.1, 0.0, 0.4), (0.21, 1.0, 1.0), "arm_R"), ((0.79, 0.0, 0.4), (0.9, 1.0, 1.0), "arm_L"),
-		((0.2, 0.0, 0.0), (0.5, 1.0, 0.36), "leg_R"), ((0.5, 0.0, 0.0), (0.8, 1.0, 0.36), "leg_L")],
-	anims=_deff_dread_anims())
+		((0.1, 0.0, 0.4), (0.21, 1.0, 1.0), "arm_R"), ((0.79, 0.0, 0.4), (0.9, 1.0, 1.0), "arm_L")]
+		+ sum([[((x0, 0.0, 0.0), (x1, 1.0, 0.09), "foot_" + sd), ((x0, 0.0, 0.09), (x1, 1.0, 0.245), "shin_" + sd),
+			((tx0, 0.0, 0.245), (tx1, 1.0, 0.40), "thigh_" + sd)] for sd, _, x0, x1, tx0, tx1 in _DD], []),
+	anims={"idle": {"frames": 90, "loop": True, "fn": _dd_idle}, "walk": {"frames": DD_FRAMES, "loop": True, "fn": _dd_walk},
+		"shoot": {"frames": 24, "loop": False, "fn": _dd_shoot}, "attack": {"frames": 40, "loop": False, "fn": _dd_attack},
+		"death": {"frames": 50, "loop": False, "fn": _dd_death}})
 
 
 # Tanques e máquinas das Sororitas e dos Mecânicos: faces do avesso consertadas.
