@@ -348,6 +348,31 @@ def grip_left(out, rots, states, local, span=0.0):
 		arm_ik(out, rots, local, f, arm_l, FOREARM_L, HAND_L, H0 + w * (out[f, HAND_R, :3] + d - H0), bias)
 
 
+def elbows_out(out, rots, local, need):
+	"""Armadura larga: o braço dobra no cotovelo, e o cotovelo não entra no
+	peitoral. Em cada quadro, se o cotovelo estiver a menos de need (meia
+	largura do tronco na malha, mais folga) da linha do meio do corpo, o braço
+	é refeito por IK com a mão no mesmo lugar e o cotovelo aberto para fora."""
+	arm_l, fr = NAMES.index("arm_L"), NAMES.index("forearm_R")
+	for f in range(len(out)):
+		mid = (out[f, arm_l, :3] + out[f, ARM_R, :3]) / 2
+		side = out[f, arm_l, :3] - out[f, ARM_R, :3]
+		side[1] = 0.0
+		side /= np.linalg.norm(side) + 1e-9
+		for up, fore, hand, sg in ((arm_l, FOREARM_L, HAND_L, 1.0), (ARM_R, fr, HAND_R, -1.0)):
+			target = out[f, hand, :3].copy()
+			for k in (1.0, 2.0, 4.0, 8.0):
+				lat = sg * np.dot(out[f, fore, :3] - mid, side)
+				if lat >= need:
+					break
+				arm_ik(out, rots, local, f, up, fore, hand, target, k * sg * side + np.array((0.0, -0.3 * k, 0.0)))
+
+
+# Folga do cotovelo além da meia largura do tronco (fração da altura).
+ELBOW_CLEAR = 0.02
+ELBOW_NEED = None
+ELBOWS = {}
+
 # Quanto o cotovelo esquerdo abre para fora (e para baixo) ao voltar à arma.
 ELBOW_OUT = 1.5
 
@@ -667,6 +692,8 @@ def retarget_psa(data, bind, root, untwist=False, aim_left=False, chest=None, id
 		if untwist and height:
 			center_weapon(out, rots, states, local, bind, height, chest)
 		grip_left(out, rots, states, local, GRIP_SPAN * (height or 0.0) if untwist else 0.0)
+		if untwist and ELBOW_NEED:
+			elbows_out(out, rots, local, ELBOW_NEED)
 	if feet:
 		plant_feet(out, rots, feet, height)
 	mid = seam_frame(out, height or 4.0) if loop else None
@@ -831,6 +858,11 @@ def main():
 			chests[mesh_rel] = (chest_front(pm), foot_points(pm), float(pm["pos"][:, 1].max() - pm["pos"][:, 1].min()),
 				abduct_angle(pm, ratio[0]))
 		front, feet, height, abduct = chests[mesh_rel]
+		global ELBOW_NEED
+		if mesh_rel not in ELBOWS:
+			th = torso_half_width(pp.pmd_of(os.path.join(MOD, "art", "meshes", mesh_rel)))
+			ELBOWS[mesh_rel] = None if th is None else th[0] + ELBOW_CLEAR * height
+		ELBOW_NEED = ELBOWS[mesh_rel]
 		chest = None
 		if front is not None:
 			if bulk or mesh in HEAVY_ARMOR:

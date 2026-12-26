@@ -72,6 +72,8 @@ def rot_z(deg):
 # Frações da caixa do modelo já virado: x 0 = -X (lado direito do personagem)
 # a 1 = +X (esquerdo); y 0 = frente a 1 = costas; z 0 = pés a 1 = topo.
 # with    outros arquivos .obj da mesma cena que entram no corpo (capacete)
+# rigid_arms (padrão False) braços de armadura: cada segmento inteiro num osso
+#         (rigid_arms(); dobram só no cotovelo e no pulso)
 # arm_weights (padrão False) pesos dos braços da pose T refeitos ao longo
 #         deles (arm_weights(); braços grossos)
 # widen   (padrão False) esqueleto e corpo do jogo alargados até o tronco e as
@@ -301,8 +303,8 @@ INFANTRY["ec_flawless_blade_t"] = _legion("ec_flawless_blade", 1.55, 0.88, split
 # Emperor's Children novos (2026-12-25): Legionário (o fuzileiro, no lugar do
 # Tormentor) e Noise Marine (os alto-falantes na mochila, inteiros com o peito).
 # O pano da frente pende do quadril.
-INFANTRY["ec_legionary_t"] = _legion("ec_legionary", 1.5, 0.9, split_legs=0, skirt=0.2, rigid=[((0.0, 0.55, 0.72), (1.0, 1.0, 1.0), "chest")])
-INFANTRY["ec_noise_marine2_t"] = _legion("ec_noise_marine2", 1.55, 0.9, split_legs=0, skirt=0.2,
+INFANTRY["ec_legionary_t"] = _legion("ec_legionary", 1.5, 0.9, split_legs=0, skirt=0.2, rigid_arms=True, rigid=[((0.0, 0.55, 0.72), (1.0, 1.0, 1.0), "chest")])
+INFANTRY["ec_noise_marine2_t"] = _legion("ec_noise_marine2", 1.55, 0.9, split_legs=0, skirt=0.2, rigid_arms=True,
 	rigid=[((0.0, 0.5, 0.74), (1.0, 1.0, 1.0), "chest")])
 INFANTRY["ec_daemonette_t"] = _legion("ec_daemonette", 1.15, 0.88)
 
@@ -1028,6 +1030,40 @@ def arm_weights(arm, char):
 		log("   braço %s: pesos refeitos em %d vértices (ombro %.2f cotovelo %.2f pulso %.2f)" % (side, changed, shoulder, elbow, wrist))
 
 
+def rigid_arms(arm, char):
+	"""Armadura nos braços (pose T): cada vértice do braço vai inteiro para um
+	só osso, pela posição ao longo dele: ombreira e braço com o braço, depois
+	do cotovelo com o antebraço, depois do pulso com a mão. As placas não
+	entortam nem se espremem contra o peito: o braço só dobra nas juntas."""
+	groups = {g.name: g for g in char.vertex_groups}
+	for side, sign in (("L", 1.0), ("R", -1.0)):
+		def x_of(name):
+			return sign * (arm.matrix_world @ arm.pose.bones[name].head).x
+		shoulder, elbow, wrist = x_of("arm_" + side), x_of("forearm_" + side), x_of("hand_" + side)
+		for g in ("arm_" + side, "forearm_" + side, "hand_" + side):
+			if g not in groups:
+				groups[g] = char.vertex_groups.new(name=g)
+		low = 0.6 * (arm.matrix_world @ arm.pose.bones["arm_" + side].head).z
+		start = shoulder + RIGID_ARM_START * (elbow - shoulder)
+		seg = {"arm_" + side: [], "forearm_" + side: [], "hand_" + side: []}
+		for v in char.data.vertices:
+			co = char.matrix_world @ v.co
+			x = sign * co.x
+			if x <= start or co.z < low:
+				continue
+			seg["arm_" + side if x < elbow else "forearm_" + side if x < wrist else "hand_" + side].append(v.index)
+		for name, idx in seg.items():
+			for g in char.vertex_groups:
+				g.remove(idx)
+			groups[name].add(idx, 1.0, "REPLACE")
+		log("   braço %s rígido: %s" % (side, ", ".join("%s %d" % (n, len(i)) for n, i in seg.items())))
+
+
+# Onde começa a parte rígida do braço (fração do ombro ao cotovelo): antes
+# disso a emenda com o peito continua misturada.
+RIGID_ARM_START = 0.15
+
+
 def rigid_parts(char, limit):
 	"""Peças soltas pequenas (diagonal da caixa < limit x altura: lâminas,
 	espinhos, ombreiras, placas) vão inteiras com o osso que mais pesa nelas,
@@ -1331,6 +1367,8 @@ def build(name, cfg):
 		skirt_blend(arm, char, cfg["skirt"])
 	if cfg.get("arm_weights") and cfg["pose"] == "T":
 		arm_weights(arm, char)
+	if cfg.get("rigid_arms") and cfg["pose"] == "T":
+		rigid_arms(arm, char)
 	if cfg.get("rigid_parts", 0.3):
 		rigid_parts(char, cfg.get("rigid_parts", 0.3))
 	if cfg.get("split_legs", 0.4):
