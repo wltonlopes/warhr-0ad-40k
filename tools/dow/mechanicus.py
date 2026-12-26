@@ -26,8 +26,8 @@ tecnologias de artilharia e fortificação (techs.WHERE).
 Segundo lote (2026-12-23): veículos e robôs dos GLBs do usuário
 (legion_kits.py, kit_ao.py; tanques, andador e nave por
 tools/fps/rig/rig_creature.py am_*, robôs por rig_infantry.py am_*_t):
-  Manufactorum        Hell Stalker (transporte), Leman Russ da Forja e a nave
-                      Aetos (Nível 2);
+  Manufactorum        Hell Stalker (transporte), Sydonian Dragoon, Leman Russ
+                      da Forja, Onager Dunecrawler e a nave Aetos (Nível 2);
   Santuário           o Guerreiro do Omnissiah (andador, Nível 2);
   Nexo Cybernetica    o Robô Kataphron e o Palatir (Nível 3);
   Escudo de Vácuo     o Tanque-Catedral (relíquia, Nível 3).
@@ -84,11 +84,16 @@ ACTOR_TEXT = {
 		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel=SKEL),
 	"omnissiah": LU._creature("am_omnissiah", "Guerreiro do Omnissiah: andador de duas pernas com o canhão", walk_speed=9, run_speed=12,
 		melee=False, shoot="shoot", death_fx="particle/destruction_smoke_small.xml", skel=SKEL),
+	"onager": LU._creature("am_onager", "Onager Dunecrawler: o tanque de quatro patas com o laser de nêutrons", walk_speed=11, run_speed=15,
+		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel=SKEL),
+	"dragoon": LU._creature("am_dragoon", "Sydonian Dragoon: cavalaria mecânica com a lança taser", walk_speed=14, run_speed=18,
+		death_fx="particle/destruction_smoke_small.xml", skel=SKEL),
 	"aetos": LU._creature("am_aetos", "Aetos: a nave de ataque da forja", walk_speed=20, run_speed=26,
 		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel=SKEL),
 }
 FOOTPRINT = {"mechanicus:leman_russ": (6.0, 9.5, 7.0), "mechanicus:hell_stalker": (7.5, 10.0, 7.5), "mechanicus:cathedral_tank": (12.5, 13.0, 12.0),
-	"mechanicus:omnissiah": (5.0, 5.0, 6.0), "mechanicus:aetos": (10.0, 7.0, 13.0), "mechanicus:palatir": (11.0, 8.0, 16.0),
+	"mechanicus:omnissiah": (5.0, 5.0, 6.0), "mechanicus:aetos": (10.0, 7.0, 13.0),
+	"mechanicus:onager": (10.5, 10.5, 11.25), "mechanicus:dragoon": (4.0, 6.0, 7.5), "mechanicus:palatir": (11.0, 8.0, 16.0),
 	"mechanicus:kataphron": (4.0, 3.5, 5.0)}
 U_ = "units/mechanicus/am_%s.png"   # retratos de tools/models/render_icons.py
 
@@ -141,6 +146,12 @@ def derive(F):
 	u["leman_russ"] = U("Leman Russ da Forja", A % "leman_russ_forge", U_ % "leman_russ", 3200, A_TANK, 9.0,
 		R("Canhão de batalha", 90, 3200, ammo="cannon", snd="cannon", splash=(5, {"Crush": 25}), vs=AT, Pierce=50, Crush=60),
 		kind="vehicle", desc="O tanque de batalha do Imperium, abençoado pelos tecno-sacerdotes de Marte: blindagem grossa e o canhão de batalha.")
+	u["dragoon"] = U("Sydonian Dragoon", A % "dragoon", U_ % "dragoon", 1100, A_WALKER, 15.0,
+		mel=M("Lança taser", 1100, rng=5, Hack=30, Pierce=32, Crush=10), charge=None, kind="walker",
+		desc="Cavalaria mecânica de Marte: o andador de pernas longas cruza o campo depressa e o cavaleiro Skitarii crava a lança taser no inimigo.")
+	u["onager"] = U("Onager Dunecrawler", A % "onager", U_ % "onager", 2800, A_TANK, 9.0,
+		R("Laser de nêutrons", 85, 3200, ammo="las_heavy", snd="rail", splash=(3, {"Fire": 20}), vs=AT, Fire=60, Pierce=60),
+		kind="walker", desc="Tanque de suporte sobre quatro patas: atravessa qualquer terreno e o laser de nêutrons derruba tanques e andadores de longe.")
 	u["aetos"] = U("Aetos", A % "aetos", U_ % "aetos", 1500, (10, 12, 8), 21.0,
 		R("Canhões rotativos gêmeos", 65, 450, ammo="heavy", snd="bolt", splash=(2.5, {"Pierce": 8}), Pierce=18, Crush=4), kind="hover", vision=110,
 		desc="Nave de ataque da forja: voa alto e rápido e varre a infantaria com os canhões rotativos gêmeos.")
@@ -169,6 +180,8 @@ def derive(F):
 	sq["squad_sicarians"] = S("Infiltradores Sicarianos", "Caçadores ocultos com lâmina transônica e pistola de rádio. Cresce até seis.",
 		[("sicarian", 6)], 3, (300, 80), (55, 15), at="auxiliary", tier=1, profile="assault")
 	f["vehicles"] = dict(hell_stalker=V("hell_stalker", (280, 120), at="stable", tier=1, pop=4, time=30, garrison=10),
+		dragoon=V("dragoon", (240, 100), at="stable", tier=1, pop=3, time=28),
+		onager=V("onager", (420, 280), at="stable", tier=2, pop=6, time=45),
 		leman_russ=V("leman_russ", (400, 260), at="stable", tier=2, pop=6, time=45),
 		aetos=V("aetos", (380, 240), at="stable", tier=2, pop=5, time=40),
 		omnissiah=V("omnissiah", (300, 160), at="auxiliary", tier=2, pop=4, time=35),
@@ -199,14 +212,14 @@ def derive(F):
 		generator="Gerador de Plasma: 1 de Energia por segundo. Limite de 4, mais 2 por Quartel-General.",
 		thermo="Reator Termoplasma: a energia do planeta, 3 de Energia por segundo. Limite de 2.",
 		armory="Arsenal do Mechanicus: pesquisa melhorias de armas e armaduras. Exigido pelo Nível 2.",
-		stable="Manufactorum: a linha de montagem da forja. Monta o Hell Stalker e, no Nível 2, o Leman Russ da Forja e a nave Aetos.",
+		stable="Manufactorum: a linha de montagem da forja. Monta o Hell Stalker e o Sydonian Dragoon e, no Nível 2, o Onager Dunecrawler, o Leman Russ da Forja e a nave Aetos.",
 		arsenal="Nexo de Controle Cybernetica (Nível 2): comanda os autômatos de guerra: o Robô Kataphron e, no Nível 3, o Palatir. Exigido pelo Nível 3; libera o Bombardeio Orbital.",
 		turret="Plataforma de Defesa Cognis: os canhões gêmeos giram atrás do inimigo que se aproxima.",
 		fortress="Gerador de Escudo de Vácuo (Nível 2): a fortaleza da forja, com defesas próprias e lugar para dez guarnições. No Nível 3, monta a relíquia: o Tanque-Catedral.")
 	f["tint"] = None
 	FACTIONS[CIV] = f
 	voices = dict(VOICES["imperial"], skitarii=VOICES["imperial"]["_"], dominus=VOICES["imperial"]["_"], vehicles="guard_crew",
-		**{k: "guard_crew" for k in ("hell_stalker", "leman_russ", "aetos", "omnissiah", "kataphron", "palatir", "cathedral_tank")})
+		**{k: "guard_crew" for k in ("hell_stalker", "dragoon", "onager", "leman_russ", "aetos", "omnissiah", "kataphron", "palatir", "cathedral_tank")})
 	VOICES[CIV] = voices
 	ORDER.insert(ORDER.index("sororitas") + 1 if "sororitas" in ORDER else ORDER.index("imperial") + 1, CIV)
 

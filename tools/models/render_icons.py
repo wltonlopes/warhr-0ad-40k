@@ -47,7 +47,9 @@ CREATURES = {"ork_squigoth": "orks", "chaos_defiler": "chaos", "imperial_sentine
 	# Lote de 2026-12-25
 	"sm_bike": "marines", "el_jetbike": "eldar", "ork_deff_dread": "orks",
 	# Super unidades de 2026-12-25
-	"sor_paragon": "sororitas", "tau_taunar": "tau", "nc_seraptek": "necron", "ty_hierophant": "tyranids", "am_ordinatus": "mechanicus"}
+	"sor_paragon": "sororitas", "tau_taunar": "tau", "nc_seraptek": "necron", "ty_hierophant": "tyranids", "am_ordinatus": "mechanicus",
+	# Mechanicus (2026-12-26)
+	"am_onager": "mechanicus", "am_dragoon": "mechanicus"}
 for _k, _civ in CREATURES.items():
 	REPORT.setdefault(_k, {"mesh": "skeletal/%s/%s.dae" % (_civ, _k), "texture": "skeletal/%s/%s.png" % (_civ, _k), "whole": True})
 # Warp Beast dos Dark Eldar: o Bio-Dragão do mars_wars (modelo Tripo do
@@ -74,7 +76,8 @@ for _k in [k for k in REPORT if k.endswith("_turret") and "mount" in REPORT[k] a
 	MOUNTS[_k[:-7]] = [_k]
 # Retratos recortados das fichas conceituais do usuário (2026-12-25): não renderizar por cima.
 SKIP = {"lasgun", "sor_paragon", "tau_taunar", "ec_daemon_princess_t", "de_drazhar_t", "dg_daemon_prince_t", "ts_lord_of_change_t",
-	"nc_seraptek", "ty_hierophant", "ec_legionary_t", "ec_noise_marine2_t"}
+	"nc_seraptek", "ty_hierophant", "ec_legionary_t", "ec_noise_marine2_t",
+	"am_onager", "am_dragoon"}
 
 
 def load(part, offset=(0, 0, 0)):

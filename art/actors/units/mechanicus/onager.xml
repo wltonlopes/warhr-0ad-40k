@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onager Dunecrawler: o tanque de quatro patas com o laser de nêutrons (tools/dow/legion_units.py; malha de tools/fps/rig/rig_creature.py am_onager). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>skeletal/mechanicus/am_onager.dae</mesh>
+			<textures>
+				<texture file="skeletal/mechanicus/am_onager.png" name="baseTex"/>
+				<texture file="skeletal/mechanicus/am_onager_norm.png" name="normTex"/>
+				<texture file="skeletal/mechanicus/am_onager_spec.png" name="specTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle">
+			<animations>
+				<animation file="creature/am_onager/idle.dae" name="Idle" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="Walk">
+			<animations>
+				<animation file="creature/am_onager/walk.dae" name="Walk" speed="11"/>
+			</animations>
+		</variant>
+		<variant name="Run">
+			<animations>
+				<animation file="creature/am_onager/walk.dae" name="Run" speed="15"/>
+			</animations>
+		</variant>
+		<variant name="attack_ranged">
+			<animations>
+				<animation event="0.4" load="0.8" file="creature/am_onager/attack.dae" name="attack_ranged" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/muzzleflash_1.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="death">
+			<animations>
+				<animation file="creature/am_onager/death.dae" name="Death" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans_parallax_spec.xml</material>
+</actor>

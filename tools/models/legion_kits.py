@@ -168,6 +168,9 @@ KITS = {
 	"mecha_robot.glb": ["tau_taunar"],
 	"mechanical_drone.glb": ["nc_seraptek"],
 	"mechanical_insectoid.glb": ["ty_hierophant"],
+	# Mechanicus (2026-12-26): o Onager Dunecrawler e o Sydonian Dragoon.
+	"mechanical_spider.glb": ["am_onager"],
+	"mech_walker.glb": ["am_dragoon"],
 	"fantasy_weapons.glb": ["sheet_fantasy"],
 	"weapon_collection.glb": ["sheet_super"],
 }
@@ -196,7 +199,8 @@ TEX_OF = {"becron_structures.glb": 2048, "necron_strutures01.glb": 2048, "seeker
 	"space_marine_bike.glb": 2048, "jetbike eldar.glb": 2048, "ork_deffbread.glb": 2048,
 	"filhosdoemperador_legionario.glb": 2048, "filhosdoemperador_noisemarine.glb": 2048, "armored_knight.glb": 2048, "demon_queen.glb": 2048, "plague_daemon.glb": 2048, "winged_deity.glb": 2048,
 	"sci-fi_knight.glb": 2048, "imperial_knight.glb": 2048, "mecha_robot.glb": 2048, "mechanical_drone.glb": 2048,
-	"mechanical_insectoid.glb": 2048, "fantasy_weapons.glb": 2048, "weapon_collection.glb": 2048}
+	"mechanical_insectoid.glb": 2048, "fantasy_weapons.glb": 2048, "weapon_collection.glb": 2048,
+	"mechanical_spider.glb": 2048, "mech_walker.glb": 2048}
 
 COMPONENT = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
 WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}

@@ -17,18 +17,18 @@
 	},
 	"am_enginseer_t": {
 		"max": [
-			3.025,
-			1.041,
+			3.028,
+			1.029,
 			4.491
 		],
 		"mesh": "skeletal/mechanicus/am_enginseer_t.dae",
 		"min": [
-			-3.025,
-			-1.052,
+			-3.028,
+			-1.063,
 			0.0
 		],
 		"texture": "skeletal/mechanicus/am_enginseer_t.png",
-		"tris": 6000,
+		"tris": 11000,
 		"tris_original": 20306
 	},
 	"am_kataphron_t": {

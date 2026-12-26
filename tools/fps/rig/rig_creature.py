@@ -2099,6 +2099,212 @@ CREATURES["am_ordinatus"] = dict(_legion_src("am_ordinatus"), civ="mechanicus", 
 	parts=[((0.25, 0.0, 0.7), (0.75, 0.78, 1.0), "cannon")],
 	anims=_gun_tank_anims("cannon", kick=1.0, tilt=3))
 
+# Onager Dunecrawler e Sydonian Dragoon (GLBs de 2026-12-26): máquinas de
+# pernas rígidas (blend 0), por cinemática inversa de duas barras em 3D: o pé
+# de apoio fica cravado, cada pisada é um baque no casco.
+def _ik3(D, H, upper, lower, end, body, target):
+	"""Coxa (upper) e canela (lower) até target; end: cauda da canela (a ponta
+	do pé). O joelho dobra para o mesmo lado da pose de repouso; as peças só
+	giram (sem torcer: o plano da perna gira junto)."""
+	hip_r, knee_r, end_r = H[upper], H[lower], end
+	l1, l2 = (knee_r - hip_r).length, (end_r - knee_r).length
+	hip = body @ hip_r
+	a = target - hip
+	dist = min(max(a.length, abs(l1 - l2) + 1e-3), l1 + l2 - 1e-3)
+	d = a.normalized()
+	d_r = (end_r - hip_r).normalized()
+	pole_r = knee_r - hip_r
+	pole_r -= d_r * pole_r.dot(d_r)
+	p = pole_r - d * pole_r.dot(d)
+	p.normalize()
+	cos = (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)
+	knee = hip + (d * cos + p * math.sqrt(max(0.0, 1 - cos * cos))) * l1
+	tip = hip + d * dist
+
+	def frame(u, n):
+		x = u.normalized()
+		z = (n - x * n.dot(x)).normalized()
+		return Matrix((x, z.cross(x), z)).transposed()
+
+	n_r, n = d_r.cross(pole_r), d.cross(p)
+	for bone, h0, t0, h1, t1 in ((upper, hip_r, knee_r, hip, knee), (lower, knee_r, end_r, knee, tip)):
+		R = frame(t1 - h1, n) @ frame(t0 - h0, n_r).transposed()
+		D[bone] = Matrix.Translation(h1) @ R.to_4x4() @ Matrix.Translation(-h0)
+	return tip
+
+
+def _am_step(u, duty, stride, lift):
+	"""(y, z, fase no ar) do pé na fração u do passo: apoio e depois o voo."""
+	if u < duty:
+		return -stride / 2 + stride * (u / duty), 0.0, 0.0
+	w = (u - duty) / (1 - duty)
+	return stride / 2 - stride * _smooth(w), lift * math.sin(math.pi * w) ** 0.8, w
+
+
+def _am_body(H, bob=0.0, pitch=0.0, roll=0.0, sway=0.0, back=0.0, yaw=0.0):
+	R = Matrix.Rotation(math.radians(yaw), 4, "Z") @ Matrix.Rotation(math.radians(roll), 4, "Y") @ Matrix.Rotation(math.radians(pitch), 4, "X")
+	return Matrix.Translation(Vector((sway, back, bob))) @ _pivot(H["body"], R)
+
+
+# 2026-12-26: 50% maior que o primeiro (7,5 m); os deslocamentos acompanham.
+ON_K = 1.5
+
+
+def _onager_anims():
+	# pares em diagonal: FR+BL, depois FL+BR
+	legs = (("FR", 0.0), ("BL", 0.0), ("FL", 0.5), ("BR", 0.5))
+
+	def stand(D, H, T, body, move=None):
+		for leg, _ in legs:
+			tip = T["shin_" + leg].copy()
+			if move:
+				tip += move(leg, tip)
+			_ik3(D, H, "thigh_" + leg, "shin_" + leg, T["shin_" + leg], body, tip)
+		return D
+
+	def turret(D, H, body, yaw=0.0, kick=0.0):
+		M = body @ _pivot(H["turret"], Matrix.Rotation(math.radians(yaw), 4, "Z"))
+		D["turret"] = M
+		D["gun"] = M @ Matrix.Translation(Vector((0, kick, 0)))
+
+	def walk(t, H, T):
+		since = min(t % 0.5, (t - 0.5) % 0.5)
+		thud = _thud(since)
+		s = math.sin(2 * math.pi * t)
+		body = _am_body(H, bob=-0.14 * ON_K * thud, roll=1.2 * s, pitch=0.8 * thud, yaw=1.0 * s)
+		D = {"body": body}
+		for leg, ph in legs:
+			y, z, _ = _am_step((t + ph) % 1.0, 0.64, 1.3 * ON_K, 0.6 * ON_K)
+			_ik3(D, H, "thigh_" + leg, "shin_" + leg, T["shin_" + leg], body, T["shin_" + leg] + Vector((0, y, z)))
+		turret(D, H, body)
+		return D
+
+	def idle(t, H, T):
+		body = _am_body(H, bob=0.012 * ON_K * math.sin(2 * math.pi * 6 * t))
+		D = stand({"body": body}, H, T, body)
+		turret(D, H, body, yaw=16 * math.sin(2 * math.pi * t))
+		return D
+
+	def shoot(t, H, T):
+		# o coice sobe de uma vez no tiro (0,4) e volta devagar
+		k = _thud(t - 0.4) if t >= 0.4 else 0.0
+		body = _am_body(H, back=0.22 * ON_K * k, pitch=-3.0 * k, bob=-0.08 * ON_K * k)
+		D = stand({"body": body}, H, T, body)
+		turret(D, H, body, kick=0.55 * ON_K * k)
+		return D
+
+	def death(t, H, T):
+		k = min(1.0, t * 1.2) ** 1.6
+		body = _am_body(H, bob=-2.0 * ON_K * k, pitch=8 * k, roll=-9 * k)
+		# as pernas escorregam para fora
+		D = stand({"body": body}, H, T, body, lambda leg, tip: Vector((1 if tip.x > 0 else -1, 1 if tip.y > 0 else -1, 0)) * (0.6 * ON_K * k))
+		turret(D, H, body, yaw=25 * k)
+		return D
+
+	return {"idle": {"frames": 90, "loop": True, "fn": idle}, "walk": {"frames": 48, "loop": True, "fn": walk},
+		"attack": {"frames": 30, "loop": False, "fn": shoot}, "shoot": {"frames": 30, "loop": False, "fn": shoot},
+		"death": {"frames": 50, "loop": False, "fn": death}}
+
+
+_ON = []
+for _sd, _mx in (("R", lambda x: x), ("L", lambda x: 1.0 - x)):
+	for _row, _hy, _ky, _ty in (("F", 0.45, 0.36, 0.15), ("B", 0.66, 0.76, 0.98)):
+		_ON.append((_row + _sd, _mx, _hy, _ky, _ty))
+
+
+def _onager_parts():
+	parts = []
+	for leg, mx, hy, ky, ty in _ON:
+		y0, y1 = (0.0, 0.55) if leg[0] == "F" else (0.55, 1.0)
+		for x0, x1, z1, bone in ((0.0, 0.245, 0.47, "shin_"), (0.245, 0.39, 0.46, "thigh_")):
+			a, b = sorted((mx(x0), mx(x1)))
+			parts.append(((a, y0, 0.0), (b, y1, z1), bone + leg))
+	return parts + [((0.36, 0.0, 0.66), (0.64, 0.31, 0.84), "gun"), ((0.33, 0.0, 0.69), (0.67, 1.0, 1.0), "turret")]
+
+
+CREATURES["am_onager"] = dict(_legion_src("am_onager"), civ="mechanicus", height=7.5 * ON_K, move_scale=2.6, blend=0.0, tris=11000, smooth=45,
+	tex_max=2048, faces=True, bake=True,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.56, 0.4), (0.5, 0.56, 0.69)),
+		("turret", "body", (0.5, 0.56, 0.69), (0.5, 0.56, 0.9)), ("gun", "turret", (0.5, 0.31, 0.75), (0.5, 0.02, 0.75))]
+		+ sum([[("thigh_" + leg, "body", (mx(0.37), hy, 0.28), (mx(0.26), ky, 0.42)),
+			("shin_" + leg, "thigh_" + leg, (mx(0.26), ky, 0.42), (mx(0.03), ty, 0.0))] for leg, mx, hy, ky, ty in _ON], []),
+	parts=_onager_parts(), anims=_onager_anims())
+
+
+# Sydonian Dragoon: andador de pernas longas (joelho para trás) com o
+# cavaleiro Skitarii e a lança taser.
+def _dragoon_anims():
+	def legs(D, H, T, body, move):
+		for side, ph in (("R", 0.0), ("L", 0.5)):
+			off, pitch = move(ph)
+			ankle = H["foot_" + side] + off
+			tip = _ik3(D, H, "thigh_" + side, "shin_" + side, H["foot_" + side], body, ankle)
+			D["foot_" + side] = Matrix.Translation(tip) @ _rx(pitch) @ Matrix.Translation(-H["foot_" + side])
+		return D
+
+	def top(D, H, body, rider=0.0, rider_yaw=0.0, head=0.0):
+		R = Matrix.Rotation(math.radians(rider_yaw), 4, "Z") @ Matrix.Rotation(math.radians(rider), 4, "X")
+		D["rider"] = body @ _pivot(H["rider"], R)
+		D["head"] = body @ _pivot(H["head"], Matrix.Rotation(math.radians(head), 4, "Z"))
+
+	def planted(D, H, T, body):
+		return legs(D, H, T, body, lambda ph: (Vector(), 0.0))
+
+	def walk(t, H, T):
+		since = min(t % 0.5, (t - 0.5) % 0.5)
+		thud = _thud(since)
+		s = math.sin(2 * math.pi * t)
+		body = _am_body(H, bob=-0.16 * thud - 0.1, pitch=1.5 * thud, roll=-2.0 * s, sway=-0.1 * s, yaw=2.0 * s)
+
+		def move(ph):
+			y, z, w = _am_step((t + ph) % 1.0, 0.6, 2.2, 0.75)
+			return Vector((0, y, z)), 12 * math.sin(math.pi * w)
+
+		D = legs({"body": body}, H, T, body, move)
+		top(D, H, body, rider=2.0 * thud, rider_yaw=-1.5 * s)
+		return D
+
+	def idle(t, H, T):
+		w = math.sin(2 * math.pi * t)
+		body = _am_body(H, bob=-0.05 + 0.012 * math.sin(2 * math.pi * 5 * t), yaw=1.0 * w)
+		D = planted({"body": body}, H, T, body)
+		top(D, H, body, rider_yaw=7 * math.sin(2 * math.pi * t + 1.0), head=14 * w)
+		return D
+
+	def charge(t, H, T):
+		# recua, o andador dá o bote e a lança desce na estocada
+		k = shape("strike", t, 0.0)
+		body = _am_body(H, back=-0.55 * k, pitch=7 * k, bob=-0.1 - 0.25 * max(0.0, k))
+		D = planted({"body": body}, H, T, body)
+		top(D, H, body, rider=9 * k)
+		return D
+
+	def death(t, H, T):
+		k = min(1.0, t * 1.2) ** 1.6
+		body = _am_body(H, bob=-2.6 * k, pitch=24 * k, roll=-14 * k, back=-0.4 * k)
+		D = planted({"body": body}, H, T, body)
+		top(D, H, body, rider=18 * k, head=20 * k)
+		return D
+
+	return {"idle": {"frames": 90, "loop": True, "fn": idle}, "walk": {"frames": 36, "loop": True, "fn": walk},
+		"attack": {"frames": 34, "loop": False, "fn": charge}, "death": {"frames": 50, "loop": False, "fn": death}}
+
+
+_DR = [("R", 0.34, 0.27, 0.19, 0.0, 0.43), ("L", 0.66, 0.73, 0.81, 0.57, 1.0)]
+CREATURES["am_dragoon"] = dict(_legion_src("am_dragoon"), civ="mechanicus", height=7.5, move_scale=2.6, blend=0.0, tris=9000, smooth=45,
+	tex_max=2048, faces=True, bake=True,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.62, 0.52), (0.5, 0.62, 0.68)),
+		("rider", "body", (0.5, 0.64, 0.72), (0.5, 0.64, 0.95)), ("head", "body", (0.5, 0.47, 0.64), (0.5, 0.33, 0.64))]
+		+ sum([[("thigh_" + sd, "body", (hx, 0.60, 0.51), (kx, 0.71, 0.34)), ("shin_" + sd, "thigh_" + sd, (kx, 0.71, 0.34), (fx, 0.62, 0.11)),
+			("foot_" + sd, "shin_" + sd, (fx, 0.62, 0.11), (fx, 0.42, 0.02))] for sd, hx, kx, fx, _, _ in _DR], []),
+	# pé, canela e coxa de cada lado (o estandarte entre as pernas fica no
+	# corpo); o cavaleiro com a lança numa peça só; a cabeça do andador na frente
+	parts=sum([[((x0, 0.0, 0.0), (x1, 1.0, 0.13), "foot_" + sd), ((x0, 0.45, 0.13), (x1, 1.0, 0.335), "shin_" + sd),
+		((x0, 0.45, 0.335), (x1, 1.0, 0.49), "thigh_" + sd)] for sd, _, _, _, x0, x1 in _DR], [])
+		+ [((0.0, 0.0, 0.725), (1.0, 1.0, 1.0), "rider"), ((0.25, 0.0, 0.55), (0.75, 0.42, 0.725), "head")],
+	anims=_dragoon_anims())
+
+
 # Tanques e máquinas das Sororitas e dos Mecânicos: faces do avesso consertadas.
 for _k in ("sor_immolator", "sor_exorcist", "am_leman_russ", "am_hell_stalker", "am_cathedral_tank", "am_omnissiah", "am_aetos"):
 	CREATURES[_k] = dict(CREATURES[_k], faces=True)

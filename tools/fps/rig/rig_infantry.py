@@ -404,8 +404,10 @@ INFANTRY["sm_techmarine_t"] = _kit("sm_techmarine", "marines", 1.5, 0.8, tris=70
 # costas acima da cabeça). Mantos: pernas sem separar; o que vai nas costas
 # segue inteiro com o peito.
 INFANTRY["am_skitarii_t"] = _kit("am_skitarii", "mechanicus", 1.0, 0.92)
-INFANTRY["am_enginseer_t"] = _kit("am_enginseer", "mechanicus", 1.05, 0.9, tris=6000, split_legs=0, arm_weights=True,
-	rigid=[((0.0, 0.5, 0.6), (1.0, 1.0, 1.0), "chest")])
+# A mochila (só o meio: a caixa larga pegava a metade de trás dos braços e o
+# manto virava "asas") no peito, e o manto pendendo do quadril (robe()).
+INFANTRY["am_enginseer_t"] = _kit("am_enginseer", "mechanicus", 1.05, 0.9, tris=11000, split_legs=0, arm_weights=True,
+	rigid=[((0.34, 0.5, 0.62), (0.66, 1.0, 1.0), "chest")], robe=(0.045, 0.56, 0.28))
 INFANTRY["am_dominus_t"] = _kit("am_dominus", "mechanicus", 1.15, 0.88, tris=7000, split_legs=0, arm_weights=True,
 	rigid=[((0.0, 0.5, 0.5), (1.0, 1.0, 1.0), "chest")])
 # Segundo lote: o Kataphron (servidor de batalha pesado, pose T, punhos) e o
@@ -1354,6 +1356,30 @@ def rigid(char, boxes):
 		log("   %d vértices presos em %s" % (len(inside), bone))
 
 
+def robe(char, hem, waist, follow):
+	"""Manto longo (da barra hem à cintura waist, frações da altura): pende do
+	quadril e, quanto mais perto da barra, mais acompanha a coxa do lado (até
+	follow), misturando os dois lados no meio. Sem pesos de braço nem de
+	canela: o manto não estica com as mãos nem rasga no passo."""
+	lo, hi = bounds([char])
+	groups = {n: char.vertex_groups.get(n) or char.vertex_groups.new(name=n) for n in ("hip", "thigh_L", "thigh_R")}
+	count = 0
+	for v in char.data.vertices:
+		fz = (v.co.z - lo.z) / (hi.z - lo.z)
+		fx = (v.co.x - lo.x) / (hi.x - lo.x)
+		if not hem <= fz < waist or abs(fx - 0.5) > 0.24:
+			continue
+		leg = follow * (waist - fz) / (waist - hem)
+		left = min(1.0, max(0.0, (fx - 0.44) / 0.12))
+		for g in char.vertex_groups:
+			g.remove([v.index])
+		for name, w in (("hip", 1.0 - leg), ("thigh_L", leg * left), ("thigh_R", leg * (1.0 - left))):
+			if w > 0.0:
+				groups[name].add([v.index], w, "REPLACE")
+		count += 1
+	log("   manto: %d vértices pendem do quadril" % count)
+
+
 def recolor(cfg):
 	"""Copia texturas com cores chapadas trocadas ("recolor": {textura:
 	[((r, g, b), tolerância, (r, g, b)), ...]}, cores de 0 a 1) para
@@ -1546,6 +1572,8 @@ def build(name, cfg):
 		split_legs(char, cfg.get("split_legs", 0.4))
 	bpy.data.objects.remove(body, do_unlink=True)
 	rigid(char, cfg.get("rigid", []))
+	if cfg.get("robe"):
+		robe(char, *cfg["robe"])
 	if cfg.get("islands"):
 		rigid_islands(char, cfg["islands"], cfg.get("islands_all", False))
 	if cfg.get("tear_arms"):

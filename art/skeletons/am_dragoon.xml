@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (am_dragoon). -->
+<skeletons>
+  <standard_skeleton title="am_dragoon" id="am_dragoon">
+    <bone name="am_dragoon_root">
+      <bone name="am_dragoon_body">
+        <bone name="am_dragoon_rider">
+        </bone>
+        <bone name="am_dragoon_head">
+        </bone>
+        <bone name="am_dragoon_thigh_R">
+          <bone name="am_dragoon_shin_R">
+            <bone name="am_dragoon_foot_R">
+            </bone>
+          </bone>
+        </bone>
+        <bone name="am_dragoon_thigh_L">
+          <bone name="am_dragoon_shin_L">
+            <bone name="am_dragoon_foot_L">
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="am_dragoon" target="am_dragoon">
+    <identifier>
+      <root>am_dragoon_root</root>
+    </identifier>
+    <bone name="am_dragoon_root">
+      <target>am_dragoon_root</target>
+      <bone name="am_dragoon_body">
+        <target>am_dragoon_body</target>
+        <bone name="am_dragoon_rider">
+          <target>am_dragoon_rider</target>
+        </bone>
+        <bone name="am_dragoon_head">
+          <target>am_dragoon_head</target>
+        </bone>
+        <bone name="am_dragoon_thigh_R">
+          <target>am_dragoon_thigh_R</target>
+          <bone name="am_dragoon_shin_R">
+            <target>am_dragoon_shin_R</target>
+            <bone name="am_dragoon_foot_R">
+              <target>am_dragoon_foot_R</target>
+            </bone>
+          </bone>
+        </bone>
+        <bone name="am_dragoon_thigh_L">
+          <target>am_dragoon_thigh_L</target>
+          <bone name="am_dragoon_shin_L">
+            <target>am_dragoon_shin_L</target>
+            <bone name="am_dragoon_foot_L">
+              <target>am_dragoon_foot_L</target>
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

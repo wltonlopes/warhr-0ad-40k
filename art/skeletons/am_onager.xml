@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (am_onager). -->
+<skeletons>
+  <standard_skeleton title="am_onager" id="am_onager">
+    <bone name="am_onager_root">
+      <bone name="am_onager_body">
+        <bone name="am_onager_turret">
+          <bone name="am_onager_gun">
+          </bone>
+        </bone>
+        <bone name="am_onager_thigh_FR">
+          <bone name="am_onager_shin_FR">
+          </bone>
+        </bone>
+        <bone name="am_onager_thigh_BR">
+          <bone name="am_onager_shin_BR">
+          </bone>
+        </bone>
+        <bone name="am_onager_thigh_FL">
+          <bone name="am_onager_shin_FL">
+          </bone>
+        </bone>
+        <bone name="am_onager_thigh_BL">
+          <bone name="am_onager_shin_BL">
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="am_onager" target="am_onager">
+    <identifier>
+      <root>am_onager_root</root>
+    </identifier>
+    <bone name="am_onager_root">
+      <target>am_onager_root</target>
+      <bone name="am_onager_body">
+        <target>am_onager_body</target>
+        <bone name="am_onager_turret">
+          <target>am_onager_turret</target>
+          <bone name="am_onager_gun">
+            <target>am_onager_gun</target>
+          </bone>
+        </bone>
+        <bone name="am_onager_thigh_FR">
+          <target>am_onager_thigh_FR</target>
+          <bone name="am_onager_shin_FR">
+            <target>am_onager_shin_FR</target>
+          </bone>
+        </bone>
+        <bone name="am_onager_thigh_BR">
+          <target>am_onager_thigh_BR</target>
+          <bone name="am_onager_shin_BR">
+            <target>am_onager_shin_BR</target>
+          </bone>
+        </bone>
+        <bone name="am_onager_thigh_FL">
+          <target>am_onager_thigh_FL</target>
+          <bone name="am_onager_shin_FL">
+            <target>am_onager_shin_FL</target>
+          </bone>
+        </bone>
+        <bone name="am_onager_thigh_BL">
+          <target>am_onager_thigh_BL</target>
+          <bone name="am_onager_shin_BL">
+            <target>am_onager_shin_BL</target>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

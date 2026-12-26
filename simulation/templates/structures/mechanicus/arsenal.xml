@@ -10,11 +10,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="28.9" depth="27.0"/>
-    <Height>17.5</Height>
+    <Square width="28.8" depth="26.9"/>
+    <Height>17.4</Height>
   </Footprint>
   <Obstruction>
-    <Static width="26.9" depth="25.0"/>
+    <Static width="26.8" depth="24.9"/>
   </Obstruction>
   <Health>
     <Max>2600</Max>
@@ -59,7 +59,7 @@
     </orbital_laser>
   </AirSupportProvider>
   <StatusBars>
-    <HeightOffset>20.5</HeightOffset>
+    <HeightOffset>20.4</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dow/mechanicus/arsenal.xml</Actor>

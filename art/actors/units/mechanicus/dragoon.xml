@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sydonian Dragoon: cavalaria mecânica com a lança taser (tools/dow/legion_units.py; malha de tools/fps/rig/rig_creature.py am_dragoon). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>skeletal/mechanicus/am_dragoon.dae</mesh>
+			<textures>
+				<texture file="skeletal/mechanicus/am_dragoon.png" name="baseTex"/>
+				<texture file="skeletal/mechanicus/am_dragoon_norm.png" name="normTex"/>
+				<texture file="skeletal/mechanicus/am_dragoon_spec.png" name="specTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle">
+			<animations>
+				<animation file="creature/am_dragoon/idle.dae" name="Idle" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="Walk">
+			<animations>
+				<animation file="creature/am_dragoon/walk.dae" name="Walk" speed="14"/>
+			</animations>
+		</variant>
+		<variant name="Run">
+			<animations>
+				<animation file="creature/am_dragoon/walk.dae" name="Run" speed="18"/>
+			</animations>
+		</variant>
+		<variant name="attack_melee">
+			<animations>
+				<animation event="0.5" file="creature/am_dragoon/attack.dae" name="attack_melee" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="death">
+			<animations>
+				<animation file="creature/am_dragoon/death.dae" name="Death" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans_parallax_spec.xml</material>
+</actor>

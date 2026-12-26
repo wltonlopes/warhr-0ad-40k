@@ -149,6 +149,18 @@
 				"Max": 4
 			},
 			{
+				"Template": "units/mechanicus/dragoon",
+				"Category": "armor",
+				"Cost": 200,
+				"Max": 4
+			},
+			{
+				"Template": "units/mechanicus/onager",
+				"Category": "armor",
+				"Cost": 260,
+				"Max": 4
+			},
+			{
 				"Template": "units/mechanicus/leman_russ",
 				"Category": "armor",
 				"Cost": 253,

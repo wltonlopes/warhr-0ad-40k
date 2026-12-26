@@ -224,13 +224,13 @@
 				"kind": "Veículo"
 			},
 			{
-				"name": "Leman Russ da Forja",
-				"icon": "units/mechanicus/am_leman_russ.png",
+				"name": "Sydonian Dragoon",
+				"icon": "units/mechanicus/am_dragoon.png",
 				"kind": "Veículo"
 			},
 			{
-				"name": "Aetos",
-				"icon": "units/mechanicus/am_aetos.png",
+				"name": "Onager Dunecrawler",
+				"icon": "units/mechanicus/am_onager.png",
 				"kind": "Veículo"
 			},
 			{
