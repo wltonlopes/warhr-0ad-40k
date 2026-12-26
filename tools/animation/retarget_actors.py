@@ -368,13 +368,45 @@ def elbows_out(out, rots, local, need):
 				arm_ik(out, rots, local, f, up, fore, hand, target, k * (sg * side + np.array((0.0, ELBOW_UP, 0.0))))
 
 
+def straight_wrists(out, rots, local, bind):
+	"""O IK leva o antebraço mas deixa a mão com a direção da animação: o
+	pulso dobrava até 165 graus e a manopla se amassava. A mão (e os dedos)
+	passa a dobrar no máximo WRIST_MAX graus em relação ao antebraço, contra
+	a pose de ligação; a arma e o escudo guardam a direção que tinham."""
+	for side in ("L", "R"):
+		fore, hand = NAMES.index("forearm_" + side), NAMES.index("hand_" + side)
+		rel0 = bind[fore][1].T @ bind[hand][1]
+		sub = [hand] + descendants(hand)
+		for f in range(len(out)):
+			delta = rots[f, hand] @ (rots[f, fore] @ rel0).T
+			ang = np.arccos(np.clip((np.trace(delta) - 1) / 2, -1.0, 1.0))
+			over = np.degrees(ang) - WRIST_MAX
+			if over <= 0:
+				continue
+			axis = np.array((delta[2, 1] - delta[1, 2], delta[0, 2] - delta[2, 0], delta[1, 0] - delta[0, 1]))
+			if np.linalg.norm(axis) < 1e-6:
+				continue
+			# desfaz o excesso, no sentido contrário ao da dobra
+			back = rot_about(axis / np.linalg.norm(axis), -over)
+			for c in sub:
+				if c == hand or NAMES[c].startswith("finger"):
+					rots[f, c] = back @ rots[f, c]
+			for c in sub:
+				if c != hand:
+					out[f, c, :3] = out[f, PARENTS[c], :3] + rots[f, PARENTS[c]] @ local[c]
+				out[f, c, 3:] = mat_to_quat(rots[f, c])
+
+
+WRIST_MAX = 30.0
+
+
 # Folga do cotovelo além da meia largura do tronco (fração da altura).
 ELBOW_CLEAR = 0.07
 # O cotovelo abre para fora e sobe (o ângulo do braço que segura a arma).
 ELBOW_UP = 0.5
 ELBOW_NEED = None
 # Malhas de armadura rígida (tools/fps/rig/rig_infantry.py armour).
-ARMOUR_RIGID = ("ec_legionary_t", "ec_noise_marine2_t")
+ARMOUR_RIGID = ("ec_legionary_t", "ec_noise_marine2_t", "sm_blood_angel_t", "sm_dark_angel_t")
 CURRENT_MESH = None
 ELBOWS = {}
 
@@ -709,6 +741,8 @@ def retarget_psa(data, bind, root, untwist=False, aim_left=False, chest=None, id
 		grip_left(out, rots, states, local, GRIP_SPAN * (height or 0.0) if untwist else 0.0)
 		if untwist and ELBOW_NEED:
 			elbows_out(out, rots, local, ELBOW_NEED)
+		if untwist:
+			straight_wrists(out, rots, local, bind)
 	if feet:
 		plant_feet(out, rots, feet, height)
 	mid = seam_frame(out, height or 4.0) if loop else None

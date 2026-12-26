@@ -154,7 +154,7 @@ ACTOR_TEXT = {
 		"noise_marine": _biped("ec_noise_marine2_t", "assault_rifle", LAUNCHER, "Noise Marine: o Blastmaster sônico", True),
 		"infractor": _biped("ec_infractor_t", "axe_pistol", [("tripo_imperial_power_sword", "weapon_R"), ("tripo_marines_bolt_pistol", "weapon_L")],
 			"Infractor: espada de duelo e pistola bolt"),
-		"flawless_blade": _biped("ec_flawless_blade_t", "axe_pistol", [("tripo_eldar_power_sword", "weapon_R")],
+		"flawless_blade": _biped("ec_legionary_t", "axe_pistol", [("tripo_eldar_power_sword", "weapon_R")],
 			"Flawless Blade: o sabre dos duelistas perfeitos"),
 		"daemonette": _biped("ec_daemonette_t", "brute", [], "Daemonette de Slaanesh: as garras de caranguejo"),
 		"seeker": _creature("ec_seeker", "Seeker de Slaanesh: a montaria de língua comprida com a Daemonette", walk_speed=16, run_speed=22,
@@ -296,7 +296,7 @@ def _emperors_children(f):
 	u["infractor"] = U("Infractor", actor("emperors_children", "infractor"), portrait("ec_infractor_t"), 460, H.A_MARINE, 12.5,
 		R("Pistola bolt", 35, 1000, ammo="bolt", snd="bolt", Pierce=14, Crush=4), M("Espada de duelo", 700, Hack=40, Pierce=10),
 		desc="Duelista veloz dos Filhos do Imperador: atira correndo e chega na espada.", charge=(1000, 8))
-	u["flawless_blade"] = U("Flawless Blade", actor("emperors_children", "flawless_blade"), portrait("ec_flawless_blade_t"), 900, H.A_TERM, 12.0, None,
+	u["flawless_blade"] = U("Flawless Blade", actor("emperors_children", "flawless_blade"), portrait("ec_legionary_t"), 900, H.A_TERM, 12.0, None,
 		M("Sabre perfeito", 600, splash=(3, {"Hack": 15}), Hack=55, Pierce=15),
 		desc="A elite de Fulgrim: duelistas que buscam a perfeição em cada golpe, rápidos e letais.")
 	f["squads"]["squad_infractors"] = S("Infractors", "Duelistas velozes com espada e pistola bolt: atiram correndo até o corpo a corpo.",

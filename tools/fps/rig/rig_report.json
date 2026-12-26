@@ -540,7 +540,7 @@
 			0.0
 		],
 		"texture": "skeletal/chaos/ec_daemon_princess_t.png",
-		"tris": 9000,
+		"tris": 8944,
 		"tris_original": 49996
 	},
 	"ec_daemonette_t": {
@@ -594,33 +594,33 @@
 	"ec_legionary_t": {
 		"max": [
 			3.985,
-			1.443,
+			1.447,
 			6.416
 		],
 		"mesh": "skeletal/chaos/ec_legionary_t.dae",
 		"min": [
 			-3.985,
-			-1.171,
+			-1.174,
 			0.0
 		],
 		"texture": "skeletal/chaos/ec_legionary_t.png",
-		"tris": 5000,
+		"tris": 8000,
 		"tris_original": 50000
 	},
 	"ec_noise_marine2_t": {
 		"max": [
-			3.675,
-			1.501,
+			3.67,
+			1.507,
 			6.63
 		],
 		"mesh": "skeletal/chaos/ec_noise_marine2_t.dae",
 		"min": [
-			-3.675,
-			-1.208,
+			-3.67,
+			-1.188,
 			0.0
 		],
 		"texture": "skeletal/chaos/ec_noise_marine2_t.png",
-		"tris": 5000,
+		"tris": 8000,
 		"tris_original": 50000
 	},
 	"ec_noise_marine_t": {

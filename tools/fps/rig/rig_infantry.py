@@ -311,6 +311,9 @@ _EC_NOISE_ARMOUR = dict(shoulder=(0.67, 0.67), elbow=(0.826, 0.65), wrist=(0.908
 INFANTRY["ec_legionary_t"] = _legion("ec_legionary", 1.5, 0.9, split_legs=0, skirt=0.2, armour=_EC_ARMOUR, rigid=[((0.0, 0.55, 0.72), (1.0, 1.0, 1.0), "chest")])
 INFANTRY["ec_noise_marine2_t"] = _legion("ec_noise_marine2", 1.55, 0.9, split_legs=0, skirt=0.2, armour=_EC_NOISE_ARMOUR,
 	rigid=[((0.0, 0.5, 0.74), (1.0, 1.0, 1.0), "chest")])
+# Manoplas com dedos: 5 mil triângulos deixavam a mão picotada.
+for _k in ("ec_legionary_t", "ec_noise_marine2_t"):
+	INFANTRY[_k]["tris"] = 8000
 INFANTRY["ec_daemonette_t"] = _legion("ec_daemonette", 1.15, 0.88)
 
 
@@ -338,7 +341,7 @@ INFANTRY["sor_servitor_t"] = _kit("sor_servitor", "sororitas", 1.0, 0.93, split_
 INFANTRY["sor_seraphim_t"] = _kit("sor_seraphim", "sororitas", 1.05, 0.88, split_legs=0,
 	pose={"hand_R": (0.05, 0.2, 0.74), "elbow_R": (0.22, 0.22, 0.745), "hand_L": (0.95, 0.2, 0.74), "elbow_L": (0.78, 0.22, 0.745)},
 	rigid=[((0.0, 0.45, 0.45), (1.0, 1.0, 1.0), "chest")])
-INFANTRY["sor_living_saint_t"] = _kit("sor_living_saint", "sororitas", 1.25, 0.86, tris=8000, split_legs=0, widen=False,
+INFANTRY["sor_living_saint_t"] = _kit("sor_living_saint", "sororitas", 1.25, 0.86, split_legs=0, widen=False,
 	pose={"hand_R": (0.01, 0.2, 0.76), "elbow_R": (0.2, 0.22, 0.76), "hand_L": (0.99, 0.2, 0.76), "elbow_L": (0.8, 0.22, 0.76)},
 	rigid=[((0.0, 0.5, 0.4), (1.0, 1.0, 1.0), "chest")])
 # Penitent Engine: o andador do penitente (pose T, flagelos e lança-chamas
@@ -357,8 +360,19 @@ INFANTRY["ig_scion_t"] = _kit("ig_scion", "imperial", 1.0, 0.95, tris=6000)
 # Fuzileiro dos Dark Angels (dark_angels.glb): hábito do capítulo na frente
 # das pernas (sem abrir o pano), a base dos capítulos com malha própria.
 INFANTRY["sm_dark_angel_t"] = _kit("sm_dark_angel", "marines", 1.5, 0.95, tris=7000, split_legs=0, skirt=0.2)
+# Armadura que não entorta, como a dos Blood Angels: ombreiras na clavícula,
+# braços em peças rígidas e a mochila inteira no peito.
+INFANTRY["sm_dark_angel_t"].update(armour=dict(shoulder=(0.66, 0.835), elbow=(0.8, 0.765), wrist=(0.9, 0.765), pad=(0.595, 0.765), pad_low=0.755, torso=False),
+	# Peitoral e mochila no peito; abaixo deles os pesos do tronco ficam
+	# misturados (peças duras na cintura abriam um vão no tronco inclinado).
+	rigid=[((0.36, 0.68, 0.66), (0.64, 1.0, 1.0), "chest"), ((0.38, 0.0, 0.7), (0.62, 1.0, 0.84), "chest")])
 # Fuzileiro dos Blood Angels (blood_angels_corr.glb): armadura vermelha, sem pano.
 INFANTRY["sm_blood_angel_t"] = _kit("sm_blood_angel", "marines", 1.5, 0.95, tris=7000)
+# Armadura que não entorta (os capítulos usam esta malha): ombreiras na
+# clavícula, braços em peças rígidas e a mochila com os propulsores inteira
+# no peito (dividida entre coluna, quadril e braços, ela se esticava).
+INFANTRY["sm_blood_angel_t"].update(armour=dict(shoulder=(0.66, 0.84), elbow=(0.815, 0.805), wrist=(0.9, 0.78), pad=(0.61, 0.77), pad_low=0.70),
+	rigid=[((0.36, 0.74, 0.54), (0.64, 1.0, 1.0), "chest")])
 # Super unidades de 2026-12-25 (fichas na raiz do mod; GLBs triverse.ai).
 # Drazhar, Mestre das Lâminas (Drukhari): elfo alto de armadura negra com
 # espinhos nos ombros e nas costas, tabardo na frente das pernas.
@@ -376,6 +390,9 @@ INFANTRY["dg_daemon_prince_t"] = _kit("dg_daemon_prince", "chaos", 3.0, 0.84, tr
 # Lord of Change (Tzeentch): o demônio-pássaro de asas imensas atrás dos
 # braços (tudo de 0,35 de profundidade para trás vai com o peito), a faixa do
 # manto na frente.
+INFANTRY["ec_daemon_princess_t"]["back_tails"] = 0.62
+# só as raízes dos tentáculos (abaixo dos braços) inteiras com o peito
+INFANTRY["ec_daemon_princess_t"]["rigid"] = [((0.0, 0.0, 0.58), (0.4, 1.0, 0.65), "chest"), ((0.6, 0.0, 0.58), (1.0, 1.0, 0.65), "chest")]
 INFANTRY["ts_lord_of_change_t"] = _kit("ts_lord_of_change", "chaos", 3.4, 0.9, tris=10000, split_legs=0, skirt=0.2, widen=False,
 	arm_weights=True,
 	pose={"hand_R": (0.02, 0.15, 0.7), "elbow_R": (0.22, 0.15, 0.71), "hand_L": (0.98, 0.15, 0.7), "elbow_L": (0.78, 0.15, 0.71)},
@@ -637,7 +654,10 @@ INFANTRY["chaos_lord_t"] = dict(_TPOSE, civ="chaos",
 # auréola e esferas acima das costas.
 INFANTRY["chaos_possessed_t"] = dict(_TPOSE, civ="chaos",
 	src="dl_chaos_possessed/tripo_convert_765d9a2b-6e6a-4293-84ab-94e868ab8749.obj",
-	tex_file="dl_chaos_possessed/chaos_space_marine_possessed_basecolor.jpg", height=1.6, anim_scale=1.6, top=0.88, widen=True, arm_weights=True)
+	tex_file="dl_chaos_possessed/chaos_space_marine_possessed_basecolor.jpg", height=1.6, anim_scale=1.6, top=0.88, widen=True, arm_weights=True,
+	# A mochila, a auréola e as esferas com as hastes vão inteiras com o peito
+	# (seguiam os braços e se esticavam).
+	rigid=[((0.0, 0.68, 0.55), (1.0, 1.0, 1.0), "chest")])
 # Feiticeiro do Caos (dark priest sorceres.zip): manto roxo até o chão, chamas
 # psíquicas nos ombros e auréola acima do elmo.
 INFANTRY["chaos_sorcerer_t"] = dict(_TPOSE, civ="chaos",
@@ -1093,7 +1113,7 @@ def armour_weights(arm, char, a):
 		if v.index in seg or not v.groups:
 			continue
 		best = names[max(v.groups, key=lambda g: g.weight).group]
-		if best in torso:
+		if best in torso and a.get("torso", True):
 			seg[v.index] = best
 	by = {}
 	for i, n in seg.items():
@@ -1103,6 +1123,78 @@ def armour_weights(arm, char, a):
 			g.remove(idx)
 		(groups.get(n) or char.vertex_groups.new(name=n)).add(idx, 1.0, "REPLACE")
 	log("   armadura rígida: " + ", ".join("%s %d" % (n, len(i)) for n, i in sorted(by.items())))
+
+
+def back_tails(char, top):
+	"""Tentáculos que saem das costas (Princesa-Demônio): abaixo da fração top
+	da altura eles não se ligam às pernas pela malha. O que, cortado ali, não
+	chega aos pés nem é a tanga do meio vai inteiro com o peito; antes, pelos
+	pesos da superfície mais perto, esticava entre pernas, braços e costas."""
+	lo, hi = bounds([char])
+	cut = lo.z + top * (hi.z - lo.z)
+	foot = lo.z + 0.04 * (hi.z - lo.z)
+	verts = char.data.vertices
+	key, parent = {}, {}
+	def find(a):
+		while parent[a] != a:
+			parent[a] = parent[parent[a]]
+			a = parent[a]
+		return a
+	low = {}
+	for v in verts:
+		if v.co.z < cut:
+			# vértices repetidos nas costuras do UV contam como um só
+			k = key.setdefault(tuple(round(c, 4) for c in v.co), v.index)
+			low[v.index] = k
+			parent.setdefault(k, k)
+	for e in char.data.edges:
+		a, b = e.vertices
+		if a in low and b in low:
+			ra, rb = find(low[a]), find(low[b])
+			if ra != rb:
+				parent[ra] = rb
+	comps = {}
+	for i, k in low.items():
+		comps.setdefault(find(k), []).append(i)
+	moved = []
+	for idx in comps.values():
+		zs = [verts[i].co.z for i in idx]
+		x = sum(verts[i].co.x for i in idx) / len(idx)
+		leg = min(zs) < foot and len(idx) > 0.03 * len(low)
+		if not leg and abs(x - (lo.x + hi.x) / 2) > 0.05 * (hi.x - lo.x):
+			moved += idx
+		log("   parte baixa: %d vértices, x %.2f, z %.2f..%.2f %s" % (len(idx), x, min(zs), max(zs), "-> peito" if idx[0] in moved else "fica"))
+	# O tentáculo que encosta numa perna fica ligado a ela: o modelo é
+	# simétrico, então o espelho do par já achado completa o que falta.
+	near = 0.035 * (hi.z - lo.z)
+	found = [verts[i].co.copy() for i in moved]
+	have = set(moved)
+	mirror = [i for i in low if i not in have and any((Vector((-verts[i].co.x, verts[i].co.y, verts[i].co.z)) - q).length < near for q in found)]
+	log("   tentáculos: %d vértices pelo espelho" % len(mirror))
+	moved += mirror
+	group = char.vertex_groups.get("chest") or char.vertex_groups.new(name="chest")
+	for g in char.vertex_groups:
+		g.remove(moved)
+	group.add(moved, 1.0, "REPLACE")
+	log("   tentáculos: %d vértices presos no peito" % len(moved))
+	# emendas do tentáculo com as pernas e os braços: viravam lâminas
+	import bmesh
+	tail = set(moved)
+	names = {g.index: g.name for g in char.vertex_groups}
+	limb = set()
+	for v in char.data.vertices:
+		if v.index not in tail and v.groups:
+			if names[max(v.groups, key=lambda g: g.weight).group].split("_")[0] in ("thigh", "leg", "foot", "toe"):
+				limb.add(v.index)
+	bm = bmesh.new()
+	bm.from_mesh(char.data)
+	bm.verts.ensure_lookup_table()
+	bad = [f for f in bm.faces if any(v.index in tail for v in f.verts) and any(v.index in limb for v in f.verts)]
+	if bad:
+		bmesh.ops.delete(bm, geom=bad, context="FACES")
+		bm.to_mesh(char.data)
+	bm.free()
+	log("   %d triângulos entre tentáculo e membros apagados" % len(bad))
 
 
 def rigid_arms(arm, char):
@@ -1458,6 +1550,8 @@ def build(name, cfg):
 		rigid_islands(char, cfg["islands"], cfg.get("islands_all", False))
 	if cfg.get("tear_arms"):
 		tear_arms(char)
+	if cfg.get("back_tails"):
+		back_tails(char, cfg["back_tails"])
 
 	# A pose vira o repouso do esqueleto (pose de ligação do .dae).
 	em.select([arm])

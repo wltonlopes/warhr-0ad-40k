@@ -39,7 +39,7 @@
     <GenericName>Flawless Blade</GenericName>
     <SpecificName>Emperor's Children</SpecificName>
     <Tooltip>A elite de Fulgrim: duelistas que buscam a perfeição em cada golpe, rápidos e letais.</Tooltip>
-    <Icon>units/chaos/ec_flawless_blade_t.png</Icon>
+    <Icon>units/chaos/ec_legionary_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>
