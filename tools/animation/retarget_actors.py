@@ -270,7 +270,7 @@ REACH_BENT = 0.92
 # direito de um corpo largo, a arma ficava longe demais e o braço esquerdo
 # esticava reto sem alcançá-la.
 CENTER_WEAPON = 0.75
-FORWARD_WEAPON = 0.0
+FORWARD_WEAPON = 0.03
 
 
 # Espessura do antebraço (fração da altura) que tem de passar à frente do peito.
@@ -361,16 +361,21 @@ def elbows_out(out, rots, local, need):
 		side /= np.linalg.norm(side) + 1e-9
 		for up, fore, hand, sg in ((arm_l, FOREARM_L, HAND_L, 1.0), (ARM_R, fr, HAND_R, -1.0)):
 			target = out[f, hand, :3].copy()
-			for k in (1.0, 2.0, 4.0, 8.0):
+			for k in (1.0, 2.0, 4.0, 8.0, 16.0):
 				lat = sg * np.dot(out[f, fore, :3] - mid, side)
 				if lat >= need:
 					break
-				arm_ik(out, rots, local, f, up, fore, hand, target, k * sg * side + np.array((0.0, -0.3 * k, 0.0)))
+				arm_ik(out, rots, local, f, up, fore, hand, target, k * (sg * side + np.array((0.0, ELBOW_UP, 0.0))))
 
 
 # Folga do cotovelo além da meia largura do tronco (fração da altura).
-ELBOW_CLEAR = 0.02
+ELBOW_CLEAR = 0.07
+# O cotovelo abre para fora e sobe (o ângulo do braço que segura a arma).
+ELBOW_UP = 0.5
 ELBOW_NEED = None
+# Malhas de armadura rígida (tools/fps/rig/rig_infantry.py armour).
+ARMOUR_RIGID = ("ec_legionary_t", "ec_noise_marine2_t")
+CURRENT_MESH = None
 ELBOWS = {}
 
 # Quanto o cotovelo esquerdo abre para fora (e para baixo) ao voltar à arma.
@@ -663,6 +668,16 @@ def retarget_psa(data, bind, root, untwist=False, aim_left=False, chest=None, id
 			for f in range(nf):
 				for b in range(nb):
 					out[f, b, 3:] = mat_to_quat(rots[f, b])
+	if CURRENT_MESH in ARMOUR_RIGID:
+		# Armadura (rig_infantry armour): a clavícula, com a ombreira inteira
+		# nela, fica parada no peito; o braço gira por baixo da ombreira.
+		ch = NAMES.index("chest")
+		for name in ("shoulder_L", "shoulder_R"):
+			b = NAMES.index(name)
+			rel = bind[ch][1].T @ bind[b][1]
+			for f in range(nf):
+				rots[f, b] = rots[f, ch] @ rel
+				out[f, b, 3:] = mat_to_quat(rots[f, b])
 	if aim_left:
 		arm_l = NAMES.index("arm_L")
 		q = aim_matrix()
@@ -858,7 +873,8 @@ def main():
 			chests[mesh_rel] = (chest_front(pm), foot_points(pm), float(pm["pos"][:, 1].max() - pm["pos"][:, 1].min()),
 				abduct_angle(pm, ratio[0]))
 		front, feet, height, abduct = chests[mesh_rel]
-		global ELBOW_NEED
+		global ELBOW_NEED, CURRENT_MESH
+		CURRENT_MESH = mesh
 		if mesh_rel not in ELBOWS:
 			th = torso_half_width(pp.pmd_of(os.path.join(MOD, "art", "meshes", mesh_rel)))
 			ELBOWS[mesh_rel] = None if th is None else th[0] + ELBOW_CLEAR * height

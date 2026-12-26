@@ -300,11 +300,16 @@ INFANTRY["ec_tormentor_t"] = _legion("ec_tormentor", 1.5, 0.93)
 INFANTRY["ec_infractor_t"] = _legion("ec_infractor", 1.5, 0.93)
 INFANTRY["ec_flawless_blade_t"] = _legion("ec_flawless_blade", 1.55, 0.88, split_legs=0)
 # Daemonette de Slaanesh (demonete_female_demon.glb): garras de caranguejo, crista alta (o topo da cabeça fica abaixo dela).
+# Armadura que não entorta (armour_joints, armour_weights): frações da caixa
+# do lado esquerdo (x, altura) do ombro (centro da ombreira), do cotovelo e do
+# pulso; pad = x da ombreira, pad_low = onde ela acaba embaixo.
+_EC_ARMOUR = dict(shoulder=(0.657, 0.693), elbow=(0.80, 0.678), wrist=(0.89, 0.678), pad=(0.62, 0.72), pad_low=0.61)
+_EC_NOISE_ARMOUR = dict(shoulder=(0.67, 0.67), elbow=(0.826, 0.65), wrist=(0.908, 0.65), pad=(0.62, 0.73), pad_low=0.596)
 # Emperor's Children novos (2026-12-25): Legionário (o fuzileiro, no lugar do
 # Tormentor) e Noise Marine (os alto-falantes na mochila, inteiros com o peito).
 # O pano da frente pende do quadril.
-INFANTRY["ec_legionary_t"] = _legion("ec_legionary", 1.5, 0.9, split_legs=0, skirt=0.2, rigid_arms=True, rigid=[((0.0, 0.55, 0.72), (1.0, 1.0, 1.0), "chest")])
-INFANTRY["ec_noise_marine2_t"] = _legion("ec_noise_marine2", 1.55, 0.9, split_legs=0, skirt=0.2, rigid_arms=True,
+INFANTRY["ec_legionary_t"] = _legion("ec_legionary", 1.5, 0.9, split_legs=0, skirt=0.2, armour=_EC_ARMOUR, rigid=[((0.0, 0.55, 0.72), (1.0, 1.0, 1.0), "chest")])
+INFANTRY["ec_noise_marine2_t"] = _legion("ec_noise_marine2", 1.55, 0.9, split_legs=0, skirt=0.2, armour=_EC_NOISE_ARMOUR,
 	rigid=[((0.0, 0.5, 0.74), (1.0, 1.0, 1.0), "chest")])
 INFANTRY["ec_daemonette_t"] = _legion("ec_daemonette", 1.15, 0.88)
 
@@ -1030,6 +1035,76 @@ def arm_weights(arm, char):
 		log("   braço %s: pesos refeitos em %d vértices (ombro %.2f cotovelo %.2f pulso %.2f)" % (side, changed, shoulder, elbow, wrist))
 
 
+def armour_point(lo, hi, side, fx, fz, depth):
+	"""Ponto do lado (fx do lado esquerdo, espelhado no direito) na altura fz
+	e na profundidade (y do mundo) depth."""
+	x = fx if side == "L" else 1.0 - fx
+	p = fraction(lo, hi, (x, 0.5, fz))
+	p.y = depth
+	return p
+
+
+def armour_joints(arm, char, a):
+	"""Armadura (Astartes): as juntas do braço no eixo do braço do modelo. O
+	ombro vai para o centro da ombreira (o braço gira lá, não dentro do
+	peitoral), o cotovelo e o pulso nas folgas entre as placas."""
+	lo, hi = bounds([char])
+	for side in ("L", "R"):
+		depth = arm.pose.bones["forearm_" + side].head.y
+		sh, el, wr = (armour_point(lo, hi, side, a[k][0], a[k][1], depth) for k in ("shoulder", "elbow", "wrist"))
+		aim_bone(arm, "shoulder_" + side, sh, True)
+		aim_bone(arm, "arm_" + side, el, True)
+		aim_bone(arm, "forearm_" + side, wr, True)
+		aim_bone(arm, "hand_" + side, wr + (wr - el).normalized() * arm.data.bones["hand_" + side].length)
+		log("   armadura %s: ombro %s cotovelo %s pulso %s" % (side, [round(c, 2) for c in sh], [round(c, 2) for c in el], [round(c, 2) for c in wr]))
+
+
+def armour_weights(arm, char, a):
+	"""Armadura que não entorta: cada peça inteira num osso só. A ombreira
+	(x entre pad[0] e pad[1] do lado, acima de pad_low) com a clavícula
+	(shoulder_*): o braço gira por baixo dela; braço até o cotovelo,
+	antebraço até o pulso e a mão; o tronco, cada vértice com o osso que mais
+	pesa nele (peito, coluna, quadril), sem mistura."""
+	lo, hi = bounds([char])
+	groups = {g.name: g for g in char.vertex_groups}
+	names = {g.index: g.name for g in char.vertex_groups}
+	def gx(fx):
+		return fraction(lo, hi, (fx, 0.5, 0.5)).x
+	low = fraction(lo, hi, (0.5, 0.5, a["pad_low"])).z
+	arm_low = fraction(lo, hi, (0.5, 0.5, a.get("arm_low", a["pad_low"] - 0.06))).z
+	torso = {"hip", "spine", "spine1", "chest", "neck"}
+	seg = {}
+	for side, sign in (("L", 1.0), ("R", -1.0)):
+		mid = gx(0.5)
+		x0, x1 = sign * (gx(a["pad"][0] if side == "L" else 1 - a["pad"][0]) - mid), sign * (gx(a["pad"][1] if side == "L" else 1 - a["pad"][1]) - mid)
+		xe = sign * (gx(a["elbow"][0] if side == "L" else 1 - a["elbow"][0]) - mid)
+		xw = sign * (gx(a["wrist"][0] if side == "L" else 1 - a["wrist"][0]) - mid)
+		for v in char.data.vertices:
+			co = char.matrix_world @ v.co
+			x = sign * (co.x - mid)
+			if x < x0:
+				continue
+			if x < x1:
+				if co.z >= low:
+					seg[v.index] = "shoulder_" + side
+			elif co.z >= arm_low:
+				seg[v.index] = "arm_" + side if x < xe else "forearm_" + side if x < xw else "hand_" + side
+	for v in char.data.vertices:
+		if v.index in seg or not v.groups:
+			continue
+		best = names[max(v.groups, key=lambda g: g.weight).group]
+		if best in torso:
+			seg[v.index] = best
+	by = {}
+	for i, n in seg.items():
+		by.setdefault(n, []).append(i)
+	for n, idx in by.items():
+		for g in char.vertex_groups:
+			g.remove(idx)
+		(groups.get(n) or char.vertex_groups.new(name=n)).add(idx, 1.0, "REPLACE")
+	log("   armadura rígida: " + ", ".join("%s %d" % (n, len(i)) for n, i in sorted(by.items())))
+
+
 def rigid_arms(arm, char):
 	"""Armadura nos braços (pose T): cada vértice do braço vai inteiro para um
 	só osso, pela posição ao longo dele: ombreira e braço com o braço, depois
@@ -1359,6 +1434,8 @@ def build(name, cfg):
 	em.select([arm])
 	bpy.ops.object.mode_set(mode="POSE")
 	pose_arms(arm, char, cfg["pose"], cfg.get("stretch_arms", True), islands_of(char)[0] if cfg.get("tips_main") else None)
+	if cfg.get("armour"):
+		armour_joints(arm, char, cfg["armour"])
 	bpy.ops.object.mode_set(mode="OBJECT")
 	transfer_weights(body, char)
 	if cfg.get("hip_blend", True):
@@ -1369,6 +1446,8 @@ def build(name, cfg):
 		arm_weights(arm, char)
 	if cfg.get("rigid_arms") and cfg["pose"] == "T":
 		rigid_arms(arm, char)
+	if cfg.get("armour"):
+		armour_weights(arm, char, cfg["armour"])
 	if cfg.get("rigid_parts", 0.3):
 		rigid_parts(char, cfg.get("rigid_parts", 0.3))
 	if cfg.get("split_legs", 0.4):
