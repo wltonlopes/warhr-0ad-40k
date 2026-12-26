@@ -41,7 +41,6 @@
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/chaos_death_guard/squad_cultists
-      units/chaos_death_guard/squad_militia
       units/chaos_death_guard/squad_marines
       units/chaos_death_guard/squad_possessed
       units/chaos_death_guard/squad_obliterators

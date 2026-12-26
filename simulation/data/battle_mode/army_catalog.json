@@ -989,12 +989,6 @@
 				"Max": 8
 			},
 			{
-				"Template": "units/chaos_death_guard/squad_militia",
-				"Category": "infantry",
-				"Cost": 126,
-				"Max": 8
-			},
-			{
 				"Template": "units/chaos_death_guard/squad_marines",
 				"Category": "infantry",
 				"Cost": 166,

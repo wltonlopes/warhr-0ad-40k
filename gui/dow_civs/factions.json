@@ -1341,11 +1341,10 @@
 				"desc": "Os bolters disparam projéteis empestados (dano de veneno). Nurgle abençoa primeiro, e mais cedo."
 			}
 		],
-		"builder": "Herege",
+		"builder": "Poxwalker Escravo",
 		"mode": "summon",
 		"squads": [
 			"Horda de Poxwalkers",
-			"Milícia Caótica",
 			"Plague Marines",
 			"Possuídos",
 			"Obliteradores",
@@ -1362,11 +1361,6 @@
 			{
 				"name": "Horda de Poxwalkers",
 				"icon": "units/chaos/dg_poxwalker_t.png",
-				"kind": "Esquadrão"
-			},
-			{
-				"name": "Milícia Caótica",
-				"icon": "units/chaos/chaos_militia_t.png",
 				"kind": "Esquadrão"
 			},
 			{

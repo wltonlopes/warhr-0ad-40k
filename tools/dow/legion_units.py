@@ -185,6 +185,14 @@ def _death_guard(f):
 		M("Mordidas e garras", 1100, Hack=10, Poison=6), desc="Morto-vivo da Praga do Andarilho: lento, mas se levanta de novo.", regen=1)
 	f["squads"]["squad_cultists"].update(name="Horda de Poxwalkers", members=[("cultist", 12)], profile="assault",
 		desc="Mortos-vivos da Praga do Andarilho: baratos, lentos e infecciosos. Cresce até doze.")
+	# Sem hereges humanos na Death Guard (pedido do usuário, 2026-12-25): sai a
+	# Milícia Caótica e o construtor deixa de ser o Herege: um Poxwalker
+	# escravo da praga abre as fendas.
+	f["squads"].pop("squad_militia", None)
+	u.pop("militia", None)
+	u["heretic"].update(name="Poxwalker Escravo", model=actor("death_guard", "poxwalker"), portrait=portrait("dg_poxwalker_t"), ranged=None,
+		melee=M("Garras", 1100, Hack=6, Poison=3),
+		desc="Morto-vivo escravizado pela praga: abre as fendas por onde as estruturas da Death Guard chegam.")
 	u["blightlord"] = U("Exterminador Blightlord", actor("death_guard", "blightlord"), portrait("dg_blightlord_t"), 1250, H.A_TERM, 8.0,
 		R("Bolter combinado de praga", 75, 500, ammo="bolt", snd="bolt", Pierce=30, Crush=10, Poison=10), M("Mangual de praga", 1400, Crush=60, Poison=15),
 		desc="Exterminador da Death Guard: armadura tática dreadnought corroída pela praga.", regen=2)
