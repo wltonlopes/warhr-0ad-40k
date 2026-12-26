@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por tools/animation/retarget_actors.py (biped/jump_infantry.xml, malha ec_legionary_t): não edite à mão. -->
+<variant frequency="0" name="Jump">
+  <animations>
+    <animation file="biped/rt/ec_legionary_t/infantry/death_a.dae" name="Jump" id="jump1" speed="60" />
+    <animation file="biped/rt/ec_legionary_t/infantry/death_b.dae" name="Jump" id="jump2" speed="60" />
+  </animations>
+</variant>

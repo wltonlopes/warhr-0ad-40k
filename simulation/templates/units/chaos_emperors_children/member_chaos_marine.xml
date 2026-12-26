@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Reforço de esquadrão: Tormentor (comprado com o esquadrão selecionado). -->
+<!-- Reforço de esquadrão: Legionário (comprado com o esquadrão selecionado). -->
 <Entity parent="dow_member|units/chaos_emperors_children/chaos_marine">
   <Cost>
     <Population>0</Population>
@@ -11,7 +11,7 @@
     </Resources>
   </Cost>
   <Identity>
-    <GenericName>Tormentor</GenericName>
+    <GenericName>Legionário</GenericName>
     <Tooltip>Reforço: mais um soldado para o esquadrão selecionado.</Tooltip>
     <SelectionGroupName>units/chaos_emperors_children/squad_marines</SelectionGroupName>
   </Identity>

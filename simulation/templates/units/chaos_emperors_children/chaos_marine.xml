@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Tormentor -->
+<!-- Legionário -->
 <Entity parent="template_unit_champion_infantry_archer">
   <Attack replace="">
     <Ranged>
@@ -50,9 +50,9 @@
   </Health>
   <Identity>
     <Civ>chaos_emperors_children</Civ>
-    <GenericName>Tormentor</GenericName>
+    <GenericName>Legionário</GenericName>
     <SpecificName>Emperor's Children</SpecificName>
-    <Icon>units/chaos/ec_tormentor_t.png</Icon>
+    <Icon>units/chaos/ec_legionary_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>

@@ -1658,7 +1658,7 @@
 		"squads": [
 			"Bando de Cultistas",
 			"Milícia Caótica",
-			"Tormentors",
+			"Legionários",
 			"Possuídos",
 			"Obliteradores",
 			"Infractors",
@@ -1684,8 +1684,8 @@
 				"kind": "Esquadrão"
 			},
 			{
-				"name": "Tormentors",
-				"icon": "units/chaos/ec_tormentor_t.png",
+				"name": "Legionários",
+				"icon": "units/chaos/ec_legionary_t.png",
 				"kind": "Esquadrão"
 			},
 			{

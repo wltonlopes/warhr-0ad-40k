@@ -60,7 +60,7 @@
     <Civ>chaos_emperors_children</Civ>
     <GenericName>Noise Marine</GenericName>
     <SpecificName>Emperor's Children</SpecificName>
-    <Icon>units/chaos/ec_noise_marine_t.png</Icon>
+    <Icon>units/chaos/ec_noise_marine2_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>

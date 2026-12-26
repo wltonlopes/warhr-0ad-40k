@@ -158,6 +158,9 @@ KITS = {
 	# folhas de armas (tools/fps/rig/tripo_weapons.py).
 	"armored_knight.glb": ["de_drazhar"],
 	"demon_queen.glb": ["ec_daemon_princess"],
+	# Emperor's Children novos (2026-12-25): o Legionário e o Noise Marine no
+	# lugar do Tormentor e do Noise Marine de filhosdoimperador.glb.
+	"filhosdoemperador_legionario.glb": ["ec_legionary"], "filhosdoemperador_noisemarine.glb": ["ec_noise_marine2"],
 	"plague_daemon.glb": ["dg_daemon_prince"],
 	"winged_deity.glb": ["ts_lord_of_change"],
 	"sci-fi_knight.glb": ["sor_paragon"],
@@ -191,7 +194,7 @@ TEX_OF = {"becron_structures.glb": 2048, "necron_strutures01.glb": 2048, "seeker
 	"stompa.glb": 2048, "baneblade_01.glb": 2048, "necron_ark_precisa esticar_horizontalmente.glb": 2048, "annulation_barge.glb": 2048,
 	"Enslaver.glb": 2048, "insectoid_Psychneuein.glb": 2048, "grox.glb": 2048, "barking_toad.glb": 2048,
 	"space_marine_bike.glb": 2048, "jetbike eldar.glb": 2048, "ork_deffbread.glb": 2048,
-	"armored_knight.glb": 2048, "demon_queen.glb": 2048, "plague_daemon.glb": 2048, "winged_deity.glb": 2048,
+	"filhosdoemperador_legionario.glb": 2048, "filhosdoemperador_noisemarine.glb": 2048, "armored_knight.glb": 2048, "demon_queen.glb": 2048, "plague_daemon.glb": 2048, "winged_deity.glb": 2048,
 	"sci-fi_knight.glb": 2048, "imperial_knight.glb": 2048, "mecha_robot.glb": 2048, "mechanical_drone.glb": 2048,
 	"mechanical_insectoid.glb": 2048, "fantasy_weapons.glb": 2048, "weapon_collection.glb": 2048}
 

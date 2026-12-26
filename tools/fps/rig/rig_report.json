@@ -591,6 +591,38 @@
 		"tris": 5000,
 		"tris_original": 9498
 	},
+	"ec_legionary_t": {
+		"max": [
+			3.985,
+			1.443,
+			6.416
+		],
+		"mesh": "skeletal/chaos/ec_legionary_t.dae",
+		"min": [
+			-3.985,
+			-1.171,
+			0.0
+		],
+		"texture": "skeletal/chaos/ec_legionary_t.png",
+		"tris": 5000,
+		"tris_original": 50000
+	},
+	"ec_noise_marine2_t": {
+		"max": [
+			3.675,
+			1.501,
+			6.63
+		],
+		"mesh": "skeletal/chaos/ec_noise_marine2_t.dae",
+		"min": [
+			-3.675,
+			-1.208,
+			0.0
+		],
+		"texture": "skeletal/chaos/ec_noise_marine2_t.png",
+		"tris": 5000,
+		"tris_original": 50000
+	},
 	"ec_noise_marine_t": {
 		"max": [
 			4.193,

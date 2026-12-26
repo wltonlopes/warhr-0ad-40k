@@ -74,7 +74,7 @@ for _k in [k for k in REPORT if k.endswith("_turret") and "mount" in REPORT[k] a
 	MOUNTS[_k[:-7]] = [_k]
 # Retratos recortados das fichas conceituais do usuário (2026-12-25): não renderizar por cima.
 SKIP = {"lasgun", "sor_paragon", "tau_taunar", "ec_daemon_princess_t", "de_drazhar_t", "dg_daemon_prince_t", "ts_lord_of_change_t",
-	"nc_seraptek", "ty_hierophant"}
+	"nc_seraptek", "ty_hierophant", "ec_legionary_t", "ec_noise_marine2_t"}
 
 
 def load(part, offset=(0, 0, 0)):

@@ -298,6 +298,12 @@ INFANTRY["ec_tormentor_t"] = _legion("ec_tormentor", 1.5, 0.93)
 INFANTRY["ec_infractor_t"] = _legion("ec_infractor", 1.5, 0.93)
 INFANTRY["ec_flawless_blade_t"] = _legion("ec_flawless_blade", 1.55, 0.88, split_legs=0)
 # Daemonette de Slaanesh (demonete_female_demon.glb): garras de caranguejo, crista alta (o topo da cabeça fica abaixo dela).
+# Emperor's Children novos (2026-12-25): Legionário (o fuzileiro, no lugar do
+# Tormentor) e Noise Marine (os alto-falantes na mochila, inteiros com o peito).
+# O pano da frente pende do quadril.
+INFANTRY["ec_legionary_t"] = _legion("ec_legionary", 1.5, 0.9, split_legs=0, skirt=0.2, rigid=[((0.0, 0.55, 0.72), (1.0, 1.0, 1.0), "chest")])
+INFANTRY["ec_noise_marine2_t"] = _legion("ec_noise_marine2", 1.55, 0.9, split_legs=0, skirt=0.2,
+	rigid=[((0.0, 0.5, 0.74), (1.0, 1.0, 1.0), "chest")])
 INFANTRY["ec_daemonette_t"] = _legion("ec_daemonette", 1.15, 0.88)
 
 

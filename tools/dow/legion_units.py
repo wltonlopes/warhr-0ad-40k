@@ -22,7 +22,7 @@ Saem as esquadras dos deuses rivais (RIVALS): Berserkers de Khorne da Death
 Guard, dos Thousand Sons e dos Emperor's Children, Horrores de Tzeentch da Death
 Guard, dos World Eaters e dos Emperor's Children.
 
-  Emperor's Children Tormentors no lugar dos fuzileiros, o Noise Marine com o
+  Emperor's Children Legionários no lugar dos fuzileiros, o Noise Marine com o
                      Blastmaster (modelo próprio), Infractors e Flawless Blades.
 
 A Legião Negra é a civ "chaos" (a base): fica com as unidades de sempre.
@@ -150,8 +150,8 @@ ACTOR_TEXT = {
 		"mutalith": _creature("ts_mutalith", "Mutalith Vortex Beast", walk_speed=8, run_speed=11, shoot="shoot"),
 	},
 	"emperors_children": {
-		"tormentor": _biped("ec_tormentor_t", "assault_rifle", BOLTER, "Tormentor dos Emperor's Children: bolter", True),
-		"noise_marine": _biped("ec_noise_marine_t", "assault_rifle", LAUNCHER, "Noise Marine: o Blastmaster sônico", True),
+		"tormentor": _biped("ec_legionary_t", "assault_rifle", BOLTER, "Legionário dos Emperor's Children: bolter", True),
+		"noise_marine": _biped("ec_noise_marine2_t", "assault_rifle", LAUNCHER, "Noise Marine: o Blastmaster sônico", True),
 		"infractor": _biped("ec_infractor_t", "axe_pistol", [("tripo_imperial_power_sword", "weapon_R"), ("tripo_marines_bolt_pistol", "weapon_L")],
 			"Infractor: espada de duelo e pistola bolt"),
 		"flawless_blade": _biped("ec_flawless_blade_t", "axe_pistol", [("tripo_eldar_power_sword", "weapon_R")],
@@ -289,10 +289,10 @@ def _thousand_sons(f):
 def _emperors_children(f):
 	U, M, R, S = H.U, H.M, H.R, H.S
 	u = f["units"]
-	u["chaos_marine"].update(name="Tormentor", model=actor("emperors_children", "tormentor"), portrait=portrait("ec_tormentor_t"))
+	u["chaos_marine"].update(name="Legionário", model=actor("emperors_children", "tormentor"), portrait=portrait("ec_legionary_t"))
 	# O Havoc já virou Noise Marine com o Blastmaster na doutrina (legions._emperors_children).
-	u["havoc"].update(model=actor("emperors_children", "noise_marine"), portrait=portrait("ec_noise_marine_t"))
-	f["squads"]["squad_marines"]["name"] = "Tormentors"
+	u["havoc"].update(model=actor("emperors_children", "noise_marine"), portrait=portrait("ec_noise_marine2_t"))
+	f["squads"]["squad_marines"]["name"] = "Legionários"
 	u["infractor"] = U("Infractor", actor("emperors_children", "infractor"), portrait("ec_infractor_t"), 460, H.A_MARINE, 12.5,
 		R("Pistola bolt", 35, 1000, ammo="bolt", snd="bolt", Pierce=14, Crush=4), M("Espada de duelo", 700, Hack=40, Pierce=10),
 		desc="Duelista veloz dos Filhos do Imperador: atira correndo e chega na espada.", charge=(1000, 8))
