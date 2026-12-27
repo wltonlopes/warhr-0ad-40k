@@ -70,6 +70,8 @@ def render(name):
 	scene.render.engine = "BLENDER_WORKBENCH"
 	scene.display.shading.light = "STUDIO"
 	scene.display.shading.color_type = "TEXTURE"
+	# sem brilho especular: nas faces planas ele risca a imagem de branco
+	scene.display.shading.show_specular_highlight = False
 	# Como o jogo: o lado de trás das faces não é desenhado.
 	scene.display.shading.show_backface_culling = True
 	scene.render.resolution_x, scene.render.resolution_y = 640, 480
