@@ -2173,6 +2173,9 @@
 			"Rompedores Blindados",
 			"Cavaleiros Knarloc",
 			"Krootox",
+			"Auxiliares Gue'vesa",
+			"Guarda-Costas Shas'Ui",
+			"Equipe Stealth XV15",
 			"Esquadrão de Drones"
 		],
 		"roster": [
@@ -2207,6 +2210,21 @@
 				"kind": "Esquadrão"
 			},
 			{
+				"name": "Auxiliares Gue'vesa",
+				"icon": "units/tau/guevesa.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Guarda-Costas Shas'Ui",
+				"icon": "units/tau/bodyguard.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Equipe Stealth XV15",
+				"icon": "units/tau/stealth.png",
+				"kind": "Esquadrão"
+			},
+			{
 				"name": "Esquadrão de Drones",
 				"icon": "units/tau/attack_drone.png",
 				"kind": "Esquadrão"
@@ -2218,17 +2236,22 @@
 			},
 			{
 				"name": "Traje Crisis XV8",
-				"icon": "w40k/tau/r2c1.png",
+				"icon": "units/tau/xv8_crisis.png",
 				"kind": "Veículo"
 			},
 			{
 				"name": "Traje Broadside",
-				"icon": "w40k/tau/r2c2.png",
+				"icon": "units/tau/broadside.png",
 				"kind": "Veículo"
 			},
 			{
 				"name": "Shas'el",
 				"icon": "w40k/tau/r2c1.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Etéreo",
+				"icon": "units/tau/ethereal.png",
 				"kind": "Herói"
 			}
 		],

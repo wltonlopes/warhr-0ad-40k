@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tau_harbinger). -->
+<skeletons>
+  <standard_skeleton title="tau_harbinger" id="tau_harbinger">
+    <bone name="tau_harbinger_root">
+      <bone name="tau_harbinger_body">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tau_harbinger" target="tau_harbinger">
+    <identifier>
+      <root>tau_harbinger_root</root>
+    </identifier>
+    <bone name="tau_harbinger_root">
+      <target>tau_harbinger_root</target>
+      <bone name="tau_harbinger_body">
+        <target>tau_harbinger_body</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

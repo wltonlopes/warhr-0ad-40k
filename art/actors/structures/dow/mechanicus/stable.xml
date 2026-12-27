@@ -8,7 +8,7 @@
 			<mesh>structural/mechanicus/forge_manufactorum.dae</mesh>
 			<textures>
 				<texture file="structural/mechanicus/forge_manufactorum.png" name="baseTex"/>
-				<texture file="structural/mechanicus/forge_manufactorum_norm.png" name="normTex"/>
+				<texture file="structural/mechanicus/archaeotech_archive_norm.png" name="normTex"/>
 				<texture file="structural/mechanicus/forge_manufactorum_spec.png" name="specTex"/>
 				<texture file="structural/mechanicus/ao/forge_manufactorum.png" name="aoTex"/>
 			</textures>

@@ -8,7 +8,7 @@
 			<mesh>structural/mechanicus/void_shield_generator.dae</mesh>
 			<textures>
 				<texture file="structural/mechanicus/void_shield_generator.png" name="baseTex"/>
-				<texture file="structural/mechanicus/void_shield_generator_norm.png" name="normTex"/>
+				<texture file="structural/mechanicus/archaeotech_archive_norm.png" name="normTex"/>
 				<texture file="structural/mechanicus/void_shield_generator_spec.png" name="specTex"/>
 				<texture file="structural/mechanicus/ao/void_shield_generator.png" name="aoTex"/>
 			</textures>

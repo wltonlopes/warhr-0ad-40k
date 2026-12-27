@@ -30,7 +30,7 @@
     <Civ>tau</Civ>
     <GenericName>Quartel-General do Quadro</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Quartel-General do Quadro: treina o Drone Construtor, a Equipe de Fogo e os Vespid (Nível 2); pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
+    <Tooltip>Quartel-General do Quadro: treina o Drone Construtor, a Equipe de Fogo, o Etéreo e os Vespid (Nível 2); pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.</Tooltip>
     <Icon>structures/tau/tau_cadre_hq.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowHQ DowHq</Classes>
     <Requirements disable=""/>
@@ -58,6 +58,7 @@
       units/tau/builder
       units/tau/squad_fire
       units/tau/squad_vespid
+      units/tau/hero_ethereal
     </Entities>
   </Trainer>
   <Population>

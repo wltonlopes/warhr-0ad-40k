@@ -1519,6 +1519,22 @@
 		"tris": 4852,
 		"tris_original": 4852
 	},
+	"tau_guevesa_t": {
+		"max": [
+			2.388,
+			0.75,
+			4.277
+		],
+		"mesh": "skeletal/tau/tau_guevesa_t.dae",
+		"min": [
+			-2.388,
+			-0.504,
+			0.0
+		],
+		"texture": "skeletal/tau/tau_guevesa_t.png",
+		"tris": 25000,
+		"tris_original": 50000
+	},
 	"tau_kroot": {
 		"max": [
 			2.774,
@@ -1550,6 +1566,38 @@
 		"texture": "skeletal/tau/tau_pathfinder_t.png",
 		"tris": 5352,
 		"tris_original": 5352
+	},
+	"tau_shasui_t": {
+		"max": [
+			2.799,
+			0.741,
+			5.133
+		],
+		"mesh": "skeletal/tau/tau_shasui_t.dae",
+		"min": [
+			-2.799,
+			-0.685,
+			0.0
+		],
+		"texture": "skeletal/tau/tau_shasui_t.png",
+		"tris": 25000,
+		"tris_original": 50000
+	},
+	"tau_stealth_t": {
+		"max": [
+			3.672,
+			1.381,
+			5.774
+		],
+		"mesh": "skeletal/tau/tau_stealth_t.dae",
+		"min": [
+			-3.672,
+			-1.335,
+			0.0
+		],
+		"texture": "skeletal/tau/tau_stealth_t.png",
+		"tris": 24998,
+		"tris_original": 49974
 	},
 	"tau_vespid": {
 		"max": [

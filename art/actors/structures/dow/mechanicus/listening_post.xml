@@ -8,7 +8,7 @@
 			<mesh>structural/mechanicus/noosphere_relay.dae</mesh>
 			<textures>
 				<texture file="structural/mechanicus/noosphere_relay.png" name="baseTex"/>
-				<texture file="structural/mechanicus/noosphere_relay_norm.png" name="normTex"/>
+				<texture file="structural/mechanicus/archaeotech_archive_norm.png" name="normTex"/>
 				<texture file="structural/mechanicus/noosphere_relay_spec.png" name="specTex"/>
 				<texture file="structural/mechanicus/ao/noosphere_relay.png" name="aoTex"/>
 			</textures>

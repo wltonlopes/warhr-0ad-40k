@@ -30,7 +30,7 @@
     <Civ>tau</Civ>
     <GenericName>Caserna Tau</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Caserna Tau: treina a Equipe de Fogo com o Desbravador, os Rompedores e o Shas'el. Chama o Desembarque da Manta.</Tooltip>
+    <Tooltip>Caserna Tau: treina a Equipe de Fogo com o Desbravador, os Auxiliares Gue'vesa, os Rompedores, os Guarda-Costas Shas'Ui e o Shas'el. Chama o Desembarque da Manta.</Tooltip>
     <Icon>structures/tau/tau_fire_barracks.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
     <Requirements disable=""/>
@@ -42,6 +42,8 @@
     <Entities datatype="tokens" replace="">
       units/tau/squad_fire
       units/tau/squad_breachers
+      units/tau/squad_guevesa
+      units/tau/squad_shasui
       units/tau/combat_drone_solo
       units/tau/hero_commander
     </Entities>

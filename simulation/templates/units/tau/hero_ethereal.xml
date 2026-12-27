@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Etéreo: Herói: líder espiritual dos T'au. Inspira e cura as tropas em volta. -->
+<Entity parent="template_unit_hero_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Onda do Tau'va</AttackName>
+      <Damage>
+        <Pierce>30</Pierce>
+      </Damage>
+      <MaxRange>50</MaxRange>
+      <MinRange>0</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>1600</RepeatTime>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/pulse_bolt_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/pulse_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>360</Speed>
+        <Spread>1.0</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>3</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Pierce>12</Pierce>
+        </Damage>
+      </Splash>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Cost>
+    <Population>3</Population>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>350</requisition>
+      <energy>200</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>1200</Max>
+  </Health>
+  <Identity>
+    <Civ>tau</Civ>
+    <GenericName>Etéreo</GenericName>
+    <SpecificName>Império Tau</SpecificName>
+    <Phenotype datatype="tokens">male female</Phenotype>
+    <Tooltip>Herói: líder espiritual dos T'au. Inspira e cura as tropas em volta.</Tooltip>
+    <Icon>units/tau/ethereal.png</Icon>
+    <Classes datatype="tokens">Healer</Classes>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>3</Hack>
+        <Pierce>4</Pierce>
+        <Crush>2</Crush>
+        <Fire>2</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/tau_{phenotype}/select.xml</select>
+      <order_walk>voice/w40k/tau_{phenotype}/walk.xml</order_walk>
+      <order_garrison>voice/w40k/tau_{phenotype}/walk.xml</order_garrison>
+      <order_attack>voice/w40k/tau_{phenotype}/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/tau_{phenotype}/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/w40k/pulse.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>9.5</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="3.0" depth="3.0"/>
+    <Height>5.6</Height>
+  </Footprint>
+  <Heal>
+    <Range>20</Range>
+    <Health>8</Health>
+    <Interval>2000</Interval>
+    <UnhealableClasses datatype="tokens">Mechanical</UnhealableClasses>
+    <HealableClasses datatype="tokens">Organic</HealableClasses>
+  </Heal>
+  <Veterancy>
+    <Bonus>1.5</Bonus>
+  </Veterancy>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Decay>
+    <SinkingAnim>false</SinkingAnim>
+    <DelayTime>1.5</DelayTime>
+    <SinkRate>0.4</SinkRate>
+    <SinkAccel>1.2</SinkAccel>
+  </Decay>
+  <VisualActor>
+    <Actor>units/tau/ethereal.xml</Actor>
+  </VisualActor>
+</Entity>

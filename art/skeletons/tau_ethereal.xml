@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tau_ethereal). -->
+<skeletons>
+  <standard_skeleton title="tau_ethereal" id="tau_ethereal">
+    <bone name="tau_ethereal_root">
+      <bone name="tau_ethereal_body">
+        <bone name="tau_ethereal_arm_R">
+        </bone>
+        <bone name="tau_ethereal_arm_L">
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tau_ethereal" target="tau_ethereal">
+    <identifier>
+      <root>tau_ethereal_root</root>
+    </identifier>
+    <bone name="tau_ethereal_root">
+      <target>tau_ethereal_root</target>
+      <bone name="tau_ethereal_body">
+        <target>tau_ethereal_body</target>
+        <bone name="tau_ethereal_arm_R">
+          <target>tau_ethereal_arm_R</target>
+        </bone>
+        <bone name="tau_ethereal_arm_L">
+          <target>tau_ethereal_arm_L</target>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

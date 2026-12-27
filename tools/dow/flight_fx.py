@@ -118,13 +118,22 @@ def flight_actor(civ, key, u):
 
 	def props(lines):
 		return "\t\t\t\t<props>\n%s\t\t\t\t</props>\n" % "".join(lines) if lines else ""
+	# Máquina com esqueleto próprio (rig_creature): no ar fica na pose parada.
+	idle = re.search(r'file="(creature/[^"]+/idle\.dae)"', text)
+	air = '"biped/jet/%s.xml"' % jet["style"]
+	anims = ""
+	if idle:
+		air = None
+		anims = "\t\t\t<animations>\n%s\t\t\t</animations>\n" % "".join(
+			'\t\t\t\t<animation file="%s" name="%s" speed="100"/>\n' % (idle.group(1), n) for n in ("Idle", "Walk", "Run"))
+	flying = ' file=%s' % air if air else ""
 	groups = ('\t<!-- Voo (JetPack.js: seleções "flying"/"ground" e "jet_takeoff"/"jet_landing"/"jet_steady"). -->\n'
 		'\t<group>\n\t\t<variant frequency="1" name="ground"/>\n'
-		'\t\t<variant frequency="0" name="flying" file="biped/jet/%s.xml">\n%s\t\t</variant>\n\t</group>\n'
+		'\t\t<variant frequency="0" name="flying"%s>\n%s\t\t</variant>\n\t</group>\n'
 		'\t<group>\n\t\t<variant frequency="1" name="jet_steady"/>\n'
 		'\t\t<variant frequency="0" name="jet_takeoff">\n%s\t\t</variant>\n'
 		'\t\t<variant frequency="0" name="jet_landing">\n%s\t\t</variant>\n\t</group>\n') % (
-		jet["style"], props(fly), props(takeoff), props(landing))
+		flying, anims + props(fly), props(takeoff), props(landing))
 	text = re.sub(r"(\s*<material>)", "\n" + groups.rstrip("\n") + r"\1", text, count=1)
 	text = text.replace("<actor", HEADER + "<actor", 1)
 	rel = "units/dow_jet/%s.xml" % uid

@@ -1,28 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
-<!-- Traje Crisis XV8 (de units/tau/crisis_t.xml) -->
+<!-- Traje Crisis XV8 (tools/dow/legion_units.py; malha de tools/fps/rig/rig_creature.py tau_xv8). -->
 <!-- Gerado por tools/dow/flight_fx.py (gen_dow.py): mude lá e rode de novo. -->
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/rt/tau_crisis_t/walker/relax.xml">
-			<mesh>skeletal/tau/tau_crisis_t.dae</mesh>
+		<variant frequency="1" name="Base">
+			<mesh>skeletal/tau/tau_xv8.dae</mesh>
 			<textures>
-				<texture file="skeletal/tau/tau_crisis_t.png" name="baseTex"/>
+				<texture file="skeletal/tau/tau_xv8.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>
 	<group>
-		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rt/tau_crisis_t/walker/ready.xml" name="ready"/>
-		<variant file="biped/rt/tau_crisis_t/attack_capture.xml"/>
-		<variant file="biped/rt/tau_crisis_t/walker/death.xml"/>
-		<variant file="biped/rt/tau_crisis_t/jump_infantry.xml"/>
+		<variant frequency="1" name="Idle">
+			<animations>
+				<animation file="creature/tau_xv8/idle.dae" name="Idle" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="Walk">
+			<animations>
+				<animation file="creature/tau_xv8/walk.dae" name="Walk" speed="10"/>
+			</animations>
+		</variant>
+		<variant name="Run">
+			<animations>
+				<animation file="creature/tau_xv8/walk.dae" name="Run" speed="13"/>
+			</animations>
+		</variant>
+		<variant name="attack_ranged">
+			<animations>
+				<animation event="0.4" load="0.8" file="creature/tau_xv8/attack.dae" name="attack_ranged" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/muzzleflash_1.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="death">
+			<animations>
+				<animation file="creature/tau_xv8/death.dae" name="Death" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+			</props>
+		</variant>
 	</group>
 	<!-- Voo (JetPack.js: seleções "flying"/"ground" e "jet_takeoff"/"jet_landing"/"jet_steady"). -->
 	<group>
 		<variant frequency="1" name="ground"/>
-		<variant frequency="0" name="flying" file="biped/rt/tau_crisis_t/jet/rifle.xml">
+		<variant frequency="0" name="flying">
+			<animations>
+				<animation file="creature/tau_xv8/idle.dae" name="Idle" speed="100"/>
+				<animation file="creature/tau_xv8/idle.dae" name="Walk" speed="100"/>
+				<animation file="creature/tau_xv8/idle.dae" name="Run" speed="100"/>
+			</animations>
 				<props>
 					<prop actor="particle/dow_fx/jet_tau_crisis_thrust.xml" attachpoint="root"/>
 					<prop actor="particle/dow_fx/jet_tau_crisis_flame.xml" attachpoint="root"/>

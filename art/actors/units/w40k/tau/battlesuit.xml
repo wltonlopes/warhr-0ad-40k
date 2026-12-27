@@ -1,33 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
-<!-- Traje de Batalha Pesado (de units/tau/tau_battlesuit.xml) -->
+<!-- Traje Broadside XV88 com o canhão de trilho (tools/dow/legion_units.py; malha de tools/fps/rig/rig_creature.py tau_broadside). -->
 <actor version="1">
 	<castshadow/>
 	<group>
-		<variant file="biped/rt/tau_battlesuit/walker/relax.xml">
-			<mesh>skeletal/tau/tau_battlesuit.dae</mesh>
+		<variant frequency="1" name="Base">
+			<mesh>skeletal/tau/tau_broadside.dae</mesh>
 			<textures>
-				<texture file="skeletal/tau/tau_battlesuit.png" name="baseTex"/>
+				<texture file="skeletal/tau/tau_broadside.png" name="baseTex"/>
 			</textures>
 		</variant>
 	</group>
 	<group>
-		<variant frequency="1" name="Idle"/>
-		<variant file="biped/rt/tau_battlesuit/walker/ready.xml" name="ready"/>
-		<variant file="biped/rt/tau_battlesuit/walker/death.xml"/>
-		<variant file="biped/rt/tau_battlesuit/attack_capture.xml"/>
-		<variant name="Death">
+		<variant frequency="1" name="Idle">
 			<animations>
-				<animation file="biped/dreadnought/infantry/death_a.dae" name="Death" id="death1" speed="60"/>
-				<animation file="biped/dreadnought/infantry/death_b.dae" name="Death" id="death2" speed="60"/>
+				<animation file="creature/tau_broadside/idle.dae" name="Idle" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="Walk">
+			<animations>
+				<animation file="creature/tau_broadside/walk.dae" name="Walk" speed="8"/>
+			</animations>
+		</variant>
+		<variant name="Run">
+			<animations>
+				<animation file="creature/tau_broadside/walk.dae" name="Run" speed="10"/>
+			</animations>
+		</variant>
+		<variant name="attack_ranged">
+			<animations>
+				<animation event="0.4" load="0.8" file="creature/tau_broadside/attack.dae" name="attack_ranged" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="particle/muzzleflash_1.xml" attachpoint="root"/>
+			</props>
+		</variant>
+		<variant name="death">
+			<animations>
+				<animation file="creature/tau_broadside/death.dae" name="Death" speed="100"/>
 			</animations>
 			<props>
 				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
-				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
-				<prop actor="particle/flame_med.xml" attachpoint="root"/>
 			</props>
 		</variant>
-		<variant file="biped/rt/tau_battlesuit/jump_infantry.xml"/>
 	</group>
 	<material>player_trans.xml</material>
 </actor>

@@ -171,6 +171,12 @@ KITS = {
 	# Mechanicus (2026-12-26): o Onager Dunecrawler e o Sydonian Dragoon.
 	"mechanical_spider.glb": ["am_onager"],
 	"mech_walker.glb": ["am_dragoon"],
+	# T'au (2026-12-27, pranchas em refs/fichas/; os GLBs em refs/legions/):
+	# XV8 Crisis e XV88 Broadside (com o canhão de trilho à parte), XV15
+	# Stealth, Guarda-Costas Shas'Ui, Gue'vesa, o Etéreo, a Skyray e o Harbinger.
+	"tau_xv8_crisis.glb": ["tau_xv8"], "tau_broadside.glb": ["tau_broadside"], "tau_stealth.glb": ["tau_stealth"],
+	"tau_shasui.glb": ["tau_shasui"], "tau_guevesa.glb": ["tau_guevesa"], "tau_ethereal.glb": ["tau_ethereal"],
+	"tau_skyray.glb": ["tau_skyray"], "tau_harbinger.glb": ["tau_harbinger"], "tau_railgun.glb": ["tau_railgun"],
 	"fantasy_weapons.glb": ["sheet_fantasy"],
 	"weapon_collection.glb": ["sheet_super"],
 }
@@ -200,7 +206,8 @@ TEX_OF = {"becron_structures.glb": 2048, "necron_strutures01.glb": 2048, "seeker
 	"filhosdoemperador_legionario.glb": 2048, "filhosdoemperador_noisemarine.glb": 2048, "armored_knight.glb": 2048, "demon_queen.glb": 2048, "plague_daemon.glb": 2048, "winged_deity.glb": 2048,
 	"sci-fi_knight.glb": 2048, "imperial_knight.glb": 2048, "mecha_robot.glb": 2048, "mechanical_drone.glb": 2048,
 	"mechanical_insectoid.glb": 2048, "fantasy_weapons.glb": 2048, "weapon_collection.glb": 2048,
-	"mechanical_spider.glb": 2048, "mech_walker.glb": 2048}
+	"mechanical_spider.glb": 2048, "mech_walker.glb": 2048,
+	**{"tau_%s.glb" % k: 2048 for k in ("xv8_crisis", "broadside", "stealth", "shasui", "guevesa", "ethereal", "skyray", "harbinger", "railgun")}}
 
 COMPONENT = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
 WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}

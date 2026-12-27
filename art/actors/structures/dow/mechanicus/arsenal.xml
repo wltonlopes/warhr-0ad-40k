@@ -8,7 +8,7 @@
 			<mesh>structural/mechanicus/cybernetica_control_nexus.dae</mesh>
 			<textures>
 				<texture file="structural/mechanicus/cybernetica_control_nexus.png" name="baseTex"/>
-				<texture file="structural/mechanicus/cybernetica_control_nexus_norm.png" name="normTex"/>
+				<texture file="structural/mechanicus/archaeotech_archive_norm.png" name="normTex"/>
 				<texture file="structural/mechanicus/cybernetica_control_nexus_spec.png" name="specTex"/>
 				<texture file="structural/mechanicus/ao/cybernetica_control_nexus.png" name="aoTex"/>
 			</textures>

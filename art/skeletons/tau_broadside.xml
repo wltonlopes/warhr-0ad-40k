@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tau_broadside). -->
+<skeletons>
+  <standard_skeleton title="tau_broadside" id="tau_broadside">
+    <bone name="tau_broadside_root">
+      <bone name="tau_broadside_body">
+        <bone name="tau_broadside_arm_R">
+          <bone name="tau_broadside_hand_R">
+          </bone>
+        </bone>
+        <bone name="tau_broadside_arm_L">
+          <bone name="tau_broadside_hand_L">
+          </bone>
+        </bone>
+        <bone name="tau_broadside_thigh_R">
+          <bone name="tau_broadside_shin_R">
+            <bone name="tau_broadside_foot_R">
+            </bone>
+          </bone>
+        </bone>
+        <bone name="tau_broadside_thigh_L">
+          <bone name="tau_broadside_shin_L">
+            <bone name="tau_broadside_foot_L">
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tau_broadside" target="tau_broadside">
+    <identifier>
+      <root>tau_broadside_root</root>
+    </identifier>
+    <bone name="tau_broadside_root">
+      <target>tau_broadside_root</target>
+      <bone name="tau_broadside_body">
+        <target>tau_broadside_body</target>
+        <bone name="tau_broadside_arm_R">
+          <target>tau_broadside_arm_R</target>
+          <bone name="tau_broadside_hand_R">
+            <target>tau_broadside_hand_R</target>
+          </bone>
+        </bone>
+        <bone name="tau_broadside_arm_L">
+          <target>tau_broadside_arm_L</target>
+          <bone name="tau_broadside_hand_L">
+            <target>tau_broadside_hand_L</target>
+          </bone>
+        </bone>
+        <bone name="tau_broadside_thigh_R">
+          <target>tau_broadside_thigh_R</target>
+          <bone name="tau_broadside_shin_R">
+            <target>tau_broadside_shin_R</target>
+            <bone name="tau_broadside_foot_R">
+              <target>tau_broadside_foot_R</target>
+            </bone>
+          </bone>
+        </bone>
+        <bone name="tau_broadside_thigh_L">
+          <target>tau_broadside_thigh_L</target>
+          <bone name="tau_broadside_shin_L">
+            <target>tau_broadside_shin_L</target>
+            <bone name="tau_broadside_foot_L">
+              <target>tau_broadside_foot_L</target>
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

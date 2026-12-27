@@ -397,6 +397,22 @@ INFANTRY["ts_lord_of_change_t"] = _kit("ts_lord_of_change", "chaos", 3.4, 0.9, t
 	arm_weights=True,
 	pose={"hand_R": (0.02, 0.15, 0.7), "elbow_R": (0.22, 0.15, 0.71), "hand_L": (0.98, 0.15, 0.7), "elbow_L": (0.78, 0.15, 0.71)},
 	rigid=[((0.0, 0.35, 0.3), (1.0, 1.0, 1.0), "chest")], tear_arms=True)
+# T'au (2026-12-27, pranchas em refs/fichas/): malha e textura originais (UV e
+# 2048 mantidos). Armaduras que não entortam: peças inteiras num osso.
+# XV15 Stealth: traje de infiltração, ombreiras na clavícula e a mochila com
+# as antenas inteira no peito.
+INFANTRY["tau_stealth_t"] = _kit("tau_stealth", "tau", 1.35, 0.9, tris=25000, split_legs=0)
+INFANTRY["tau_stealth_t"].update(armour=dict(shoulder=(0.66, 0.75), elbow=(0.76, 0.72), wrist=(0.87, 0.72), pad=(0.59, 0.73), pad_low=0.69, torso=False),
+	rigid=[((0.36, 0.58, 0.6), (0.64, 1.0, 1.0), "chest")])
+# Guarda-costas Shas'Ui: a ombreira grande só no ombro esquerdo (inteira na
+# clavícula), mochila e antena no peito.
+INFANTRY["tau_shasui_t"] = _kit("tau_shasui", "tau", 1.2, 0.9, tris=25000, split_legs=0, arm_weights=True)
+INFANTRY["tau_shasui_t"].update(armour=dict(shoulder=(0.63, 0.69), elbow=(0.76, 0.69), wrist=(0.9, 0.69), pad=(0.60, 0.64), pad_low=0.66, torso=False),
+	rigid=[((0.58, 0.0, 0.55), (0.76, 1.0, 0.86), "shoulder_L"), ((0.36, 0.6, 0.6), (0.6, 1.0, 1.0), "chest")])
+# Auxiliar Gue'vesa: humano, mochila e antena no peito.
+INFANTRY["tau_guevesa_t"] = _kit("tau_guevesa", "tau", 1.0, 0.9, tris=25000, split_legs=0, arm_weights=True,
+	# as bolsas do cinto inteiras no quadril (puxadas pelos braços, esticavam)
+	rigid=[((0.36, 0.64, 0.6), (0.64, 1.0, 1.0), "chest"), ((0.3, 0.0, 0.44), (0.7, 1.0, 0.575), "hip")])
 INFANTRY["sm_techmarine_t"] = _kit("sm_techmarine", "marines", 1.5, 0.8, tris=7000, rigid=[((0.0, 0.0, 0.8), (1.0, 1.0, 1.0), "chest")])
 # Adeptus Mechanicus (scifi_robed_figure.glb): Skitarii (armadura magra,
 # antena acima do capuz), Enginseer (manto, braço servo nas costas: o

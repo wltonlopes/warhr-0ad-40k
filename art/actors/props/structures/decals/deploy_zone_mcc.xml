@@ -6,7 +6,7 @@
       <decal angle="0" depth="26" offsetx="0" offsetz="0" width="26"/>
       <textures>
         <texture file="props/deploy_zone_mcc.png" name="baseTex"/>
-        <texture file="props/deploy_zone_norm.png" name="normTex"/>
+        <texture file="structural/mechanicus/archaeotech_archive_norm.png" name="normTex"/>
         <texture file="null_black.dds" name="specTex"/>
       </textures>
     </variant>

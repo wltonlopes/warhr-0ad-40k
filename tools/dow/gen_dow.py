@@ -41,6 +41,7 @@ import ritual_fx  # noqa: E402
 import creep  # noqa: E402
 import laser_fx  # noqa: E402
 import flight_fx  # noqa: E402
+import tau_units  # noqa: E402
 import gen_powers  # noqa: E402
 import mechanics  # noqa: E402
 
@@ -254,6 +255,7 @@ BIG_FOOTPRINT.update(F.NECRON_TOMB.FOOTPRINT)
 BIG_FOOTPRINT.update(F.SORORITAS.FOOTPRINT)
 BIG_FOOTPRINT.update(F.MECHANICUS.FOOTPRINT)
 BIG_FOOTPRINT.update(F.KIT_UNITS.FOOTPRINT)
+BIG_FOOTPRINT.update(tau_units.FOOTPRINT)
 CREATURES |= F.LEGION_UNITS.ORGANIC | F.DRUKHARI_VEHICLES.ORGANIC
 
 
@@ -1362,6 +1364,8 @@ def main():
 	F.SORORITAS.assets(write)
 	# Adeptus Mechanicus: os actors das figuras do usuário (tools/dow/mechanicus.py).
 	F.MECHANICUS.assets(write)
+	# T'au: os modelos novos do usuário (tools/dow/tau_units.py).
+	tau_units.assets(write)
 	# Decalque de solo dos Tirânidas e dos Necrons (tools/dow/creep.py).
 	creep.assets(write)
 	ritual_fx.summon_fx(write)

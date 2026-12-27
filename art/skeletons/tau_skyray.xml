@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tau_skyray). -->
+<skeletons>
+  <standard_skeleton title="tau_skyray" id="tau_skyray">
+    <bone name="tau_skyray_root">
+      <bone name="tau_skyray_body">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tau_skyray" target="tau_skyray">
+    <identifier>
+      <root>tau_skyray_root</root>
+    </identifier>
+    <bone name="tau_skyray_root">
+      <target>tau_skyray_root</target>
+      <bone name="tau_skyray_body">
+        <target>tau_skyray_body</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

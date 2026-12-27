@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Auxiliares Gue'vesa -->
+<Entity parent="dow_squad|units/tau/guevesa">
+  <Cost>
+    <Population>11</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>170</requisition>
+      <energy>0</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/tau/member_guevesa:9</MemberTemplates>
+    <InitialMembers>4</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/tau/member_guevesa</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Auxiliares Gue'vesa</GenericName>
+    <SpecificName>Império Tau</SpecificName>
+    <Tooltip>Humanos a serviço do Bem Maior: baratos e numerosos. Começa com 5, cresce até 10: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/tau/guevesa.png</Icon>
+    <SelectionGroupName/>
+    <Requirements disable=""/>
+  </Identity>
+  <BattalionTactics>
+    <XpRate>1.5</XpRate>
+    <VeteranBonus>1.5</VeteranBonus>
+    <Upgrades datatype="tokens">tau_shasui tau_markerlight tau_pulse_upgrade tau_shield_drone tau_target_lock</Upgrades>
+  </BattalionTactics>
+</Entity>

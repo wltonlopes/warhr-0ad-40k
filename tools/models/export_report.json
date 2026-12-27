@@ -3068,7 +3068,7 @@
 			-4.282,
 			-0.189
 		],
-		"norm": "structural/mechanicus/cognis_defence_platform_norm.png",
+		"norm": "structural/mechanicus/archaeotech_archive_norm.png",
 		"spec": "structural/mechanicus/cognis_defence_platform_spec.png",
 		"texture": "structural/mechanicus/cognis_defence_platform.png",
 		"tris": 4999,
@@ -3093,7 +3093,7 @@
 			-0.937,
 			4.66
 		],
-		"norm": "structural/mechanicus/cognis_defence_platform_gun_norm.png",
+		"norm": "structural/mechanicus/archaeotech_archive_norm.png",
 		"spec": "structural/mechanicus/cognis_defence_platform_gun_spec.png",
 		"texture": "structural/mechanicus/cognis_defence_platform_gun.png",
 		"tris": 2263,
@@ -3113,7 +3113,7 @@
 			-12.968,
 			-0.286
 		],
-		"norm": "structural/mechanicus/cult_mechanicus_sanctum_norm.png",
+		"norm": "structural/mechanicus/archaeotech_archive_norm.png",
 		"spec": "structural/mechanicus/cult_mechanicus_sanctum_spec.png",
 		"texture": "structural/mechanicus/cult_mechanicus_sanctum.png",
 		"tris": 10999,
@@ -3133,7 +3133,7 @@
 			-12.941,
 			-0.303
 		],
-		"norm": "structural/mechanicus/cybernetica_control_nexus_norm.png",
+		"norm": "structural/mechanicus/archaeotech_archive_norm.png",
 		"spec": "structural/mechanicus/cybernetica_control_nexus_spec.png",
 		"texture": "structural/mechanicus/cybernetica_control_nexus.png",
 		"tris": 10999,
@@ -3153,7 +3153,7 @@
 			-16.96,
 			-0.359
 		],
-		"norm": "structural/mechanicus/dominus_forge_temple_norm.png",
+		"norm": "structural/mechanicus/archaeotech_archive_norm.png",
 		"spec": "structural/mechanicus/dominus_forge_temple_spec.png",
 		"texture": "structural/mechanicus/dominus_forge_temple.png",
 		"tris": 12000,
@@ -3173,7 +3173,7 @@
 			-12.497,
 			-0.4
 		],
-		"norm": "structural/mechanicus/forge_manufactorum_norm.png",
+		"norm": "structural/mechanicus/archaeotech_archive_norm.png",
 		"spec": "structural/mechanicus/forge_manufactorum_spec.png",
 		"texture": "structural/mechanicus/forge_manufactorum.png",
 		"tris": 11000,
@@ -3193,7 +3193,7 @@
 			-8.0,
 			-0.265
 		],
-		"norm": "structural/mechanicus/mars_plasma_generator_norm.png",
+		"norm": "structural/mechanicus/archaeotech_archive_norm.png",
 		"spec": "structural/mechanicus/mars_plasma_generator_spec.png",
 		"texture": "structural/mechanicus/mars_plasma_generator.png",
 		"tris": 7999,
@@ -3213,7 +3213,7 @@
 			-11.964,
 			-0.293
 		],
-		"norm": "structural/mechanicus/mechanicus_armoury_norm.png",
+		"norm": "structural/mechanicus/archaeotech_archive_norm.png",
 		"spec": "structural/mechanicus/mechanicus_armoury_spec.png",
 		"texture": "structural/mechanicus/mechanicus_armoury.png",
 		"tris": 9999,
@@ -3233,7 +3233,7 @@
 			-4.397,
 			-0.195
 		],
-		"norm": "structural/mechanicus/noosphere_relay_norm.png",
+		"norm": "structural/mechanicus/archaeotech_archive_norm.png",
 		"spec": "structural/mechanicus/noosphere_relay_spec.png",
 		"texture": "structural/mechanicus/noosphere_relay.png",
 		"tris": 7999,
@@ -3253,7 +3253,7 @@
 			-14.944,
 			-0.374
 		],
-		"norm": "structural/mechanicus/skitarii_war_foundry_norm.png",
+		"norm": "structural/mechanicus/archaeotech_archive_norm.png",
 		"spec": "structural/mechanicus/skitarii_war_foundry_spec.png",
 		"texture": "structural/mechanicus/skitarii_war_foundry.png",
 		"tris": 10999,
@@ -3273,7 +3273,7 @@
 			-9.434,
 			-0.291
 		],
-		"norm": "structural/mechanicus/thermic_plasma_reactor_norm.png",
+		"norm": "structural/mechanicus/archaeotech_archive_norm.png",
 		"spec": "structural/mechanicus/thermic_plasma_reactor_spec.png",
 		"texture": "structural/mechanicus/thermic_plasma_reactor.png",
 		"tris": 9997,
@@ -3293,7 +3293,7 @@
 			-11.989,
 			-0.295
 		],
-		"norm": "structural/mechanicus/void_shield_generator_norm.png",
+		"norm": "structural/mechanicus/archaeotech_archive_norm.png",
 		"spec": "structural/mechanicus/void_shield_generator_spec.png",
 		"texture": "structural/mechanicus/void_shield_generator.png",
 		"tris": 12000,

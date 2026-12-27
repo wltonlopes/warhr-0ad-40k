@@ -780,6 +780,18 @@ def build(name, cfg):
 	arm = build_armature(char, cfg, name)
 	skeleton_xml(cfg, name)
 	export_dae(os.path.join(MOD, "art", "meshes", "skeletal", cfg["civ"], name + ".dae"), [arm, char])
+	if cfg.get("anim_tris") and em.tri_count(char) > cfg["anim_tris"]:
+		# o .dae de animação só interessa pelos ossos: vai com uma malha leve
+		# (o modelo do jogo, gravado acima, fica inteiro)
+		light = char.copy()
+		light.data = char.data.copy()
+		bpy.context.scene.collection.objects.link(light)
+		full, char = char, light
+		em.select([char])
+		mod = char.modifiers.new("Leve", "DECIMATE")
+		mod.ratio = cfg["anim_tris"] / em.tri_count(char)
+		bpy.ops.object.modifier_apply(modifier=mod.name)
+		bpy.data.objects.remove(full, do_unlink=True)
 	scene = bpy.context.scene
 	scene.render.fps = FPS
 	for anim_name, spec in cfg["anims"].items():
@@ -2016,6 +2028,66 @@ CREATURES["sor_paragon"] = _mech("sor_paragon", "sororitas", 8.5, (0.3, 0.7), 0.
 # casamatas de mísseis no alto ficam no corpo; pernas x 0,3..0,45.
 CREATURES["tau_taunar"] = _mech("tau_taunar", "tau", 16.0, (0.3, 0.72), 0.14, (0.3, 0.45), 0.45, 0.25, 0.06, dict(arm_down=50, aim=78),
 	tris=16000)
+
+
+# T'au (2026-12-27, pranchas em refs/fichas/): malhas e texturas originais,
+# sem redução (50 mil triângulos, textura 2048; a Broadside 4096 com o canhão).
+# Os trajes XV8 e XV88 são andadores rígidos; as casamatas de mísseis da
+# Broadside (acima dos ombros, para dentro) ficam no corpo.
+CREATURES["tau_xv8"] = dict(_mech("tau_xv8", "tau", 8.0, (0.33, 0.66), 0.14, (0.29, 0.45), 0.47, 0.25, 0.08, dict(arm_down=50, aim=78),
+	tris=60000), bake=False)
+CREATURES["tau_broadside"] = dict(_mech("tau_broadside_rg", "tau", 9.0, (0.29, 0.68), 0.14, (0.27, 0.45), 0.47, 0.25, 0.08,
+	dict(arm_down=35, aim=80), tris=60000), bake=False, tex_max=4096)
+
+
+def _ethereal_anims():
+	"""O Etéreo desliza sereno: o manto é uma peça só com o corpo e os braços
+	(com as mangas) giram inteiros nos ombros, sem esticar nada."""
+	def arms(D, H, body, down, fwd):
+		for side, sg, k in (("R", 1, 0), ("L", -1, 1)):
+			R = Matrix.Rotation(math.radians(sg * fwd[k]), 4, "Z") @ Matrix.Rotation(math.radians(-sg * down[k]), 4, "Y")
+			D["arm_" + side] = body @ _pivot(H["arm_" + side], R)
+		return D
+
+	def pose(H, bob=0.0, pitch=0.0, roll=0.0, yaw=0.0, back=0.0, down=(16, 16), fwd=(10, 10)):
+		R = Matrix.Rotation(math.radians(yaw), 4, "Z") @ Matrix.Rotation(math.radians(roll), 4, "Y") @ Matrix.Rotation(math.radians(pitch), 4, "X")
+		body = Matrix.Translation(Vector((0, back, bob))) @ _pivot(H["body"], R)
+		return arms({"body": body}, H, body, down, fwd)
+
+	def idle(t, H, T):
+		w = math.sin(2 * math.pi * t)
+		return pose(H, bob=0.05 * w, yaw=2 * w, down=(16 + 3 * w, 16 + 3 * w))
+
+	def walk(t, H, T):
+		step = math.sin(4 * math.pi * t)
+		sway = math.sin(2 * math.pi * t)
+		return pose(H, bob=0.09 * abs(step), pitch=3, roll=1.8 * sway, yaw=2 * sway, down=(18, 18), fwd=(8 + 5 * sway, 8 - 5 * sway))
+
+	def cast(t, H, T):
+		k = shape("strike", t, 0.0)
+		return pose(H, bob=0.3 * k, pitch=-4 * k, down=(16 - 22 * k, 16 - 6 * k), fwd=(10 + 55 * k, 10 + 20 * k))
+
+	def death(t, H, T):
+		k = min(1.0, t * 1.2) ** 1.8
+		return pose(H, bob=-0.5 * k, pitch=78 * k, back=-0.6 * k, down=(16 + 14 * k, 16 + 14 * k))
+
+	return {"idle": {"frames": 90, "loop": True, "fn": idle}, "walk": {"frames": 36, "loop": True, "fn": walk},
+		"attack": {"frames": 36, "loop": False, "fn": cast}, "death": {"frames": 45, "loop": False, "fn": death}}
+
+
+CREATURES["tau_ethereal"] = dict(_legion_src("tau_ethereal"), civ="tau", height=5.6, move_scale=1.6, blend=0.035, tris=60000,
+	smooth=45, tex_max=2048, faces=True,
+	bones=[("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0)), ("body", "root", (0.5, 0.5, 0.3), (0.5, 0.5, 0.72)),
+		("arm_R", "body", (0.37, 0.5, 0.72), (0.1, 0.5, 0.72)), ("arm_L", "body", (0.63, 0.5, 0.72), (0.9, 0.5, 0.72))],
+	parts=[((0.0, 0.0, 0.2), (0.335, 1.0, 0.77), "arm_R"), ((0.665, 0.0, 0.2), (1.0, 1.0, 0.77), "arm_L")],
+	anims=_ethereal_anims())
+# Skyray (mísseis buscadores) e Drone Harbinger: antigravitacionais, flutuam baixo.
+CREATURES["tau_skyray"] = dict(_skiff("tau_skyray", 13.0, 1.0, 4, 0.15, 60000), civ="tau", smooth=45, tex_max=2048, faces=True)
+CREATURES["tau_harbinger"] = dict(_skiff("tau_harbinger", 15.0, 1.0, 3, 0.15, 60000), civ="tau", smooth=45, tex_max=2048, faces=True)
+
+
+for _k in ("tau_xv8", "tau_broadside", "tau_ethereal", "tau_skyray", "tau_harbinger"):
+	CREATURES[_k]["anim_tris"] = 800
 
 
 # Seraptek Heavy Construct dos Necrons: aranha de quatro patas para os cantos

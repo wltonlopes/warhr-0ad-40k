@@ -1605,6 +1605,24 @@
 				"Max": 8
 			},
 			{
+				"Template": "units/tau/squad_guevesa",
+				"Category": "infantry",
+				"Cost": 116,
+				"Max": 8
+			},
+			{
+				"Template": "units/tau/squad_shasui",
+				"Category": "infantry",
+				"Cost": 166,
+				"Max": 8
+			},
+			{
+				"Template": "units/tau/squad_stealth",
+				"Category": "infantry",
+				"Cost": 160,
+				"Max": 8
+			},
+			{
 				"Template": "units/tau/squad_drones",
 				"Category": "infantry",
 				"Cost": 120,

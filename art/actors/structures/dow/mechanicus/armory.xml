@@ -8,7 +8,7 @@
 			<mesh>structural/mechanicus/mechanicus_armoury.dae</mesh>
 			<textures>
 				<texture file="structural/mechanicus/mechanicus_armoury.png" name="baseTex"/>
-				<texture file="structural/mechanicus/mechanicus_armoury_norm.png" name="normTex"/>
+				<texture file="structural/mechanicus/archaeotech_archive_norm.png" name="normTex"/>
 				<texture file="structural/mechanicus/mechanicus_armoury_spec.png" name="specTex"/>
 				<texture file="structural/mechanicus/ao/mechanicus_armoury.png" name="aoTex"/>
 			</textures>

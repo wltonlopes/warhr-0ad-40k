@@ -213,6 +213,7 @@ UNIT = {
 		"devilfish": [drones("units/tau/gun_drone", 1, 2)],
 		"harbinger": [drones("units/tau/gun_drone", 2, 4)],
 		"riptide": [trample(True)],
+		"stealth": [INFILTRATE],
 	},
 	# Vraks (tools/dow/vraks.py): as da Guarda Imperial e An'ggrath.
 	"vraks": {"bloodthirster": [trample(True)]},

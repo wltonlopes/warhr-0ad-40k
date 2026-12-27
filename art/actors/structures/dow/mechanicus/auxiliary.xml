@@ -8,7 +8,7 @@
 			<mesh>structural/mechanicus/cult_mechanicus_sanctum.dae</mesh>
 			<textures>
 				<texture file="structural/mechanicus/cult_mechanicus_sanctum.png" name="baseTex"/>
-				<texture file="structural/mechanicus/cult_mechanicus_sanctum_norm.png" name="normTex"/>
+				<texture file="structural/mechanicus/archaeotech_archive_norm.png" name="normTex"/>
 				<texture file="structural/mechanicus/cult_mechanicus_sanctum_spec.png" name="specTex"/>
 				<texture file="structural/mechanicus/ao/cult_mechanicus_sanctum.png" name="aoTex"/>
 			</textures>
