@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (ty_zoanthrope). -->
+<skeletons>
+  <standard_skeleton title="ty_zoanthrope" id="ty_zoanthrope">
+    <bone name="ty_zoanthrope_root">
+      <bone name="ty_zoanthrope_body">
+        <bone name="ty_zoanthrope_head">
+        </bone>
+        <bone name="ty_zoanthrope_claw_R">
+        </bone>
+        <bone name="ty_zoanthrope_claw_L">
+        </bone>
+        <bone name="ty_zoanthrope_claw2_R">
+        </bone>
+        <bone name="ty_zoanthrope_claw2_L">
+        </bone>
+        <bone name="ty_zoanthrope_tail1">
+          <bone name="ty_zoanthrope_tail2">
+            <bone name="ty_zoanthrope_tail3">
+              <bone name="ty_zoanthrope_tail4">
+              </bone>
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="ty_zoanthrope" target="ty_zoanthrope">
+    <identifier>
+      <root>ty_zoanthrope_root</root>
+    </identifier>
+    <bone name="ty_zoanthrope_root">
+      <target>ty_zoanthrope_root</target>
+      <bone name="ty_zoanthrope_body">
+        <target>ty_zoanthrope_body</target>
+        <bone name="ty_zoanthrope_head">
+          <target>ty_zoanthrope_head</target>
+        </bone>
+        <bone name="ty_zoanthrope_claw_R">
+          <target>ty_zoanthrope_claw_R</target>
+        </bone>
+        <bone name="ty_zoanthrope_claw_L">
+          <target>ty_zoanthrope_claw_L</target>
+        </bone>
+        <bone name="ty_zoanthrope_claw2_R">
+          <target>ty_zoanthrope_claw2_R</target>
+        </bone>
+        <bone name="ty_zoanthrope_claw2_L">
+          <target>ty_zoanthrope_claw2_L</target>
+        </bone>
+        <bone name="ty_zoanthrope_tail1">
+          <target>ty_zoanthrope_tail1</target>
+          <bone name="ty_zoanthrope_tail2">
+            <target>ty_zoanthrope_tail2</target>
+            <bone name="ty_zoanthrope_tail3">
+              <target>ty_zoanthrope_tail3</target>
+              <bone name="ty_zoanthrope_tail4">
+                <target>ty_zoanthrope_tail4</target>
+              </bone>
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

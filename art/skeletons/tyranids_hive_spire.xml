@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/models/tyranid_alive.py (tyranids_hive_spire). -->
+<skeletons>
+  <standard_skeleton title="tyranids_hive_spire" id="tyranids_hive_spire">
+    <bone name="tyranids_hive_spire_root">
+      <bone name="tyranids_hive_spire_breath0">
+      </bone>
+      <bone name="tyranids_hive_spire_breath1">
+      </bone>
+      <bone name="tyranids_hive_spire_breath2">
+      </bone>
+      <bone name="tyranids_hive_spire_breath3">
+      </bone>
+      <bone name="tyranids_hive_spire_breath4">
+      </bone>
+      <bone name="tyranids_hive_spire_root0">
+      </bone>
+      <bone name="tyranids_hive_spire_root1">
+      </bone>
+      <bone name="tyranids_hive_spire_root2">
+      </bone>
+      <bone name="tyranids_hive_spire_root3">
+      </bone>
+      <bone name="tyranids_hive_spire_root4">
+      </bone>
+      <bone name="tyranids_hive_spire_root5">
+      </bone>
+      <bone name="tyranids_hive_spire_root6">
+      </bone>
+      <bone name="tyranids_hive_spire_root7">
+      </bone>
+      <bone name="tyranids_hive_spire_p0_0">
+      </bone>
+      <bone name="tyranids_hive_spire_p0_1">
+      </bone>
+      <bone name="tyranids_hive_spire_p0_2">
+      </bone>
+      <bone name="tyranids_hive_spire_p0_3">
+      </bone>
+      <bone name="tyranids_hive_spire_p0_4">
+      </bone>
+      <bone name="tyranids_hive_spire_p1_0">
+      </bone>
+      <bone name="tyranids_hive_spire_p1_1">
+      </bone>
+      <bone name="tyranids_hive_spire_p1_2">
+      </bone>
+      <bone name="tyranids_hive_spire_p1_3">
+      </bone>
+      <bone name="tyranids_hive_spire_p1_4">
+      </bone>
+      <bone name="tyranids_hive_spire_p2_0">
+      </bone>
+      <bone name="tyranids_hive_spire_p2_1">
+      </bone>
+      <bone name="tyranids_hive_spire_p2_2">
+      </bone>
+      <bone name="tyranids_hive_spire_p2_3">
+      </bone>
+      <bone name="tyranids_hive_spire_p2_4">
+      </bone>
+      <bone name="tyranids_hive_spire_p3_0">
+      </bone>
+      <bone name="tyranids_hive_spire_p3_1">
+      </bone>
+      <bone name="tyranids_hive_spire_p3_2">
+      </bone>
+      <bone name="tyranids_hive_spire_p3_3">
+      </bone>
+      <bone name="tyranids_hive_spire_p3_4">
+      </bone>
+      <bone name="tyranids_hive_spire_p4">
+      </bone>
+      <bone name="tyranids_hive_spire_p5">
+      </bone>
+      <bone name="tyranids_hive_spire_p6">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tyranids_hive_spire" target="tyranids_hive_spire">
+    <identifier>
+      <root>tyranids_hive_spire_root</root>
+    </identifier>
+    <bone name="tyranids_hive_spire_root">
+      <target>tyranids_hive_spire_root</target>
+      <bone name="tyranids_hive_spire_breath0">
+        <target>tyranids_hive_spire_breath0</target>
+      </bone>
+      <bone name="tyranids_hive_spire_breath1">
+        <target>tyranids_hive_spire_breath1</target>
+      </bone>
+      <bone name="tyranids_hive_spire_breath2">
+        <target>tyranids_hive_spire_breath2</target>
+      </bone>
+      <bone name="tyranids_hive_spire_breath3">
+        <target>tyranids_hive_spire_breath3</target>
+      </bone>
+      <bone name="tyranids_hive_spire_breath4">
+        <target>tyranids_hive_spire_breath4</target>
+      </bone>
+      <bone name="tyranids_hive_spire_root0">
+        <target>tyranids_hive_spire_root0</target>
+      </bone>
+      <bone name="tyranids_hive_spire_root1">
+        <target>tyranids_hive_spire_root1</target>
+      </bone>
+      <bone name="tyranids_hive_spire_root2">
+        <target>tyranids_hive_spire_root2</target>
+      </bone>
+      <bone name="tyranids_hive_spire_root3">
+        <target>tyranids_hive_spire_root3</target>
+      </bone>
+      <bone name="tyranids_hive_spire_root4">
+        <target>tyranids_hive_spire_root4</target>
+      </bone>
+      <bone name="tyranids_hive_spire_root5">
+        <target>tyranids_hive_spire_root5</target>
+      </bone>
+      <bone name="tyranids_hive_spire_root6">
+        <target>tyranids_hive_spire_root6</target>
+      </bone>
+      <bone name="tyranids_hive_spire_root7">
+        <target>tyranids_hive_spire_root7</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p0_0">
+        <target>tyranids_hive_spire_p0_0</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p0_1">
+        <target>tyranids_hive_spire_p0_1</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p0_2">
+        <target>tyranids_hive_spire_p0_2</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p0_3">
+        <target>tyranids_hive_spire_p0_3</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p0_4">
+        <target>tyranids_hive_spire_p0_4</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p1_0">
+        <target>tyranids_hive_spire_p1_0</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p1_1">
+        <target>tyranids_hive_spire_p1_1</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p1_2">
+        <target>tyranids_hive_spire_p1_2</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p1_3">
+        <target>tyranids_hive_spire_p1_3</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p1_4">
+        <target>tyranids_hive_spire_p1_4</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p2_0">
+        <target>tyranids_hive_spire_p2_0</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p2_1">
+        <target>tyranids_hive_spire_p2_1</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p2_2">
+        <target>tyranids_hive_spire_p2_2</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p2_3">
+        <target>tyranids_hive_spire_p2_3</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p2_4">
+        <target>tyranids_hive_spire_p2_4</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p3_0">
+        <target>tyranids_hive_spire_p3_0</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p3_1">
+        <target>tyranids_hive_spire_p3_1</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p3_2">
+        <target>tyranids_hive_spire_p3_2</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p3_3">
+        <target>tyranids_hive_spire_p3_3</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p3_4">
+        <target>tyranids_hive_spire_p3_4</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p4">
+        <target>tyranids_hive_spire_p4</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p5">
+        <target>tyranids_hive_spire_p5</target>
+      </bone>
+      <bone name="tyranids_hive_spire_p6">
+        <target>tyranids_hive_spire_p6</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

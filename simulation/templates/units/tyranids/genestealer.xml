@@ -62,8 +62,8 @@
     <Range>80</Range>
   </Vision>
   <Footprint replace="">
-    <Square width="4.2" depth="3.8"/>
-    <Height>4.4</Height>
+    <Square width="3.2" depth="3.8"/>
+    <Height>4.6</Height>
   </Footprint>
   <Camouflage>
     <MovingFactor>0.5</MovingFactor>

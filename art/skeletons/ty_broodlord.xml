@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (ty_broodlord). -->
+<skeletons>
+  <standard_skeleton title="ty_broodlord" id="ty_broodlord">
+    <bone name="ty_broodlord_root">
+      <bone name="ty_broodlord_body">
+        <bone name="ty_broodlord_chest">
+          <bone name="ty_broodlord_head">
+          </bone>
+          <bone name="ty_broodlord_uarm_R">
+            <bone name="ty_broodlord_farm_R">
+              <bone name="ty_broodlord_hand_R">
+              </bone>
+            </bone>
+          </bone>
+          <bone name="ty_broodlord_uarm_L">
+            <bone name="ty_broodlord_farm_L">
+              <bone name="ty_broodlord_hand_L">
+              </bone>
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ty_broodlord_thigh_R">
+          <bone name="ty_broodlord_shin_R">
+            <bone name="ty_broodlord_foot_R">
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ty_broodlord_thigh_L">
+          <bone name="ty_broodlord_shin_L">
+            <bone name="ty_broodlord_foot_L">
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="ty_broodlord" target="ty_broodlord">
+    <identifier>
+      <root>ty_broodlord_root</root>
+    </identifier>
+    <bone name="ty_broodlord_root">
+      <target>ty_broodlord_root</target>
+      <bone name="ty_broodlord_body">
+        <target>ty_broodlord_body</target>
+        <bone name="ty_broodlord_chest">
+          <target>ty_broodlord_chest</target>
+          <bone name="ty_broodlord_head">
+            <target>ty_broodlord_head</target>
+          </bone>
+          <bone name="ty_broodlord_uarm_R">
+            <target>ty_broodlord_uarm_R</target>
+            <bone name="ty_broodlord_farm_R">
+              <target>ty_broodlord_farm_R</target>
+              <bone name="ty_broodlord_hand_R">
+                <target>ty_broodlord_hand_R</target>
+              </bone>
+            </bone>
+          </bone>
+          <bone name="ty_broodlord_uarm_L">
+            <target>ty_broodlord_uarm_L</target>
+            <bone name="ty_broodlord_farm_L">
+              <target>ty_broodlord_farm_L</target>
+              <bone name="ty_broodlord_hand_L">
+                <target>ty_broodlord_hand_L</target>
+              </bone>
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ty_broodlord_thigh_R">
+          <target>ty_broodlord_thigh_R</target>
+          <bone name="ty_broodlord_shin_R">
+            <target>ty_broodlord_shin_R</target>
+            <bone name="ty_broodlord_foot_R">
+              <target>ty_broodlord_foot_R</target>
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ty_broodlord_thigh_L">
+          <target>ty_broodlord_thigh_L</target>
+          <bone name="ty_broodlord_shin_L">
+            <target>ty_broodlord_shin_L</target>
+            <bone name="ty_broodlord_foot_L">
+              <target>ty_broodlord_foot_L</target>
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

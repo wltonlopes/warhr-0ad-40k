@@ -175,6 +175,8 @@ KITS = {
 	# XV8 Crisis e XV88 Broadside (com o canhão de trilho à parte), XV15
 	# Stealth, Guarda-Costas Shas'Ui, Gue'vesa, o Etéreo, a Skyray e o Harbinger.
 	"tau_xv8_crisis.glb": ["tau_xv8"], "tau_broadside.glb": ["tau_broadside"], "tau_stealth.glb": ["tau_stealth"],
+	"ty_venom.glb": ["ty_venom"], "ty_zoanthrope.glb": ["ty_zoanthrope"],
+	"ty_broodlord.glb": ["ty_broodlord"], "ty_genestealer.glb": ["ty_genestealer"],
 	"tau_shasui.glb": ["tau_shasui"], "tau_guevesa.glb": ["tau_guevesa"], "tau_ethereal.glb": ["tau_ethereal"],
 	"tau_skyray.glb": ["tau_skyray"], "tau_harbinger.glb": ["tau_harbinger"], "tau_railgun.glb": ["tau_railgun"],
 	"fantasy_weapons.glb": ["sheet_fantasy"],
@@ -182,7 +184,8 @@ KITS = {
 }
 
 # Textura maior que TEX (os prédios: o atlas 4096 do kit dividido por 4 ou 5 peças).
-TEX_OF = {"becron_structures.glb": 2048, "necron_strutures01.glb": 2048, "seekers.glb": 2048,
+TEX_OF = {"ty_venom.glb": 2048, "ty_zoanthrope.glb": 2048, "ty_broodlord.glb": 2048, "ty_genestealer.glb": 2048,
+	"becron_structures.glb": 2048, "necron_strutures01.glb": 2048, "seekers.glb": 2048,
 	# Sororitas: o atlas inteiro (4096), fonte do bake de tools/models/lowpoly_bake.py.
 	"church.glb": 4096, "gothic_cathedral.glb": 4096, "sci_fi_religious_buildings.glb": 4096,
 	# Veículos e figuras grandes do lote de 2026-12-23; as folhas de armas.

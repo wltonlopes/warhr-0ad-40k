@@ -150,8 +150,72 @@ def ork_reactor_fx(key, r):
 	return out
 
 
+# Tirânidas: o que cada prédio solta, em frações da caixa da malha (x da
+# esquerda para a direita, y da frente para trás, z do chão ao topo), as mesmas
+# de tools/models/tyranid_alive.py (que anima a malha).
+PINK = ((0.75, 1.0), (0.1, 0.25), (0.7, 0.95))
+GREEN = ((0.35, 0.55), (0.75, 0.95), (0.1, 0.25))
+AMBER = ((0.9, 1.0), (0.45, 0.65), (0.05, 0.15))
+EMBER = ((1.0, 1.1), (0.3, 0.55), (0.03, 0.1))
+TYRANID = {
+	# nome: [(efeito, x, y, z, raio em metros)]
+	"tyranids_hive_spire": [("glow", 0.5, 0.33, 0.55, 1.0, PINK), ("glow", 0.5, 0.33, 0.75, 0.8, PINK), ("breath", 0.5, 0.05, 0.1, 1.5),
+		("spores", 0.5, 0.55, 0.9, 4.0)],
+	"tyranids_brood_spire": [("glow", 0.5, 0.25, 0.3, 0.8, PINK), ("glow", 0.5, 0.3, 0.5, 0.6, PINK), ("spores", 0.5, 0.5, 0.95, 2.0)],
+	"tyranids_capillary_tower": [("glow", 0.23, 0.7, 0.72, 0.2, PINK), ("glow", 0.77, 0.7, 0.72, 0.2, PINK), ("glow", 0.09, 0.75, 0.45, 0.2, PINK),
+		("glow", 0.91, 0.75, 0.45, 0.2, PINK), ("glow", 0.5, 0.3, 0.6, 0.5, PINK)],
+	"tyranids_spore_chimney": [("puff", 0.5, 0.57, 0.98, 2.2), ("spores", 0.5, 0.57, 1.05, 3.5)],
+	"tyranids_reclamation_pool": [("bubbles", 0.5, 0.5, 0.82, 4.0, AMBER), ("steam", 0.5, 0.5, 0.85, 3.5)],
+	"tyranids_magma_vent": [("embers", 0.5, 0.3, 0.55, 1.0), ("glow", 0.5, 0.2, 0.3, 1.2, EMBER), ("smoke", 0.5, 0.5, 0.85, 1.2)],
+	"tyranids_brood_womb": [("glow", 0.45, 0.25, 0.56, 1.6, GREEN), ("glow", 0.24, 0.3, 0.18, 0.7, GREEN), ("glow", 0.59, 0.24, 0.28, 0.8, GREEN),
+		("glow", 0.74, 0.32, 0.14, 0.7, GREEN), ("spores", 0.5, 0.5, 0.7, 5.0)],
+	"tyranids_gaunt_hive": [("breath", 0.5, 0.02, 0.15, 1.8), ("glow", 0.12, 0.2, 0.15, 1.0, PINK), ("glow", 0.88, 0.2, 0.15, 1.0, PINK),
+		("spores", 0.5, 0.5, 0.8, 5.0)],
+	"tyranids_carnifex_chamber": [("breath", 0.5, 0.03, 0.25, 2.8), ("spores", 0.5, 0.5, 0.9, 5.0)],
+	"tyranids_trygon_warren": [("breath", 0.5, 0.06, 0.25, 2.5), ("smoke", 0.5, 0.15, 0.15, 2.0), ("spores", 0.5, 0.5, 0.8, 5.0)],
+}
+
+
+def tyranid_fx(key, r):
+	lo, hi = r["min"], r["max"]
+	size = [hi[i] - lo[i] for i in range(3)]
+	out = ""
+	for n, fx in enumerate(TYRANID.get(key, ())):
+		kind, f, g, h, rad = fx[:5]
+		x, z, y = lo[0] + f * size[0], lo[1] + g * size[1], h * hi[2]
+		box = lambda r_, up=0.2: ((x - r_, x + r_), (y - up, y + up), (z - r_, z + r_))
+		name = "%s_%s%d" % (key, kind, n)
+		if kind == "glow":  # brilho que pisca
+			out += particles(name, WHITE, 2.0, (0.5, 1.1), box(rad * 0.5, rad * 0.5), ((0, 0), (0, 0.15), (0, 0)),
+				(rad * 0.8, rad * 1.6), tuple((a * 0.55, b * 0.7) for a, b in fx[5]), spin=0.3)
+		elif kind == "spores":  # poeira de esporos pairando
+			out += particles(name, WHITE, 8.0, (3.0, 6.0), box(rad, 1.5), ((-0.35, 0.35), (-0.1, 0.45), (-0.35, 0.35)),
+				(0.3, 0.6), ((0.6, 0.85), (0.8, 1.0), (0.3, 0.5)), spin=1.0, start_full=True)
+		elif kind == "puff":  # nuvem de esporos tossida pela chaminé
+			out += particles(name, WHITE, 7.0, (2.0, 3.5), box(rad * 0.6), ((-0.5, 0.5), (0.9, 2.0), (-0.5, 0.5)),
+				(1.0, 2.0), ((0.28, 0.4), (0.3, 0.42), (0.12, 0.2)), growth=0.7, spin=0.6, blend="over", start_full=True)
+		elif kind == "bubbles":
+			out += particles(name, WHITE, 9.0, (0.3, 0.7), box(rad, 0.1), ((0, 0), (0.2, 0.6), (0, 0)), (0.3, 1.0),
+				tuple((a * 0.5, b * 0.6) for a, b in fx[5]), growth=0.8, spin=0)
+		elif kind == "steam":
+			out += particles(name, WHITE, 3.0, (2.0, 3.0), box(rad), ((-0.2, 0.2), (0.6, 1.2), (-0.2, 0.2)), (1.2, 2.2),
+				((0.16, 0.22), (0.2, 0.28), (0.08, 0.12)), growth=0.6, spin=0.4)
+		elif kind == "breath":  # hálito que sai da goela para a frente
+			out += particles(name, WHITE, 3.0, (1.2, 2.0), box(rad * 0.5), ((-0.25, 0.25), (0.1, 0.5), (-1.6, -0.6)),
+				(0.8, 1.6), ((0.3, 0.4), (0.16, 0.22), (0.22, 0.3)), growth=0.9, spin=0.4, blend="over")
+		elif kind == "smoke":
+			out += particles(name, WHITE, 3.0, (2.0, 3.5), box(rad * 0.5), ((-0.25, 0.25), (0.8, 1.6), (-0.25, 0.25)),
+				(0.8, 1.6), ((0.14, 0.2), (0.12, 0.17), (0.12, 0.17)), growth=0.7, spin=0.5, blend="over")
+		elif kind == "embers":
+			out += particles(name, "art/textures/particles/sparks_ash_embers.png", 8.0, (0.8, 1.8), box(rad, 1.2),
+				((-0.6, 0.6), (1.2, 3.0), (-0.6, 0.6)), (0.2, 0.5), EMBER, spin=3)
+	return out
+
+
 def props_for(civ, role, key, r):
 	"""Linhas <prop> com os efeitos do prédio (ou "")."""
+	if civ == "tyranids":
+		return tyranid_fx(key, r)
 	if civ == "eldar" and key.startswith("eldar_"):
 		return eldar_fx(key, r)
 	if civ == "orks" and role == "generator":

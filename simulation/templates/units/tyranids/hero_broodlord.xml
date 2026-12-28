@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Broodlord: Herói: o patriarca dos Genestealers; infiltra-se parado e rasga heróis e blindagens. -->
+<Entity parent="template_unit_hero_infantry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Garras de patriarca</AttackName>
+      <Damage>
+        <Hack>75</Hack>
+        <Pierce>25</Pierce>
+      </Damage>
+      <MaxRange>5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>750</RepeatTime>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>3</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Hack>25</Hack>
+        </Damage>
+      </Splash>
+    </Melee>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Cost>
+    <Population>3</Population>
+    <BuildTime>40</BuildTime>
+    <Resources replace="">
+      <requisition>340</requisition>
+      <energy>200</energy>
+    </Resources>
+  </Cost>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>2100</Max>
+    <RegenRate>2.5</RegenRate>
+  </Health>
+  <Identity>
+    <Civ>tyranids</Civ>
+    <GenericName>Broodlord</GenericName>
+    <SpecificName>Tirânidas</SpecificName>
+    <Tooltip>Herói: o patriarca dos Genestealers; infiltra-se parado e rasga heróis e blindagens.</Tooltip>
+    <Icon>units/tyranids/ty_broodlord.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>10</Hack>
+        <Pierce>12</Pierce>
+        <Crush>8</Crush>
+        <Fire>8</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/daemon/select.xml</select>
+      <order_walk>voice/w40k/daemon/walk.xml</order_walk>
+      <order_garrison>voice/w40k/daemon/walk.xml</order_garrison>
+      <order_attack>voice/w40k/daemon/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/daemon/attack.xml</order_attack_move>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>13.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="6.5" depth="3.5"/>
+    <Height>7.0</Height>
+  </Footprint>
+  <Camouflage>
+    <MovingFactor>0.5</MovingFactor>
+    <StillFactor>0.25</StillFactor>
+    <Infiltration/>
+    <RevealTime>3000</RevealTime>
+    <Interval>500</Interval>
+  </Camouflage>
+  <Detector>
+    <Range>40</Range>
+  </Detector>
+  <Veterancy/>
+  <VisualActor>
+    <Actor>units/tyranids/broodlord.xml</Actor>
+  </VisualActor>
+</Entity>

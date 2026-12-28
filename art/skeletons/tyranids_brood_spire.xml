@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/models/tyranid_alive.py (tyranids_brood_spire). -->
+<skeletons>
+  <standard_skeleton title="tyranids_brood_spire" id="tyranids_brood_spire">
+    <bone name="tyranids_brood_spire_root">
+      <bone name="tyranids_brood_spire_breath0">
+      </bone>
+      <bone name="tyranids_brood_spire_breath1">
+      </bone>
+      <bone name="tyranids_brood_spire_breath2">
+      </bone>
+      <bone name="tyranids_brood_spire_breath3">
+      </bone>
+      <bone name="tyranids_brood_spire_breath4">
+      </bone>
+      <bone name="tyranids_brood_spire_root0">
+      </bone>
+      <bone name="tyranids_brood_spire_root1">
+      </bone>
+      <bone name="tyranids_brood_spire_root2">
+      </bone>
+      <bone name="tyranids_brood_spire_root3">
+      </bone>
+      <bone name="tyranids_brood_spire_root4">
+      </bone>
+      <bone name="tyranids_brood_spire_root5">
+      </bone>
+      <bone name="tyranids_brood_spire_root6">
+      </bone>
+      <bone name="tyranids_brood_spire_root7">
+      </bone>
+      <bone name="tyranids_brood_spire_p0">
+      </bone>
+      <bone name="tyranids_brood_spire_p1">
+      </bone>
+      <bone name="tyranids_brood_spire_p2">
+      </bone>
+      <bone name="tyranids_brood_spire_p3">
+      </bone>
+      <bone name="tyranids_brood_spire_p4">
+      </bone>
+      <bone name="tyranids_brood_spire_p5_0">
+      </bone>
+      <bone name="tyranids_brood_spire_p5_1">
+      </bone>
+      <bone name="tyranids_brood_spire_p5_2">
+      </bone>
+      <bone name="tyranids_brood_spire_p5_3">
+      </bone>
+      <bone name="tyranids_brood_spire_p5_4">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tyranids_brood_spire" target="tyranids_brood_spire">
+    <identifier>
+      <root>tyranids_brood_spire_root</root>
+    </identifier>
+    <bone name="tyranids_brood_spire_root">
+      <target>tyranids_brood_spire_root</target>
+      <bone name="tyranids_brood_spire_breath0">
+        <target>tyranids_brood_spire_breath0</target>
+      </bone>
+      <bone name="tyranids_brood_spire_breath1">
+        <target>tyranids_brood_spire_breath1</target>
+      </bone>
+      <bone name="tyranids_brood_spire_breath2">
+        <target>tyranids_brood_spire_breath2</target>
+      </bone>
+      <bone name="tyranids_brood_spire_breath3">
+        <target>tyranids_brood_spire_breath3</target>
+      </bone>
+      <bone name="tyranids_brood_spire_breath4">
+        <target>tyranids_brood_spire_breath4</target>
+      </bone>
+      <bone name="tyranids_brood_spire_root0">
+        <target>tyranids_brood_spire_root0</target>
+      </bone>
+      <bone name="tyranids_brood_spire_root1">
+        <target>tyranids_brood_spire_root1</target>
+      </bone>
+      <bone name="tyranids_brood_spire_root2">
+        <target>tyranids_brood_spire_root2</target>
+      </bone>
+      <bone name="tyranids_brood_spire_root3">
+        <target>tyranids_brood_spire_root3</target>
+      </bone>
+      <bone name="tyranids_brood_spire_root4">
+        <target>tyranids_brood_spire_root4</target>
+      </bone>
+      <bone name="tyranids_brood_spire_root5">
+        <target>tyranids_brood_spire_root5</target>
+      </bone>
+      <bone name="tyranids_brood_spire_root6">
+        <target>tyranids_brood_spire_root6</target>
+      </bone>
+      <bone name="tyranids_brood_spire_root7">
+        <target>tyranids_brood_spire_root7</target>
+      </bone>
+      <bone name="tyranids_brood_spire_p0">
+        <target>tyranids_brood_spire_p0</target>
+      </bone>
+      <bone name="tyranids_brood_spire_p1">
+        <target>tyranids_brood_spire_p1</target>
+      </bone>
+      <bone name="tyranids_brood_spire_p2">
+        <target>tyranids_brood_spire_p2</target>
+      </bone>
+      <bone name="tyranids_brood_spire_p3">
+        <target>tyranids_brood_spire_p3</target>
+      </bone>
+      <bone name="tyranids_brood_spire_p4">
+        <target>tyranids_brood_spire_p4</target>
+      </bone>
+      <bone name="tyranids_brood_spire_p5_0">
+        <target>tyranids_brood_spire_p5_0</target>
+      </bone>
+      <bone name="tyranids_brood_spire_p5_1">
+        <target>tyranids_brood_spire_p5_1</target>
+      </bone>
+      <bone name="tyranids_brood_spire_p5_2">
+        <target>tyranids_brood_spire_p5_2</target>
+      </bone>
+      <bone name="tyranids_brood_spire_p5_3">
+        <target>tyranids_brood_spire_p5_3</target>
+      </bone>
+      <bone name="tyranids_brood_spire_p5_4">
+        <target>tyranids_brood_spire_p5_4</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

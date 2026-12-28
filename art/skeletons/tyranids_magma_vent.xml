@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/models/tyranid_alive.py (tyranids_magma_vent). -->
+<skeletons>
+  <standard_skeleton title="tyranids_magma_vent" id="tyranids_magma_vent">
+    <bone name="tyranids_magma_vent_root">
+      <bone name="tyranids_magma_vent_breath0">
+      </bone>
+      <bone name="tyranids_magma_vent_breath1">
+      </bone>
+      <bone name="tyranids_magma_vent_breath2">
+      </bone>
+      <bone name="tyranids_magma_vent_breath3">
+      </bone>
+      <bone name="tyranids_magma_vent_breath4">
+      </bone>
+      <bone name="tyranids_magma_vent_root0">
+      </bone>
+      <bone name="tyranids_magma_vent_root1">
+      </bone>
+      <bone name="tyranids_magma_vent_root2">
+      </bone>
+      <bone name="tyranids_magma_vent_root3">
+      </bone>
+      <bone name="tyranids_magma_vent_root4">
+      </bone>
+      <bone name="tyranids_magma_vent_root5">
+      </bone>
+      <bone name="tyranids_magma_vent_root6">
+      </bone>
+      <bone name="tyranids_magma_vent_root7">
+      </bone>
+      <bone name="tyranids_magma_vent_p0">
+      </bone>
+      <bone name="tyranids_magma_vent_p1">
+      </bone>
+      <bone name="tyranids_magma_vent_p2_0">
+      </bone>
+      <bone name="tyranids_magma_vent_p2_1">
+      </bone>
+      <bone name="tyranids_magma_vent_p2_2">
+      </bone>
+      <bone name="tyranids_magma_vent_p2_3">
+      </bone>
+      <bone name="tyranids_magma_vent_p2_4">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tyranids_magma_vent" target="tyranids_magma_vent">
+    <identifier>
+      <root>tyranids_magma_vent_root</root>
+    </identifier>
+    <bone name="tyranids_magma_vent_root">
+      <target>tyranids_magma_vent_root</target>
+      <bone name="tyranids_magma_vent_breath0">
+        <target>tyranids_magma_vent_breath0</target>
+      </bone>
+      <bone name="tyranids_magma_vent_breath1">
+        <target>tyranids_magma_vent_breath1</target>
+      </bone>
+      <bone name="tyranids_magma_vent_breath2">
+        <target>tyranids_magma_vent_breath2</target>
+      </bone>
+      <bone name="tyranids_magma_vent_breath3">
+        <target>tyranids_magma_vent_breath3</target>
+      </bone>
+      <bone name="tyranids_magma_vent_breath4">
+        <target>tyranids_magma_vent_breath4</target>
+      </bone>
+      <bone name="tyranids_magma_vent_root0">
+        <target>tyranids_magma_vent_root0</target>
+      </bone>
+      <bone name="tyranids_magma_vent_root1">
+        <target>tyranids_magma_vent_root1</target>
+      </bone>
+      <bone name="tyranids_magma_vent_root2">
+        <target>tyranids_magma_vent_root2</target>
+      </bone>
+      <bone name="tyranids_magma_vent_root3">
+        <target>tyranids_magma_vent_root3</target>
+      </bone>
+      <bone name="tyranids_magma_vent_root4">
+        <target>tyranids_magma_vent_root4</target>
+      </bone>
+      <bone name="tyranids_magma_vent_root5">
+        <target>tyranids_magma_vent_root5</target>
+      </bone>
+      <bone name="tyranids_magma_vent_root6">
+        <target>tyranids_magma_vent_root6</target>
+      </bone>
+      <bone name="tyranids_magma_vent_root7">
+        <target>tyranids_magma_vent_root7</target>
+      </bone>
+      <bone name="tyranids_magma_vent_p0">
+        <target>tyranids_magma_vent_p0</target>
+      </bone>
+      <bone name="tyranids_magma_vent_p1">
+        <target>tyranids_magma_vent_p1</target>
+      </bone>
+      <bone name="tyranids_magma_vent_p2_0">
+        <target>tyranids_magma_vent_p2_0</target>
+      </bone>
+      <bone name="tyranids_magma_vent_p2_1">
+        <target>tyranids_magma_vent_p2_1</target>
+      </bone>
+      <bone name="tyranids_magma_vent_p2_2">
+        <target>tyranids_magma_vent_p2_2</target>
+      </bone>
+      <bone name="tyranids_magma_vent_p2_3">
+        <target>tyranids_magma_vent_p2_3</target>
+      </bone>
+      <bone name="tyranids_magma_vent_p2_4">
+        <target>tyranids_magma_vent_p2_4</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

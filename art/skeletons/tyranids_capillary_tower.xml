@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/models/tyranid_alive.py (tyranids_capillary_tower). -->
+<skeletons>
+  <standard_skeleton title="tyranids_capillary_tower" id="tyranids_capillary_tower">
+    <bone name="tyranids_capillary_tower_root">
+      <bone name="tyranids_capillary_tower_breath0">
+      </bone>
+      <bone name="tyranids_capillary_tower_breath1">
+      </bone>
+      <bone name="tyranids_capillary_tower_breath2">
+      </bone>
+      <bone name="tyranids_capillary_tower_breath3">
+      </bone>
+      <bone name="tyranids_capillary_tower_breath4">
+      </bone>
+      <bone name="tyranids_capillary_tower_root0">
+      </bone>
+      <bone name="tyranids_capillary_tower_root1">
+      </bone>
+      <bone name="tyranids_capillary_tower_root2">
+      </bone>
+      <bone name="tyranids_capillary_tower_root3">
+      </bone>
+      <bone name="tyranids_capillary_tower_root4">
+      </bone>
+      <bone name="tyranids_capillary_tower_root5">
+      </bone>
+      <bone name="tyranids_capillary_tower_root6">
+      </bone>
+      <bone name="tyranids_capillary_tower_root7">
+      </bone>
+      <bone name="tyranids_capillary_tower_p0">
+      </bone>
+      <bone name="tyranids_capillary_tower_p1">
+      </bone>
+      <bone name="tyranids_capillary_tower_p2">
+      </bone>
+      <bone name="tyranids_capillary_tower_p3">
+      </bone>
+      <bone name="tyranids_capillary_tower_p4">
+      </bone>
+      <bone name="tyranids_capillary_tower_p5">
+      </bone>
+      <bone name="tyranids_capillary_tower_p6">
+      </bone>
+      <bone name="tyranids_capillary_tower_p7_0">
+      </bone>
+      <bone name="tyranids_capillary_tower_p7_1">
+      </bone>
+      <bone name="tyranids_capillary_tower_p7_2">
+      </bone>
+      <bone name="tyranids_capillary_tower_p7_3">
+      </bone>
+      <bone name="tyranids_capillary_tower_p7_4">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tyranids_capillary_tower" target="tyranids_capillary_tower">
+    <identifier>
+      <root>tyranids_capillary_tower_root</root>
+    </identifier>
+    <bone name="tyranids_capillary_tower_root">
+      <target>tyranids_capillary_tower_root</target>
+      <bone name="tyranids_capillary_tower_breath0">
+        <target>tyranids_capillary_tower_breath0</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_breath1">
+        <target>tyranids_capillary_tower_breath1</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_breath2">
+        <target>tyranids_capillary_tower_breath2</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_breath3">
+        <target>tyranids_capillary_tower_breath3</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_breath4">
+        <target>tyranids_capillary_tower_breath4</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_root0">
+        <target>tyranids_capillary_tower_root0</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_root1">
+        <target>tyranids_capillary_tower_root1</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_root2">
+        <target>tyranids_capillary_tower_root2</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_root3">
+        <target>tyranids_capillary_tower_root3</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_root4">
+        <target>tyranids_capillary_tower_root4</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_root5">
+        <target>tyranids_capillary_tower_root5</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_root6">
+        <target>tyranids_capillary_tower_root6</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_root7">
+        <target>tyranids_capillary_tower_root7</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_p0">
+        <target>tyranids_capillary_tower_p0</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_p1">
+        <target>tyranids_capillary_tower_p1</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_p2">
+        <target>tyranids_capillary_tower_p2</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_p3">
+        <target>tyranids_capillary_tower_p3</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_p4">
+        <target>tyranids_capillary_tower_p4</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_p5">
+        <target>tyranids_capillary_tower_p5</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_p6">
+        <target>tyranids_capillary_tower_p6</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_p7_0">
+        <target>tyranids_capillary_tower_p7_0</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_p7_1">
+        <target>tyranids_capillary_tower_p7_1</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_p7_2">
+        <target>tyranids_capillary_tower_p7_2</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_p7_3">
+        <target>tyranids_capillary_tower_p7_3</target>
+      </bone>
+      <bone name="tyranids_capillary_tower_p7_4">
+        <target>tyranids_capillary_tower_p7_4</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

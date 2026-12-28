@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (ty_genestealer). -->
+<skeletons>
+  <standard_skeleton title="ty_genestealer" id="ty_genestealer">
+    <bone name="ty_genestealer_root">
+      <bone name="ty_genestealer_body">
+        <bone name="ty_genestealer_head">
+        </bone>
+        <bone name="ty_genestealer_tail1">
+          <bone name="ty_genestealer_tail2">
+          </bone>
+        </bone>
+        <bone name="ty_genestealer_claw_R">
+          <bone name="ty_genestealer_claw2_R">
+            <bone name="ty_genestealer_blade_R">
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ty_genestealer_claw_L">
+          <bone name="ty_genestealer_claw2_L">
+            <bone name="ty_genestealer_blade_L">
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ty_genestealer_farm_R">
+          <bone name="ty_genestealer_fore_R">
+            <bone name="ty_genestealer_hand_R">
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ty_genestealer_farm_L">
+          <bone name="ty_genestealer_fore_L">
+            <bone name="ty_genestealer_hand_L">
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ty_genestealer_thigh_R">
+          <bone name="ty_genestealer_shin_R">
+            <bone name="ty_genestealer_foot_R">
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ty_genestealer_thigh_L">
+          <bone name="ty_genestealer_shin_L">
+            <bone name="ty_genestealer_foot_L">
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="ty_genestealer" target="ty_genestealer">
+    <identifier>
+      <root>ty_genestealer_root</root>
+    </identifier>
+    <bone name="ty_genestealer_root">
+      <target>ty_genestealer_root</target>
+      <bone name="ty_genestealer_body">
+        <target>ty_genestealer_body</target>
+        <bone name="ty_genestealer_head">
+          <target>ty_genestealer_head</target>
+        </bone>
+        <bone name="ty_genestealer_tail1">
+          <target>ty_genestealer_tail1</target>
+          <bone name="ty_genestealer_tail2">
+            <target>ty_genestealer_tail2</target>
+          </bone>
+        </bone>
+        <bone name="ty_genestealer_claw_R">
+          <target>ty_genestealer_claw_R</target>
+          <bone name="ty_genestealer_claw2_R">
+            <target>ty_genestealer_claw2_R</target>
+            <bone name="ty_genestealer_blade_R">
+              <target>ty_genestealer_blade_R</target>
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ty_genestealer_claw_L">
+          <target>ty_genestealer_claw_L</target>
+          <bone name="ty_genestealer_claw2_L">
+            <target>ty_genestealer_claw2_L</target>
+            <bone name="ty_genestealer_blade_L">
+              <target>ty_genestealer_blade_L</target>
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ty_genestealer_farm_R">
+          <target>ty_genestealer_farm_R</target>
+          <bone name="ty_genestealer_fore_R">
+            <target>ty_genestealer_fore_R</target>
+            <bone name="ty_genestealer_hand_R">
+              <target>ty_genestealer_hand_R</target>
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ty_genestealer_farm_L">
+          <target>ty_genestealer_farm_L</target>
+          <bone name="ty_genestealer_fore_L">
+            <target>ty_genestealer_fore_L</target>
+            <bone name="ty_genestealer_hand_L">
+              <target>ty_genestealer_hand_L</target>
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ty_genestealer_thigh_R">
+          <target>ty_genestealer_thigh_R</target>
+          <bone name="ty_genestealer_shin_R">
+            <target>ty_genestealer_shin_R</target>
+            <bone name="ty_genestealer_foot_R">
+              <target>ty_genestealer_foot_R</target>
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ty_genestealer_thigh_L">
+          <target>ty_genestealer_thigh_L</target>
+          <bone name="ty_genestealer_shin_L">
+            <target>ty_genestealer_shin_L</target>
+            <bone name="ty_genestealer_foot_L">
+              <target>ty_genestealer_foot_L</target>
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

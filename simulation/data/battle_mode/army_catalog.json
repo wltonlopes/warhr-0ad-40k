@@ -1691,6 +1691,18 @@
 		],
 		"tyranids": [
 			{
+				"Template": "units/tyranids/squad_zoanthropes",
+				"Category": "infantry",
+				"Cost": 133,
+				"Max": 8
+			},
+			{
+				"Template": "units/tyranids/squad_venom",
+				"Category": "infantry",
+				"Cost": 140,
+				"Max": 8
+			},
+			{
 				"Template": "units/tyranids/squad_termagants",
 				"Category": "infantry",
 				"Cost": 110,

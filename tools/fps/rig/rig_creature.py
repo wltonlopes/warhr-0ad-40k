@@ -439,6 +439,8 @@ def bone_name(name, b):
 
 def build_armature(char, cfg, name):
 	lo, hi = em.bounds([char])
+	# "skin": pesos calculados na malha inteira; pode acrescentar ossos a cfg["bones"]
+	skin = dict(cfg["skin"](char.data, lo, hi)) if cfg.get("skin") else None
 	data = bpy.data.armatures.new(name)
 	arm = bpy.data.objects.new(name, data)
 	bpy.context.scene.collection.objects.link(arm)
@@ -461,6 +463,12 @@ def build_armature(char, cfg, name):
 	rest = {bname: (frac(lo, hi, head), frac(lo, hi, tail), parent) for bname, parent, head, tail in cfg["bones"]}
 	count = {}
 	for v in char.data.vertices:
+		if skin or cfg.get("weights"):
+			# peso contínuo calculado pela própria criatura (creatures_tyranid.py)
+			for bn, wt in (skin[v.index] if skin else cfg["weights"](v.co, lo, hi)).items():
+				groups[bn].add([v.index], wt, "REPLACE")
+				count[bn] = count.get(bn, 0) + 1
+			continue
 		bone = "body"
 		for p0, p1, bn in boxes:
 			if all(p0[i] <= v.co[i] <= p1[i] for i in range(3)):
@@ -1140,15 +1148,6 @@ CREATURES["tyranid_warrior"] = _tyr_biped("warrior", 7.2, hip=(0.62, 0.46), ches
 	swing=20, frames=26, bob=0.08)
 # Primo Tirânida (o herói): o Guerreiro, maior.
 CREATURES["tyranid_prime"] = dict(CREATURES["tyranid_warrior"], height=8.8, move_scale=4.4)
-# Genestealer: quatro braços de garras compridas, corpo curvado para a frente.
-CREATURES["tyranid_genestealer"] = _tyr_biped("genestealer", 4.4, hip=(0.86, 0.52), chest=(0.55, 0.82), head=(0.5, 0.82), snout=(0.07, 0.75),
-	leg_x=0.33, knee=(0.92, 0.28), ankle=(0.85, 0.04), tail=(0.95, 0.55), tip=(1.0, 0.5),
-	arm=((0.22, 0.5, 0.72), (0.05, 0.08, 0.25)),
-	parts=[((0.3, 0.0, 0.64), (0.7, 0.52, 1.0), "head"), ((0.0, 0.0, 0.18), (0.31, 0.7, 0.86), "arm_R"),
-		((0.12, 0.5, 0.0), (0.46, 1.0, 0.25), "shin_R"), ((0.16, 0.6, 0.25), (0.46, 1.0, 0.56), "thigh_R")],
-	swing=26, frames=18)
-
-
 # --- Bioformas novas (refs/vehicles/tyranids/tyranid_untis_03.glb e
 # tyranid_unit_02.glb: Tripo já texturizado, separados por
 # tools/models/tyranid_split.py). Frente em +Z no GLB, como as básicas.
@@ -2385,6 +2384,11 @@ for _k in ("sor_immolator", "sor_exorcist", "am_leman_russ", "am_hell_stalker", 
 # de trabalho (dl_legion/<nome>/<nome>.obj, tools/models/legion_kits.py).
 for _k, _tris in (("ig_baneblade", 12000), ("ork_stompa", 12000), ("nc_doomsday_ark", 10000), ("nc_annihilation_barge", 9000)):
 	CREATURES[_k] = dict(CREATURES[_k], bake=True, tris=_tris)
+
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import creatures_tyranid  # noqa: E402
+creatures_tyranid.register(globals())
 
 
 def main():

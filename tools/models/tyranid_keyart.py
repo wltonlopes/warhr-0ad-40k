@@ -17,7 +17,7 @@ MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 OUT = os.path.join(MOD, "tools", "dow", "keyart", "tyranids.png")
 # (criatura, x, y, giro em graus): o primeiro fica atrás.
 LINEUP = [("tyranid_prime", 0.0, 3.0, 0), ("tyranid_ravener", -3.4, 1.8, 20), ("tyranid_warrior", 3.4, 1.8, -20),
-	("tyranid_genestealer", 0.0, -0.6, 0), ("tyranid_hormagaunt", -2.0, -1.4, 18), ("tyranid_termagant", 2.0, -1.4, -18)]
+	("ty_genestealer", 0.0, -0.6, 0), ("tyranid_hormagaunt", -2.0, -1.4, 18), ("tyranid_termagant", 2.0, -1.4, -18)]
 RIM = (0.75, 0.25, 1.0)
 
 

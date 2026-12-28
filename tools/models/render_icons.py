@@ -29,7 +29,7 @@ if os.path.isfile(RIG_REPORT):
 # corpo inteiro, como os veículos, sem a pose de bípede.
 CREATURES = {"ork_squigoth": "orks", "chaos_defiler": "chaos", "imperial_sentinel_walker": "imperial", "tau_krootox": "tau", "tau_knarloc": "tau",
 	"tyranid_worker": "tyranids", "tyranid_prime": "tyranids", "tyranid_termagant": "tyranids", "tyranid_hormagaunt": "tyranids",
-	"tyranid_genestealer": "tyranids", "tyranid_warrior": "tyranids", "tyranid_ravener": "tyranids",
+	"tyranid_warrior": "tyranids", "tyranid_ravener": "tyranids",
 	"tyranid_lictor": "tyranids", "tyranid_carnifex": "tyranids", "tyranid_swarmlord": "tyranids", "tyranid_ripper": "tyranids",
 	"tyranid_spore_mine": "tyranids",
 	# Legiões do Caos (lote 2026-12-22)

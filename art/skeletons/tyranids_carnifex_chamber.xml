@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/models/tyranid_alive.py (tyranids_carnifex_chamber). -->
+<skeletons>
+  <standard_skeleton title="tyranids_carnifex_chamber" id="tyranids_carnifex_chamber">
+    <bone name="tyranids_carnifex_chamber_root">
+      <bone name="tyranids_carnifex_chamber_breath0">
+      </bone>
+      <bone name="tyranids_carnifex_chamber_breath1">
+      </bone>
+      <bone name="tyranids_carnifex_chamber_breath2">
+      </bone>
+      <bone name="tyranids_carnifex_chamber_breath3">
+      </bone>
+      <bone name="tyranids_carnifex_chamber_breath4">
+      </bone>
+      <bone name="tyranids_carnifex_chamber_root0">
+      </bone>
+      <bone name="tyranids_carnifex_chamber_root1">
+      </bone>
+      <bone name="tyranids_carnifex_chamber_root2">
+      </bone>
+      <bone name="tyranids_carnifex_chamber_root3">
+      </bone>
+      <bone name="tyranids_carnifex_chamber_root4">
+      </bone>
+      <bone name="tyranids_carnifex_chamber_root5">
+      </bone>
+      <bone name="tyranids_carnifex_chamber_root6">
+      </bone>
+      <bone name="tyranids_carnifex_chamber_root7">
+      </bone>
+      <bone name="tyranids_carnifex_chamber_p0_0">
+      </bone>
+      <bone name="tyranids_carnifex_chamber_p0_1">
+      </bone>
+      <bone name="tyranids_carnifex_chamber_p0_2">
+      </bone>
+      <bone name="tyranids_carnifex_chamber_p0_3">
+      </bone>
+      <bone name="tyranids_carnifex_chamber_p0_4">
+      </bone>
+      <bone name="tyranids_carnifex_chamber_p1">
+      </bone>
+      <bone name="tyranids_carnifex_chamber_p2">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tyranids_carnifex_chamber" target="tyranids_carnifex_chamber">
+    <identifier>
+      <root>tyranids_carnifex_chamber_root</root>
+    </identifier>
+    <bone name="tyranids_carnifex_chamber_root">
+      <target>tyranids_carnifex_chamber_root</target>
+      <bone name="tyranids_carnifex_chamber_breath0">
+        <target>tyranids_carnifex_chamber_breath0</target>
+      </bone>
+      <bone name="tyranids_carnifex_chamber_breath1">
+        <target>tyranids_carnifex_chamber_breath1</target>
+      </bone>
+      <bone name="tyranids_carnifex_chamber_breath2">
+        <target>tyranids_carnifex_chamber_breath2</target>
+      </bone>
+      <bone name="tyranids_carnifex_chamber_breath3">
+        <target>tyranids_carnifex_chamber_breath3</target>
+      </bone>
+      <bone name="tyranids_carnifex_chamber_breath4">
+        <target>tyranids_carnifex_chamber_breath4</target>
+      </bone>
+      <bone name="tyranids_carnifex_chamber_root0">
+        <target>tyranids_carnifex_chamber_root0</target>
+      </bone>
+      <bone name="tyranids_carnifex_chamber_root1">
+        <target>tyranids_carnifex_chamber_root1</target>
+      </bone>
+      <bone name="tyranids_carnifex_chamber_root2">
+        <target>tyranids_carnifex_chamber_root2</target>
+      </bone>
+      <bone name="tyranids_carnifex_chamber_root3">
+        <target>tyranids_carnifex_chamber_root3</target>
+      </bone>
+      <bone name="tyranids_carnifex_chamber_root4">
+        <target>tyranids_carnifex_chamber_root4</target>
+      </bone>
+      <bone name="tyranids_carnifex_chamber_root5">
+        <target>tyranids_carnifex_chamber_root5</target>
+      </bone>
+      <bone name="tyranids_carnifex_chamber_root6">
+        <target>tyranids_carnifex_chamber_root6</target>
+      </bone>
+      <bone name="tyranids_carnifex_chamber_root7">
+        <target>tyranids_carnifex_chamber_root7</target>
+      </bone>
+      <bone name="tyranids_carnifex_chamber_p0_0">
+        <target>tyranids_carnifex_chamber_p0_0</target>
+      </bone>
+      <bone name="tyranids_carnifex_chamber_p0_1">
+        <target>tyranids_carnifex_chamber_p0_1</target>
+      </bone>
+      <bone name="tyranids_carnifex_chamber_p0_2">
+        <target>tyranids_carnifex_chamber_p0_2</target>
+      </bone>
+      <bone name="tyranids_carnifex_chamber_p0_3">
+        <target>tyranids_carnifex_chamber_p0_3</target>
+      </bone>
+      <bone name="tyranids_carnifex_chamber_p0_4">
+        <target>tyranids_carnifex_chamber_p0_4</target>
+      </bone>
+      <bone name="tyranids_carnifex_chamber_p1">
+        <target>tyranids_carnifex_chamber_p1</target>
+      </bone>
+      <bone name="tyranids_carnifex_chamber_p2">
+        <target>tyranids_carnifex_chamber_p2</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

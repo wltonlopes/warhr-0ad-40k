@@ -225,7 +225,7 @@ UNIT = {
 	"tyranids": {
 		"genestealer": [INFILTRATE], "ravener": [INFILTRATE], "warrior": [detector(40)], "hero_prime": [detector(40)],
 		"lictor": [INFILTRATE, detector(40)], "carnifex": [trample(True)], "hero_swarmlord": [detector(50)],
-		"spore_mine": [SPORE_BURST],
+		"spore_mine": [SPORE_BURST], "hero_broodlord": [INFILTRATE, detector(40)],
 	},
 }
 

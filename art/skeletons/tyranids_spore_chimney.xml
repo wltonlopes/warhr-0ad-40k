@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/models/tyranid_alive.py (tyranids_spore_chimney). -->
+<skeletons>
+  <standard_skeleton title="tyranids_spore_chimney" id="tyranids_spore_chimney">
+    <bone name="tyranids_spore_chimney_root">
+      <bone name="tyranids_spore_chimney_breath0">
+      </bone>
+      <bone name="tyranids_spore_chimney_breath1">
+      </bone>
+      <bone name="tyranids_spore_chimney_breath2">
+      </bone>
+      <bone name="tyranids_spore_chimney_breath3">
+      </bone>
+      <bone name="tyranids_spore_chimney_breath4">
+      </bone>
+      <bone name="tyranids_spore_chimney_root0">
+      </bone>
+      <bone name="tyranids_spore_chimney_root1">
+      </bone>
+      <bone name="tyranids_spore_chimney_root2">
+      </bone>
+      <bone name="tyranids_spore_chimney_root3">
+      </bone>
+      <bone name="tyranids_spore_chimney_root4">
+      </bone>
+      <bone name="tyranids_spore_chimney_root5">
+      </bone>
+      <bone name="tyranids_spore_chimney_root6">
+      </bone>
+      <bone name="tyranids_spore_chimney_root7">
+      </bone>
+      <bone name="tyranids_spore_chimney_p0_0">
+      </bone>
+      <bone name="tyranids_spore_chimney_p0_1">
+      </bone>
+      <bone name="tyranids_spore_chimney_p0_2">
+      </bone>
+      <bone name="tyranids_spore_chimney_p0_3">
+      </bone>
+      <bone name="tyranids_spore_chimney_p0_4">
+      </bone>
+      <bone name="tyranids_spore_chimney_p1_0">
+      </bone>
+      <bone name="tyranids_spore_chimney_p1_1">
+      </bone>
+      <bone name="tyranids_spore_chimney_p1_2">
+      </bone>
+      <bone name="tyranids_spore_chimney_p1_3">
+      </bone>
+      <bone name="tyranids_spore_chimney_p1_4">
+      </bone>
+      <bone name="tyranids_spore_chimney_p2_0">
+      </bone>
+      <bone name="tyranids_spore_chimney_p2_1">
+      </bone>
+      <bone name="tyranids_spore_chimney_p2_2">
+      </bone>
+      <bone name="tyranids_spore_chimney_p2_3">
+      </bone>
+      <bone name="tyranids_spore_chimney_p2_4">
+      </bone>
+      <bone name="tyranids_spore_chimney_p3">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tyranids_spore_chimney" target="tyranids_spore_chimney">
+    <identifier>
+      <root>tyranids_spore_chimney_root</root>
+    </identifier>
+    <bone name="tyranids_spore_chimney_root">
+      <target>tyranids_spore_chimney_root</target>
+      <bone name="tyranids_spore_chimney_breath0">
+        <target>tyranids_spore_chimney_breath0</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_breath1">
+        <target>tyranids_spore_chimney_breath1</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_breath2">
+        <target>tyranids_spore_chimney_breath2</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_breath3">
+        <target>tyranids_spore_chimney_breath3</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_breath4">
+        <target>tyranids_spore_chimney_breath4</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_root0">
+        <target>tyranids_spore_chimney_root0</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_root1">
+        <target>tyranids_spore_chimney_root1</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_root2">
+        <target>tyranids_spore_chimney_root2</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_root3">
+        <target>tyranids_spore_chimney_root3</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_root4">
+        <target>tyranids_spore_chimney_root4</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_root5">
+        <target>tyranids_spore_chimney_root5</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_root6">
+        <target>tyranids_spore_chimney_root6</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_root7">
+        <target>tyranids_spore_chimney_root7</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_p0_0">
+        <target>tyranids_spore_chimney_p0_0</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_p0_1">
+        <target>tyranids_spore_chimney_p0_1</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_p0_2">
+        <target>tyranids_spore_chimney_p0_2</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_p0_3">
+        <target>tyranids_spore_chimney_p0_3</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_p0_4">
+        <target>tyranids_spore_chimney_p0_4</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_p1_0">
+        <target>tyranids_spore_chimney_p1_0</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_p1_1">
+        <target>tyranids_spore_chimney_p1_1</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_p1_2">
+        <target>tyranids_spore_chimney_p1_2</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_p1_3">
+        <target>tyranids_spore_chimney_p1_3</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_p1_4">
+        <target>tyranids_spore_chimney_p1_4</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_p2_0">
+        <target>tyranids_spore_chimney_p2_0</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_p2_1">
+        <target>tyranids_spore_chimney_p2_1</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_p2_2">
+        <target>tyranids_spore_chimney_p2_2</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_p2_3">
+        <target>tyranids_spore_chimney_p2_3</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_p2_4">
+        <target>tyranids_spore_chimney_p2_4</target>
+      </bone>
+      <bone name="tyranids_spore_chimney_p3">
+        <target>tyranids_spore_chimney_p3</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

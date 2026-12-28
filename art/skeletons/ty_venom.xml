@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (ty_venom). -->
+<skeletons>
+  <standard_skeleton title="ty_venom" id="ty_venom">
+    <bone name="ty_venom_root">
+      <bone name="ty_venom_body">
+        <bone name="ty_venom_fins">
+        </bone>
+        <bone name="ty_venom_head">
+        </bone>
+        <bone name="ty_venom_ta1">
+          <bone name="ty_venom_ta2">
+          </bone>
+        </bone>
+        <bone name="ty_venom_tb1">
+          <bone name="ty_venom_tb2">
+          </bone>
+        </bone>
+        <bone name="ty_venom_tc1">
+          <bone name="ty_venom_tc2">
+          </bone>
+        </bone>
+        <bone name="ty_venom_td1">
+          <bone name="ty_venom_td2">
+          </bone>
+        </bone>
+        <bone name="ty_venom_te1">
+          <bone name="ty_venom_te2">
+          </bone>
+        </bone>
+        <bone name="ty_venom_tf1">
+          <bone name="ty_venom_tf2">
+          </bone>
+        </bone>
+        <bone name="ty_venom_tg1">
+          <bone name="ty_venom_tg2">
+          </bone>
+        </bone>
+        <bone name="ty_venom_th1">
+          <bone name="ty_venom_th2">
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="ty_venom" target="ty_venom">
+    <identifier>
+      <root>ty_venom_root</root>
+    </identifier>
+    <bone name="ty_venom_root">
+      <target>ty_venom_root</target>
+      <bone name="ty_venom_body">
+        <target>ty_venom_body</target>
+        <bone name="ty_venom_fins">
+          <target>ty_venom_fins</target>
+        </bone>
+        <bone name="ty_venom_head">
+          <target>ty_venom_head</target>
+        </bone>
+        <bone name="ty_venom_ta1">
+          <target>ty_venom_ta1</target>
+          <bone name="ty_venom_ta2">
+            <target>ty_venom_ta2</target>
+          </bone>
+        </bone>
+        <bone name="ty_venom_tb1">
+          <target>ty_venom_tb1</target>
+          <bone name="ty_venom_tb2">
+            <target>ty_venom_tb2</target>
+          </bone>
+        </bone>
+        <bone name="ty_venom_tc1">
+          <target>ty_venom_tc1</target>
+          <bone name="ty_venom_tc2">
+            <target>ty_venom_tc2</target>
+          </bone>
+        </bone>
+        <bone name="ty_venom_td1">
+          <target>ty_venom_td1</target>
+          <bone name="ty_venom_td2">
+            <target>ty_venom_td2</target>
+          </bone>
+        </bone>
+        <bone name="ty_venom_te1">
+          <target>ty_venom_te1</target>
+          <bone name="ty_venom_te2">
+            <target>ty_venom_te2</target>
+          </bone>
+        </bone>
+        <bone name="ty_venom_tf1">
+          <target>ty_venom_tf1</target>
+          <bone name="ty_venom_tf2">
+            <target>ty_venom_tf2</target>
+          </bone>
+        </bone>
+        <bone name="ty_venom_tg1">
+          <target>ty_venom_tg1</target>
+          <bone name="ty_venom_tg2">
+            <target>ty_venom_tg2</target>
+          </bone>
+        </bone>
+        <bone name="ty_venom_th1">
+          <target>ty_venom_th1</target>
+          <bone name="ty_venom_th2">
+            <target>ty_venom_th2</target>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

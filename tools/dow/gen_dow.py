@@ -42,6 +42,7 @@ import creep  # noqa: E402
 import laser_fx  # noqa: E402
 import flight_fx  # noqa: E402
 import tau_units  # noqa: E402
+import tyranid_dow  # noqa: E402
 import gen_powers  # noqa: E402
 import mechanics  # noqa: E402
 
@@ -256,6 +257,7 @@ BIG_FOOTPRINT.update(F.SORORITAS.FOOTPRINT)
 BIG_FOOTPRINT.update(F.MECHANICUS.FOOTPRINT)
 BIG_FOOTPRINT.update(F.KIT_UNITS.FOOTPRINT)
 BIG_FOOTPRINT.update(tau_units.FOOTPRINT)
+BIG_FOOTPRINT.update(tyranid_dow.FOOTPRINT)
 CREATURES |= F.LEGION_UNITS.ORGANIC | F.DRUKHARI_VEHICLES.ORGANIC
 
 
@@ -791,6 +793,20 @@ def struct_textures(r, base):
 	return lines, ("player_trans_ao_parallax_spec.xml" if "ao" in r else "player_trans.xml")
 
 
+def write_struct_actor(civ, f, role, model, r, props, tex):
+	mesh, extra = r["mesh"], ""
+	# Prédio vivo (tools/models/tyranid_alive.py): a mesma malha com esqueleto
+	# e uma animação "Idle" em ciclo.
+	alive = "skeletal/%s/%s.dae" % (civ, model)
+	if os.path.isfile(os.path.join(MOD, "art/meshes", alive)):
+		mesh = alive
+		extra = ("\t<group>\n\t\t<variant frequency=\"1\" name=\"Idle\">\n\t\t\t<animations>\n"
+			"\t\t\t\t<animation file=\"creature/%s/idle.dae\" name=\"Idle\" speed=\"100\"/>\n"
+			"\t\t\t</animations>\n\t\t</variant>\n\t</group>\n" % model)
+	actor = STRUCT_ACTOR % (HEADER, escape(f["names"][role]), mesh, props, *struct_textures(r, tex))
+	write("art/actors/structures/dow/%s/%s.xml" % (civ, role), actor.replace("\t<material>", extra + "\t<material>"))
+
+
 def struct_actor(civ, f, role):
 	model = kit_model(civ, f, role)
 	r = REPORT[model]
@@ -800,7 +816,7 @@ def struct_actor(civ, f, role):
 	# Partículas do prédio (aura e campo de força Eldar, portal, raios do reator Ork).
 	fx = struct_fx.props_for(civ, role, model, r) + ritual_fx.props_for(civ, role, model, r)
 	props = "\t\t\t<props>\n%s\t\t\t</props>\n" % fx if fx else ""
-	write("art/actors/structures/dow/%s/%s.xml" % (civ, role), STRUCT_ACTOR % (HEADER, escape(f["names"][role]), r["mesh"], props, *struct_textures(r, tex)))
+	write_struct_actor(civ, f, role, model, r, props, tex)
 	return "structures/dow/%s/%s.xml" % (civ, role), model
 
 
@@ -1103,7 +1119,8 @@ def gen_structures(civ, f, trains):
 	r = REPORT[model]
 	fx = struct_fx.props_for(civ, "listening_post", model, r)
 	fx = "\t\t\t<props>\n%s\t\t\t</props>\n" % fx if fx else ""
-	write("art/actors/" + actor, STRUCT_ACTOR % (HEADER, escape(f["names"]["listening_post"]), r["mesh"], fx, *struct_textures(r, r["texture"] if "listening_post" in f.get("structures", {}) else faction_texture(civ, f, model, r["texture"]))))
+	write_struct_actor(civ, f, "listening_post", model, r, fx,
+		r["texture"] if "listening_post" in f.get("structures", {}) else faction_texture(civ, f, model, r["texture"]))
 	am, sn, _, _ = TURRETS[F.base(civ)]
 	write("simulation/templates/structures/%s/listening_post.xml" % civ, XML + HEADER + '''<!-- %s: ponto estratégico fortificado. -->
 <Entity parent="template_dow_listening_post">
@@ -1366,6 +1383,8 @@ def main():
 	F.MECHANICUS.assets(write)
 	# T'au: os modelos novos do usuário (tools/dow/tau_units.py).
 	tau_units.assets(write)
+	# Tirânidas: os modelos novos (tools/dow/tyranid_dow.py).
+	tyranid_dow.assets(write)
 	# Decalque de solo dos Tirânidas e dos Necrons (tools/dow/creep.py).
 	creep.assets(write)
 	ritual_fx.summon_fx(write)

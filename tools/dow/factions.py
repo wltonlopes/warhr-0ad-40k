@@ -1073,8 +1073,22 @@ FACTIONS["tyranids"] = dict(
 			R("Raio psíquico", 60, 1500, ammo="rifle", snd="splinter", splash=(3, {"Fire": 20}), Fire=40, Pierce=20),
 			M("Quatro espadas ósseas", 900, rng=6.5, splash=(4, {"Hack": 40}), Hack=110, Pierce=30), regen=4.0,
 			desc="Herói supremo: o maior dos Tiranos, mente tática da frota-colmeia; quatro espadas ósseas e sinapse avançada."),
+		# Modelos de 2026-12-27 (tools/dow/tyranid_dow.py).
+		zoanthrope=U("Zoanthrope", "units/tyranids/zoanthrope.xml", "units/tyranids/ty_zoanthrope.png", 650, (8, 10, 6), 9.0,
+			R("Descarga psíquica", 70, 3200, ammo="dragon", snd="splinter", splash=(2.5, {"Fire": 30}), vs=AT, Fire=70, Pierce=40),
+			regen=1.5, desc="Psíquico flutuante: a descarga da Mente de Colmeia rompe blindagens de longe. Frágil de perto."),
+		venom=U("Venom Brood", "units/tyranids/venom.xml", "units/tyranids/ty_venom.png", 480, (5, 8, 4), 10.5,
+			R("Cuspe de veneno", 55, 1600, ammo="gauss", snd="splinter", splash=(3.5, {"Poison": 8}), Pierce=14, Poison=8),
+			desc="Flutua sobre os tentáculos e encharca a infantaria de veneno; derruba grupos, quase não arranha veículos."),
+		broodlord=U("Broodlord", "units/tyranids/broodlord.xml", "units/tyranids/ty_broodlord.png", 2100, (10, 12, 8), 13.0, None,
+			M("Garras de patriarca", 750, rng=5, splash=(3, {"Hack": 25}), Hack=75, Pierce=25), regen=2.5,
+			desc="Herói: o patriarca dos Genestealers; infiltra-se parado e rasga heróis e blindagens."),
 	),
 	squads=dict(
+		squad_zoanthropes=S("Zoanthropes", "Artilharia psíquica contra veículos e estruturas. Cresce até três.",
+			[("zoanthrope", 3)], 1, (220, 180), (180, 140), at="stable", tier=2, profile="skirmisher", spacing=8.0),
+		squad_venom=S("Venom Brood", "Assédio e controle de área com veneno, contra infantaria. Cresce até três.",
+			[("venom", 3)], 2, (240, 120), (110, 60), at="stable", tier=1, profile="skirmisher", spacing=8.0),
 		squad_termagants=S("Ninhada de Termagantes", "Atiradores frágeis para desgastar à distância. Cresce até doze.",
 			[("termagant", 12)], 6, (150, 40), (12, 4), at="hq", profile="skirmisher", spacing=6.0),
 		squad_hormagaunts=S("Ninhada de Hormagantes", "Infantaria de corpo a corpo muito rápida. Cresce até doze.",
@@ -1093,7 +1107,7 @@ FACTIONS["tyranids"] = dict(
 			[("lictor", 2)], 1, (240, 160), (180, 120), at="stable", tier=2, profile="assault", spacing=8.0),
 	),
 	vehicles=dict(carnifex=V("carnifex", (480, 260), tier=3, pop=8, time=55)),
-	heroes=dict(prime=dict(cost=(260, 160), at="hq", tier=1), swarmlord=dict(cost=(600, 320), at="fortress", tier=3)),
+	heroes=dict(prime=dict(cost=(260, 160), at="hq", tier=1), broodlord=dict(cost=(340, 200), at="barracks", tier=2), swarmlord=dict(cost=(600, 320), at="fortress", tier=3)),
 	relic=dict(),
 	builder="worker",
 	autobuild=0.5,
@@ -1111,11 +1125,11 @@ FACTIONS["tyranids"] = dict(
 		turret="tyranids_capillary_tower", fortress="tyranids_trygon_warren", listening_post="tyranids_spore_chimney"),
 	tooltips=dict(
 		hq="Agulha da Colmeia: o coração da colmeia. Faz brotar o Gaunt Operário, a Ninhada de Termagantes, o Enxame de Rippers e o Primo Tirânida; pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.",
-		barracks="Colmeia de Ninhada: choca as ninhadas de Termagantes, Hormagantes, os Genestealers e as Minas de Esporos. Abre a Emboscada da Colmeia.",
+		barracks="Colmeia de Ninhada: choca as ninhadas de Termagantes, Hormagantes, os Genestealers e as Minas de Esporos; no Nível 2, o Broodlord. Abre a Emboscada da Colmeia.",
 		generator="Poço de Reclamação: digere a biomassa em 1 de Energia por segundo. Limite de 4, mais 2 por Agulha da Colmeia.",
 		thermo="Fenda de Magma: suga o calor do planeta, 3 de Energia por segundo. Limite de 2.",
 		armory="Útero de Xenótipos: gesta novas bioformas. Exigido pelo Nível 2.",
-		stable="Câmara de Bioformas (Nível 2): choca os Guerreiros Tirânidas, os Raveners, o Lictor e o Carnifex (Nível 3).",
+		stable="Câmara de Bioformas (Nível 2): choca o Venom Brood, os Zoanthropes, os Guerreiros Tirânidas, os Raveners, o Lictor e o Carnifex (Nível 3).",
 		arsenal="Agulha Tyranicus: estrutura de nível, exigida pelo Nível 3.",
 		turret="Torre Capilar: dispara espinhos ácidos na infantaria que chega perto.",
 		fortress="Toca do Trygon (Nível 3): cava túneis até o inimigo (Túnel do Trygon) e desperta o Senhor do Enxame."),
@@ -1146,7 +1160,7 @@ VOICES = {
 		harbinger="drone", hammerhead="tau_suit", stealth="tau_suit", vehicles="tau_suit"),
 	# Tirânidas: o zumbido de inseto dos Vespid nas ninhadas, o escaravelho no
 	# operário e o rugido de demônio nas bioformas grandes.
-	"tyranids": dict(_="vespid", worker="scarab", warrior="daemon", ravener="daemon", prime="daemon", genestealer="flayed"),
+	"tyranids": dict(_="vespid", worker="scarab", warrior="daemon", ravener="daemon", prime="daemon", genestealer="flayed", zoanthrope="daemon", broodlord="daemon"),
 }
 
 ORDER = ["imperial", "marines", "orks", "eldar", "dark_eldar", "chaos", "necron", "tau", "tyranids"]

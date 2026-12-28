@@ -2282,6 +2282,8 @@
 		"builder": "Gaunt Operário",
 		"mode": "build",
 		"squads": [
+			"Zoanthropes",
+			"Venom Brood",
 			"Ninhada de Termagantes",
 			"Ninhada de Hormagantes",
 			"Genestealers",
@@ -2292,6 +2294,16 @@
 			"Lictor"
 		],
 		"roster": [
+			{
+				"name": "Zoanthropes",
+				"icon": "units/tyranids/ty_zoanthrope.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Venom Brood",
+				"icon": "units/tyranids/ty_venom.png",
+				"kind": "Esquadrão"
+			},
 			{
 				"name": "Ninhada de Termagantes",
 				"icon": "w40k/tyranids/r0c0.png",
@@ -2340,6 +2352,11 @@
 			{
 				"name": "Primo Tirânida",
 				"icon": "units/tyranids/tyranid_prime.png",
+				"kind": "Herói"
+			},
+			{
+				"name": "Broodlord",
+				"icon": "units/tyranids/ty_broodlord.png",
 				"kind": "Herói"
 			},
 			{
