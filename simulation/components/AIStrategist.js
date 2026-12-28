@@ -53,6 +53,7 @@ AIStrategist.prototype.POWER_PROFILES = {
 	"orbital_saturation": { "radius": 70, "minScore": 25, "friendlyFire": true, "structures": 1, "units": 1 },
 	"icbm": { "radius": 10, "minScore": 5, "friendlyFire": true, "structures": 1, "units": 0.3 },
 	"strategic_bomber": { "radius": 25, "minScore": 8, "friendlyFire": false, "structures": 1, "units": 1 },
+	"gunship": { "radius": 55, "minScore": 10, "friendlyFire": false, "structures": 1, "units": 1 },
 	"orbital_laser": { "radius": 12, "minScore": 5, "friendlyFire": false, "structures": 1.2, "units": 0.6 },
 	// Tempestade convocada: vai à deriva; os raios só ferem inimigos.
 	"sandstorm": { "radius": 60, "minScore": 15, "friendlyFire": false, "structures": 1, "units": 1 },

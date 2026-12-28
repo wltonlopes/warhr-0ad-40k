@@ -2283,6 +2283,7 @@
 		"mode": "build",
 		"squads": [
 			"Zoanthropes",
+			"Revoada de Gárgulas",
 			"Venom Brood",
 			"Ninhada de Termagantes",
 			"Ninhada de Hormagantes",
@@ -2297,6 +2298,11 @@
 			{
 				"name": "Zoanthropes",
 				"icon": "units/tyranids/ty_zoanthrope.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Revoada de Gárgulas",
+				"icon": "units/tyranids/ty_gargoyle.png",
 				"kind": "Esquadrão"
 			},
 			{

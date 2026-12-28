@@ -226,6 +226,23 @@ TRACKED = {"land_raider": "tracked", "predator": "tracked", "chaos_rhino": "trac
 	"wartrak": "tracked", "looted_wagon": "tracked"}
 
 
+def side_weapons(u):
+	"""Armas secundárias fixas (simulation/components/SideWeapons.js): a lista
+	u["side_weapons"] de dicts com as etiquetas do componente mais "name"."""
+	if not u.get("side_weapons"):
+		return ""
+	out = "  <SideWeapons>\n"
+	for w in u["side_weapons"]:
+		out += "    <%s>\n" % w["name"]
+		for tag, value in w.items():
+			if tag == "Damage":
+				value = "".join("<%s>%s</%s>" % (k, v, k) for k, v in value.items())
+			if tag != "name":
+				out += "      <%s>%s</%s>\n" % (tag, value, tag)
+		out += "    </%s>\n" % w["name"]
+	return out + "  </SideWeapons>\n"
+
+
 def track_marks(key, u):
 	kind = TRACKED.get(key)
 	if not kind or u["kind"] != "vehicle":
@@ -339,6 +356,7 @@ def unit_template(civ, key, u, f, role="soldier"):
 		# ritual holográfico de reparo: ZZ_DowSummon.js, ritual_fx.py).
 		out += "  <Repairable>\n    <RepairTimeRatio>4.0</RepairTimeRatio>\n  </Repairable>\n"
 	out += track_marks(key, u)
+	out += side_weapons(u)
 	model = u["model"]
 	if u.get("jet"):
 		# Voo curto (simulation/components/JetPack.js; tools/dow/flight_fx.py).

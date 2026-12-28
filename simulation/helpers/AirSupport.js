@@ -133,4 +133,21 @@ AirSupportHelper.prototype.GetBattalionPopCost = function(templateName)
 	return total;
 };
 
+/**
+ * Perfil de descida/subida em diagonal das aeronaves (Orca e Manta).
+ * @param {number} distance - Metros até o ponto de pouso/pairar.
+ * @param {number} span - Metros horizontais da rampa.
+ * @param {number} rise - Metros verticais entre o ponto e a altitude de cruzeiro.
+ * @return {Object} { height (acima do ponto), pitch (radianos, >= 0) }
+ */
+AirSupportHelper.prototype.GlideProfile = function(distance, span, rise)
+{
+	const u = Math.max(0, Math.min(1, distance / span));
+	// Rampa reta com as pontas arredondadas.
+	return {
+		"height": rise * u * u * (3 - 2 * u),
+		"pitch": Math.atan(rise * 6 * u * (1 - u) / span) * 0.6
+	};
+};
+
 Engine.RegisterGlobal("AirSupport", new AirSupportHelper());

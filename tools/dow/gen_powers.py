@@ -311,13 +311,13 @@ def gen_scrap():
 CIV_TINT = {"imperial": (0.55, 0.62, 0.38), "marines": (0.25, 0.45, 0.95), "orks": (0.45, 0.75, 0.2), "eldar": (0.3, 0.8, 1.0),
 	"dark_eldar": (0.65, 0.3, 0.85), "chaos": (0.95, 0.2, 0.15), "necron": (0.2, 1.0, 0.4), "tau": (0.95, 0.65, 0.25)}
 BASE_ICON = {"orbital_saturation": "orbital.png", "orbital_laser": "orbital.png", "strategic_bomber": "strategic_bomber.png",
-	"air_patrol": "strategic_bomber.png", "icbm": "icbm.png",
+	"air_patrol": "strategic_bomber.png", "gunship": "strategic_bomber.png", "icbm": "icbm.png",
 	"sandstorm": "sandstorm.png"}
 
 
 # Poderes que usam o mesmo ícone-base de outro da facção: tinta própria (senão
 # saem idênticos e tools/dedup_textures.py junta os dois).
-KEY_TINT = {"saturation": (0.95, 0.5, 0.15), "death_strike": (0.95, 0.85, 0.3), "death_strike_vortex": (0.5, 0.35, 1.0)}
+KEY_TINT = {"manta": (0.95, 0.8, 0.45), "saturation": (0.95, 0.5, 0.15), "death_strike": (0.95, 0.85, 0.3), "death_strike_vortex": (0.5, 0.35, 1.0)}
 
 
 def gen_icon(civ, key, mission):

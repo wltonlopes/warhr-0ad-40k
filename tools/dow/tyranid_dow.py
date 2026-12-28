@@ -8,7 +8,8 @@ import legion_units as LU
 SKEL = "skeletal/tyranids/"
 # chave "civ:unidade": (largura, profundidade, altura) para a seleção
 FOOTPRINT = {"tyranids:genestealer": (3.2, 3.8, 4.6), "tyranids:zoanthrope": (3.2, 3.6, 8.2),
-	"tyranids:venom": (4.8, 4.4, 6.0), "tyranids:broodlord": (6.5, 3.5, 7.0)}
+	"tyranids:venom": (4.8, 4.4, 6.0), "tyranids:broodlord": (6.5, 3.5, 7.0),
+	"tyranids:gargoyle": (5.0, 4.0, 6.0)}
 
 
 def actors():
@@ -17,6 +18,7 @@ def actors():
 		"units/tyranids/genestealer.xml": unit("ty_genestealer", "Genestealer", 13, 15),
 		"units/tyranids/broodlord.xml": unit("ty_broodlord", "Broodlord", 8, 10),
 		"units/tyranids/zoanthrope.xml": unit("ty_zoanthrope", "Zoanthrope", 9, 11, melee=False, shoot="attack"),
+		"units/tyranids/gargoyle.xml": unit("ty_gargoyle", "Gárgula", 10, 13, melee=False, shoot="attack"),
 		"units/tyranids/venom.xml": unit("ty_venom", "Venom Brood", 10, 12, melee=False, shoot="attack"),
 	}
 

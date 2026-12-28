@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Baneblade: O tanque superpesado do Imperium: o canhão Baneblade arrasa bases e blindados de longe e a blindagem aguenta quase tudo. Uma relíquia por vez (ou o Cavaleiro). -->
+<!-- Baneblade: O tanque superpesado do Imperium: o canhão Baneblade arrasa bases e blindados de longe, os canhões laterais e as torretas atiram sozinhos em quem chega perto e a blindagem aguenta quase tudo. Uma relíquia por vez (ou o Cavaleiro). -->
 <Entity parent="template_unit_champion_infantry_archer">
   <Attack replace="">
     <Ranged>
@@ -65,7 +65,7 @@
     <GenericName>Baneblade</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
     <Phenotype datatype="tokens">male female</Phenotype>
-    <Tooltip>O tanque superpesado do Imperium: o canhão Baneblade arrasa bases e blindados de longe e a blindagem aguenta quase tudo. Uma relíquia por vez (ou o Cavaleiro).</Tooltip>
+    <Tooltip>O tanque superpesado do Imperium: o canhão Baneblade arrasa bases e blindados de longe, os canhões laterais e as torretas atiram sozinhos em quem chega perto e a blindagem aguenta quase tudo. Uma relíquia por vez (ou o Cavaleiro).</Tooltip>
     <Icon>units/imperial/ig_baneblade.png</Icon>
     <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Tank</Classes>
     <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
@@ -110,6 +110,60 @@
   <Repairable>
     <RepairTimeRatio>4.0</RepairTimeRatio>
   </Repairable>
+  <SideWeapons>
+    <SponsonLeft>
+      <Range>60</Range>
+      <Interval>1800</Interval>
+      <Direction>40</Direction>
+      <Arc>65</Arc>
+      <Muzzle>5.3,2.3,5.8</Muzzle>
+      <Damage><Pierce>40</Pierce><Crush>30</Crush></Damage>
+      <Radius>3</Radius>
+      <Projectile>props/units/weapons/ammo/tracer_heavy.xml</Projectile>
+      <ProjectileSpeed>150</ProjectileSpeed>
+      <ImpactActor>props/units/weapons/ammo/cannon_impact.xml</ImpactActor>
+      <Sound>attack/weapon/cannon_heavy.xml</Sound>
+    </SponsonLeft>
+    <TurretLeft>
+      <Range>55</Range>
+      <Interval>500</Interval>
+      <Direction>45</Direction>
+      <Arc>100</Arc>
+      <Muzzle>3.2,4.7,2.2</Muzzle>
+      <Damage><Pierce>12</Pierce></Damage>
+      <Radius>1.2</Radius>
+      <Projectile>props/units/weapons/ammo/tracer_rifle.xml</Projectile>
+      <ProjectileSpeed>140</ProjectileSpeed>
+      <ImpactActor>props/units/weapons/ammo/bullet_impact.xml</ImpactActor>
+      <Sound>attack/weapon/machine_gun.xml</Sound>
+    </TurretLeft>
+    <SponsonRight>
+      <Range>60</Range>
+      <Interval>1800</Interval>
+      <Direction>-40</Direction>
+      <Arc>65</Arc>
+      <Muzzle>-5.3,2.3,5.8</Muzzle>
+      <Damage><Pierce>40</Pierce><Crush>30</Crush></Damage>
+      <Radius>3</Radius>
+      <Projectile>props/units/weapons/ammo/tracer_heavy.xml</Projectile>
+      <ProjectileSpeed>150</ProjectileSpeed>
+      <ImpactActor>props/units/weapons/ammo/cannon_impact.xml</ImpactActor>
+      <Sound>attack/weapon/cannon_heavy.xml</Sound>
+    </SponsonRight>
+    <TurretRight>
+      <Range>55</Range>
+      <Interval>500</Interval>
+      <Direction>-45</Direction>
+      <Arc>100</Arc>
+      <Muzzle>-3.2,4.7,2.2</Muzzle>
+      <Damage><Pierce>12</Pierce></Damage>
+      <Radius>1.2</Radius>
+      <Projectile>props/units/weapons/ammo/tracer_rifle.xml</Projectile>
+      <ProjectileSpeed>140</ProjectileSpeed>
+      <ImpactActor>props/units/weapons/ammo/bullet_impact.xml</ImpactActor>
+      <Sound>attack/weapon/machine_gun.xml</Sound>
+    </TurretRight>
+  </SideWeapons>
   <Veterancy>
     <Bonus>1.5</Bonus>
   </Veterancy>

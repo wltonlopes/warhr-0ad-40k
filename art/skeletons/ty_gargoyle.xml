@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (ty_gargoyle). -->
+<skeletons>
+  <standard_skeleton title="ty_gargoyle" id="ty_gargoyle">
+    <bone name="ty_gargoyle_root">
+      <bone name="ty_gargoyle_body">
+        <bone name="ty_gargoyle_head">
+        </bone>
+        <bone name="ty_gargoyle_tail1">
+          <bone name="ty_gargoyle_tail2">
+          </bone>
+        </bone>
+        <bone name="ty_gargoyle_wing_R">
+          <bone name="ty_gargoyle_tip_R">
+          </bone>
+        </bone>
+        <bone name="ty_gargoyle_wing_L">
+          <bone name="ty_gargoyle_tip_L">
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="ty_gargoyle" target="ty_gargoyle">
+    <identifier>
+      <root>ty_gargoyle_root</root>
+    </identifier>
+    <bone name="ty_gargoyle_root">
+      <target>ty_gargoyle_root</target>
+      <bone name="ty_gargoyle_body">
+        <target>ty_gargoyle_body</target>
+        <bone name="ty_gargoyle_head">
+          <target>ty_gargoyle_head</target>
+        </bone>
+        <bone name="ty_gargoyle_tail1">
+          <target>ty_gargoyle_tail1</target>
+          <bone name="ty_gargoyle_tail2">
+            <target>ty_gargoyle_tail2</target>
+          </bone>
+        </bone>
+        <bone name="ty_gargoyle_wing_R">
+          <target>ty_gargoyle_wing_R</target>
+          <bone name="ty_gargoyle_tip_R">
+            <target>ty_gargoyle_tip_R</target>
+          </bone>
+        </bone>
+        <bone name="ty_gargoyle_wing_L">
+          <target>ty_gargoyle_wing_L</target>
+          <bone name="ty_gargoyle_tip_L">
+            <target>ty_gargoyle_tip_L</target>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

@@ -25,7 +25,7 @@
  */
 function AirSupportProvider() {}
 
-AirSupportProvider.prototype.MISSIONS = ["strategic_bomber", "nuke", "orbital_laser", "orbital_saturation", "icbm", "mine_missile", "white_phosphorus", "vehicle_airdrop", "drop_pod", "tunnel", "parachute_bomb", "recon_drone", "recon_aircraft", "air_patrol", "drone_strike", "sandstorm"];
+AirSupportProvider.prototype.MISSIONS = ["strategic_bomber", "nuke", "orbital_laser", "orbital_saturation", "icbm", "mine_missile", "white_phosphorus", "vehicle_airdrop", "drop_pod", "gunship", "tunnel", "parachute_bomb", "recon_drone", "recon_aircraft", "air_patrol", "drone_strike", "sandstorm"];
 AirSupportProvider.prototype.SLOTS = ["special_1", "special_2", "special_3"];
 AirSupportProvider.prototype.TYPES = AirSupportProvider.prototype.MISSIONS.concat(AirSupportProvider.prototype.SLOTS);
 
@@ -244,7 +244,8 @@ AirSupportProvider.prototype.CheckTarget = function(type, owner, target, battali
 
 	const power = this.template[type];
 	const cmpManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_AirSupportManager);
-	if (this.GetStrikePoints(type, target).some(point => cmpManager.FindAirDefense(this.GetMission(type), owner, point) != INVALID_ENTITY))
+	// A nave de apoio (Manta) pode ser pedida sob defesa aérea: corre o risco.
+	if (this.GetMission(type) != "gunship" && this.GetStrikePoints(type, target).some(point => cmpManager.FindAirDefense(this.GetMission(type), owner, point) != INVALID_ENTITY))
 		return markForTranslation("The target area is protected by enemy air defense.");
 
 	if (!battalion)

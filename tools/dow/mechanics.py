@@ -231,7 +231,7 @@ UNIT = {
 
 AIR_DEFENSE = """  <AirDefense>
     <Range>90</Range>
-    <Intercepts datatype="tokens">orbital_saturation strategic_bomber icbm nuke vehicle_airdrop parachute_bomb recon_drone recon_aircraft air_patrol drone_strike</Intercepts>
+    <Intercepts datatype="tokens">orbital_saturation strategic_bomber icbm nuke vehicle_airdrop parachute_bomb recon_drone recon_aircraft air_patrol drone_strike gunship</Intercepts>
     <InterceptorActor>props/units/weapons/ammo/sam_interceptor.xml</InterceptorActor>
     <InterceptorSpeed>140</InterceptorSpeed>
     <LaunchHeight>8</LaunchHeight>

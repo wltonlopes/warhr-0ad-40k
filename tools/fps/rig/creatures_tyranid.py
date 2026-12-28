@@ -415,6 +415,70 @@ def _venom_death(t):
 	return po, (0, 0, -2.0 * k)
 
 
+# ------------------------------------------------------------- Gárgula
+# Voadora: as duas asas (tools/models/gargoyle_wings.py, espelhadas) têm braço
+# e mão; o peso delas vem só da distância ao centro, para a membrana dobrar sem
+# rasgar.
+GARG_BODY = [("body", "root", (0.5, 0.47, 0.55), (0.5, 0.31, 0.70), 0.05),
+	("head", "body", (0.5, 0.27, 0.74), (0.5, 0.05, 0.82), 0.05),
+	("tail1", "body", (0.5, 0.53, 0.51), (0.5, 0.70, 0.39), 0.02),
+	("tail2", "tail1", (0.5, 0.70, 0.39), (0.5, 0.92, 0.03), 0.02)]
+GARG = GARG_BODY + _mirror([
+	("wing_R", "body", (0.465, 0.38, 0.78), (0.344, 0.44, 0.83), 0),
+	("tip_R", "wing_R", (0.344, 0.44, 0.83), (0.01, 0.50, 0.97), 0),
+])
+
+
+def _garg_weights(co, lo, hi):
+	size = hi - lo
+	out = abs((co.x - lo.x) / size.x - 0.5)
+	z = (co.z - lo.z) / size.z
+	side = "R" if (co.x - lo.x) / size.x < 0.5 else "L"
+	body = _weights(GARG_BODY)(co, lo, hi)
+	# 0 no tronco, 1 na asa
+	wing = _smooth(0.038, 0.07, out) * _smooth(0.70, 0.75, z)
+	if wing <= 0.0:
+		return body
+	tip = _smooth(0.13, 0.19, out)
+	w = {k: v * (1.0 - wing) for k, v in body.items()}
+	w["wing_" + side] = wing * (1.0 - tip)
+	w["tip_" + side] = wing * tip
+	return {k: v for k, v in w.items() if v > 0.01}
+
+
+def _flap(po, t, cycles, amp=1.0, fold=0.0, hold=0.0):
+	for side, k in (("R", 1), ("L", -1)):
+		po["wing_" + side] = (0, k * (hold + amp * 32 * S(t, 0.0, cycles)), k * fold * 0.6)
+		po["tip_" + side] = (0, k * (amp * 24 * S(t, -0.16, cycles) - fold), 0)
+
+
+def _garg_idle(t):
+	po = {"body": (3 * S(t, 0.1), 0, 0), "head": (5 * S(t, 0.2), 0, 10 * S(t)),
+		"tail1": (7 * S(t, 0, 2), 0, 6 * S(t)), "tail2": (10 * S(t, -0.15, 2), 0, 9 * S(t, -0.15))}
+	_flap(po, t, 4)
+	return po, (0, 0, 0.3 * S(t, 0.25, 4))
+
+
+def _garg_walk(t):
+	po = {"body": (26, 0, 0), "head": (-18, 0, 0), "tail1": (16 + 6 * S(t), 0, 0), "tail2": (10 + 9 * S(t, -0.15), 0, 0)}
+	_flap(po, t, 1, amp=1.2)
+	return po, (0, 0, 0.3 * S(t, 0.25))
+
+
+def _garg_attack(t, strike):
+	k = strike(t)
+	po = {"body": (20 * k, 0, 0), "head": (-12 * k, 0, 0), "tail1": (-24 * k, 0, 0), "tail2": (-34 * k, 0, 0)}
+	_flap(po, t, 2, amp=0.7)
+	return po, (0, -0.5 * k, 0.2 * S(t, 0.25, 2))
+
+
+def _garg_death(t):
+	k = _ramp(t)
+	po = {"body": (75 * k, 25 * k, 0), "head": (20 * k, 0, 0), "tail1": (-30 * k, 0, 0), "tail2": (-35 * k, 0, 0)}
+	_flap(po, t, 2, amp=1.0 - k, fold=65 * k, hold=12 * k)
+	return po, (0, 0, -2.8 * k)
+
+
 def register(g):
 	"""g: os globais de rig_creature.py."""
 	shape = g["shape"]
@@ -428,14 +492,17 @@ def register(g):
 			(_zoan_idle, _zoan_walk, lambda t: _zoan_attack(t, strike), _zoan_death), None),
 		("ty_venom", VENOM, dict(height=5.5, lift=0.45, tris=25000),
 			(_venom_idle, _venom_walk, lambda t: _venom_attack(t, strike), _venom_death), None),
+		("ty_gargoyle", GARG, dict(height=4.4, lift=1.6, tris=20000),
+			(_garg_idle, _garg_walk, lambda t: _garg_attack(t, strike), _garg_death), None),
 	)
 	for name, spec, cfg, fns, ground in table:
 		bones = [("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0))] + [(n, p, h, t) for n, p, h, t, _ in spec]
 		skin = None
+		weigh = _garg_weights if name == "ty_gargoyle" else None
 		if name == "ty_venom":
 			# os ossos dos tentáculos entram quando a malha é medida
 			skin = lambda mesh, lo, hi, b=bones: _venom_skin(mesh, lo, hi, b)
 			spec = spec + [("t%s%d" % (n, k), "body" if k == 1 else "t%s1" % n, None, None, 0) for n in TENT_NAMES for k in (1, 2)]
 		anims = _anims(spec, *fns, ground=ground, frames=(90, 24 if ground else 40, 30, 45))
 		g["CREATURES"][name] = dict(g["_legion_src"](name), civ="tyranids", bones=bones, parts=[], anims=anims,
-			weights=None if skin else _weights(spec), skin=skin, smooth=50, tex_max=2048, faces=True, anim_tris=800, move_scale=1.0, **cfg)
+			weights=None if skin else weigh or _weights(spec), skin=skin, smooth=50, tex_max=2048, faces=True, anim_tris=800, move_scale=1.0, **cfg)

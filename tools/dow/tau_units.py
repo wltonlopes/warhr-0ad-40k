@@ -39,6 +39,9 @@ def actors():
 		"units/w40k/tau/battlesuit.xml": broadside,
 		"vehicle/tau/skyray.xml": _machine("tau_skyray", "Skyray", 14, 18),
 		"vehicle/tau/harbinger.xml": _machine("tau_harbinger", "Drone Harbinger", 10, 13),
+		# aeronaves de apoio (simulation/templates/special/tau/)
+		"vehicle/tau/orca.xml": _machine("tau_orca", "Orca: nave de desembarque", 8, 8, shoot=None),
+		"vehicle/tau/manta.xml": _machine("tau_manta", "Manta: nave de apoio pesada", 8, 8, shoot=None),
 	}
 
 

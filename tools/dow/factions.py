@@ -993,8 +993,11 @@ FACTIONS["tau"] = dict(
 		armory=[("special_1", 130, "special/dow/powers/tau_seekers", "Mísseis Buscadores",
 		"Marcadores de luz guiam uma salva de mísseis buscadores disparada de longe: poucos mísseis, quase sem erro e sem fogo amigo.",
 		None, "orbital_saturation", "seekers")],
-		barracks=[("drop_pod", 150, "special/imperial/drop_pod", "Desembarque da Manta",
-		"Uma cápsula da Manta pousa no ponto escolhido com uma equipe.", ["squad_fire", "squad_kroot"])]),
+		barracks=[("drop_pod", 150, "special/tau/orca", "Desembarque do Orca",
+		"Um Orca desce em diagonal, pousa no ponto escolhido, desembarca uma equipe pela rampa e decola.", ["squad_fire", "squad_kroot"])],
+		fortress=[("special_1", 300, "special/tau/manta", "Manta",
+		"O Manta paira sobre o ponto por 30 s, bombardeando com canhões de íons e torretas, e vai embora. A defesa aérea pode abatê-lo.",
+		None, "gunship", "manta", None, None, "phase_city")]),
 	# Papéis como na wiki de Dawn of War (Tau): o Quadro faz construtores e
 	# Vespid, a Caserna a Casta do Fogo e os Kroot, o Farol os trajes.
 	names=dict(hq="Quartel-General do Quadro", barracks="Caserna Tau", generator="Gerador de Plasma", thermo="Gerador Termoplasma",
@@ -1011,15 +1014,15 @@ FACTIONS["tau"] = dict(
 		turret="tau_kauyon_post", fortress="tau_coalition_center", listening_post="tau_listening_post"),
 	tooltips=dict(
 		hq="Quartel-General do Quadro: treina o Drone Construtor, a Equipe de Fogo, o Etéreo e os Vespid (Nível 2); pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.",
-		barracks="Caserna Tau: treina a Equipe de Fogo com o Desbravador, os Auxiliares Gue'vesa, os Rompedores, os Guarda-Costas Shas'Ui e o Shas'el. Chama o Desembarque da Manta.",
+		barracks="Caserna Tau: treina a Equipe de Fogo com o Desbravador, os Auxiliares Gue'vesa, os Rompedores, os Guarda-Costas Shas'Ui e o Shas'el. Chama o Desembarque do Orca.",
 		auxiliary="Centro de Moldagem Kroot: os Moldadores escolhem a carne que os Kroot devoram; treina o Bando Kroot, os Cavaleiros Knarloc e os Krootox (Nível 2).",
 		generator="Gerador de Plasma: 1 de Energia por segundo. Limite de 4, mais 2 por Quadro.",
 		thermo="Gerador Termoplasma: 3 de Energia por segundo. Limite de 2.",
 		armory="Caminho da Iluminação: pesquisa as melhorias da Casta da Terra. Exigido pelo Nível 2.",
-		stable="Farol de Veículos: o Esquadrão de Drones e a Equipe Stealth XV15; a Manta desce o Devilfish, o Skyray e o Crisis XV8 (Nível 2), o Broadside, o Tanque Andador, o Hammerhead e o Drone Harbinger (Nível 3). Poder (Nível 3): Patrulha de Barracudas.",
+		stable="Farol de Veículos: o Esquadrão de Drones e a Equipe Stealth XV15; e monta o Devilfish, o Skyray e o Crisis XV8 (Nível 2), o Broadside, o Tanque Andador, o Hammerhead e o Drone Harbinger (Nível 3). Poder (Nível 3): Patrulha de Barracudas.",
 		arsenal="Posto de Comando Mont'ka: doutrina do golpe mortal. Exigido pelo Nível 3; libera o Golpe Mont'ka.",
 		turret="Posto de Comando Kauyon: doutrina da emboscada paciente; armas de pulso seguram a infantaria que chega perto.",
-		fortress="Centro de Coalizão (Nível 3): reúne as castas e treina o Shas'O."),
+		fortress="Centro de Coalizão (Nível 3): reúne as castas, treina o Shas'O e chama o Manta."),
 	tint=None,
 )
 
@@ -1077,6 +1080,10 @@ FACTIONS["tyranids"] = dict(
 		zoanthrope=U("Zoanthrope", "units/tyranids/zoanthrope.xml", "units/tyranids/ty_zoanthrope.png", 650, (8, 10, 6), 9.0,
 			R("Descarga psíquica", 70, 3200, ammo="dragon", snd="splinter", splash=(2.5, {"Fire": 30}), vs=AT, Fire=70, Pierce=40),
 			regen=1.5, desc="Psíquico flutuante: a descarga da Mente de Colmeia rompe blindagens de longe. Frágil de perto."),
+		gargoyle=U("Gárgula", "units/tyranids/gargoyle.xml", "units/tyranids/ty_gargoyle.png", 120, A_LIGHT, 14.0,
+			R("Perfurador de carne", 55, 1100, ammo="rifle", snd="splinter", Pierce=11), M("Garras e cauda", 900, Hack=9),
+			jet=J("wings", "rifle", (4.8, 0.2, 1.6)),
+			desc="Termagante alado: voa sobre o campo atirando; rápida e frágil, enxerga longe."),
 		venom=U("Venom Brood", "units/tyranids/venom.xml", "units/tyranids/ty_venom.png", 480, (5, 8, 4), 10.5,
 			R("Cuspe de veneno", 55, 1600, ammo="gauss", snd="splinter", splash=(3.5, {"Poison": 8}), Pierce=14, Poison=8),
 			desc="Flutua sobre os tentáculos e encharca a infantaria de veneno; derruba grupos, quase não arranha veículos."),
@@ -1087,6 +1094,8 @@ FACTIONS["tyranids"] = dict(
 	squads=dict(
 		squad_zoanthropes=S("Zoanthropes", "Artilharia psíquica contra veículos e estruturas. Cresce até três.",
 			[("zoanthrope", 3)], 1, (220, 180), (180, 140), at="stable", tier=2, profile="skirmisher", spacing=8.0),
+		squad_gargoyles=S("Revoada de Gárgulas", "Voadoras de assédio: atravessam o terreno e atiram de cima. Cresce até dez.",
+			[("gargoyle", 10)], 5, (190, 60), (30, 10), at="barracks", tier=2, profile="skirmisher", spacing=6.5),
 		squad_venom=S("Venom Brood", "Assédio e controle de área com veneno, contra infantaria. Cresce até três.",
 			[("venom", 3)], 2, (240, 120), (110, 60), at="stable", tier=1, profile="skirmisher", spacing=8.0),
 		squad_termagants=S("Ninhada de Termagantes", "Atiradores frágeis para desgastar à distância. Cresce até doze.",
@@ -1125,7 +1134,7 @@ FACTIONS["tyranids"] = dict(
 		turret="tyranids_capillary_tower", fortress="tyranids_trygon_warren", listening_post="tyranids_spore_chimney"),
 	tooltips=dict(
 		hq="Agulha da Colmeia: o coração da colmeia. Faz brotar o Gaunt Operário, a Ninhada de Termagantes, o Enxame de Rippers e o Primo Tirânida; pesquisa os Níveis 2 e 3. Gera 2 de Requisição por segundo.",
-		barracks="Colmeia de Ninhada: choca as ninhadas de Termagantes, Hormagantes, os Genestealers e as Minas de Esporos; no Nível 2, o Broodlord. Abre a Emboscada da Colmeia.",
+		barracks="Colmeia de Ninhada: choca as ninhadas de Termagantes, Hormagantes, os Genestealers, as Minas de Esporos e, no Nível 2, as Gárgulas; no Nível 2, o Broodlord. Abre a Emboscada da Colmeia.",
 		generator="Poço de Reclamação: digere a biomassa em 1 de Energia por segundo. Limite de 4, mais 2 por Agulha da Colmeia.",
 		thermo="Fenda de Magma: suga o calor do planeta, 3 de Energia por segundo. Limite de 2.",
 		armory="Útero de Xenótipos: gesta novas bioformas. Exigido pelo Nível 2.",

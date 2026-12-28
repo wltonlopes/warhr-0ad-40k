@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Manta dos T'au (AirSupportProvider special_1, missão gunship, no Centro
+     de Coalizão): paira sobre o ponto, bombardeia com os canhões e vai
+     embora. A defesa aérea inimiga pode abatê-la. -->
+<Entity parent="special/actor">
+  <AirEvasion>
+    <Hits>4</Hits>
+    <Flares>2</Flares>
+    <FlareChance>0.6</FlareChance>
+  </AirEvasion>
+  <GunshipSupport>
+    <Speed>30</Speed>
+    <FlightAltitude>70</FlightAltitude>
+    <HoverAltitude>28</HoverAltitude>
+    <GlideDistance>140</GlideDistance>
+    <HoverTime>30</HoverTime>
+    <AttackRange>55</AttackRange>
+    <Weapons>
+      <IonCannon>
+        <Interval>2.5</Interval>
+        <Priority>toughest</Priority>
+        <Damage>
+          <Pierce>110</Pierce>
+          <Crush>90</Crush>
+        </Damage>
+        <Radius>7</Radius>
+        <Muzzles>-2,2,15 2,2,15</Muzzles>
+        <Projectile>props/units/weapons/ammo/pulse_bolt_heavy.xml</Projectile>
+        <ProjectileSpeed>130</ProjectileSpeed>
+        <ImpactActor>props/units/explosions/large_explosion.xml</ImpactActor>
+        <Sound>attack/weapon/w40k/railgun.xml</Sound>
+      </IonCannon>
+      <Turrets>
+        <Interval>0.4</Interval>
+        <Priority>nearest</Priority>
+        <Damage>
+          <Pierce>22</Pierce>
+        </Damage>
+        <Radius>2</Radius>
+        <Muzzles>-11,2,4 11,2,4 -7,2,9 7,2,9 -13,3,-6 13,3,-6</Muzzles>
+        <Projectile>props/units/weapons/ammo/pulse_bolt.xml</Projectile>
+        <ProjectileSpeed>110</ProjectileSpeed>
+        <ImpactActor>props/units/weapons/ammo/pulse_impact.xml</ImpactActor>
+        <Sound>attack/weapon/w40k/pulse.xml</Sound>
+      </Turrets>
+    </Weapons>
+  </GunshipSupport>
+  <Identity>
+    <Civ>tau</Civ>
+    <GenericName>Manta</GenericName>
+    <Icon>units/vtol.png</Icon>
+    <Undeletable>true</Undeletable>
+  </Identity>
+  <Ownership/>
+  <Position>
+    <Floating>true</Floating>
+    <TurnRate>1</TurnRate>
+  </Position>
+  <Visibility>
+    <RetainInFog>false</RetainInFog>
+  </Visibility>
+  <Vision>
+    <Range>70</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>vehicle/tau/manta.xml</Actor>
+  </VisualActor>
+</Entity>

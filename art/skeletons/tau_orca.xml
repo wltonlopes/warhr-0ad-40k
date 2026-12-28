@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tau_orca). -->
+<skeletons>
+  <standard_skeleton title="tau_orca" id="tau_orca">
+    <bone name="tau_orca_root">
+      <bone name="tau_orca_body">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tau_orca" target="tau_orca">
+    <identifier>
+      <root>tau_orca_root</root>
+    </identifier>
+    <bone name="tau_orca_root">
+      <target>tau_orca_root</target>
+      <bone name="tau_orca_body">
+        <target>tau_orca_body</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

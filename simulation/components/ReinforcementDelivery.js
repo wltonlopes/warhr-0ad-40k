@@ -7,7 +7,11 @@
  * Tunnel: a saída do túnel é escavada no ponto (poeira visível para quem
  * tiver visão) e, após DeployTime, o batalhão sai por ela.
  *
- * Nos dois casos a cápsula/túnel continua no mapa por LingerTime segundos
+ * Dropship (Orca dos T'au): a nave entra pela borda do mapa atrás do prédio
+ * que a chamou, desce em diagonal, pousa no ponto, o batalhão sai pela rampa
+ * traseira e ela decola subindo até a borda oposta.
+ *
+ * Nos dois primeiros casos a cápsula/túnel continua no mapa por LingerTime segundos
  * e depois é removida, liberando o prédio para o cooldown.
  */
 function ReinforcementDelivery() {}
@@ -18,8 +22,18 @@ ReinforcementDelivery.prototype.Schema =
 		"<choice>" +
 			"<value>orbital</value>" +
 			"<value>tunnel</value>" +
+			"<value>dropship</value>" +
 		"</choice>" +
 	"</element>" +
+	"<optional>" +
+		"<element name='Flight' a:help='dropship only.'>" +
+			"<interleave>" +
+				"<element name='Speed' a:help='Metres per second.'><ref name='positiveDecimal'/></element>" +
+				"<element name='Altitude' a:help='Cruise height.'><ref name='positiveDecimal'/></element>" +
+				"<element name='GlideDistance' a:help='Horizontal length of the descent and of the climb.'><ref name='positiveDecimal'/></element>" +
+			"</interleave>" +
+		"</element>" +
+	"</optional>" +
 	"<element name='DeployTime' a:help='Seconds between arrival (landing / start of digging) and the battalion coming out.'>" +
 		"<ref name='nonNegativeDecimal'/>" +
 	"</element>" +
@@ -109,6 +123,11 @@ ReinforcementDelivery.prototype.StartMission = function(missionId, provider, tar
 	this.rally = options && options.rally;
 
 	const cmpPosition = Engine.QueryInterface(this.entity, IID_Position);
+	if (this.template.Mode == "dropship")
+	{
+		this.StartFlight(cmpPosition);
+		return;
+	}
 	cmpPosition.JumpTo(target.x, target.z);
 
 	if (this.template.Mode == "orbital")
@@ -126,6 +145,12 @@ ReinforcementDelivery.prototype.OnUpdate = function(msg)
 {
 	if (!this.missionId)
 		return;
+
+	if (this.state == "approaching" || this.state == "departing")
+	{
+		this.Fly(msg.turnLength);
+		return;
+	}
 
 	if (this.state == "descending")
 	{
@@ -160,7 +185,95 @@ ReinforcementDelivery.prototype.OnUpdate = function(msg)
 		this.timer = +this.template.LingerTime;
 	}
 	else if (this.state == "lingering")
+	{
+		if (this.template.Mode == "dropship")
+			this.TakeOff();
+		else
+			this.FinishMission();
+	}
+};
+
+/** Dropship: entra pela borda atrás do prédio, voando na direção do alvo. */
+ReinforcementDelivery.prototype.StartFlight = function(cmpPosition)
+{
+	let direction = { "x": 0, "z": 1 };
+	const cmpProviderPosition = Engine.QueryInterface(this.provider, IID_Position);
+	if (cmpProviderPosition && cmpProviderPosition.IsInWorld())
+	{
+		const home = cmpProviderPosition.GetPosition2D();
+		direction = { "x": this.target.x - home.x, "z": this.target.z - home.y };
+	}
+	const margin = Engine.QueryInterface(SYSTEM_ENTITY, IID_AirSupportManager).MAP_EDGE_MARGIN;
+	this.path = AirSupport.CreateFlightPath(this.target, direction, margin);
+	this.travelled = 0;
+	this.state = "approaching";
+
+	const altitude = +this.template.Flight.Altitude;
+	cmpPosition.JumpTo(this.path.entry.x, this.path.entry.z);
+	cmpPosition.SetYRotation(Math.atan2(this.path.direction.x, this.path.direction.z));
+	cmpPosition.SetHeightOffset(altitude);
+	this.SelectAnimation("walk");
+};
+
+ReinforcementDelivery.prototype.Fly = function(turnLength)
+{
+	const flight = this.template.Flight;
+	const approaching = this.state == "approaching";
+	const span = +flight.GlideDistance;
+	// Distância ao ponto de pouso: freia chegando, acelera saindo.
+	const away = Math.abs(this.path.targetDistance - this.travelled);
+	const speed = +flight.Speed * Math.max(0.15, Math.min(1, 1.3 * away / span));
+	this.travelled += speed * turnLength;
+	this.travelled = Math.min(this.travelled, approaching ? this.path.targetDistance : this.path.length);
+
+	const distance = Math.abs(this.path.targetDistance - this.travelled);
+	const profile = AirSupport.GlideProfile(distance, span, +flight.Altitude);
+	const point = AirSupport.Offset(this.path.entry, this.path.direction, this.travelled);
+	const cmpPosition = Engine.QueryInterface(this.entity, IID_Position);
+	cmpPosition.MoveTo(point.x, point.z);
+	cmpPosition.SetHeightOffset(profile.height);
+	// Nariz para baixo na descida, para cima na subida.
+	cmpPosition.SetXZRotation(approaching ? profile.pitch : -profile.pitch, 0);
+
+	if (approaching)
+	{
+		if (distance < 0.5)
+		{
+			cmpPosition.SetHeightOffset(0);
+			cmpPosition.SetXZRotation(0, 0);
+			this.SelectAnimation("idle");
+			this.RaiseDust();
+			this.Arrive();
+		}
+	}
+	else if (this.travelled >= this.path.length)
 		this.FinishMission();
+};
+
+ReinforcementDelivery.prototype.TakeOff = function()
+{
+	this.state = "departing";
+	this.SelectAnimation("walk");
+	this.RaiseDust();
+};
+
+ReinforcementDelivery.prototype.SelectAnimation = function(name)
+{
+	const cmpVisual = Engine.QueryInterface(this.entity, IID_Visual);
+	if (cmpVisual)
+		cmpVisual.SelectAnimation(name, false, 1);
+};
+
+/** Poeira levantada pelos jatos no pouso e na decolagem. */
+ReinforcementDelivery.prototype.RaiseDust = function()
+{
+	const cmpManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_AirSupportManager);
+	for (const offset of [[-5, -5], [5, -5], [-5, 5], [5, 5]])
+		cmpManager.SpawnEffect({
+			"actor": "particle/destruction_dust_small.xml",
+			"position": { "x": this.target.x + offset[0], "z": this.target.z + offset[1] },
+			"lifetime": 4
+		});
 };
 
 /**

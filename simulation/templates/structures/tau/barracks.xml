@@ -30,7 +30,7 @@
     <Civ>tau</Civ>
     <GenericName>Caserna Tau</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Caserna Tau: treina a Equipe de Fogo com o Desbravador, os Auxiliares Gue'vesa, os Rompedores, os Guarda-Costas Shas'Ui e o Shas'el. Chama o Desembarque da Manta.</Tooltip>
+    <Tooltip>Caserna Tau: treina a Equipe de Fogo com o Desbravador, os Auxiliares Gue'vesa, os Rompedores, os Guarda-Costas Shas'Ui e o Shas'el. Chama o Desembarque do Orca.</Tooltip>
     <Icon>structures/tau/tau_fire_barracks.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
     <Requirements disable=""/>
@@ -54,10 +54,10 @@
   <AirSupportProvider>
     <drop_pod>
       <Cooldown>150</Cooldown>
-      <Template>special/imperial/drop_pod</Template>
+      <Template>special/tau/orca</Template>
       <Battalion datatype="tokens">units/tau/squad_fire units/tau/squad_kroot</Battalion>
-      <Name>Desembarque da Manta</Name>
-      <Tooltip>Uma cápsula da Manta pousa no ponto escolhido com uma equipe.</Tooltip>
+      <Name>Desembarque do Orca</Name>
+      <Tooltip>Um Orca desce em diagonal, pousa no ponto escolhido, desembarca uma equipe pela rampa e decola.</Tooltip>
     </drop_pod>
   </AirSupportProvider>
   <StatusBars>

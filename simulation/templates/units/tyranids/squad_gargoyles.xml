@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Revoada de Gárgulas -->
+<Entity parent="dow_squad|units/tyranids/gargoyle">
+  <Cost>
+    <Population>11</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>190</requisition>
+      <energy>60</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>skirmisher</Role>
+    <Columns>4</Columns>
+    <Spacing>6.5</Spacing>
+    <MemberTemplates>units/tyranids/member_gargoyle:9</MemberTemplates>
+    <InitialMembers>4</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/tyranids/member_gargoyle</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Revoada de Gárgulas</GenericName>
+    <SpecificName>Tirânidas</SpecificName>
+    <Tooltip>Voadoras de assédio: atravessam o terreno e atiram de cima. Cresce até dez. Começa com 5, cresce até 10: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/tyranids/ty_gargoyle.png</Icon>
+    <SelectionGroupName/>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

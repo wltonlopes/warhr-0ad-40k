@@ -51,6 +51,10 @@ AirSupportManager.prototype.UNTRANSLATED_MESSAGES = ["sandstorm"];
 
 /** Avisos de interceptação: [dono do ataque, dono da defesa aérea]. */
 AirSupportManager.prototype.INTERCEPT_MESSAGES = {
+	"gunship": [
+		markForTranslation("Your aircraft was shot down by enemy air defense."),
+		markForTranslation("Air defense shot down an enemy aircraft.")
+	],
 	"icbm": [
 		markForTranslation("Your missile was shot down by enemy air defense."),
 		markForTranslation("Air defense intercepted an enemy missile.")
@@ -124,6 +128,7 @@ AirSupportManager.prototype.VEHICLE_INTERFACES = {
 	"air_patrol": "IID_ReconDrone",
 	"drone_strike": "IID_ReconDrone",
 	"drop_pod": "IID_ReinforcementDelivery",
+	"gunship": "IID_GunshipSupport",
 	"tunnel": "IID_ReinforcementDelivery",
 	// Mars Wars: tempestade de areia dos Piratas (centro cívico).
 	"sandstorm": "IID_Sandstorm"
@@ -190,6 +195,16 @@ AirSupportManager.prototype.RequestMission = function(provider, owner, type, tar
 		};
 		const path = AirSupport.CreateFlightPath(target, direction, this.MAP_EDGE_MARGIN);
 		cmpVehicle.StartMission(missionId, provider, path, target, parameters.battalion);
+	}
+	else if (type == "gunship")
+	{
+		// A nave vem da direção do prédio que a chamou.
+		const direction = {
+			"x": target.x - parameters.origin.x,
+			"z": target.z - parameters.origin.z
+		};
+		const path = AirSupport.CreateFlightPath(target, direction, this.MAP_EDGE_MARGIN);
+		cmpVehicle.StartMission(missionId, provider, path, target);
 	}
 	else if (type == "recon_drone" || type == "recon_aircraft" || type == "air_patrol" || type == "drone_strike")
 	{
@@ -394,7 +409,7 @@ AirSupportManager.prototype.MissionIntercepted = function(missionId, airDefense,
 };
 
 /** Missões que são aeronaves em voo: as que uma patrulha de caças pode abater. */
-AirSupportManager.prototype.AIRCRAFT_MISSIONS = ["strategic_bomber", "vehicle_airdrop", "parachute_bomb", "recon_drone", "recon_aircraft", "air_patrol", "drone_strike"];
+AirSupportManager.prototype.AIRCRAFT_MISSIONS = ["gunship", "strategic_bomber", "vehicle_airdrop", "parachute_bomb", "recon_drone", "recon_aircraft", "air_patrol", "drone_strike"];
 
 /**
  * Aeronaves de apoio aéreo dos inimigos de `player` a até `range` de

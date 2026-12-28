@@ -179,12 +179,15 @@ KITS = {
 	"ty_broodlord.glb": ["ty_broodlord"], "ty_genestealer.glb": ["ty_genestealer"],
 	"tau_shasui.glb": ["tau_shasui"], "tau_guevesa.glb": ["tau_guevesa"], "tau_ethereal.glb": ["tau_ethereal"],
 	"tau_skyray.glb": ["tau_skyray"], "tau_harbinger.glb": ["tau_harbinger"], "tau_railgun.glb": ["tau_railgun"],
+	# Aeronaves T'au (2026-12-28): o Orca (desembarque) e o Manta.
+	"tau_orca.glb": ["tau_orca"], "tau_manta.glb": ["tau_manta"],
+	"ty_gargoyle.glb": ["ty_gargoyle"],
 	"fantasy_weapons.glb": ["sheet_fantasy"],
 	"weapon_collection.glb": ["sheet_super"],
 }
 
 # Textura maior que TEX (os prédios: o atlas 4096 do kit dividido por 4 ou 5 peças).
-TEX_OF = {"ty_venom.glb": 2048, "ty_zoanthrope.glb": 2048, "ty_broodlord.glb": 2048, "ty_genestealer.glb": 2048,
+TEX_OF = {"ty_gargoyle.glb": 2048, "tau_orca.glb": 2048, "tau_manta.glb": 2048, "ty_venom.glb": 2048, "ty_zoanthrope.glb": 2048, "ty_broodlord.glb": 2048, "ty_genestealer.glb": 2048,
 	"becron_structures.glb": 2048, "necron_strutures01.glb": 2048, "seekers.glb": 2048,
 	# Sororitas: o atlas inteiro (4096), fonte do bake de tools/models/lowpoly_bake.py.
 	"church.glb": 4096, "gothic_cathedral.glb": 4096, "sci_fi_religious_buildings.glb": 4096,

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (tau_manta). -->
+<skeletons>
+  <standard_skeleton title="tau_manta" id="tau_manta">
+    <bone name="tau_manta_root">
+      <bone name="tau_manta_body">
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="tau_manta" target="tau_manta">
+    <identifier>
+      <root>tau_manta_root</root>
+    </identifier>
+    <bone name="tau_manta_root">
+      <target>tau_manta_root</target>
+      <bone name="tau_manta_body">
+        <target>tau_manta_body</target>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

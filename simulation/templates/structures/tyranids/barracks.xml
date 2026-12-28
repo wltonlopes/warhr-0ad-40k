@@ -30,7 +30,7 @@
     <Civ>tyranids</Civ>
     <GenericName>Colmeia de Ninhada</GenericName>
     <SpecificName>Tirânidas</SpecificName>
-    <Tooltip>Colmeia de Ninhada: choca as ninhadas de Termagantes, Hormagantes, os Genestealers e as Minas de Esporos; no Nível 2, o Broodlord. Abre a Emboscada da Colmeia.</Tooltip>
+    <Tooltip>Colmeia de Ninhada: choca as ninhadas de Termagantes, Hormagantes, os Genestealers, as Minas de Esporos e, no Nível 2, as Gárgulas; no Nível 2, o Broodlord. Abre a Emboscada da Colmeia.</Tooltip>
     <Icon>structures/tyranids/tyranids_gaunt_hive.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
     <Requirements disable=""/>
@@ -40,6 +40,7 @@
   </Researcher>
   <Trainer>
     <Entities datatype="tokens" replace="">
+      units/tyranids/squad_gargoyles
       units/tyranids/squad_termagants
       units/tyranids/squad_hormagaunts
       units/tyranids/squad_genestealers

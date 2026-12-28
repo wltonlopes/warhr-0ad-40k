@@ -1697,6 +1697,12 @@
 				"Max": 8
 			},
 			{
+				"Template": "units/tyranids/squad_gargoyles",
+				"Category": "infantry",
+				"Cost": 123,
+				"Max": 8
+			},
+			{
 				"Template": "units/tyranids/squad_venom",
 				"Category": "infantry",
 				"Cost": 140,

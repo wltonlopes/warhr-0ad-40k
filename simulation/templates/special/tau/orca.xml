@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orca dos T'au (AirSupportProvider tipo drop_pod no quartel): desce em
+     diagonal, pousa, desembarca o batalhão pela traseira e decola. -->
+<Entity parent="special/actor">
+  <Identity>
+    <Civ>tau</Civ>
+    <GenericName>Orca</GenericName>
+    <Icon>units/vtol.png</Icon>
+    <Undeletable>true</Undeletable>
+  </Identity>
+  <Ownership/>
+  <Position>
+    <Floating>true</Floating>
+    <TurnRate>1</TurnRate>
+  </Position>
+  <ReinforcementDelivery>
+    <Mode>dropship</Mode>
+    <Flight>
+      <Speed>38</Speed>
+      <Altitude>55</Altitude>
+      <GlideDistance>130</GlideDistance>
+    </Flight>
+    <DeployTime>2.5</DeployTime>
+    <LingerTime>4</LingerTime>
+    <ExitDistance>15</ExitDistance>
+  </ReinforcementDelivery>
+  <Visibility>
+    <RetainInFog>false</RetainInFog>
+  </Visibility>
+  <Vision>
+    <Range>40</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>vehicle/tau/orca.xml</Actor>
+  </VisualActor>
+</Entity>

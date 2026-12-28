@@ -235,7 +235,21 @@ def apply(FACTIONS):
 	ig["units"]["baneblade"] = U("Baneblade", "units/imperial/baneblade.xml", "units/imperial/ig_baneblade.png", 8500, H.A_HEAVY, 5.5,
 		R("Canhão Baneblade", 110, 3500, ammo="cannon", snd="cannon", splash=(8, {"Crush": 60}), vs=H.AT, minr=10, Pierce=60, Crush=140),
 		kind="vehicle", vision=110,
-		desc="O tanque superpesado do Imperium: o canhão Baneblade arrasa bases e blindados de longe e a blindagem aguenta quase tudo. Uma relíquia por vez (ou o Cavaleiro).")
+		desc="O tanque superpesado do Imperium: o canhão Baneblade arrasa bases e blindados de longe, os canhões laterais e as torretas atiram sozinhos em quem chega perto e a blindagem aguenta quase tudo. Uma relíquia por vez (ou o Cavaleiro).")
+	# Sub-armas: os canhões dos cantos dianteiros e as torretas ao lado da
+	# torre; atiram sozinhos junto com o canhão principal.
+	ammo = "props/units/weapons/ammo/"
+	side_weapons = []
+	for side, tag in ((1, "Left"), (-1, "Right")):
+		side_weapons.append({"name": "Sponson" + tag, "Range": 60, "Interval": 1800, "Direction": side * 40, "Arc": 65,
+			"Muzzle": "%s,2.3,5.8" % (side * 5.3), "Damage": {"Pierce": 40, "Crush": 30}, "Radius": 3,
+			"Projectile": ammo + "tracer_heavy.xml", "ProjectileSpeed": 150, "ImpactActor": ammo + "cannon_impact.xml",
+			"Sound": "attack/weapon/cannon_heavy.xml"})
+		side_weapons.append({"name": "Turret" + tag, "Range": 55, "Interval": 500, "Direction": side * 45, "Arc": 100,
+			"Muzzle": "%s,4.7,2.2" % (side * 3.2), "Damage": {"Pierce": 12}, "Radius": 1.2,
+			"Projectile": ammo + "tracer_rifle.xml", "ProjectileSpeed": 140, "ImpactActor": ammo + "bullet_impact.xml",
+			"Sound": "attack/weapon/machine_gun.xml"})
+	ig["units"]["baneblade"]["side_weapons"] = side_weapons
 	ig["relic"]["baneblade"] = V("baneblade", (900, 650), at="arsenal", tier=3, pop=12, time=95)
 	nc = FACTIONS["necron"]
 	nc["units"]["doomsday_ark"] = U("Doomsday Ark", "units/necron/doomsday_ark.xml", "units/necron/nc_doomsday_ark.png", 5200, H.A_TANK, 7.0,

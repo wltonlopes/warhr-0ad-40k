@@ -30,7 +30,7 @@
     <Civ>tau</Civ>
     <GenericName>Centro de Coalizão</GenericName>
     <SpecificName>Império Tau</SpecificName>
-    <Tooltip>Centro de Coalizão (Nível 3): reúne as castas e treina o Shas'O ou o Ta'unar Supremacy.</Tooltip>
+    <Tooltip>Centro de Coalizão (Nível 3): reúne as castas, treina o Shas'O e chama o Manta ou o Ta'unar Supremacy.</Tooltip>
     <Icon>structures/tau/tau_coalition_center.png</Icon>
     <Classes datatype="tokens">DowFortress</Classes>
     <Requirements>
@@ -92,6 +92,17 @@
   <Population>
     <Bonus>30</Bonus>
   </Population>
+  <AirSupportProvider>
+    <special_1>
+      <Cooldown>300</Cooldown>
+      <Template>special/tau/manta</Template>
+      <Mission>gunship</Mission>
+      <RequiredTechnology>phase_city</RequiredTechnology>
+      <Icon>special/tau_manta.png</Icon>
+      <Name>Manta</Name>
+      <Tooltip>O Manta paira sobre o ponto por 30 s, bombardeando com canhões de íons e torretas, e vai embora. A defesa aérea pode abatê-lo.</Tooltip>
+    </special_1>
+  </AirSupportProvider>
   <StatusBars>
     <HeightOffset>15.0</HeightOffset>
   </StatusBars>
