@@ -76,6 +76,12 @@
       <Poison>20</Poison>
     </Damage>
   </DeathDamage>
+  <Decay>
+    <SinkProb>1.0</SinkProb>
+    <DelayTime>1.0</DelayTime>
+    <SinkRate>50.0</SinkRate>
+    <SinkAccel>50.0</SinkAccel>
+  </Decay>
   <Veterancy/>
   <VisualActor>
     <Actor>units/tyranids/spore_mine.xml</Actor>

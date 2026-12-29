@@ -45,9 +45,6 @@
 			<animations>
 				<animation file="creature/ty_hierophant/death.dae" name="Death" speed="100"/>
 			</animations>
-			<props>
-				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
-			</props>
 		</variant>
 	</group>
 	<material>player_trans_parallax_spec.xml</material>

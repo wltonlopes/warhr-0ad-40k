@@ -39,9 +39,6 @@
 			<animations>
 				<animation file="creature/ty_gargoyle/death.dae" name="Death" speed="100"/>
 			</animations>
-			<props>
-				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
-			</props>
 		</variant>
 	</group>
 	<!-- Voo (JetPack.js: seleções "flying"/"ground" e "jet_takeoff"/"jet_landing"/"jet_steady"). -->

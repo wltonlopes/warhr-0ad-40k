@@ -104,7 +104,7 @@ ACTOR_TEXT = {
 		melee=True, shoot="shoot", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/necron/").replace(
 		'file="creature/nc_seraptek/attack.dae" name="attack_melee"', 'file="creature/nc_seraptek/melee.dae" name="attack_melee"'),
 	"units/tyranids/hierophant.xml": LU._creature("ty_hierophant", "Hierofante: o bio-titã Tyranid", walk_speed=5, run_speed=7,
-		melee=True, shoot="shoot", death_fx="particle/destruction_dust_small.xml", skel="skeletal/tyranids/").replace(
+		melee=True, shoot="shoot", skel="skeletal/tyranids/").replace(
 		'file="creature/ty_hierophant/attack.dae" name="attack_melee"', 'file="creature/ty_hierophant/melee.dae" name="attack_melee"'),
 	"units/mechanicus/ordinatus.xml": LU._creature("am_ordinatus", "Ordinatus: o canhão sagrado da forja", walk_speed=4, run_speed=6,
 		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/mechanicus/"),

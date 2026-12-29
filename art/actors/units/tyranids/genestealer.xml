@@ -35,9 +35,6 @@
 			<animations>
 				<animation file="creature/ty_genestealer/death.dae" name="Death" speed="100"/>
 			</animations>
-			<props>
-				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
-			</props>
 		</variant>
 	</group>
 	<material>player_trans.xml</material>

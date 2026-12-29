@@ -43,9 +43,6 @@
 			<animations>
 				<animation file="creature/tyranid_carnifex/death.dae" name="Death" speed="80"/>
 			</animations>
-			<props>
-				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
-			</props>
 		</variant>
 	</group>
 	<material>player_trans.xml</material>

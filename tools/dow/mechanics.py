@@ -104,6 +104,7 @@ INFILTRATE = """  <Camouflage>
 
 # Mina de Esporos: estoura ao morrer (golpe ou abatida), com ácido e
 # estilhaços em volta; no primeiro golpe ela se mata (ZZ_SporeMine.js).
+# o resto da mina some logo: a explosão (partículas do cadáver) só para quando ele sai do mapa
 SPORE_BURST = """  <DeathDamage>
     <Shape>Circular</Shape>
     <Range>6</Range>
@@ -114,6 +115,12 @@ SPORE_BURST = """  <DeathDamage>
       <Poison>20</Poison>
     </Damage>
   </DeathDamage>
+  <Decay>
+    <SinkProb>1.0</SinkProb>
+    <DelayTime>1.0</DelayTime>
+    <SinkRate>50.0</SinkRate>
+    <SinkAccel>50.0</SinkAccel>
+  </Decay>
 """
 
 

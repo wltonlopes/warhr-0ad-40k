@@ -75,7 +75,13 @@ def _biped(mesh, style, props, note, melee_rifle=False, skel=SKEL, build="biped/
 
 
 def _creature(mesh, note, walk_speed=8, run_speed=11, melee=True, shoot=None, death_fx="particle/destruction_dust_small.xml", skel=SKEL):
-	"""Actor de criatura/máquina de tools/fps/rig/rig_creature.py (animações próprias)."""
+	"""Actor de criatura/máquina de tools/fps/rig/rig_creature.py (animações próprias).
+
+	As partículas de death_fx ficam presas ao cadáver e o motor não para de as
+	emitir enquanto ele existe (minutos, na infantaria): só para máquinas, cujo
+	destroço some logo. Bioforma Tirânida morre sem poeira."""
+	if skel == "skeletal/tyranids/":
+		death_fx = None
 	anim = "creature/%s/" % mesh
 	out = ('<?xml version="1.0" encoding="utf-8"?>\n<!-- %s (tools/dow/legion_units.py; malha de tools/fps/rig/rig_creature.py %s). -->\n'
 		'<actor version="1">\n\t<castshadow/>\n\t<group>\n\t\t<variant frequency="1" name="Base">\n\t\t\t<mesh>%s%s.dae</mesh>\n'
@@ -98,8 +104,9 @@ def _creature(mesh, note, walk_speed=8, run_speed=11, melee=True, shoot=None, de
 		out += ('\t\t<variant name="attack_ranged">\n\t\t\t<animations>\n\t\t\t\t<animation event="0.4" load="0.8" file="%s%s.dae" name="attack_ranged" speed="100"/>\n'
 			'\t\t\t</animations>\n\t\t\t<props>\n\t\t\t\t<prop actor="particle/muzzleflash_1.xml" attachpoint="root"/>\n\t\t\t</props>\n\t\t</variant>\n') % (anim, shoot)
 	out += ('\t\t<variant name="death">\n\t\t\t<animations>\n\t\t\t\t<animation file="%sdeath.dae" name="Death" speed="100"/>\n\t\t\t</animations>\n'
-		'\t\t\t<props>\n\t\t\t\t<prop actor="%s" attachpoint="root"/>\n\t\t\t</props>\n\t\t</variant>\n\t</group>\n'
-		'\t<material>player_trans.xml</material>\n</actor>\n') % (anim, death_fx)
+		'%s\t\t</variant>\n\t</group>\n'
+		'\t<material>player_trans.xml</material>\n</actor>\n') % (anim,
+		'\t\t\t<props>\n\t\t\t\t<prop actor="%s" attachpoint="root"/>\n\t\t\t</props>\n' % death_fx if death_fx else "")
 	if refined:
 		# altura plana no alfa do normal: o parallax não entorta a textura
 		out = out.replace("player_trans.xml", "player_trans_parallax_spec.xml")
