@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_ascension.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="7.9" depth="5.7"/>
+    <Height>4.9</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Barreira metálica</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="7.5" depth="5.4"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/ascension/asc_metal.xml</Actor>
+  </VisualActor>
+</Entity>

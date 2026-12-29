@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_ascension.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="13.1" depth="11.8"/>
+    <Height>6.9</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Escada do mirante</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static disable=""/>
+    <Obstructions>
+      <Left width="4.0" depth="8.0" x="-6.0" z="0"/>
+      <Right width="4.0" depth="8.0" x="6.0" z="0"/>
+    </Obstructions>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/ascension/asc_stairs_narrow.xml</Actor>
+  </VisualActor>
+</Entity>

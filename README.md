@@ -75,7 +75,9 @@ mapa abre o seletor de campos de batalha (varredura auspex e cartões).
 
 Mundos (mapas aleatórios `maps/random/w40k_*`, de 2 a 8 jogadores): Planícies
 de Cinza, Colmeia em Ruínas, Mundo-Forja, Mundo Gelado, Mundo Mortal,
-Mundo-Tumba e Fenda Disforme.
+Mundo-Tumba, Fenda Disforme, Cidade Colmeia e **Praça da Ascensão** (Distrito
+Imperial): combate urbano de 2 a 4 jogadores, feito para 2 contra 2, em três
+níveis ligados por escadarias.
 
 | Grupo | Civ | Obras |
 |---|---|---|
@@ -203,6 +205,14 @@ sh tools/dow/uishot.sh civs|maps|setup <pasta>   # fotos da interface (abre uma 
   `gui/maps/zz_w40k_filters.js`. As texturas precisam ter lados em potência de 2.
 - Mundos: o gerador comum é `maps/random/w40k/world.js`; cada mapa só passa
   um tema (tabela `MAPS` em gen_maps.py).
+- Praça da Ascensão: a planta (áreas, escadarias, bases, pontos, cobertura) está
+  em `tools/dow/gen_ascension.py`, numa grade de 64 x 64 células; desenhe só o
+  quarto sudoeste, o resto é espelhado. O gerador é
+  `maps/random/w40k/ascension.js`. Os níveis ficam a 6 m um do outro: abaixo de
+  4 m por tile o pathfinder deixa subir o barranco sem escada. As peças vêm dos
+  GLB do usuário (em `refs/ascension/` ou na raiz) por
+  `tools/dow/ascension_models.py`, sem Blender (precisa de `numpy pillow scipy
+  DracoPy xatlas fast-simplification`).
 
 - `tools/dow/factions.py`: tudo de cada facção (unidades, armas,
   esquadrões, veículos, heróis, relíquia, poderes, nomes e modelos dos

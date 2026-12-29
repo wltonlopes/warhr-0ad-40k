@@ -102,5 +102,18 @@
 		"players": "2 – 8",
 		"size": "À escolha",
 		"relief": "Urbano"
+	},
+	{
+		"id": "ascension",
+		"file": "maps/random/w40k_ascension",
+		"name": "Praça da Ascensão",
+		"world": "Distrito Imperial",
+		"desc": "Combate de rua no coração de uma metrópole imperial, feito para 2 contra 2. A praça central no nível da rua, dois terraços e duas acrópoles ligados por escadarias monumentais; becos, pátios e mirantes para flanquear. As escadas dos mirantes só servem à infantaria. Tamanho recomendado: Pequeno ou Normal.",
+		"accent": "255 196 96",
+		"biome": "Distrito Imperial",
+		"type": "random",
+		"players": "2 – 4",
+		"size": "À escolha",
+		"relief": "Três níveis"
 	}
 ]

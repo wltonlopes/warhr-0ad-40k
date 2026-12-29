@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_ascension.py -->
+<!-- Pilar da muralha: modelo do usuário (fortress_wall.glb, tools/dow/ascension_models.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/ascension/asc_rampart_post.dae</mesh>
+			<textures>
+				<texture file="props/ascension/asc_rampart_post.png" name="baseTex"/>
+				<texture file="props/ascension/asc_rampart_post_norm.png" name="normTex"/>
+				<texture file="props/ascension/asc_rampart_post_spec.png" name="specTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>no_trans_norm_spec.xml</material>
+</actor>

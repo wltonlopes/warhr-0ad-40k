@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_ascension.py -->
+<!-- Escadaria monumental: modelo do usuário (monumental_staircase.glb, tools/dow/ascension_models.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/ascension/asc_stairs.dae</mesh>
+			<props>
+				<prop actor="particle/flame_firepit_1.xml" attachpoint="flame_0"/>
+				<prop actor="particle/flame_firepit_1.xml" attachpoint="flame_1"/>
+				<prop actor="particle/flame_firepit_1.xml" attachpoint="flame_2"/>
+				<prop actor="particle/flame_firepit_1.xml" attachpoint="flame_3"/>
+			</props>
+			<textures>
+				<texture file="props/ascension/asc_stairs.png" name="baseTex"/>
+				<texture file="props/ascension/asc_stairs_norm.png" name="normTex"/>
+				<texture file="props/ascension/asc_stairs_spec.png" name="specTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>no_trans_norm_spec.xml</material>
+</actor>

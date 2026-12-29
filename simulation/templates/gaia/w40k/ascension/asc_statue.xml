@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_ascension.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="5.8" depth="6.3"/>
+    <Height>14.8</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Estátua imperial</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="5.5" depth="6.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/ascension/asc_statue.xml</Actor>
+  </VisualActor>
+</Entity>

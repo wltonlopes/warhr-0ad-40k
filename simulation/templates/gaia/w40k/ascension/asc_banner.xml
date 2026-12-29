@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_ascension.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="2.8" depth="0.6"/>
+    <Height>9.3</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Estandarte</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction disable=""/>
+  <VisualActor>
+    <Actor>props/ascension/asc_banner.xml</Actor>
+  </VisualActor>
+</Entity>

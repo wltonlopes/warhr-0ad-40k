@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_ascension.py -->
+<!-- Relicário: modelo do usuário (imperial asset 3d model.glb, tools/dow/ascension_models.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/ascension/asc_reliquary.dae</mesh>
+			<textures>
+				<texture file="props/ascension/asc_kit_imperial.png" name="baseTex"/>
+				<texture file="props/ascension/asc_kit_imperial_norm.png" name="normTex"/>
+				<texture file="props/ascension/asc_kit_imperial_spec.png" name="specTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>no_trans_norm_spec.xml</material>
+</actor>

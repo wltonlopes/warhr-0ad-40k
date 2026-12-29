@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_ascension.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="17.2" depth="9.3"/>
+    <Height>19.9</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Águia imperial</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="16.3" depth="8.8"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/ascension/asc_aquila.xml</Actor>
+  </VisualActor>
+</Entity>

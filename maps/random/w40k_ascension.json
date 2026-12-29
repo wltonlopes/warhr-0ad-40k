@@ -1,0 +1,12 @@
+{
+	"settings": {
+		"Name": "Praça da Ascensão",
+		"Script": "w40k/ascension.js",
+		"Description": "Distrito Imperial — Combate de rua no coração de uma metrópole imperial, feito para 2 contra 2. A praça central no nível da rua, dois terraços e duas acrópoles ligados por escadarias monumentais; becos, pátios e mirantes para flanquear. As escadas dos mirantes só servem à infantaria. Tamanho recomendado: Pequeno ou Normal.",
+		"Preview": "w40k/ascension.png",
+		"Keywords": [
+			"w40k"
+		],
+		"CircularMap": false
+	}
+}

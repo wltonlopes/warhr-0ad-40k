@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_ascension.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="3.8" depth="2.4"/>
+    <Height>6.4</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Relicário</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="3.6" depth="2.3"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/ascension/asc_reliquary.xml</Actor>
+  </VisualActor>
+</Entity>

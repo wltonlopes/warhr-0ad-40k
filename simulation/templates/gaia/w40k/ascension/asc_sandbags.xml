@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_ascension.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="8.8" depth="4.0"/>
+    <Height>2.7</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Sacos de areia</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="8.4" depth="3.8"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/ascension/asc_sandbags.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_ascension.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="7.9" depth="4.0"/>
+    <Height>3.7</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Caixas de munição</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="7.5" depth="3.8"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/ascension/asc_crates.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_ascension.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="3.0" depth="2.9"/>
+    <Height>8.8</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Torre de luz</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction disable=""/>
+  <VisualActor>
+    <Actor>props/ascension/asc_lamp_tower.xml</Actor>
+  </VisualActor>
+</Entity>

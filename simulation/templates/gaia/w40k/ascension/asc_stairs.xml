@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_ascension.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="28.7" depth="15.5"/>
+    <Height>6.8</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Escadaria monumental</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static disable=""/>
+    <Obstructions>
+      <Left width="8.0" depth="12.0" x="-12.0" z="0"/>
+      <Right width="8.0" depth="12.0" x="12.0" z="0"/>
+    </Obstructions>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/ascension/asc_stairs.xml</Actor>
+  </VisualActor>
+</Entity>

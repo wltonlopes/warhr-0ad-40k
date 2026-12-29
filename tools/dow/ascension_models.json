@@ -1,0 +1,365 @@
+{
+ "asc_aquila": {
+  "max": [
+   8.599,
+   4.63,
+   19.945
+  ],
+  "min": [
+   -8.599,
+   -4.63,
+   0.0
+  ],
+  "src": "imperial asset 3d model.glb",
+  "texture": "asc_kit_imperial",
+  "tris": 2246,
+  "tris_original": 2246
+ },
+ "asc_banner": {
+  "max": [
+   1.409,
+   0.274,
+   9.354
+  ],
+  "min": [
+   -1.409,
+   -0.274,
+   0.0
+  ],
+  "src": "imperial asset 3d model.glb",
+  "texture": "asc_kit_imperial",
+  "tris": 1095,
+  "tris_original": 1095
+ },
+ "asc_brazier": {
+  "max": [
+   2.114,
+   2.143,
+   5.695
+  ],
+  "min": [
+   -2.114,
+   -2.143,
+   0.0
+  ],
+  "src": "imperial asset 3d model.glb",
+  "texture": "asc_kit_imperial",
+  "tris": 3691,
+  "tris_original": 3691
+ },
+ "asc_cathedral": {
+  "max": [
+   35.973,
+   9.041,
+   36.743
+  ],
+  "min": [
+   -35.994,
+   -9.051,
+   -0.009
+  ],
+  "src": "cathedral.glb",
+  "tris": 12086,
+  "tris_original": 50000
+ },
+ "asc_concrete": {
+  "max": [
+   3.135,
+   2.924,
+   4.579
+  ],
+  "min": [
+   -3.135,
+   -2.924,
+   0.0
+  ],
+  "src": "military barrier 3d model.glb",
+  "texture": "asc_kit_barrier",
+  "tris": 304,
+  "tris_original": 304
+ },
+ "asc_concrete_low": {
+  "max": [
+   2.853,
+   2.783,
+   2.677
+  ],
+  "min": [
+   -2.853,
+   -2.783,
+   0.0
+  ],
+  "src": "military barrier 3d model.glb",
+  "texture": "asc_kit_barrier",
+  "tris": 307,
+  "tris_original": 307
+ },
+ "asc_crate": {
+  "max": [
+   3.205,
+   1.902,
+   2.184
+  ],
+  "min": [
+   -3.205,
+   -1.902,
+   0.0
+  ],
+  "src": "military barrier 3d model.glb",
+  "texture": "asc_kit_barrier",
+  "tris": 132,
+  "tris_original": 132
+ },
+ "asc_crates": {
+  "max": [
+   3.945,
+   1.973,
+   3.734
+  ],
+  "min": [
+   -3.945,
+   -1.973,
+   0.0
+  ],
+  "src": "military barrier 3d model.glb",
+  "texture": "asc_kit_barrier",
+  "tris": 268,
+  "tris_original": 268
+ },
+ "asc_dome": {
+  "max": [
+   20.53,
+   14.273,
+   41.734
+  ],
+  "min": [
+   -20.52,
+   -14.265,
+   0.001
+  ],
+  "src": "skull_dome_building.glb",
+  "tris": 10156,
+  "tris_original": 49976
+ },
+ "asc_lamp": {
+  "max": [
+   0.763,
+   0.783,
+   7.632
+  ],
+  "min": [
+   -0.763,
+   -0.783,
+   0.0
+  ],
+  "src": "imperial asset 3d model.glb",
+  "texture": "asc_kit_imperial",
+  "tris": 1890,
+  "tris_original": 1890
+ },
+ "asc_lamp_tower": {
+  "max": [
+   1.479,
+   1.456,
+   8.83
+  ],
+  "min": [
+   -1.479,
+   -1.456,
+   0.0
+  ],
+  "src": "imperial asset 3d model.glb",
+  "texture": "asc_kit_imperial",
+  "tris": 3494,
+  "tris_original": 3494
+ },
+ "asc_metal": {
+  "max": [
+   3.945,
+   2.853,
+   4.932
+  ],
+  "min": [
+   -3.945,
+   -2.853,
+   0.0
+  ],
+  "src": "military barrier 3d model.glb",
+  "texture": "asc_kit_barrier",
+  "tris": 228,
+  "tris_original": 228
+ },
+ "asc_metal_low": {
+  "max": [
+   2.959,
+   2.783,
+   2.607
+  ],
+  "min": [
+   -2.959,
+   -2.783,
+   0.0
+  ],
+  "src": "military barrier 3d model.glb",
+  "texture": "asc_kit_barrier",
+  "tris": 314,
+  "tris_original": 314
+ },
+ "asc_obelisk": {
+  "max": [
+   2.112,
+   2.137,
+   12.059
+  ],
+  "min": [
+   -2.112,
+   -2.137,
+   0.0
+  ],
+  "src": "imperial asset 3d model.glb",
+  "texture": "asc_kit_imperial",
+  "tris": 364,
+  "tris_original": 364
+ },
+ "asc_rampart": {
+  "max": [
+   8.042,
+   2.269,
+   4.429
+  ],
+  "min": [
+   -8.03,
+   -2.255,
+   -3.203
+  ],
+  "src": "fortress_wall.glb",
+  "tris": 4042,
+  "tris_original": 50000
+ },
+ "asc_rampart_half": {
+  "max": [
+   4.09,
+   2.258,
+   4.371
+  ],
+  "min": [
+   -3.993,
+   -2.249,
+   -3.202
+  ],
+  "src": "fortress_wall.glb",
+  "tris": 2028,
+  "tris_original": 25030
+ },
+ "asc_rampart_post": {
+  "max": [
+   1.894,
+   2.402,
+   4.892
+  ],
+  "min": [
+   -1.612,
+   -2.396,
+   -3.197
+  ],
+  "src": "fortress_wall.glb",
+  "tris": 500,
+  "tris_original": 4087
+ },
+ "asc_reliquary": {
+  "max": [
+   1.885,
+   1.198,
+   6.411
+  ],
+  "min": [
+   -1.885,
+   -1.198,
+   0.0
+  ],
+  "src": "imperial asset 3d model.glb",
+  "texture": "asc_kit_imperial",
+  "tris": 3457,
+  "tris_original": 3457
+ },
+ "asc_sandbags": {
+  "max": [
+   4.403,
+   2.008,
+   2.677
+  ],
+  "min": [
+   -4.403,
+   -2.008,
+   0.0
+  ],
+  "src": "military barrier 3d model.glb",
+  "texture": "asc_kit_barrier",
+  "tris": 1957,
+  "tris_original": 1957
+ },
+ "asc_sandbags_low": {
+  "max": [
+   3.452,
+   1.937,
+   1.902
+  ],
+  "min": [
+   -3.452,
+   -1.937,
+   0.0
+  ],
+  "src": "military barrier 3d model.glb",
+  "texture": "asc_kit_barrier",
+  "tris": 1124,
+  "tris_original": 1124
+ },
+ "asc_stairs": {
+  "flames": 4,
+  "max": [
+   14.382,
+   7.756,
+   3.815
+  ],
+  "min": [
+   -14.317,
+   -7.764,
+   -2.997
+  ],
+  "src": "monumental_staircase.glb",
+  "tris": 3600,
+  "tris_original": 50000
+ },
+ "asc_stairs_narrow": {
+  "flames": 4,
+  "max": [
+   6.572,
+   5.644,
+   3.876
+  ],
+  "min": [
+   -6.571,
+   -6.105,
+   -2.992
+  ],
+  "src": "staircase.glb",
+  "tris": 2600,
+  "tris_original": 50000
+ },
+ "asc_statue": {
+  "max": [
+   2.877,
+   3.141,
+   14.795
+  ],
+  "min": [
+   -2.877,
+   -3.141,
+   0.0
+  ],
+  "src": "imperial asset 3d model.glb",
+  "texture": "asc_kit_imperial",
+  "tris": 2623,
+  "tris_original": 2623
+ }
+}

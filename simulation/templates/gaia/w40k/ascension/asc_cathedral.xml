@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_ascension.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="72.0" depth="18.1"/>
+    <Height>36.8</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Catedral da Ascensão</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="68.4" depth="17.2"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/ascension/asc_cathedral.xml</Actor>
+  </VisualActor>
+</Entity>

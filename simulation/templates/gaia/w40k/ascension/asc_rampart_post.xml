@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_ascension.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="3.5" depth="4.8"/>
+    <Height>8.1</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Pilar da muralha</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction disable=""/>
+  <VisualActor>
+    <Actor>props/ascension/asc_rampart_post.xml</Actor>
+  </VisualActor>
+</Entity>

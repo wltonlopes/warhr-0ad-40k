@@ -19,6 +19,7 @@ import random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+import gen_ascension
 import gen_hive
 import gen_scenery
 
@@ -249,6 +250,10 @@ MAPS = [
 	dict(id="hive_city", name="Cidade Colmeia", world="Necromunda", biome="hive", custom=True,
 		desc="Uma cidade-colmeia inteira em guerra: pátio ferroviário ao norte, a praça do Santo no centro e o distrito industrial ao sul. Cinco pontos ao longo da grande avenida; portais e becos entre os quarteirões.",
 		palette=((40, 38, 36), (92, 88, 82), (140, 132, 120)), accent=(255, 190, 90), theme={}),
+	# Planta fixa de 2 contra 2 (tools/dow/gen_ascension.py, maps/random/w40k/ascension.js).
+	dict(id="ascension", name="Praça da Ascensão", world="Distrito Imperial", biome="ascension", custom=True, players="2 – 4", relief="Três níveis",
+		desc="Combate de rua no coração de uma metrópole imperial, feito para 2 contra 2. A praça central no nível da rua, dois terraços e duas acrópoles ligados por escadarias monumentais; becos, pátios e mirantes para flanquear. As escadas dos mirantes só servem à infantaria. Tamanho recomendado: Pequeno ou Normal.",
+		palette=((36, 36, 40), (90, 88, 88), (150, 142, 128)), accent=(255, 196, 96), theme={}),
 ]
 
 
@@ -326,7 +331,7 @@ def fbm(n, seed, octaves=6):
 
 def auspex(m, w, h, seed):
 	if m.get("custom"):
-		return gen_hive.plan_image(w, h, tuple(m["accent"]))
+		return {"hive_city": gen_hive, "ascension": gen_ascension}[m["id"]].plan_image(w, h, tuple(m["accent"]))
 	"""Vista orbital estilizada do mundo: relevo sombreado nas cores do tema,
 	crateras, estradas, colmeia, lagos e as posições de partida."""
 	n = max(w, h)
@@ -445,14 +450,14 @@ def images():
 	# tamanho e relevo. Os mapas de escaramuça (feitos à mão) o seletor acha
 	# sozinho em maps/skirmishes/ (palavra-chave "w40k").
 	dump("gui/dow_maps/maps.json", [{"id": m["id"], "file": "maps/random/w40k_%s" % m["id"], "name": m["name"], "world": m["world"],
-		"desc": m["desc"], "accent": "%d %d %d" % m["accent"], "biome": BIOMES[m["biome"]]["title"],
-		"type": "random", "players": "2 – 8", "size": "À escolha", "relief": relief_of(m)} for m in MAPS])
+		"desc": m["desc"], "accent": "%d %d %d" % m["accent"], "biome": BIOMES[m["biome"]]["title"] if m["biome"] in BIOMES else gen_ascension.BIOME["Description"]["Title"],
+		"type": "random", "players": m.get("players", "2 – 8"), "size": "À escolha", "relief": relief_of(m)} for m in MAPS])
 
 
 def relief_of(m):
 	t = m.get("theme", {})
 	if m.get("custom"):
-		return "Urbano"
+		return m.get("relief", "Urbano")
 	if t.get("mountains"):
 		return "Montanhoso"
 	r = t.get("relief", [0])[0]
@@ -461,6 +466,7 @@ def relief_of(m):
 
 def main():
 	gen_hive.main()
+	gen_ascension.main()
 	decor_templates()
 	gen_scenery.main()
 	biomes()

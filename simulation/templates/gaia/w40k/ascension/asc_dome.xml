@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_ascension.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="41.0" depth="28.5"/>
+    <Height>41.7</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Basílica da Caveira</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="39.0" depth="27.1"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/ascension/asc_dome.xml</Actor>
+  </VisualActor>
+</Entity>

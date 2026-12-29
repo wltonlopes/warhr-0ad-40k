@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_ascension.py -->
+<!-- Quarteirão inacessível: bloqueio invisível de 14 x 14 tiles, sob os prédios do cenário. -->
+<Entity parent="template_gaia">
+  <AIProxy disable=""/>
+  <Fogging disable=""/>
+  <Footprint>
+    <Square width="56" depth="56"/>
+    <Height>1.0</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Quarteirão</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="56" depth="56"/>
+  </Obstruction>
+  <OverlayRenderer disable=""/>
+  <Selectable disable=""/>
+  <StatusBars disable=""/>
+  <VisualActor disable=""/>
+</Entity>
