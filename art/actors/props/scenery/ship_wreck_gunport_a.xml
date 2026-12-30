@@ -8,8 +8,10 @@
 			<mesh>props/scenery/ship_wreck_gunport_a.dae</mesh>
 			<textures>
 				<texture file="props/scenery/ship_wreck_gunport_a.png" name="baseTex"/>
+				<texture file="props/scenery/ship_wreck_gunport_a_norm.png" name="normTex"/>
+				<texture file="props/scenery/ship_wreck_gunport_a_spec.png" name="specTex"/>
 			</textures>
 		</variant>
 	</group>
-	<material>default.xml</material>
+	<material>no_trans_norm_spec.xml</material>
 </actor>

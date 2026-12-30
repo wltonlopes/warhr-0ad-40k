@@ -12,8 +12,10 @@
 			</props>
 			<textures>
 				<texture file="props/scenery/ork_fort.png" name="baseTex"/>
+				<texture file="props/scenery/ork_fort_norm.png" name="normTex"/>
+				<texture file="props/scenery/ork_fort_spec.png" name="specTex"/>
 			</textures>
 		</variant>
 	</group>
-	<material>default.xml</material>
+	<material>no_trans_norm_spec.xml</material>
 </actor>

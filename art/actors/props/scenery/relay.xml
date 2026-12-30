@@ -8,8 +8,10 @@
 			<mesh>props/scenery/relay.dae</mesh>
 			<textures>
 				<texture file="props/scenery/relay.png" name="baseTex"/>
+				<texture file="props/scenery/relay_norm.png" name="normTex"/>
+				<texture file="props/scenery/relay_spec.png" name="specTex"/>
 			</textures>
 		</variant>
 	</group>
-	<material>default.xml</material>
+	<material>no_trans_norm_spec.xml</material>
 </actor>

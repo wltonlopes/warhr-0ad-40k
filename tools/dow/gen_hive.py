@@ -140,8 +140,17 @@ PIECES = {
 }
 
 
+def refined(e):
+	"""Malha e textura próprias, refeitas por tools/dow/scenery_refine.py."""
+	with open(os.path.join(MOD, "art", "meshes", e["mesh"]), encoding="utf-8") as f:
+		return "scenery_refine.py" in f.read(400)
+
+
 def textures(e):
 	"""Cor, e com o acabamento das estruturas Tripo (tools/models/tripo_kits.py) também relevo, especular e AO."""
+	own = "props/hive/" + os.path.basename(e["mesh"])[:-4]
+	if refined(e):
+		return "".join('\t\t\t\t<texture file="%s%s.png" name="%s"/>\n' % (own, end, n) for end, n in (("", "baseTex"), ("_norm", "normTex"), ("_spec", "specTex")))
 	tex = [(e["texture"], "baseTex")]
 	if "ao" in e:
 		tex += [(e["norm"], "normTex"), (e["spec"], "specTex"), (e["ao"], "aoTex")]
@@ -174,7 +183,7 @@ def pieces():
 	</group>
 	<material>%s</material>
 </actor>
-""" % (MARK, title, e["kit"], "tripo_structures.py" if e["kit"] == "hive_housing" else "tripo_kits.py", e["mesh"], props, textures(e), "no_trans_ao_parallax_spec.xml" if "ao" in e else "default.xml"))
+""" % (MARK, title, e["kit"], "tripo_structures.py" if e["kit"] == "hive_housing" else "tripo_kits.py", e["mesh"], props, textures(e), "warhr_glow_norm_spec.xml" if refined(e) else "no_trans_ao_parallax_spec.xml" if "ao" in e else "default.xml"))
 		if block == "none":
 			obstruction = '  <Obstruction disable=""/>\n'
 		elif block == "box":

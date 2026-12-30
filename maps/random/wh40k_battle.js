@@ -92,9 +92,11 @@ const WH40K_TERRAINS = {
 	}
 };
 
-// Ruínas e carcaças (templates vindos do 30000k_fps: tools/art/build_3d.py). Os 3 primeiros são pequenos.
-const WH40K_RUINS = ["structures/w40k/ruins/monument", "gaia/w40k/wreck_tank", "gaia/w40k/wreck_chimera",
-	"structures/w40k/ruins/ruin_storehouse", "structures/w40k/ruins/ruin_barracks", "structures/w40k/ruins/ruin_hall"];
+// Monumentos (Cidade Colmeia e Praça da Ascensão), carcaças e ruínas grandes.
+const WH40K_MONUMENTS = ["gaia/w40k/hive/hive_statue", "gaia/w40k/hive/hive_marine_statue", "gaia/w40k/ascension/asc_statue",
+	"gaia/w40k/ascension/asc_aquila", "gaia/w40k/hive/hive_obelisk", "gaia/w40k/ascension/asc_obelisk"];
+const WH40K_WRECKS = ["gaia/w40k/wreck_tank", "gaia/w40k/wreck_chimera"];
+const WH40K_RUINS = ["structures/w40k/ruins/ruin_storehouse", "structures/w40k/ruins/ruin_barracks", "structures/w40k/ruins/ruin_hall"];
 const WH40K_DECOR = ["actor|geology/stone_granite_med.xml", "actor|geology/stone_granite_small.xml", "actor|props/special/eyecandy/barrels_buried.xml"];
 
 function wh40kRandomFeatures(terrain)
@@ -206,9 +208,9 @@ export function* generateMap(mapSettings)
 		}
 		case "wall":
 		{
-			// Muralha do defensor: fileira de ruínas pequenas.
+			// Muralha do defensor: fileira de águias imperiais (17 m de largura cada).
 			for (let i = -1; i <= 1; ++i)
-				g_Map.placeEntityPassable(WH40K_RUINS[0], 0, Vector2D.add(center, new Vector2D(i * radius * 0.6, 0)), Math.PI / 2);
+				g_Map.placeEntityPassable("gaia/w40k/ascension/asc_aquila", 0, Vector2D.add(center, new Vector2D(i * radius * 0.6, 0)), Math.PI / 2);
 			break;
 		}
 		case "trench":
@@ -228,7 +230,8 @@ export function* generateMap(mapSettings)
 					continue;
 				placed.push(pos);
 				const big = randBool(0.18);
-				const template = big ? pickRandom(WH40K_RUINS.slice(3)) : pickRandom(WH40K_RUINS.slice(0, 3));
+				// uma peça pequena em cada três é monumento, como antes
+				const template = pickRandom(big ? WH40K_RUINS : randBool(1 / 3) ? WH40K_MONUMENTS : WH40K_WRECKS);
 				g_Map.placeEntityPassable(template, 0, pos, randomAngle());
 			}
 			break;

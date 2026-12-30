@@ -7,12 +7,11 @@
 		<variant frequency="1" name="Base">
 			<mesh>props/hive/hive_warehouse.dae</mesh>
 			<textures>
-				<texture file="props/hive/hive_structures.png" name="baseTex"/>
-				<texture file="props/hive/hive_structures_norm.png" name="normTex"/>
-				<texture file="props/hive/hive_structures_spec.png" name="specTex"/>
-				<texture file="props/hive/ao/hive_warehouse.png" name="aoTex"/>
+				<texture file="props/hive/hive_warehouse.png" name="baseTex"/>
+				<texture file="props/hive/hive_warehouse_norm.png" name="normTex"/>
+				<texture file="props/hive/hive_warehouse_spec.png" name="specTex"/>
 			</textures>
 		</variant>
 	</group>
-	<material>no_trans_ao_parallax_spec.xml</material>
+	<material>warhr_glow_norm_spec.xml</material>
 </actor>

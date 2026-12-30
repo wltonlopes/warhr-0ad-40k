@@ -2090,6 +2090,8 @@ CREATURES["tau_harbinger"] = dict(_skiff("tau_harbinger", 15.0, 1.0, 3, 0.15, 60
 CREATURES["tau_orca"] = dict(_skiff("tau_orca", 22.0, 0.0, 0, 0.1, 60000), civ="tau", smooth=45, tex_max=2048, faces=True)
 CREATURES["tau_manta"] = dict(_skiff("tau_manta", 38.0, 0.0, 2, 0.35, 60000), civ="tau", smooth=45, tex_max=2048, faces=True)
 
+# Saem daqui com 50 mil triângulos; depois de regravar uma delas, reduza com
+# tools/models/slim_mesh.py (16000), que poupa emblemas e letras da textura.
 for _k in ("tau_xv8", "tau_broadside", "tau_ethereal", "tau_skyray", "tau_harbinger", "tau_orca", "tau_manta"):
 	CREATURES[_k]["anim_tris"] = 800
 

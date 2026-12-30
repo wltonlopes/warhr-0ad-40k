@@ -58,6 +58,9 @@ def actor(spec, box):
 		props += '\n\t\t\t\t<prop actor="%s" attachpoint="root"/>' % prop
 	if props:
 		props = "\n\t\t\t<props>%s\n\t\t\t</props>" % props
+	# refeitas por scenery_refine.py: ganham relevo e brilho
+	fine = os.path.exists(os.path.join(MOD, "art/textures/skins/props/scenery", name + "_norm.png"))
+	maps = "".join('\n\t\t\t\t<texture file="props/scenery/%s_%s.png" name="%sTex"/>' % (name, k, k) for k in ("norm", "spec")) if fine else ""
 	write("art/actors/props/scenery/%s.xml" % name, """<?xml version="1.0" encoding="utf-8"?>
 <!-- %s -->
 <!-- %s: modelo de impressão 3D (refs/cenario/, %s), reduzido e pintado por bake. -->
@@ -67,13 +70,13 @@ def actor(spec, box):
 		<variant frequency="1" name="Base">
 			<mesh>props/scenery/%s.dae</mesh>%s
 			<textures>
-				<texture file="props/scenery/%s.png" name="baseTex"/>
+				<texture file="props/scenery/%s.png" name="baseTex"/>%s
 			</textures>
 		</variant>
 	</group>
-	<material>default.xml</material>
+	<material>%s</material>
 </actor>
-""" % (MARK, spec["title"], spec["src"], name, props, name))
+""" % (MARK, spec["title"], spec["src"], name, props, name, maps, "no_trans_norm_spec.xml" if fine else "default.xml"))
 
 
 def decor_template(spec, box):

@@ -7,12 +7,11 @@
 		<variant frequency="1" name="Base">
 			<mesh>props/hive/hive_planter.dae</mesh>
 			<textures>
-				<texture file="props/hive/hive_street.png" name="baseTex"/>
-				<texture file="props/hive/hive_street_norm.png" name="normTex"/>
-				<texture file="props/hive/hive_street_spec.png" name="specTex"/>
-				<texture file="props/hive/ao/hive_planter.png" name="aoTex"/>
+				<texture file="props/hive/hive_planter.png" name="baseTex"/>
+				<texture file="props/hive/hive_planter_norm.png" name="normTex"/>
+				<texture file="props/hive/hive_planter_spec.png" name="specTex"/>
 			</textures>
 		</variant>
 	</group>
-	<material>no_trans_ao_parallax_spec.xml</material>
+	<material>warhr_glow_norm_spec.xml</material>
 </actor>
