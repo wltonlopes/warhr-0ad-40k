@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="35.5" depth="23.6"/>
+    <Height>17.9</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Alojamento dos servos</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="33.7" depth="22.4"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_barracks.xml</Actor>
+  </VisualActor>
+</Entity>

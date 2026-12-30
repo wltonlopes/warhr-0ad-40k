@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="8.2" depth="5.6"/>
+    <Height>6.6</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Dínamo</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="7.8" depth="5.3"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_dynamo.xml</Actor>
+  </VisualActor>
+</Entity>

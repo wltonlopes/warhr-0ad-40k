@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="26.7" depth="13.4"/>
+    <Height>15.9</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Passarela suspensa</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static disable=""/>
+    <Obstructions>
+      <Left width="5.9" depth="12.0" x="-10.4" z="0"/>
+      <Right width="5.9" depth="12.0" x="10.4" z="0"/>
+    </Obstructions>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_bridge.xml</Actor>
+  </VisualActor>
+</Entity>

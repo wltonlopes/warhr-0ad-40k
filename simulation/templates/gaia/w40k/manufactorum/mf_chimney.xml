@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="9.3" depth="9.4"/>
+    <Height>27.2</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Chaminé</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="8.8" depth="9.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_chimney.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<!-- Barreira avariada: modelo do usuário (construction_asset_reference.glb, tools/dow/manufactorum_models.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/manufactorum/mf_barrier_broken.dae</mesh>
+			<textures>
+				<texture file="props/manufactorum/mf_kit_yard.png" name="baseTex"/>
+				<texture file="props/manufactorum/mf_kit_yard_norm.png" name="normTex"/>
+				<texture file="props/manufactorum/mf_kit_yard_spec.png" name="specTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>warhr_glow_norm_spec.xml</material>
+</actor>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="9.6" depth="8.3"/>
+    <Height>7.3</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Turbina</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="9.1" depth="7.9"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_turbine.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="26.3" depth="13.9"/>
+    <Height>15.6</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Ponte de serviço</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static disable=""/>
+    <Obstructions>
+      <Left width="5.6" depth="12.5" x="-10.3" z="0"/>
+      <Right width="5.6" depth="12.5" x="10.3" z="0"/>
+    </Obstructions>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_bridge_plated.xml</Actor>
+  </VisualActor>
+</Entity>

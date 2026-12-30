@@ -1,0 +1,67 @@
+{
+	"Description": {
+		"Title": "Mundo-forja: manufatora",
+		"Description": "Gerado por tools/dow/gen_manufactorum.py"
+	},
+	"Environment": {
+		"SkySet": "stormy",
+		"SunColor": {
+			"r": 0.84,
+			"g": 0.62,
+			"b": 0.46
+		},
+		"SunElevation": 0.72,
+		"SunRotation": 0.8,
+		"AmbientColor": {
+			"r": 0.29,
+			"g": 0.29,
+			"b": 0.34
+		},
+		"Water": {
+			"WaterBody": {
+				"Color": {
+					"r": 0.2,
+					"g": 0.14,
+					"b": 0.1
+				},
+				"Tint": {
+					"r": 0.3,
+					"g": 0.2,
+					"b": 0.15
+				},
+				"Murkiness": 0.95,
+				"Waviness": 2
+			}
+		},
+		"Fog": {
+			"FogThickness": 0.14,
+			"FogFactor": 0.002,
+			"FogColor": {
+				"r": 0.24,
+				"g": 0.17,
+				"b": 0.13
+			}
+		},
+		"Postproc": {
+			"PostprocEffect": "hdr",
+			"Saturation": 0.95,
+			"Contrast": 1.1,
+			"Bloom": 0.3
+		}
+	},
+	"Terrains": {
+		"mainTerrain": "warhr_forge_slag",
+		"tier1Terrain": "warhr_forge_plate",
+		"tier2Terrain": "warhr_forge_deck",
+		"tier3Terrain": "warhr_forge_slag",
+		"cliff": "warhr_forge_slag",
+		"road": "warhr_forge_plate",
+		"roadWild": "warhr_forge_deck",
+		"crater": "warhr_forge_slag",
+		"pavement": "warhr_forge_edge"
+	},
+	"Gaia": {
+		"tree1": "gaia/tree/oak_dead",
+		"tree2": "gaia/tree/poplar_dead"
+	}
+}

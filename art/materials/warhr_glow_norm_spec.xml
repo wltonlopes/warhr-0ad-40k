@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<material>
+	<!-- no_trans_norm_spec com luz própria: o alfa do specTex diz o quanto da luz da
+	     cena vale (0 = brilha sozinho). Janelas, fornalhas e lâmpadas da Manufatora. -->
+	<alternative material="default.xml" quality="3"/>
+	<required_texture name="baseTex"/>
+	<required_texture name="normTex"/>
+	<required_texture name="specTex"/>
+	<shader pass="main" effect="model">
+		<define name="USE_NORMAL_MAP" value="1"/>
+		<define name="USE_SPECULAR_MAP" value="1"/>
+		<define name="USE_SELF_LIGHT" value="1"/>
+	</shader>
+	<shader pass="shadow_caster" effect="model_solid"/>
+	<shader pass="silhouette_occluder" effect="model_solid"/>
+	<shader pass="silhouette_caster" effect="model_silhouette_caster"/>
+	<shader pass="reflections" effect="model_reflections">
+		<define name="USE_NORMAL_MAP" value="1"/>
+		<define name="USE_SPECULAR_MAP" value="1"/>
+		<define name="USE_SELF_LIGHT" value="1"/>
+	</shader>
+	<shader pass="refractions" effect="model">
+		<define name="USE_NORMAL_MAP" value="1"/>
+		<define name="USE_SPECULAR_MAP" value="1"/>
+		<define name="USE_SELF_LIGHT" value="1"/>
+	</shader>
+	<shader pass="wireframe" effect="model_wireframe">
+		<define name="USE_NORMAL_MAP" value="1"/>
+		<define name="USE_SPECULAR_MAP" value="1"/>
+		<define name="USE_SELF_LIGHT" value="1"/>
+	</shader>
+	<shader pass="wireframe_solid" effect="model_wireframe_solid"/>
+	<uniform name="effectSettings" value="1 50 0"/>
+</material>

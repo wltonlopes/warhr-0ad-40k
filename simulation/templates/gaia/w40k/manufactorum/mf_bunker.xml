@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="20.9" depth="11.9"/>
+    <Height>12.0</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Casamata</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="19.9" depth="11.3"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_bunker.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="16.3" depth="8.8"/>
+    <Height>12.0</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Rampa estreita</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static disable=""/>
+    <Obstructions>
+      <Left width="4.0" depth="8.0" x="-6.0" z="0"/>
+      <Right width="4.0" depth="8.0" x="6.0" z="0"/>
+    </Obstructions>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_ramp_narrow.xml</Actor>
+  </VisualActor>
+</Entity>

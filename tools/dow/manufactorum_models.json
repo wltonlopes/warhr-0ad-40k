@@ -1,0 +1,1413 @@
+{
+ "mf_arch": {
+  "max": [
+   14.984,
+   5.423,
+   23.722
+  ],
+  "min": [
+   -14.984,
+   -5.423,
+   0.0
+  ],
+  "src": "3a7b9efa-c0c3-4915-bef2-c39c562354ec.glb",
+  "texture": "mf_kit_gate",
+  "tris": 4906,
+  "tris_original": 4906,
+  "vents": 0
+ },
+ "mf_arch_closed": {
+  "max": [
+   14.014,
+   5.489,
+   23.609
+  ],
+  "min": [
+   -14.014,
+   -5.489,
+   0.0
+  ],
+  "src": "3a7b9efa-c0c3-4915-bef2-c39c562354ec.glb",
+  "texture": "mf_kit_gate",
+  "tris": 4040,
+  "tris_original": 4040,
+  "vents": 0
+ },
+ "mf_barracks": {
+  "max": [
+   17.71,
+   11.811,
+   17.869
+  ],
+  "min": [
+   -17.737,
+   -11.788,
+   0.003
+  ],
+  "src": "sci_fi_building_sprites.glb",
+  "texture": "mf_kit_works",
+  "tris": 3000,
+  "tris_original": 8802,
+  "vents": 0
+ },
+ "mf_barrier": {
+  "max": [
+   4.948,
+   2.007,
+   4.133
+  ],
+  "min": [
+   -4.947,
+   -1.989,
+   0.014
+  ],
+  "src": "industrial_structures.glb",
+  "texture": "mf_kit_cargo",
+  "tris": 742,
+  "tris_original": 6376,
+  "vents": 0
+ },
+ "mf_barrier_a": {
+  "max": [
+   4.628,
+   3.509,
+   4.864
+  ],
+  "min": [
+   -4.628,
+   -3.509,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 407,
+  "tris_original": 407,
+  "vents": 0
+ },
+ "mf_barrier_b": {
+  "max": [
+   4.98,
+   3.295,
+   4.929
+  ],
+  "min": [
+   -4.98,
+   -3.295,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 355,
+  "tris_original": 355,
+  "vents": 0
+ },
+ "mf_barrier_broken": {
+  "max": [
+   4.746,
+   3.105,
+   4.97
+  ],
+  "min": [
+   -4.746,
+   -3.105,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 460,
+  "tris_original": 460,
+  "vents": 0
+ },
+ "mf_barrier_c": {
+  "max": [
+   4.572,
+   3.522,
+   4.914
+  ],
+  "min": [
+   -4.572,
+   -3.522,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 322,
+  "tris_original": 322,
+  "vents": 0
+ },
+ "mf_barrier_d": {
+  "max": [
+   5.313,
+   2.181,
+   4.257
+  ],
+  "min": [
+   -5.313,
+   -2.168,
+   0.012
+  ],
+  "src": "gate_variations.glb",
+  "texture": "mf_kit_cargo_b",
+  "tris": 606,
+  "tris_original": 5988,
+  "vents": 0
+ },
+ "mf_beacon": {
+  "max": [
+   1.301,
+   1.311,
+   3.304
+  ],
+  "min": [
+   -1.301,
+   -1.311,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 218,
+  "tris_original": 218,
+  "vents": 0
+ },
+ "mf_blockhouse": {
+  "max": [
+   9.252,
+   5.164,
+   11.732
+  ],
+  "min": [
+   -9.238,
+   -5.149,
+   -0.0
+  ],
+  "src": "gate_variations.glb",
+  "texture": "mf_kit_cargo_b",
+  "tris": 1700,
+  "tris_original": 8764,
+  "vents": 0
+ },
+ "mf_box": {
+  "max": [
+   5.956,
+   5.068,
+   6.748
+  ],
+  "min": [
+   -5.956,
+   -5.068,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 550,
+  "tris_original": 550,
+  "vents": 0
+ },
+ "mf_box_grey": {
+  "max": [
+   6.31,
+   6.259,
+   6.467
+  ],
+  "min": [
+   -6.31,
+   -6.251,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 900,
+  "tris_original": 1260,
+  "vents": 0
+ },
+ "mf_box_open": {
+  "max": [
+   5.269,
+   4.676,
+   6.085
+  ],
+  "min": [
+   -5.269,
+   -4.676,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 144,
+  "tris_original": 144,
+  "vents": 0
+ },
+ "mf_box_red": {
+  "max": [
+   5.714,
+   4.955,
+   6.046
+  ],
+  "min": [
+   -5.714,
+   -4.955,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 900,
+  "tris_original": 978,
+  "vents": 0
+ },
+ "mf_box_spill": {
+  "max": [
+   5.865,
+   5.382,
+   7.17
+  ],
+  "min": [
+   -5.865,
+   -5.382,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 506,
+  "tris_original": 506,
+  "vents": 0
+ },
+ "mf_bridge": {
+  "max": [
+   13.353,
+   6.68,
+   15.951
+  ],
+  "min": [
+   -13.366,
+   -6.68,
+   0.0
+  ],
+  "src": "sci_fi_doorways.glb",
+  "texture": "mf_kit_decks",
+  "tris": 1500,
+  "tris_original": 2135,
+  "vents": 0
+ },
+ "mf_bridge_plated": {
+  "max": [
+   13.15,
+   6.929,
+   15.615
+  ],
+  "min": [
+   -13.114,
+   -6.938,
+   0.0
+  ],
+  "src": "sci_fi_doorways.glb",
+  "texture": "mf_kit_decks",
+  "tris": 3727,
+  "tris_original": 9583,
+  "vents": 0
+ },
+ "mf_bulkhead": {
+  "max": [
+   6.013,
+   2.875,
+   6.535
+  ],
+  "min": [
+   -6.013,
+   -2.875,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 281,
+  "tris_original": 281,
+  "vents": 0
+ },
+ "mf_bunker": {
+  "max": [
+   10.464,
+   5.94,
+   12.03
+  ],
+  "min": [
+   -10.464,
+   -5.94,
+   0.0
+  ],
+  "src": "industrial_building_components.glb",
+  "texture": "mf_kit_plant",
+  "tris": 1498,
+  "tris_original": 1743,
+  "vents": 0
+ },
+ "mf_canister": {
+  "max": [
+   1.405,
+   1.501,
+   5.063
+  ],
+  "min": [
+   -1.406,
+   -1.629,
+   0.096
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 699,
+  "tris_original": 1091,
+  "vents": 0
+ },
+ "mf_cells": {
+  "max": [
+   4.102,
+   2.606,
+   5.623
+  ],
+  "min": [
+   -4.102,
+   -2.61,
+   0.0
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 899,
+  "tris_original": 1042,
+  "vents": 0
+ },
+ "mf_cells_rack": {
+  "max": [
+   3.09,
+   2.423,
+   5.153
+  ],
+  "min": [
+   -3.09,
+   -2.423,
+   0.0
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 723,
+  "tris_original": 725,
+  "vents": 0
+ },
+ "mf_chimney": {
+  "max": [
+   4.642,
+   4.716,
+   27.189
+  ],
+  "min": [
+   -4.642,
+   -4.716,
+   0.0
+  ],
+  "src": "industrial_building_components.glb",
+  "texture": "mf_kit_plant",
+  "tris": 1500,
+  "tris_original": 1616,
+  "vents": 1
+ },
+ "mf_compressor": {
+  "max": [
+   6.971,
+   4.365,
+   7.381
+  ],
+  "min": [
+   -6.974,
+   -4.368,
+   0.011
+  ],
+  "src": "industrial_machinery_icons.glb",
+  "texture": "mf_kit_engines",
+  "tris": 1800,
+  "tris_original": 10462,
+  "vents": 0
+ },
+ "mf_console": {
+  "max": [
+   4.061,
+   1.359,
+   4.873
+  ],
+  "min": [
+   -4.061,
+   -1.359,
+   0.0
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 622,
+  "tris_original": 622,
+  "vents": 0
+ },
+ "mf_container": {
+  "max": [
+   6.401,
+   3.842,
+   5.766
+  ],
+  "min": [
+   -6.419,
+   -3.845,
+   0.234
+  ],
+  "src": "industrial_structures.glb",
+  "texture": "mf_kit_cargo",
+  "tris": 922,
+  "tris_original": 7312,
+  "vents": 0
+ },
+ "mf_container_b": {
+  "max": [
+   6.406,
+   3.509,
+   6.059
+  ],
+  "min": [
+   -6.354,
+   -3.514,
+   0.179
+  ],
+  "src": "gate_variations.glb",
+  "texture": "mf_kit_cargo_b",
+  "tris": 1139,
+  "tris_original": 8636,
+  "vents": 0
+ },
+ "mf_core": {
+  "max": [
+   3.656,
+   3.645,
+   5.028
+  ],
+  "min": [
+   -3.656,
+   -3.645,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 324,
+  "tris_original": 324,
+  "vents": 0
+ },
+ "mf_crane": {
+  "max": [
+   12.917,
+   8.019,
+   15.813
+  ],
+  "min": [
+   -12.891,
+   -8.016,
+   0.004
+  ],
+  "src": "industrial_structures.glb",
+  "texture": "mf_kit_cargo",
+  "tris": 2400,
+  "tris_original": 10002,
+  "vents": 0
+ },
+ "mf_crane_b": {
+  "max": [
+   12.868,
+   7.193,
+   15.612
+  ],
+  "min": [
+   -12.869,
+   -7.218,
+   0.008
+  ],
+  "src": "gate_variations.glb",
+  "texture": "mf_kit_cargo_b",
+  "tris": 2400,
+  "tris_original": 9862,
+  "vents": 0
+ },
+ "mf_depot": {
+  "max": [
+   16.348,
+   11.765,
+   17.283
+  ],
+  "min": [
+   -16.342,
+   -11.735,
+   0.036
+  ],
+  "src": "sci_fi_building_sprites.glb",
+  "texture": "mf_kit_works",
+  "tris": 3000,
+  "tris_original": 8550,
+  "vents": 0
+ },
+ "mf_desk": {
+  "max": [
+   5.047,
+   3.068,
+   4.885
+  ],
+  "min": [
+   -5.019,
+   -3.04,
+   0.002
+  ],
+  "src": "industrial_machinery_icons.glb",
+  "texture": "mf_kit_engines",
+  "tris": 1100,
+  "tris_original": 6560,
+  "vents": 0
+ },
+ "mf_distillery": {
+  "max": [
+   17.603,
+   12.253,
+   19.266
+  ],
+  "min": [
+   -17.57,
+   -12.208,
+   0.015
+  ],
+  "src": "sci_fi_building_sprites.glb",
+  "texture": "mf_kit_works",
+  "tris": 3800,
+  "tris_original": 10040,
+  "vents": 0
+ },
+ "mf_drum": {
+  "max": [
+   1.904,
+   1.869,
+   6.799
+  ],
+  "min": [
+   -1.904,
+   -1.869,
+   0.0
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 434,
+  "tris_original": 434,
+  "vents": 0
+ },
+ "mf_drums": {
+  "max": [
+   3.501,
+   2.453,
+   7.065
+  ],
+  "min": [
+   -3.501,
+   -2.453,
+   0.0
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 899,
+  "tris_original": 924,
+  "vents": 0
+ },
+ "mf_dynamo": {
+  "max": [
+   4.094,
+   2.804,
+   6.627
+  ],
+  "min": [
+   -4.094,
+   -2.804,
+   0.0
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 899,
+  "tris_original": 915,
+  "vents": 0
+ },
+ "mf_factory": {
+  "max": [
+   23.83,
+   20.385,
+   36.88
+  ],
+  "min": [
+   -23.874,
+   -20.294,
+   0.0
+  ],
+  "src": "factory_buildings.glb",
+  "texture": "mf_kit_factory",
+  "tris": 5199,
+  "tris_original": 16983,
+  "vents": 2
+ },
+ "mf_fan": {
+  "max": [
+   5.659,
+   4.76,
+   8.1
+  ],
+  "min": [
+   -5.646,
+   -4.786,
+   0.018
+  ],
+  "src": "industrial_machinery_icons.glb",
+  "texture": "mf_kit_engines",
+  "tris": 2262,
+  "tris_original": 14718,
+  "vents": 0
+ },
+ "mf_fence": {
+  "max": [
+   5.196,
+   1.552,
+   6.373
+  ],
+  "min": [
+   -5.196,
+   -1.552,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 166,
+  "tris_original": 166,
+  "vents": 0
+ },
+ "mf_fence_spikes": {
+  "max": [
+   5.695,
+   1.894,
+   7.439
+  ],
+  "min": [
+   -5.695,
+   -1.894,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 382,
+  "tris_original": 382,
+  "vents": 0
+ },
+ "mf_forklift": {
+  "max": [
+   3.431,
+   2.369,
+   4.031
+  ],
+  "min": [
+   -3.431,
+   -2.369,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 372,
+  "tris_original": 372,
+  "vents": 0
+ },
+ "mf_foundry": {
+  "max": [
+   17.766,
+   15.013,
+   20.484
+  ],
+  "min": [
+   -17.772,
+   -14.999,
+   0.0
+  ],
+  "src": "factory_buildings.glb",
+  "texture": "mf_kit_factory",
+  "tris": 3799,
+  "tris_original": 9371,
+  "vents": 1
+ },
+ "mf_furnace": {
+  "max": [
+   8.051,
+   5.793,
+   10.41
+  ],
+  "min": [
+   -8.05,
+   -5.782,
+   0.004
+  ],
+  "src": "industrial_machinery_icons.glb",
+  "texture": "mf_kit_engines",
+  "tris": 1726,
+  "tris_original": 11726,
+  "vents": 0
+ },
+ "mf_gatehouse": {
+  "max": [
+   9.349,
+   5.766,
+   11.505
+  ],
+  "min": [
+   -9.365,
+   -5.789,
+   0.063
+  ],
+  "src": "industrial_structures.glb",
+  "texture": "mf_kit_cargo",
+  "tris": 2014,
+  "tris_original": 10660,
+  "vents": 0
+ },
+ "mf_generator": {
+  "max": [
+   3.814,
+   4.144,
+   5.687
+  ],
+  "min": [
+   -3.814,
+   -4.144,
+   0.0
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 863,
+  "tris_original": 863,
+  "vents": 0
+ },
+ "mf_hangar": {
+  "max": [
+   11.386,
+   5.101,
+   12.721
+  ],
+  "min": [
+   -11.386,
+   -5.101,
+   0.0
+  ],
+  "src": "industrial_building_components.glb",
+  "texture": "mf_kit_plant",
+  "tris": 1298,
+  "tris_original": 1399,
+  "vents": 0
+ },
+ "mf_hoist": {
+  "max": [
+   5.7,
+   3.466,
+   8.37
+  ],
+  "min": [
+   -5.7,
+   -3.466,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 488,
+  "tris_original": 488,
+  "vents": 0
+ },
+ "mf_kiln": {
+  "max": [
+   13.132,
+   8.106,
+   11.721
+  ],
+  "min": [
+   -13.143,
+   -8.057,
+   0.0
+  ],
+  "src": "industrial_building_components.glb",
+  "texture": "mf_kit_plant",
+  "tris": 2400,
+  "tris_original": 4379,
+  "vents": 0
+ },
+ "mf_lamp": {
+  "max": [
+   1.993,
+   1.091,
+   7.041
+  ],
+  "min": [
+   -1.993,
+   -1.091,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 699,
+  "tris_original": 708,
+  "vents": 0
+ },
+ "mf_lamp_twin": {
+  "max": [
+   2.555,
+   1.301,
+   6.373
+  ],
+  "min": [
+   -2.555,
+   -1.301,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 673,
+  "tris_original": 673,
+  "vents": 0
+ },
+ "mf_lighttower": {
+  "max": [
+   3.821,
+   5.044,
+   16.425
+  ],
+  "min": [
+   -3.818,
+   -5.048,
+   0.012
+  ],
+  "src": "industrial_structures.glb",
+  "texture": "mf_kit_cargo",
+  "tris": 2192,
+  "tris_original": 8808,
+  "vents": 0
+ },
+ "mf_lighttower_b": {
+  "max": [
+   4.228,
+   4.226,
+   16.76
+  ],
+  "min": [
+   -4.264,
+   -4.274,
+   0.009
+  ],
+  "src": "gate_variations.glb",
+  "texture": "mf_kit_cargo_b",
+  "tris": 2220,
+  "tris_original": 9118,
+  "vents": 0
+ },
+ "mf_pipe": {
+  "max": [
+   8.146,
+   2.655,
+   5.171
+  ],
+  "min": [
+   -8.146,
+   -2.655,
+   0.0
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 418,
+  "tris_original": 418,
+  "vents": 0
+ },
+ "mf_pipeline": {
+  "max": [
+   8.146,
+   5.417,
+   9.722
+  ],
+  "min": [
+   -8.146,
+   -5.417,
+   0.0
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 1254,
+  "tris_original": 1254,
+  "vents": 0
+ },
+ "mf_plasma": {
+  "max": [
+   5.578,
+   3.515,
+   10.831
+  ],
+  "min": [
+   -5.578,
+   -3.515,
+   0.0
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 1400,
+  "tris_original": 1636,
+  "vents": 0
+ },
+ "mf_portal": {
+  "max": [
+   10.078,
+   9.141,
+   12.515
+  ],
+  "min": [
+   -10.078,
+   -9.141,
+   0.0
+  ],
+  "src": "sci_fi_doorways.glb",
+  "texture": "mf_kit_decks",
+  "tris": 1499,
+  "tris_original": 1759,
+  "vents": 0
+ },
+ "mf_power_box": {
+  "max": [
+   3.275,
+   2.411,
+   5.485
+  ],
+  "min": [
+   -3.275,
+   -2.411,
+   0.0
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 477,
+  "tris_original": 477,
+  "vents": 0
+ },
+ "mf_press": {
+  "max": [
+   5.241,
+   3.109,
+   5.751
+  ],
+  "min": [
+   -5.241,
+   -3.109,
+   0.0
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 442,
+  "tris_original": 442,
+  "vents": 0
+ },
+ "mf_pumps": {
+  "max": [
+   5.18,
+   3.544,
+   4.82
+  ],
+  "min": [
+   -5.18,
+   -3.544,
+   0.0
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 1099,
+  "tris_original": 1498,
+  "vents": 0
+ },
+ "mf_rails": {
+  "max": [
+   5.391,
+   1.949,
+   3.339
+  ],
+  "min": [
+   -5.391,
+   -1.949,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 200,
+  "tris_original": 200,
+  "vents": 0
+ },
+ "mf_ramp": {
+  "max": [
+   13.119,
+   6.346,
+   2.988
+  ],
+  "min": [
+   -13.064,
+   -6.346,
+   -9.036
+  ],
+  "src": "sci_fi_doorways.glb",
+  "texture": "mf_kit_decks",
+  "tris": 1582,
+  "tris_original": 4170,
+  "vents": 0
+ },
+ "mf_ramp_narrow": {
+  "max": [
+   8.187,
+   4.396,
+   2.988
+  ],
+  "min": [
+   -8.152,
+   -4.396,
+   -8.998
+  ],
+  "src": "sci_fi_doorways.glb",
+  "texture": "mf_kit_decks",
+  "tris": 1425,
+  "tris_original": 4170,
+  "vents": 0
+ },
+ "mf_reactor_hall": {
+  "max": [
+   17.443,
+   9.891,
+   21.297
+  ],
+  "min": [
+   -17.452,
+   -9.891,
+   0.0
+  ],
+  "src": "sci_fi_building_sprites.glb",
+  "texture": "mf_kit_works",
+  "tris": 3800,
+  "tris_original": 9104,
+  "vents": 1
+ },
+ "mf_refinery": {
+  "max": [
+   17.68,
+   17.006,
+   19.535
+  ],
+  "min": [
+   -17.664,
+   -16.97,
+   0.004
+  ],
+  "src": "factory_buildings.glb",
+  "texture": "mf_kit_factory",
+  "tris": 4200,
+  "tris_original": 11368,
+  "vents": 0
+ },
+ "mf_retorts": {
+  "max": [
+   4.913,
+   3.155,
+   5.781
+  ],
+  "min": [
+   -4.913,
+   -3.155,
+   0.0
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 1100,
+  "tris_original": 1101,
+  "vents": 0
+ },
+ "mf_roller": {
+  "max": [
+   3.926,
+   2.606,
+   4.768
+  ],
+  "min": [
+   -3.926,
+   -2.606,
+   0.0
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 116,
+  "tris_original": 116,
+  "vents": 0
+ },
+ "mf_sandbags": {
+  "max": [
+   4.893,
+   5.333,
+   3.962
+  ],
+  "min": [
+   -4.893,
+   -5.333,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 325,
+  "tris_original": 325,
+  "vents": 0
+ },
+ "mf_shrine": {
+  "max": [
+   17.111,
+   12.935,
+   27.738
+  ],
+  "min": [
+   -17.072,
+   -12.92,
+   0.004
+  ],
+  "src": "sci_fi_building_sprites.glb",
+  "texture": "mf_kit_works",
+  "tris": 4200,
+  "tris_original": 11800,
+  "vents": 2
+ },
+ "mf_spotlight": {
+  "max": [
+   2.843,
+   2.9,
+   6.126
+  ],
+  "min": [
+   -2.847,
+   -2.913,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 800,
+  "tris_original": 1049,
+  "vents": 0
+ },
+ "mf_tank": {
+  "max": [
+   9.461,
+   10.307,
+   17.571
+  ],
+  "min": [
+   -9.461,
+   -10.307,
+   0.0
+  ],
+  "src": "industrial_building_components.glb",
+  "texture": "mf_kit_plant",
+  "tris": 1600,
+  "tris_original": 1655,
+  "vents": 0
+ },
+ "mf_tank_large": {
+  "max": [
+   12.078,
+   12.594,
+   20.979
+  ],
+  "min": [
+   -11.869,
+   -12.594,
+   0.0
+  ],
+  "src": "industrial_building_components.glb",
+  "texture": "mf_kit_plant",
+  "tris": 1900,
+  "tris_original": 1915,
+  "vents": 0
+ },
+ "mf_terminal": {
+  "max": [
+   1.737,
+   1.511,
+   4.313
+  ],
+  "min": [
+   -1.737,
+   -1.511,
+   0.0
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 213,
+  "tris_original": 213,
+  "vents": 0
+ },
+ "mf_tower": {
+  "max": [
+   8.023,
+   6.577,
+   27.014
+  ],
+  "min": [
+   -8.023,
+   -6.577,
+   0.0
+  ],
+  "src": "industrial_building_components.glb",
+  "texture": "mf_kit_plant",
+  "tris": 1899,
+  "tris_original": 2204,
+  "vents": 1
+ },
+ "mf_transformer": {
+  "max": [
+   5.431,
+   2.983,
+   6.313
+  ],
+  "min": [
+   -5.431,
+   -2.983,
+   0.0
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 629,
+  "tris_original": 631,
+  "vents": 0
+ },
+ "mf_turbine": {
+  "max": [
+   4.782,
+   4.151,
+   7.287
+  ],
+  "min": [
+   -4.782,
+   -4.151,
+   0.0
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 524,
+  "tris_original": 524,
+  "vents": 0
+ },
+ "mf_valve": {
+  "max": [
+   3.423,
+   2.555,
+   5.045
+  ],
+  "min": [
+   -3.408,
+   -2.564,
+   0.005
+  ],
+  "src": "industrial_machinery_icons.glb",
+  "texture": "mf_kit_engines",
+  "tris": 900,
+  "tris_original": 6534,
+  "vents": 0
+ },
+ "mf_vent": {
+  "max": [
+   2.05,
+   2.257,
+   6.475
+  ],
+  "min": [
+   -2.05,
+   -2.257,
+   0.0
+  ],
+  "src": "industrial_components.glb",
+  "texture": "mf_kit_machines",
+  "tris": 432,
+  "tris_original": 432,
+  "vents": 0
+ },
+ "mf_wall": {
+  "max": [
+   8.08,
+   2.73,
+   3.687
+  ],
+  "min": [
+   -8.015,
+   -2.72,
+   -3.371
+  ],
+  "src": "sci_fi_doorways.glb",
+  "texture": "mf_kit_decks",
+  "tris": 1437,
+  "tris_original": 4170,
+  "vents": 0
+ },
+ "mf_wall_half": {
+  "max": [
+   4.055,
+   2.724,
+   3.687
+  ],
+  "min": [
+   -4.018,
+   -2.726,
+   -3.371
+  ],
+  "src": "sci_fi_doorways.glb",
+  "texture": "mf_kit_decks",
+  "tris": 1562,
+  "tris_original": 4170,
+  "vents": 0
+ },
+ "mf_wall_post": {
+  "max": [
+   2.105,
+   2.926,
+   4.167
+  ],
+  "min": [
+   -2.105,
+   -2.926,
+   -3.369
+  ],
+  "src": "sci_fi_doorways.glb",
+  "texture": "mf_kit_decks",
+  "tris": 1707,
+  "tris_original": 4170,
+  "vents": 0
+ },
+ "mf_warehouse": {
+  "max": [
+   18.003,
+   16.018,
+   18.516
+  ],
+  "min": [
+   -17.995,
+   -16.005,
+   0.017
+  ],
+  "src": "factory_buildings.glb",
+  "texture": "mf_kit_factory",
+  "tris": 3200,
+  "tris_original": 10881,
+  "vents": 0
+ },
+ "mf_watchtower": {
+  "max": [
+   3.731,
+   3.479,
+   10.486
+  ],
+  "min": [
+   -3.731,
+   -3.479,
+   0.0
+  ],
+  "src": "construction_asset_reference.glb",
+  "texture": "mf_kit_yard",
+  "tris": 295,
+  "tris_original": 295,
+  "vents": 0
+ }
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="8.5" depth="8.5"/>
+    <Height>16.8</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Torre de luz</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="8.1" depth="8.1"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_lighttower_b.xml</Actor>
+  </VisualActor>
+</Entity>

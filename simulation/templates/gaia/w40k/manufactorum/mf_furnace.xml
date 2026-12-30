@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="16.1" depth="11.6"/>
+    <Height>10.4</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Fornalha</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="15.3" depth="11.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_furnace.xml</Actor>
+  </VisualActor>
+</Entity>

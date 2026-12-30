@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="36.0" depth="32.0"/>
+    <Height>18.5</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Galpão</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="34.2" depth="30.4"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_warehouse.xml</Actor>
+  </VisualActor>
+</Entity>

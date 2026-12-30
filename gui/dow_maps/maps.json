@@ -115,5 +115,18 @@
 		"players": "2 – 4",
 		"size": "À escolha",
 		"relief": "Três níveis"
+	},
+	{
+		"id": "manufactorum",
+		"file": "maps/random/w40k_manufactorum",
+		"name": "Manufatora Kheled-IX",
+		"world": "Mundo-Forja",
+		"desc": "Complexo manufatureiro fechado: corredores industriais, dois pátios de produção, poços de refinaria com tanques de promethium e passarelas elevadas em volta de um pátio central. Quatro níveis, de -6 a +12 metros: quem domina os deques atira de cima, quem desce às galerias chega pelo flanco. Tamanho recomendado: Pequeno ou Normal.",
+		"accent": "255 150 60",
+		"biome": "Mundo-forja: manufatora",
+		"type": "random",
+		"players": "2 – 4",
+		"size": "À escolha",
+		"relief": "Quatro níveis"
 	}
 ]

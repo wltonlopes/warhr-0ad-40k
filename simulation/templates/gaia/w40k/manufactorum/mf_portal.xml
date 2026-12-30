@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="20.2" depth="18.3"/>
+    <Height>12.5</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Portal de serviço</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="19.2" depth="17.4"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_portal.xml</Actor>
+  </VisualActor>
+</Entity>

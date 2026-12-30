@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="47.7" depth="40.7"/>
+    <Height>36.9</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Manufatora</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="45.3" depth="38.6"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_factory.xml</Actor>
+  </VisualActor>
+</Entity>

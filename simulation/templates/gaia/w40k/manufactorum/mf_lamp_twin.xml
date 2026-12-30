@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="5.1" depth="2.6"/>
+    <Height>6.4</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Refletor</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction disable=""/>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_lamp_twin.xml</Actor>
+  </VisualActor>
+</Entity>

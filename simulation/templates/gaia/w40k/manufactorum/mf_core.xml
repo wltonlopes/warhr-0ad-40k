@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="7.3" depth="7.3"/>
+    <Height>5.0</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Núcleo de carga</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="6.9" depth="6.9"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_core.xml</Actor>
+  </VisualActor>
+</Entity>

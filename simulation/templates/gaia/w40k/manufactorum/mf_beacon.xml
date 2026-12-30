@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="2.6" depth="2.6"/>
+    <Height>3.3</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Sinalizador</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction disable=""/>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_beacon.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -11,7 +11,7 @@ por isso as quatro bases têm o mesmo caminho até cada objetivo.
   nível 2  as duas acrópoles, atrás dos terraços
 
 Grava:
-  - maps/random/w40k/ascension_plan.json, lida por maps/random/w40k/ascension.js
+  - maps/random/w40k/ascension_plan.json, lida por maps/random/w40k/urban.js
   - maps/random/rmbiome/warhr/ascension.json
   - actors e templates das peças de tools/dow/ascension_models.py e os
     bloqueios invisíveis dos quarteirões (simulation/templates/gaia/w40k/ascension/)
@@ -210,7 +210,7 @@ def plan():
 	names = set(n for lst in FACADES.values() for n in lst) | set(MODELS)
 	names |= {r[0] for r in LANDMARKS + COVER + LAMPS}
 	data = {
-		"_comment": MARK + ": planta da Praça da Ascensão (maps/random/w40k/ascension.js). Células de lado/64, z para o norte.",
+		"_comment": MARK + ": planta da Praça da Ascensão (maps/random/w40k/urban.js). Células de lado/64, z para o norte.",
 		"cells": CELLS, "level": LEVEL,
 		"areas": mirrored(AREAS, flip_rect),
 		"plaza": PLAZA,

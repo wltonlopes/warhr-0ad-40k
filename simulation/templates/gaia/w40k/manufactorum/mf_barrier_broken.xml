@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="9.5" depth="6.2"/>
+    <Height>5.0</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Barreira avariada</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="9.0" depth="5.9"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_barrier_broken.xml</Actor>
+  </VisualActor>
+</Entity>

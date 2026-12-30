@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="6.2" depth="4.8"/>
+    <Height>5.2</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Banco de células</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="5.9" depth="4.6"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_cells_rack.xml</Actor>
+  </VisualActor>
+</Entity>

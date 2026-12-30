@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import gen_ascension
 import gen_hive
+import gen_manufactorum
 import gen_scenery
 
 MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -254,6 +255,10 @@ MAPS = [
 	dict(id="ascension", name="Praça da Ascensão", world="Distrito Imperial", biome="ascension", custom=True, players="2 – 4", relief="Três níveis",
 		desc="Combate de rua no coração de uma metrópole imperial, feito para 2 contra 2. A praça central no nível da rua, dois terraços e duas acrópoles ligados por escadarias monumentais; becos, pátios e mirantes para flanquear. As escadas dos mirantes só servem à infantaria. Tamanho recomendado: Pequeno ou Normal.",
 		palette=((36, 36, 40), (90, 88, 88), (150, 142, 128)), accent=(255, 196, 96), theme={}),
+	# Setor industrial de planta fixa (tools/dow/gen_manufactorum.py).
+	dict(id="manufactorum", name="Manufatora Kheled-IX", world="Mundo-Forja", biome="manufactorum", custom=True, players="2 – 4", relief="Quatro níveis",
+		desc="Complexo manufatureiro fechado: corredores industriais, dois pátios de produção, poços de refinaria com tanques de promethium e passarelas elevadas em volta de um pátio central. Quatro níveis, de -6 a +12 metros: quem domina os deques atira de cima, quem desce às galerias chega pelo flanco. Tamanho recomendado: Pequeno ou Normal.",
+		palette=((30, 24, 22), (84, 82, 84), (150, 110, 50)), accent=(255, 150, 60), theme={}),
 ]
 
 
@@ -331,7 +336,7 @@ def fbm(n, seed, octaves=6):
 
 def auspex(m, w, h, seed):
 	if m.get("custom"):
-		return {"hive_city": gen_hive, "ascension": gen_ascension}[m["id"]].plan_image(w, h, tuple(m["accent"]))
+		return {"hive_city": gen_hive, "ascension": gen_ascension, "manufactorum": gen_manufactorum}[m["id"]].plan_image(w, h, tuple(m["accent"]))
 	"""Vista orbital estilizada do mundo: relevo sombreado nas cores do tema,
 	crateras, estradas, colmeia, lagos e as posições de partida."""
 	n = max(w, h)
@@ -450,7 +455,7 @@ def images():
 	# tamanho e relevo. Os mapas de escaramuça (feitos à mão) o seletor acha
 	# sozinho em maps/skirmishes/ (palavra-chave "w40k").
 	dump("gui/dow_maps/maps.json", [{"id": m["id"], "file": "maps/random/w40k_%s" % m["id"], "name": m["name"], "world": m["world"],
-		"desc": m["desc"], "accent": "%d %d %d" % m["accent"], "biome": BIOMES[m["biome"]]["title"] if m["biome"] in BIOMES else gen_ascension.BIOME["Description"]["Title"],
+		"desc": m["desc"], "accent": "%d %d %d" % m["accent"], "biome": BIOMES[m["biome"]]["title"] if m["biome"] in BIOMES else {"ascension": gen_ascension, "manufactorum": gen_manufactorum}[m["biome"]].BIOME["Description"]["Title"],
 		"type": "random", "players": m.get("players", "2 – 8"), "size": "À escolha", "relief": relief_of(m)} for m in MAPS])
 
 
@@ -467,6 +472,7 @@ def relief_of(m):
 def main():
 	gen_hive.main()
 	gen_ascension.main()
+	gen_manufactorum.main()
 	decor_templates()
 	gen_scenery.main()
 	biomes()

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<!-- Muro de arrimo: modelo do usuário (sci_fi_doorways.glb, tools/dow/manufactorum_models.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/manufactorum/mf_wall_half.dae</mesh>
+			<textures>
+				<texture file="props/manufactorum/mf_kit_decks.png" name="baseTex"/>
+				<texture file="props/manufactorum/mf_kit_decks_norm.png" name="normTex"/>
+				<texture file="props/manufactorum/mf_kit_decks_spec.png" name="specTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>warhr_glow_norm_spec.xml</material>
+</actor>

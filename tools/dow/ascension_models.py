@@ -74,7 +74,7 @@ KITS = {
 
 
 def find(name):
-	for folder in ("refs/ascension", "."):
+	for folder in ("refs/ascension", "refs/manufactorum", "."):
 		path = os.path.join(MOD, folder, name + ".glb")
 		if os.path.isfile(path):
 			return path
@@ -140,8 +140,9 @@ def corner_normals(p, f, limit=0.77):
 	return out
 
 
-def bake(p, f, uv, hi_p, hi_f, hi_uv, images, size):
-	"""Cor e brilho da malha original em cada texel do atlas novo."""
+def bake(p, f, uv, hi_p, hi_f, hi_uv, images, size, reach=None, shade=None):
+	"""Cor e brilho da malha original em cada texel do atlas novo.
+	reach: peso da normal na busca, em metros; shade(posição): escurece a cor."""
 	rng = np.random.default_rng(1)
 	hn, area = face_normals(hi_p, hi_f)
 	count = 2600000
@@ -152,7 +153,7 @@ def bake(p, f, uv, hi_p, hi_f, hi_uv, images, size):
 	src = (hi_p[hi_f[pick]] * w).sum(1)
 	src_uv = (hi_uv[hi_f[pick]] * w).sum(1) % 1
 	# a normal entra na distância: o avesso de uma parede fina não vaza para a frente
-	k = np.ptp(hi_p, axis=0).max() * 0.02
+	k = reach or np.ptp(hi_p, axis=0).max() * 0.02
 	tree = cKDTree(np.hstack([src, hn[pick] * k]))
 
 	n, _ = face_normals(p, f)
@@ -182,6 +183,8 @@ def bake(p, f, uv, hi_p, hi_f, hi_uv, images, size):
 	for img in images:
 		h, wd = img.shape[:2]
 		texel = img[(src_uv[near, 1] * (h - 1)).astype(int), (src_uv[near, 0] * (wd - 1)).astype(int)]
+		if shade and img is images[0]:
+			texel = np.clip(texel * shade(pos)[:, None], 0, 255)
 		full = np.zeros((size * size, 3), np.uint8)
 		full[where] = texel
 		out.append(full.reshape(size, size, 3))
@@ -193,8 +196,9 @@ def bake(p, f, uv, hi_p, hi_f, hi_uv, images, size):
 	return [o[iy, ix] for o in out]
 
 
-def textures(name, base, orm):
-	folder = os.path.join(MOD, "art", "textures", "skins", "props", "ascension")
+def textures(name, base, orm, group="ascension", glow=None):
+	"""glow: máscara 0..1 do que tem luz própria (vai no alfa do _spec)."""
+	folder = os.path.join(MOD, "art", "textures", "skins", "props", group)
 	os.makedirs(folder, exist_ok=True)
 	img = Image.fromarray(base)
 	img.save(os.path.join(folder, name + ".png"))
@@ -207,10 +211,14 @@ def textures(name, base, orm):
 	# glTF: verde = aspereza, azul = metal
 	o = np.asarray(Image.fromarray(orm).resize((half, half), Image.LANCZOS), float) / 255
 	spec = np.clip((1 - o[..., 1]) * (0.35 + 0.65 * o[..., 2]) * 0.8 + 0.05, 0, 1)
-	Image.fromarray((np.stack([spec] * 3, -1) * 255).astype(np.uint8)).save(os.path.join(folder, name + "_spec.png"))
+	layers = [spec] * 3
+	if glow is not None:
+		small = Image.fromarray((glow * 255).astype(np.uint8)).resize((half, half), Image.LANCZOS)
+		layers.append(1 - np.asarray(small, float) / 255)
+	Image.fromarray((np.stack(layers, -1) * 255).astype(np.uint8)).save(os.path.join(folder, name + "_spec.png"))
 
 
-def write_dae(name, p, f, normals, uv, flames=()):
+def write_dae(name, p, f, normals, uv, flames=(), group="ascension", tool="ascension_models.py"):
 	def source(sid, data, params):
 		return ('<source id="%s"><float_array id="%s-array" count="%d">%s</float_array><technique_common>'
 			'<accessor source="#%s-array" count="%d" stride="%d">%s</accessor></technique_common></source>') % (
@@ -219,11 +227,11 @@ def write_dae(name, p, f, normals, uv, flames=()):
 	nn, ni = np.unique(np.round(normals.reshape(-1, 3), 3), axis=0, return_inverse=True)
 	tt, ti = np.unique(np.round(uv.reshape(-1, 2), 6), axis=0, return_inverse=True)
 	idx = np.stack([f.ravel(), ni.ravel(), ti.ravel()], 1)
-	path = os.path.join(MOD, "art", "meshes", "props", "ascension", name + ".dae")
+	path = os.path.join(MOD, "art", "meshes", "props", group, name + ".dae")
 	os.makedirs(os.path.dirname(path), exist_ok=True)
 	with open(path, "w", encoding="utf-8") as out:
 		out.write("""<?xml version="1.0" encoding="utf-8"?>
-<!-- Gerado por tools/dow/ascension_models.py (modelo do usuário) -->
+<!-- Gerado por tools/dow/%s (modelo do usuário) -->
 <COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
 <asset><created>2026-12-29T00:00:00</created><modified>2026-12-29T00:00:00</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
 <library_effects><effect id="m-fx"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect></library_effects>
@@ -238,7 +246,7 @@ def write_dae(name, p, f, normals, uv, flames=()):
 <library_visual_scenes><visual_scene id="Scene" name="Scene"><node id="%s" name="%s" type="NODE"><matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_geometry url="#g"><bind_material><technique_common><instance_material symbol="m" target="#m"><bind_vertex_input semantic="UVMap" input_semantic="TEXCOORD" input_set="0"/></instance_material></technique_common></bind_material></instance_geometry>%s</node></visual_scene></library_visual_scenes>
 <scene><instance_visual_scene url="#Scene"/></scene>
 </COLLADA>
-""" % (name, source("g-p", p, "XYZ"), source("g-n", nn, "XYZ"), source("g-t", tt, "ST"), len(f), " ".join(map(str, idx.ravel())), name, name, "".join(
+""" % (tool, name, source("g-p", p, "XYZ"), source("g-n", nn, "XYZ"), source("g-t", tt, "ST"), len(f), " ".join(map(str, idx.ravel())), name, name, "".join(
 			'<node id="prop-flame_%d" name="prop-flame_%d" type="NODE"><matrix sid="transform">1 0 0 %.3f 0 1 0 %.3f 0 0 1 %.3f 0 0 0 1</matrix></node>'
 			% ((i, i) + tuple(v)) for i, v in enumerate(flames))))
 

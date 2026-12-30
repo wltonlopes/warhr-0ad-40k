@@ -1,5 +1,5 @@
 {
-	"_comment": "Gerado por tools/dow/gen_ascension.py: planta da Praça da Ascensão (maps/random/w40k/ascension.js). Células de lado/64, z para o norte.",
+	"_comment": "Gerado por tools/dow/gen_ascension.py: planta da Praça da Ascensão (maps/random/w40k/urban.js). Células de lado/64, z para o norte.",
 	"cells": 64,
 	"level": 6.0,
 	"areas": [

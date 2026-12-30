@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="18.7" depth="11.6"/>
+    <Height>11.4</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Casa de guarda</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="17.8" depth="11.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_gatehouse.xml</Actor>
+  </VisualActor>
+</Entity>

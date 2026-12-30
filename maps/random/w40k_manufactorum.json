@@ -1,0 +1,12 @@
+{
+	"settings": {
+		"Name": "Manufatora Kheled-IX",
+		"Script": "w40k/manufactorum.js",
+		"Description": "Mundo-Forja — Complexo manufatureiro fechado: corredores industriais, dois pátios de produção, poços de refinaria com tanques de promethium e passarelas elevadas em volta de um pátio central. Quatro níveis, de -6 a +12 metros: quem domina os deques atira de cima, quem desce às galerias chega pelo flanco. Tamanho recomendado: Pequeno ou Normal.",
+		"Preview": "w40k/manufactorum.png",
+		"Keywords": [
+			"w40k"
+		],
+		"CircularMap": false
+	}
+}

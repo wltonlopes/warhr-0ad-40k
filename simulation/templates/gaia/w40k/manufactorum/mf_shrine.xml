@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="34.2" depth="25.9"/>
+    <Height>27.7</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Forja-santuário</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="32.5" depth="24.6"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_shrine.xml</Actor>
+  </VisualActor>
+</Entity>

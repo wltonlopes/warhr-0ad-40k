@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="18.9" depth="20.6"/>
+    <Height>17.6</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Tanque de promethium</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="18.0" depth="19.6"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_tank.xml</Actor>
+  </VisualActor>
+</Entity>

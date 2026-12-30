@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="18.5" depth="10.3"/>
+    <Height>11.7</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Casa-forte</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="17.6" depth="9.8"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_blockhouse.xml</Actor>
+  </VisualActor>
+</Entity>

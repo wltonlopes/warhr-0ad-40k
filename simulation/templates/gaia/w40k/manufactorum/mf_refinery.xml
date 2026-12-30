@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="35.3" depth="34.0"/>
+    <Height>19.5</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Refinaria</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="33.6" depth="32.3"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_refinery.xml</Actor>
+  </VisualActor>
+</Entity>

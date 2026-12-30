@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="4.2" depth="5.8"/>
+    <Height>7.5</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Pilar do muro</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction disable=""/>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_wall_post.xml</Actor>
+  </VisualActor>
+</Entity>

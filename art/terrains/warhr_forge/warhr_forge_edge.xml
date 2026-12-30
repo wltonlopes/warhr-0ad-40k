@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py (textura feita em floor_texture; apague os .png para refazer) -->
+<terrain>
+	<textures>
+		<texture name="baseTex" file="types/warhr_forge/warhr_forge_edge.png"/>
+		<texture name="normTex" file="types/warhr_forge/warhr_forge_edge_norm.png"/>
+		<texture name="specTex" file="types/warhr_forge/warhr_forge_edge_spec.png"/>
+	</textures>
+	<props size="8.0" angle="0.0"/>
+	<material>terrain_normweak_spec.xml</material>
+</terrain>

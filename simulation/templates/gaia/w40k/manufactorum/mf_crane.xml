@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="25.8" depth="16.0"/>
+    <Height>15.8</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Ponte rolante</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static disable=""/>
+    <Obstructions>
+      <Left width="5.4" depth="14.4" x="-10.2" z="0"/>
+      <Right width="5.4" depth="14.4" x="10.2" z="0"/>
+    </Obstructions>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_crane.xml</Actor>
+  </VisualActor>
+</Entity>

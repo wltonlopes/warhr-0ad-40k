@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="10.8" depth="3.9"/>
+    <Height>3.3</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Trilhos</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="10.2" depth="3.7"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_rails.xml</Actor>
+  </VisualActor>
+</Entity>

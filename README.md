@@ -77,7 +77,9 @@ Mundos (mapas aleatórios `maps/random/w40k_*`, de 2 a 8 jogadores): Planícies
 de Cinza, Colmeia em Ruínas, Mundo-Forja, Mundo Gelado, Mundo Mortal,
 Mundo-Tumba, Fenda Disforme, Cidade Colmeia e **Praça da Ascensão** (Distrito
 Imperial): combate urbano de 2 a 4 jogadores, feito para 2 contra 2, em três
-níveis ligados por escadarias.
+níveis ligados por escadarias. **Manufatora Kheled-IX** (setor industrial de um
+mundo-forja): 2 a 4 jogadores, corredores, poços de refinaria e passarelas em
+quatro níveis, de -6 a +12 m.
 
 | Grupo | Civ | Obras |
 |---|---|---|
@@ -212,11 +214,16 @@ sh tools/dow/uishot.sh civs|maps|setup <pasta>   # fotos da interface (abre uma 
 - Praça da Ascensão: a planta (áreas, escadarias, bases, pontos, cobertura) está
   em `tools/dow/gen_ascension.py`, numa grade de 64 x 64 células; desenhe só o
   quarto sudoeste, o resto é espelhado. O gerador é
-  `maps/random/w40k/ascension.js`. Os níveis ficam a 6 m um do outro: abaixo de
+  `maps/random/w40k/urban.js` (comum aos mapas de planta fixa). Os níveis ficam a 6 m um do outro: abaixo de
   4 m por tile o pathfinder deixa subir o barranco sem escada. As peças vêm dos
   GLB do usuário (em `refs/ascension/` ou na raiz) por
   `tools/dow/ascension_models.py`, sem Blender (precisa de `numpy pillow scipy
   DracoPy xatlas fast-simplification`).
+- Manufatora Kheled-IX: a planta está em `tools/dow/gen_manufactorum.py`; desenhe
+  só a metade sudoeste, a outra é a mesma girada 180 graus. As peças saem das
+  pranchas GLB (em `refs/manufactorum/` ou na raiz) por
+  `tools/dow/manufactorum_models.py`, uma textura por prancha. Janelas, fornalhas
+  e lâmpadas brilham pelo material `warhr_glow_norm_spec.xml` (alfa do `_spec`).
 
 - `tools/dow/factions.py`: tudo de cada facção (unidades, armas,
   esquadrões, veículos, heróis, relíquia, poderes, nomes e modelos dos

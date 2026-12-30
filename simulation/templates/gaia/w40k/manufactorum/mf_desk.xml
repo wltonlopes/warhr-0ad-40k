@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_manufactorum.py -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Square width="10.1" depth="6.1"/>
+    <Height>4.9</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Mesa de controle</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="9.6" depth="5.8"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/manufactorum/mf_desk.xml</Actor>
+  </VisualActor>
+</Entity>
