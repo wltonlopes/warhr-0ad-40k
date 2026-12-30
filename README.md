@@ -45,8 +45,8 @@ reforços. Controles e detalhes: `tools/fps/README_fps.md`.
   (só agem com o modo ativo). Menu: `gui/w40k/` (`gui/page_w40k.xml`); HUD:
   `gui/session/zz_fps_hud.js` e `session_objects/fps_hud.xml`; câmera:
   `gui/common/zz_fps_config.js`.
-- Mapa `maps/random/w40k_battlefield` (palavra-chave `w40k_fps`: não aparece
-  na escolha de mapas comum) e condição de vitória `w40k_fps` (oculta na
+- Mapa `maps/random/w40k_ascension_fps` (a Praça da Ascensão sem bases nem
+  pontos; palavra-chave `w40k_fps`: não aparece na escolha de mapas comum) e condição de vitória `w40k_fps` (oculta na
   configuração comum por `ZZ_W40kFpsHidden.js`). Civs `w40k_*` do modo, fora
   da escolha de facções.
 - Dados e ferramentas em `tools/fps/` (rode na pasta do warhr):

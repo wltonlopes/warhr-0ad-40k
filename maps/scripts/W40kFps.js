@@ -1,6 +1,6 @@
 /**
  * warhr (Modo FPS): liga o modo em primeira pessoa (simulation/components/FpsMission.js).
- * Carregado pela condição de vitória "Warhammer 40.000 FPS" e pelo mapa Campo de Batalha.
+ * Carregado pela condição de vitória "Warhammer 40.000 FPS" e pelo mapa Praça da Ascensão — Modo FPS.
  */
 /** 0.28: { triggerData: { enabled } }; 0.29+: { enabled, callback }. */
 function fpsTriggerEnabled(trigger)

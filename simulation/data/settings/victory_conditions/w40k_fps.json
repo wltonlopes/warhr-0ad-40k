@@ -5,7 +5,7 @@
 	],
 	"Data": {
 		"Title": "Warhammer 40.000 FPS",
-		"Description": "Primeira pessoa: um guerreiro da raça escolhida, seu esquadrão e os objetivos da missão. Use no mapa Campo de Batalha (Modo FPS).",
+		"Description": "Primeira pessoa: um guerreiro da raça escolhida, seu esquadrão e os objetivos da missão. Use no mapa Praça da Ascensão — Modo FPS.",
 		"Scripts": [
 			"scripts/TriggerHelper.js",
 			"scripts/W40kFps.js"

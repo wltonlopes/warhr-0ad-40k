@@ -45,7 +45,8 @@ V mira livre com cursor (só na 3ª pessoa) · F1 ajuda · Tab objetivos · F10 
   `simulation/components/FpsTactics.js` (cobertura, pulo/arrancada, apoio aéreo; números em `tools/w40k_data.py`),
   comandos em `simulation/helpers/ZZ_FpsCommands.js`, ganchos em `simulation/components/ZZ_FpsHooks.js`.
 - Menu: `gui/w40k/` (`gui/page_w40k.xml`). Interface/câmera da partida: `gui/session/zz_fps_hud.js`.
-- Mapa: `maps/random/w40k_battlefield.js`, biomas em `maps/random/rmbiome/w40k/`.
+- Mapa: `maps/random/w40k/ascension_fps.js` (a planta da Praça da Ascensão, `urban.js`). As posições das missões são
+  células dessa planta.
 - Dados: `tools/w40k_data.py` (raças, unidades, classes, esquadrões, armas) → `tools/gen_content.py` gera
   actors, templates, `simulation/data/w40k/game.json` e civs. As missões ficam em `simulation/data/w40k/missions.json`
   (unidades como `@enemy:<papel>`).

@@ -3,7 +3,7 @@
  * Raça (8 jogáveis) -> classe de guerreiro (4) -> esquadrão (3) -> raça inimiga (8)
  * -> missão (4) -> dificuldade (4). Tudo vem de simulation/data/w40k/game.json e
  * missions.json; a escolha vai em settings.W40k e o jogo usa o mapa aleatório
- * maps/random/w40k_battlefield com a condição de vitória "w40k_fps".
+ * maps/random/w40k_ascension_fps com a condição de vitória "w40k_fps".
  */
 var g_WK = {
 	"resolve": null,
@@ -419,7 +419,7 @@ function wkStart()
 		"argument": {
 			"attribs": {
 				"mapType": "random",
-				"map": "maps/random/w40k_battlefield",
+				"map": "maps/random/w40k_ascension_fps",
 				"settings": {
 					"Name": wkFill(m.title),
 					"Size": 256,

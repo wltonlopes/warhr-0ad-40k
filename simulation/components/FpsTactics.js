@@ -68,8 +68,24 @@
 
 	// --------------------------------------------------------- cobertura --
 
-	/** Obstáculos fixos (sem movimento) cuja borda está a até Cover.reach de (x, z). */
-	proto.CoverObstacles = function(x, z)
+	/** Peças com passagem no meio (escadarias, portões, pontes): as partes que bloqueiam; null nas outras. */
+	const partsOf = {};
+	const obstructionParts = function(ent)
+	{
+		const cmpTemplateManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager);
+		const name = cmpTemplateManager.GetCurrentTemplateName(ent);
+		if (partsOf[name] === undefined)
+		{
+			const parts = cmpTemplateManager.GetTemplate(name)?.Obstruction?.Obstructions;
+			partsOf[name] = parts ? Object.keys(parts).map(k => ({
+				"x": +parts[k]["@x"], "z": +parts[k]["@z"], "hw": parts[k]["@width"] / 2, "hh": parts[k]["@depth"] / 2
+			})) : null;
+		}
+		return partsOf[name];
+	};
+
+	/** Obstáculos fixos (sem movimento) cuja borda está a até reach (padrão: Cover.reach) de (x, z). */
+	proto.CoverObstacles = function(x, z, reach)
 	{
 		const cmpRangeManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager);
 		const n = Engine.QueryInterface(SYSTEM_ENTITY, IID_PlayerManager).GetNumPlayers();
@@ -77,7 +93,7 @@
 		for (let i = 0; i < n; ++i)
 			players.push(i);
 		const out = [];
-		for (const ent of cmpRangeManager.ExecuteQueryAroundPos(new Vector2D(x, z), 0, this.data.Cover.reach, players, IID_Obstruction, true))
+		for (const ent of cmpRangeManager.ExecuteQueryAroundPos(new Vector2D(x, z), 0, reach || this.data.Cover.reach, players, IID_Obstruction, true))
 		{
 			if (Engine.QueryInterface(ent, IID_UnitMotion) || Engine.QueryInterface(ent, IID_Foundation))
 				continue;
@@ -86,25 +102,31 @@
 			if (!half || !cmpPos || !cmpPos.IsInWorld() || Math.max(half.x, half.y) < 1.2)
 				continue;
 			const p = cmpPos.GetPosition2D();
-			out.push({ "ent": ent, "x": p.x, "z": p.y, "hw": half.x, "hh": half.y, "rot": cmpPos.GetRotation().y });
+			const rot = cmpPos.GetRotation().y;
+			const s = Math.sin(rot), c = Math.cos(rot);
+			for (const o of obstructionParts(ent) || [{ "x": 0, "z": 0, "hw": half.x, "hh": half.y }])
+				out.push({ "ent": ent, "x": p.x + o.x * c + o.z * s, "z": p.y - o.x * s + o.z * c, "hw": o.hw, "hh": o.hh, "rot": rot });
 		}
 		return out;
 	};
 
-	/** O segmento alvo→atirador atravessa o retângulo do obstáculo? */
-	const blocks = function(o, tx, tz, ax, az)
+	/**
+	 * Trecho [entrada, saída] (0 a 1) do segmento alvo→atirador dentro do
+	 * retângulo do obstáculo, aumentado em grow metros; null se não o atravessa.
+	 */
+	const crossing = function(o, tx, tz, ax, az, grow)
 	{
 		// Eixos locais: frente (sen, cos) da rotação e direita (cos, -sen).
 		const s = Math.sin(o.rot), c = Math.cos(o.rot);
 		const local = (x, z) => ({ "u": (x - o.x) * c - (z - o.z) * s, "v": (x - o.x) * s + (z - o.z) * c });
 		const a = local(tx, tz), b = local(ax, az);
 		let t0 = 0, t1 = 1;
-		for (const [p, q, h] of [[a.u, b.u - a.u, o.hw], [a.v, b.v - a.v, o.hh]])
+		for (const [p, q, h] of [[a.u, b.u - a.u, o.hw + grow], [a.v, b.v - a.v, o.hh + grow]])
 		{
 			if (Math.abs(q) < 1e-6)
 			{
 				if (p < -h || p > h)
-					return false;
+					return null;
 				continue;
 			}
 			let e0 = (-h - p) / q, e1 = (h - p) / q;
@@ -113,9 +135,88 @@
 			t0 = Math.max(t0, e0);
 			t1 = Math.min(t1, e1);
 			if (t0 > t1)
-				return false;
+				return null;
 		}
-		return true;
+		return [t0, t1];
+	};
+
+	// -------------------------------------------------------- paredes --
+
+	/** Folga (m) entre o soldado e a parede; subida ou descida máxima (m por m) que se anda. */
+	const WALL_GAP = 1.2;
+	const MAX_SLOPE = 1;
+
+	/** Metros livres em linha reta de (x, z) na direção (dx, dz), até dist: para em prédios e barrancos. */
+	proto.FreeDistance = function(x, z, dx, dz, dist, obstacles)
+	{
+		const cmpTerrain = Engine.QueryInterface(SYSTEM_ENTITY, IID_Terrain);
+		const STEP = 2;
+		let ground = cmpTerrain.GetGroundLevel(x, z);
+		for (let d = STEP; d <= dist; d += STEP)
+		{
+			const next = cmpTerrain.GetGroundLevel(x + dx * d, z + dz * d);
+			if (Math.abs(next - ground) > MAX_SLOPE * STEP)
+			{
+				dist = d - STEP;
+				break;
+			}
+			ground = next;
+		}
+		if (dist <= 0)
+			return 0;
+		for (const o of obstacles || this.CoverObstacles(x, z, dist))
+		{
+			// Já dentro da folga (encostado na parede): só conta se for entrar nela.
+			const near = crossing(o, x, z, x, z, WALL_GAP);
+			if (near && crossing(o, x, z, x, z, 0))
+				continue;
+			const hit = crossing(o, x, z, x + dx * dist, z + dz * dist, near ? 0 : WALL_GAP);
+			if (hit)
+				dist = Math.max(0, dist * hit[0] - (near ? WALL_GAP : 0));
+		}
+		return dist;
+	};
+
+	/**
+	 * Destino do passo do avatar: até dist metros na direção pedida, sem passar
+	 * de paredes e barrancos (o motor daria a volta no quarteirão para chegar do
+	 * outro lado). Encostado numa parede, desliza por ela; null se não há saída.
+	 */
+	proto.StepTarget = function(pos, dx, dz, dist)
+	{
+		const obstacles = this.CoverObstacles(pos.x, pos.z, dist);
+		for (const a of [0, 0.4, -0.4, 0.8, -0.8, 1.1, -1.1])
+		{
+			const c = Math.cos(a), s = Math.sin(a);
+			const ux = dx * c - dz * s, uz = dx * s + dz * c;
+			const free = this.FreeDistance(pos.x, pos.z, ux, uz, dist, obstacles);
+			if (free < 1.5)
+				continue;
+			return {
+				"x": Math.max(4, Math.min(this.mapSize - 4, pos.x + ux * free)),
+				"z": Math.max(4, Math.min(this.mapSize - 4, pos.z + uz * free)),
+				"short": a != 0 || free < dist
+			};
+		}
+		return null;
+	};
+
+	/** Lugar livre mais perto de (x, z), no mesmo nível do chão: fora de prédios e paredes. */
+	proto.FreeSpot = function(x, z)
+	{
+		const REACH = 28;
+		const cmpTerrain = Engine.QueryInterface(SYSTEM_ENTITY, IID_Terrain);
+		const level = cmpTerrain.GetGroundLevel(x, z);
+		const obstacles = this.CoverObstacles(x, z, REACH + WALL_GAP);
+		for (let r = 0; r <= REACH; r += 2)
+			for (let i = 0; i < (r ? 12 : 1); ++i)
+			{
+				const px = x + r * Math.cos(i * Math.PI / 6), pz = z + r * Math.sin(i * Math.PI / 6);
+				if (Math.abs(cmpTerrain.GetGroundLevel(px, pz) - level) < 3 &&
+					!obstacles.some(o => crossing(o, px, pz, px, pz, WALL_GAP)))
+					return { "x": px, "z": pz };
+			}
+		return { "x": x, "z": z };
 	};
 
 	/** Multiplicador de dano pela cobertura do alvo contra este atirador (1 = sem cobertura). */
@@ -129,7 +230,7 @@
 		if (this.Dist(a.x - t.x, a.y - t.y) < this.data.Cover.minAttackerDist)
 			return 1;
 		for (const o of this.CoverObstacles(t.x, t.y))
-			if (o.ent != attacker && blocks(o, t.x, t.y, a.x, a.y))
+			if (o.ent != attacker && crossing(o, t.x, t.y, a.x, a.y, 0))
 				return target == this.avatar ? this.data.Cover.player : this.data.Cover.npc;
 		return 1;
 	};
@@ -236,8 +337,9 @@
 			}
 		}
 		this.nextDash = now + D.cooldown;
+		const free = this.FreeDistance(pos.x, pos.z, fwd.x, fwd.y, 18);
 		this.dashing = { "target": best, "end": now + D.duration,
-			"x": pos.x + fwd.x * 18, "z": pos.z + fwd.y * 18, "nextWalk": 0 };
+			"x": pos.x + fwd.x * free, "z": pos.z + fwd.y * free, "nextWalk": 0 };
 		Engine.QueryInterface(this.avatar, IID_UnitMotion)?.SetSpeedMultiplier(D.speed);
 		this.Message(best != INVALID_ENTITY ? "ARRANCADA!" : "ARRANCADA (sem alvo)", "ability");
 	};

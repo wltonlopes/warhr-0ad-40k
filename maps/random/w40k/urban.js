@@ -1,6 +1,7 @@
 /**
  * Mapas urbanos de planta fixa, em vários níveis: Praça da Ascensão
- * (ascension.js) e Manufatora Kheled-IX (manufactorum.js).
+ * (ascension.js, e ascension_fps.js para o Modo FPS) e Manufatora Kheled-IX
+ * (manufactorum.js).
  *
  * A planta (áreas, escadarias, bases, pontos, cobertura) vem do JSON do mapa,
  * gravado por tools/dow/gen_ascension.py ou gen_manufactorum.py numa grade de
@@ -15,8 +16,11 @@
  *
  * Coordenadas em tiles, x para leste, y para o norte. Ângulo de uma peça = o
  * lado para onde a frente olha (0 = leste, pi/2 = norte).
+ *
+ * clear (só no Modo FPS): lugares [x, z, raio em metros] que a missão ocupa. O
+ * mapa sai sem bases nem pontos estratégicos e sem cobertura nesses lugares.
  */
-export function* generateUrban(mapSettings, id)
+export function* generateUrban(mapSettings, id, clear)
 {
 	setBiome("warhr/" + id);
 	const P = Engine.ReadJSONFile("maps/random/w40k/" + id + "_plan.json");
@@ -186,23 +190,29 @@ export function* generateUrban(mapSettings, id)
 				if (inMap(x, z))
 					taken[x][z] = true;
 	};
-	const slots = (P.bases[numPlayers] || P.bases.more).map(b => at(...b));
-	const playerIDs = sortAllPlayers();
 	const clBase = g_Map.createTileClass();
-	for (let i = 0; i < numPlayers; ++i)
+	if (clear)
+		for (const [x, z, radius] of clear)
+			reserve(at(x, z), radius / TILE);
+	else
 	{
-		reserve(slots[i], P.baseClear * C);
-		createArea(new DiskPlacer(P.baseClear * C, slots[i]), new TileClassPainter(clBase));
-		if (!g_MapSettings.Nomad)
-			placeStartingEntities(slots[i], playerIDs[i], getStartingEntities(playerIDs[i]), 9, BUILDING_ORIENTATION);
-	}
-	for (const p of P.points)
-	{
-		const pos = at(...p);
-		if (slots.slice(0, numPlayers).some(s => s.distanceTo(pos) < 2 * C))
-			continue;
-		g_Map.placeEntityAnywhere("special/dow/strategic_point", 0, pos, 0);
-		reserve(pos, 3);
+		const slots = (P.bases[numPlayers] || P.bases.more).map(b => at(...b));
+		const playerIDs = sortAllPlayers();
+		for (let i = 0; i < numPlayers; ++i)
+		{
+			reserve(slots[i], P.baseClear * C);
+			createArea(new DiskPlacer(P.baseClear * C, slots[i]), new TileClassPainter(clBase));
+			if (!g_MapSettings.Nomad)
+				placeStartingEntities(slots[i], playerIDs[i], getStartingEntities(playerIDs[i]), 9, BUILDING_ORIENTATION);
+		}
+		for (const p of P.points)
+		{
+			const pos = at(...p);
+			if (slots.slice(0, numPlayers).some(s => s.distanceTo(pos) < 2 * C))
+				continue;
+			g_Map.placeEntityAnywhere("special/dow/strategic_point", 0, pos, 0);
+			reserve(pos, 3);
+		}
 	}
 	yield 45;
 
@@ -368,6 +378,7 @@ export function* generateUrban(mapSettings, id)
 				g_Map.placeEntityAnywhere(P.blockers.prefix + n, 0, new Vector2D(x + n / 2, z + n / 2), 0);
 			}
 
-	placePlayersNomad(clBase, new NullConstraint());
+	if (!clear)
+		placePlayersNomad(clBase, new NullConstraint());
 	return g_Map;
 }

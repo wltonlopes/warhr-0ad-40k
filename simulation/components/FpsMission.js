@@ -154,10 +154,13 @@ FpsMission.prototype.ShowcaseTest = function(start, angle)
 	warn("w40k showcase: " + all.length + " unidades em volta de " + Math.round(start.x) + "," + Math.round(start.y));
 };
 
-/** Fração do mapa -> posição no mundo. */
-FpsMission.prototype.P = function(frac)
+/** Células da planta do mapa (maps/random/w40k/ascension_plan.json), como nas missões. */
+FpsMission.prototype.CELLS = 64;
+
+/** Célula da planta -> posição no mundo. */
+FpsMission.prototype.P = function(cell)
 {
-	return new Vector2D(frac[0] * this.mapSize, frac[1] * this.mapSize);
+	return new Vector2D(cell[0] * this.mapSize / this.CELLS, cell[1] * this.mapSize / this.CELLS);
 };
 
 /** "@enemy:<papel>" / "@us:<papel>" -> template da raça; outros nomes passam direto. */
@@ -220,6 +223,9 @@ FpsMission.prototype.Spawn = function(template, owner, x, z, angle)
 	const cmpPosition = Engine.QueryInterface(ent, IID_Position);
 	if (cmpPosition)
 	{
+		// Tropas nunca nascem dentro de um prédio.
+		if (Engine.QueryInterface(ent, IID_UnitMotion))
+			({ x, z } = this.FreeSpot(x, z));
 		cmpPosition.JumpTo(Math.max(8, Math.min(this.mapSize - 8, x)), Math.max(8, Math.min(this.mapSize - 8, z)));
 		cmpPosition.SetYRotation(angle === undefined ? randFloat(0, 2 * Math.PI) : angle);
 	}
@@ -457,9 +463,19 @@ FpsMission.prototype.Move = function(dx, dz, sprint, yaw)
 	const pos = this.AvatarPos();
 	if (!pos)
 		return;
-	const tx = Math.max(4, Math.min(this.mapSize - 4, pos.x + dx * 20));
-	const tz = Math.max(4, Math.min(this.mapSize - 4, pos.z + dz * 20));
-	cmpUnitAI?.Walk(tx, tz, false);
+	this.Step(pos);
+};
+
+/** Anda na direção pedida (this.move) sem dar a volta em paredes; renova o destino antes de chegar nele. */
+FpsMission.prototype.Step = function(pos)
+{
+	const target = this.StepTarget(pos, this.move.dx, this.move.dz, 20);
+	const cmpUnitAI = Engine.QueryInterface(this.avatar, IID_UnitAI);
+	if (target)
+		cmpUnitAI?.Walk(target.x, target.z, false);
+	else
+		cmpUnitAI?.Stop(false);
+	this.nextWalk = this.Now() + (target && !target.short ? 600 : 200);
 };
 
 FpsMission.prototype.Look = function(yaw)
@@ -701,6 +717,7 @@ FpsMission.prototype.Knockback = function(ent, dir, dist)
 	if (!cmpPosition || !cmpPosition.IsInWorld() || Engine.QueryInterface(ent, IID_Identity)?.HasClass("Mechanical"))
 		return;
 	const p = cmpPosition.GetPosition2D();
+	dist = this.FreeDistance(p.x, p.y, dir.x, dir.y, dist);
 	cmpPosition.JumpTo(Math.max(4, Math.min(this.mapSize - 4, p.x + dir.x * dist)), Math.max(4, Math.min(this.mapSize - 4, p.y + dir.y * dist)));
 };
 
@@ -891,7 +908,8 @@ FpsMission.prototype.Ability = function(yaw)
 		this.charging = true;
 		this.chargeHit = new Set();
 		const pos = this.AvatarPos();
-		const tx = pos.x + Math.sin(this.yaw) * 30, tz = pos.z + Math.cos(this.yaw) * 30;
+		const free = this.FreeDistance(pos.x, pos.z, Math.sin(this.yaw), Math.cos(this.yaw), 30);
+		const tx = pos.x + Math.sin(this.yaw) * free, tz = pos.z + Math.cos(this.yaw) * free;
 		Engine.QueryInterface(this.avatar, IID_UnitMotion)?.SetSpeedMultiplier(3);
 		Engine.QueryInterface(this.avatar, IID_UnitAI)?.Walk(tx, tz, false);
 		this.Message(this.AbilityTitle(), "ability");
@@ -1053,7 +1071,7 @@ FpsMission.prototype.Respawn = function()
 	if (ally)
 	{
 		const p = Engine.QueryInterface(ally, IID_Position).GetPosition2D();
-		x = p.x - 6;
+		x = p.x;
 		z = p.y;
 	}
 	this.SpawnAvatar(x, z, this.yaw || 0, true);
@@ -1094,14 +1112,8 @@ FpsMission.prototype.UpdateAvatar = function(now)
 	// Movimento contínuo: renova o destino enquanto a tecla está apertada.
 	if ((this.move.dx || this.move.dz) && !this.charging && !this.dashing)
 	{
-		const pos = this.AvatarPos();
-		const tx = Math.max(4, Math.min(this.mapSize - 4, pos.x + this.move.dx * 20));
-		const tz = Math.max(4, Math.min(this.mapSize - 4, pos.z + this.move.dz * 20));
 		if (!this.nextWalk || now >= this.nextWalk)
-		{
-			Engine.QueryInterface(this.avatar, IID_UnitAI)?.Walk(tx, tz, false);
-			this.nextWalk = now + 600;
-		}
+			this.Step(this.AvatarPos());
 	}
 	this.UpdateReload(now);
 	this.UpdateCharge(now);
@@ -1205,7 +1217,8 @@ FpsMission.prototype.UpdateSquad = function(now)
 	if (!pos)
 		return;
 	const n = Math.min(missing, 2);
-	const x = pos.x - Math.sin(this.yaw) * 14, z = pos.z - Math.cos(this.yaw) * 14;
+	const back = this.FreeDistance(pos.x, pos.z, -Math.sin(this.yaw), -Math.cos(this.yaw), 14);
+	const x = pos.x - Math.sin(this.yaw) * back, z = pos.z - Math.cos(this.yaw) * back;
 	this.DropPodFx(x, z);
 	for (let k = 0; k < n; ++k)
 	{
