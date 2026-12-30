@@ -1553,7 +1553,9 @@
 			"Horrores Rosados",
 			"Obliteradores",
 			"Autômatos Sekhetar",
-			"Exterminadores Scarab Occult"
+			"Exterminadores Scarab Occult",
+			"Tzaangors",
+			"Screamers de Tzeentch"
 		],
 		"parent": "chaos",
 		"chapter": "Thousand Sons",
@@ -1574,7 +1576,7 @@
 			},
 			{
 				"name": "Rubric Marines",
-				"icon": "units/chaos/ts_rubric_t.png",
+				"icon": "units/chaos/ts_rubric2_t.png",
 				"kind": "Esquadrão"
 			},
 			{
@@ -1600,6 +1602,16 @@
 			{
 				"name": "Exterminadores Scarab Occult",
 				"icon": "units/chaos/ts_scarab_occult_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Tzaangors",
+				"icon": "units/chaos/ts_tzaangor_t.png",
+				"kind": "Esquadrão"
+			},
+			{
+				"name": "Screamers de Tzeentch",
+				"icon": "units/chaos/ts_screamer.png",
 				"kind": "Esquadrão"
 			},
 			{

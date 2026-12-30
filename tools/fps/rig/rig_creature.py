@@ -2394,6 +2394,8 @@ for _k, _tris in (("ig_baneblade", 12000), ("ork_stompa", 12000), ("nc_doomsday_
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import creatures_tyranid  # noqa: E402
 creatures_tyranid.register(globals())
+import creatures_tzeentch  # noqa: E402
+creatures_tzeentch.register(globals())
 
 
 def main():

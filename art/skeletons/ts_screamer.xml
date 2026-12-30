@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (ts_screamer). -->
+<skeletons>
+  <standard_skeleton title="ts_screamer" id="ts_screamer">
+    <bone name="ts_screamer_root">
+      <bone name="ts_screamer_body">
+        <bone name="ts_screamer_tail1">
+          <bone name="ts_screamer_tail2">
+            <bone name="ts_screamer_tail3">
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ts_screamer_wing_R">
+          <bone name="ts_screamer_tip_R">
+          </bone>
+        </bone>
+        <bone name="ts_screamer_wing_L">
+          <bone name="ts_screamer_tip_L">
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="ts_screamer" target="ts_screamer">
+    <identifier>
+      <root>ts_screamer_root</root>
+    </identifier>
+    <bone name="ts_screamer_root">
+      <target>ts_screamer_root</target>
+      <bone name="ts_screamer_body">
+        <target>ts_screamer_body</target>
+        <bone name="ts_screamer_tail1">
+          <target>ts_screamer_tail1</target>
+          <bone name="ts_screamer_tail2">
+            <target>ts_screamer_tail2</target>
+            <bone name="ts_screamer_tail3">
+              <target>ts_screamer_tail3</target>
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ts_screamer_wing_R">
+          <target>ts_screamer_wing_R</target>
+          <bone name="ts_screamer_tip_R">
+            <target>ts_screamer_tip_R</target>
+          </bone>
+        </bone>
+        <bone name="ts_screamer_wing_L">
+          <target>ts_screamer_wing_L</target>
+          <bone name="ts_screamer_tip_L">
+            <target>ts_screamer_tip_L</target>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

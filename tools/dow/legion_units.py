@@ -16,7 +16,9 @@ tools/fps/rig/rig_creature.py, retratos por tools/models/render_icons.py):
                      Cultistas Malditos, Comunhão Negra (cura) e Gal Vorbak.
   Thousand Sons      Rubric Marines, Feiticeiro Exaltado, Mestre Infernal no
                      lugar do Senhor, autômatos Sekhetar, Scarab Occult e a
-                     Mutalith Vortex Beast.
+                     Mutalith Vortex Beast. Em 2026-12-30: Rubric novo,
+                     Tzaangors (lâminas de tools/models/tzaangor_blade.py) e
+                     Screamers (tools/fps/rig/creatures_tzeentch.py).
 
 Saem as esquadras dos deuses rivais (RIVALS): Berserkers de Khorne da Death
 Guard, dos Thousand Sons e dos Emperor's Children, Horrores de Tzeentch da Death
@@ -147,14 +149,17 @@ ACTOR_TEXT = {
 		"commune": _biped("wb_dark_commune_t", "psyker", [("tripo_chaos_staff", "weapon_R")], "Comunhão Negra: discípulos com o cajado profano"),
 	},
 	"thousand_sons": {
-		"rubric": _biped("ts_rubric_t", "assault_rifle", BOLTER, "Rubric Marine: bolter inferno", True),
-		"rubric_launcher": _biped("ts_rubric_t", "assault_rifle", LAUNCHER, "Rubric Marine com lança-mísseis", True),
+		"rubric": _biped("ts_rubric2_t", "assault_rifle", BOLTER, "Rubric Marine: bolter inferno", True),
+		"rubric_launcher": _biped("ts_rubric2_t", "assault_rifle", LAUNCHER, "Rubric Marine com lança-mísseis", True),
 		"exalted_sorcerer": _biped("ts_exalted_sorcerer_t", "psyker", [("tripo_chaos_sorcerer_staff", "weapon_R")],
 			"Feiticeiro Exaltado: cajado de força"),
 		"infernal_master": _biped("ts_infernal_master_t", "psyker", [("tripo_chaos_staff", "weapon_R")], "Mestre Infernal: cajado"),
 		"sekhetar": _biped("ts_sekhetar_t", "assault_rifle", BOLTER, "Autômato Sekhetar: bolter inferno", True),
 		"scarab_occult": _biped("ts_scarab_occult_t", "assault_rifle", BOLTER, "Exterminador Scarab Occult: bolter combinado inferno", True),
 		"mutalith": _creature("ts_mutalith", "Mutalith Vortex Beast", walk_speed=8, run_speed=11, shoot="shoot"),
+		"tzaangor": _biped("ts_tzaangor_t", "blade_1h", [("tzaangor_blade", "weapon_R"), ("tzaangor_blade", "weapon_L")],
+			"Tzaangor: homem-fera de Tzeentch com duas lâminas rituais"),
+		"screamer": _creature("ts_screamer", "Screamer de Tzeentch", walk_speed=9, run_speed=12, death_fx=None),
 	},
 	"emperors_children": {
 		"tormentor": _biped("ec_legionary_t", "assault_rifle", BOLTER, "Legionário dos Emperor's Children: bolter", True),
@@ -269,8 +274,8 @@ def _word_bearers(f):
 def _thousand_sons(f):
 	U, M, R, S = H.U, H.M, H.R, H.S
 	u = f["units"]
-	u["chaos_marine"].update(model=actor("thousand_sons", "rubric"), portrait=portrait("ts_rubric_t"))
-	u["havoc"].update(name="Rubric Marine (lança-mísseis)", model=actor("thousand_sons", "rubric_launcher"), portrait=portrait("ts_rubric_t"))
+	u["chaos_marine"].update(model=actor("thousand_sons", "rubric"), portrait=portrait("ts_rubric2_t"))
+	u["havoc"].update(name="Rubric Marine (lança-mísseis)", model=actor("thousand_sons", "rubric_launcher"), portrait=portrait("ts_rubric2_t"))
 	u["sorcerer"].update(name="Feiticeiro Exaltado", model=actor("thousand_sons", "exalted_sorcerer"), portrait=portrait("ts_exalted_sorcerer_t"),
 		desc="Herói: feiticeiro de Prospero à frente dos Rubric. Raios da disformidade de longe, cajado de força de perto.")
 	u["lord"].update(name="Mestre Infernal", model=actor("thousand_sons", "infernal_master"), portrait=portrait("ts_infernal_master_t"),
@@ -291,6 +296,16 @@ def _thousand_sons(f):
 	f["squads"]["squad_scarab_occult"] = S("Exterminadores Scarab Occult", "Rubric em armadura dreadnought: bolters combinados inferno e khopesh.",
 		[("scarab_occult", 5)], 3, (600, 300), (180, 85), tier=3, profile="defense", time=40)
 	f["vehicles"]["mutalith"] = H.V("mutalith", (420, 320), tier=3, pop=6)
+	u["tzaangor"] = U("Tzaangor", actor("thousand_sons", "tzaangor"), portrait("ts_tzaangor_t"), 260, H.A_LIGHT, 12.0, None,
+		M("Lâminas rituais", 800, Hack=26, Pierce=6),
+		desc="Homem-fera de Tzeentch, de bico e chifres: corre para o corpo a corpo com duas lâminas rituais.")
+	u["screamer"] = U("Screamer de Tzeentch", actor("thousand_sons", "screamer"), portrait("ts_screamer"), 420, H.A_LIGHT, 16.0, None,
+		M("Mandíbulas e chifres", 1000, rng=5.5, vs=("Vehicle Structure", 2.0), Hack=30, Crush=22), regen=1, jet=H.J("wings", "rifle", (3.6, 0.2, 2.2)),
+		desc="Arraia demoníaca: voa sobre o campo e mergulha com os chifres, que rasgam blindagens.")
+	f["squads"]["squad_tzaangors"] = S("Tzaangors", "Homens-fera de Tzeentch: assalto corpo a corpo com lâminas rituais. Cresce até dez.",
+		[("tzaangor", 10)], 5, (250, 50), (32, 8), tier=1)
+	f["squads"]["squad_screamers"] = S("Screamers de Tzeentch", "Arraias demoníacas voadoras: ataque rápido contra veículos e retaguarda. Cresce até cinco.",
+		[("screamer", 5)], 3, (340, 130), (95, 35), tier=2, spacing=9.0)
 
 
 def _emperors_children(f):
@@ -326,9 +341,9 @@ def _emperors_children(f):
 APPLY = dict(death_guard=_death_guard, world_eaters=_world_eaters, word_bearers=_word_bearers, thousand_sons=_thousand_sons,
 	emperors_children=_emperors_children)
 # Bestas e máquinas novas: anel de seleção do tamanho do modelo (gen_dow.BIG_FOOTPRINT).
-FOOTPRINT = {"seeker": (3.5, 7.0, 6.8), "invocatus": (5.0, 9.0, 9.0), "mutalith": (7.0, 9.0, 7.8), "plagueburst_crawler": (9.0, 11.0, 8.6), "bloat_drone": (6.0, 5.0, 9.0)}
+FOOTPRINT = {"screamer": (6.0, 8.0, 5.5), "seeker": (3.5, 7.0, 6.8), "invocatus": (5.0, 9.0, 9.0), "mutalith": (7.0, 9.0, 7.8), "plagueburst_crawler": (9.0, 11.0, 8.6), "bloat_drone": (6.0, 5.0, 9.0)}
 # Vozes próprias (tools/audio/gen_voices.py) por cima das da Legião Negra.
-VOICES = {"emperors_children": {"daemonette": "daemon", "seeker": "daemon"}}
+VOICES = {"emperors_children": {"daemonette": "daemon", "seeker": "daemon"}, "thousand_sons": {"tzaangor": "daemon", "screamer": "daemon"}}
 # Orgânicas (sem conserto de veículo): gen_dow.CREATURES.
 ORGANIC = {"mutalith"}
 

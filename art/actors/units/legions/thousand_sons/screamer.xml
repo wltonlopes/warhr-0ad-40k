@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screamer de Tzeentch (tools/dow/legion_units.py; malha de tools/fps/rig/rig_creature.py ts_screamer). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>skeletal/chaos/ts_screamer.dae</mesh>
+			<textures>
+				<texture file="skeletal/chaos/ts_screamer.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle">
+			<animations>
+				<animation file="creature/ts_screamer/idle.dae" name="Idle" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="Walk">
+			<animations>
+				<animation file="creature/ts_screamer/walk.dae" name="Walk" speed="9"/>
+			</animations>
+		</variant>
+		<variant name="Run">
+			<animations>
+				<animation file="creature/ts_screamer/walk.dae" name="Run" speed="12"/>
+			</animations>
+		</variant>
+		<variant name="attack_melee">
+			<animations>
+				<animation event="0.5" file="creature/ts_screamer/attack.dae" name="attack_melee" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="death">
+			<animations>
+				<animation file="creature/ts_screamer/death.dae" name="Death" speed="100"/>
+			</animations>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

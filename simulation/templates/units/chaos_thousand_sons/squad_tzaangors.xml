@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Esquadrão: Tzaangors -->
+<Entity parent="dow_squad|units/chaos_thousand_sons/tzaangor">
+  <Cost>
+    <Population>11</Population>
+    <BuildTime>25</BuildTime>
+    <Resources replace="">
+      <requisition>250</requisition>
+      <energy>50</energy>
+    </Resources>
+  </Cost>
+  <BattalionLeader>
+    <Role>assault</Role>
+    <Columns>3</Columns>
+    <Spacing>3.5</Spacing>
+    <MemberTemplates>units/chaos_thousand_sons/member_tzaangor:9</MemberTemplates>
+    <InitialMembers>4</InitialMembers>
+    <ReinforceAnywhere/>
+  </BattalionLeader>
+  <Trainer>
+    <Entities datatype="tokens" replace="">units/chaos_thousand_sons/member_tzaangor</Entities>
+  </Trainer>
+  <Identity>
+    <GenericName>Tzaangors</GenericName>
+    <SpecificName>Thousand Sons</SpecificName>
+    <Tooltip>Homens-fera de Tzeentch: assalto corpo a corpo com lâminas rituais. Cresce até dez. Começa com 5, cresce até 10: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/chaos/ts_tzaangor_t.png</Icon>
+    <SelectionGroupName/>
+    <Requirements disable=""/>
+  </Identity>
+  <BattalionTactics>
+    <Upgrades datatype="tokens">cs_champion cs_bolters cs_chain_axes cs_icon</Upgrades>
+  </BattalionTactics>
+</Entity>

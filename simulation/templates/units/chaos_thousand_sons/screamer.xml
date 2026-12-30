@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Screamer de Tzeentch: Arraia demoníaca: voa sobre o campo e mergulha com os chifres, que rasgam blindagens. -->
+<Entity parent="template_unit_champion_infantry_swordsman">
+  <Attack replace="">
+    <Melee>
+      <AttackName>Mandíbulas e chifres</AttackName>
+      <Damage>
+        <Hack>30</Hack>
+        <Crush>22</Crush>
+      </Damage>
+      <MaxRange>5.5</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>2.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+    </Melee>
+    <Capture>
+      <AttackName>Capturar</AttackName>
+      <Capture>2.5</Capture>
+      <MaxRange>6</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Unit Structure+!StrategicPoint</RestrictedClasses>
+    </Capture>
+  </Attack>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>420</Max>
+    <RegenRate>1</RegenRate>
+  </Health>
+  <Identity>
+    <Civ>chaos_thousand_sons</Civ>
+    <GenericName>Screamer de Tzeentch</GenericName>
+    <SpecificName>Thousand Sons</SpecificName>
+    <Tooltip>Arraia demoníaca: voa sobre o campo e mergulha com os chifres, que rasgam blindagens.</Tooltip>
+    <Icon>units/chaos/ts_screamer.png</Icon>
+    <Requirements disable=""/>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>3</Hack>
+        <Pierce>4</Pierce>
+        <Crush>2</Crush>
+        <Fire>2</Fire>
+        <Poison>0</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/daemon/select.xml</select>
+      <order_walk>voice/w40k/daemon/walk.xml</order_walk>
+      <order_garrison>voice/w40k/daemon/walk.xml</order_garrison>
+      <order_attack>voice/w40k/daemon/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/daemon/attack.xml</order_attack_move>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>16.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>80</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="6.0" depth="8.0"/>
+    <Height>5.5</Height>
+  </Footprint>
+  <JetPack>
+    <FlightHeight>4.5</FlightHeight>
+    <ClimbRate>5</ClimbRate>
+    <Fuel>60</Fuel>
+    <Refuel>3</Refuel>
+    <MinTakeOff>0.25</MinTakeOff>
+    <SpeedMultiplier>1.3</SpeedMultiplier>
+    <VisionMultiplier>1.3</VisionMultiplier>
+    <ArmourPenalty>2</ArmourPenalty>
+    <BlockMultiplier>0.5</BlockMultiplier>
+    <LandDelay>1500</LandDelay>
+  </JetPack>
+  <Veterancy/>
+  <VisualActor>
+    <Actor>units/dow_jet/chaos_thousand_sons_screamer.xml</Actor>
+  </VisualActor>
+</Entity>

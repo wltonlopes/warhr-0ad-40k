@@ -1663,6 +1663,22 @@
 		"tris": 9885,
 		"tris_original": 50000
 	},
+	"ts_rubric2_t": {
+		"max": [
+			3.611,
+			1.112,
+			6.746
+		],
+		"mesh": "skeletal/chaos/ts_rubric2_t.dae",
+		"min": [
+			-3.611,
+			-1.032,
+			0.0
+		],
+		"texture": "skeletal/chaos/ts_rubric2_t.png",
+		"tris": 10000,
+		"tris_original": 50000
+	},
 	"ts_rubric_t": {
 		"max": [
 			3.896,
@@ -1710,6 +1726,22 @@
 		"texture": "skeletal/chaos/ts_sekhetar_t.png",
 		"tris": 4989,
 		"tris_original": 11580
+	},
+	"ts_tzaangor_t": {
+		"max": [
+			3.224,
+			0.908,
+			5.44
+		],
+		"mesh": "skeletal/chaos/ts_tzaangor_t.dae",
+		"min": [
+			-3.224,
+			-0.81,
+			0.0
+		],
+		"texture": "skeletal/chaos/ts_tzaangor_t.png",
+		"tris": 9000,
+		"tris_original": 50000
 	},
 	"wb_cultist_t": {
 		"max": [

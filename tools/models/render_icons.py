@@ -49,7 +49,9 @@ CREATURES = {"ork_squigoth": "orks", "chaos_defiler": "chaos", "imperial_sentine
 	# Super unidades de 2026-12-25
 	"sor_paragon": "sororitas", "tau_taunar": "tau", "nc_seraptek": "necron", "ty_hierophant": "tyranids", "am_ordinatus": "mechanicus",
 	# Mechanicus (2026-12-26)
-	"am_onager": "mechanicus", "am_dragoon": "mechanicus"}
+	"am_onager": "mechanicus", "am_dragoon": "mechanicus",
+	# Thousand Sons (2026-12-30)
+	"ts_screamer": "chaos"}
 for _k, _civ in CREATURES.items():
 	REPORT.setdefault(_k, {"mesh": "skeletal/%s/%s.dae" % (_civ, _k), "texture": "skeletal/%s/%s.png" % (_civ, _k), "whole": True})
 # Warp Beast dos Dark Eldar: o Bio-Dragão do mars_wars (modelo Tripo do

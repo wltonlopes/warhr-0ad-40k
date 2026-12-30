@@ -293,6 +293,17 @@ INFANTRY["ts_scarab_occult_t"] = _legion("ts_scarab_occult", 1.7, 0.88)
 INFANTRY["ts_exalted_sorcerer_t"] = _legion("ts_exalted_sorcerer", 1.55, 0.85, split_legs=0)
 INFANTRY["ts_infernal_master_t"] = _legion("ts_infernal_master", 1.55, 0.9, split_legs=0)
 INFANTRY["ts_sekhetar_t"] = _legion("ts_sekhetar", 1.35, 0.95)
+# Rubric Marine novo (2026-12-30): armadura que não entorta (armour_joints), a
+# mochila de esferas inteira no peito e a crista alta na cabeça; o tabardo
+# pende do quadril.
+INFANTRY["ts_rubric2_t"] = _legion("ts_rubric2", 1.5, 0.856, split_legs=0, skirt=0.2,
+	armour=dict(shoulder=(0.667, 0.655), elbow=(0.775, 0.635), wrist=(0.9, 0.632), pad=(0.605, 0.745), pad_low=0.585),
+	rigid=[((0.0, 0.5, 0.74), (1.0, 1.0, 1.0), "chest"), ((0.4, 0.0, 0.87), (0.615, 1.0, 1.0), "head"), ((0.4, 0.0, 0.715), (0.615, 0.62, 0.87), "head")])
+INFANTRY["ts_rubric2_t"]["tris"] = 10000
+# Tzaangor: o homem-fera de bico e chifres; cabeça e chifres inteiros.
+INFANTRY["ts_tzaangor_t"] = _legion("ts_tzaangor", 1.3, 0.92, split_legs=0, skirt=0.15, widen=False,
+	rigid=[((0.36, 0.0, 0.83), (0.64, 1.0, 1.0), "head")])
+INFANTRY["ts_tzaangor_t"]["tris"] = 9000
 # Emperor's Children: Noise Marine (elmo de chifres-alto-falantes), Tormentor,
 # Infractor e Flawless Blade (crista e tabardo).
 INFANTRY["ec_noise_marine_t"] = _legion("ec_noise_marine", 1.55, 0.92)

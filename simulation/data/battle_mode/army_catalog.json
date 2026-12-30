@@ -1185,6 +1185,18 @@
 				"Max": 8
 			},
 			{
+				"Template": "units/chaos_thousand_sons/squad_tzaangors",
+				"Category": "infantry",
+				"Cost": 143,
+				"Max": 8
+			},
+			{
+				"Template": "units/chaos_thousand_sons/squad_screamers",
+				"Category": "infantry",
+				"Cost": 173,
+				"Max": 8
+			},
+			{
 				"Template": "units/chaos_thousand_sons/chaos_rhino",
 				"Category": "armor",
 				"Cost": 186,

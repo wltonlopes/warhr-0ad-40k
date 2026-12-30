@@ -53,7 +53,7 @@
     <Civ>chaos_thousand_sons</Civ>
     <GenericName>Rubric Marine</GenericName>
     <SpecificName>Thousand Sons</SpecificName>
-    <Icon>units/chaos/ts_rubric_t.png</Icon>
+    <Icon>units/chaos/ts_rubric2_t.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Resistance>

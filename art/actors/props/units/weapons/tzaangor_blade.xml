@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lâmina ritual dos Tzaangors: tools/models/tzaangor_blade.py. Lâmina para +Z, origem no punho. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/chaos/tzaangor_blade.dae</mesh>
+			<textures>
+				<texture file="props/chaos/tzaangor_blade.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

@@ -48,6 +48,8 @@
       units/chaos_thousand_sons/squad_obliterators
       units/chaos_thousand_sons/squad_sekhetar
       units/chaos_thousand_sons/squad_scarab_occult
+      units/chaos_thousand_sons/squad_tzaangors
+      units/chaos_thousand_sons/squad_screamers
       units/chaos_thousand_sons/hero_sorcerer
     </Entities>
   </Trainer>

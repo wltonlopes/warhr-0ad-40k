@@ -406,7 +406,7 @@ ELBOW_CLEAR = 0.07
 ELBOW_UP = 0.5
 ELBOW_NEED = None
 # Malhas de armadura rígida (tools/fps/rig/rig_infantry.py armour).
-ARMOUR_RIGID = ("ec_legionary_t", "ec_noise_marine2_t", "sm_blood_angel_t", "sm_dark_angel_t",
+ARMOUR_RIGID = ("ts_rubric2_t", "ec_legionary_t", "ec_noise_marine2_t", "sm_blood_angel_t", "sm_dark_angel_t",
 	"tau_stealth_t", "tau_shasui_t")
 CURRENT_MESH = None
 ELBOWS = {}
