@@ -25,7 +25,7 @@ DowStrategicPoints.prototype.OnInitGame = function()
 	}
 	catch (e)
 	{
-		error("Pontos estratégicos: " + e);
+		error("Pontos estrat\u00e9gicos: " + e);
 	}
 };
 

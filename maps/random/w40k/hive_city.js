@@ -154,7 +154,7 @@ export function* generateMap(mapSettings)
 		}
 
 	// --- pátio ferroviário: composições nos trilhos -------------------------------------
-	g_Map.log("Pátio");
+	g_Map.log("P\u00e1tio");
 	for (const y of P.rails.y)
 	{
 		let x = P.rails.from * S + randFloat(2, 8);
@@ -179,7 +179,7 @@ export function* generateMap(mapSettings)
 	yield 55;
 
 	// --- fachadas: prédios virados para as ruas ---------------------------------------------
-	g_Map.log("Quarteirões");
+	g_Map.log("Quarteir\u00f5es");
 	const styleAt = (pos) =>
 	{
 		const y = 1 - pos.y / S;

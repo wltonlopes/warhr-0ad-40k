@@ -23,7 +23,7 @@ if (typeof TriggerCallback != "undefined" && !Trigger.prototype.LegacyTriggerAct
 		const action = this[args.action];
 		if (!action)
 		{
-			warn(`Trigger: ação antiga '${args.action}' não existe.`);
+			warn(`Trigger: a\u00e7\u00e3o antiga '${args.action}' n\u00e3o existe.`);
 			return;
 		}
 		if (args.timer)

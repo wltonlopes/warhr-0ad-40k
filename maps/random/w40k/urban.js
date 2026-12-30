@@ -245,7 +245,7 @@ export function* generateUrban(mapSettings, id)
 	yield 50;
 
 	// --- quarteirões: prédios ------------------------------------------------------------------
-	g_Map.log("Quarteirões");
+	g_Map.log("Quarteir\u00f5es");
 	/** O prédio esconderia uma rua logo ao norte? (a câmera olha para o norte) */
 	const hides = (x0, x1, zTop, height, base) => {
 		const reach = Math.floor((height * 1.3 - 12) / TILE);

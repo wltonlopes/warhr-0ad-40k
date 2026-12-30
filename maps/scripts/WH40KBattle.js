@@ -116,9 +116,9 @@ Trigger.prototype.WH40KDemoSettings = function()
 	const generals = { "orks": "hero_warboss", "eldar": "hero_farseer", "tau": "hero_commander", "marines": "hero_captain",
 		"imperial": "hero_commissar", "chaos": "hero_lord", "necron": "hero_lord", "dark_eldar": "hero_archon" };
 	const support = [
-		{ "type": "drop_pod", "name": "Cápsula de Desembarque", "kills": 6 },
-		{ "type": "strategic_bomber", "name": "Bombardeio Aéreo", "kills": 10 },
-		{ "type": "orbital_laser", "name": "Lança Orbital", "kills": 16 }
+		{ "type": "drop_pod", "name": "C\u00e1psula de Desembarque", "kills": 6 },
+		{ "type": "strategic_bomber", "name": "Bombardeio A\u00e9reo", "kills": 10 },
+		{ "type": "orbital_laser", "name": "Lan\u00e7a Orbital", "kills": 16 }
 	];
 	const cmpTemplateManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager);
 	const settings = { "armies": {}, "generals": {}, "support": {}, "supportReady": {}, "pod": {} };
@@ -215,7 +215,7 @@ Trigger.prototype.WH40KSetup = function()
 
 	this.DoRepeatedly(WH40K_DIRECTOR_INTERVAL, "WH40KDirector", {});
 	this.DoRepeatedly(WH40K_CHECK_INTERVAL, "WH40KCheck", {});
-	this.WH40KNotify("A batalha começou! Os batalhões cumprem as ordens do desdobramento. Selecione um batalhão para mudar a ordem; baixas inimigas enchem as barras de apoio.");
+	this.WH40KNotify("A batalha come\u00e7ou! Os batalh\u00f5es cumprem as ordens do desdobramento. Selecione um batalh\u00e3o para mudar a ordem; baixas inimigas enchem as barras de apoio.");
 };
 
 Trigger.prototype.WH40KSpawnUnit = function(p, template, x, z, angle)
@@ -223,7 +223,7 @@ Trigger.prototype.WH40KSpawnUnit = function(p, template, x, z, angle)
 	const ent = Engine.AddEntity(template);
 	if (ent == INVALID_ENTITY)
 	{
-		warn("40k Wars: não foi possível criar '" + template + "'.");
+		warn("40k Wars: n\u00e3o foi poss\u00edvel criar '" + template + "'.");
 		return ent;
 	}
 	const cmpPosition = Engine.QueryInterface(ent, IID_Position);
@@ -454,7 +454,7 @@ Trigger.prototype.WH40KUseSupport = function(p, key, x, z)
 	power.progress = 0;
 	++power.uses;
 	this.WH40KNotify(power.name + " a caminho!", [p]);
-	this.WH40KNotify("Atenção: apoio inimigo detectado — " + power.name + "!", [3 - p]);
+	this.WH40KNotify("Aten\u00e7\u00e3o: apoio inimigo detectado \u2014 " + power.name + "!", [3 - p]);
 	switch (power.type)
 	{
 	case "drop_pod":
@@ -563,7 +563,7 @@ Trigger.prototype.WH40KDropPod = function(data)
 		"id": id, "player": data.p, "leader": ents[0], "ents": ents, "strength": 1, "order": "advance",
 		"anchor": { "x": data.x, "z": data.z }, "manual": false, "flankDone": true, "startAlive": ents.length,
 		"escaped": 0, "support": true,
-		"info": { "name": "Reforço", "unitName": data.name, "portrait": "", "quotes": [] }
+		"info": { "name": "Refor\u00e7o", "unitName": data.name, "portrait": "", "quotes": [] }
 	};
 	for (const ent of ents)
 		w.entToBat[ent] = id;
@@ -851,7 +851,7 @@ Trigger.prototype.WH40KRetreatAll = function(p, reason)
 			w.bats[id].manual = false;
 		}
 	if (reason == "rout")
-		this.WH40KNotify(p == 1 ? "Seu exército está debandando! Os sobreviventes fogem para a borda sul." : "O inimigo debanda! Persiga-os antes que fujam pela borda norte.");
+		this.WH40KNotify(p == 1 ? "Seu ex\u00e9rcito est\u00e1 debandando! Os sobreviventes fogem para a borda sul." : "O inimigo debanda! Persiga-os antes que fujam pela borda norte.");
 };
 
 Trigger.prototype.WH40KCheck = function()
@@ -902,7 +902,7 @@ Trigger.prototype.WH40KCheck = function()
 	{
 		const kept = p => this.WH40KMen(p) / Math.max(1, w.initialMen[p]);
 		const winner = kept(1) > kept(2) ? 1 : 2;
-		this.WH40KNotify("Impasse: as linhas param. " + (winner == 1 ? "Seu exército ficou com o campo." : "O inimigo ficou com o campo."));
+		this.WH40KNotify("Impasse: as linhas param. " + (winner == 1 ? "Seu ex\u00e9rcito ficou com o campo." : "O inimigo ficou com o campo."));
 		this.WH40KFinish(winner);
 	}
 };
@@ -950,7 +950,7 @@ Trigger.prototype.WH40KFinish = function(winner)
 	w.result = this.WH40KResult(winner);
 	w.finished = true;
 	const loser = 3 - winner;
-	this.WH40KNotify(winner == 1 ? "VITÓRIA! O campo é seu." : "DERROTA. O inimigo domina o campo.");
+	this.WH40KNotify(winner == 1 ? "VIT\u00d3RIA! O campo \u00e9 seu." : "DERROTA. O inimigo domina o campo.");
 	QueryPlayerIDInterface(loser)?.Defeat(markForTranslation("%(player)s perdeu a batalha."));
 	const cmpWinner = QueryPlayerIDInterface(winner);
 	if (cmpWinner && cmpWinner.GetState() == "active")

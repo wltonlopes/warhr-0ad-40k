@@ -229,7 +229,7 @@ export function* generateWorld(mapSettings, theme)
 	yield 75;
 
 	// --- decoração: destroços, ruínas, monumentos, rochas ---------------------------
-	g_Map.log("Decoração");
+	g_Map.log("Decora\u00e7\u00e3o");
 	const where = {
 		"any": [],
 		"crater": [stayClasses(clCrater, 0)],
