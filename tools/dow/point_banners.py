@@ -2,7 +2,8 @@
 
 Recorta os estandartes de banners.png (folha do usuário, 2026-12-30; fica fora
 do Git) e compõe, com o pano do estandarte dos Ultramarines, os das facções que
-a folha não tem (COMPOSED). Grava, por facção (<civ> de simulation/data/civs):
+a folha não tem (COMPOSED). As placas com os nomes das facções saem: fica só o
+pano, a cor e o símbolo (unlabel). Grava, por facção (<civ> de simulation/data/civs):
   art/textures/skins/props/dow/banners/<civ>.png    (pano, alfa recorta a barra rasgada)
   art/actors/props/special/dow/banners/<civ>.xml    (malhas de tools/models/point_banner.py)
   simulation/templates/special/dow/banners/<civ>.xml
@@ -16,12 +17,11 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter
 
 MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 SIZE = 512
 GAIN = 1.35  # no jogo o pano, de pé, recebe pouca luz
-FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 CREAM = np.array((214, 196, 164), float)
 # (x0, x1, y0, y1) de cada estandarte na folha de 1536 x 1024.
 BOX = {
@@ -34,16 +34,16 @@ BOX = {
 	"dark_eldar": (1042, 1289, 507, 760), "necron": (1292, 1531, 507, 760),
 	"tyranids": (13, 272, 761, 1024), "orks": (279, 538, 761, 1024),
 }
-# Placas refeitas: nomes grafados na folha como "Emperial Firsts", "Death Legion" e "Planeta Caótico de Vras".
-RELABEL = {"marines_imperial_fists": "IMPERIAL FISTS", "chaos_death_guard": "DEATH GUARD", "vraks": "VRAKS"}
-# Facções sem estandarte na folha: (placa, cor do pano, símbolo).
+# Fim da placa (linha, em SIZE): as de dois nomes são mais altas; padrão 90.
+BOTTOM = {civ: 101 for civ in ("badab", "chaos_word_bearers", "chaos_emperors_children", "chaos_world_eaters", "vraks", "orks", "tyranids")}
+# Facções sem estandarte na folha: (cor do pano, símbolo).
 COMPOSED = {
-	"imperial": ("ASTRA MILITARUM", (66, 74, 42), "winged_skull"),
-	"sororitas": ("ADEPTA SORORITAS", (96, 14, 20), "fleur"),
-	"mechanicus": ("MECHANICUS", (128, 34, 20), "cog"),
-	"marines_blood_angels": ("BLOOD ANGELS", (140, 16, 18), "winged_drop"),
-	"marines_dark_angels": ("DARK ANGELS", (16, 56, 34), "winged_sword"),
-	"marines_space_wolves": ("SPACE WOLVES", (86, 108, 128), "wolf"),
+	"imperial": ((66, 74, 42), "winged_skull"),
+	"sororitas": ((96, 14, 20), "fleur"),
+	"mechanicus": ((128, 34, 20), "cog"),
+	"marines_blood_angels": ((140, 16, 18), "winged_drop"),
+	"marines_dark_angels": ((16, 56, 34), "winged_sword"),
+	"marines_space_wolves": ((86, 108, 128), "wolf"),
 }
 
 
@@ -64,15 +64,20 @@ def crop(sheet, civ):
 	return im, mask
 
 
-def label(im, text, two_lines=False):
-	"""Placa do alto refeita: preto por dentro da moldura dourada e o nome por cima."""
-	d = ImageDraw.Draw(im)
-	x0, x1, y0, y1 = 50, SIZE - 50, 15 if two_lines else 20, 92 if two_lines else 76
-	d.rectangle((x0, y0, x1, y1), fill=(15, 14, 13))
-	size = 34
-	while d.textlength(text, ImageFont.truetype(FONT, size)) > x1 - x0 - 12:
-		size -= 1
-	d.text((SIZE / 2, (y0 + y1) / 2), text, font=ImageFont.truetype(FONT, size), fill=(232, 216, 180), anchor="mm")
+def unlabel(im, rng, bottom):
+	"""Sem a placa do alto (e o nome da facção): o pano do próprio estandarte sobe até a barra dourada."""
+	a = np.array(im).astype(float)
+	area = Image.new("L", (SIZE, SIZE), 0)
+	ImageDraw.Draw(area).rectangle((38, 18, SIZE - 39, bottom), fill=255)
+	area = np.array(area.filter(ImageFilter.GaussianBlur(1.5))).astype(float)[..., None] / 255
+	# cor do pano: a mediana logo abaixo da placa
+	color = np.median(a[108:140, 60:SIZE - 60].reshape(-1, 3), axis=0)
+	yy, xx = np.mgrid[0:SIZE, 0:SIZE]
+	noise = np.array(Image.fromarray((rng.random((SIZE // 2, SIZE // 2)) * 255).astype(np.uint8)).resize((SIZE, SIZE), Image.BICUBIC)).astype(float) / 255 - 0.5
+	folds = 1 + 0.10 * np.sin(xx / 23.0 + 0.8 * np.sin(yy / 90.0)) + 0.05 * np.sin(xx / 9.0)
+	shade = folds * (1 + 0.28 * noise) * (0.5 + 0.5 * np.clip((yy - 16) / 26, 0, 1))  # sombra da barra
+	a = a * (1 - area) + color * shade[..., None] * area
+	return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
 def bright(im, box=None):
@@ -188,7 +193,7 @@ def cloth(cells, color, rng):
 	return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)), mask
 
 
-def compose(cells, text, color, kind, rng):
+def compose(cells, color, kind, rng):
 	im, mask = cloth(cells, color, rng)
 	sym = np.array(symbol(kind, cells).filter(ImageFilter.GaussianBlur(0.8))).astype(float) / 255
 	grain = np.array(Image.fromarray((rng.random((SIZE // 3 + 1, SIZE // 3 + 1)) * 255).astype(np.uint8)).resize((SIZE, SIZE), Image.BICUBIC)).astype(float) / 255
@@ -197,7 +202,6 @@ def compose(cells, text, color, kind, rng):
 	a = np.array(im).astype(float)
 	a = a * (1 - worn[..., None]) + paint * worn[..., None]
 	im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
-	label(im, text)
 	return im, mask
 
 
@@ -234,13 +238,12 @@ def main():
 	sheet = Image.open(src).convert("RGB")
 	cells = {civ: crop(sheet, civ) for civ in BOX}
 	done = {civ: cell for civ, cell in cells.items() if civ != "blood_ravens"}
-	for i, (civ, (text, color, kind)) in enumerate(COMPOSED.items()):
-		done[civ] = compose(cells, text, color, kind, np.random.default_rng(i))
-	for civ, text in RELABEL.items():
-		label(done[civ][0], text, civ == "vraks")
+	for i, (civ, (color, kind)) in enumerate(COMPOSED.items()):
+		done[civ] = compose(cells, color, kind, np.random.default_rng(i))
 	for rel in ("art/textures/skins/props/dow/banners", "art/actors/props/special/dow/banners", "simulation/templates/special/dow/banners"):
 		os.makedirs(os.path.join(MOD, rel), exist_ok=True)
 	for civ, (im, mask) in sorted(done.items()):
+		im = unlabel(im, np.random.default_rng(7), BOTTOM.get(civ, 90))
 		im = Image.fromarray(np.clip(np.array(im).astype(float) * GAIN, 0, 255).astype(np.uint8)).convert("RGBA")
 		im.putalpha(mask)
 		im.save(os.path.join(MOD, "art/textures/skins/props/dow/banners", civ + ".png"))
