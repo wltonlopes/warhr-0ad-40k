@@ -117,7 +117,7 @@ SPORE_BURST = """  <DeathDamage>
   </DeathDamage>
   <Decay>
     <SinkProb>1.0</SinkProb>
-    <DelayTime>1.0</DelayTime>
+    <DelayTime>4.0</DelayTime>
     <SinkRate>50.0</SinkRate>
     <SinkAccel>50.0</SinkAccel>
   </Decay>

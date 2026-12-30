@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- warhr-0ad-40k: igual ao do 0 A.D., mais a variante que apaga o efeito no cadáver (simulation/components/ZZ_DeathFx.js). -->
+<actor version="1">
+  <group>
+    <variant frequency="1" name="Base">
+      <particles file="flame_med.xml"/>
+    </variant>
+    <variant frequency="0" name="death_fx_off"/>
+  </group>
+</actor>

@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <actor version="1">
   <group>
-    <variant name="Base">
+    <variant frequency="1" name="Base">
       <particles file="dragon_smolder.xml"/>
     </variant>
+    <variant frequency="0" name="death_fx_off"/>
   </group>
   <material>basic_trans.xml</material>
 </actor>

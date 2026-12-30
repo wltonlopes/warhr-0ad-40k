@@ -39,8 +39,7 @@
 				<animation file="creature/tyranid_spore_mine/death.dae" name="Death" speed="160"/>
 			</animations>
 			<props>
-				<prop actor="particle/explosion_dust_shockwaveA.xml" attachpoint="root"/>
-				<prop actor="particle/explosion_dustA.xml" attachpoint="root"/>
+				<prop actor="particle/spore_poison.xml" attachpoint="root"/>
 			</props>
 		</variant>
 	</group>
