@@ -1,18 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ponto estratégico (ponto de controle): modelo Tripo do usuário (point_control.zip; tools/models/tripo_structures.py) com uma luz pulsante. -->
+<!-- Ponto estratégico: anel e pedestal (modelo do usuário, sci_fi_vehicle.glb; tools/models/tripo_structures.py).
+     O estandarte da facção é outra entidade, que sobe do pedestal na captura (simulation/components/CaptureBanner.js). -->
 <actor version="1">
   <castshadow/>
   <group>
     <variant name="Base">
-      <mesh>props/dow/point_control.dae</mesh>
-      <props>
-        <prop actor="particle/mine_light.xml" attachpoint="root"/>
-      </props>
+      <mesh>props/dow/strategic_ring.dae</mesh>
       <textures>
-        <texture file="props/dow/point_control.png" name="baseTex"/>
-        <texture file="props/dow/point_control_norm.png" name="normTex"/>
-        <texture file="props/dow/point_control_spec.png" name="specTex"/>
-        <texture file="props/dow/ao/point_control.png" name="aoTex"/>
+        <texture file="props/dow/strategic_ring.png" name="baseTex"/>
+        <texture file="props/dow/strategic_ring_norm.png" name="normTex"/>
+        <texture file="props/dow/strategic_ring_spec.png" name="specTex"/>
+        <texture file="props/dow/ao/strategic_ring.png" name="aoTex"/>
       </textures>
     </variant>
   </group>

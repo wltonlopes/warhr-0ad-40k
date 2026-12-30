@@ -102,7 +102,8 @@ export function* generateMap(mapSettings)
 
 	// --- pontos estratégicos e marcos -----------------------------------------------
 	g_Map.log("Pontos");
-	const place = (t, pos, angle) => g_Map.placeEntityAnywhere(tpl(t), 0, pos, angle);
+	// o rmgen conta o ângulo a partir do leste; a planta, a partir do norte
+	const place = (t, pos, angle) => g_Map.placeEntityAnywhere(tpl(t), 0, pos, Math.PI / 2 - angle);
 	for (const [x, y] of P.points)
 	{
 		const pos = at(x, y);

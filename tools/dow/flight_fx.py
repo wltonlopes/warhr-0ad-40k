@@ -125,7 +125,9 @@ def flight_actor(civ, key, u):
 	if idle:
 		air = None
 		still, glide = idle.group(1), jet.get("glide")
-		moves = [(still, n, 100) for n in ("Idle", "Walk", "Run")]
+		# Walk e Run são multiplicados pela velocidade da unidade (uns 20 m/s no
+		# ar): 100 aqui tocava a pose parada 20 vezes mais rápido.
+		moves = [(still, n, s) for n, s in (("Idle", 100), ("Walk", 5), ("Run", 3))]
 		if glide:
 			moves[1:] = [(still.replace("idle.dae", "walk.dae"), n, s) for n, s in zip(("Walk", "Run"), glide)]
 		anims = "\t\t\t<animations>\n%s\t\t\t</animations>\n" % "".join(

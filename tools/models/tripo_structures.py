@@ -59,7 +59,8 @@ STRUCTURES = {
 	# Orks, lote 2: veículos e o ponto de controle (todas as facções).
 	"dl_wartrack": ("orks", 9.5, 0.1, "vehicle", "wartrak"),             # Wartrak (lagartas, lança-rokkits)
 	"dl_fighta_bomb": ("orks", 15.0, 0.0, "vehicle", "fighta_bommer"),   # Fighta-Bommer (aeronave e o bombardeiro do poder)
-	"dl_point_control": ("dow", 9.0, 0.4, "props", "point_control"),    # ponto estratégico neutro
+	"dl_point_control": ("dow", 9.0, 0.4, "props", "point_control"),    # ponto estratégico antigo (hoje só cenário)
+	"control_point2": ("dow", 13.0, 0.15, "props", "strategic_ring"),   # ponto estratégico: anel e pedestal do estandarte
 	"dl_looted_tank": ("orks", 11.0, 0.0, "vehicle", "looted_tank"),     # Tanque Saqueado
 	# Guarda Imperial (Astra Militarum).
 	"field_command": ("imperial", 36.0, 0.4),          # Comando de Campo (QG)
@@ -190,7 +191,7 @@ SHARED_TEX = {}
 
 # Teto de triângulos por facção (decimação): os prédios triverse.ai vêm com até
 # 17 mil, e o AO por raios do 2.80 (mesh_ao) cresce com o quadrado disso.
-TRIS_CAP = {"necron": 12000, "sororitas": 12000}
+TRIS_CAP = {"dow": 9000, "necron": 12000, "sororitas": 12000}
 # Especular por facção: a pedra clara e pouco saturada das Sororitas passava
 # por metal (brilho de bronze ao sol).
 SPEC_GAIN = {"sororitas": 0.25}

@@ -5,7 +5,6 @@
     <animation event="0.5" file="biped/rt/tau_gun_drone/citizen/build.dae" name="Build" speed="100" />
   </animations>
   <props>
-    <prop actor="props/units/tools/mallet.xml" attachpoint="weapon_R" />
     <prop attachpoint="shield" />
     <prop attachpoint="shield_arm" />
     <prop attachpoint="ammo" />

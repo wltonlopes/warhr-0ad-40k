@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Ponto estratégico: capturado pela infantaria (qualquer esquadrão), rende
      Requisição a quem o tem e pode ser promovido a Posto de Escuta da facção
-     (Upgrade). Não é estrutura para a conquista nem pode ser destruído.
+     (Upgrade). O estandarte de quem captura sobe do pedestal (CaptureBanner). Não é estrutura para a conquista nem pode ser destruído.
      simulation/helpers/ZZ_DowStrategicPoints.js espalha estes pontos nos mapas
      que não têm nenhum. -->
 <Entity parent="template_structure">
@@ -12,6 +12,11 @@
     <RegenRate>0</RegenRate>
     <GarrisonRegenRate>0</GarrisonRegenRate>
   </Capturable>
+  <CaptureBanner>
+    <Depth>12.8</Depth>
+    <Speed>4</Speed>
+    <Angle>3.1416</Angle>
+  </CaptureBanner>
   <Cost>
     <BuildTime>1</BuildTime>
     <Resources replace="">
@@ -33,7 +38,7 @@
     <VisibleClasses datatype="tokens" replace="">StrategicPoint</VisibleClasses>
     <Tooltip>Capture com a infantaria: rende 0,8 de Requisição por segundo. Promova a Posto de Escuta para render mais e se defender.</Tooltip>
     <Undeletable>true</Undeletable>
-    <Icon>structures/control_point.png</Icon>
+    <Icon>structures/strategic_point.png</Icon>
     <Requirements disable=""/>
   </Identity>
   <Obstruction>

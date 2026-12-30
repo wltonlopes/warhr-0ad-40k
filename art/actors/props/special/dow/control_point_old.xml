@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ponto de controle antigo, hoje só peça de cenário (gaia/w40k/scenery/control_point_old): modelo Tripo do usuário (point_control.zip; tools/models/tripo_structures.py) com uma luz pulsante. -->
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant name="Base">
+      <mesh>props/dow/point_control.dae</mesh>
+      <props>
+        <prop actor="particle/mine_light.xml" attachpoint="root"/>
+      </props>
+      <textures>
+        <texture file="props/dow/point_control.png" name="baseTex"/>
+        <texture file="props/dow/point_control_norm.png" name="normTex"/>
+        <texture file="props/dow/point_control_spec.png" name="specTex"/>
+        <texture file="props/dow/ao/point_control.png" name="aoTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>player_trans_ao_parallax_spec.xml</material>
+</actor>

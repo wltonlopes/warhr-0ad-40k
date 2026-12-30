@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/point_banners.py. -->
+<Entity parent="template_dow_banner">
+  <VisualActor>
+    <Actor>props/special/dow/banners/chaos_emperors_children.xml</Actor>
+  </VisualActor>
+</Entity>

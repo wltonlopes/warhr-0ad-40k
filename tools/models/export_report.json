@@ -4219,6 +4219,25 @@
 		"tris": 2847,
 		"tris_original": 2847
 	},
+	"strategic_ring": {
+		"ao": "props/dow/ao/strategic_ring.png",
+		"max": [
+			6.5,
+			6.496,
+			1.97
+		],
+		"mesh": "props/dow/strategic_ring.dae",
+		"min": [
+			-6.5,
+			-6.496,
+			-0.111
+		],
+		"norm": "props/dow/strategic_ring_norm.png",
+		"spec": "props/dow/strategic_ring_spec.png",
+		"texture": "props/dow/strategic_ring.png",
+		"tris": 9000,
+		"tris_original": 9000
+	},
 	"tau_arsenal": {
 		"max": [
 			8.0,

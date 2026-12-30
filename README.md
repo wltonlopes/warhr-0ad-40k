@@ -156,7 +156,11 @@ O menu sorteia três fundos: a batalha gótica, Armageddon e a vidente eldar.
   pesquisados no QG.
 - **Pontos estratégicos**: nos mapas sem pontos de controle, a partida
   espalha pontos neutros (dois perto de cada base e um anel no meio,
-  `simulation/components/DowStrategicPoints.js`). A infantaria captura; o
+  `simulation/components/DowStrategicPoints.js`). A infantaria captura, e o
+  estandarte da facção sobe do pedestal conforme a captura avança
+  (`CaptureBanner.js`; panos de `tools/dow/point_banners.py`, malhas de
+  `tools/models/point_banner.py`). O modelo antigo ficou como cenário:
+  `gaia/w40k/scenery/control_point_old`. O
   ponto rende Requisição e vira **posto de escuta** (Upgrade: mais
   Requisição, +5 de população, território e uma arma). Posto destruído
   devolve o ponto neutro.

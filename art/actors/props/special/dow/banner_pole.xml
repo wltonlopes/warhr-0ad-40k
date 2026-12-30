@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mastro do estandarte do ponto estratégico, com o pomo na cor do jogador: tools/models/point_banner.py. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant name="Base">
+			<mesh>props/dow/banner_pole.dae</mesh>
+			<textures>
+				<texture file="props/dow/banner_pole.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

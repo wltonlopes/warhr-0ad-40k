@@ -47,8 +47,8 @@
 		<variant frequency="0" name="flying">
 			<animations>
 				<animation file="creature/ty_gargoyle/idle.dae" name="Idle" speed="100"/>
-				<animation file="creature/ty_gargoyle/idle.dae" name="Walk" speed="100"/>
-				<animation file="creature/ty_gargoyle/idle.dae" name="Run" speed="100"/>
+				<animation file="creature/ty_gargoyle/idle.dae" name="Walk" speed="5"/>
+				<animation file="creature/ty_gargoyle/idle.dae" name="Run" speed="3"/>
 			</animations>
 				<props>
 					<prop actor="particle/dow_fx/jet_tyranids_gargoyle_wings.xml" attachpoint="root"/>

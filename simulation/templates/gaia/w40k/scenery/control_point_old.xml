@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ponto de controle antigo (até 2026-12-30 era o ponto estratégico): só cenário, não se captura.
+     Feito à mão; não sai de tools/dow/gen_scenery.py. -->
+<Entity parent="template_gaia">
+  <Footprint>
+    <Circle radius="4.5"/>
+    <Height>14.0</Height>
+  </Footprint>
+  <Identity>
+    <GenericName>Posto de controle abandonado</GenericName>
+    <Icon>gaia/geology_stone.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="110" g="104" b="96"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="6.0" depth="6.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>props/special/dow/control_point_old.xml</Actor>
+  </VisualActor>
+</Entity>

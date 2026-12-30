@@ -832,6 +832,11 @@ def moving_speed(speed, source, target):
 	return "%g" % max(0.1, round(float(speed) * stride_rate(source) / TARGET_RATES[target], 1))
 
 
+# Malha presa só ao quadril, sem mãos: o jogo não acha nela o ponto weapon_R,
+# e o martelo da construção dava erro ao carregar.
+HANDLESS = {"tau_gun_drone"}
+
+
 def convert_variant(mesh, bind, ratio, rel, done, written, bulk=False, chest=None, feet=None, height=None, abduct=0.0):
 	if rel in done:
 		return
@@ -872,6 +877,10 @@ def convert_variant(mesh, bind, ratio, rel, done, written, bulk=False, chest=Non
 		a.set("file", target)
 		if a.get("name", "").lower() in sa.MOVING and a.get("speed"):
 			a.set("speed", moving_speed(a.get("speed"), original, target))
+	if mesh in HANDLESS:
+		for props in root.iter("props"):
+			for p in [p for p in props if p.get("actor") and p.get("attachpoint") == "weapon_R"]:
+				props.remove(p)
 	out = os.path.join(MOD, "art", "variants", target_name(mesh, rel))
 	os.makedirs(os.path.dirname(out), exist_ok=True)
 	header = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- %s (%s, malha %s): não edite à mão. -->\n" % (HEADER, rel, mesh)

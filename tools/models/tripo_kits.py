@@ -50,7 +50,7 @@ KITS = {
 	"gothic_ruins": [
 		("hive_rubble", ("l", 11.0)),        # monte de entulho com janela gótica
 		("hive_sandbags", ("l", 9.0)),       # barricada de sacos de areia com placa imperial
-		("hive_gate", ("l", 34.0)),          # portal com arco e estátuas (atravessa a avenida)
+		("hive_gate", ("l", 34.0)),          # portal com arco e estátuas (atravessa a avenida); depois rode open_gate.py
 		("hive_wall", ("l", 18.0)),          # trecho de muralha com contrafortes
 		("hive_townhouse", ("h", 26.0)),     # sobrado gótico com estandarte
 		("hive_chapel_ruin", ("l", 30.0)),   # capela em ruínas
