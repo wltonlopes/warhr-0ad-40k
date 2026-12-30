@@ -124,8 +124,12 @@ def flight_actor(civ, key, u):
 	anims = ""
 	if idle:
 		air = None
+		still, glide = idle.group(1), jet.get("glide")
+		moves = [(still, n, 100) for n in ("Idle", "Walk", "Run")]
+		if glide:
+			moves[1:] = [(still.replace("idle.dae", "walk.dae"), n, s) for n, s in zip(("Walk", "Run"), glide)]
 		anims = "\t\t\t<animations>\n%s\t\t\t</animations>\n" % "".join(
-			'\t\t\t\t<animation file="%s" name="%s" speed="100"/>\n' % (idle.group(1), n) for n in ("Idle", "Walk", "Run"))
+			'\t\t\t\t<animation file="%s" name="%s" speed="%s"/>\n' % row for row in moves)
 	flying = ' file=%s' % air if air else ""
 	groups = ('\t<!-- Voo (JetPack.js: seleções "flying"/"ground" e "jet_takeoff"/"jet_landing"/"jet_steady"). -->\n'
 		'\t<group>\n\t\t<variant frequency="1" name="ground"/>\n'

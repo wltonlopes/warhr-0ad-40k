@@ -85,6 +85,10 @@ ABILITIES = {
 		icon("imperial", 28), "aura", 60, 15, radius=30, morale=60, modifiers=merge(mul(RRATE, value=0.8), mul(SPREAD, value=0.8))),
 	"for_the_emperor": A("For the Emperor!", "Nearby Guardsmen hold the line: +2 armour against all damage for 20 s.",
 		icon("imperial", 27), "aura", 90, 20, radius=30, morale=30, modifiers=armor(2)),
+	"excommunicate_traitoris": A("Excommunicate Traitoris", "The inquisitor condemns the heretic and the xenos: enemies nearby lose 3 armour against all damage and 40 morale for 15 s.",
+		icon("imperial", 29), "aura", 70, 15, radius=30, targets="enemies", morale=40, modifiers=armor(-3), ai_min=3),
+	"purge_the_unclean": A("Purge the Unclean", "Holy fire falls on the chosen point: fire damage and knockback in a 7 m radius.",
+		icon("imperial", 30), "blast", 40, radius=7, rng=50, damage={"Fire": 140}, knockback=4, effect=BOOM, ai_min=2),
 	# --- Space Marines
 	"rites_of_battle": A("Rites of Battle", "The captain directs the battle: allies nearby deal 20% more damage for 20 s.",
 		icon("marines", 15), "aura", 75, 20, radius=30, modifiers=dmg("both", 1.2)),
@@ -158,7 +162,8 @@ ABILITIES = {
 
 # Família -> {arquivo em units/<civ>/: poderes}.
 UNIT_ABILITIES = {
-	"imperial": {"hero_commissar": ["summary_execution", "for_the_emperor"]},
+	"imperial": {"hero_commissar": ["summary_execution", "for_the_emperor"],
+		"hero_inquisitor": ["excommunicate_traitoris", "purge_the_unclean"]},
 	"marines": {"hero_captain": ["rites_of_battle", "iron_halo"], "hero_chaplain": ["litany_of_hate", "crozius_smite"],
 		"hero_librarian": ["smite", "psychic_shield"]},
 	"orks": {"hero_warboss": ["waaagh", "ere_we_go"], "hero_mad_doc": ["dok_patch_up", "fightin_juice"]},

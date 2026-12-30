@@ -123,7 +123,7 @@ var g_AirSupportTypes = {
 		"icon": "special/drop_pod.png",
 		"name": markForTranslation("Orbital Drop Pod"),
 		"cursorTooltip": markForTranslation("Left-click to choose the landing point, right-click to cancel."),
-		"readyText": markForTranslation("A suborbital capsule lands anywhere on the map, damages everything around the impact and releases an infantry battalion (%(pop)s population)."),
+		"readyText": markForTranslation("A suborbital capsule lands at the chosen point, damages everything around the impact and releases an infantry battalion (%(pop)s population)."),
 		"activeText": markForTranslation("The drop pod is on its way.")
 	},
 	"sandstorm": {
@@ -170,6 +170,9 @@ var g_AirSupportTypes = {
 
 /** Máximo de opções de batalhão por poder de reforço (um botão cada). */
 var g_AirSupportMaxBattalionChoices = 4;
+
+/** Regra dos poderes que trazem tropas (AirSupportProvider.CheckTarget). */
+var g_AirSupportTroopsNote = "S\u00f3 pode ser usado em territ\u00f3rio j\u00e1 explorado.";
 
 /** Batalhão escolhido no último botão de reforço clicado. */
 var g_AirSupportBattalion;
@@ -261,7 +264,7 @@ for (const type in g_AirSupportTypes)
 					status = sprintf(translate(providers[0].tooltip || info.readyText), {
 						"pop": battalion ? battalion.popCost : providers[0].popCost,
 						"distance": providers[0].minDistanceFromEnemyStructures
-					});
+					}) + (battalion ? "\n" + g_AirSupportTroopsNote : "");
 				else if (providers.every(status => status.missionActive))
 					status = translate(info.activeText);
 				else

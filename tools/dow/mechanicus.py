@@ -105,7 +105,7 @@ STRUCTURES = dict(hq="mechanicus_dominus_forge_temple", barracks="mechanicus_ski
 	auxiliary="mechanicus_cult_mechanicus_sanctum", archive="mechanicus_archaeotech_archive")
 # Da Guarda não fica nenhuma unidade com modelo próprio dela.
 DROP_UNITS = ("sentinel", "ratling", "cadian", "cadian_gl", "krieg", "krieg_flamer", "krieg_rider", "ogryn", "kasrkin", "commissar",
-	"lord_general", "knight", "heavy_knight", "guardsman", "veteran", "heavy_weapon", "sniper", "priest")
+	"lord_general", "inquisitor", "knight", "heavy_knight", "guardsman", "veteran", "heavy_weapon", "sniper", "priest")
 
 
 # ------------------------------------------------------------ facção

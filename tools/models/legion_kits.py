@@ -187,10 +187,12 @@ KITS = {
 	# Thousand Sons (2026-12-30; vieram como alien_creature.glb,
 	# mythical_beast_humanoid.glb e space_marine.glb, nome já usado acima).
 	"ts_screamer.glb": ["ts_screamer"], "ts_tzaangor.glb": ["ts_tzaangor"], "ts_rubric2.glb": ["ts_rubric2"],
+	# Inquisitora da Guarda Imperial e a folha de armas dela (2026-12-30).
+	"inquisitor.glb": ["inquisitor"], "sci_fi_weapons_set.glb": ["sheet_inquisitor"],
 }
 
 # Textura maior que TEX (os prédios: o atlas 4096 do kit dividido por 4 ou 5 peças).
-TEX_OF = {"ts_screamer.glb": 2048, "ts_tzaangor.glb": 2048, "ts_rubric2.glb": 2048, "ty_gargoyle.glb": 2048, "tau_orca.glb": 2048, "tau_manta.glb": 2048, "ty_venom.glb": 2048, "ty_zoanthrope.glb": 2048, "ty_broodlord.glb": 2048, "ty_genestealer.glb": 2048,
+TEX_OF = {"inquisitor.glb": 2048, "ts_screamer.glb": 2048, "ts_tzaangor.glb": 2048, "ts_rubric2.glb": 2048, "ty_gargoyle.glb": 2048, "tau_orca.glb": 2048, "tau_manta.glb": 2048, "ty_venom.glb": 2048, "ty_zoanthrope.glb": 2048, "ty_broodlord.glb": 2048, "ty_genestealer.glb": 2048,
 	"becron_structures.glb": 2048, "necron_strutures01.glb": 2048, "seekers.glb": 2048,
 	# Sororitas: o atlas inteiro (4096), fonte do bake de tools/models/lowpoly_bake.py.
 	"church.glb": 4096, "gothic_cathedral.glb": 4096, "sci_fi_religious_buildings.glb": 4096,

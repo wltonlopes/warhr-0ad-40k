@@ -142,7 +142,17 @@ WEAPONS_SUPER = {
 	"drazhar_blade_r": ([3], "blade", 3.4, 0.12, "Lâmina de Drazhar (direita)"),
 	"drazhar_blade_l": ([2], "blade", 3.4, 0.12, "Lâmina de Drazhar (esquerda)"),
 }
+# Folha da Inquisitora (sci_fi_weapons_set.glb, 2026-12-30; grupos de
+# sheet_clusters.py nos eixos xz, folga 0). As armas vêm viradas uns 20 graus
+# em torno de Z ("straight": cada uma é endireitada pelo eixo mais longo). A
+# besta, a pistola de plasma e o cajado (grupos 1, 2 e 4) ficam fora de uso.
+WEAPONS_INQ = {
+	"inquisitor_power_sword": ([0], "blade", 2.9, 0.1, "Espada energizada da Inquisitora"),
+	"inquisitor_bolt_pistol": ([3], "gun", 1.75, 0.2, "Pistola bolter da Inquisitora"),
+}
 SHEETS = {
+	"inquisitor": dict(weapons=WEAPONS_INQ, clusters=os.path.join(os.path.dirname(CLUSTERS), "inquisitor_clusters.json"),
+		texture="inquisitor_weapons", zip="sci_fi_weapons_set.glb", straight=True),
 	"fantasy": dict(weapons=WEAPONS_FANTASY, clusters=os.path.join(os.path.dirname(CLUSTERS), "fantasy_clusters.json"),
 		texture="fantasy_weapons", zip="fantasy_weapons.glb"),
 	"super": dict(weapons=WEAPONS_SUPER, clusters=os.path.join(os.path.dirname(CLUSTERS), "super_clusters.json"),
@@ -185,7 +195,7 @@ SIZE.update({n: (0.62, 1.0) for n in ("sororitas_bolter", "sororitas_flamer", "s
 # gravadas foram corrigidas por tools/models/thicken_props.py.
 HUMAN_GUN_SCALE = 0.7
 THICKEN = {n: 1.5 for n in ("imperial_lasgun", "imperial_lasgun_cadian", "imperial_laspistol", "imperial_longlas",
-	"imperial_ripper_gun", "marines_bolter", "marines_bolt_pistol", "marines_storm_bolter", "mechanicus_arc_pistol",
+	"imperial_ripper_gun", "inquisitor_bolt_pistol", "marines_bolter", "marines_bolt_pistol", "marines_storm_bolter", "mechanicus_arc_pistol",
 	"mechanicus_galvanic_rifle", "mechanicus_plasma_caliver", "mechanicus_radium_pistol", "mechanicus_volkite_pistol",
 	"ratling_sniper_rifle", "sororitas_bolter", "sororitas_flamer", "sororitas_melta", "chaos_autogun", "chaos_bolter",
 	"chaos_missile_launcher")}
@@ -237,6 +247,16 @@ def piece(sheet, verts, name):
 	o = bpy.data.objects.new(name, me)
 	bpy.context.scene.collection.objects.link(o)
 	return o
+
+
+def straighten(o):
+	"""Gira a arma em torno de Z até o comprimento dela ficar no eixo X."""
+	co = [v.co for v in o.data.vertices]
+	mx, my = sum(c.x for c in co) / len(co), sum(c.y for c in co) / len(co)
+	sxx, syy = sum((c.x - mx) ** 2 for c in co), sum((c.y - my) ** 2 for c in co)
+	angle = 0.5 * math.atan2(2 * sum((c.x - mx) * (c.y - my) for c in co), sxx - syy)
+	o.data.transform(Matrix.Rotation(-angle, 4, "Z"))
+	log("   endireitada: %.1f graus" % math.degrees(angle))
 
 
 def place(o, kind, length, grip, zgrip=0.35, flip=False, thick=1.0, wide=1.0):
@@ -334,6 +354,8 @@ def main():
 			else:
 				verts |= set(clusters[g]["verts"])
 		o = piece(sheet, verts, name)
+		if cfg.get("straight"):
+			straighten(o)
 		k_len, k_thick = SIZE.get(name, (1.0, 1.0))
 		if name in THICKEN:
 			k_len *= HUMAN_GUN_SCALE

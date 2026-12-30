@@ -88,6 +88,15 @@ AirSupportHelper.prototype.IsInsideMap = function(point, margin)
 };
 
 /**
+ * Se o jogador já explorou o ponto (visível agora ou coberto pela névoa).
+ */
+AirSupportHelper.prototype.IsExplored = function(point, player)
+{
+	return Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager)
+		.GetLosVisibilityPosition(point.x, point.z, player) != "hidden";
+};
+
+/**
  * Se o ponto está em terra firme (acima do nível da água).
  */
 AirSupportHelper.prototype.IsOnLand = function(point)

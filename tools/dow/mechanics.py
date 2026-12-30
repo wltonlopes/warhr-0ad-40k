@@ -180,6 +180,7 @@ UNIT = {
 		"krieg_flamer": [FUEL_TANK],
 		"hero_commissar": [trainer(5)],
 		"hero_lord_general": [trainer(6), LORD_GENERAL_VOX],
+		"hero_inquisitor": [trainer(5), detector(70)],
 		"sentinel": [detector(50)], "krieg_rider": [detector(40)],
 		# Ratlings (tools/dow/kit_units.py) se escondem.
 		"ratling": [INFILTRATE],

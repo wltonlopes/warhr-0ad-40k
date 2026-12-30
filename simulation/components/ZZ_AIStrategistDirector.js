@@ -50,11 +50,12 @@
 	 * Suprimentos (Energia), limitado pela categoria Field do jogador.
 	 */
 	AIStrategist.prototype.BUILD_ORDER = [
-		// Nível 1 (tools/dow/gen_dow.py): geradores (categoria Field), quartel, armaria (libera o Nível 2).
+		// Nível 1 (tools/dow/gen_dow.py): gerador (categoria Field), quartel (só gasta requisição), o segundo
+		// gerador, armaria (libera o Nível 2).
 		// O estandarte dos Orks (torre, casa e estrutura de nível) entra no
 		// lugar das torres, do arsenal e da fortaleza que eles não têm; as
 		// linhas de prédios que a civ não tem são puladas.
-		["generator", 2], ["barracks", 1], ["armory", 1], ["generator", 4], ["turret", 2], ["banner", 1], ["stable", 1],
+		["generator", 1], ["barracks", 1], ["generator", 2], ["armory", 1], ["generator", 4], ["turret", 2], ["banner", 1], ["stable", 1],
 		// Quartel dos auxiliares (Tau: Centro de Moldagem Kroot).
 		["auxiliary", 1],
 		// Nível 2: termogerador (categoria Reactor), arsenal (libera o Nível 3), defesa antitanque.
@@ -107,15 +108,19 @@
 
 		this.AssignIdleFoundations(player, context);
 		this.EnableSquadReinforcement(player, context);
-		const upgraded = this.UpgradeStrategicPoints(player, cmpPlayer, context);
+		const saving = this.SavingForBarracks(context);
+		// O primeiro posto de escuta se paga; os outros esperam o quartel.
+		const upgraded = !(saving && context.templates.some(name => name.endsWith("/listening_post"))) &&
+			this.UpgradeStrategicPoints(player, cmpPlayer, context);
 		this.DirectBarter(player, cmpPlayer, context);
 		// Cada passo devolve true (gastou), "save" (falta dinheiro para a
 		// prioridade da vez: nada menos importante gasta antes) ou false.
 		const step = upgraded || this.TrainWorkers(player, context) ||
 			this.DirectResearch(player, cmpPlayer, context, false) ||
 			this.DirectConstruction(player, cmpPlayer, context);
-		// Poupando, a tropa só é treinada se o exército estiver pequeno.
-		if (step === false || step == "save" && this.GetCommandGroups(context).length < this.FIRST_WAVE)
+		// Poupando, a tropa só é treinada se o exército estiver pequeno; para o
+		// primeiro quartel, só se não houver esquadrão nenhum.
+		if (step === false || step == "save" && this.GetCommandGroups(context).length < (saving ? 1 : this.FIRST_WAVE))
 			this.DirectTraining(player, cmpPlayer, context) ||
 				step === false && this.DirectResearch(player, cmpPlayer, context, true);
 		this.DirectArmy(player, memory, context);
@@ -126,6 +131,19 @@
 	AIStrategist.prototype.CountTemplate = function(context, templateName)
 	{
 		return context.templates.filter(name => name == templateName || name == "foundation|" + templateName).length;
+	};
+
+	/**
+	 * Ainda falta o primeiro quartel (nem de pé nem em obra) e a base não está
+	 * sob ataque: a requisição é guardada para ele. Sem isso, os gastos miúdos
+	 * (esquadrão barato do QG, reforços, segundo posto de escuta) saíam antes,
+	 * e as civs de tropa barata, como as do Caos, demoravam a construí-lo.
+	 */
+	AIStrategist.prototype.SavingForBarracks = function(context)
+	{
+		const templateName = "structures/" + context.civ + "/barracks";
+		return Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager).TemplateExists(templateName) &&
+			!this.CountTemplate(context, templateName) && context.builders.length > 0 && !this.GetThreat(context);
 	};
 
 	AIStrategist.prototype.HasEmptyQueue = function(ent)
@@ -201,14 +219,15 @@
 		}
 	};
 
-	/** Esquadrões da IA crescem sozinhos (reforço automático, BattalionTactics). */
+	/** Esquadrões da IA crescem sozinhos (reforço automático, BattalionTactics), menos enquanto ela poupa para o primeiro quartel. */
 	AIStrategist.prototype.EnableSquadReinforcement = function(player, context)
 	{
+		const enabled = !this.SavingForBarracks(context);
 		for (const ent of context.own)
 		{
 			const cmpTactics = Engine.QueryInterface(ent, IID_BattalionTactics);
-			if (cmpTactics && !cmpTactics.autoReinforce)
-				cmpTactics.SetAutoReinforce(true);
+			if (cmpTactics && !!cmpTactics.autoReinforce != enabled)
+				cmpTactics.SetAutoReinforce(enabled);
 		}
 	};
 

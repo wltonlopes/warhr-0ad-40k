@@ -100,7 +100,7 @@ XAPHAN_ACTOR = """<?xml version="1.0" encoding="utf-8"?>
 </actor>
 """ % XAPHAN_TEX
 # Sem os Krieg (vieram sitiar Vraks) nem o Cavaleiro Imperial (no lugar dele, An'ggrath).
-DROP_UNITS = ("krieg", "krieg_flamer", "krieg_rider", "knight")
+DROP_UNITS = ("krieg", "krieg_flamer", "krieg_rider", "knight", "inquisitor")
 DROP_SQUADS = ("squad_krieg", "squad_krieg_riders")
 
 
@@ -178,6 +178,7 @@ def derive(FACTIONS, VOICES, ORDER):
 		desc="Nível 3: os renegados de Huron Blackheart desembarcam para reforçar Vraks; o Havoc leva o lança-mísseis.")
 	sq["squad_zhufor"] = dict(copy.deepcopy(chaos["squads"]["squad_berserkers"]), name="Berserkers de Zhufor", tier=3,
 		desc="Nível 3: os Berserkers de Khorne de Zhufor. Sangue para o Deus do Sangue!")
+	f["heroes"].pop("inquisitor", None)
 	f["heroes"]["lord"] = dict(cost=(300, 60), at="barracks", tier=3)
 	f["relic"] = dict(bloodthirster=dict(chaos["relic"]["bloodthirster"], at="arsenal"))
 	f["names"] = dict(f["names"], hq="Catedral de Xaphan", barracks="Quartel da Milícia", arsenal="Arsenal da Cidadela")

@@ -9,6 +9,7 @@
       <Reactor>2</Reactor>
       <Relic>1</Relic>
       <Drone>6</Drone>
+      <Hero>3</Hero>
     </Limits>
     <LimitChangers>
       <Field>

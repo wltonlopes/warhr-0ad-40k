@@ -18,12 +18,12 @@
 		</variant>
 		<variant name="Walk">
 			<animations>
-				<animation file="creature/ts_screamer/walk.dae" name="Walk" speed="9"/>
+				<animation file="creature/ts_screamer/walk.dae" name="Walk" speed="6"/>
 			</animations>
 		</variant>
 		<variant name="Run">
 			<animations>
-				<animation file="creature/ts_screamer/walk.dae" name="Run" speed="12"/>
+				<animation file="creature/ts_screamer/walk.dae" name="Run" speed="4"/>
 			</animations>
 		</variant>
 		<variant name="attack_melee">

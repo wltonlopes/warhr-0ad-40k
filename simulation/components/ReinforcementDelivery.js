@@ -1,5 +1,5 @@
 /**
- * Entrega de um batalhão em qualquer ponto do mapa, criada pelo
+ * Entrega de um batalhão em qualquer ponto já explorado do mapa, criada pelo
  * AirSupportManager.
  *
  * Orbital: a cápsula cai do céu, freia perto do solo, causa dano em volta

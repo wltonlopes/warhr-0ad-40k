@@ -57,6 +57,56 @@
 		},
 		"morale": 30
 	},
+	"excommunicate_traitoris": {
+		"name": "Excommunicate Traitoris",
+		"description": "The inquisitor condemns the heretic and the xenos: enemies nearby lose 3 armour against all damage and 40 morale for 15 s.",
+		"icon": "technologies/w40k/imperial/29.png",
+		"kind": "aura",
+		"cooldown": 70,
+		"duration": 15,
+		"radius": 30,
+		"targets": "enemies",
+		"aiMinEnemies": 3,
+		"modifiers": {
+			"Resistance/Entity/Damage/Hack": [
+				{
+					"add": -3
+				}
+			],
+			"Resistance/Entity/Damage/Pierce": [
+				{
+					"add": -3
+				}
+			],
+			"Resistance/Entity/Damage/Crush": [
+				{
+					"add": -3
+				}
+			],
+			"Resistance/Entity/Damage/Fire": [
+				{
+					"add": -3
+				}
+			]
+		},
+		"morale": 40
+	},
+	"purge_the_unclean": {
+		"name": "Purge the Unclean",
+		"description": "Holy fire falls on the chosen point: fire damage and knockback in a 7 m radius.",
+		"icon": "technologies/w40k/imperial/30.png",
+		"kind": "blast",
+		"cooldown": 40,
+		"radius": 7,
+		"range": 50,
+		"targets": "allies",
+		"effect": "props/units/explosions/air_burst.xml",
+		"aiMinEnemies": 2,
+		"damage": {
+			"Fire": 140
+		},
+		"knockback": 4
+	},
 	"rites_of_battle": {
 		"name": "Rites of Battle",
 		"description": "The captain directs the battle: allies nearby deal 20% more damage for 20 s.",

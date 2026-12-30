@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inquisitora do Ordo Hereticus (heroína, tools/dow/factions.py): modelo do
+     usuário (inquisitor.glb, tools/fps/rig/rig_infantry.py) com a espada
+     energizada e a pistola bolter dela (tools/fps/rig/tripo_weapons.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant file="biped/rt/imperial_inquisitor/axe_pistol/relax.xml">
+			<mesh>skeletal/imperial/imperial_inquisitor.dae</mesh>
+			<props>
+				<prop actor="props/units/weapons/tripo_inquisitor_power_sword.xml" attachpoint="weapon_R"/>
+				<prop actor="props/units/weapons/tripo_inquisitor_bolt_pistol.xml" attachpoint="weapon_L"/>
+			</props>
+			<textures>
+				<texture file="skeletal/imperial/imperial_inquisitor.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant file="biped/rt/imperial_inquisitor/axe_pistol/ready.xml" name="ready"/>
+		<variant file="biped/rt/imperial_inquisitor/guard/attack_capture.xml">
+			<props>
+				<prop actor="" attachpoint="weapon_R"/>
+				<prop actor="props/units/weapons/tripo_inquisitor_power_sword.xml" attachpoint="sheath_L"/>
+			</props>
+		</variant>
+		<variant file="biped/rt/imperial_inquisitor/build.xml"/>
+		<variant file="biped/rt/imperial_inquisitor/death_infantry.xml"/>
+		<variant file="biped/rt/imperial_inquisitor/jump_infantry.xml"/>
+	</group>
+	<material>player_trans.xml</material>
+</actor>

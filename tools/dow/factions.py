@@ -83,15 +83,19 @@ def U(name, model, portrait, hp, armor, speed, rng=None, mel=None, kind="infantr
 		desc=desc, classes=classes, regen=regen, vision=vision, charge=charge, heal=heal, jet=jet)
 
 
-def J(preset, style, nozzle):
+def J(preset, style, nozzle, glide=None):
 	"""Voo curto (simulation/components/JetPack.js; tools/dow/flight_fx.py).
 	preset: pack (mochila de salto: desce para o corpo a corpo), pistols
 	(mochila de salto, atira voando), wings (asas), warp (saltos curtos do
 	gerador da Disformidade), suit (propulsores do Traje Crisis).
 	style: animações no ar (gen_biped_anims.py: biped/jet/<style>.xml).
 	nozzle: (altura, distância atrás do centro, meia largura) dos bocais ou
-	das asas, em metros, na malha parada."""
-	return dict(preset=preset, style=style, nozzle=nozzle)
+	das asas, em metros, na malha parada.
+	glide: (Walk, Run), só criatura com esqueleto próprio: voa com o walk.dae
+	dela nessas velocidades. O motor multiplica a velocidade da animação pela da
+	unidade: 100 / (m/s em voo) toca no ritmo em que foi feita. Só inteiros: com decimal o
+	jogo recusa o actor ("string pointer is null" ao criar a unidade)."""
+	return dict(preset=preset, style=style, nozzle=nozzle, glide=glide)
 
 
 def S(name, desc, members, start, cost, reinforce, at="barracks", tier=1, time=25, profile="assault", leader=None, hq_only=False, spacing=None):
@@ -182,6 +186,10 @@ FACTIONS["imperial"] = dict(
 		lord_general=U("Lord General", "units/imperial/lord_general.xml", "astra_inf/r1c2.png", 1300, A_MED, 9.5,
 			R("Pistola de plasma", 50, 1100, ammo="las_heavy", snd="lasgun", Pierce=26, Fire=8), M("Espada de energia", 900, Hack=50, Pierce=12),
 			desc="Herói de comando: inspira os pelotões em volta. Com o Operador Vox (pesquisa Sistemas Vox) chama uma Valkyrie que solta um esquadrão de paraquedas onde ele mandar."),
+		# Inquisitora (modelo do usuário, inquisitor.glb; armas de sci_fi_weapons_set.glb).
+		inquisitor=U("Inquisitora", "units/imperial/inquisitor.xml", "units/imperial/imperial_inquisitor.png", 1100, A_MED, 10.5,
+			R("Pistola bolter", 50, 900, ammo="bolt", snd="bolt", Pierce=22, Fire=6), M("Espada energizada", 850, Hack=46, Pierce=12),
+			desc="Heroína do Ordo Hereticus: caça hereges e xenos. Revela infiltrados de longe, quebra a moral e a armadura dos condenados e chama o fogo purificador."),
 		# Sentinela (modelo Tripo do usuário, GUARDA_VEICULOS.glb): andar mecânico
 		# pesado, por cinemática inversa (tools/fps/rig/rig_creature.py).
 		sentinel=U("Sentinela", "units/imperial/sentinel_walker.xml", "units/imperial/imperial_sentinel_walker.png", 1100, A_WALKER, 9.0,
@@ -212,7 +220,8 @@ FACTIONS["imperial"] = dict(
 	# Como no Dawn of War: o Comando Mecanizado faz os leves (Sentinela,
 	# Chimera, Valkyrie) e o Comando Padrão Marte os blindados pesados.
 	vehicle_at=dict(vehicle_leman_russ="arsenal", vehicle_basilisk="arsenal"),
-	heroes=dict(commissar=dict(cost=(250, 50), at="barracks", tier=1), lord_general=dict(cost=(420, 140), at="hq", tier=2)),
+	heroes=dict(commissar=dict(cost=(250, 50), at="barracks", tier=1), inquisitor=dict(cost=(350, 110), at="barracks", tier=2),
+		lord_general=dict(cost=(420, 140), at="hq", tier=2)),
 	# Sem Bastião: o Cavaleiro sai do Comando Padrão Marte, a estrutura de nível.
 	relic=dict(knight=V("knight", (900, 600), at="arsenal", tier=3, pop=12, time=90)),
 	# Caças e bombardeiros: não são treinados, são botões de ataque especial no
@@ -1150,7 +1159,7 @@ FACTIONS["tyranids"] = dict(
 # "{phenotype}" na voz: cada soldado sorteia masculino ou feminino.
 VOICES = {
 	"imperial": dict(_="guard_{phenotype}", krieg="krieg", krieg_flamer="krieg", krieg_rider="krieg", ogryn="ogryn", kasrkin="kasrkin",
-		commissar="commissar", lord_general="commissar", sentinel="guard_crew", knight="knight", heavy_knight="knight", vehicles="guard_crew"),
+		commissar="commissar", lord_general="commissar", inquisitor="sister", sentinel="guard_crew", knight="knight", heavy_knight="knight", vehicles="guard_crew"),
 	"marines": dict(_="marine", servo_skull="drone", terminator="marine_elite", captain="marine_elite", dreadnought="dreadnought", predator="marine_crew",
 		chaplain="chaplain", librarian="librarian", sister="sister", seraphim="sister"),
 	"orks": dict(_="ork", grot="grot", nob="ork_boss", meganob="ork_boss", warboss="ork_boss",

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Espada energizada da Inquisitora: arma do usuário (Tripo3D, refs/fps/sci_fi_weapons_set.glb), tools/fps/rig/tripo_weapons.py.
+     Lâmina para +Z, origem no punho. -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/tripo/inquisitor_power_sword.dae</mesh>
+			<textures>
+				<texture file="props/tripo/inquisitor_weapons.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>

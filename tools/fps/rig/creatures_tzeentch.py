@@ -37,9 +37,10 @@ def _weigh(co, lo, hi):
 
 
 def _flap(po, t, cycles, amp=1.0, hold=0.0):
+	# a ponta segue a raiz com atraso: a onda corre pela asa
 	for side, k in (("R", 1), ("L", -1)):
-		po["wing_" + side] = (0, k * (hold + amp * 17 * S(t, 0.0, cycles)), 0)
-		po["tip_" + side] = (0, k * (hold + amp * 20 * S(t, -0.18, cycles)), 0)
+		po["wing_" + side] = (0, k * (hold + amp * 13 * S(t, 0.0, cycles)), 0)
+		po["tip_" + side] = (0, k * (hold + amp * 16 * S(t, -0.22, cycles)), 0)
 
 
 def _tail(po, t, cycles, amp=1.0, rx=0.0):
@@ -48,17 +49,19 @@ def _tail(po, t, cycles, amp=1.0, rx=0.0):
 
 
 def _idle(t):
-	po = {"body": (3 * S(t, 0.1), 4 * S(t, 0.3), 0)}
-	_flap(po, t, 2)
+	# uma batida longa por ciclo (4 s): o corpo sobe quando a asa desce
+	po = {"body": (2 * S(t, 0.1), 2.5 * S(t, 0.3), 0)}
+	_flap(po, t, 1)
 	_tail(po, t, 1)
-	return po, (0, 0, 0.35 * S(t, 0.25, 2))
+	return po, (0, 0, 0.3 * S(t, 0.25))
 
 
 def _walk(t):
-	po = {"body": (9, 3 * S(t), 0)}
-	_flap(po, t, 1, amp=1.3)
-	_tail(po, t, 1, amp=1.2)
-	return po, (0, 0, 0.35 * S(t, 0.25))
+	# planando: focinho um pouco baixo, a mesma batida longa (3,2 s)
+	po = {"body": (6 + 1.5 * S(t, 0.1), 2 * S(t, 0.3), 0)}
+	_flap(po, t, 1, amp=1.1)
+	_tail(po, t, 1, amp=1.1)
+	return po, (0, 0, 0.3 * S(t, 0.25))
 
 
 def _attack(t, strike):
@@ -85,4 +88,4 @@ def register(g):
 	bones = [("root", None, (0.5, 0.5, 0.0), (0.5, 0.6, 0.0))] + [(n, p, h, t) for n, p, h, t, _ in SCREAMER]
 	g["CREATURES"]["ts_screamer"] = dict(g["_legion_src"]("ts_screamer"), civ="chaos", matrix=LEVEL, length=9.5, lift=LIFT, tris=14000,
 		bones=bones, parts=[], weights=_weigh, smooth=50, tex_max=2048, faces=True, anim_tris=800, move_scale=1.0,
-		anims=_anims(SCREAMER, _idle, _walk, lambda t: _attack(t, strike), _death, frames=(80, 32, 28, 40)))
+		anims=_anims(SCREAMER, _idle, _walk, lambda t: _attack(t, strike), _death, frames=(120, 96, 28, 40)))

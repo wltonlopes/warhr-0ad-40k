@@ -927,6 +927,22 @@
 		"tris": 4846,
 		"tris_original": 4846
 	},
+	"imperial_inquisitor": {
+		"max": [
+			1.951,
+			0.645,
+			4.305
+		],
+		"mesh": "skeletal/imperial/imperial_inquisitor.dae",
+		"min": [
+			-1.951,
+			-0.553,
+			0.0
+		],
+		"texture": "skeletal/imperial/imperial_inquisitor.png",
+		"tris": 9000,
+		"tris_original": 50000
+	},
 	"imperial_kasrkin_t": {
 		"max": [
 			2.078,

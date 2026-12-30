@@ -97,6 +97,8 @@ function dowPowersUpdate()
 			"pop": power.popCost,
 			"distance": power.minDistanceFromEnemyStructures
 		});
+		if (power.battalions && power.battalions.length)
+			tip += "\n" + g_AirSupportTroopsNote;
 		// O atalho vai entre parênteses: colchetes soltos são lidos como tag de formatação.
 		button.tooltip = setStringTags(name, g_HotkeyTags) + " " + sprintf("[color=\"255 251 131\"](%(key)s)[/color]", { "key": hotkey }) +
 			"\n" + bodyFont(power.available ? tip : dowPowerState(power));

@@ -186,7 +186,7 @@ def apply(FACTIONS):
 		desc="Meio-homem de Bakhtor: frágil, mas o melhor atirador da Guarda. Acerta os heróis e os líderes de esquadra de muito longe.")
 	ig["squads"]["squad_ratlings"] = S("Atiradores Ratlings", "Atiradores de elite com fuzis de precisão: muito alcance, pouca vida. Cresce até cinco.",
 		[("ratling", 5)], 3, (220, 60), (40, 12), tier=2, profile="skirmisher", time=30)
-	ig["tooltips"]["barracks"] = ig["tooltips"]["barracks"].rstrip(".") + "; no Nível 2, também os Atiradores Ratlings."
+	ig["tooltips"]["barracks"] = ig["tooltips"]["barracks"].rstrip(".") + "; no Nível 2, também os Atiradores Ratlings e a Inquisitora."
 	# Scions do Militarum Tempestus: nenhum prédio treina; só descem de
 	# paraquedas da Valkyrie do Lord General ("Chamar Reforços",
 	# tools/dow/mechanics.py LORD_GENERAL_VOX).

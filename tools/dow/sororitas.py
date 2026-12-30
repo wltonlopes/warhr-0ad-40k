@@ -84,7 +84,7 @@ STRUCTURES = dict(hq="sororitas_ecclesiarchal_chapel", barracks="sororitas_soror
 	generator="sororitas_sacred_plasma_generator", thermo="sororitas_thermo_plasma_shrine", armory="sororitas_holy_reliquary",
 	stable="sororitas_manufactorum", arsenal="sororitas_pristine_sanctuary", turret="sororitas_sororitas_turret",
 	fortress="sororitas_living_saint_shrine", listening_post="sororitas_sororitas_listening_post")
-DROP_UNITS = ("sentinel", "ratling", "cadian", "cadian_gl", "krieg", "krieg_flamer", "krieg_rider", "ogryn", "kasrkin", "commissar", "lord_general",
+DROP_UNITS = ("sentinel", "ratling", "cadian", "cadian_gl", "krieg", "krieg_flamer", "krieg_rider", "ogryn", "kasrkin", "commissar", "lord_general", "inquisitor",
 	"knight", "heavy_knight")
 
 

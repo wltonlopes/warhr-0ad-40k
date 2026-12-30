@@ -1225,6 +1225,9 @@ def civ_json(civ, f):
 
 # Crânios servidores / drones de combate avulsos por jogador (categoria Drone).
 DRONE_LIMIT = 6
+# Heróis vivos ao mesmo tempo (categoria Hero; o padrão do jogo é 1). A Guarda
+# pode ter um de cada: o MatchLimit 1 de template_unit_hero impede o repetido.
+HERO_LIMIT = {"imperial": 3}
 
 
 def player(civ, f):
@@ -1237,7 +1240,7 @@ def player(civ, f):
       <Reactor>2</Reactor>
       <Relic>1</Relic>
       <Drone>%d</Drone>
-    </Limits>
+%s    </Limits>
     <LimitChangers>
       <Field>
         <CivCentre>2</CivCentre>
@@ -1263,7 +1266,7 @@ def player(civ, f):
     <Icon>emblems/emblem_%s.png</Icon>
   </Identity>
 </Entity>
-''' % (escape(f["name"]), DRONE_LIMIT, civ, escape(f["name"]), escape(f["history"]), civ))
+''' % (escape(f["name"]), DRONE_LIMIT, "      <Hero>%d</Hero>\n" % HERO_LIMIT[civ] if civ in HERO_LIMIT else "", civ, escape(f["name"]), escape(f["history"]), civ))
 	write("simulation/templates/special/rallypoints/%s.xml" % civ, XML + HEADER +
 		'<Entity parent="special/rallypoint">\n  <Identity>\n    <Civ>%s</Civ>\n  </Identity>\n</Entity>\n' % civ)
 

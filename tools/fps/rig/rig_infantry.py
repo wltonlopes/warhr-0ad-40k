@@ -228,6 +228,11 @@ INFANTRY["imperial_sentinel"] = {
 INFANTRY["imperial_commissar"] = dict(_TPOSE, civ="imperial",
 	src="dl_comissario/tripo_convert_ff89d7c2-4f22-41b8-b140-9f2543f9bb77.obj",
 	tex_file="dl_comissario/comissario_basecolor.jpg", height=1.02, top=1.0, split_legs=0)
+# Inquisitora do Ordo Hereticus (2026-12-30, tools/models/legion_kits.py): o
+# chapéu vai inteiro com a cabeça e a capa pende das costas (cape()).
+INFANTRY["imperial_inquisitor"] = dict(_TPOSE, civ="imperial", src="dl_legion/inquisitor/inquisitor.obj",
+	tex_file="dl_legion/inquisitor/inquisitor_basecolor.jpg", height=1.04, top=0.93, split_legs=0, arm_weights=True, tris=9000,
+	skirt=0.15, rigid=[((0.3, 0.0, 0.885), (0.7, 1.0, 1.0), "head")], cape=dict(hem=0.14, back=0.66, side=0.17, top=0.6, shoulder=0.8, follow=0.3))
 # Tecnossacerdote (Engenheiro da Guarda): o braço mecânico passa da cabeça.
 INFANTRY["imperial_techpriest"] = dict(_TPOSE, civ="imperial",
 	src="dl_technoprist/tripo_convert_634d28e2-9d91-4330-bc6c-4bcfc87f91eb.obj",
@@ -1407,6 +1412,49 @@ def robe(char, hem, waist, follow):
 	log("   manto: %d vértices pendem do quadril" % count)
 
 
+def cape(char, hem, back, side, top, shoulder, follow):
+	"""Capa aberta, fundida ao corpo. Da barra (fração hem da altura) até top, o que
+	fica atrás das pernas (fração da profundidade, da frente para as costas,
+	acima de back) ou mais longe do meio que side (fração da envergadura) pende do
+	quadril e, perto da barra, acompanha a coxa do lado (até follow). Entre top
+	e shoulder a parte de trás passa do quadril para o peito, sem peso de braço
+	(os braços se mexem sem puxar o pano). Transição suave na borda de back."""
+	lo, hi = bounds([char])
+	size = hi - lo
+	names = ("hip", "chest", "thigh_L", "thigh_R")
+	groups = {n: char.vertex_groups.get(n) or char.vertex_groups.new(name=n) for n in names}
+	count = 0
+	for v in char.data.vertices:
+		fx, fy, fz = ((v.co[i] - lo[i]) / size[i] for i in range(3))
+		if not hem <= fz < shoulder or abs(fx - 0.5) > 0.36:
+			continue
+		t = min(1.0, max(0.0, (fy - back + 0.03) / 0.06))
+		if fz < top and abs(fx - 0.5) > side:
+			t = 1.0
+		if t <= 0.0:
+			continue
+		if fz < top:
+			leg = follow * (top - fz) / top
+			left = min(1.0, max(0.0, (fx - 0.4) / 0.2))
+			want = {"hip": 1.0 - leg, "thigh_L": leg * left, "thigh_R": leg * (1.0 - left)}
+		else:
+			up = (fz - top) / (shoulder - top)
+			want = {"hip": 1.0 - up, "chest": up}
+		have = {char.vertex_groups[g.group].name: g.weight for g in v.groups}
+		total = sum(have.values()) or 1.0
+		for g in char.vertex_groups:
+			w = have.get(g.name, 0.0) / total * (1.0 - t) + want.get(g.name, 0.0) * t
+			if w > 0.001:
+				g.add([v.index], w, "REPLACE")
+			elif g.name in have:
+				g.remove([v.index])
+		count += 1
+	em.select([char])
+	bpy.ops.object.vertex_group_limit_total(group_select_mode="ALL", limit=4)
+	bpy.ops.object.vertex_group_normalize_all(group_select_mode="ALL", lock_active=False)
+	log("   capa: %d vértices" % count)
+
+
 def recolor(cfg):
 	"""Copia texturas com cores chapadas trocadas ("recolor": {textura:
 	[((r, g, b), tolerância, (r, g, b)), ...]}, cores de 0 a 1) para
@@ -1601,6 +1649,8 @@ def build(name, cfg):
 	rigid(char, cfg.get("rigid", []))
 	if cfg.get("robe"):
 		robe(char, *cfg["robe"])
+	if cfg.get("cape"):
+		cape(char, **cfg["cape"])
 	if cfg.get("islands"):
 		rigid_islands(char, cfg["islands"], cfg.get("islands_all", False))
 	if cfg.get("tear_arms"):

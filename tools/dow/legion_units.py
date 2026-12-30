@@ -159,7 +159,7 @@ ACTOR_TEXT = {
 		"mutalith": _creature("ts_mutalith", "Mutalith Vortex Beast", walk_speed=8, run_speed=11, shoot="shoot"),
 		"tzaangor": _biped("ts_tzaangor_t", "blade_1h", [("tzaangor_blade", "weapon_R"), ("tzaangor_blade", "weapon_L")],
 			"Tzaangor: homem-fera de Tzeentch com duas lâminas rituais"),
-		"screamer": _creature("ts_screamer", "Screamer de Tzeentch", walk_speed=9, run_speed=12, death_fx=None),
+		"screamer": _creature("ts_screamer", "Screamer de Tzeentch", walk_speed=6, run_speed=4, death_fx=None),
 	},
 	"emperors_children": {
 		"tormentor": _biped("ec_legionary_t", "assault_rifle", BOLTER, "Legionário dos Emperor's Children: bolter", True),
@@ -300,7 +300,7 @@ def _thousand_sons(f):
 		M("Lâminas rituais", 800, Hack=26, Pierce=6),
 		desc="Homem-fera de Tzeentch, de bico e chifres: corre para o corpo a corpo com duas lâminas rituais.")
 	u["screamer"] = U("Screamer de Tzeentch", actor("thousand_sons", "screamer"), portrait("ts_screamer"), 420, H.A_LIGHT, 16.0, None,
-		M("Mandíbulas e chifres", 1000, rng=5.5, vs=("Vehicle Structure", 2.0), Hack=30, Crush=22), regen=1, jet=H.J("wings", "rifle", (3.6, 0.2, 2.2)),
+		M("Mandíbulas e chifres", 1000, rng=5.5, vs=("Vehicle Structure", 2.0), Hack=30, Crush=22), regen=1, jet=H.J("wings", "rifle", (3.6, 0.2, 2.2), glide=(5, 3)),
 		desc="Arraia demoníaca: voa sobre o campo e mergulha com os chifres, que rasgam blindagens.")
 	f["squads"]["squad_tzaangors"] = S("Tzaangors", "Homens-fera de Tzeentch: assalto corpo a corpo com lâminas rituais. Cresce até dez.",
 		[("tzaangor", 10)], 5, (250, 50), (32, 8), tier=1)

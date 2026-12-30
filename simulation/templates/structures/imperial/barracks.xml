@@ -30,7 +30,7 @@
     <Civ>imperial</Civ>
     <GenericName>Comando de Infantaria</GenericName>
     <SpecificName>Guarda Imperial</SpecificName>
-    <Tooltip>Treina os pelotões de infantaria (Guardas de Cádia, Granadeiros de Krieg, Ogryns) e o Comissário; no Nível 2, também os Atiradores Ratlings.</Tooltip>
+    <Tooltip>Treina os pelotões de infantaria (Guardas de Cádia, Granadeiros de Krieg, Ogryns) e o Comissário; no Nível 2, também os Atiradores Ratlings e a Inquisitora.</Tooltip>
     <Icon>structures/imperial/imperial_military_barracks.png</Icon>
     <Classes datatype="tokens">BattalionResupplyPoint DowBarracks</Classes>
     <Requirements disable=""/>
@@ -51,6 +51,7 @@
       units/imperial/squad_ogryn
       units/imperial/squad_ratlings
       units/imperial/hero_commissar
+      units/imperial/hero_inquisitor
     </Entities>
   </Trainer>
   <Population>

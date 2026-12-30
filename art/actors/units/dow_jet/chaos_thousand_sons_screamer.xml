@@ -19,12 +19,12 @@
 		</variant>
 		<variant name="Walk">
 			<animations>
-				<animation file="creature/ts_screamer/walk.dae" name="Walk" speed="9"/>
+				<animation file="creature/ts_screamer/walk.dae" name="Walk" speed="6"/>
 			</animations>
 		</variant>
 		<variant name="Run">
 			<animations>
-				<animation file="creature/ts_screamer/walk.dae" name="Run" speed="12"/>
+				<animation file="creature/ts_screamer/walk.dae" name="Run" speed="4"/>
 			</animations>
 		</variant>
 		<variant name="attack_melee">
@@ -44,8 +44,8 @@
 		<variant frequency="0" name="flying">
 			<animations>
 				<animation file="creature/ts_screamer/idle.dae" name="Idle" speed="100"/>
-				<animation file="creature/ts_screamer/idle.dae" name="Walk" speed="100"/>
-				<animation file="creature/ts_screamer/idle.dae" name="Run" speed="100"/>
+				<animation file="creature/ts_screamer/walk.dae" name="Walk" speed="5"/>
+				<animation file="creature/ts_screamer/walk.dae" name="Run" speed="3"/>
 			</animations>
 				<props>
 					<prop actor="particle/dow_fx/jet_chaos_thousand_sons_screamer_wings.xml" attachpoint="root"/>

@@ -242,6 +242,11 @@ AirSupportProvider.prototype.CheckTarget = function(type, owner, target, battali
 	if (!AirSupport.IsInsideMap(target, 4))
 		return markForTranslation("The target is outside the map.");
 
+	// Tropas só chegam a terreno já explorado (vale para jogador e IA). Vem
+	// antes dos outros testes: os avisos deles entregariam o que há na névoa.
+	if (battalion && !AirSupport.IsExplored(target, owner))
+		return "Suportes de tropas s\u00f3 podem chegar a territ\u00f3rio j\u00e1 explorado.";
+
 	const power = this.template[type];
 	const cmpManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_AirSupportManager);
 	// A nave de apoio (Manta) pode ser pedida sob defesa aérea: corre o risco.
