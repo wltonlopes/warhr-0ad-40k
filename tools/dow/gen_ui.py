@@ -380,9 +380,9 @@ def banner_emblems():
 
 
 def chapter_banners():
-	"""Ícone do seletor de cada capítulo: o medalhão (emblema) dele."""
+	"""Ícone do seletor de cada capítulo ou facção fora do PNG de bandeiras (Tirânidas): o medalhão (emblema) dela."""
 	for civ in F.ORDER:
-		if not F.FACTIONS[civ].get("parent"):
+		if civ in BANNER_EMBLEMS:
 			continue
 		img = Image.open(os.path.join(MOD, "art/textures/ui/dow/emblems/%s.png" % civ)).convert("RGBA")
 		img.thumbnail((240, 240), Image.LANCZOS)
