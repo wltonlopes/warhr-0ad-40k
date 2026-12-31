@@ -37,9 +37,6 @@
 			<animations>
 				<animation event="0.4" load="0.8" file="creature/nc_seraptek/shoot.dae" name="attack_ranged" speed="100"/>
 			</animations>
-			<props>
-				<prop actor="particle/muzzleflash_1.xml" attachpoint="root"/>
-			</props>
 		</variant>
 		<variant name="death">
 			<animations>

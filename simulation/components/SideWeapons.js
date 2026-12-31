@@ -6,7 +6,8 @@
  * veículo ou, com FromBarrel, da boca da própria arma (Monólito Necron: um
  * canhão por lado, que só atira até 30 graus do centro do seu lado).
  *
- * O dano usa AirSupportManager.BombImpact, na chegada do projétil.
+ * O dano usa AirSupportManager.BombImpact, na chegada do projétil. Com Beam, a
+ * arma dispara o feixe do LaserBeam da entidade, e o dano é na hora.
  */
 function SideWeapons() {}
 
@@ -25,9 +26,14 @@ SideWeapons.prototype.Schema =
 					"<oneOrMore><element><anyName/><ref name='nonNegativeDecimal'/></element></oneOrMore>" +
 				"</element>" +
 				"<element name='Radius' a:help='Splash radius.'><ref name='positiveDecimal'/></element>" +
-				"<element name='Projectile'><text/></element>" +
-				"<element name='ProjectileSpeed'><ref name='positiveDecimal'/></element>" +
-				"<element name='ImpactActor'><text/></element>" +
+				"<choice>" +
+					"<element name='Beam' a:help='Fire the beam of the LaserBeam component instead of a projectile.'><empty/></element>" +
+					"<interleave>" +
+						"<element name='Projectile'><text/></element>" +
+						"<element name='ProjectileSpeed'><ref name='positiveDecimal'/></element>" +
+						"<element name='ImpactActor'><text/></element>" +
+					"</interleave>" +
+				"</choice>" +
 				"<element name='Sound'><text/></element>" +
 				"<optional><element name='FromBarrel' a:help='Measure the arc from the barrel instead of the centre of the vehicle.'><empty/></element></optional>" +
 				"<optional><element name='FlashActor' a:help='Muzzle flash.'><text/></element></optional>" +
@@ -76,7 +82,7 @@ SideWeapons.prototype.OnUpdate = function(msg)
 	}
 };
 
-/** @return {Object[]} Inimigos visíveis: { x, y, z, distance, angle (rad, do nariz) }. */
+/** @return {Object[]} Inimigos visíveis: { ent, x, y, z, distance, angle (rad, do nariz) }. */
 SideWeapons.prototype.GetTargets = function(owner, cmpPosition)
 {
 	const cmpDiplomacy = QueryPlayerIDInterface(owner, IID_Diplomacy);
@@ -102,6 +108,7 @@ SideWeapons.prototype.GetTargets = function(owner, cmpPosition)
 		const pos = cmpTarget.GetPosition();
 		const angle = Math.atan2(pos.x - own.x, pos.z - own.z) - yaw;
 		out.push({
+			"ent": ent,
 			"x": pos.x, "y": pos.y, "z": pos.z,
 			"distance": Math.hypot(pos.x - own.x, pos.z - own.z),
 			"angle": Math.atan2(Math.sin(angle), Math.cos(angle))
@@ -146,21 +153,28 @@ SideWeapons.prototype.GetMuzzle = function(weapon, cmpPosition)
 SideWeapons.prototype.Fire = function(weapon, cmpPosition, owner, target)
 {
 	const launch = this.GetMuzzle(weapon, cmpPosition);
-	const hit = new Vector3D(target.x, target.y + 1, target.z);
-
-	const time = Math.max(0.05, launch.distanceTo(hit) / +weapon.ProjectileSpeed);
-	const projectile = Engine.QueryInterface(SYSTEM_ENTITY, IID_ProjectileManager).LaunchProjectileAtPoint(
-		launch, hit, Math.max(1, launch.horizDistanceTo(hit)) / time, 0, weapon.Projectile, "", 0);
-	Engine.QueryInterface(SYSTEM_ENTITY, IID_DelayedDamage).ScheduleRemoval(projectile, time);
 	Engine.QueryInterface(SYSTEM_ENTITY, IID_SoundManager).PlaySoundGroupAtPosition(weapon.Sound, launch);
 
-	const ground = Engine.QueryInterface(SYSTEM_ENTITY, IID_Terrain).GetGroundLevel(launch.x, launch.z);
-	Engine.QueryInterface(SYSTEM_ENTITY, IID_AirSupportManager).SpawnEffect({
-		"actor": weapon.FlashActor || this.FLASH_ACTOR,
-		"position": { "x": launch.x, "z": launch.z },
-		"height": launch.y - ground,
-		"lifetime": 0.5
-	});
+	let time = 0;
+	if ("Beam" in weapon)
+		// O feixe já traz o brilho da boca e o impacto.
+		Engine.QueryInterface(this.entity, IID_LaserBeam)?.Fire(new Vector3D(target.x, target.y, target.z), target.ent, launch);
+	else
+	{
+		const hit = new Vector3D(target.x, target.y + 1, target.z);
+		time = Math.max(0.05, launch.distanceTo(hit) / +weapon.ProjectileSpeed);
+		const projectile = Engine.QueryInterface(SYSTEM_ENTITY, IID_ProjectileManager).LaunchProjectileAtPoint(
+			launch, hit, Math.max(1, launch.horizDistanceTo(hit)) / time, 0, weapon.Projectile, "", 0);
+		Engine.QueryInterface(SYSTEM_ENTITY, IID_DelayedDamage).ScheduleRemoval(projectile, time);
+
+		const ground = Engine.QueryInterface(SYSTEM_ENTITY, IID_Terrain).GetGroundLevel(launch.x, launch.z);
+		Engine.QueryInterface(SYSTEM_ENTITY, IID_AirSupportManager).SpawnEffect({
+			"actor": weapon.FlashActor || this.FLASH_ACTOR,
+			"position": { "x": launch.x, "z": launch.z },
+			"height": launch.y - ground,
+			"lifetime": 0.5
+		});
+	}
 
 	const damage = {};
 	for (const type in weapon.Damage)

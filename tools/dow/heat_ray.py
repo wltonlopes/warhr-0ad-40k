@@ -1,4 +1,5 @@
-"""Raio térmico do Triarch Stalker (chamado por necron_tomb.py): um feixe de luz
+"""Raio térmico do Triarch Stalker, do Monólito e do Seraptek (assets chamado por
+necron_tomb.py; os três usam beam_xml): um feixe de luz
 contínuo da boca do canhão até o alvo e chamas no ponto atingido.
 
 O jogo não estica actors, então há uma malha e um actor por comprimento, de STEP
@@ -29,13 +30,13 @@ GLOW = "art/textures/particles/dow_glow_gauss.png"
 FLAME = "art/textures/particles/flame.png"
 
 
-def beam_xml():
+def beam_xml(muzzle=MUZZLE):
 	"""O componente LaserBeam do template."""
 	return ("  <LaserBeam>\n    <BeamActorPrefix>%sbeam_</BeamActorPrefix>\n    <BeamStep>%d</BeamStep>\n"
 		"    <MaxBeamLength>%d</MaxBeamLength>\n    <Duration>0.7</Duration>\n    <Muzzle>%s</Muzzle>\n"
 		"    <TargetHeight>1.6</TargetHeight>\n    <ImpactActor>%simpact.xml</ImpactActor>\n"
 		"    <GroundFire>%s</GroundFire>\n  </LaserBeam>\n") % (
-		ACTORS, STEP, LONGEST, ",".join("%g" % v for v in MUZZLE), ACTORS, FIRE)
+		ACTORS, STEP, LONGEST, ",".join("%g" % v for v in muzzle), ACTORS, FIRE)
 
 
 def mesh(length, width=WIDTH, name=None):

@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SKIN = "props/necron/nc_monolith"
 GLOW = "art/textures/particles/dow_glow_gauss.png"
 BOLT = "art/textures/particles/dow_bolt_gauss_%d.png"
-AMMO = "props/units/weapons/ammo/"
+CRYSTAL = (0.0, 14.6, -0.6)  # x, altura, frente: o cristal do topo (flame_0), de onde sai o raio principal
 ARC = 30     # graus para cada lado do centro do lado do canhão
 
 
@@ -20,10 +20,9 @@ def cannons():
 	out = []
 	for side, c in json.load(open(os.path.join(HERE, "monolith_model.json")))["cannons"].items():
 		x, z, y = 0.0 - c["muzzle"][0], 0.0 - c["muzzle"][1], c["muzzle"][2]
-		out.append({"name": "Cannon" + side, "Range": 75, "Interval": 1600, "Direction": round(math.degrees(math.atan2(x, z))), "Arc": ARC,
-			"Muzzle": "%.2f,%.2f,%.2f" % (x, y, z), "Damage": {"Pierce": 45, "Fire": 25}, "Radius": 3,
-			"Projectile": AMMO + "gauss_bolt_heavy.xml", "ProjectileSpeed": 220, "ImpactActor": AMMO + "gauss_impact.xml",
-			"Sound": "attack/weapon/w40k/gauss.xml", "FromBarrel": "", "FlashActor": "particle/dow_fx/gauss_impact_flash.xml"})
+		out.append({"name": "Cannon" + side, "Range": 75, "Interval": 2800, "Direction": round(math.degrees(math.atan2(x, z))), "Arc": ARC,
+			"Muzzle": "%.2f,%.2f,%.2f" % (x, y, z), "Damage": {"Pierce": 80, "Fire": 45}, "Radius": 4,
+			"Beam": "", "Sound": "attack/weapon/w40k/heat_ray.xml", "FromBarrel": ""})
 	return out
 
 

@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Monólito: A arma suprema dos Necrons: uma fortaleza flutuante com quatro canhões gauss, um em cada lado. Cada canhão atira sozinho, mas só em quem estiver até 30 graus do centro do seu lado; o cristal do topo dispara o raio mortal. Uma relíquia por vez. -->
+<!-- Monólito: A arma suprema dos Necrons: uma fortaleza flutuante com quatro canhões de raio térmico, um em cada lado. Cada canhão atira sozinho, mas só em quem estiver até 30 graus do centro do seu lado; o cristal do topo dispara o raio mortal. Todos os feixes deixam o chão em chamas. Uma relíquia por vez. -->
 <Entity parent="template_unit_champion_infantry_archer">
   <Attack replace="">
     <Ranged>
       <AttackName>Raio mortal</AttackName>
       <Damage>
-        <Pierce>40</Pierce>
-        <Fire>40</Fire>
+        <Pierce>100</Pierce>
+        <Fire>60</Fire>
       </Damage>
       <MaxRange>100</MaxRange>
       <MinRange>0</MinRange>
       <PrepareTime>300</PrepareTime>
-      <RepeatTime>4000</RepeatTime>
+      <RepeatTime>2800</RepeatTime>
       <Bonuses>
         <Specialist>
           <Classes>Vehicle Structure</Classes>
@@ -61,7 +61,7 @@
     <Civ>necron</Civ>
     <GenericName>Monólito</GenericName>
     <SpecificName>Necrons</SpecificName>
-    <Tooltip>A arma suprema dos Necrons: uma fortaleza flutuante com quatro canhões gauss, um em cada lado. Cada canhão atira sozinho, mas só em quem estiver até 30 graus do centro do seu lado; o cristal do topo dispara o raio mortal. Uma relíquia por vez.</Tooltip>
+    <Tooltip>A arma suprema dos Necrons: uma fortaleza flutuante com quatro canhões de raio térmico, um em cada lado. Cada canhão atira sozinho, mas só em quem estiver até 30 graus do centro do seu lado; o cristal do topo dispara o raio mortal. Todos os feixes deixam o chão em chamas. Uma relíquia por vez.</Tooltip>
     <Icon>units/necron/nc_monolith.png</Icon>
     <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Tank Necron</Classes>
     <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
@@ -87,7 +87,7 @@
       <order_garrison>voice/w40k/necron_lord/walk.xml</order_garrison>
       <order_attack>voice/w40k/necron_lord/attack.xml</order_attack>
       <order_attack_move>voice/w40k/necron_lord/attack.xml</order_attack_move>
-      <attack_ranged>attack/weapon/w40k/gauss.xml</attack_ranged>
+      <attack_ranged>attack/weapon/w40k/heat_ray.xml</attack_ranged>
       <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
     </SoundGroups>
   </Sound>
@@ -109,65 +109,63 @@
   <SideWeapons>
     <CannonFront>
       <Range>75</Range>
-      <Interval>1600</Interval>
+      <Interval>2800</Interval>
       <Direction>0</Direction>
       <Arc>30</Arc>
       <Muzzle>0.00,11.15,7.31</Muzzle>
-      <Damage><Pierce>45</Pierce><Fire>25</Fire></Damage>
-      <Radius>3</Radius>
-      <Projectile>props/units/weapons/ammo/gauss_bolt_heavy.xml</Projectile>
-      <ProjectileSpeed>220</ProjectileSpeed>
-      <ImpactActor>props/units/weapons/ammo/gauss_impact.xml</ImpactActor>
-      <Sound>attack/weapon/w40k/gauss.xml</Sound>
+      <Damage><Pierce>80</Pierce><Fire>45</Fire></Damage>
+      <Radius>4</Radius>
+      <Beam></Beam>
+      <Sound>attack/weapon/w40k/heat_ray.xml</Sound>
       <FromBarrel></FromBarrel>
-      <FlashActor>particle/dow_fx/gauss_impact_flash.xml</FlashActor>
     </CannonFront>
     <CannonLeft>
       <Range>75</Range>
-      <Interval>1600</Interval>
+      <Interval>2800</Interval>
       <Direction>-90</Direction>
       <Arc>30</Arc>
       <Muzzle>-9.36,11.15,0.00</Muzzle>
-      <Damage><Pierce>45</Pierce><Fire>25</Fire></Damage>
-      <Radius>3</Radius>
-      <Projectile>props/units/weapons/ammo/gauss_bolt_heavy.xml</Projectile>
-      <ProjectileSpeed>220</ProjectileSpeed>
-      <ImpactActor>props/units/weapons/ammo/gauss_impact.xml</ImpactActor>
-      <Sound>attack/weapon/w40k/gauss.xml</Sound>
+      <Damage><Pierce>80</Pierce><Fire>45</Fire></Damage>
+      <Radius>4</Radius>
+      <Beam></Beam>
+      <Sound>attack/weapon/w40k/heat_ray.xml</Sound>
       <FromBarrel></FromBarrel>
-      <FlashActor>particle/dow_fx/gauss_impact_flash.xml</FlashActor>
     </CannonLeft>
     <CannonBack>
       <Range>75</Range>
-      <Interval>1600</Interval>
+      <Interval>2800</Interval>
       <Direction>180</Direction>
       <Arc>30</Arc>
       <Muzzle>0.00,11.15,-6.90</Muzzle>
-      <Damage><Pierce>45</Pierce><Fire>25</Fire></Damage>
-      <Radius>3</Radius>
-      <Projectile>props/units/weapons/ammo/gauss_bolt_heavy.xml</Projectile>
-      <ProjectileSpeed>220</ProjectileSpeed>
-      <ImpactActor>props/units/weapons/ammo/gauss_impact.xml</ImpactActor>
-      <Sound>attack/weapon/w40k/gauss.xml</Sound>
+      <Damage><Pierce>80</Pierce><Fire>45</Fire></Damage>
+      <Radius>4</Radius>
+      <Beam></Beam>
+      <Sound>attack/weapon/w40k/heat_ray.xml</Sound>
       <FromBarrel></FromBarrel>
-      <FlashActor>particle/dow_fx/gauss_impact_flash.xml</FlashActor>
     </CannonBack>
     <CannonRight>
       <Range>75</Range>
-      <Interval>1600</Interval>
+      <Interval>2800</Interval>
       <Direction>90</Direction>
       <Arc>30</Arc>
       <Muzzle>9.36,11.15,0.00</Muzzle>
-      <Damage><Pierce>45</Pierce><Fire>25</Fire></Damage>
-      <Radius>3</Radius>
-      <Projectile>props/units/weapons/ammo/gauss_bolt_heavy.xml</Projectile>
-      <ProjectileSpeed>220</ProjectileSpeed>
-      <ImpactActor>props/units/weapons/ammo/gauss_impact.xml</ImpactActor>
-      <Sound>attack/weapon/w40k/gauss.xml</Sound>
+      <Damage><Pierce>80</Pierce><Fire>45</Fire></Damage>
+      <Radius>4</Radius>
+      <Beam></Beam>
+      <Sound>attack/weapon/w40k/heat_ray.xml</Sound>
       <FromBarrel></FromBarrel>
-      <FlashActor>particle/dow_fx/gauss_impact_flash.xml</FlashActor>
     </CannonRight>
   </SideWeapons>
+  <LaserBeam>
+    <BeamActorPrefix>props/units/weapons/heat_ray/beam_</BeamActorPrefix>
+    <BeamStep>4</BeamStep>
+    <MaxBeamLength>100</MaxBeamLength>
+    <Duration>0.7</Duration>
+    <Muzzle>0,14.6,-0.6</Muzzle>
+    <TargetHeight>1.6</TargetHeight>
+    <ImpactActor>props/units/weapons/heat_ray/impact.xml</ImpactActor>
+    <GroundFire>special/heat_ray_fire</GroundFire>
+  </LaserBeam>
   <Veterancy/>
   <Decay>
     <SinkingAnim>false</SinkingAnim>

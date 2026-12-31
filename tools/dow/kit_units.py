@@ -32,6 +32,7 @@ pelo actor de origem art/actors/units/tripo/marines/techmarine.xml.
 Lido por tools/dow/factions.py (setup/apply, depois das facções derivadas: a
 Vraks e as Sororitas não herdam os Ratlings) e tools/dow/gen_dow.py (assets).
 """
+import heat_ray
 import copy
 import legion_units as LU
 
@@ -102,7 +103,8 @@ ACTOR_TEXT = {
 		melee=False, shoot="shoot", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/tau/"),
 	"units/necron/seraptek.xml": LU._creature("nc_seraptek", "Seraptek Heavy Construct: a aranha de guerra dos Necrons", walk_speed=6, run_speed=8,
 		melee=True, shoot="shoot", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/necron/").replace(
-		'file="creature/nc_seraptek/attack.dae" name="attack_melee"', 'file="creature/nc_seraptek/melee.dae" name="attack_melee"'),
+		'file="creature/nc_seraptek/attack.dae" name="attack_melee"', 'file="creature/nc_seraptek/melee.dae" name="attack_melee"').replace(
+		'\t\t\t<props>\n\t\t\t\t<prop actor="particle/muzzleflash_1.xml" attachpoint="root"/>\n\t\t\t</props>\n', ""),  # o brilho da boca vem com o feixe
 	"units/tyranids/hierophant.xml": LU._creature("ty_hierophant", "Hierofante: o bio-titã Tyranid", walk_speed=5, run_speed=7,
 		melee=True, shoot="shoot", skel="skeletal/tyranids/").replace(
 		'file="creature/ty_hierophant/attack.dae" name="attack_melee"', 'file="creature/ty_hierophant/melee.dae" name="attack_melee"'),
@@ -259,10 +261,10 @@ def apply(FACTIONS):
 	# Monólito novo (2026-12-31, monolito.glb): a arma suprema móvel.
 	import monolith_fx
 	nc["units"]["monolith"] = U("Monólito", "units/necron/monolith.xml", "units/necron/nc_monolith.png", 7500, H.A_TANK, 4.5,
-		R("Raio mortal", 100, 4000, ammo="gauss_heavy", snd="gauss", splash=(6, {"Fire": 35}), vs=H.AT, Pierce=40, Fire=40),
+		R("Raio mortal", 100, 2800, ammo="gauss_heavy", snd="heat_ray", splash=(6, {"Fire": 35}), vs=H.AT, Pierce=100, Fire=60),
 		kind="hover", regen=3.0, vision=110,
-		desc="A arma suprema dos Necrons: uma fortaleza flutuante com quatro canhões gauss, um em cada lado. Cada canhão atira sozinho, mas só em quem estiver até 30 graus do centro do seu lado; o cristal do topo dispara o raio mortal. Uma relíquia por vez.")
-	nc["units"]["monolith"].update(side_weapons=monolith_fx.cannons(), launch=15)
+		desc="A arma suprema dos Necrons: uma fortaleza flutuante com quatro canhões de raio térmico, um em cada lado. Cada canhão atira sozinho, mas só em quem estiver até 30 graus do centro do seu lado; o cristal do topo dispara o raio mortal. Todos os feixes deixam o chão em chamas. Uma relíquia por vez.")
+	nc["units"]["monolith"].update(side_weapons=monolith_fx.cannons(), launch=15, beam=heat_ray.beam_xml(monolith_fx.CRYSTAL))
 	nc["relic"]["monolith"] = V("monolith", (1100, 850), at="fortress", tier=3, pop=12, time=110)
 	nc["relic"]["doomsday_ark"] = V("doomsday_ark", (950, 750), at="fortress", tier=3, pop=12, time=95)
 	nc["units"]["annihilation_barge"] = U("Annihilation Barge", "units/necron/annihilation_barge.xml", "units/necron/nc_annihilation_barge.png",
@@ -364,9 +366,10 @@ def super_units(FACTIONS):
 	_tip(tau, "fortress", "ou o Ta'unar Supremacy.", " ")
 	nc = FACTIONS["necron"]
 	nc["units"]["seraptek"] = U("Seraptek Heavy Construct", "units/necron/seraptek.xml", "units/necron/nc_seraptek.png", 8500, HUGE, 6.5,
-		R("Lança de singularidade", 100, 2400, ammo="gauss_heavy", snd="gauss", splash=(6, {"Fire": 40}), vs=H.AT, Pierce=70, Fire=70),
+		R("Lança de singularidade", 100, 2800, ammo="gauss_heavy", snd="heat_ray", splash=(6, {"Fire": 45}), vs=H.AT, Pierce=100, Fire=70),
 		M("Lâminas dos arcos", 1600, rng=8, splash=(5, {"Hack": 40}), Hack=90, Crush=50), kind="walker", regen=3.0,
-		desc="O constructo de guerra dos C'tan: anda sobre quatro patas, a lança de singularidade abre blindados e os arcos cortam o que chegar perto. Uma relíquia por vez.")
+		desc="O constructo de guerra dos C'tan: anda sobre quatro patas, a lança de singularidade é um feixe de luz contínuo que derrete blindados e deixa o chão em chamas, e os arcos cortam o que chegar perto. Uma relíquia por vez.")
+	nc["units"]["seraptek"]["beam"] = heat_ray.beam_xml((0.0, 6.9, 2.1))  # o olho verde do corpo
 	nc["relic"]["seraptek"] = V("seraptek", (1000, 800), at="fortress", tier=3, pop=12, time=100)
 	nc["tooltips"]["fortress"] = nc["tooltips"]["fortress"].replace(", ou a Doomsday Ark", ", a Doomsday Ark")
 	_tip(nc, "fortress", "ou o Seraptek Heavy Construct, a aranha de guerra.", ", ")

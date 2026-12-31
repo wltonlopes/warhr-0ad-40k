@@ -7,7 +7,7 @@
  *
  * O feixe é uma entidade de efeito criada a partir de um actor de partículas
  * em espaço local (art/actors/props/units/weapons/laser_beam/beam_NNN.xml),
- * (ou de malha: tools/dow/heat_ray.py, raio térmico do Triarch Stalker),
+ * (ou de malha: tools/dow/heat_ray.py, raio térmico dos Necrons),
  * girada e inclinada na direção do alvo; o feixe é desenhado ao longo do
  * eixo local -Z, que é a frente de qualquer modelo no 0 A.D. Como actors não podem ser
  * escalados, há um actor por comprimento, de BeamStep em BeamStep metros.
@@ -126,10 +126,10 @@ LaserBeam.prototype.GetHitPosition = function(muzzle, targetPosition, target)
  * Desenha o feixe até o alvo. O dano é aplicado pelo Attack.
  * @param {Vector3D} targetPosition - Posição do alvo (no chão).
  * @param {number} target - O alvo.
+ * @param {Vector3D} [muzzle] - De onde sai, se não for da arma principal (SideWeapons.js).
  */
-LaserBeam.prototype.Fire = function(targetPosition, target)
+LaserBeam.prototype.Fire = function(targetPosition, target, muzzle = this.GetMuzzlePosition())
 {
-	const muzzle = this.GetMuzzlePosition();
 	if (!muzzle)
 		return;
 	targetPosition = this.GetHitPosition(muzzle, targetPosition, target);
@@ -151,6 +151,9 @@ LaserBeam.prototype.Fire = function(targetPosition, target)
 	if (cmpBeamPosition)
 	{
 		cmpBeamPosition.JumpTo(muzzle.x, muzzle.z);
+		// O motor desliza da altura anterior até a nova durante um turno (o feixe
+		// subiria do chão até a boca); repetir a mesma altura zera essa diferença.
+		cmpBeamPosition.SetHeightFixed(muzzle.y);
 		cmpBeamPosition.SetHeightFixed(muzzle.y);
 		cmpBeamPosition.SetYRotation(Math.atan2(dx, dz));
 		// O engine soma 180° à rotação Y, então a frente do actor é o eixo
