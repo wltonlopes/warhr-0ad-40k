@@ -19,6 +19,8 @@ from xml.sax.saxutils import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import w40k_data as D
+sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dow"))
+import chain_sound  # noqa: E402
 from meshbox import mesh_box
 
 MOD = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # warhr/tools/fps -> warhr
@@ -207,6 +209,8 @@ def unit_template(race, uid, u, actor):
         sounds["attack_ranged"] = u["sound"]
     sounds["attack_impact_ranged"] = "attack/impact/arrow_impact.xml"
     sounds.update(u["sounds_extra"])
+    if u["melee"] and chain_sound.is_chain(u["melee"]["name"], actor):
+        sounds["attack_melee"] = chain_sound.GROUP
     snd = "".join(f"      <{k}>{v}</{k}>\n" for k, v in sounds.items())
     passability = "    <PassabilityClass>large</PassabilityClass>\n" if u["size"] == "large" else ""
     anchor = "  <Position>\n    <Anchor>roll</Anchor>\n  </Position>\n" if u["kind"] == "vehicle" else ""
@@ -534,6 +538,29 @@ for snd in ["lasgun", "pulse", "gauss", "railgun", "splinter", "multilaser", "cl
 	<Threshold>1</Threshold>
 	<Path>audio/attack/weapon/w40k/</Path>
 	<Sound>{snd}.ogg</Sound>
+</SoundGroup>
+''')
+
+# Motosserra: quatro variações sorteadas (tools/dow/chain_sound.py diz quem usa).
+write("audio/attack/weapon/w40k/chainsword.xml", '''<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<SoundGroup>
+	<Gain>0.6</Gain>
+	<Priority>75</Priority>
+	<ConeGain>1</ConeGain>
+	<Looping>0</Looping>
+	<RandOrder>1</RandOrder>
+	<RandGain>1</RandGain>
+	<GainUpper>0.65</GainUpper>
+	<GainLower>0.5</GainLower>
+	<RandPitch>1</RandPitch>
+	<PitchUpper>1.1</PitchUpper>
+	<PitchLower>0.92</PitchLower>
+	<Threshold>1</Threshold>
+	<Path>audio/attack/weapon/w40k/</Path>
+	<Sound>chainsword_1.ogg</Sound>
+	<Sound>chainsword_2.ogg</Sound>
+	<Sound>chainsword_3.ogg</Sound>
+	<Sound>chainsword_4.ogg</Sound>
 </SoundGroup>
 ''')
 

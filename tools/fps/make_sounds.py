@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Sintetiza os sons das armas de energia (nenhum mod tinha): laser, pulso,
 gauss, trilho, estilhaço e garras.  Gera audio/attack/weapon/w40k/*.ogg (ffmpeg).
-Uso: python3 tools/make_sounds.py"""
-import os, subprocess, wave
+Uso: python3 tools/fps/make_sounds.py [nome...]  (sem nome: todos; sem ffmpeg, usa a libsndfile)"""
+import ctypes, os, shutil, subprocess, sys, wave
 import numpy as np
 
 MOD = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # warhr/tools/fps -> warhr
@@ -36,8 +36,34 @@ def lowpass(x, k):
         y[i] = acc
     return y
 
-def save(name, x):
-    x = x / (np.max(np.abs(x)) + 1e-9) * 0.85
+def save_sndfile(path, x):
+    """Grava OGG Vorbis pela libsndfile (qualidade 0.5, como o -q:a 5)."""
+    class Info(ctypes.Structure):
+        _fields_ = [("frames", ctypes.c_int64)] + [(k, ctypes.c_int) for k in ("samplerate", "channels", "format", "sections", "seekable")]
+    lib = ctypes.CDLL("libsndfile.so.1")
+    lib.sf_open.restype = ctypes.c_void_p
+    lib.sf_open.argtypes = [ctypes.c_char_p, ctypes.c_int, ctypes.c_void_p]
+    lib.sf_command.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p, ctypes.c_int]
+    lib.sf_writef_double.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int64]
+    lib.sf_close.argtypes = [ctypes.c_void_p]
+    info = Info(0, SR, 1, 0x200060, 0, 0)  # SF_FORMAT_OGG | SF_FORMAT_VORBIS
+    f = lib.sf_open(path.encode(), 0x20, ctypes.byref(info))
+    if not f:
+        raise RuntimeError("libsndfile não abriu " + path)
+    quality = ctypes.c_double(0.5)
+    lib.sf_command(f, 0x1300, ctypes.byref(quality), 8)  # SFC_SET_VBR_ENCODING_QUALITY
+    x = np.ascontiguousarray(x, dtype=np.float64)
+    lib.sf_writef_double(f, x.ctypes.data, len(x))
+    lib.sf_close(f)
+
+def save(name, x, peak=0.85):
+    if sys.argv[1:] and name.split("_")[0] not in sys.argv[1:]:
+        return
+    x = x / (np.max(np.abs(x)) + 1e-9) * peak
+    if not shutil.which("ffmpeg"):
+        save_sndfile(os.path.join(OUT, name + ".ogg"), x)
+        print("som", name)
+        return
     wav = os.path.join(OUT, name + ".wav")
     with wave.open(wav, "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
@@ -82,3 +108,30 @@ save("multilaser", mix(sweep(1400, 200, d, "saw") * env(n, decay=8) * 0.6, sweep
 # Garras/lâmina demoníaca: rasgo.
 d = 0.3; n = int(d * SR)
 save("claws", mix(lowpass(noise(d), 0.5) * env(n, attack=0.02, decay=10), sweep(300, 120, d, "saw") * env(n, decay=12) * 0.3))
+
+# Espada-serra: o motor acelera, cai de giro ao morder e volta. Quatro variações
+# (rotação e hora da mordida), sorteadas pelo grupo chainsword.xml.
+def band(x, lo, hi):
+    """Passa-faixa de bordas suaves, pela FFT."""
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    return np.fft.irfft(np.fft.rfft(x) / ((1 + (lo / np.maximum(f, 1)) ** 4) * (1 + (f / hi) ** 4)), len(x))
+
+def chainsaw(dur, idle, top, bite):
+    n = int(dur * SR); t = np.arange(n) / SR
+    hz = np.interp(t, [0, 0.13, bite, bite + 0.12, dur - 0.12, dur], [idle, top, top, top * 0.68, top * 0.9, idle])
+    hz *= 1 + 0.03 * band(rng.standard_normal(n), 2, 25) / 0.03
+    cyc = np.cumsum(hz) / SR
+    k = cyc.astype(int); ph = cyc - k
+    power = rng.uniform(0.7, 1.0, k[-1] + 2)[k]  # cada explosão do cilindro sai um pouco diferente
+    motor = power * (np.exp(-ph * 5) * np.sin(2 * np.pi * ph * 3) + 0.5 * np.exp(-ph * 9) * (1 - 2 * ph))
+    exhaust = band(rng.standard_normal(n), 300, 1800) * np.exp(-ph * 4) * power
+    teeth = 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * cyc * 5))  # elos da corrente
+    chain = band(rng.standard_normal(n), 2200, 7000) * (0.35 + 0.65 * teeth)
+    cut = np.exp(-((t - bite - 0.13) / 0.14) ** 2)  # a mordida
+    metal = sum(np.sin(2 * np.pi * f * t + rng.uniform(0, 6)) for f in (1730, 2610, 3890)) * teeth
+    x = motor * 1.1 + exhaust * 1.6 + chain * (0.35 + 1.3 * cut) + metal * 0.10 * cut
+    x = np.tanh(band(x, 70, 9000) * 1.5)
+    return x * np.minimum(1, t / 0.03) * np.minimum(1, (dur - t) / 0.18) ** 1.5
+
+for i, args in enumerate([(0.85, 60, 128, 0.22), (0.78, 66, 140, 0.18), (0.92, 56, 118, 0.27), (0.8, 62, 133, 0.30)]):
+    save("chainsword_%d" % (i + 1), chainsaw(*args), 0.7)

@@ -48,6 +48,7 @@
   <Sound>
     <SoundGroups>
       <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+      <attack_melee>attack/weapon/w40k/chainsword.xml</attack_melee>
     </SoundGroups>
   </Sound>
   <UnitMotion>

@@ -36,6 +36,7 @@ W40K = os.path.join(MODS, "40k_wars")
 sys.path.insert(0, HERE)
 import factions as F  # noqa: E402
 import struct_fx  # noqa: E402
+import chain_sound  # noqa: E402
 import techs as tech_table  # noqa: E402  (techs() abaixo são as fases)
 import ritual_fx  # noqa: E402
 import creep  # noqa: E402
@@ -330,6 +331,8 @@ def unit_template(civ, key, u, f, role="soldier"):
 	out += "  <Sound>\n    <SoundGroups>\n%s" % voice_sounds(speech, role == "builder")
 	if snd:
 		out += "      <attack_ranged>%s</attack_ranged>\n      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>\n" % snd
+	if u["melee"] and chain_sound.is_chain(u["melee"]["name"], u["model"]):
+		out += "      <attack_melee>%s</attack_melee>\n" % chain_sound.GROUP
 	out += "    </SoundGroups>\n  </Sound>\n"
 	agility = ""
 	if agile:

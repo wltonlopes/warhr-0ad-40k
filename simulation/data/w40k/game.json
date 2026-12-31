@@ -114,7 +114,7 @@
 			"mag": -1,
 			"range": 5.5,
 			"arc": 75,
-			"sound": "audio/attack/weapon/swordhit_12a.ogg",
+			"sound": "audio/attack/weapon/w40k/chainsword_1.ogg",
 			"recoil": 0,
 			"viewmodel": "chainsword"
 		},
@@ -130,7 +130,7 @@
 			"mag": -1,
 			"range": 5.5,
 			"arc": 80,
-			"sound": "audio/attack/weapon/swordhit_12a.ogg",
+			"sound": "audio/attack/weapon/w40k/chainsword_1.ogg",
 			"recoil": 0,
 			"viewmodel": "chainsword"
 		},
@@ -826,7 +826,7 @@
 			"cooldown": 650,
 			"range": 5.5,
 			"arc": 75,
-			"sound": "audio/attack/weapon/swordhit_12a.ogg",
+			"sound": "audio/attack/weapon/w40k/chainsword_1.ogg",
 			"viewmodel": "chainsword"
 		},
 		"fist": {

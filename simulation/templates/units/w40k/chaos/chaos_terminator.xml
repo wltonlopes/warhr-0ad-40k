@@ -70,6 +70,7 @@
     <SoundGroups>
       <attack_ranged>attack/weapon/machine_gun.xml</attack_ranged>
       <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+      <attack_melee>attack/weapon/w40k/chainsword.xml</attack_melee>
     </SoundGroups>
   </Sound>
   <UnitMotion>

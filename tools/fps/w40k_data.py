@@ -19,6 +19,7 @@ S_BOLT, S_PISTOL, S_FLAME, S_CANNON = W + "machine_gun.ogg", W + "rifle_real_var
 S_LAS, S_LASP, S_PULSE, S_RAIL = W + "w40k/lasgun.ogg", W + "w40k/laspistol.ogg", W + "w40k/pulse.ogg", W + "w40k/railgun.ogg"
 S_GAUSS, S_SPLINTER, S_MULTI, S_CLAWS = W + "w40k/gauss.ogg", W + "w40k/splinter.ogg", W + "w40k/multilaser.ogg", W + "w40k/claws.ogg"
 S_SWORD = "audio/attack/weapon/swordhit_12a.ogg"
+S_CHAIN = "audio/attack/weapon/w40k/chainsword_1.ogg"
 
 
 def gun(name, dmg, rof, mag, reserve, reload, spread, rng, proj, impact, sound, vm, recoil=1.0, speed=300, auto=True,
@@ -53,8 +54,8 @@ WEAPONS = {
                         splash={"radius": 2, "damage": {"Crush": 10}}),
     "bolt_pistol": gun("Pistola Bolt", {"Pierce": 30, "Crush": 6}, 260, 10, -1, 1500, 1.0, 80, TR_RIFLE, IMP_BULLET, S_PISTOL, "pistol", 1.2, auto=False, speed=280),
     "heavy_flamer": flamer("Lança-chamas Pesado", {"Fire": 16}, 24),
-    "chainsword": blade("Espada-serra", {"Hack": 70, "Pierce": 12}, 520, 5.5, 75, "chainsword"),
-    "chainaxe": blade("Machado-serra", {"Hack": 95, "Pierce": 10}, 650, 5.5, 80, "chainsword"),
+    "chainsword": blade("Espada-serra", {"Hack": 70, "Pierce": 12}, 520, 5.5, 75, "chainsword", S_CHAIN),
+    "chainaxe": blade("Machado-serra", {"Hack": 95, "Pierce": 10}, 650, 5.5, 80, "chainsword", S_CHAIN),
     # Astra Militarum
     "lasgun": gun("Fuzil Laser", {"Pierce": 14}, 170, 40, 400, 1800, 1.2, 100, LAS, None, S_LAS, "lasgun", 0.5, speed=340),
     "hellgun": gun("Fuzil Infernal", {"Pierce": 20, "Fire": 4}, 160, 30, 300, 2000, 1.2, 105, LAS, None, S_LAS, "lasgun", 0.6, speed=360),
@@ -103,7 +104,7 @@ WEAPONS = {
 }
 
 MELEE = {
-    "chainsword": {"name": "Golpe de Espada-serra", "damage": {"Hack": 60, "Pierce": 10}, "cooldown": 650, "range": 5.5, "arc": 75, "sound": S_SWORD, "viewmodel": "chainsword"},
+    "chainsword": {"name": "Golpe de Espada-serra", "damage": {"Hack": 60, "Pierce": 10}, "cooldown": 650, "range": 5.5, "arc": 75, "sound": S_CHAIN, "viewmodel": "chainsword"},
     "fist": {"name": "Punho de Combate", "damage": {"Crush": 160}, "cooldown": 1400, "range": 5, "arc": 60, "sound": "audio/attack/weapon/swordhit_17a.ogg", "knock": True, "viewmodel": "chainsword"},
     "bayonet": {"name": "Baioneta", "damage": {"Hack": 40, "Pierce": 10}, "cooldown": 800, "range": 4, "arc": 60, "sound": "audio/attack/weapon/swordhit_14a.ogg", "viewmodel": "lasgun"},
     "bash": {"name": "Coronhada", "damage": {"Hack": 45, "Crush": 30}, "cooldown": 900, "range": 4.5, "arc": 70, "sound": "audio/attack/weapon/swordhit_14a.ogg"},
