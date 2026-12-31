@@ -6,6 +6,16 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/marines/reator_level2.dae</mesh>
+			<props>
+				<prop actor="particle/dow_fx/marines_reator_level2_core0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/marines_reator_level2_core1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/marines_reator_level2_vent2.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/marines_reator_level2_steam3.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/marines_reator_level2_vent4.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/marines_reator_level2_steam5.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/marines_reator_level2_vent6.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/marines_reator_level2_steam7.xml" attachpoint="root"/>
+			</props>
 			<textures>
 				<texture file="structural/marines/reator_level2.png" name="baseTex"/>
 				<texture file="structural/common/flat_norm.png" name="normTex"/>

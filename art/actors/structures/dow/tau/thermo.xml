@@ -6,6 +6,14 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/tau/tau_thermo_plasma.dae</mesh>
+			<props>
+				<prop actor="particle/dow_fx/tau_thermo_plasma_core0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/tau_thermo_plasma_motes1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/tau_thermo_plasma_arcs2_0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/tau_thermo_plasma_arcs2_1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/tau_thermo_plasma_arcs2_2.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/tau_thermo_plasma_arcs2_flash.xml" attachpoint="root"/>
+			</props>
 			<textures>
 				<texture file="structural/tau/tau_thermo_plasma.png" name="baseTex"/>
 				<texture file="structural/common/flat_norm.png" name="normTex"/>

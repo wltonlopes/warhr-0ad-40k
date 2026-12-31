@@ -6,6 +6,13 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/dark_eldar/dark_eldar_thermo_plasma.dae</mesh>
+			<props>
+				<prop actor="particle/dow_fx/dark_eldar_thermo_plasma_core0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/dark_eldar_thermo_plasma_embers1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/dark_eldar_thermo_plasma_core2.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/dark_eldar_thermo_plasma_core3.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/dark_eldar_thermo_plasma_core4.xml" attachpoint="root"/>
+			</props>
 			<textures>
 				<texture file="structural/dark_eldar/dark_eldar_thermo_plasma.png" name="baseTex"/>
 				<texture file="structural/common/flat_norm.png" name="normTex"/>

@@ -6,6 +6,14 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/sororitas/sacred_plasma_generator.dae</mesh>
+			<props>
+				<prop actor="particle/dow_fx/sororitas_sacred_plasma_generator_core0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/sororitas_sacred_plasma_generator_arcs1_0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/sororitas_sacred_plasma_generator_arcs1_1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/sororitas_sacred_plasma_generator_arcs1_2.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/sororitas_sacred_plasma_generator_arcs1_flash.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/sororitas_sacred_plasma_generator_motes2.xml" attachpoint="root"/>
+			</props>
 			<textures>
 				<texture file="structural/sororitas/sacred_plasma_generator.png" name="baseTex"/>
 				<texture file="structural/sororitas/sacred_plasma_generator_norm.png" name="normTex"/>

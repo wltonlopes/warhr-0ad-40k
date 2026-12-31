@@ -6,6 +6,15 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/mechanicus/mars_plasma_generator.dae</mesh>
+			<props>
+				<prop actor="particle/dow_fx/mechanicus_mars_plasma_generator_core0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/mechanicus_mars_plasma_generator_arcs1_0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/mechanicus_mars_plasma_generator_arcs1_1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/mechanicus_mars_plasma_generator_arcs1_2.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/mechanicus_mars_plasma_generator_arcs1_flash.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/mechanicus_mars_plasma_generator_motes2.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/mechanicus_mars_plasma_generator_core3.xml" attachpoint="root"/>
+			</props>
 			<textures>
 				<texture file="structural/mechanicus/mars_plasma_generator.png" name="baseTex"/>
 				<texture file="structural/mechanicus/archaeotech_archive_norm.png" name="normTex"/>

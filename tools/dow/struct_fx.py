@@ -10,7 +10,10 @@ maiores saem de várias caixas:
     finas empilhadas que seguem o arco ogival: um véu de brilho denso e
     faíscas girando);
   - reator Ork (gerador): raiozinhos aleatórios (textura de raio feita aqui,
-    vida bem curta, ângulo e lugar ao acaso) e um clarão a cada raio.
+    vida bem curta, ângulo e lugar ao acaso) e um clarão a cada raio;
+  - reatores das outras facções (REACTOR): energia no núcleo de cada modelo
+    (brilho que pulsa, raios, fagulhas que sobem), na cor da sua textura, e
+    vapor nas chaminés.
 
 Tamanhos tirados da caixa de cada malha (tools/models/export_report.json; no
 jogo: x e z no chão, y para cima). Grava art/particles/dow_fx/*.xml,
@@ -40,13 +43,16 @@ def write(rel, text):
 
 
 def particles(name, texture, rate, life, box, vel, size, color, force=0.0, spin=1.0, growth=0.0, start_full=False,
-		blend="add", header=HEADER):
+		blend="add", header=HEADER, turn=False):
 	"""box: ((x0, x1), (y0, y1), (z0, z1)); vel: idem; color: (r, g, b) ou
-	((r0, r1), (g0, g1), (b0, b1)). blend: add (luz) ou over (poeira)."""
+	((r0, r1), (g0, g1), (b0, b1)). blend: add (luz) ou over (poeira). turn: a
+	caixa gira com o prédio (sem isso ela fica alinhada ao mapa)."""
 	lines = ['<?xml version="1.0" encoding="utf-8"?>\n', header, "<particles>\n",
 		"    <texture>%s</texture>\n" % texture, '    <blend mode="%s"/>\n' % blend]
 	if start_full:
 		lines.append("    <start_full/>\n")
+	if turn:
+		lines.append("    <use_relative_position/>\n")
 	lines.append('    <constant name="emissionrate" value="%.2f"/>\n' % rate)
 	lines.append('    <uniform name="lifetime" min="%.2f" max="%.2f"/>\n' % life)
 	for axis, (a, b) in zip("xyz", box):
@@ -150,6 +156,107 @@ def ork_reactor_fx(key, r):
 	return out
 
 
+# Reatores: energia pela cor do núcleo de cada textura. O shader do jogo mistura
+# a cor da partícula com a do sol (textura branca sai acinzentada), então a cor
+# vem da textura: dow_glow_<cor>.png e dow_bolt_<cor>_<n>.png.
+PLASMA, VIOLET, HOT, GAUSS = "plasma", "violet", "hot", "gauss"
+ENERGY = {PLASMA: (30, 130, 255), VIOLET: (170, 30, 255), HOT: (255, 95, 10), GAUSS: (30, 255, 70)}
+
+
+def energy_textures():
+	"""Brilho redondo e raios de cada cor: miolo claro, borda na cor pura."""
+	import numpy as np
+	from PIL import Image
+	yy, xx = np.mgrid[0:64, 0:64]
+	d = np.clip(1 - np.hypot(xx - 31.5, yy - 31.5) / 31, 0, 1)
+	for name, rgb in ENERGY.items():
+		def save(rel, white, alpha):
+			path = os.path.join(MOD, rel)
+			if not os.path.isfile(path):
+				px = np.array(rgb) * (1 - white[..., None]) + 255 * white[..., None]
+				Image.fromarray(np.dstack([px, alpha * 255]).round().astype("uint8"), "RGBA").save(path)
+		save("art/textures/particles/dow_glow_%s.png" % name, 0.6 * d ** 4, d ** 1.4)
+		for i, bolt in enumerate(BOLTS):
+			a = np.asarray(Image.open(os.path.join(MOD, bolt)).convert("RGBA"), float) / 255
+			save("art/textures/particles/dow_bolt_%s_%d.png" % (name, i), np.clip((a[..., 0] - 0.5) * 2, 0, 1) * 0.85, a[..., 3])
+
+
+# modelo: [(efeito, cor, centro (x, altura, z), meia caixa (x, altura, z))], em
+# metros, medidos na malha (frente em -z). A caixa passa um pouco da superfície
+# do núcleo: partícula dentro da malha não aparece.
+REACTOR = {
+	"marines_reator_level1": [(k, PLASMA, (x, 3.1, -3.5), (0.5, 0.9, 0.15)) for x in (-3.05, 3.05) for k in ("core", "arcs")],
+	"marines_reator_level2": [("core", HOT, (x, 3.8, -4.3), (0.7, 0.5, 0.2)) for x in (-2.9, 2.9)] +
+		[(k, HOT, (x, 11.0, 4.7), (0.3, 0.1, 0.3)) for x in (-2.35, 0, 2.35) for k in ("vent", "steam")],
+	"chaos_reator_lvel_01": [(k, VIOLET, (x, 4.1, 2.4), (1.7, 1.0, 1.7)) for x in (-5.0, 5.0) for k in ("core", "arcs")] +
+		[("motes", VIOLET, (x, 3.0, -1.6), (1.0, 0.2, 1.0)) for x in (-5.0, 5.0)],
+	"chaos_reator_level_02": [("core", HOT, (0, 3.8, -2.2), (1.3, 0.8, 0.2)), ("embers", HOT, (0, 6.6, 0), (1.6, 0.3, 1.4))] +
+		[(k, HOT, (x, 2.2, -1.7), (0.9, 0.4, 0.9)) for x in (-6.3, 6.3) for k in ("core", "embers")],
+	"dark_eldar_plasma_generator": [("core", VIOLET, (0, 4.4, -0.4), (1.7, 0.6, 1.7)), ("arcs", VIOLET, (0, 4.6, -0.3), (2.3, 0.9, 2.3)),
+		("motes", VIOLET, (0, 4.6, 0), (2.0, 0.3, 2.0))],
+	"dark_eldar_thermo_plasma": [("core", HOT, (0, 1.8, -5.0), (0.8, 0.8, 0.8)), ("embers", HOT, (0, 5.0, 0), (1.2, 0.3, 1.2)),
+		("core", VIOLET, (0, 5.0, 0), (1.0, 0.3, 1.0))] + [("core", HOT, (x, 4.6, -1.6), (0.4, 0.9, 0.4)) for x in (-4.7, 4.7)],
+	"imperial_reator_level_01": [(k, PLASMA, (x, 3.5, -2.55), (0.7, 0.6, 0.15)) for x in (-2.05, 2.05) for k in ("core", "arcs")] +
+		[("steam", PLASMA, (x, 5.6, -0.6), (0.4, 0.1, 0.4)) for x in (-2.05, 2.05)],
+	"mechanicus_mars_plasma_generator": [("core", PLASMA, (0, 8.1, 0.8), (1.0, 0.2, 1.0)), ("arcs", PLASMA, (0, 8.5, 0.8), (1.7, 0.7, 1.7)),
+		("motes", PLASMA, (0, 8.1, 0.8), (1.1, 0.2, 1.1)), ("core", PLASMA, (0, 4.6, -2.4), (1.0, 1.0, 0.2))],
+	"mechanicus_thermic_plasma_reactor": [("core", HOT, (0, 11.6, 0.5), (1.1, 0.2, 1.1)), ("embers", HOT, (0, 11.6, 0.5), (1.2, 0.2, 1.2)),
+		("steam", HOT, (0, 12.0, 0.5), (0.8, 0.2, 0.8)), ("core", HOT, (0, 3.6, -5.0), (0.9, 1.2, 0.3))],
+	"necron_plasma_generator": [("core", GAUSS, (0, 4.6, -0.6), (2.0, 0.9, 2.6)), ("arcs", GAUSS, (0, 5.4, 0), (2.4, 1.5, 2.4))],
+	"necron_thermo_plasma": [("core", GAUSS, (0, 5.8, 0.2), (3.0, 0.4, 0.5)), ("arcs", GAUSS, (0, 6.2, 0.2), (3.4, 0.7, 0.8)),
+		("core", HOT, (0, 3.0, -3.0), (1.2, 0.3, 0.6))],
+	"sororitas_sacred_plasma_generator": [("core", PLASMA, (0, 9.6, -0.8), (2.2, 1.6, 2.4)), ("arcs", PLASMA, (0, 9.6, -0.6), (1.9, 1.4, 2.0)),
+		("motes", PLASMA, (0, 11.8, -0.6), (1.6, 0.5, 1.6))],
+	"sororitas_thermo_plasma_shrine": [("core", HOT, (0, 11.2, -0.4), (2.8, 2.0, 3.2)), ("embers", HOT, (0, 14.0, -0.2), (2.4, 0.5, 2.4)),
+		("steam", HOT, (3.9, 16.8, 2.7), (0.4, 0.1, 0.4))],
+	"tau_plasma_generator": [("core", PLASMA, (0, 4.6, 0), (1.9, 1.5, 1.9)), ("arcs", PLASMA, (0, 4.6, 0.1), (2.0, 1.6, 2.0))],
+	"tau_thermo_plasma": [("core", PLASMA, (0, 6.7, 0.7), (2.6, 0.2, 2.6)), ("motes", PLASMA, (0, 6.8, 0.7), (2.8, 0.2, 2.8)),
+		("arcs", PLASMA, (0, 7.0, 0.7), (3.0, 0.5, 3.0))],
+	"eldar_reator_eldar_01": [("core", PLASMA, (0, 4.6, 0), (2.1, 1.9, 2.1)), ("arcs", PLASMA, (0, 5.0, 0), (2.4, 1.9, 2.2))],
+	"eldar_reator_eldar_02": [("core", HOT, (0, 4.3, -0.2), (1.8, 1.6, 1.8)), ("motes", HOT, (0, 5.6, -0.2), (1.8, 0.4, 1.8)),
+		("arcs", HOT, (0, 4.8, -0.3), (2.2, 1.0, 2.2))],
+}
+
+
+def reactor_fx(key):
+	"""Energia no núcleo do reator (REACTOR); raios só onde o núcleo é elétrico."""
+	if key not in REACTOR:
+		return ""
+	bolt_textures()
+	energy_textures()
+	out = ""
+	emit = lambda *a, **k: particles(*a, turn=True, **k)
+	still = ((0, 0), (0, 0), (0, 0))
+	light = ((0.8, 1.0),) * 3
+	for n, (kind, color, (x, y, z), (rx, ry, rz)) in enumerate(REACTOR[key]):
+		glow = "art/textures/particles/dow_glow_%s.png" % color
+		if kind in ("core", "arcs") and min(rx, rz) >= 0.9:  # núcleo redondo: mais energia do lado de fora dele
+			rx, rz = rx * 1.3, rz * 1.3
+		box = ((x - rx, x + rx), (y - ry, y + ry), (z - rz, z + rz))
+		name = "%s_%s%d" % (key, kind, n)
+		wide = max(rx, ry, rz)
+		if kind == "core":  # brilho que pulsa
+			out += emit(name, glow, 6 + 3 * wide, (0.5, 1.1), box, ((0, 0), (0, 0.3), (0, 0)),
+				(1.4 + 0.4 * wide, 2.2 + 0.6 * wide), light, spin=0.4, start_full=True)
+		elif kind == "arcs":  # descargas, como as do reator Ork
+			for i in range(len(BOLTS)):
+				out += emit("%s_%d" % (name, i), "art/textures/particles/dow_bolt_%s_%d.png" % (color, i), 1.4, (0.08, 0.2), box, still,
+					(1.6, 2.4 + 0.5 * wide), light, spin=0)
+			out += emit(name + "_flash", glow, 3.0, (0.08, 0.2), box, still, (1.6, 3.0), light, spin=0)
+		elif kind == "motes":  # pontos de energia que sobem
+			out += emit(name, glow, 7.0, (1.0, 2.2), box, ((-0.3, 0.3), (0.8, 2.0), (-0.3, 0.3)), (0.5, 1.0), light,
+				spin=1.0, start_full=True)
+		elif kind == "embers":
+			out += emit(name, "art/textures/particles/sparks_ash_embers.png", 7.0, (0.8, 1.8), box,
+				((-0.5, 0.5), (1.2, 2.8), (-0.5, 0.5)), (0.3, 0.7), ((0.95, 1.0), (0.45, 0.65), (0.08, 0.2)), spin=3)
+		elif kind == "vent":  # boca quente da chaminé
+			out += emit(name, glow, 3.5, (0.5, 1.0), box, ((0, 0), (0.2, 0.6), (0, 0)), (1.2, 2.0), light, spin=0.4)
+		elif kind == "steam":
+			out += emit(name, WHITE, 3.0, (1.6, 2.8), box, ((0.1, 0.5), (0.9, 1.7), (-0.2, 0.2)), (0.8, 1.4),
+				((0.3, 0.4), (0.3, 0.4), (0.32, 0.42)), growth=0.7, spin=0.5, blend="over", start_full=True)
+	return out
+
+
 # Tirânidas: o que cada prédio solta, em frações da caixa da malha (x da
 # esquerda para a direita, y da frente para trás, z do chão ao topo), as mesmas
 # de tools/models/tyranid_alive.py (que anima a malha).
@@ -217,7 +324,7 @@ def props_for(civ, role, key, r):
 	if civ == "tyranids":
 		return tyranid_fx(key, r)
 	if civ == "eldar" and key.startswith("eldar_"):
-		return eldar_fx(key, r)
+		return eldar_fx(key, r) + reactor_fx(key)
 	if civ == "orks" and role == "generator":
 		return ork_reactor_fx(key, r)
-	return ""
+	return reactor_fx(key)

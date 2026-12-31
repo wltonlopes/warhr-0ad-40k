@@ -6,6 +6,20 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/imperial/reator_level_01.dae</mesh>
+			<props>
+				<prop actor="particle/dow_fx/imperial_reator_level_01_core0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/imperial_reator_level_01_arcs1_0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/imperial_reator_level_01_arcs1_1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/imperial_reator_level_01_arcs1_2.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/imperial_reator_level_01_arcs1_flash.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/imperial_reator_level_01_core2.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/imperial_reator_level_01_arcs3_0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/imperial_reator_level_01_arcs3_1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/imperial_reator_level_01_arcs3_2.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/imperial_reator_level_01_arcs3_flash.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/imperial_reator_level_01_steam4.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/imperial_reator_level_01_steam5.xml" attachpoint="root"/>
+			</props>
 			<textures>
 				<texture file="structural/imperial/reator_level_01.png" name="baseTex"/>
 				<texture file="structural/common/flat_norm.png" name="normTex"/>

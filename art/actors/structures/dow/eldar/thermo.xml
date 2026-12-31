@@ -17,6 +17,12 @@
 				<prop actor="particle/dow_fx/eldar_reator_eldar_02_field_w0.xml" attachpoint="root"/>
 				<prop actor="particle/dow_fx/eldar_reator_eldar_02_field_w1.xml" attachpoint="root"/>
 				<prop actor="particle/dow_fx/eldar_reator_eldar_02_field_flash.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_reator_eldar_02_core0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_reator_eldar_02_motes1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_reator_eldar_02_arcs2_0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_reator_eldar_02_arcs2_1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_reator_eldar_02_arcs2_2.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/eldar_reator_eldar_02_arcs2_flash.xml" attachpoint="root"/>
 			</props>
 			<textures>
 				<texture file="structural/eldar/reator_eldar_02.png" name="baseTex"/>

@@ -6,6 +6,11 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/sororitas/thermo_plasma_shrine.dae</mesh>
+			<props>
+				<prop actor="particle/dow_fx/sororitas_thermo_plasma_shrine_core0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/sororitas_thermo_plasma_shrine_embers1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/sororitas_thermo_plasma_shrine_steam2.xml" attachpoint="root"/>
+			</props>
 			<textures>
 				<texture file="structural/sororitas/thermo_plasma_shrine.png" name="baseTex"/>
 				<texture file="structural/sororitas/thermo_plasma_shrine_norm.png" name="normTex"/>

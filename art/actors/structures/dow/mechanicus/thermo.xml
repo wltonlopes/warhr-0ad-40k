@@ -6,6 +6,12 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/mechanicus/thermic_plasma_reactor.dae</mesh>
+			<props>
+				<prop actor="particle/dow_fx/mechanicus_thermic_plasma_reactor_core0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/mechanicus_thermic_plasma_reactor_embers1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/mechanicus_thermic_plasma_reactor_steam2.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/mechanicus_thermic_plasma_reactor_core3.xml" attachpoint="root"/>
+			</props>
 			<textures>
 				<texture file="structural/mechanicus/thermic_plasma_reactor.png" name="baseTex"/>
 				<texture file="structural/mechanicus/archaeotech_archive_norm.png" name="normTex"/>

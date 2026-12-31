@@ -6,6 +6,14 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/chaos/reator_level_02.dae</mesh>
+			<props>
+				<prop actor="particle/dow_fx/chaos_reator_level_02_core0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/chaos_reator_level_02_embers1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/chaos_reator_level_02_core2.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/chaos_reator_level_02_embers3.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/chaos_reator_level_02_core4.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/chaos_reator_level_02_embers5.xml" attachpoint="root"/>
+			</props>
 			<textures>
 				<texture file="structural/chaos/reator_level_02.png" name="baseTex"/>
 				<texture file="structural/common/flat_norm.png" name="normTex"/>

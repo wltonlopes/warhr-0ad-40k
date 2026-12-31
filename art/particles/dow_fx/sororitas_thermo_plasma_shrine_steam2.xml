@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/struct_fx.py (gen_dow.py): mude lá e rode de novo. -->
+<particles>
+    <texture>art/textures/particles/fairy_glow_white.png</texture>
+    <blend mode="over"/>
+    <start_full/>
+    <use_relative_position/>
+    <constant name="emissionrate" value="3.00"/>
+    <uniform name="lifetime" min="1.60" max="2.80"/>
+    <uniform name="position.x" min="3.50" max="4.30"/>
+    <uniform name="position.y" min="16.70" max="16.90"/>
+    <uniform name="position.z" min="2.30" max="3.10"/>
+    <uniform name="angle" min="-3.14" max="3.14"/>
+    <uniform name="velocity.x" min="0.10" max="0.50"/>
+    <uniform name="velocity.y" min="0.90" max="1.70"/>
+    <uniform name="velocity.z" min="-0.20" max="0.20"/>
+    <uniform name="velocity.angle" min="-0.50" max="0.50"/>
+    <uniform name="size" min="0.80" max="1.40"/>
+    <constant name="size.growthRate" value="0.70"/>
+    <uniform name="color.r" min="0.300" max="0.400"/>
+    <uniform name="color.g" min="0.300" max="0.400"/>
+    <uniform name="color.b" min="0.320" max="0.420"/>
+</particles>

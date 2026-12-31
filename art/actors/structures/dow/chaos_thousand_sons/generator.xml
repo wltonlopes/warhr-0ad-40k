@@ -6,6 +6,20 @@
 	<group>
 		<variant frequency="1" name="Base">
 			<mesh>structural/chaos/reator_lvel_01.dae</mesh>
+			<props>
+				<prop actor="particle/dow_fx/chaos_reator_lvel_01_core0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/chaos_reator_lvel_01_arcs1_0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/chaos_reator_lvel_01_arcs1_1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/chaos_reator_lvel_01_arcs1_2.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/chaos_reator_lvel_01_arcs1_flash.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/chaos_reator_lvel_01_core2.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/chaos_reator_lvel_01_arcs3_0.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/chaos_reator_lvel_01_arcs3_1.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/chaos_reator_lvel_01_arcs3_2.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/chaos_reator_lvel_01_arcs3_flash.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/chaos_reator_lvel_01_motes4.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/chaos_reator_lvel_01_motes5.xml" attachpoint="root"/>
+			</props>
 			<textures>
 				<texture file="structural/chaos/reator_lvel_01.png" name="baseTex"/>
 				<texture file="structural/common/flat_norm.png" name="normTex"/>
