@@ -7,6 +7,7 @@
  *
  * O feixe é uma entidade de efeito criada a partir de um actor de partículas
  * em espaço local (art/actors/props/units/weapons/laser_beam/beam_NNN.xml),
+ * (ou de malha: tools/dow/heat_ray.py, raio térmico do Triarch Stalker),
  * girada e inclinada na direção do alvo; o feixe é desenhado ao longo do
  * eixo local -Z, que é a frente de qualquer modelo no 0 A.D. Como actors não podem ser
  * escalados, há um actor por comprimento, de BeamStep em BeamStep metros.
@@ -41,13 +42,37 @@ LaserBeam.prototype.Schema =
 		"<element name='ImpactActor'>" +
 			"<text/>" +
 		"</element>" +
+	"</optional>" +
+	"<optional>" +
+		"<element name='Muzzle' a:help='Local x,y,z of the barrel; used instead of MuzzleHeight.'>" +
+			"<text/>" +
+		"</element>" +
+	"</optional>" +
+	"<optional>" +
+		"<element name='GroundFire' a:help='Template (BurningGround) left where the beam hits, unless the target is flying.'>" +
+			"<text/>" +
+		"</element>" +
 	"</optional>";
+
+/** Alvo mais alto que isto (m) está voando: não deixa fogo no chão. */
+LaserBeam.prototype.FLYING_HEIGHT = 4;
 
 LaserBeam.prototype.GetMuzzlePosition = function()
 {
 	const cmpPosition = Engine.QueryInterface(this.entity, IID_Position);
 	if (!cmpPosition || !cmpPosition.IsInWorld())
 		return undefined;
+
+	if (this.template.Muzzle)
+	{
+		const position = cmpPosition.GetPosition();
+		const yaw = cmpPosition.GetRotation().y;
+		const [x, y, z] = this.template.Muzzle.split(",").map(Number);
+		return new Vector3D(
+			position.x + x * Math.cos(yaw) + z * Math.sin(yaw),
+			position.y + y,
+			position.z - x * Math.sin(yaw) + z * Math.cos(yaw));
+	}
 
 	const cmpVisual = Engine.QueryInterface(this.entity, IID_Visual);
 	if (cmpVisual)
@@ -68,14 +93,46 @@ LaserBeam.prototype.GetMuzzlePosition = function()
 };
 
 /**
+ * O ponto da borda do alvo virado para a arma: num prédio, o centro fica dentro
+ * das paredes e esconderia o impacto.
+ */
+LaserBeam.prototype.GetHitPosition = function(muzzle, targetPosition, target)
+{
+	const cmpFootprint = Engine.QueryInterface(target, IID_Footprint);
+	const cmpPosition = Engine.QueryInterface(target, IID_Position);
+	if (!cmpFootprint || !cmpPosition)
+		return targetPosition;
+
+	const dx = muzzle.x - targetPosition.x;
+	const dz = muzzle.z - targetPosition.z;
+	const distance = Math.hypot(dx, dz);
+	if (distance < 1)
+		return targetPosition;
+
+	const shape = cmpFootprint.GetShape();
+	let depth = shape.radius;
+	if (shape.type == "square")
+	{
+		const yaw = cmpPosition.GetRotation().y;
+		const localX = Math.abs(dx * Math.cos(yaw) - dz * Math.sin(yaw)) / distance;
+		const localZ = Math.abs(dx * Math.sin(yaw) + dz * Math.cos(yaw)) / distance;
+		depth = Math.min(shape.width / 2 / Math.max(localX, 0.001), shape.depth / 2 / Math.max(localZ, 0.001));
+	}
+	const k = Math.min(depth, distance * 0.8) / distance;
+	return new Vector3D(targetPosition.x + dx * k, targetPosition.y, targetPosition.z + dz * k);
+};
+
+/**
  * Desenha o feixe até o alvo. O dano é aplicado pelo Attack.
  * @param {Vector3D} targetPosition - Posição do alvo (no chão).
+ * @param {number} target - O alvo.
  */
-LaserBeam.prototype.Fire = function(targetPosition)
+LaserBeam.prototype.Fire = function(targetPosition, target)
 {
 	const muzzle = this.GetMuzzlePosition();
 	if (!muzzle)
 		return;
+	targetPosition = this.GetHitPosition(muzzle, targetPosition, target);
 
 	const end = new Vector3D(targetPosition.x, targetPosition.y + +(this.template.TargetHeight || 1.2), targetPosition.z);
 	const dx = end.x - muzzle.x;
@@ -103,10 +160,23 @@ LaserBeam.prototype.Fire = function(targetPosition)
 			SYSTEM_ENTITY, IID_AirSupportManager, "RemoveEffect", +this.template.Duration * 1000, beam);
 	}
 
+	const height = targetPosition.y - Engine.QueryInterface(SYSTEM_ENTITY, IID_Terrain).GetGroundLevel(targetPosition.x, targetPosition.z);
+	const flying = height > this.FLYING_HEIGHT;
+	if (this.template.GroundFire && !flying)
+	{
+		const fire = Engine.AddEntity(this.template.GroundFire);
+		if (fire != INVALID_ENTITY)
+		{
+			Engine.QueryInterface(fire, IID_Position).JumpTo(targetPosition.x, targetPosition.z);
+			Engine.QueryInterface(fire, IID_Ownership).SetOwner(Engine.QueryInterface(this.entity, IID_Ownership).GetOwner());
+		}
+	}
+
 	if (this.template.ImpactActor)
 		cmpManager.SpawnEffect({
 			"actor": this.template.ImpactActor,
 			"position": { "x": targetPosition.x, "z": targetPosition.z },
+			"height": flying ? height : 0,
 			"lifetime": +this.template.Duration
 		});
 };

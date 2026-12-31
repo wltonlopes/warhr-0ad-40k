@@ -45,6 +45,7 @@ SND = {
 	"pulse": "attack/weapon/w40k/pulse.xml",
 	"rail": "attack/weapon/w40k/railgun.xml",
 	"gauss": "attack/weapon/w40k/gauss.xml",
+	"heat_ray": "attack/weapon/w40k/heat_ray.xml",
 	"splinter": "attack/weapon/w40k/splinter.xml",
 	"multilaser": "attack/weapon/w40k/multilaser.xml",
 	"bolt": "attack/weapon/machine_gun.xml",

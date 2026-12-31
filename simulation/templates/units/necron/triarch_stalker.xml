@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Triarch Stalker: Andador da Guarda Triarca: caminha sobre as pernas bifurcadas e derrete blindados com o raio térmico; o piloto marca os alvos. -->
+<!-- Triarch Stalker: Andador da Guarda Triarca: caminha sobre as pernas bifurcadas e derrete blindados com um feixe de luz contínuo, que deixa o chão em chamas. -->
 <Entity parent="template_unit_champion_infantry_archer">
   <Attack replace="">
     <Ranged>
       <AttackName>Raio térmico</AttackName>
       <Damage>
-        <Pierce>60</Pierce>
-        <Fire>25</Fire>
+        <Pierce>100</Pierce>
+        <Fire>60</Fire>
       </Damage>
       <MaxRange>75</MaxRange>
       <MinRange>0</MinRange>
       <PrepareTime>300</PrepareTime>
-      <RepeatTime>2400</RepeatTime>
+      <RepeatTime>2800</RepeatTime>
       <Bonuses>
         <Specialist>
           <Classes>Vehicle Structure</Classes>
@@ -31,10 +31,10 @@
       </Projectile>
       <Splash>
         <Shape>Circular</Shape>
-        <Range>3</Range>
+        <Range>4</Range>
         <FriendlyFire>false</FriendlyFire>
         <Damage>
-          <Fire>15</Fire>
+          <Fire>35</Fire>
         </Damage>
       </Splash>
       <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
@@ -58,7 +58,7 @@
     <Civ>necron</Civ>
     <GenericName>Triarch Stalker</GenericName>
     <SpecificName>Necrons</SpecificName>
-    <Tooltip>Andador da Guarda Triarca: caminha sobre as pernas bifurcadas e derrete blindados com o raio térmico; o piloto marca os alvos.</Tooltip>
+    <Tooltip>Andador da Guarda Triarca: caminha sobre as pernas bifurcadas e derrete blindados com um feixe de luz contínuo, que deixa o chão em chamas.</Tooltip>
     <Icon>units/necron/nc_triarch_stalker.png</Icon>
     <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker Necron</Classes>
     <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
@@ -84,7 +84,7 @@
       <order_garrison>voice/w40k/necron/walk.xml</order_garrison>
       <order_attack>voice/w40k/necron/attack.xml</order_attack>
       <order_attack_move>voice/w40k/necron/attack.xml</order_attack_move>
-      <attack_ranged>attack/weapon/w40k/gauss.xml</attack_ranged>
+      <attack_ranged>attack/weapon/w40k/heat_ray.xml</attack_ranged>
       <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
     </SoundGroups>
   </Sound>
@@ -103,6 +103,16 @@
   <Repairable>
     <RepairTimeRatio>4.0</RepairTimeRatio>
   </Repairable>
+  <LaserBeam>
+    <BeamActorPrefix>props/units/weapons/heat_ray/beam_</BeamActorPrefix>
+    <BeamStep>4</BeamStep>
+    <MaxBeamLength>100</MaxBeamLength>
+    <Duration>0.7</Duration>
+    <Muzzle>0,8.35,3.3</Muzzle>
+    <TargetHeight>1.6</TargetHeight>
+    <ImpactActor>props/units/weapons/heat_ray/impact.xml</ImpactActor>
+    <GroundFire>special/heat_ray_fire</GroundFire>
+  </LaserBeam>
   <Veterancy/>
   <Decay>
     <SinkingAnim>false</SinkingAnim>

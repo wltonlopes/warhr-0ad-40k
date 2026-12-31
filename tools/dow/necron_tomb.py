@@ -12,6 +12,7 @@
 Lido por tools/dow/factions.py (setup/apply, sobre FACTIONS["necron"]) e
 tools/dow/gen_dow.py (assets, FOOTPRINT).
 """
+import heat_ray
 import legion_units as LU
 
 SKEL = "skeletal/necron/"
@@ -27,7 +28,8 @@ STRUCTURES = dict(hq="necron_dormant_monolith", barracks="necron_summoning_core"
 
 ACTOR_TEXT = {
 	"triarch_stalker": LU._creature("nc_triarch_stalker", "Triarch Stalker dos Necrons: o raio térmico", walk_speed=10, run_speed=13,
-		melee=False, shoot="shoot", death_fx="particle/destruction_smoke_small.xml", skel=SKEL),
+		melee=False, shoot="shoot", death_fx="particle/destruction_smoke_small.xml", skel=SKEL).replace(
+		'\t\t\t<props>\n\t\t\t\t<prop actor="particle/muzzleflash_1.xml" attachpoint="root"/>\n\t\t\t</props>\n', ""),  # o brilho da boca vem com o feixe
 }
 FOOTPRINT = {"necron:triarch_stalker": (6.0, 7.0, 11.0)}
 
@@ -44,14 +46,16 @@ def actor(name):
 def apply(f):
 	U, R, V = H.U, H.R, H.V
 	f["units"]["triarch_stalker"] = U("Triarch Stalker", actor("triarch_stalker"), "units/necron/nc_triarch_stalker.png", 2000, H.A_WALKER, 10.0,
-		R("Raio térmico", 75, 2400, ammo="gauss_heavy", snd="gauss", vs=H.AT, splash=(3, {"Fire": 15}), Pierce=60, Fire=25),
+		R("Raio térmico", 75, 2800, ammo="gauss_heavy", snd="heat_ray", vs=H.AT, splash=(4, {"Fire": 35}), Pierce=100, Fire=60),
 		kind="walker", regen=1.0, vision=100,
-		desc="Andador da Guarda Triarca: caminha sobre as pernas bifurcadas e derrete blindados com o raio térmico; o piloto marca os alvos.")
+		desc="Andador da Guarda Triarca: caminha sobre as pernas bifurcadas e derrete blindados com um feixe de luz contínuo, que deixa o chão em chamas.")
+	f["units"]["triarch_stalker"]["beam"] = heat_ray.beam_xml()
 	f["vehicles"]["triarch_stalker"] = V("triarch_stalker", (380, 240), at="stable", tier=2, pop=5, time=45)
 	f["structures"] = dict(f.get("structures", {}), **STRUCTURES)
 	f["tooltips"]["stable"] = f["tooltips"]["stable"].replace("e a Aranha Canóptica", ", a Aranha Canóptica e o Triarch Stalker")
 
 
 def assets(write):
+	heat_ray.assets(write)
 	for name, text in ACTOR_TEXT.items():
 		write("art/actors/" + actor(name), text)

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/heat_ray.py: mude lá e rode de novo. -->
+<particles>
+    <texture>art/textures/particles/sparks_ash_embers.png</texture>
+    <blend mode="add"/>
+    <constant name="emissionrate" value="120.00"/>
+    <uniform name="lifetime" min="0.40" max="0.90"/>
+    <uniform name="position.x" min="-0.30" max="0.30"/>
+    <uniform name="position.y" min="0.80" max="1.80"/>
+    <uniform name="position.z" min="-0.30" max="0.30"/>
+    <uniform name="angle" min="-3.14" max="3.14"/>
+    <uniform name="velocity.x" min="-7.00" max="7.00"/>
+    <uniform name="velocity.y" min="3.00" max="10.00"/>
+    <uniform name="velocity.z" min="-7.00" max="7.00"/>
+    <uniform name="velocity.angle" min="-1.00" max="1.00"/>
+    <uniform name="size" min="0.25" max="0.50"/>
+    <force y="-14.00"/>
+    <constant name="color.r" value="1.000"/>
+    <uniform name="color.g" min="0.600" max="0.900"/>
+    <uniform name="color.b" min="0.200" max="0.400"/>
+</particles>

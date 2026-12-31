@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/heat_ray.py: mude lá e rode de novo. -->
+<actor version="1">
+  <group>
+    <variant name="Base">
+      <particles file="dow_fx/heat_ray_fire.xml"/>
+    </variant>
+  </group>
+  <material>basic_trans.xml</material>
+</actor>

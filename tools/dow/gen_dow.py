@@ -363,6 +363,7 @@ def unit_template(civ, key, u, f, role="soldier"):
 		out += "  <Repairable>\n    <RepairTimeRatio>4.0</RepairTimeRatio>\n  </Repairable>\n"
 	out += track_marks(key, u)
 	out += side_weapons(u)
+	out += u.get("beam", "")  # <LaserBeam> (heat_ray.py)
 	model = u["model"]
 	if u.get("jet"):
 		# Voo curto (simulation/components/JetPack.js; tools/dow/flight_fx.py).

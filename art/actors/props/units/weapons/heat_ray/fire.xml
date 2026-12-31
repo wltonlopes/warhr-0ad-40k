@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/heat_ray.py: mude lá e rode de novo. -->
+<!-- Raio térmico: chamas no chão atingido. -->
+<actor version="1">
+  <group>
+    <variant frequency="1" name="Base">
+      <mesh>props/heat_ray/anchor.dae</mesh>
+      <props>
+        <prop actor="particle/dow_fx/heat_ray_fire.xml" attachpoint="root"/>
+        <prop actor="particle/dow_fx/heat_ray_fire_core.xml" attachpoint="root"/>
+        <prop actor="particle/dow_fx/heat_ray_embers.xml" attachpoint="root"/>
+        <prop actor="particle/dow_fx/heat_ray_smoke.xml" attachpoint="root"/>
+      </props>
+      <textures>
+        <texture file="props/heat_ray.png" name="baseTex"/>
+        <texture file="props/tracer_norm.png" name="normTex"/>
+        <texture file="props/tracer_spec.png" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>basic_glow_norm_spec.xml</material>
+</actor>

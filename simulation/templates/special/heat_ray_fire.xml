@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/heat_ray.py: mude lá e rode de novo. -->
+<!-- Chão derretido pelo raio térmico do Triarch Stalker: queima os inimigos em volta. -->
+<Entity parent="special/actor">
+  <BurningGround>
+    <Duration>4</Duration>
+    <Interval>500</Interval>
+    <Damage>
+      <Fire>8</Fire>
+    </Damage>
+    <Radius>4</Radius>
+    <FriendlyFire>false</FriendlyFire>
+  </BurningGround>
+  <Identity>
+    <Civ>gaia</Civ>
+    <GenericName>Chamas do raio térmico</GenericName>
+    <Icon>units/necron/nc_triarch_stalker.png</Icon>
+    <Undeletable>true</Undeletable>
+  </Identity>
+  <Ownership/>
+  <Visibility>
+    <RetainInFog>false</RetainInFog>
+  </Visibility>
+  <VisualActor>
+    <Actor>props/units/weapons/heat_ray/fire.xml</Actor>
+  </VisualActor>
+</Entity>

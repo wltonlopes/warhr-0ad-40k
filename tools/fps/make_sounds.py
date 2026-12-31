@@ -135,3 +135,19 @@ def chainsaw(dur, idle, top, bite):
 
 for i, args in enumerate([(0.85, 60, 128, 0.22), (0.78, 66, 140, 0.18), (0.92, 56, 118, 0.27), (0.8, 62, 133, 0.30)]):
     save("chainsword_%d" % (i + 1), chainsaw(*args), 0.7)
+
+# Raio térmico (Triarch Stalker): estalo da descarga, zumbido grave do feixe
+# e o chiado do metal derretendo, que sobra depois que ele apaga.
+def heat_ray(dur=1.5, beam=0.75):
+    n = int(dur * SR); t = np.arange(n) / SR
+    on = np.minimum(1, t / 0.02) * np.where(t < beam, 1, np.exp(-(t - beam) * 14))
+    f = 92 * (1 + 0.02 * np.sin(2 * np.pi * 7 * t)); ph = 2 * np.pi * np.cumsum(f) / SR
+    hum = sum(np.sin(ph * k + k) / k ** 0.8 for k in range(1, 9)) * (0.8 + 0.2 * np.sin(2 * np.pi * 31 * t))
+    whine = np.sin(2 * np.pi * np.cumsum(np.interp(t, [0, 0.1, beam, dur], [2400, 1250, 1100, 500])) / SR)
+    crack = band(rng.standard_normal(n), 400, 6000) * np.exp(-t * 26)
+    sizzle = band(rng.standard_normal(n), 2500, 9000) * (0.6 + 0.4 * band(rng.standard_normal(n), 5, 40) * 20)
+    sizzle *= np.minimum(1, t / 0.1) * np.exp(-np.maximum(0, t - beam) * 4)
+    x = np.tanh(hum * 0.45 * on + whine * 0.16 * on + crack * 2.2 + sizzle * 0.45)
+    return x * np.minimum(1, (dur - t) / 0.2)
+
+save("heatray", heat_ray(), 0.8)

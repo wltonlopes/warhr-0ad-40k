@@ -1087,7 +1087,7 @@ Attack.prototype.PerformAttack = function(type, target)
 		data.friendlyFire = !!this.GetTypeTemplate(type).Projectile && this.GetTypeTemplate(type).Projectile.FriendlyFire == "true";
 		const cmpSound = Engine.QueryInterface(this.entity, IID_Sound);
 		data.attackImpactSound = cmpSound ? cmpSound.GetSoundGroup("attack_impact_" + type.toLowerCase()) : "";
-		cmpLaserBeam.Fire(targetPosition);
+		cmpLaserBeam.Fire(targetPosition, target);
 	}
 	else if (this.GetTypeTemplate(type).Projectile)
 	{
