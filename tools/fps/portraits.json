@@ -79,9 +79,9 @@
  },
  {
   "id": "necron_immortal",
-  "mesh": "skeletal/necron/necron_warrior.dae",
-  "texture": "skeletal/necron/necron_warrior.png",
-  "weapon": null
+  "mesh": "skeletal/necron/nc_immortal_t.dae",
+  "texture": "skeletal/necron/nc_immortal_t.png",
+  "weapon": "props/units/weapons/tripo_necron_immortal_blaster.xml"
  },
  {
   "id": "necron_flayed",

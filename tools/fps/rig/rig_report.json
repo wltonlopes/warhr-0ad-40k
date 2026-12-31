@@ -1135,6 +1135,22 @@
 		"tris": 7661,
 		"tris_original": 7661
 	},
+	"nc_immortal_t": {
+		"max": [
+			3.286,
+			0.579,
+			4.697
+		],
+		"mesh": "skeletal/necron/nc_immortal_t.dae",
+		"min": [
+			-3.286,
+			-0.577,
+			0.0
+		],
+		"texture": "skeletal/necron/nc_immortal_t.png",
+		"tris": 9000,
+		"tris_original": 50000
+	},
 	"necron_overlord_t": {
 		"max": [
 			3.112,

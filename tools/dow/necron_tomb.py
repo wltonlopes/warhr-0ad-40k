@@ -30,6 +30,9 @@ ACTOR_TEXT = {
 	"triarch_stalker": LU._creature("nc_triarch_stalker", "Triarch Stalker dos Necrons: o raio térmico", walk_speed=10, run_speed=13,
 		melee=False, shoot="shoot", death_fx="particle/destruction_smoke_small.xml", skel=SKEL).replace(
 		'\t\t\t<props>\n\t\t\t\t<prop actor="particle/muzzleflash_1.xml" attachpoint="root"/>\n\t\t\t</props>\n', ""),  # o brilho da boca vem com o feixe
+	# Imortal (immortal.glb e "Blasters Gauss.glb" do usuário, 2026-12-31).
+	"immortal": LU._biped("nc_immortal_t", "assault_rifle", [("tripo_necron_immortal_blaster", "weapon_R")], "Imortal dos Necrons: blaster gauss",
+		skel=SKEL).replace('name="ready"/>\n', 'name="ready"/>\n\t\t<variant file="biped/assault_rifle/attack_melee_rifleman.xml"/>\n'),
 }
 FOOTPRINT = {"necron:triarch_stalker": (6.0, 7.0, 11.0)}
 
@@ -50,6 +53,8 @@ def apply(f):
 		kind="walker", regen=1.0, vision=100,
 		desc="Andador da Guarda Triarca: caminha sobre as pernas bifurcadas e derrete blindados com um feixe de luz contínuo, que deixa o chão em chamas.")
 	f["units"]["triarch_stalker"]["beam"] = heat_ray.beam_xml()
+	f["units"]["immortal"].update(model=actor("immortal"), portrait="units/necron/nc_immortal_t.png")
+	f["units"]["immortal"]["ranged"]["name"] = "Blaster gauss"
 	f["vehicles"]["triarch_stalker"] = V("triarch_stalker", (380, 240), at="stable", tier=2, pop=5, time=45)
 	f["structures"] = dict(f.get("structures", {}), **STRUCTURES)
 	f["tooltips"]["stable"] = f["tooltips"]["stable"].replace("e a Aranha Canóptica", ", a Aranha Canóptica e o Triarch Stalker")

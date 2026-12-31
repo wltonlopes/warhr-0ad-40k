@@ -423,7 +423,7 @@ RACES = {
             # Guerreiro, Senhor e Senhor Supremo, Skorpekh: modelos do usuário (Tripo, pose T, textura original).
             "warrior": U("Guerreiro Necron", "units/tripo/necron/warrior.xml", 260, 8.5, A_NECRON, "Corpo de necrodermes que se reconstrói.",
                          rng=R_GAUSS, mel=M_BASH, sound=SND_GAUSS, xp=30),
-            "immortal": U("Imortal", "units/necron/infantry_immortal.xml", 380, 8.5, dict(A_NECRON, Pierce=14), "Guarda de elite com desintegrador gauss.",
+            "immortal": U("Imortal", "units/necron/immortal.xml", 380, 8.5, dict(A_NECRON, Pierce=14), "Guarda de elite com desintegrador gauss.",
                           rng=R_GBLASTER, mel=M_BASH, sound=SND_GAUSS, xp=50),
             "flayed": U("Esfolado", "units/necron/infantry_warrior.xml", 220, 12.0, A_NECRON, "Necron enlouquecido pela maldição da carne.",
                         tex=T40 + "necron_flayed.png", mel=M_FLAYER, xp=25, parent="swordsman"),

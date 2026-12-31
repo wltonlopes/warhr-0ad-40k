@@ -150,7 +150,12 @@ WEAPONS_INQ = {
 	"inquisitor_power_sword": ([0], "blade", 2.9, 0.1, "Espada energizada da Inquisitora"),
 	"inquisitor_bolt_pistol": ([3], "gun", 1.75, 0.2, "Pistola bolter da Inquisitora"),
 }
+# Blaster gauss do Imortal ("Blasters Gauss.glb", 2026-12-31): o arquivo é a arma
+# inteira (sem grupos), na espessura do modelo (wide: DEPTH a deixaria chata).
+WEAPONS_IMMORTAL = {"necron_immortal_blaster": (None, "gun", 3.9, 0.24, "Blaster gauss do Imortal (Necrons)")}
 SHEETS = {
+	"immortal": dict(weapons=WEAPONS_IMMORTAL, clusters=None, texture="necron_immortal_blaster", zip="Blasters Gauss.glb", wide=2.2, tris=3200,
+		muzzle=(0.0, -2.75, 0.23)),  # entre os dois canos (a ponta do arquivo é a lâmina)
 	"inquisitor": dict(weapons=WEAPONS_INQ, clusters=os.path.join(os.path.dirname(CLUSTERS), "inquisitor_clusters.json"),
 		texture="inquisitor_weapons", zip="sci_fi_weapons_set.glb", straight=True),
 	"fantasy": dict(weapons=WEAPONS_FANTASY, clusters=os.path.join(os.path.dirname(CLUSTERS), "fantasy_clusters.json"),
@@ -173,7 +178,7 @@ SHEETS = {
 # acima da mão e a arma cobre a cabeça ao mirar; mais alto, o cano fica na
 # linha do olho.
 ZGRIP = {"tau_pulse_rifle": 0.62, "tau_rail_rifle": 0.6, "tau_pulse_carbine": 0.6,
-	"tau_burst_rifle": 0.6, "tau_neutron_blaster": 0.55}
+	"tau_burst_rifle": 0.6, "tau_neutron_blaster": 0.55, "necron_immortal_blaster": 0.46}
 # Teto de triângulos de um prop (as folhas triverse.ai têm até 15 mil numa arma
 # só; o prop se repete em cada soldado do esquadrão): acima disso, decimado.
 MAX_TRIS = 2500
@@ -340,15 +345,16 @@ def main():
 	sheet_name = next((a.split("=", 1)[1] for a in args[1:] if a.startswith("--sheet=")), "armas")
 	cfg = SHEETS[sheet_name]
 	src, only = args[0], {a for a in args[1:] if not a.startswith("--")}
-	clusters = {c["id"]: c for c in json.load(open(cfg["clusters"]))}
+	clusters = {c["id"]: c for c in json.load(open(cfg["clusters"]))} if cfg["clusters"] else {}
+	max_tris = cfg.get("tris", MAX_TRIS)
 	sheet = load(src)
 	z = [v.co.z for v in sheet.data.vertices]
 	texture(src, cfg["texture"])
 	for name, (groups, kind, length, grip, label, *opts) in cfg["weapons"].items():
 		if only and name not in only:
 			continue
-		verts = set()
-		for g in groups:
+		verts = set() if groups else set(range(len(sheet.data.vertices)))
+		for g in groups or ():
 			if g == "8low":
 				verts |= {i for i in clusters[8]["verts"] if z[i] < SPLIT8_Z}
 			else:
@@ -359,15 +365,16 @@ def main():
 		k_len, k_thick = SIZE.get(name, (1.0, 1.0))
 		if name in THICKEN:
 			k_len *= HUMAN_GUN_SCALE
-		muzzle = place(o, kind, length * k_len, grip, ZGRIP.get(name, 0.35), "flip" in opts, k_thick, THICKEN.get(name, 1.0))
+		muzzle = place(o, kind, length * k_len, grip, ZGRIP.get(name, 0.35), "flip" in opts, k_thick, THICKEN.get(name, cfg.get("wide", 1.0)))
+		muzzle = Vector(cfg["muzzle"]) if "muzzle" in cfg else muzzle
 		tris = sum(len(p.vertices) - 2 for p in o.data.polygons)
-		if tris > MAX_TRIS:
+		if tris > max_tris:
 			dec = o.modifiers.new("decimate", "DECIMATE")
-			dec.ratio = MAX_TRIS / tris
+			dec.ratio = max_tris / tris
 			dec.use_collapse_triangulate = True
 			bpy.context.view_layer.objects.active = o
 			bpy.ops.object.modifier_apply(modifier=dec.name)
-			log(name, "%d triângulos -> ~%d" % (tris, MAX_TRIS))
+			log(name, "%d triângulos -> ~%d" % (tris, max_tris))
 		# Arestas e vértices soltos (sem face) viram <lines> no .dae, que o
 		# conversor do jogo recusa ("mesh is made of triangles").
 		bm = bmesh.new()

@@ -844,7 +844,7 @@ FACTIONS["necron"] = dict(
 		squad_flayed=S("Esfolados", "Necrons enlouquecidos pela maldição da carne.", [("flayed", 6)], 3, (290, 70), (60, 12), tier=1),
 		squad_skorpekh=S("Destruidores Skorpekh", "Destruidores que vivem para matar: corpo a corpo rápido e devastador.",
 			[("skorpekh", 3)], 2, (360, 140), (135, 50), at="stable", tier=2, profile="assault"),
-		squad_immortals=S("Imortais", "Guarda de elite com desintegradores gauss.", [("immortal", 6)], 3, (400, 180), (95, 40), at="stable", tier=2, profile="defense"),
+		squad_immortals=S("Imortais", "Guarda de elite com blasters gauss.", [("immortal", 6)], 3, (400, 180), (95, 40), at="stable", tier=2, profile="defense"),
 	),
 	vehicles=dict(tomb_spyder=V("tomb_spyder", (300, 200), tier=2, pop=5),
 		destroyer=V("destroyer", (240, 160), tier=2, pop=3)),

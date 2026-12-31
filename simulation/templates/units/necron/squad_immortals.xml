@@ -24,8 +24,8 @@
   <Identity>
     <GenericName>Imortais</GenericName>
     <SpecificName>Necrons</SpecificName>
-    <Tooltip>Guarda de elite com desintegradores gauss. Começa com 3, cresce até 6: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
-    <Icon>w40k/necrons/r0c1.png</Icon>
+    <Tooltip>Guarda de elite com blasters gauss. Começa com 3, cresce até 6: selecione o esquadrão e compre reforços (em qualquer lugar).</Tooltip>
+    <Icon>units/necron/nc_immortal_t.png</Icon>
     <SelectionGroupName/>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>

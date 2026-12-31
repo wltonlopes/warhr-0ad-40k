@@ -4,7 +4,7 @@
 <Entity parent="template_unit_champion_infantry_archer">
   <Attack replace="">
     <Ranged>
-      <AttackName>Desintegrador gauss</AttackName>
+      <AttackName>Blaster gauss</AttackName>
       <Damage>
         <Pierce>22</Pierce>
         <Hack>6</Hack>
@@ -58,7 +58,7 @@
     <Civ>necron</Civ>
     <GenericName>Imortal</GenericName>
     <SpecificName>Necrons</SpecificName>
-    <Icon>w40k/necrons/r0c1.png</Icon>
+    <Icon>units/necron/nc_immortal_t.png</Icon>
     <Classes datatype="tokens">Necron</Classes>
     <Requirements disable=""/>
   </Identity>
@@ -93,6 +93,6 @@
   </Vision>
   <Veterancy/>
   <VisualActor>
-    <Actor>units/w40k/necron/immortal.xml</Actor>
+    <Actor>units/necron/immortal.xml</Actor>
   </VisualActor>
 </Entity>

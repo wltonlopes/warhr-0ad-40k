@@ -338,6 +338,11 @@ INFANTRY["ec_daemonette_t"] = _legion("ec_daemonette", 1.15, 0.88)
 # tools/models/kit_ao.py): o mesmo formato das Legiões, em outras civs.
 def _kit(piece, civ, height, top=0.92, tris=5000, **kw):
 	return dict(_legion(piece, height, top, **kw), civ=civ, tris=tris)
+# Imortal dos Necrons (immortal.glb, 2026-12-31): armadura rígida, a cabeça inteira;
+# mais alto e largo que o Guerreiro.
+INFANTRY["nc_immortal_t"] = _kit("nc_immortal", "necron", 1.22, 1.0, tris=9000, split_legs=0,
+	armour=dict(shoulder=(0.625, 0.755), elbow=(0.775, 0.752), wrist=(0.905, 0.742), pad=(0.58, 0.677), pad_low=0.79),
+	rigid=[((0.44, 0.0, 0.81), (0.56, 0.72, 1.0), "head")])
 
 
 # Adepta Sororitas. Repentia (cabeça raspada, tanga vermelha), Celestina
