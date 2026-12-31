@@ -17,6 +17,7 @@ as sentinelas também passam a atirar laser):
 import os
 import re
 
+import heat_ray
 import struct_fx
 
 MOD = struct_fx.MOD
@@ -30,6 +31,8 @@ COLORS = {
 	"pulse": ((0.25, 0.7, 1.0), "azul das armas de pulso dos Tau"),
 	"gauss": ((0.25, 1.0, 0.35), "verde do gauss dos Necrons"),
 }
+# Clarão do impacto: a cor vem da textura (a luz da cena lava a cor das partículas).
+GLOWS = {"las": "fairy_glow_red", "pulse": "fairy_glow_blue", "gauss": "dow_glow_gauss"}
 # variante: (comprimento, largura, tamanho do brilho, velocidade sugerida)
 BEAMS = {"": (7.0, 0.22, (0.9, 1.3)), "_heavy": (11.0, 0.42, (1.6, 2.2))}
 
@@ -100,15 +103,16 @@ def assets(write):
 				"    </variant>\n  </group>\n  <material>basic_glow_norm_spec.xml</material>\n</actor>\n"
 				% (label, " (pesado)" if suffix else "", length, suffix, name, name))
 		# Clarão no impacto: brilho da cor da arma e faíscas.
-		flash = struct_fx.particles("%s_impact_flash" % color, "art/textures/particles/fairy_glow_white.png", 60, (0.08, 0.18),
-			((-0.1, 0.1), (0.3, 0.6), (-0.1, 0.1)), ((0, 0), (0, 0.4), (0, 0)), (1.6, 2.4), tuple((c * 0.9, min(1.0, c * 0.9 + 0.3)) for c in rgb),
+		flash = struct_fx.particles("%s_impact_flash" % color, "art/textures/particles/%s.png" % GLOWS[color], 60, (0.08, 0.18),
+			((-0.1, 0.1), (0.3, 0.6), (-0.1, 0.1)), ((0, 0), (0, 0.4), (0, 0)), (2.0, 3.0), (0.4 if color == "las" else 1,) * 3,
 			spin=0.0, growth=-4.0, header=HEADER)
-		sparks = struct_fx.particles("%s_impact_sparks" % color, "art/textures/particles/fairy_glow_white.png", 90, (0.15, 0.35),
-			((-0.1, 0.1), (0.2, 0.4), (-0.1, 0.1)), ((-3.5, 3.5), (1.5, 4.5), (-3.5, 3.5)), (0.15, 0.3),
-			tuple((c * 0.8, min(1.0, c + 0.35)) for c in rgb), force=-6.0, spin=0.0, header=HEADER)
+		sparks = struct_fx.particles("%s_impact_sparks" % color, "art/textures/particles/%s.png" % GLOWS[color], 90, (0.15, 0.35),
+			((-0.1, 0.1), (0.2, 0.4), (-0.1, 0.1)), ((-3.5, 3.5), (1.5, 4.5), (-3.5, 3.5)), (0.3, 0.55),
+			(1, 1, 1), force=-6.0, spin=0.0, header=HEADER)
 		props = (flash + sparks).replace("\t\t\t\t", "        ")
 		write(AMMO + "%s_impact.xml" % color, XML + HEADER +
 			"<!-- Impacto do disparo laser (%s): clarão e faíscas da cor da arma. -->\n"
-			'<actor version="1">\n  <group>\n    <variant name="Base">\n'
-			'      <particles file="bullet_impact_dust.xml"/>\n      <props>\n%s      </props>\n'
-			"    </variant>\n  </group>\n  <material>basic_trans.xml</material>\n</actor>\n" % (label, props))
+			"<!-- O motor só desenha as peças de um actor com malha: a âncora (heat_ray.py) tem 2 cm e só as segura. -->\n"
+			'<actor version="1">\n  <group>\n    <variant frequency="1" name="Base">\n      <mesh>props/heat_ray/anchor.dae</mesh>\n'
+			'      <props>\n        <prop actor="particle/bullet_impact_dust.xml" attachpoint="root"/>\n%s      </props>\n%s'
+			"    </variant>\n  </group>\n  <material>basic_glow_norm_spec.xml</material>\n</actor>\n" % (label, props, heat_ray.TEXTURES))

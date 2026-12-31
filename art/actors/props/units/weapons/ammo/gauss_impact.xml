@@ -1,15 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/laser_fx.py (gen_dow.py): mude lá e rode de novo. -->
 <!-- Impacto do disparo laser (verde do gauss dos Necrons): clarão e faíscas da cor da arma. -->
+<!-- O motor só desenha as peças de um actor com malha: a âncora (heat_ray.py) tem 2 cm e só as segura. -->
 <actor version="1">
   <group>
-    <variant name="Base">
-      <particles file="bullet_impact_dust.xml"/>
+    <variant frequency="1" name="Base">
+      <mesh>props/heat_ray/anchor.dae</mesh>
       <props>
+        <prop actor="particle/bullet_impact_dust.xml" attachpoint="root"/>
         <prop actor="particle/dow_fx/gauss_impact_flash.xml" attachpoint="root"/>
         <prop actor="particle/dow_fx/gauss_impact_sparks.xml" attachpoint="root"/>
       </props>
+      <textures>
+        <texture file="props/heat_ray.png" name="baseTex"/>
+        <texture file="props/tracer_norm.png" name="normTex"/>
+        <texture file="props/tracer_spec.png" name="specTex"/>
+      </textures>
     </variant>
   </group>
-  <material>basic_trans.xml</material>
+  <material>basic_glow_norm_spec.xml</material>
 </actor>
