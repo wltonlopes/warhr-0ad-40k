@@ -110,7 +110,7 @@ ACTOR_TEXT = {
 		melee=False, shoot="attack", death_fx="particle/destruction_smoke_small.xml", skel="skeletal/mechanicus/"),
 }
 FOOTPRINT = {"tau:riptide": (8.0, 6.5, 10.0), "tau:tiger_shark": (12.0, 10.0, 14.0),
-	"orks:stompa": (11.0, 9.0, 13.0), "imperial:baneblade": (10.0, 15.0, 6.5), "necron:doomsday_ark": (7.0, 17.0, 9.0),
+	"orks:stompa": (11.0, 9.0, 13.0), "imperial:baneblade": (10.0, 15.0, 6.5), "necron:doomsday_ark": (7.0, 17.0, 9.0), "necron:monolith": (20.0, 16.0, 18.0),
 	"necron:annihilation_barge": (8.0, 9.0, 6.0), "marines:bike": (2.5, 8.0, 3.5), "eldar:jetbike": (2.5, 7.0, 3.5),
 	"orks:deff_dread": (6.0, 4.0, 7.5),
 	"daemon_princess": (5.0, 4.0, 11.6), "nurgle_prince": (7.0, 6.0, 13.7), "lord_of_change": (8.0, 5.0, 14.5),
@@ -256,6 +256,14 @@ def apply(FACTIONS):
 		R("Canhão do Juízo Final", 130, 4000, ammo="gauss_heavy", snd="gauss", splash=(8, {"Fire": 60}), vs=H.AT, minr=12, Pierce=70, Fire=90),
 		kind="hover", regen=2.0, vision=120,
 		desc="A barca de guerra com o Canhão do Juízo Final ao longo de todo o casco: o maior alcance dos Necrons, um disparo que apaga esquadras e veículos.")
+	# Monólito novo (2026-12-31, monolito.glb): a arma suprema móvel.
+	import monolith_fx
+	nc["units"]["monolith"] = U("Monólito", "units/necron/monolith.xml", "units/necron/nc_monolith.png", 7500, H.A_TANK, 4.5,
+		R("Raio mortal", 100, 4000, ammo="gauss_heavy", snd="gauss", splash=(6, {"Fire": 35}), vs=H.AT, Pierce=40, Fire=40),
+		kind="hover", regen=3.0, vision=110,
+		desc="A arma suprema dos Necrons: uma fortaleza flutuante com quatro canhões gauss, um em cada lado. Cada canhão atira sozinho, mas só em quem estiver até 30 graus do centro do seu lado; o cristal do topo dispara o raio mortal. Uma relíquia por vez.")
+	nc["units"]["monolith"].update(side_weapons=monolith_fx.cannons(), launch=15)
+	nc["relic"]["monolith"] = V("monolith", (1100, 850), at="fortress", tier=3, pop=12, time=110)
 	nc["relic"]["doomsday_ark"] = V("doomsday_ark", (950, 750), at="fortress", tier=3, pop=12, time=95)
 	nc["units"]["annihilation_barge"] = U("Annihilation Barge", "units/necron/annihilation_barge.xml", "units/necron/nc_annihilation_barge.png",
 		1900, H.A_TANK, 10.0, R("Destruidor tesla", 70, 900, ammo="gauss", snd="gauss", splash=(4, {"Fire": 12}), Pierce=18, Fire=18),
@@ -379,6 +387,8 @@ def super_units(FACTIONS):
 
 
 def assets(write):
+	import monolith_fx
+	write("art/actors/units/necron/monolith.xml", monolith_fx.actor())
 	for path, text in ACTOR_TEXT.items():
 		write("art/actors/" + path, text)
 	for key, f in FAUNA.items():

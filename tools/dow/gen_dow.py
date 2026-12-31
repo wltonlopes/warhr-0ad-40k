@@ -37,6 +37,7 @@ sys.path.insert(0, HERE)
 import factions as F  # noqa: E402
 import struct_fx  # noqa: E402
 import chain_sound  # noqa: E402
+import monolith_fx  # noqa: E402
 import techs as tech_table  # noqa: E402  (techs() abaixo são as fases)
 import ritual_fx  # noqa: E402
 import creep  # noqa: E402
@@ -291,6 +292,8 @@ def unit_template(civ, key, u, f, role="soldier"):
 	else:
 		parent = "template_unit_champion_infantry_archer" if u["ranged"] and not u.get("charge") else "template_unit_champion_infantry_swordsman"
 	attack = (ranged_xml(u["ranged"]) if u["ranged"] else "") + (melee_xml(u["melee"]) if u["melee"] else "")
+	if u.get("launch"):  # altura da arma principal
+		attack = attack.replace('<LaunchPoint y="2.2"/>', '<LaunchPoint y="%s"/>' % u["launch"])
 	if role in ("soldier", "hero") and kind in ("infantry", "cavalry") and not is_drone(u):
 		attack += CAPTURE
 	classes = u["classes"].split() if u.get("classes") else []

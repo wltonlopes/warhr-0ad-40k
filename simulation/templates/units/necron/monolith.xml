@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Monólito: Fortaleza voadora com o raio mortal. -->
+<!-- Monólito: A arma suprema dos Necrons: uma fortaleza flutuante com quatro canhões gauss, um em cada lado. Cada canhão atira sozinho, mas só em quem estiver até 30 graus do centro do seu lado; o cristal do topo dispara o raio mortal. Uma relíquia por vez. -->
 <Entity parent="template_unit_champion_infantry_archer">
   <Attack replace="">
     <Ranged>
@@ -12,7 +12,7 @@
       <MaxRange>100</MaxRange>
       <MinRange>0</MinRange>
       <PrepareTime>300</PrepareTime>
-      <RepeatTime>3000</RepeatTime>
+      <RepeatTime>4000</RepeatTime>
       <Bonuses>
         <Specialist>
           <Classes>Vehicle Structure</Classes>
@@ -27,7 +27,7 @@
         <Spread>1.0</Spread>
         <Gravity>9.81</Gravity>
         <FriendlyFire>false</FriendlyFire>
-        <LaunchPoint y="2.2"/>
+        <LaunchPoint y="15"/>
       </Projectile>
       <Splash>
         <Shape>Circular</Shape>
@@ -42,10 +42,10 @@
   </Attack>
   <Cost>
     <Population>12</Population>
-    <BuildTime>90</BuildTime>
+    <BuildTime>110</BuildTime>
     <Resources replace="">
-      <requisition>900</requisition>
-      <energy>700</energy>
+      <requisition>1100</requisition>
+      <energy>850</energy>
     </Resources>
   </Cost>
   <TrainingRestrictions>
@@ -54,15 +54,15 @@
   <Auras disable=""/>
   <Promotion disable=""/>
   <Health>
-    <Max>4500</Max>
-    <RegenRate>2.5</RegenRate>
+    <Max>7500</Max>
+    <RegenRate>3.0</RegenRate>
   </Health>
   <Identity>
     <Civ>necron</Civ>
     <GenericName>Monólito</GenericName>
     <SpecificName>Necrons</SpecificName>
-    <Tooltip>Fortaleza voadora com o raio mortal.</Tooltip>
-    <Icon>w40k/necrons/r3c3.png</Icon>
+    <Tooltip>A arma suprema dos Necrons: uma fortaleza flutuante com quatro canhões gauss, um em cada lado. Cada canhão atira sozinho, mas só em quem estiver até 30 graus do centro do seu lado; o cristal do topo dispara o raio mortal. Uma relíquia por vez.</Tooltip>
+    <Icon>units/necron/nc_monolith.png</Icon>
     <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Tank Necron</Classes>
     <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
     <Requirements>
@@ -92,16 +92,82 @@
     </SoundGroups>
   </Sound>
   <UnitMotion>
-    <WalkSpeed>5.0</WalkSpeed>
+    <WalkSpeed>4.5</WalkSpeed>
     <RunMultiplier>1.6</RunMultiplier>
     <PassabilityClass>large</PassabilityClass>
   </UnitMotion>
   <Vision>
-    <Range>100</Range>
+    <Range>130</Range>
   </Vision>
+  <Footprint replace="">
+    <Square width="20.0" depth="16.0"/>
+    <Height>18.0</Height>
+  </Footprint>
   <Repairable>
     <RepairTimeRatio>4.0</RepairTimeRatio>
   </Repairable>
+  <SideWeapons>
+    <CannonFront>
+      <Range>75</Range>
+      <Interval>1600</Interval>
+      <Direction>0</Direction>
+      <Arc>30</Arc>
+      <Muzzle>0.00,11.15,7.31</Muzzle>
+      <Damage><Pierce>45</Pierce><Fire>25</Fire></Damage>
+      <Radius>3</Radius>
+      <Projectile>props/units/weapons/ammo/gauss_bolt_heavy.xml</Projectile>
+      <ProjectileSpeed>220</ProjectileSpeed>
+      <ImpactActor>props/units/weapons/ammo/gauss_impact.xml</ImpactActor>
+      <Sound>attack/weapon/w40k/gauss.xml</Sound>
+      <FromBarrel></FromBarrel>
+      <FlashActor>particle/dow_fx/gauss_impact_flash.xml</FlashActor>
+    </CannonFront>
+    <CannonLeft>
+      <Range>75</Range>
+      <Interval>1600</Interval>
+      <Direction>-90</Direction>
+      <Arc>30</Arc>
+      <Muzzle>-9.36,11.15,0.00</Muzzle>
+      <Damage><Pierce>45</Pierce><Fire>25</Fire></Damage>
+      <Radius>3</Radius>
+      <Projectile>props/units/weapons/ammo/gauss_bolt_heavy.xml</Projectile>
+      <ProjectileSpeed>220</ProjectileSpeed>
+      <ImpactActor>props/units/weapons/ammo/gauss_impact.xml</ImpactActor>
+      <Sound>attack/weapon/w40k/gauss.xml</Sound>
+      <FromBarrel></FromBarrel>
+      <FlashActor>particle/dow_fx/gauss_impact_flash.xml</FlashActor>
+    </CannonLeft>
+    <CannonBack>
+      <Range>75</Range>
+      <Interval>1600</Interval>
+      <Direction>180</Direction>
+      <Arc>30</Arc>
+      <Muzzle>0.00,11.15,-6.90</Muzzle>
+      <Damage><Pierce>45</Pierce><Fire>25</Fire></Damage>
+      <Radius>3</Radius>
+      <Projectile>props/units/weapons/ammo/gauss_bolt_heavy.xml</Projectile>
+      <ProjectileSpeed>220</ProjectileSpeed>
+      <ImpactActor>props/units/weapons/ammo/gauss_impact.xml</ImpactActor>
+      <Sound>attack/weapon/w40k/gauss.xml</Sound>
+      <FromBarrel></FromBarrel>
+      <FlashActor>particle/dow_fx/gauss_impact_flash.xml</FlashActor>
+    </CannonBack>
+    <CannonRight>
+      <Range>75</Range>
+      <Interval>1600</Interval>
+      <Direction>90</Direction>
+      <Arc>30</Arc>
+      <Muzzle>9.36,11.15,0.00</Muzzle>
+      <Damage><Pierce>45</Pierce><Fire>25</Fire></Damage>
+      <Radius>3</Radius>
+      <Projectile>props/units/weapons/ammo/gauss_bolt_heavy.xml</Projectile>
+      <ProjectileSpeed>220</ProjectileSpeed>
+      <ImpactActor>props/units/weapons/ammo/gauss_impact.xml</ImpactActor>
+      <Sound>attack/weapon/w40k/gauss.xml</Sound>
+      <FromBarrel></FromBarrel>
+      <FlashActor>particle/dow_fx/gauss_impact_flash.xml</FlashActor>
+    </CannonRight>
+  </SideWeapons>
   <Veterancy/>
   <Decay>
     <SinkingAnim>false</SinkingAnim>
@@ -110,6 +176,6 @@
     <SinkAccel>1.2</SinkAccel>
   </Decay>
   <VisualActor>
-    <Actor>units/w40k/necron/monolith.xml</Actor>
+    <Actor>units/necron/monolith.xml</Actor>
   </VisualActor>
 </Entity>

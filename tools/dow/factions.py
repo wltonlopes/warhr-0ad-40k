@@ -876,7 +876,7 @@ FACTIONS["necron"] = dict(
 		arsenal="Núcleo de Energia: alimenta as armas mais poderosas. Exigido pelo Nível 3; libera a Tempestade Celestial.",
 		turret="Torre Gauss: defesa contra infantaria.",
 		at_turret="Pilone de Lança Gauss: raios que atravessam blindagem.",
-		fortress="Cripta da Restauração (Nível 3): desperta o Monólito, a fortaleza voadora, ou o Dragão do Vácuo, fragmento de um C'tan."),
+		fortress="Cripta da Restauração (Nível 3): desperta o Monólito, a arma suprema móvel com um canhão gauss de cada lado, ou o Dragão do Vácuo, fragmento de um C'tan."),
 	models=dict(fortress="arsenal", thermo="field"),
 	tint=None,
 )

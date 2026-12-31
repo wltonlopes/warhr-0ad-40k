@@ -2,7 +2,9 @@
  * Armas secundárias fixas de um veículo (os canhões laterais e as torretas do
  * Baneblade). Cada uma atira sozinha, ao mesmo tempo que o canhão principal
  * (Attack), no inimigo visível mais próximo dentro do seu alcance e do seu
- * setor: não giram o veículo nem precisam de ordem.
+ * setor: não giram o veículo nem precisam de ordem. O setor conta do centro do
+ * veículo ou, com FromBarrel, da boca da própria arma (Monólito Necron: um
+ * canhão por lado, que só atira até 30 graus do centro do seu lado).
  *
  * O dano usa AirSupportManager.BombImpact, na chegada do projétil.
  */
@@ -27,6 +29,8 @@ SideWeapons.prototype.Schema =
 				"<element name='ProjectileSpeed'><ref name='positiveDecimal'/></element>" +
 				"<element name='ImpactActor'><text/></element>" +
 				"<element name='Sound'><text/></element>" +
+				"<optional><element name='FromBarrel' a:help='Measure the arc from the barrel instead of the centre of the vehicle.'><empty/></element></optional>" +
+				"<optional><element name='FlashActor' a:help='Muzzle flash.'><text/></element></optional>" +
 			"</interleave>" +
 		"</element>" +
 	"</oneOrMore>";
@@ -110,10 +114,14 @@ SideWeapons.prototype.PickTarget = function(weapon, cmpPosition, targets)
 {
 	const direction = +weapon.Direction * Math.PI / 180;
 	const arc = +weapon.Arc * Math.PI / 180;
+	// Um elemento vazio chega aqui como undefined: só o "in" diz se ele existe.
+	const barrel = "FromBarrel" in weapon && this.GetMuzzle(weapon, cmpPosition);
+	const yaw = cmpPosition.GetRotation().y;
 	let best;
 	for (const target of targets)
 	{
-		const off = target.angle - direction;
+		const angle = barrel ? Math.atan2(target.x - barrel.x, target.z - barrel.z) - yaw : target.angle;
+		const off = angle - direction;
 		if (target.distance <= +weapon.Range && Math.abs(Math.atan2(Math.sin(off), Math.cos(off))) <= arc &&
 			(!best || target.distance < best.distance))
 			best = target;
@@ -121,17 +129,23 @@ SideWeapons.prototype.PickTarget = function(weapon, cmpPosition, targets)
 	return best;
 };
 
-SideWeapons.prototype.Fire = function(weapon, cmpPosition, owner, target)
+/** @return {Vector3D} A boca da arma no mundo. */
+SideWeapons.prototype.GetMuzzle = function(weapon, cmpPosition)
 {
 	const position = cmpPosition.GetPosition();
 	const yaw = cmpPosition.GetRotation().y;
 	const local = weapon.Muzzle.split(",").map(Number);
 	const sin = Math.sin(yaw);
 	const cos = Math.cos(yaw);
-	const launch = new Vector3D(
+	return new Vector3D(
 		position.x + local[0] * cos + local[2] * sin,
 		position.y + local[1],
 		position.z - local[0] * sin + local[2] * cos);
+};
+
+SideWeapons.prototype.Fire = function(weapon, cmpPosition, owner, target)
+{
+	const launch = this.GetMuzzle(weapon, cmpPosition);
 	const hit = new Vector3D(target.x, target.y + 1, target.z);
 
 	const time = Math.max(0.05, launch.distanceTo(hit) / +weapon.ProjectileSpeed);
@@ -142,7 +156,7 @@ SideWeapons.prototype.Fire = function(weapon, cmpPosition, owner, target)
 
 	const ground = Engine.QueryInterface(SYSTEM_ENTITY, IID_Terrain).GetGroundLevel(launch.x, launch.z);
 	Engine.QueryInterface(SYSTEM_ENTITY, IID_AirSupportManager).SpawnEffect({
-		"actor": this.FLASH_ACTOR,
+		"actor": weapon.FlashActor || this.FLASH_ACTOR,
 		"position": { "x": launch.x, "z": launch.z },
 		"height": launch.y - ground,
 		"lifetime": 0.5

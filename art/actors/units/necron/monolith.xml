@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/monolith_fx.py (gen_dow.py): mude lá e rode de novo. -->
+<!-- Monólito: a arma suprema dos Necrons (monolito.glb do usuário, tools/dow/monolith_model.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/necron/nc_monolith.dae</mesh>
+			<props>
+				<prop actor="particle/dow_fx/nc_monolith_crystal.xml" attachpoint="flame_0"/>
+				<prop actor="particle/dow_fx/nc_monolith_arc0.xml" attachpoint="flame_0"/>
+				<prop actor="particle/dow_fx/nc_monolith_arc1.xml" attachpoint="flame_0"/>
+				<prop actor="particle/dow_fx/nc_monolith_arc2.xml" attachpoint="flame_0"/>
+				<prop actor="particle/dow_fx/nc_monolith_motes.xml" attachpoint="flame_0"/>
+				<prop actor="particle/dow_fx/nc_monolith_portal.xml" attachpoint="flame_1"/>
+				<prop actor="particle/dow_fx/nc_monolith_reactor.xml" attachpoint="flame_2"/>
+				<prop actor="particle/dow_fx/nc_monolith_lift.xml" attachpoint="flame_3"/>
+			</props>
+			<textures>
+				<texture file="props/necron/nc_monolith.png" name="baseTex"/>
+				<texture file="props/necron/nc_monolith_norm.png" name="normTex"/>
+				<texture file="props/necron/nc_monolith_spec.png" name="specTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant name="death">
+			<props>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+				<prop actor="particle/flame_med.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>warhr_glow_norm_spec.xml</material>
+</actor>
