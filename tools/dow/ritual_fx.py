@@ -232,8 +232,8 @@ def fx_entity(write, kind, fam, tex, height, radius, strength, what, lift=0.0):
 	special/dow/<kind>_fx_<família> (special/actor)."""
 	name = "%s_%s" % (kind, fam)
 	props = layers(name, fam, tex, height, radius, strength, lift)
-	# O actor precisa de um objeto próprio (as partículas do cone) para
-	# pendurar as outras camadas: só com <props> o jogo não desenha nada.
+	# As partículas do cone ficam no próprio actor; anchor_fx.py (no fim do
+	# gen_dow.py) põe a malha de âncora, sem a qual as outras camadas não aparecem.
 	cone = '\t\t\t\t<prop actor="particle/dow_fx/%s_cone.xml" attachpoint="root"/>\n' % name
 	props = props.replace(cone, "")
 	write("art/actors/props/special/dow/%s.xml" % name, '<?xml version="1.0" encoding="utf-8"?>\n' + HEADER +

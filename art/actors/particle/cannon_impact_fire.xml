@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bola de fogo curta do obus, do foguete e da granada (as de destruição de prédio duram até 28 s). -->
+<actor version="1">
+  <group>
+    <variant name="Base">
+      <particles file="cannon_impact_fire.xml"/>
+    </variant>
+  </group>
+  <material>basic_trans.xml</material>
+</actor>

@@ -464,9 +464,10 @@ for t, (actor, label) in D.RUINS.items():
     n_structs += 1
 
 # Efeitos: explosão de granada, cápsula de desembarque, teleporte.
+# (Depois de gerar, rode tools/dow/anchor_fx.py: sem malha, a granada não aparece.)
 FX_ACTORS = {
-    "grenade_blast": ("Explosão de granada", '''				<prop actor="particle/exp_big.xml" attachpoint="root"/>
-				<prop actor="particle/heavy_impact_dust.xml" attachpoint="root"/>
+    "grenade_blast": ("Explosão de granada", '''				<prop actor="particle/cannon_impact_fire.xml" attachpoint="root"/>
+				<prop actor="particle/cannon_impact_smoke.xml" attachpoint="root"/>
 ''', None),
     "drop_pod": ("Cápsula de desembarque pousada", '''				<prop actor="particle/drop_pod_landed_smoke.xml" attachpoint="root"/>
 				<prop actor="particle/drop_pod_landed_heat.xml" attachpoint="root"/>

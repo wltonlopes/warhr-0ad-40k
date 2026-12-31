@@ -1,18 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Mancha queimada no chão, que fica após a explosão nuclear. -->
+<!-- A malha é só uma âncora de 2 cm: sem ela o motor não desenha as peças (tools/dow/anchor_fx.py). -->
 <actor version="1">
   <group>
     <variant name="Base">
-      <decal width="70" depth="70" angle="0" offsetx="0" offsetz="0"/>
+      <mesh>props/heat_ray/anchor.dae</mesh>
       <props>
+        <prop actor="props/units/explosions/nuke/crater_decal.xml" attachpoint="root"/>
         <prop actor="particle/dust_storm_reddish.xml" attachpoint="root"/>
       </props>
       <textures>
-        <texture file="props/crater.png" name="baseTex"/>
-        <texture file="props/crater_norm.png" name="normTex"/>
-        <texture file="props/crater_spec.png" name="specTex"/>
+        <texture file="props/heat_ray.png" name="baseTex"/>
+        <texture file="props/tracer_norm.png" name="normTex"/>
+        <texture file="props/tracer_spec.png" name="specTex"/>
       </textures>
     </variant>
   </group>
-  <material>terrain_norm_spec.xml</material>
+  <material>basic_glow_norm_spec.xml</material>
 </actor>

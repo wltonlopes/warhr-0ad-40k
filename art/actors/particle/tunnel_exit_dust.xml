@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Poeira baixa da saída de túnel. -->
+<actor version="1">
+  <group>
+    <variant name="Base">
+      <particles file="tunnel_exit_dust.xml"/>
+    </variant>
+  </group>
+  <material>basic_trans.xml</material>
+</actor>

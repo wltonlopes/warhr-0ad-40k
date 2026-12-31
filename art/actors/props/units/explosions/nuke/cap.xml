@@ -2,16 +2,23 @@
 <!-- Estágio 6: chapéu do cogumelo, a ~90 m de altura. Três camadas de fumaça
      (escura embaixo/no miolo, média, clara no topo e na borda) dão volume;
      o brilho alaranjado ilumina a parte de baixo nos primeiros segundos. -->
+<!-- A malha é só uma âncora de 2 cm: sem ela o motor não desenha as peças (tools/dow/anchor_fx.py). -->
 <actor version="1">
   <group>
     <variant name="Base">
-      <particles file="nuke_cap_smoke.xml"/>
+      <mesh>props/heat_ray/anchor.dae</mesh>
       <props>
+        <prop actor="particle/nuke_cap_smoke.xml" attachpoint="root"/>
         <prop actor="particle/nuke_cap_smoke_dark.xml" attachpoint="root"/>
         <prop actor="particle/nuke_cap_smoke_light.xml" attachpoint="root"/>
         <prop actor="particle/nuke_cap_fire.xml" attachpoint="root"/>
       </props>
+      <textures>
+        <texture file="props/heat_ray.png" name="baseTex"/>
+        <texture file="props/tracer_norm.png" name="normTex"/>
+        <texture file="props/tracer_spec.png" name="specTex"/>
+      </textures>
     </variant>
   </group>
-  <material>basic_trans.xml</material>
+  <material>basic_glow_norm_spec.xml</material>
 </actor>

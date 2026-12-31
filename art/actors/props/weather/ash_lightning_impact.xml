@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_powers.py: mude as tabelas lá e rode de novo. -->
+<!-- A malha é só uma âncora de 2 cm: sem ela o motor não desenha as peças (tools/dow/anchor_fx.py). -->
 <actor version="1">
   <group>
     <variant name="Base">
-      <particles file="ash_lightning_impact_sparks.xml"/>
+      <mesh>props/heat_ray/anchor.dae</mesh>
       <props>
+        <prop actor="particle/ash_lightning_impact_sparks.xml" attachpoint="root"/>
         <prop actor="particle/lightning_impact_smoke.xml" attachpoint="root"/>
       </props>
+      <textures>
+        <texture file="props/heat_ray.png" name="baseTex"/>
+        <texture file="props/tracer_norm.png" name="normTex"/>
+        <texture file="props/tracer_spec.png" name="specTex"/>
+      </textures>
     </variant>
   </group>
-  <material>basic_trans.xml</material>
+  <material>basic_glow_norm_spec.xml</material>
 </actor>

@@ -2,16 +2,23 @@
 <!-- Redemoinho de areia marciano: coluna em faixas (mais larga no alto) e
      saia de poeira no chão. A entidade gira, e as partículas em espaço
      local giram junto. -->
+<!-- A malha é só uma âncora de 2 cm: sem ela o motor não desenha as peças (tools/dow/anchor_fx.py). -->
 <actor version="1">
   <group>
     <variant name="Base">
-      <particles file="dust_devil_low.xml"/>
+      <mesh>props/heat_ray/anchor.dae</mesh>
       <props>
+        <prop actor="particle/dust_devil_low.xml" attachpoint="root"/>
         <prop actor="particle/dust_devil_base.xml" attachpoint="root"/>
         <prop actor="particle/dust_devil_mid.xml" attachpoint="root"/>
         <prop actor="particle/dust_devil_top.xml" attachpoint="root"/>
       </props>
+      <textures>
+        <texture file="props/heat_ray.png" name="baseTex"/>
+        <texture file="props/tracer_norm.png" name="normTex"/>
+        <texture file="props/tracer_spec.png" name="specTex"/>
+      </textures>
     </variant>
   </group>
-  <material>basic_trans.xml</material>
+  <material>basic_glow_norm_spec.xml</material>
 </actor>

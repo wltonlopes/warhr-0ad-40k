@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Estouro do míssil de fósforo branco no ar: clarão e nuvem branca. -->
+<!-- A malha é só uma âncora de 2 cm: sem ela o motor não desenha as peças (tools/dow/anchor_fx.py). -->
 <actor version="1">
   <group>
     <variant name="Base">
-      <particles file="white_phosphorus_burst_flash.xml"/>
+      <mesh>props/heat_ray/anchor.dae</mesh>
       <props>
+        <prop actor="particle/white_phosphorus_burst_flash.xml" attachpoint="root"/>
         <prop actor="particle/white_phosphorus_burst_smoke.xml" attachpoint="root"/>
       </props>
+      <textures>
+        <texture file="props/heat_ray.png" name="baseTex"/>
+        <texture file="props/tracer_norm.png" name="normTex"/>
+        <texture file="props/tracer_spec.png" name="specTex"/>
+      </textures>
     </variant>
   </group>
-  <material>basic_trans.xml</material>
+  <material>basic_glow_norm_spec.xml</material>
 </actor>

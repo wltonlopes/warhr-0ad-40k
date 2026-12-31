@@ -5,7 +5,7 @@
     <blend mode="add"/>
     <start_full/>
 
-    <constant name="emissionrate" value="120.0"/>
+    <constant name="emissionrate" value="28.0"/>
     <uniform name="lifetime" min="0.4" max="0.9"/>
 
     <uniform name="position.x" min="-3.0" max="3.0"/>

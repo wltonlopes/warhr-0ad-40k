@@ -40,6 +40,7 @@ import chain_sound  # noqa: E402
 import monolith_fx  # noqa: E402
 import techs as tech_table  # noqa: E402  (techs() abaixo são as fases)
 import ritual_fx  # noqa: E402
+import anchor_fx  # noqa: E402
 import creep  # noqa: E402
 import laser_fx  # noqa: E402
 import flight_fx  # noqa: E402
@@ -1445,6 +1446,8 @@ def main():
 	# acabaram de ser escritos com as variantes originais).
 	import subprocess
 	subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "animation", "retarget_actors.py")], check=True)
+	# Efeitos sem malha: a âncora que faz o motor desenhar as peças deles.
+	anchor_fx.main()
 	# grid_data() grava gui/dow_civs/factions.json sem a arte do seletor (card,
 	# hero, roster); sem o gen_ui depois, o seletor mostra "ui/undefined".
 	subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen_ui.py")], check=True)
