@@ -643,9 +643,9 @@
 			"count": 1
 		},
 		"dg_poxwalkers": {
-			"template": "units/chaos_death_guard/militia",
+			"template": "units/chaos_death_guard/cultist",
 			"count": 10,
-			"squad": "units/chaos_death_guard/squad_militia"
+			"squad": "units/chaos_death_guard/squad_cultists"
 		},
 		"dg_plague_marines": {
 			"template": "units/chaos_death_guard/chaos_marine",

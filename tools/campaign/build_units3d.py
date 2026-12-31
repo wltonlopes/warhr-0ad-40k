@@ -117,6 +117,7 @@ OVERRIDE = {
 	"ec_maulerfiend": ("chaos", "defiler"), "ec_keeper": ("chaos", "bloodthirster"),
 	"ts_horrors": ("chaos", "horror"), "ts_screamers": ("chaos", "horror"), "ts_shaman": ("chaos", "hero_sorcerer"),
 	"vr_alpha": ("chaos", "chaos_marine"), "vr_cultists": ("chaos", "cultist"), "vr_preachers": ("chaos", "cultist"),
+	"dg_poxwalkers": ("chaos", "cultist"),  # os Poxwalkers da Death Guard (não tem a Milícia Caótica)
 	# Eldar e Drukhari
 	"swooping_hawks": ("eldar", "swooping_hawk"), "warp_spiders": ("eldar", "warp_spider"),
 	"rangers": ("eldar", "guardian_heavy"), "jetbikes": ("eldar", "brightlance_grav"), "falcon": ("eldar", "falcon"),
