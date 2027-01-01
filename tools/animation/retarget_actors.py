@@ -630,6 +630,8 @@ def push_weapon(out, rots, states, local, bind, chest):
 # Folga a mais entre a arma e o peitoral (unidades do corpo do jogo, 3,85 de
 # altura): as placas e as ombreiras não são lisas como o peito do corpo do jogo.
 CHEST_MARGIN = 0.5
+# ... e mais esta folga nas malhas cujo ventre ou colarinho passa do peitoral.
+CHEST_EXTRA = {"chaos_terminator_t": 0.35}
 
 # Armadura pesada parada: o balanço da coluna, do peito, do pescoço, da cabeça
 # e do braço da arma nas animações Idle cai a esta fração (o quadril e as
@@ -926,7 +928,7 @@ def main():
 		chest = None
 		if front is not None:
 			if bulk or mesh in HEAVY_ARMOR:
-				chest = (front[0], front[1], CHEST_MARGIN)
+				chest = (front[0], front[1], CHEST_MARGIN + CHEST_EXTRA.get(mesh, 0.0))
 			elif front[0] / ratio[0] > VEST_DEPTH * source_chest()[0]:
 				chest = (front[0], front[1], VEST_MARGIN * ratio[0])
 		done = done_variants.setdefault(mesh, set())
