@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/astraeus_fx.py (gen_dow.py): mude lá e rode de novo. -->
+<!-- Torre do Astraeus: gira sobre o casco (simulation/components/TankTurret.js). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/marines/sm_astraeus_turret.dae</mesh>
+			<textures>
+				<texture file="props/marines/sm_astraeus.png" name="baseTex"/>
+				<texture file="props/marines/sm_astraeus_norm.png" name="normTex"/>
+				<texture file="props/marines/sm_astraeus_spec.png" name="specTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>warhr_glow_norm_spec.xml</material>
+</actor>

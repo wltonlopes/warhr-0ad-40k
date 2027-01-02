@@ -5013,6 +5013,10 @@ UnitAI.prototype.RelaxedMaxRangeCheck = function(data, relaxedRange)
  */
 UnitAI.prototype.FaceTowardsTarget = function(target)
 {
+	// Tanque com torre: a torre mira sozinha (TankTurret.js) e o casco não vira.
+	if (Engine.QueryInterface(this.entity, IID_TankTurret) || Engine.QueryInterface(this.entity, IID_TurretCommand))
+		return;
+
 	let cmpTargetPosition = Engine.QueryInterface(target, IID_Position);
 	if (!cmpTargetPosition || !cmpTargetPosition.IsInWorld())
 		return;

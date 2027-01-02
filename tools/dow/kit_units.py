@@ -117,7 +117,8 @@ FOOTPRINT = {"tau:riptide": (8.0, 6.5, 10.0), "tau:tiger_shark": (12.0, 10.0, 14
 	"orks:deff_dread": (6.0, 4.0, 7.5),
 	"daemon_princess": (5.0, 4.0, 11.6), "nurgle_prince": (7.0, 6.0, 13.7), "lord_of_change": (8.0, 5.0, 14.5),
 	"sororitas:paragon": (7.0, 4.0, 8.5), "tau:taunar": (12.0, 7.0, 16.0), "necron:seraptek": (11.0, 9.0, 12.0),
-	"tyranids:hierophant": (18.0, 17.0, 18.0), "mechanicus:ordinatus": (10.0, 15.0, 11.0)}
+	"tyranids:hierophant": (18.0, 17.0, 18.0), "mechanicus:ordinatus": (10.0, 15.0, 11.0),
+	"astraeus": (12.5, 19.0, 7.0)}
 
 # Feras: (malha, nome, nome científico, postura, vida, armadura (Hack, Pierce,
 # Crush), velocidade, ataque, xp, nota do actor, vida -> barra)
@@ -304,6 +305,7 @@ def apply(FACTIONS):
 	tau["tooltips"]["stable"] = tau["tooltips"]["stable"].replace("o Hammerhead e o Drone Harbinger (Nível 3)",
 		"o Hammerhead, o Drone Harbinger, o Riptide XV104 e o Tiger Shark (Nível 3)")
 	super_units(FACTIONS)
+	astraeus(FACTIONS)
 
 
 def _tip(f, building, text, sep="; "):
@@ -389,8 +391,32 @@ def super_units(FACTIONS):
 	_tip(mc, "fortress", "ou o Ordinatus.", " ")
 
 
+def astraeus(FACTIONS):
+	"""Astraeus (2027-01-01): a arma suprema de todos os capítulos dos Space
+	Marines e de Badab, cada um com a sua cor."""
+	import astraeus_fx as A
+	import badab as BADAB
+	import chapters as CH
+	U, R, V = H.U, H.R, H.V
+	for civ, f in FACTIONS.items():
+		if civ != "marines" and f.get("parent") != "marines":
+			continue
+		model = CH.chapter_model(f["chapter"], A.MODEL) if civ.startswith("marines_") else BADAB.astral_model(A.MODEL) if civ == "badab" else A.MODEL
+		f["units"]["astraeus"] = U("Astraeus", model, "units/marines/sm_astraeus.png", 9500, (28, 30, 14), 6.0,
+			R("Canhões macroaceleradores gêmeos", 120, 2800, ammo="cannon", snd="cannon", splash=(7, {"Crush": 50}), vs=H.AT, minr=10, Pierce=90, Crush=130),
+			kind="vehicle", vision=120,
+			desc="A arma suprema dos Astartes: o tanque superpesado Astraeus. A torre gira e atira em qualquer direção, mesmo em movimento: os canhões macroaceleradores gêmeos arrasam bases e blindados de longe. Os canhões laser dos flancos e o bólter pesado do casco atiram sozinhos em quem chega perto. Uma relíquia por vez.")
+		f["units"]["astraeus"].update(side_weapons=A.side_weapons(), tank_turret=A.tank_turret())
+		f["relic"]["astraeus"] = V("astraeus", (1000, 750), at="stable", tier=3, pop=12, time=100)
+		f["tooltips"].setdefault("stable", "Treina veículos e andadores")
+		_tip(f, "stable", "no Nível 3, o tanque superpesado Astraeus (relíquia).")
+
+
 def assets(write):
+	import astraeus_fx
 	import monolith_fx
+	write("art/actors/" + astraeus_fx.MODEL, astraeus_fx.actor())
+	write("art/actors/" + astraeus_fx.turret_model(), astraeus_fx.turret_actor())
 	write("art/actors/units/necron/monolith.xml", monolith_fx.actor())
 	for path, text in ACTOR_TEXT.items():
 		write("art/actors/" + path, text)

@@ -30,7 +30,7 @@
     <Civ>marines_salamanders</Civ>
     <GenericName>Culto da Máquina</GenericName>
     <SpecificName>Salamanders</SpecificName>
-    <Tooltip>Treina veículos e andadores.</Tooltip>
+    <Tooltip>Treina veículos e andadores; no Nível 3, o tanque superpesado Astraeus (relíquia).</Tooltip>
     <Icon>structures/marines/marines_machine_cult.png</Icon>
     <Classes datatype="tokens">DowSummoned DowStable</Classes>
     <Requirements disable=""/>
@@ -45,6 +45,7 @@
       units/marines_salamanders/predator
       units/marines_salamanders/land_raider
       units/marines_salamanders/bike
+      units/marines_salamanders/astraeus
     </Entities>
   </Trainer>
   <Population>

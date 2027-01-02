@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/astraeus_fx.py (gen_dow.py): mude lá e rode de novo. -->
+<!-- Astraeus: a arma suprema dos Space Marines (modelo do usuário, tools/dow/astraeus_model.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>props/marines/sm_astraeus.dae</mesh>
+			<textures>
+				<texture file="props/marines/sm_astraeus.png" name="baseTex"/>
+				<texture file="props/marines/sm_astraeus_norm.png" name="normTex"/>
+				<texture file="props/marines/sm_astraeus_spec.png" name="specTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle"/>
+		<variant name="Walk">
+			<props>
+				<prop actor="particle/dust_cav.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/sm_astraeus_exhaust.xml" attachpoint="flame_3"/>
+				<prop actor="particle/dow_fx/sm_astraeus_exhaust.xml" attachpoint="flame_4"/>
+			</props>
+		</variant>
+		<variant name="Run">
+			<props>
+				<prop actor="particle/dust_cav.xml" attachpoint="root"/>
+				<prop actor="particle/dow_fx/sm_astraeus_exhaust.xml" attachpoint="flame_3"/>
+				<prop actor="particle/dow_fx/sm_astraeus_exhaust.xml" attachpoint="flame_4"/>
+			</props>
+		</variant>
+		<variant name="death">
+			<props>
+				<prop actor="units/marines/astraeus_turret.xml" attachpoint="flame_5"/>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+				<prop actor="particle/destruction_dust_small.xml" attachpoint="root"/>
+				<prop actor="particle/flame_med.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>warhr_glow_norm_spec.xml</material>
+</actor>

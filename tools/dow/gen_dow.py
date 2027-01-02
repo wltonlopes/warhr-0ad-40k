@@ -226,7 +226,7 @@ def is_drone(u):
 # Os antigravitacionais (Land Speeder, Falcon, Barca, Necrons), os andadores
 # e as aeronaves não deixam marca. Chave da unidade -> tipo do rastro.
 TRACKED = {"land_raider": "tracked", "predator": "tracked", "chaos_rhino": "tracked", "chaos_predator": "tracked",
-	"wartrak": "tracked", "looted_wagon": "tracked"}
+	"wartrak": "tracked", "looted_wagon": "tracked", "astraeus": "tracked"}
 
 
 def side_weapons(u):
@@ -253,7 +253,7 @@ def track_marks(key, u):
 	# Faixas sob as lagartas: perto das laterais do casco (largura do modelo
 	# no relatório; o Predator antigo do 30000k_fps não está nele).
 	r = REPORT.get(os.path.basename(u["model"])[:-4])
-	offset = (r["max"][0] - r["min"][0]) * 0.36 if r else 2.4
+	offset = (r["max"][0] - r["min"][0]) * 0.36 if r else BIG_FOOTPRINT[key][0] * 0.36 if key in BIG_FOOTPRINT else 2.4
 	return ("  <TrackMarks>\n    <Template>special/tracks/track_%s</Template>\n    <Offset>%.2f</Offset>\n"
 		"    <Spacing>2.6</Spacing>\n    <Lifetime>10</Lifetime>\n  </TrackMarks>\n") % (kind, offset)
 
@@ -661,7 +661,27 @@ def turret_actor(u, key):
 	return actor
 
 
+def tank_turret(civ, base, name, u, text):
+	"""Tanque com torre de verdade (u["tank_turret"]; TankTurret.js e
+	TurretCommand.js): o casco guarda o ataque, para receber as ordens e parar
+	no alcance, e a torre mira e atira no alvo dele, ou no que ela achar."""
+	t, r = u["tank_turret"], dict(u["ranged"])
+	r["range"] += 8  # o eixo da torre fica atrás do centro do casco
+	attack = ranged_xml(r).replace('<PreferredClasses datatype="tokens">', '<PreferredClasses datatype="tokens" replace="">')
+	title, snd = "Torre do %s" % u["name"], F.SND[r["snd"]]
+	turn = "  <Position>\n    <TurnRate>%s</TurnRate>\n  </Position>\n" % t["turn"]
+	turret = TURRET_TEMPLATE % (escape(title), escape(u["name"]), attack, civ, escape(title), escape(title), snd, r["range"] + 10,
+		u["model"][:-4] + "_turret.xml")
+	turret = turret.replace("  <Vision>\n", turn + ("  <TankTurret>\n    <Muzzles>%s</Muzzles>\n    <Tolerance>%s</Tolerance>\n    <Sound>%s</Sound>\n"
+		'  </TankTurret>\n  <TurretRest disable=""/>\n  <Vision>\n') % (t["muzzles"], t["tolerance"], snd), 1)
+	write("simulation/templates/%s%s_turret.xml" % (base, name), turret)
+	head, tail = text.rsplit("  <VisualActor>", 1)
+	return head + turn + "  <TurretCommand/>\n" + turret_points([t["point"]], "%s%s_turret" % (base, name)) + "  <VisualActor>" + tail
+
+
 def vehicle_turrets(civ, base, name, u, text):
+	if u.get("tank_turret"):
+		return tank_turret(civ, base, name, u, text)
 	hull = os.path.basename(u["model"])[:-4]
 	if u["model"].startswith("vehicle/") and hull in REPORT and not os.path.isfile(os.path.join(MOD, "art/actors", u["model"])):
 		# Modelo Tripo sem actor escrito à mão (Hammerhead): o actor padrão dos veículos.

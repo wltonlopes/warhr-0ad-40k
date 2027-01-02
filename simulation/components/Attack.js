@@ -877,6 +877,8 @@ Attack.prototype.StartAttacking = function(target, type, callerIID, force)
 	this.attackingWithSecondary = this.IsUsingSecondary(type);
 	this.timer = cmpTimer.SetInterval(this.entity, IID_Attack, "Attack", prepare, timings.repeat, type);
 	this.checkTimer = cmpTimer.SetInterval(this.entity, IID_Attack, "RepeatRangeCheck", checkStart, repeatPerCheck, type);
+	// Casco de tanque: a torre assume o alvo.
+	Engine.QueryInterface(this.entity, IID_TurretCommand)?.Engage(target);
 	return true;
 };
 
@@ -941,6 +943,16 @@ Attack.prototype.Attack = function(type, lateness)
 		return;
 	}
 
+	// Torre de tanque: o disparo espera os canos se alinharem com o alvo.
+	const cmpTankTurret = Engine.QueryInterface(this.entity, IID_TankTurret);
+	if (cmpTankTurret && !cmpTankTurret.IsAimed(this.target) && this.IsTargetInRange(this.target, type))
+	{
+		const cmpAimTimer = Engine.QueryInterface(SYSTEM_ENTITY, IID_Timer);
+		cmpAimTimer.CancelTimer(this.timer);
+		this.timer = cmpAimTimer.SetInterval(this.entity, IID_Attack, "Attack", 200, this.GetTimers(type).repeat, type);
+		return;
+	}
+
 	// ToDo: Enable entities to keep facing a target.
 	Engine.QueryInterface(this.entity, IID_UnitAI)?.FaceTowardsTarget(this.target);
 
@@ -1000,6 +1012,14 @@ Attack.prototype.Attack = function(type, lateness)
  */
 Attack.prototype.PerformAttack = function(type, target)
 {
+	// Casco de tanque: quem atira é a torre (TurretCommand.js).
+	const cmpTurretCommand = Engine.QueryInterface(this.entity, IID_TurretCommand);
+	if (cmpTurretCommand)
+	{
+		cmpTurretCommand.Engage(target);
+		return;
+	}
+
 	// Arma que só dispara parada (lançador de foguetes): com o veículo
 	// andando o disparo é pulado, sem gastar munição, e sai quando ele parar.
 	if (this.GetTypeTemplate(type).RequireStationary == "true" && this.IsMoving())
@@ -1172,6 +1192,15 @@ Attack.prototype.PerformAttack = function(type, target)
 			const visualActorLaunchPoint = cmpVisual.GetProjectileLaunchPoint();
 			if (visualActorLaunchPoint.length() > 0)
 				launchPoint = visualActorLaunchPoint;
+		}
+
+		// Torre de tanque: o tiro sai da boca dos canos (TankTurret.js).
+		const cmpTankTurret = Engine.QueryInterface(this.entity, IID_TankTurret);
+		if (cmpTankTurret)
+		{
+			const muzzles = cmpTankTurret.GetMuzzles();
+			launchPoint = muzzles[0];
+			cmpTankTurret.FireBarrels(muzzles, data.position, horizSpeed, gravity, actorName);
 		}
 
 		const cmpProjectileManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_ProjectileManager);

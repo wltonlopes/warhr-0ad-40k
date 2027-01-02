@@ -30,7 +30,7 @@
     <Civ>marines_blood_angels</Civ>
     <GenericName>Culto da Máquina</GenericName>
     <SpecificName>Blood Angels</SpecificName>
-    <Tooltip>Treina veículos e andadores.</Tooltip>
+    <Tooltip>Treina veículos e andadores; no Nível 3, o tanque superpesado Astraeus (relíquia).</Tooltip>
     <Icon>structures/marines/marines_machine_cult.png</Icon>
     <Classes datatype="tokens">DowSummoned DowStable</Classes>
     <Requirements disable=""/>
@@ -45,6 +45,7 @@
       units/marines_blood_angels/predator
       units/marines_blood_angels/land_raider
       units/marines_blood_angels/bike
+      units/marines_blood_angels/astraeus
     </Entities>
   </Trainer>
   <Population>

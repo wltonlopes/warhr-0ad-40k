@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
+<!-- Astraeus: A arma suprema dos Astartes: o tanque superpesado Astraeus. A torre gira e atira em qualquer direção, mesmo em movimento: os canhões macroaceleradores gêmeos arrasam bases e blindados de longe. Os canhões laser dos flancos e o bólter pesado do casco atiram sozinhos em quem chega perto. Uma relíquia por vez. -->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Attack replace="">
+    <Ranged>
+      <AttackName>Canhões macroaceleradores gêmeos</AttackName>
+      <Damage>
+        <Pierce>90</Pierce>
+        <Crush>130</Crush>
+      </Damage>
+      <MaxRange>120</MaxRange>
+      <MinRange>10</MinRange>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>2800</RepeatTime>
+      <Bonuses>
+        <Specialist>
+          <Classes>Vehicle Structure</Classes>
+          <Multiplier>3.0</Multiplier>
+        </Specialist>
+      </Bonuses>
+      <Projectile>
+        <ActorName>props/units/weapons/ammo/tracer_cannon.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/cannon_impact.xml</ImpactActorName>
+        <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
+        <Speed>220</Speed>
+        <Spread>1.2</Spread>
+        <Gravity>9.81</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2.2"/>
+      </Projectile>
+      <Splash>
+        <Shape>Circular</Shape>
+        <Range>7</Range>
+        <FriendlyFire>false</FriendlyFire>
+        <Damage>
+          <Crush>50</Crush>
+        </Damage>
+        <Knockback>
+          <Distance>7.0</Distance>
+          <Chance>70</Chance>
+        </Knockback>
+      </Splash>
+      <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Population>12</Population>
+    <BuildTime>100</BuildTime>
+    <Resources replace="">
+      <requisition>1000</requisition>
+      <energy>750</energy>
+    </Resources>
+  </Cost>
+  <TrainingRestrictions>
+    <Category>Relic</Category>
+  </TrainingRestrictions>
+  <Auras disable=""/>
+  <Promotion disable=""/>
+  <Health>
+    <Max>9500</Max>
+  </Health>
+  <Identity>
+    <Civ>badab</Civ>
+    <GenericName>Astraeus</GenericName>
+    <SpecificName>Badab</SpecificName>
+    <Tooltip>A arma suprema dos Astartes: o tanque superpesado Astraeus. A torre gira e atira em qualquer direção, mesmo em movimento: os canhões macroaceleradores gêmeos arrasam bases e blindados de longe. Os canhões laser dos flancos e o bólter pesado do casco atiram sozinhos em quem chega perto. Uma relíquia por vez.</Tooltip>
+    <Icon>units/marines/sm_astraeus.png</Icon>
+    <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Tank</Classes>
+    <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage replace="">
+        <Hack>28</Hack>
+        <Pierce>30</Pierce>
+        <Crush>14</Crush>
+        <Fire>14</Fire>
+        <Poison>10</Poison>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>voice/w40k/marine/select.xml</select>
+      <order_walk>voice/w40k/marine/walk.xml</order_walk>
+      <order_garrison>voice/w40k/marine/walk.xml</order_garrison>
+      <order_attack>voice/w40k/marine/attack.xml</order_attack>
+      <order_attack_move>voice/w40k/marine/attack.xml</order_attack_move>
+      <attack_ranged>attack/weapon/cannon_heavy.xml</attack_ranged>
+      <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
+    </SoundGroups>
+  </Sound>
+  <UnitMotion>
+    <WalkSpeed>6.0</WalkSpeed>
+    <RunMultiplier>1.6</RunMultiplier>
+    <PassabilityClass>large</PassabilityClass>
+  </UnitMotion>
+  <Vision>
+    <Range>140</Range>
+  </Vision>
+  <Footprint replace="">
+    <Square width="12.5" depth="19.0"/>
+    <Height>7.0</Height>
+  </Footprint>
+  <Repairable>
+    <RepairTimeRatio>4.0</RepairTimeRatio>
+  </Repairable>
+  <TrackMarks>
+    <Template>special/tracks/track_tracked</Template>
+    <Offset>4.50</Offset>
+    <Spacing>2.6</Spacing>
+    <Lifetime>10</Lifetime>
+  </TrackMarks>
+  <SideWeapons>
+    <FlankA>
+      <Muzzle>-5.26,2.17,2.18</Muzzle>
+      <Range>75</Range>
+      <Interval>2000</Interval>
+      <Direction>-45</Direction>
+      <Arc>70</Arc>
+      <Damage><Pierce>50</Pierce><Crush>35</Crush></Damage>
+      <Radius>3</Radius>
+      <Projectile>props/units/weapons/ammo/las_bolt_heavy.xml</Projectile>
+      <ProjectileSpeed>340</ProjectileSpeed>
+      <ImpactActor>props/units/weapons/ammo/las_impact.xml</ImpactActor>
+      <Sound>attack/weapon/w40k/railgun.xml</Sound>
+    </FlankA>
+    <FlankB>
+      <Muzzle>5.66,2.13,2.28</Muzzle>
+      <Range>75</Range>
+      <Interval>2000</Interval>
+      <Direction>45</Direction>
+      <Arc>70</Arc>
+      <Damage><Pierce>50</Pierce><Crush>35</Crush></Damage>
+      <Radius>3</Radius>
+      <Projectile>props/units/weapons/ammo/las_bolt_heavy.xml</Projectile>
+      <ProjectileSpeed>340</ProjectileSpeed>
+      <ImpactActor>props/units/weapons/ammo/las_impact.xml</ImpactActor>
+      <Sound>attack/weapon/w40k/railgun.xml</Sound>
+    </FlankB>
+    <Hull>
+      <Muzzle>0.00,1.90,8.55</Muzzle>
+      <Range>60</Range>
+      <Interval>400</Interval>
+      <Direction>0</Direction>
+      <Arc>50</Arc>
+      <Damage><Pierce>14</Pierce><Crush>3</Crush></Damage>
+      <Radius>1.5</Radius>
+      <Projectile>props/units/weapons/ammo/tracer_heavy.xml</Projectile>
+      <ProjectileSpeed>150</ProjectileSpeed>
+      <ImpactActor>props/units/weapons/ammo/bullet_impact.xml</ImpactActor>
+      <Sound>attack/weapon/machine_gun.xml</Sound>
+    </Hull>
+  </SideWeapons>
+  <Position>
+    <TurnRate>1.2</TurnRate>
+  </Position>
+  <TurretCommand/>
+  <TurretHolder>
+    <TurretPoints>
+      <T0>
+        <X>0.00</X>
+        <Y>4.82</Y>
+        <Z>-4.03</Z>
+        <Template>units/badab/astraeus_turret</Template>
+        <Ejectable>false</Ejectable>
+      </T0>
+    </TurretPoints>
+  </TurretHolder>
+  <Trample>
+    <Radius>5.0</Radius>
+    <FrontOnly>true</FrontOnly>
+    <MinSpeedRatio>0.75</MinSpeedRatio>
+    <Interval>300</Interval>
+    <Cooldown>1500</Cooldown>
+    <Damage>
+      <Hack>15</Hack>
+      <Crush>35</Crush>
+    </Damage>
+    <Classes datatype="tokens">Infantry</Classes>
+    <RestrictedClasses datatype="tokens">Structure Vehicle Aircraft</RestrictedClasses>
+    <Knockback>5</Knockback>
+  </Trample>
+  <Veterancy/>
+  <Decay>
+    <SinkingAnim>false</SinkingAnim>
+    <DelayTime>1.5</DelayTime>
+    <SinkRate>0.4</SinkRate>
+    <SinkAccel>1.2</SinkAccel>
+  </Decay>
+  <VisualActor>
+    <Actor>units/badab/astraeus.xml</Actor>
+  </VisualActor>
+</Entity>

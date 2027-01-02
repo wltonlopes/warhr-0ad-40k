@@ -30,7 +30,7 @@
     <Civ>marines_imperial_fists</Civ>
     <GenericName>Culto da Máquina</GenericName>
     <SpecificName>Imperial Fists</SpecificName>
-    <Tooltip>Treina veículos e andadores.</Tooltip>
+    <Tooltip>Treina veículos e andadores; no Nível 3, o tanque superpesado Astraeus (relíquia).</Tooltip>
     <Icon>structures/marines/marines_machine_cult.png</Icon>
     <Classes datatype="tokens">DowSummoned DowStable</Classes>
     <Requirements disable=""/>
@@ -45,6 +45,7 @@
       units/marines_imperial_fists/predator
       units/marines_imperial_fists/land_raider
       units/marines_imperial_fists/bike
+      units/marines_imperial_fists/astraeus
     </Entities>
   </Trainer>
   <Population>

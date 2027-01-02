@@ -186,7 +186,7 @@ UNIT = {
 		"ratling": [INFILTRATE],
 	},
 	"marines": {
-		"land_raider": [trample(False)],
+		"land_raider": [trample(False)], "astraeus": [trample(False)],
 		"tactical_flamer": [FUEL_TANK],
 		"scout": [INFILTRATE], "servo_skull": [detector(45)],
 		"hero_chaplain": [trainer(5)],

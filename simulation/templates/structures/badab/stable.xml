@@ -30,7 +30,7 @@
     <Civ>badab</Civ>
     <GenericName>Culto da Máquina</GenericName>
     <SpecificName>Badab</SpecificName>
-    <Tooltip>Treina veículos e andadores.</Tooltip>
+    <Tooltip>Treina veículos e andadores; no Nível 3, o tanque superpesado Astraeus (relíquia).</Tooltip>
     <Icon>structures/marines/marines_machine_cult.png</Icon>
     <Classes datatype="tokens">DowSummoned DowStable</Classes>
     <Requirements disable=""/>
@@ -45,6 +45,7 @@
       units/badab/predator
       units/badab/land_raider
       units/badab/bike
+      units/badab/astraeus
     </Entities>
   </Trainer>
   <Population>
