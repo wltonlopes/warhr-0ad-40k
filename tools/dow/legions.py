@@ -23,6 +23,7 @@ import re
 import numpy as np
 from PIL import Image
 
+import helbrute as HB
 import legion_units as UNITS
 
 MOD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -37,7 +38,8 @@ BASE_NAME = "Black Legion"
 BASE_LEADER = "Abaddon, o Destruidor"
 
 # Texturas com a armadura preta da Legião Negra (o Senhor, o Feiticeiro, os
-# cultistas, os demônios e o Brutamontes ficam como estão).
+# cultistas e os demônios ficam como estão; o Helbrute tem a chapa vermelha
+# pintada por tools/dow/helbrute.py).
 RECOLOR = ["skeletal/chaos/chaos_marine_t.png", "skeletal/chaos/chaos_berzerker_t.png", "skeletal/chaos/chaos_possessed_t.png",
 	"skeletal/chaos/chaos_obliterator_t.png", "skeletal/chaos/chaos_defiler.png", "vehicle/chaos/chaos_rhino.png",
 	"vehicle/chaos/chaos_predator.png"]
@@ -123,7 +125,7 @@ def recolor_art(img, color):
 # Actors da Legião Negra com a armadura preta.
 RECOLOR_MODELS = ["units/w40k/chaos/chaos_marine.xml", "units/w40k/chaos/havoc.xml", "units/w40k/chaos/berserker.xml",
 	"units/w40k/chaos/possessed.xml", "units/w40k/chaos/obliterator.xml", "units/w40k/chaos/defiler.xml",
-	"vehicle/chaos/chaos_rhino.xml", "vehicle/chaos/chaos_predator.xml"]
+	"vehicle/chaos/chaos_rhino.xml", "vehicle/chaos/chaos_predator.xml", HB.MODEL]
 
 
 def chapter_model(lg, model):
@@ -267,6 +269,7 @@ def _emblem(lg, c):
 def assets(write):
 	"""Texturas recoloridas, actors das Legiões e os emblemas gerados.
 	write(rel, texto): o gravador do gen_dow (para os actors)."""
+	HB.assets(write)
 	for lg, c in CHAPTERS.items():
 		for rel in RECOLOR:
 			dst = os.path.join(MOD, "art/textures/skins", legion_texture(lg, rel))
@@ -278,6 +281,7 @@ def assets(write):
 			text = open(os.path.join(MOD, "art/actors", model), encoding="utf-8").read()
 			for rel in RECOLOR:
 				text = text.replace('file="%s"' % rel, 'file="%s"' % legion_texture(lg, rel))
+			text = text.replace('file="%s"' % HB.BLACK, 'file="%s"' % HB.texture(lg))
 			text = re.sub(r"(<actor version)", "<!-- %s: cores da Legião (tools/dow/legions.py). -->\n\\1" % c["name"], text, 1)
 			write("art/actors/" + chapter_model(lg, model), text)
 		if not c["emblem"]:

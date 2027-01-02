@@ -75,7 +75,7 @@ FALL = {
 # pretas do Caos (legions.recolor) viram vermelho.
 CORSAIR_BLUE = ["skeletal/marines/marines_marine_t.png", "vehicle/marines/land_speeder.png", "vehicle/marines/land_raider.png"]
 CORSAIR_DARK = ["skeletal/chaos/chaos_marine_t.png", "skeletal/chaos/chaos_terminator_t.png", "skeletal/chaos/chaos_lord_t.png",
-	"skeletal/w40k/chaos_helbrute.png", "vehicle/chaos/chaos_predator.png"]
+	"vehicle/chaos/chaos_predator.png"]
 # Prédios que fazem os rituais do Caos depois da Queda (classes dos templates).
 RITUAL_CLASSES = ["DowHq", "DowArsenal", "DowFortress"]
 
@@ -249,6 +249,8 @@ def assets(write):
 		_texture(rel, corsair[rel], lambda im: CH.recolor(im, CORSAIR).convert("RGB"))
 	for rel in CORSAIR_DARK:
 		_texture(rel, corsair[rel], lambda im: LG.recolor(im, CORSAIR).convert("RGB"))
+	corsair[LG.HB.BLACK] = "badab/corsairs/%s.png" % LG.HB.NAME
+	LG.HB.paint(corsair[LG.HB.BLACK], CORSAIR)
 	for model in sorted(set(FALL.values())):
 		_actor(write, model, corsair_model(model), corsair, "Red Corsairs, depois da Queda (Nível 3)")
 	CH._emblem(CIV, dict(color=COLOR, ring=RING))

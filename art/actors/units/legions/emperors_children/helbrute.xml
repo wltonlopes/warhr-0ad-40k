@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/helbrute.py (gen_dow.py): mude lá e rode de novo. -->
+<!-- Helbrute do Caos (malha de tools/fps/rig/creatures_chaos.py): canhão Reaper e punho. -->
+<!-- Emperor's Children: cores da Legião (tools/dow/legions.py). -->
+<actor version="1">
+	<castshadow/>
+	<group>
+		<variant frequency="1" name="Base">
+			<mesh>skeletal/chaos/ch_helbrute.dae</mesh>
+			<props>
+				<prop actor="particle/dow_fx/ch_helbrute_exhaust.xml" attachpoint="exhaust_R"/>
+				<prop actor="particle/dow_fx/ch_helbrute_exhaust.xml" attachpoint="exhaust_L"/>
+			</props>
+			<textures>
+				<texture file="legions/emperors_children/ch_helbrute.png" name="baseTex"/>
+				<texture file="skeletal/chaos/ch_helbrute_norm.png" name="normTex"/>
+				<texture file="skeletal/chaos/ch_helbrute_spec.png" name="specTex"/>
+			</textures>
+		</variant>
+	</group>
+	<group>
+		<variant frequency="1" name="Idle">
+			<animations>
+				<animation file="creature/ch_helbrute/idle.dae" name="Idle" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="Walk">
+			<animations>
+				<animation file="creature/ch_helbrute/walk.dae" name="Walk" speed="15"/>
+			</animations>
+		</variant>
+		<variant name="Run">
+			<animations>
+				<animation file="creature/ch_helbrute/walk.dae" name="Run" speed="13"/>
+			</animations>
+		</variant>
+		<variant name="attack_melee">
+			<animations>
+				<animation event="0.5" file="creature/ch_helbrute/attack.dae" name="attack_melee" speed="100"/>
+			</animations>
+		</variant>
+		<variant name="attack_ranged">
+			<animations>
+				<animation event="0.4" load="0.8" file="creature/ch_helbrute/shoot.dae" name="attack_ranged" speed="100"/>
+			</animations>
+			<props>
+				<prop actor="props/units/weapons/ammo/loaded_anchor.xml" attachpoint="loaded-muzzle"/>
+				<prop actor="particle/muzzleflash_1.xml" attachpoint="muzzle"/>
+			</props>
+		</variant>
+		<variant name="death">
+			<animations>
+				<animation file="creature/ch_helbrute/death.dae" name="Death" speed="100"/>
+			</animations>
+			<props>
+				<prop attachpoint="exhaust_R"/>
+				<prop attachpoint="exhaust_L"/>
+				<prop actor="particle/destruction_smoke_small.xml" attachpoint="root"/>
+			</props>
+		</variant>
+	</group>
+	<material>player_trans_parallax_spec.xml</material>
+</actor>

@@ -341,7 +341,7 @@ def _emperors_children(f):
 APPLY = dict(death_guard=_death_guard, world_eaters=_world_eaters, word_bearers=_word_bearers, thousand_sons=_thousand_sons,
 	emperors_children=_emperors_children)
 # Bestas e máquinas novas: anel de seleção do tamanho do modelo (gen_dow.BIG_FOOTPRINT).
-FOOTPRINT = {"screamer": (6.0, 8.0, 5.5), "seeker": (3.5, 7.0, 6.8), "invocatus": (5.0, 9.0, 9.0), "mutalith": (7.0, 9.0, 7.8), "plagueburst_crawler": (9.0, 11.0, 8.6), "bloat_drone": (6.0, 5.0, 9.0)}
+FOOTPRINT = {"helbrute": (7.5, 6.5, 8.2), "screamer": (6.0, 8.0, 5.5), "seeker": (3.5, 7.0, 6.8), "invocatus": (5.0, 9.0, 9.0), "mutalith": (7.0, 9.0, 7.8), "plagueburst_crawler": (9.0, 11.0, 8.6), "bloat_drone": (6.0, 5.0, 9.0)}
 # Vozes próprias (tools/audio/gen_voices.py) por cima das da Legião Negra.
 VOICES = {"emperors_children": {"daemonette": "daemon", "seeker": "daemon"}, "thousand_sons": {"tzaangor": "daemon", "screamer": "daemon"}}
 # Orgânicas (sem conserto de veículo): gen_dow.CREATURES.

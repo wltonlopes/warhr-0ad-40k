@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/fps/rig/rig_creature.py (ch_helbrute). -->
+<skeletons>
+  <standard_skeleton title="ch_helbrute" id="ch_helbrute">
+    <bone name="ch_helbrute_root">
+      <bone name="ch_helbrute_body">
+        <bone name="ch_helbrute_arm_R">
+          <bone name="ch_helbrute_hand_R">
+            <bone name="prop_muzzle">
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ch_helbrute_arm_L">
+          <bone name="ch_helbrute_hand_L">
+          </bone>
+        </bone>
+        <bone name="prop_exhaust_R">
+        </bone>
+        <bone name="prop_exhaust_L">
+        </bone>
+        <bone name="ch_helbrute_thigh_R">
+          <bone name="ch_helbrute_shin_R">
+            <bone name="ch_helbrute_foot_R">
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ch_helbrute_thigh_L">
+          <bone name="ch_helbrute_shin_L">
+            <bone name="ch_helbrute_foot_L">
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </standard_skeleton>
+  <skeleton title="ch_helbrute" target="ch_helbrute">
+    <identifier>
+      <root>ch_helbrute_root</root>
+    </identifier>
+    <bone name="ch_helbrute_root">
+      <target>ch_helbrute_root</target>
+      <bone name="ch_helbrute_body">
+        <target>ch_helbrute_body</target>
+        <bone name="ch_helbrute_arm_R">
+          <target>ch_helbrute_arm_R</target>
+          <bone name="ch_helbrute_hand_R">
+            <target>ch_helbrute_hand_R</target>
+            <bone name="prop_muzzle">
+              <target>prop_muzzle</target>
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ch_helbrute_arm_L">
+          <target>ch_helbrute_arm_L</target>
+          <bone name="ch_helbrute_hand_L">
+            <target>ch_helbrute_hand_L</target>
+          </bone>
+        </bone>
+        <bone name="prop_exhaust_R">
+          <target>prop_exhaust_R</target>
+        </bone>
+        <bone name="prop_exhaust_L">
+          <target>prop_exhaust_L</target>
+        </bone>
+        <bone name="ch_helbrute_thigh_R">
+          <target>ch_helbrute_thigh_R</target>
+          <bone name="ch_helbrute_shin_R">
+            <target>ch_helbrute_shin_R</target>
+            <bone name="ch_helbrute_foot_R">
+              <target>ch_helbrute_foot_R</target>
+            </bone>
+          </bone>
+        </bone>
+        <bone name="ch_helbrute_thigh_L">
+          <target>ch_helbrute_thigh_L</target>
+          <bone name="ch_helbrute_shin_L">
+            <target>ch_helbrute_shin_L</target>
+            <bone name="ch_helbrute_foot_L">
+              <target>ch_helbrute_foot_L</target>
+            </bone>
+          </bone>
+        </bone>
+      </bone>
+    </bone>
+  </skeleton>
+</skeletons>

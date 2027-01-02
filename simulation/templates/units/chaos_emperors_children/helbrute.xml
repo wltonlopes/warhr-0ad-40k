@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/dow/gen_dow.py: mude as tabelas em tools/dow/factions.py e rode de novo. -->
-<!-- Brutamontes Infernal -->
+<!-- Helbrute do Caos: Dreadnought corrompido, enlouquecido dentro do sarcófago: canhão Reaper contra blindados e prédios, punho para quebrar a linha. -->
 <Entity parent="template_unit_champion_infantry_archer">
   <Attack replace="">
     <Ranged>
-      <AttackName>Multimelta</AttackName>
+      <AttackName>Canhão Reaper</AttackName>
       <Damage>
-        <Pierce>80</Pierce>
+        <Pierce>20</Pierce>
+        <Crush>6</Crush>
       </Damage>
-      <MaxRange>45</MaxRange>
+      <MaxRange>60</MaxRange>
       <MinRange>0</MinRange>
       <PrepareTime>300</PrepareTime>
-      <RepeatTime>2200</RepeatTime>
+      <RepeatTime>700</RepeatTime>
       <Bonuses>
         <Specialist>
           <Classes>Vehicle Structure</Classes>
@@ -19,11 +20,11 @@
         </Specialist>
       </Bonuses>
       <Projectile>
-        <ActorName>props/units/weapons/ammo/pulse_bolt_heavy.xml</ActorName>
-        <ImpactActorName>props/units/weapons/ammo/pulse_impact.xml</ImpactActorName>
+        <ActorName>props/units/weapons/ammo/tracer_heavy.xml</ActorName>
+        <ImpactActorName>props/units/weapons/ammo/heavy_impact.xml</ImpactActorName>
         <ImpactAnimationLifetime>0.6</ImpactAnimationLifetime>
-        <Speed>360</Speed>
-        <Spread>1.0</Spread>
+        <Speed>280</Speed>
+        <Spread>2.2</Spread>
         <Gravity>9.81</Gravity>
         <FriendlyFire>false</FriendlyFire>
         <LaunchPoint y="2.2"/>
@@ -31,7 +32,7 @@
       <PreferredClasses datatype="tokens">Vehicle Structure</PreferredClasses>
     </Ranged>
     <Melee>
-      <AttackName>Punho</AttackName>
+      <AttackName>Punho de energia</AttackName>
       <Damage>
         <Crush>70</Crush>
       </Damage>
@@ -67,9 +68,10 @@
   </Health>
   <Identity>
     <Civ>chaos_emperors_children</Civ>
-    <GenericName>Brutamontes Infernal</GenericName>
+    <GenericName>Helbrute do Caos</GenericName>
     <SpecificName>Emperor's Children</SpecificName>
-    <Icon>w40k/chaos/r3c0.png</Icon>
+    <Tooltip>Dreadnought corrompido, enlouquecido dentro do sarcófago: canhão Reaper contra blindados e prédios, punho para quebrar a linha.</Tooltip>
+    <Icon>units/chaos/ch_helbrute.png</Icon>
     <Classes datatype="tokens">-Human -Organic Vehicle Mechanical Walker</Classes>
     <VisibleClasses datatype="tokens">-Infantry Vehicle</VisibleClasses>
     <Requirements>
@@ -94,7 +96,7 @@
       <order_garrison>voice/w40k/daemon/walk.xml</order_garrison>
       <order_attack>voice/w40k/daemon/attack.xml</order_attack>
       <order_attack_move>voice/w40k/daemon/attack.xml</order_attack_move>
-      <attack_ranged>attack/weapon/w40k/railgun.xml</attack_ranged>
+      <attack_ranged>attack/weapon/machine_gun.xml</attack_ranged>
       <attack_impact_ranged>attack/impact/arrow_impact.xml</attack_impact_ranged>
     </SoundGroups>
   </Sound>
@@ -106,11 +108,15 @@
   <Vision>
     <Range>100</Range>
   </Vision>
+  <Footprint replace="">
+    <Square width="7.5" depth="6.5"/>
+    <Height>8.2</Height>
+  </Footprint>
   <Repairable>
     <RepairTimeRatio>4.0</RepairTimeRatio>
   </Repairable>
   <Veterancy/>
   <VisualActor>
-    <Actor>units/w40k/chaos/helbrute.xml</Actor>
+    <Actor>units/legions/emperors_children/helbrute.xml</Actor>
   </VisualActor>
 </Entity>

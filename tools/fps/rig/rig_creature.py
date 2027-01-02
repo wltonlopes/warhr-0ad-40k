@@ -2398,6 +2398,8 @@ import creatures_tyranid  # noqa: E402
 creatures_tyranid.register(globals())
 import creatures_tzeentch  # noqa: E402
 creatures_tzeentch.register(globals())
+import creatures_chaos  # noqa: E402
+creatures_chaos.register(globals())
 
 
 def main():

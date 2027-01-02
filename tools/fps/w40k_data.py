@@ -550,8 +550,8 @@ RACES = {
             # Demônio Maior: o Devorador de Sangue (bloodthrister_daemon.zip) com o machado de sangue.
             "daemon": U("Devorador de Sangue", "units/tripo/chaos/bloodthirster.xml", 1600, 10.0, A_MONSTER, "Demônio maior de Khorne.",
                         mel=M_DAEMON, extra=ZOMBIE_SOUNDS, xp=400, parent="swordsman"),
-            "helbrute": U("Brutamontes Infernal", "units/marines/dreadnought.xml", 2000, 7.5, A_WALKER, "Dreadnought enlouquecido.",
-                          tex=T40 + "chaos_helbrute.png", rng=R_ASSAULT_CANNON, mel=M_STOMP, sound=SND_BOLT, extra=WALKER_SOUNDS, xp=500, size="large", kind="walker"),
+            "helbrute": U("Helbrute do Caos", "units/tripo/chaos/helbrute.xml", 2000, 7.5, A_WALKER, "Dreadnought enlouquecido.",
+                          rng=R_ASSAULT_CANNON, mel=M_STOMP, sound=SND_BOLT, extra=WALKER_SOUNDS, xp=500, size="large", kind="walker"),
             # Profanador (defiler.zip): esqueleto próprio de quatro patas (rig_creature.py chaos_defiler).
             "defiler": U("Profanador", "units/tripo/chaos/defiler.xml", 2400, 7.0, A_HEAVY, "Máquina-demônio de pernas de aço.",
                          rng=R_HELLFIRE, sound=SND_CANNON, extra=WALKER_SOUNDS, xp=600, size="large", kind="walker"),

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Gerado por tools/gen_content.py (tabelas em tools/w40k_data.py): não edite à mão. -->
-<!-- Brutamontes Infernal: Dreadnought enlouquecido. -->
+<!-- Helbrute do Caos: Dreadnought enlouquecido. -->
 <Entity parent="template_unit_champion_infantry_archer">
   <Attack replace="">
     <Ranged>
@@ -54,7 +54,7 @@
   </Health>
   <Identity>
     <Civ>w40k_chaos</Civ>
-    <GenericName>Brutamontes Infernal</GenericName>
+    <GenericName>Helbrute do Caos</GenericName>
     <SpecificName>Legiões do Caos</SpecificName>
     <Tooltip>Dreadnought enlouquecido.</Tooltip>
     <Classes datatype="tokens">Chaos Mechanical</Classes>

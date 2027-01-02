@@ -90,18 +90,20 @@ def blue_mask(a):
 	return blueness * np.clip((sat - 0.06) / 0.12, 0, 1)
 
 
-def recolor_red(img, color):
+def recolor_red(img, color, hue=(26, 10), sat=(0.12, 0.12)):
 	"""Troca o vermelho da armadura dos Blood Angels pela cor do capítulo em
 	HSV: matiz da cor nova; saturação e brilho relativos às medianas do
 	vermelho, para guardar sujeira, desgaste e sombreado. O ouro dos frisos
 	(matiz amarelo) e o preto ficam; brilhos que estourariam desbotam para o
-	branco em vez de virar uma chapa lisa."""
+	branco em vez de virar uma chapa lisa. hue: (graus até onde vai o vermelho,
+	transição); sat: (saturação mínima, transição): mais estreitos deixam de
+	fora o cobre e a ferrugem (o Helbrute, tools/dow/legions.py)."""
 	rgba = img.convert("RGBA")
 	alpha = rgba.getchannel("A")
 	hsv = np.asarray(rgba.convert("RGB").convert("HSV")).astype(np.float32) / 255.0
 	h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
 	dh = np.minimum(h, 1 - h) * 360  # distância ao vermelho, em graus
-	m = np.clip((26 - dh) / 10, 0, 1) * np.clip((s - 0.12) / 0.12, 0, 1) * np.clip((v - 0.04) / 0.06, 0, 1)
+	m = np.clip((hue[0] - dh) / hue[1], 0, 1) * np.clip((s - sat[0]) / sat[1], 0, 1) * np.clip((v - 0.04) / 0.06, 0, 1)
 	sel = m > 0.5
 	ms, mv = float(np.median(s[sel])), float(np.median(v[sel]))
 	tc = Image.new("RGB", (1, 1), tuple(color)).convert("HSV").getpixel((0, 0))

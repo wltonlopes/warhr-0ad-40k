@@ -61,8 +61,6 @@ recolor("marines/marine_mk7.png", "khorne_berserker.png", [(BLUE, (0.0, 1.25, 1.
 recolor("marines/cataphractii_terminator.png", "chaos_terminator.png", [(RED, (0.0, 0.08, 0.42))])
 # Cultista: casacos de Krieg tingidos de vermelho-ferrugem, sujos.
 recolor("imperial/krieg_guardsman.png", "chaos_cultist.png", [(OLIVE, (0.99, 0.85, 0.85))], tint=(120, 50, 40, 0.3))
-# Brutamontes infernal (Helbrute): Dreadnought cinzento banhado de sangue.
-recolor("marines/dreadnought.png", "chaos_helbrute.png", [], tint=(170, 40, 35, 0.55))
 # Profanador (Defiler): colosso de bronze e vermelho.
 recolor("imperial/imperial_heavy_mech.png", "chaos_defiler.png", [(BLUE, (0.99, 0.9, 0.8))], tint=(150, 70, 40, 0.5))
 # Príncipe-demônio: púrpura -> carmim.

@@ -191,12 +191,14 @@ KITS = {
 	"inquisitor.glb": ["inquisitor"], "sci_fi_weapons_set.glb": ["sheet_inquisitor"],
 	# Imortal Necron e o blaster gauss dele (2026-12-31).
 	"immortal.glb": ["nc_immortal"], "Blasters Gauss.glb": ["sheet_immortal"],
+	# Helbrute do Caos (2027-01-02), no lugar do Dreadnought recolorido.
+	"helbrutes.glb": ["ch_helbrute"],
 	# Ponto de controle novo, com o mastro das bandeiras (2026-12-30).
 	"sci_fi_vehicle.glb": ["control_point2"],
 }
 
 # Textura maior que TEX (os prédios: o atlas 4096 do kit dividido por 4 ou 5 peças).
-TEX_OF = {"immortal.glb": 2048, "Blasters Gauss.glb": 2048, "inquisitor.glb": 2048, "sci_fi_vehicle.glb": 2048, "ts_screamer.glb": 2048, "ts_tzaangor.glb": 2048, "ts_rubric2.glb": 2048, "ty_gargoyle.glb": 2048, "tau_orca.glb": 2048, "tau_manta.glb": 2048, "ty_venom.glb": 2048, "ty_zoanthrope.glb": 2048, "ty_broodlord.glb": 2048, "ty_genestealer.glb": 2048,
+TEX_OF = {"helbrutes.glb": 2048, "immortal.glb": 2048, "Blasters Gauss.glb": 2048, "inquisitor.glb": 2048, "sci_fi_vehicle.glb": 2048, "ts_screamer.glb": 2048, "ts_tzaangor.glb": 2048, "ts_rubric2.glb": 2048, "ty_gargoyle.glb": 2048, "tau_orca.glb": 2048, "tau_manta.glb": 2048, "ty_venom.glb": 2048, "ty_zoanthrope.glb": 2048, "ty_broodlord.glb": 2048, "ty_genestealer.glb": 2048,
 	"becron_structures.glb": 2048, "necron_strutures01.glb": 2048, "seekers.glb": 2048,
 	# Sororitas: o atlas inteiro (4096), fonte do bake de tools/models/lowpoly_bake.py.
 	"church.glb": 4096, "gothic_cathedral.glb": 4096, "sci_fi_religious_buildings.glb": 4096,

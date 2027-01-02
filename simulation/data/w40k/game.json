@@ -2370,7 +2370,7 @@
 					"template": "units/w40k/chaos/daemon"
 				},
 				"helbrute": {
-					"name": "Brutamontes Infernal",
+					"name": "Helbrute do Caos",
 					"template": "units/w40k/chaos/helbrute"
 				},
 				"defiler": {
@@ -2570,7 +2570,7 @@
 				"heavy": "Havoc",
 				"elite": "Obliterador",
 				"monster": "Devorador de Sangue",
-				"walker": "Brutamontes Infernal",
+				"walker": "Helbrute do Caos",
 				"heavy_walker": "Profanador",
 				"vehicle": "Profanador",
 				"boss": "Príncipe-Demônio"

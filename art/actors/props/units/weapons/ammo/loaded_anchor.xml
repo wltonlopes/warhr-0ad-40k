@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por tools/dow/helbrute.py (gen_dow.py). -->
+<!-- Projétil carregado invisível: só marca de onde o tiro sai (attachpoint "loaded-..."). -->
+<actor version="1">
+	<group>
+		<variant name="Base">
+			<mesh>props/heat_ray/anchor.dae</mesh>
+			<textures>
+				<texture file="props/heat_ray.png" name="baseTex"/>
+			</textures>
+		</variant>
+	</group>
+	<material>basic_trans.xml</material>
+</actor>
