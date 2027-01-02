@@ -129,6 +129,39 @@ def marine(a, y, z, s):
 		("foot", (z < 0.055) | ((z < 0.115) & (y < 0.3))), ("leg", (z < 0.29) | ((z < 0.37) & (y < 0.25))), ("thigh", z < 0.55)] + torso(a, y, z, s, 0.6, 0.65, 0.69)
 
 
+def berzerker(a, y, z, s):
+	return [("helm", ((z > 0.82) & (a < 0.135) & (y < 0.72)) | ((a < 0.06) & (z > 0.75) & (y < 0.45))), ("pack", (y > 0.7) & (a < 0.145) & (z > 0.52)),
+		("hand", a > 0.395), ("forearm", a > 0.235), ("arm", (a > 0.125) & (z > 0.6)),
+		("fauld", ((a < 0.05) & (z < 0.5) & (z > 0.34)) | ((a < 0.07) & (y > 0.55) & (z < 0.5) & (z > 0.34))),
+		("foot", (z < 0.055) | ((z < 0.115) & (y < 0.35))), ("leg", (z < 0.27) | ((z < 0.34) & (y < 0.3))), ("thigh", z < 0.49)] + torso(a, y, z, s, 0.52, 0.57, 0.62)
+
+
+def red_berzerker(a, y, z, s):
+	pipes = ((y > 0.56) & (z > 0.6)) | ((z > 0.845) & (y > 0.25) & (a > 0.065)) | ((z > 0.84) & (y > 0.33))
+	return [("pack", pipes), ("helm", ((a < 0.065) & (z > 0.74) & (y < 0.33)) | ((a < 0.08) & (z > 0.9) & (y < 0.33))),
+		("finger", a > 0.44), ("hand", a > 0.4), ("forearm", a > 0.255), ("arm", (a > 0.12) & (z > 0.62)),
+		("fauld", ((a < 0.045) & (z < 0.52) & (z > 0.32)) | ((a < 0.1) & (y > 0.5) & (z < 0.54) & (z > 0.32))),
+		("foot", (z < 0.055) | ((z < 0.11) & (y < 0.22))), ("leg", (z < 0.28) | ((z < 0.35) & (y < 0.2))), ("thigh", z < 0.5)] + torso(a, y, z, s, 0.53, 0.58, 0.63)
+
+
+def rubric(a, y, z, s):
+	return [("helm", ((a < 0.115) & (z > 0.855)) | ((a < 0.075) & (z > 0.7) & (y < 0.56)) | ((a < 0.1) & (y > 0.53) & (y < 0.74) & (z > 0.8))),
+		("pack", ((y > 0.64) & (z > 0.54) & (a < 0.13)) | ((z > 0.745) & (a > 0.1) & (y > 0.5))),
+		("pad", (a > 0.105) & (a < 0.255) & (z > 0.735 - (a - 0.1) * 0.35)),
+		("finger", a > 0.45), ("hand", a > 0.4), ("forearm", a > 0.245), ("arm", (a > 0.115) & (z > 0.55)),
+		("fauld", ((a < 0.085) & (y < 0.18) & (z < 0.5)) | ((a < 0.06) & (z < 0.5) & (z > 0.35)) | ((a < 0.08) & (y > 0.6) & (z < 0.5) & (z > 0.37))),
+		("foot", (z < 0.06) | ((z < 0.11) & (y < 0.35))), ("leg", (z < 0.27) | ((z < 0.35) & (y < 0.3))), ("thigh", z < 0.475)] + torso(a, y, z, s, 0.5, 0.55, 0.6)
+
+
+def noise_marine(a, y, z, s):
+	return [("helm", ((a < 0.05) & (z > 0.77) & (y < 0.42)) | ((a < 0.045) & (z > 0.89) & (y < 0.58))),
+		("pack", ((y > 0.58) & (z > 0.46) & (a < 0.145)) | ((z > 0.785) & (y > 0.54))),
+		("pad", (a > 0.1) & (a < 0.265) & (y < 0.6) & (z > 0.745 - (a - 0.1) * 0.25)),
+		("finger", a > 0.455), ("hand", a > 0.41), ("forearm", a > 0.265), ("arm", (a > 0.12) & (z > 0.58)),
+		("fauld", (a < 0.058) & (z < 0.5)),
+		("foot", (z < 0.055) | ((z < 0.11) & (y < 0.25))), ("leg", (z < 0.28) | ((z < 0.35) & (y < 0.22))), ("thigh", z < 0.5)] + torso(a, y, z, s, 0.52, 0.58, 0.64)
+
+
 # osso: (a, y, z) da cabeça do osso, dos dois lados
 MESHES = {
 	"chaos/dg_daemon_prince_t": dict(regions=nurgle, joints=dict(arm=(0.165, 0.48, 0.69), forearm=(0.29, 0.5, 0.625), hand=(0.385, 0.5, 0.605),
@@ -151,6 +184,15 @@ MESHES = {
 	"marines/marines_marine_t": dict(regions=marine, level=True, parts=[("pad", (0.06, 0.27, 0.15, 1, 0.7, 0.96)), ("fauld", (0, 0.16, 0, 0.75, 0.1, 0.66))],
 		joints=dict(arm=(0.16, 0.5, 0.8), forearm=(0.245, 0.52, 0.752), hand=(0.385, 0.53, 0.748),
 		thigh=(0.09, 0.42, 0.56), leg=(0.115, 0.42, 0.32), foot=(0.13, 0.55, 0.06))),
+	"chaos/chaos_berzerker_t": dict(regions=berzerker, level=True, parts=[("pad", (0.06, 0.3, 0, 0.9, 0.59, 0.84))],
+		joints=dict(arm=(0.15, 0.45, 0.72), forearm=(0.235, 0.43, 0.675), hand=(0.395, 0.42, 0.665),
+		thigh=(0.085, 0.42, 0.5), leg=(0.11, 0.42, 0.28), foot=(0.135, 0.55, 0.055))),
+	"chaos/we_berzerker_t": dict(regions=red_berzerker, level=True, joints=dict(arm=(0.125, 0.4, 0.765), forearm=(0.255, 0.42, 0.735), hand=(0.4, 0.42, 0.72),
+		thigh=(0.065, 0.34, 0.51), leg=(0.085, 0.34, 0.29), foot=(0.1, 0.42, 0.055))),
+	"chaos/ts_rubric2_t": dict(regions=rubric, level=True, pad_arm=0, joints=dict(arm=(0.155, 0.516, 0.65), forearm=(0.25, 0.516, 0.635), hand=(0.4, 0.516, 0.632),
+		thigh=(0.08, 0.45, 0.49), leg=(0.105, 0.45, 0.28), foot=(0.13, 0.55, 0.055))),
+	"chaos/ec_noise_marine2_t": dict(regions=noise_marine, level=True, pad_arm=0, joints=dict(arm=(0.16, 0.35, 0.67), forearm=(0.265, 0.33, 0.655), hand=(0.41, 0.31, 0.65),
+		thigh=(0.085, 0.33, 0.52), leg=(0.115, 0.33, 0.29), foot=(0.13, 0.42, 0.055))),
 }
 
 
